@@ -1755,19 +1755,102 @@ details.model-answer[open] summary::after,
   text-align: center;
 }
 
-.visual-label { font: 700 12px var(--font-body); letter-spacing: 0.04em; fill: #6b443d; }
+.visual-label, .vlabel { font: 700 12px var(--font-body); letter-spacing: 0.04em; fill: #6b443d; }
 .visual-node { fill: #702d3c; stroke: #4b2028; stroke-width: 1.5; }
 .visual-node-light { fill: #eadbd1; stroke: #b88d78; stroke-width: 1.5; }
-.visual-text { font: 16px Georgia, serif; fill: #fff5e9; text-anchor: middle; dominant-baseline: middle; }
-.visual-dark { font: 15px Georgia, serif; fill: #482c2d; text-anchor: middle; dominant-baseline: middle; }
-.visual-edge { stroke: #986b60; stroke-width: 2; fill: none; }
+.visual-text, .vtext { font: 16px Georgia, serif; fill: #fff5e9; text-anchor: middle; dominant-baseline: middle; }
+.visual-dark, .vdark { font: 14px Georgia, serif; fill: #482c2d; text-anchor: middle; dominant-baseline: middle; }
+.visual-edge, .vedge { stroke: #986b60; stroke-width: 2; fill: none; }
 .visual-arrow { stroke: #986b60; stroke-width: 2.2; fill: none; }
-.visual-note { font: 12px var(--font-body); fill: #6e574d; text-anchor: middle; }
+.visual-note, .vnote { font: 12px var(--font-body); fill: #6e574d; text-anchor: middle; }
 .visual-tape-cell { fill: #f8efe7; stroke: #b88d78; stroke-width: 1.4; }
 .visual-tape-mark { fill: #e6cfc0; stroke: #986b60; stroke-width: 1.6; }
 .visual-tape-text { font: 22px var(--font-mono); fill: #482c2d; text-anchor: middle; dominant-baseline: middle; }
 
+/* Named Equation Cards & Deep Walkthrough PYQ Blocks */
+.formula.math-equation {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.45rem;
+  text-align: center;
+  padding: 1rem 1.2rem;
+}
+
+.equation-heading {
+  display: block;
+  width: 100%;
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.math-render {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  text-align: center;
+}
+
+.deepwalk {
+  margin: 1.35rem 0 1.65rem;
+  padding: 1.2rem 1.35rem;
+  background-color: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--green);
+  border-radius: var(--radius-card-sm);
+}
+
+.deepwalk > h3:first-child,
+.deepwalk > h4:first-child {
+  margin-top: 0;
+}
+
+.deepwalk .step {
+  margin: 0.85rem 0;
+  padding: 0.85rem 1.05rem;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-inner);
+}
+
+.deepwalk .result {
+  margin: 0.85rem 0;
+  padding: 0.9rem 1.1rem;
+  background-color: var(--callout-def-bg);
+  border: 1px solid var(--callout-def-border);
+  border-left: 4px solid var(--green);
+  border-radius: var(--radius-inner);
+}
+
+.deepwalk .warning {
+  margin: 0.85rem 0;
+  padding: 0.9rem 1.1rem;
+  background-color: var(--callout-example-bg);
+  border: 1px solid var(--callout-example-border);
+  border-left: 4px solid var(--callout-example-label);
+  border-radius: var(--radius-inner);
+}
+
+.badge {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  background-color: var(--green-tint);
+  color: var(--green-tint-ink);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+}
+
 @media (max-width: 650px) {
+  .deepwalk { padding: 0.95rem 0.9rem; }
+  .formula.math-equation { padding: 0.85rem 0.8rem; }
   .visual-frame { padding: 0.6rem; }
   .visual-frame svg, .diagram svg { max-height: none; }
   .visual-figure figcaption { font-size: 12.5px; }

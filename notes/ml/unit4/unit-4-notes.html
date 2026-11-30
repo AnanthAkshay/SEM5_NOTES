@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unit 4: Clustering & Unsupervised Grouping | ML Notes | SEM 5 ISE</title>
+  <meta name="description" content="Complete illustrated exam study notes for Machine Learning (24IS51) Unit 4: unsupervised learning, distance & proximity measures, K-means clustering, Elbow & Silhouette selection, hierarchical clustering (AGNES/DIANA/linkage), DBSCAN, Expectation-Maximization (EM/GMM), and solved PYQs.">
+
+  <!-- Prevent Theme Flash -->
+  <script>
+    (function() {
+      var saved = localStorage.getItem('sem5_theme_v1');
+      var theme = saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+
+  <!-- Google Fonts Preconnect & Styles -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Self-Hosted KaTeX Math Styles -->
+  <link rel="stylesheet" href="../../../assets/katex/katex.min.css">
+
+  <!-- Single Shared Notes Stylesheet -->
+  <link rel="stylesheet" href="../../../css/notes.css">
+</head>
+<body>
+  <!-- Accessibility Skip Link -->
+  <a href="#main-content" class="skip-link">Skip to main notes</a>
+
+  <!-- Top Reading Progress Bar -->
+  <div id="reading-progress-bar" role="progressbar" aria-label="Reading progress" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+
+  <!-- Sticky Topbar Navigation -->
+  <header class="notes-topbar">
+    <div class="notes-topbar-inner">
+      <div class="topbar-left">
+        <a href="../../../index.html#subject/ml" class="back-btn" title="Return to Machine Learning Page">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+          <span>IS51 Overview</span>
+        </a>
+        <nav class="breadcrumb-trail" aria-label="Breadcrumbs">
+          <span class="breadcrumb-sep">/</span>
+          <a href="../../../index.html">Semester V</a>
+          <span class="breadcrumb-sep">/</span>
+          <a href="../../../index.html#subject/ml">Machine Learning</a>
+          <span class="breadcrumb-sep">/</span>
+          <span class="breadcrumb-current">Unit 4</span>
+        </nav>
+      </div>
+
+      <div class="topbar-right">
+        <button id="mark-done-btn" class="pill-action-btn" data-file-id="ml-u4-notes" title="Mark this unit as studied">
+          <svg class="check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span>MARK AS DONE</span>
+        </button>
+
+        <button id="print-btn" class="pill-action-btn" title="Print notes or save as PDF">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+          <span class="btn-label-desktop">PRINT</span>
+        </button>
+
+        <button id="theme-toggle-btn" class="pill-action-btn icon-only" aria-label="Switch Theme" title="Toggle Dark/Light Mode">
+          <span id="theme-icon"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile 'On this page' Trigger Pill (under 1024px only) -->
+  <div class="mobile-toc-bar">
+    <button id="mobile-toc-btn" class="mobile-toc-pill" aria-expanded="false" aria-controls="notes-sidebar">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      <span>On this page</span>
+      <span class="toc-badge">Unit 4</span>
+    </button>
+  </div>
+
+  <!-- Page Layout Container (max-width 1200px, 2 columns on desktop) -->
+  <div class="notes-container">
+    <!-- Desktop Sticky Sidebar / Mobile Sheet Modal -->
+    <aside class="notes-sidebar" id="notes-sidebar" aria-label="Table of Contents">
+      <div class="sidebar-header">
+        <span class="sidebar-label">Unit 4 contents</span>
+        <button id="close-toc-btn" class="close-toc-btn" aria-label="Close Table of Contents">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <nav class="toc-nav" id="toc-nav">
+        <ol class="toc-list">
+          <li class="toc-item"><a href="#study-guide" class="toc-link">How to use this guide</a></li>
+          <li class="toc-item"><a href="#scope" class="toc-link">1. Unit IV scope and clustering overview</a></li>
+          <li class="toc-item"><a href="#distances" class="toc-link">2. Distance measures for clustering</a></li>
+          <li class="toc-item"><a href="#kmeans" class="toc-link">3. K-means algorithm and solved PYQs</a></li>
+          <li class="toc-item"><a href="#elbow" class="toc-link">4. Choosing k: Elbow method</a></li>
+          <li class="toc-item"><a href="#hierarchical" class="toc-link">5. Hierarchical clustering: AGNES, DIANA and linkage</a></li>
+          <li class="toc-item"><a href="#density" class="toc-link">6. Density-based clustering: DBSCAN</a></li>
+          <li class="toc-item"><a href="#em" class="toc-link">7. Expectation-Maximization (EM)</a></li>
+          <li class="toc-item"><a href="#revision" class="toc-link">8. Unit IV PYQ map and practice</a></li>
+        </ol>
+      </nav>
+    </aside>
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- Main Content Column (max-width 760px, 72ch line length) -->
+    <main class="notes-main" id="main-content">
+      <!-- Unit Header Hero Card -->
+      <header class="notes-header-card" id="hero">
+        <div class="header-mono-label">24IS51 · UNIT 4 · ~50 min read</div>
+        <h1 class="notes-headline">Clustering and Unsupervised Grouping</h1>
+        <p class="notes-subheadline">Distance measures · K-means & K-selection · hierarchical clustering (AGNES, DIANA & linkage) · DBSCAN · Expectation-Maximization (EM) — with worked PYQ numericals.</p>
+
+        <div class="syllabus-card">
+          <div class="syllabus-header-row">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+            <span>OFFICIAL SYLLABUS TOPICS COVERED</span>
+          </div>
+          <ul class="syllabus-list">
+            <li><strong>Unsupervised Clustering & Proximity:</strong> Supervised vs unsupervised grouping, Euclidean/Manhattan/Minkowski/Cosine/Jaccard similarity and proximity matrices.</li>
+            <li><strong>Partitional Clustering & Selecting k:</strong> K-means algorithm, Lloyd iterations, centroid updates, SSE objective, Elbow method and Silhouette interpretation.</li>
+            <li><strong>Hierarchical Clustering:</strong> Agglomerative (AGNES) vs Divisive (DIANA), dendrograms, Single/Complete/Average linkage & Ward distance.</li>
+            <li><strong>Density-Based & Probabilistic Models:</strong> DBSCAN core/border/noise points (ε, MinPts) and Expectation-Maximization (EM) E-step / M-step for GMMs.</li>
+          </ul>
+        </div>
+        <div class="source-links-card">
+          <span class="source-label">Course Hub:</span>
+          <a href="../../../index.html#subject/ml" class="source-link">24IS51 Syllabus &amp; Overview</a>
+        </div>
+      </header>
+
+      <!-- Unit Content Sections -->
+      <section class="note-section" id="study-guide"><div class="kicker">Autumn / Winter academic edition</div>
+<h2 class="section-title">How to use this guide</h2>
+<p>Study in this order: concept → formula → worked numerical → PYQ solution → self-check. For algorithm questions, write the steps and state the stopping condition. For numerical questions, show the formula, substitution, intermediate calculations and final interpretation.</p>
+<div class="callout warn"><strong>Source and scope note:</strong> This file follows the Unit IV / CO4 clustering questions in the supplied IS61/IS62 papers (2023–July 2026). The uploaded 120-page textbook extract does not contain a clustering chapter, so these clustering explanations and solved examples are PYQ-led expansions using standard ML definitions. PCA is cross-referenced here because it appears under Unit IV in the 2023 paper and under Unit V in later papers.</div>
+<div><span class="tag">Syllabus topic map</span><span class="tag">Worked numericals</span><span class="tag">PYQ solutions</span><span class="tag">Flowcharts</span><span class="tag">Revision checklist</span></div>
+</section>
+
+      <section class="note-section" id="scope">
+<div class="kicker">CO4 · Unsupervised learning</div><h2 class="section-title">Unit IV roadmap: clustering</h2>
+<p>In the supplied question papers, Unit IV / CO4 focuses on unsupervised clustering: k-means, hierarchical clustering (AGNES and DIANA), linkage methods, DBSCAN and EM. PCA appears under Unit IV in the 2023 paper but under Unit V in later supplied papers; the complete PCA treatment is included in Unit V and cross-referenced here.</p>
+<div class="callout warn"><strong>Source boundary:</strong> The uploaded 120-page textbook extract contains chapters on similarity learning, regression, decision trees, Bayesian learning and neural networks, but no complete clustering chapter. This Unit IV guide is therefore a PYQ-led expansion using the algorithms explicitly named in the exam papers.</div>
+<h3 class="subsection-title">What is clustering?</h3>
+<p>Clustering is an unsupervised learning task that groups data points so points in the same cluster are more similar to each other than to points in other clusters. There is no target label during training.</p>
+<div class="table-wrap"><table><tr><th>Method</th><th>Core idea</th><th>Typical output</th></tr>
+<tr><td>k-means</td><td>Partition into k groups around centroids.</td><td>k disjoint clusters and centroids.</td></tr>
+<tr><td>AGNES</td><td>Start with individual points; merge nearest clusters.</td><td>Hierarchy / dendrogram.</td></tr>
+<tr><td>DIANA</td><td>Start with one cluster; split dissimilar groups.</td><td>Hierarchy / dendrogram.</td></tr>
+<tr><td>DBSCAN</td><td>Grow dense regions using ε and MinPts.</td><td>Clusters plus noise points.</td></tr>
+<tr><td>EM / GMM</td><td>Estimate latent cluster membership probabilities.</td><td>Soft membership probabilities.</td></tr></table></div>
+
+</section>
+
+      <section class="note-section" id="distances">
+<h2 class="section-title">2. Distance measures</h2>
+<p>A distance function measures how far apart two feature vectors are. Choose it according to feature type, scale and application.</p>
+<div class="formula math-equation"><div class="equation-heading">Euclidean distance</div><div class="math-render">\[d_2(\mathbf{x},\mathbf{y})=\sqrt{\sum_{i=1}^{m}(x_i-y_i)^2}\]</div></div>
+<div class="formula math-equation"><div class="equation-heading">Manhattan distance</div><div class="math-render">\[d_1(\mathbf{x},\mathbf{y})=\sum_{i=1}^{m}|x_i-y_i|\]</div></div>
+<div class="formula math-equation"><div class="equation-heading">Minkowski distance</div><div class="math-render">\[d_q(\mathbf{x},\mathbf{y})=\left(\sum_{i=1}^{m}|x_i-y_i|^q\right)^{1/q}\]</div></div>
+<div class="formula math-equation"><div class="equation-heading">Chebyshev distance</div><div class="math-render">\[d_\infty(\mathbf{x},\mathbf{y})=\max_i|x_i-y_i|\]</div></div>
+<h3 class="subsection-title">Worked distance example</h3>
+<p>For x=(22,1,42,10) and y=(20,0,36,8), differences in absolute value are (2,1,6,2).</p>
+<div class="table-wrap"><table><tr><th>Measure</th><th>Calculation</th><th>Result</th></tr>
+<tr><td>Euclidean</td><td>√(2²+1²+6²+2²)=√45</td><td>6.708</td></tr>
+<tr><td>Manhattan</td><td>2+1+6+2</td><td>11</td></tr>
+<tr><td>Minkowski q=3</td><td>(2³+1³+6³+2³)^(1/3)</td><td>≈6.1534</td></tr>
+<tr><td>Supremum</td><td>max(2,1,6,2)</td><td>6</td></tr></table></div>
+
+<div class="callout warn"><strong>Scaling:</strong> If a feature ranges from 0–1 and another from 0–100, the second can dominate Euclidean/Manhattan distance. Standardise features before clustering unless the scales are intentionally meaningful.</div>
+
+
+<div class="deepwalk" id="detailed-distance-kmeans">
+<h3 class="subsection-title">Detailed distance calculation — July 2024, Unit II, Q4(a) (8 marks)</h3>
+<p>Objects are \(x=(22,1,42,10)\) and \(y=(20,0,36,8)\). Absolute coordinate differences are \((2,1,6,2)\).</p>
+<div class="step"><strong>1. Euclidean:</strong><div class="formula">\[d_2=\sqrt{2^2+1^2+6^2+2^2}=\sqrt{45}=6.7082\]</div></div>
+<div class="step"><strong>2. Manhattan:</strong><div class="formula">\[d_1=2+1+6+2=11\]</div></div>
+<div class="step"><strong>3. Minkowski, q=3:</strong><div class="formula">\[d_3=(2^3+1^3+6^3+2^3)^{1/3}=233^{1/3}=6.1534\]</div></div>
+<div class="step"><strong>4. Supremum/Chebyshev:</strong><div class="formula">\[d_\infty=\max(2,1,6,2)=6\]</div></div>
+<div class="result">Final values: Euclidean 6.7082; Manhattan 11; Minkowski (q=3) 6.1534; Supremum 6.</div>
+
+<h3 class="subsection-title">Complete k-means iterations — 2023 Unit IV, Q7(a); July 2024 Q8(b); Supplementary 2025 Q7(a) (10 / 8 marks)</h3>
+<p>Points are A1(2,10), A2(2,5), A3(8,4), A4(5,8), A5(7,5), A6(6,4), A7(1,2), A8(4,9). Initial centroids are A1, A4 and A7: \(\mu_1=(2,10)\), \(\mu_2=(5,8)\), \(\mu_3=(1,2)\). Use Euclidean distance.</p>
+<h4>Iteration 1 — distance to each initial centroid</h4>
+<div class="table-wrap"><table><tr><th>Point</th><th>d to μ1=(2,10)</th><th>d to μ2=(5,8)</th><th>d to μ3=(1,2)</th><th>Cluster</th></tr>
+<tr><td>A1</td><td>0.000</td><td>3.606</td><td>8.062</td><td>C1</td></tr>
+<tr><td>A2</td><td>5.000</td><td>4.243</td><td>3.162</td><td>C3</td></tr>
+<tr><td>A3</td><td>8.485</td><td>5.000</td><td>7.280</td><td>C2</td></tr>
+<tr><td>A4</td><td>3.606</td><td>0.000</td><td>7.211</td><td>C2</td></tr>
+<tr><td>A5</td><td>7.071</td><td>3.606</td><td>6.708</td><td>C2</td></tr>
+<tr><td>A6</td><td>7.211</td><td>4.123</td><td>5.385</td><td>C2</td></tr>
+<tr><td>A7</td><td>8.062</td><td>7.211</td><td>0.000</td><td>C3</td></tr>
+<tr><td>A8</td><td>2.236</td><td>1.414</td><td>7.616</td><td>C2</td></tr></table></div>
+<p>Thus C1={A1}, C2={A3,A4,A5,A6,A8}, C3={A2,A7}. Recompute each centroid by taking the coordinate-wise mean:</p>
+<div class="formula">\[\mu_1=(2,10),\quad \mu_2=\left(\frac{8+5+7+6+4}{5},\frac{4+8+5+4+9}{5}\right)=(6,6),\quad \mu_3=(1.5,3.5)\]</div>
+<h4>Iteration 2 — reassign using new centroids</h4>
+<div class="table-wrap"><table><tr><th>Point</th><th>d to (2,10)</th><th>d to (6,6)</th><th>d to (1.5,3.5)</th><th>Cluster</th></tr>
+<tr><td>A1</td><td>0.000</td><td>5.657</td><td>6.519</td><td>C1</td></tr><tr><td>A2</td><td>5.000</td><td>4.123</td><td>1.581</td><td>C3</td></tr>
+<tr><td>A3</td><td>8.485</td><td>2.828</td><td>6.519</td><td>C2</td></tr><tr><td>A4</td><td>3.606</td><td>2.236</td><td>5.701</td><td>C2</td></tr>
+<tr><td>A5</td><td>7.071</td><td>1.414</td><td>5.701</td><td>C2</td></tr><tr><td>A6</td><td>7.211</td><td>2.000</td><td>4.528</td><td>C2</td></tr>
+<tr><td>A7</td><td>8.062</td><td>6.403</td><td>1.581</td><td>C3</td></tr><tr><td>A8</td><td>2.236</td><td>3.606</td><td>6.042</td><td>C1</td></tr></table></div>
+<p>New clusters: C1={A1,A8}; C2={A3,A4,A5,A6}; C3={A2,A7}. Updated centroids are \((3,9.5)\), \((6.5,5.25)\), and \((1.5,3.5)\).</p>
+<h4>Iteration 3 — final reassignment</h4>
+<div class="table-wrap"><table><tr><th>Point</th><th>d to (3,9.5)</th><th>d to (6.5,5.25)</th><th>d to (1.5,3.5)</th><th>Cluster</th></tr>
+<tr><td>A1</td><td>1.118</td><td>6.543</td><td>6.519</td><td>C1</td></tr><tr><td>A2</td><td>4.610</td><td>4.507</td><td>1.581</td><td>C3</td></tr>
+<tr><td>A3</td><td>7.433</td><td>1.953</td><td>6.519</td><td>C2</td></tr><tr><td>A4</td><td>2.500</td><td>3.132</td><td>5.701</td><td>C1</td></tr>
+<tr><td>A5</td><td>6.021</td><td>0.559</td><td>5.701</td><td>C2</td></tr><tr><td>A6</td><td>6.265</td><td>1.346</td><td>4.528</td><td>C2</td></tr>
+<tr><td>A7</td><td>7.762</td><td>6.388</td><td>1.581</td><td>C3</td></tr><tr><td>A8</td><td>1.118</td><td>4.507</td><td>6.042</td><td>C1</td></tr></table></div>
+<p>Assignments are C1={A1,A4,A8}, C2={A3,A5,A6}, C3={A2,A7}. Updating gives \(\mu_1=(3.667,9)\), \(\mu_2=(7,4.333)\), \(\mu_3=(1.5,3.5)\). A fourth assignment leaves every cluster unchanged, so the algorithm converges.</p>
+<div class="result"><strong>Final answer:</strong> C1={A1,A4,A8}; C2={A3,A5,A6}; C3={A2,A7}; centroids approximately (3.667,9), (7,4.333), (1.5,3.5).</div>
+</div>
+
+
+</section>
+
+      <section class="note-section" id="kmeans">
+<h2 class="section-title">3. K-means clustering</h2>
+<p>k-means partitions n observations into k clusters. Each observation belongs to the cluster whose centroid is closest. The objective is to minimise within-cluster sum of squared distances (WCSS).</p><div class="formula math-equation"><div class="math-render">\[\mathrm{WCSS}=\sum_{j=1}^{k}\sum_{\mathbf{x}\in C_j}\|\mathbf{x}-\boldsymbol{\mu}_j\|^2\]</div></div>
+<div class="visual-figure"><div class="visual-frame"><svg viewBox="0 0 850 278" role="img" aria-label="K-means clustering illustration">
+<g fill="#55715e"><circle cx="110" cy="80" r="7"/><circle cx="150" cy="105" r="7"/><circle cx="195" cy="65" r="7"/><circle cx="160" cy="145" r="7"/></g>
+<g fill="#9a6a35"><circle cx="470" cy="160" r="7"/><circle cx="520" cy="190" r="7"/><circle cx="560" cy="145" r="7"/><circle cx="600" cy="185" r="7"/></g>
+<g fill="none" stroke="#55715e" stroke-width="2" stroke-dasharray="7 5"><ellipse cx="155" cy="100" rx="105" ry="76"/></g>
+<g fill="none" stroke="#9a6a35" stroke-width="2" stroke-dasharray="7 5"><ellipse cx="540" cy="168" rx="110" ry="68"/></g>
+<path d="M155 87 L155 113 M142 100 H168" stroke="#291619" stroke-width="4"/><path d="M540 155 L540 181 M527 168 H553" stroke="#291619" stroke-width="4"/>
+<text x="155" y="202" class="vlabel" text-anchor="middle">Cluster 1 / centroid μ₁</text><text x="540" y="262" class="vlabel" text-anchor="middle">Cluster 2 / centroid μ₂</text>
+<text x="420" y="28" class="vnote">Assign → update means → repeat until assignments stop changing.</text></svg></div><figcaption>Illustrative k-means partition. Crosses represent centroids; the dashed boundaries are conceptual cluster regions.</figcaption></div>
+<h3 class="subsection-title">Algorithm</h3>
+<ol><li>Choose k initial centroids.</li><li>Calculate each point's distance to every centroid.</li><li>Assign each point to its nearest centroid.</li><li>Update each centroid as the mean of points assigned to that cluster.</li><li>Repeat assignment and update until assignments/centroids stop changing or the iteration limit is reached.</li></ol>
+<div class="formula math-equation"><div class="math-render">\[\boldsymbol{\mu}_j=\frac{1}{|C_j|}\sum_{\mathbf{x}\in C_j}\mathbf{x}\]</div></div>
+<h3 class="subsection-title">PYQ · 2023, July 2024, Supplementary 2025 · 8 points; k=3</h3>
+<p>Points: A1(2,10), A2(2,5), A3(8,4), A4(5,8), A5(7,5), A6(6,4), A7(1,2), A8(4,9). Initial centroids: A1, A4, A7.</p>
+<div class="table-wrap"><table><tr><th>Iteration</th><th>Cluster 1</th><th>Cluster 2</th><th>Cluster 3</th></tr>
+<tr><td>1 assignment</td><td>A1</td><td>A3,A4,A5,A6,A8</td><td>A2,A7</td></tr>
+<tr><td>1 new centroid</td><td>(2,10)</td><td>(6,6)</td><td>(1.5,3.5)</td></tr>
+<tr><td>2 assignment</td><td>A1,A8</td><td>A3,A4,A5,A6</td><td>A2,A7</td></tr>
+<tr><td>2 new centroid</td><td>(3,9.5)</td><td>(6.5,5.25)</td><td>(1.5,3.5)</td></tr>
+<tr><td>3 assignment</td><td>A1,A4,A8</td><td>A3,A5,A6</td><td>A2,A7</td></tr>
+<tr><td>3 new centroid</td><td>(3.667,9)</td><td>(7,4.333)</td><td>(1.5,3.5)</td></tr></table></div>
+
+<p>Iteration 4 produces the same assignments, so the algorithm has converged.</p>
+<div class="answer"><strong>Final clusters:</strong> C1={A1,A4,A8}, μ₁=(3.667,9); C2={A3,A5,A6}, μ₂=(7,4.333); C3={A2,A7}, μ₃=(1.5,3.5).</div>
+<h3 class="subsection-title">PYQ · July/August 2025 · Unit IV · Q7(a) · 7 marks</h3>
+<p>k=2, initial centroids (2,3) and (5,6); points P1(2,3), P2(5,6), P3(8,7), P4(1,4), P5(2,2), P6(6,7), P7(3,4), P8(8,6).</p>
+<div class="table-wrap"><table><tr><th>Iteration</th><th>Cluster 1</th><th>Cluster 2</th><th>New centroids</th></tr>
+<tr><td>1</td><td>P1,P4,P5,P7</td><td>P2,P3,P6,P8</td><td>(2,3.25), (6.75,6.5)</td></tr>
+<tr><td>2</td><td>P1,P4,P5,P7</td><td>P2,P3,P6,P8</td><td>Unchanged → converged</td></tr></table></div>
+
+<h3 class="subsection-title">PYQ · July 2026 · Unit IV · Q7(a) · 7 marks</h3>
+
+<h3 class="subsection-title">PYQ · July 2024 · Unit IV · Q7(a) · 7 marks — six-point k-means</h3>
+<p>Points: S1(85,52), S2(70,36), S3(68,30), S4(79,38), S5(82,42), S6(88,47). The paper says k=2 but does not state initial centroids, so the result is not unique. <strong>Illustrative assumption:</strong> initialise at S1=(85,52) and S2=(70,36).</p>
+<div class="table-wrap"><table><tr><th>Iteration</th><th>Cluster 1</th><th>Cluster 2</th><th>Updated centroids</th></tr>
+<tr><td>1</td><td>S1,S5,S6</td><td>S2,S3,S4</td><td>(85,47), (72.33,34.67)</td></tr>
+<tr><td>2</td><td>S1,S5,S6</td><td>S2,S3,S4</td><td>Unchanged; converged</td></tr></table></div>
+
+<div class="callout warn">In an exam, if initial centroids are absent, state the values you assume before calculating. A different initialisation may lead to a different local solution.</div>
+
+<p>Points: P1(2,3), P2(5,6), P3(8,7), P4(1,4). Initial centroids C1=(2,3), C2=(5,6).</p>
+<div class="table-wrap"><table><tr><th>Point</th><th>d(C1)</th><th>d(C2)</th><th>Assignment</th></tr>
+<tr><td>P1</td><td>0</td><td>4.243</td><td>C1</td></tr>
+<tr><td>P2</td><td>4.243</td><td>0</td><td>C2</td></tr>
+<tr><td>P3</td><td>7.211</td><td>3.162</td><td>C2</td></tr>
+<tr><td>P4</td><td>1.414</td><td>4.472</td><td>C1</td></tr></table></div>
+
+<div class="answer">After one full iteration: C1={P1,P4}, new centroid=(1.5,3.5); C2={P2,P3}, new centroid=(6.5,6.5).</div>
+<h3 class="subsection-title">PYQ · 2023 · Unit IV · Q8(b) · Manhattan distance</h3>
+<p>Initial centres are OB2=(1,2,2) and OB6=(2,4,2). With Manhattan distance, the first assignment is:</p>
+<div class="table-wrap"><table><tr><th>Object</th><th>Coordinates</th><th>d to OB2</th><th>d to OB6</th><th>Cluster</th></tr>
+<tr><td>OB1</td><td>(1,4,1)</td><td>3</td><td>2</td><td>2</td></tr>
+<tr><td>OB2</td><td>(1,2,2)</td><td>0</td><td>3</td><td>1</td></tr>
+<tr><td>OB3</td><td>(1,4,2)</td><td>2</td><td>1</td><td>2</td></tr>
+<tr><td>OB4</td><td>(2,1,2)</td><td>2</td><td>3</td><td>1</td></tr>
+<tr><td>OB5</td><td>(1,1,1)</td><td>2</td><td>5</td><td>1</td></tr>
+<tr><td>OB6</td><td>(2,4,2)</td><td>3</td><td>0</td><td>2</td></tr>
+<tr><td>OB7</td><td>(1,1,2)</td><td>1</td><td>4</td><td>1</td></tr>
+<tr><td>OB8</td><td>(2,1,1)</td><td>3</td><td>4</td><td>1</td></tr></table></div>
+
+<p>First assignment: C1={OB2,OB4,OB5,OB7,OB8}; C2={OB1,OB3,OB6}. The question specifies Manhattan distance; if asked to update centres, state whether your course uses coordinate means (standard k-means convention) or coordinate medians (the L1-optimal k-medians update).</p>
+
+<div class="deepwalk" id="detailed-kmeans-2">
+<h3 class="subsection-title">Detailed PYQ: k-means for two iterations — July/August 2025, Unit IV, Q7(a) (7 marks)</h3>
+<p>Points: P1(2,3), P2(5,6), P3(8,7), P4(1,4), P5(2,2), P6(6,7), P7(3,4), P8(8,6). Initial centres are C1=(2,3), C2=(5,6).</p>
+<h4>Iteration 1</h4>
+<div class="table-wrap"><table><tr><th>Point</th><th>d(C1)</th><th>d(C2)</th><th>Assignment</th></tr>
+<tr><td>P1</td><td>0.000</td><td>4.243</td><td>C1</td></tr><tr><td>P2</td><td>4.243</td><td>0.000</td><td>C2</td></tr>
+<tr><td>P3</td><td>7.211</td><td>3.162</td><td>C2</td></tr><tr><td>P4</td><td>1.414</td><td>4.472</td><td>C1</td></tr>
+<tr><td>P5</td><td>1.000</td><td>5.000</td><td>C1</td></tr><tr><td>P6</td><td>5.657</td><td>1.414</td><td>C2</td></tr>
+<tr><td>P7</td><td>1.414</td><td>2.828</td><td>C1</td></tr><tr><td>P8</td><td>6.708</td><td>3.000</td><td>C2</td></tr></table></div>
+<p>C1={P1,P4,P5,P7}; C2={P2,P3,P6,P8}. New means:</p>
+<div class="formula">\[\mu_1=\left(\frac{2+1+2+3}{4},\frac{3+4+2+4}{4}\right)=(2,3.25)\]</div>
+<div class="formula">\[\mu_2=\left(\frac{5+8+6+8}{4},\frac{6+7+7+6}{4}\right)=(6.75,6.5)\]</div>
+<h4>Iteration 2</h4>
+<div class="table-wrap"><table><tr><th>Point</th><th>d(2,3.25)</th><th>d(6.75,6.5)</th><th>Assignment</th></tr>
+<tr><td>P1</td><td>0.250</td><td>5.900</td><td>C1</td></tr><tr><td>P2</td><td>4.070</td><td>1.820</td><td>C2</td></tr>
+<tr><td>P3</td><td>7.075</td><td>1.346</td><td>C2</td></tr><tr><td>P4</td><td>1.250</td><td>6.270</td><td>C1</td></tr>
+<tr><td>P5</td><td>1.250</td><td>6.543</td><td>C1</td></tr><tr><td>P6</td><td>5.483</td><td>0.901</td><td>C2</td></tr>
+<tr><td>P7</td><td>1.250</td><td>4.507</td><td>C1</td></tr><tr><td>P8</td><td>6.600</td><td>1.346</td><td>C2</td></tr></table></div>
+<p>Assignments do not change, so the algorithm has converged.</p>
+<div class="result"><strong>Final clusters:</strong> C1={P1,P4,P5,P7}, centroid=(2,3.25); C2={P2,P3,P6,P8}, centroid=(6.75,6.5).</div>
+
+<h3 class="subsection-title">Detailed PYQ: k-means one iteration — July 2026, Unit IV, Q7(a) (7 marks)</h3>
+<p>Points P1=(2,3), P2=(5,6), P3=(8,7), P4=(1,4). Initial centroids C1=(2,3), C2=(5,6).</p>
+<div class="table-wrap"><table><tr><th>Point</th><th>Distance to C1</th><th>Distance to C2</th><th>Assigned cluster</th></tr>
+<tr><td>P1</td><td>\(\sqrt0=0\)</td><td>\(\sqrt{18}=4.243\)</td><td>C1</td></tr>
+<tr><td>P2</td><td>\(\sqrt{18}=4.243\)</td><td>0</td><td>C2</td></tr>
+<tr><td>P3</td><td>\(\sqrt{52}=7.211\)</td><td>\(\sqrt{10}=3.162\)</td><td>C2</td></tr>
+<tr><td>P4</td><td>\(\sqrt2=1.414\)</td><td>\(\sqrt{20}=4.472\)</td><td>C1</td></tr></table></div>
+<p>After one assignment pass, C1={P1,P4}, C2={P2,P3}. If the question asks only assignments after one iteration, stop here. If asked to update centroids, calculate:</p>
+<div class="formula">\[\mu_1=\left(\frac{2+1}{2},\frac{3+4}{2}\right)=(1.5,3.5),\quad \mu_2=\left(\frac{5+8}{2},\frac{6+7}{2}\right)=(6.5,6.5)\]</div>
+<div class="result"><strong>After one full assignment iteration:</strong> C1={P1,P4}; C2={P2,P3}.</div>
+</div>
+
+
+
+
+<div class="deepwalk" id="detailed-2024-six-point-kmeans">
+<h3 class="subsection-title">Detailed PYQ: k-means on six samples — July 2024, Unit IV, Q7(a) (7 marks)</h3>
+<p><strong>Source data:</strong> S1(85,52), S2(70,36), S3(68,30), S4(79,38), S5(82,42), S6(88,47). The paper asks for two clusters but does not specify the initial centroids. Therefore the final answer is not unique.</p>
+<p><strong>Explicit assumption for this worked answer:</strong> initialise C1 at S1=(85,52) and C2 at S2=(70,36). Use Euclidean distance and the coordinate-wise arithmetic mean to update the centroids.</p>
+<h4>Iteration 1 — compute every distance</h4>
+<div class="table-wrap"><table><tr><th>Sample</th><th>Coordinates</th><th>To C1=(85,52)</th><th>To C2=(70,36)</th><th>Assignment</th></tr>
+<tr><td>S1</td><td>(85,52)</td><td>0</td><td>\(\sqrt{15^2+16^2}=21.932\)</td><td>C1</td></tr>
+<tr><td>S2</td><td>(70,36)</td><td>21.932</td><td>0</td><td>C2</td></tr>
+<tr><td>S3</td><td>(68,30)</td><td>\(\sqrt{17^2+22^2}=27.803\)</td><td>\(\sqrt{2^2+6^2}=6.325\)</td><td>C2</td></tr>
+<tr><td>S4</td><td>(79,38)</td><td>\(\sqrt{6^2+14^2}=15.232\)</td><td>\(\sqrt{9^2+2^2}=9.220\)</td><td>C2</td></tr>
+<tr><td>S5</td><td>(82,42)</td><td>\(\sqrt{3^2+10^2}=10.440\)</td><td>\(\sqrt{12^2+6^2}=13.416\)</td><td>C1</td></tr>
+<tr><td>S6</td><td>(88,47)</td><td>\(\sqrt{3^2+5^2}=5.831\)</td><td>\(\sqrt{18^2+11^2}=21.095\)</td><td>C1</td></tr></table></div>
+<p>Thus C1={S1,S5,S6} and C2={S2,S3,S4}.</p>
+<h4>Step 2 — update centroids</h4>
+<div class="formula">\[\mu_1=\left(\frac{85+82+88}{3},\frac{52+42+47}{3}\right)=(85,47)\]</div>
+<div class="formula">\[\mu_2=\left(\frac{70+68+79}{3},\frac{36+30+38}{3}\right)=(72.333,34.667)\]</div>
+<h4>Step 3 — reassign using the updated centroids</h4>
+<div class="table-wrap"><table><tr><th>Sample</th><th>To new C1=(85,47)</th><th>To new C2=(72.333,34.667)</th><th>Assignment</th></tr>
+<tr><td>S1</td><td>5.000</td><td>21.472</td><td>C1</td></tr><tr><td>S2</td><td>18.601</td><td>2.688</td><td>C2</td></tr>
+<tr><td>S3</td><td>24.042</td><td>6.369</td><td>C2</td></tr><tr><td>S4</td><td>10.817</td><td>7.453</td><td>C2</td></tr>
+<tr><td>S5</td><td>5.831</td><td>12.134</td><td>C1</td></tr><tr><td>S6</td><td>3.000</td><td>19.938</td><td>C1</td></tr></table></div>
+<p>No assignment changes. The updated centroids also remain unchanged, so this assumed initialisation has converged.</p>
+<div class="result"><strong>For the stated initial-centroid assumption:</strong> C1={S1,S5,S6}, centroid=(85,47); C2={S2,S3,S4}, centroid=(72.333,34.667).</div>
+<div class="warning">Because the paper omitted starting centroids, write the assumption at the top of an exam solution. A different valid initialisation can lead to another local clustering.</div>
+</div>
+
+
+
+<div class="deepwalk" id="detailed-makeup-manhattan-kmeans">
+<h3 class="subsection-title">Detailed PYQ: Manhattan k-means on height and weight — Make-up August 2024, Unit IV, Q8(a) (10 marks)</h3>
+<p><strong>Source data:</strong></p>
+<div class="table-wrap"><table><tr><th>Person</th><th>Height</th><th>Weight</th></tr>
+<tr><td>1</td><td>185</td><td>72</td></tr><tr><td>2</td><td>170</td><td>56</td></tr><tr><td>3</td><td>168</td><td>60</td></tr><tr><td>4</td><td>179</td><td>68</td></tr>
+<tr><td>5</td><td>182</td><td>72</td></tr><tr><td>6</td><td>188</td><td>77</td></tr><tr><td>7</td><td>180</td><td>71</td></tr><tr><td>8</td><td>180</td><td>70</td></tr>
+<tr><td>9</td><td>183</td><td>84</td></tr><tr><td>10</td><td>180</td><td>88</td></tr><tr><td>11</td><td>180</td><td>67</td></tr><tr><td>12</td><td>177</td><td>76</td></tr></table></div>
+<p>The paper says two clusters and Manhattan distance, but it does not give initial centroids. <strong>Assumption for this worked answer:</strong> choose person 1=(185,72) and person 2=(170,56) as initial centres. For the classroom k-means convention, update centres using coordinate means; because the metric is L1, note that coordinate medians would be the L1-optimal k-medians update.</p>
+<div class="formula">\[d_1((h,w),(h_c,w_c))=|h-h_c|+|w-w_c|\]</div>
+<h4>Iteration 1 — distance and assignment table</h4>
+<div class="table-wrap"><table><tr><th>Person</th><th>To C1=(185,72)</th><th>To C2=(170,56)</th><th>Assignment</th></tr>
+<tr><td>1 (185,72)</td><td>0</td><td>15+16=31</td><td>C1</td></tr>
+<tr><td>2 (170,56)</td><td>31</td><td>0</td><td>C2</td></tr>
+<tr><td>3 (168,60)</td><td>17+12=29</td><td>2+4=6</td><td>C2</td></tr>
+<tr><td>4 (179,68)</td><td>6+4=10</td><td>9+12=21</td><td>C1</td></tr>
+<tr><td>5 (182,72)</td><td>3+0=3</td><td>12+16=28</td><td>C1</td></tr>
+<tr><td>6 (188,77)</td><td>3+5=8</td><td>18+21=39</td><td>C1</td></tr>
+<tr><td>7 (180,71)</td><td>5+1=6</td><td>10+15=25</td><td>C1</td></tr>
+<tr><td>8 (180,70)</td><td>5+2=7</td><td>10+14=24</td><td>C1</td></tr>
+<tr><td>9 (183,84)</td><td>2+12=14</td><td>13+28=41</td><td>C1</td></tr>
+<tr><td>10 (180,88)</td><td>5+16=21</td><td>10+32=42</td><td>C1</td></tr>
+<tr><td>11 (180,67)</td><td>5+5=10</td><td>10+11=21</td><td>C1</td></tr>
+<tr><td>12 (177,76)</td><td>8+4=12</td><td>7+20=27</td><td>C1</td></tr></table></div>
+<p>Assignments: C1={1,4,5,6,7,8,9,10,11,12}; C2={2,3}.</p>
+<h4>Step 2 — update the coordinate means</h4>
+<div class="formula">\[\mu_1=\left(\frac{1814}{10},\frac{745}{10}\right)=(181.4,74.5)\]</div>
+<div class="formula">\[\mu_2=\left(\frac{170+168}{2},\frac{56+60}{2}\right)=(169,58)\]</div>
+<h4>Step 3 — second assignment pass</h4>
+<p>Using Manhattan distance to the new centres:</p>
+<div class="table-wrap"><table><tr><th>Person</th><th>To C1=(181.4,74.5)</th><th>To C2=(169,58)</th><th>Assignment</th></tr>
+<tr><td>1</td><td>6.1</td><td>30</td><td>C1</td></tr><tr><td>2</td><td>29.9</td><td>3</td><td>C2</td></tr>
+<tr><td>3</td><td>27.9</td><td>3</td><td>C2</td></tr><tr><td>4</td><td>8.9</td><td>20</td><td>C1</td></tr>
+<tr><td>5</td><td>3.1</td><td>27</td><td>C1</td></tr><tr><td>6</td><td>9.1</td><td>38</td><td>C1</td></tr>
+<tr><td>7</td><td>4.9</td><td>24</td><td>C1</td></tr><tr><td>8</td><td>5.9</td><td>23</td><td>C1</td></tr>
+<tr><td>9</td><td>11.1</td><td>40</td><td>C1</td></tr><tr><td>10</td><td>14.9</td><td>41</td><td>C1</td></tr>
+<tr><td>11</td><td>8.9</td><td>20</td><td>C1</td></tr><tr><td>12</td><td>5.9</td><td>26</td><td>C1</td></tr></table></div>
+<p>The assignments are unchanged; this assumed initialisation has converged.</p>
+<div class="result"><strong>Final result under the stated initialisation and mean-update convention:</strong> C1={1,4,5,6,7,8,9,10,11,12}, centre=(181.4,74.5); C2={2,3}, centre=(169,58).</div>
+<div class="warning">The initial centroids are not specified in the source question, so this is one reproducible worked answer, not a unique official partition. Also remember the distinction between k-means (mean update) and k-medians (median update) under Manhattan distance.</div>
+</div>
+
+</section>
+
+      <section class="note-section" id="elbow">
+<h2 class="section-title">4. Choosing the number of clusters</h2>
+<p>k-means requires k to be chosen. The <strong>Elbow method</strong> runs k-means for several k values and plots WCSS (within-cluster sum of squares) against k. WCSS decreases as k increases. Choose a k near the point where the improvement begins to flatten.</p>
+<div class="visual-figure"><div class="visual-frame"><svg viewBox="0 0 800 300" role="img" aria-label="Elbow method WCSS chart">
+<path d="M75 35 V245 H740" stroke="#482c2d" stroke-width="2" fill="none"/>
+<g class="vlabel"><text x="25" y="36">High</text><text x="30" y="245">Low</text><text x="380" y="284">Number of clusters k</text><text x="30" y="18">WCSS</text></g>
+<polyline points="110,55 220,125 330,174 440,196 550,207 660,214" fill="none" stroke="#702d3c" stroke-width="3"/>
+<g fill="#9a6a35"><circle cx="110" cy="55" r="6"/><circle cx="220" cy="125" r="6"/><circle cx="330" cy="174" r="6"/><circle cx="440" cy="196" r="6"/><circle cx="550" cy="207" r="6"/><circle cx="660" cy="214" r="6"/></g>
+<path d="M330 174 V245" stroke="#9a6a35" stroke-dasharray="6 5" stroke-width="2"/>
+<text x="330" y="160" class="vlabel" text-anchor="middle">Elbow ≈ k=3</text>
+<g class="vlabel"><text x="110" y="264">1</text><text x="220" y="264">2</text><text x="330" y="264">3</text><text x="440" y="264">4</text><text x="550" y="264">5</text><text x="660" y="264">6</text></g></svg></div><figcaption>Illustrative WCSS curve. The elbow is a visual trade-off rather than a guaranteed mathematically unique k.</figcaption></div>
+<ol><li>Choose a range of k values.</li><li>Run k-means for each k, ideally with multiple random initialisations.</li><li>Record the best WCSS for each k.</li><li>Plot WCSS vs k.</li><li>Choose the elbow where further clusters give diminishing returns.</li></ol>
+<h3 class="subsection-title">Other ways to choose k</h3>
+<p>Silhouette score measures cohesion and separation; gap statistic compares observed dispersion with a reference null distribution. Domain knowledge and cluster stability should also be considered.</p>
+</section>
+
+      <section class="note-section" id="hierarchical">
+<h2 class="section-title">5. Hierarchical clustering</h2>
+<p>Hierarchical clustering builds a hierarchy of nested clusters. The result is often shown as a <strong>dendrogram</strong>, a tree whose merge/split height represents dissimilarity.</p>
+<div class="grid2">
+<div><h3 class="subsection-title">AGNES (agglomerative)</h3><ol><li>Start with every point as its own cluster.</li><li>Find the two closest clusters.</li><li>Merge them.</li><li>Recompute inter-cluster distances.</li><li>Repeat until one cluster or the desired number remains.</li></ol></div>
+<div><h3 class="subsection-title">DIANA (divisive)</h3><ol><li>Start with all points in one cluster.</li><li>Choose the most heterogeneous cluster.</li><li>Move its most dissimilar object into a splinter group.</li><li>Move other objects when they are closer to the splinter group.</li><li>Recursively split until the desired hierarchy is reached.</li></ol></div></div>
+<div class="visual-figure" role="group" aria-label="AGNES agglomerative clustering sequence">
+<div class="visual-frame"><svg viewBox="0 0 820 210" role="img" aria-label="Agglomerative hierarchical clustering sequence">
+<defs><marker id="harr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="#986b60"/></marker></defs>
+<g fill="#eadbd1" stroke="#b88d78" stroke-width="1.4"><rect x="20" y="65" width="125" height="70" rx="9"/><rect x="190" y="65" width="125" height="70" rx="9"/><rect x="360" y="65" width="125" height="70" rx="9"/><rect x="530" y="65" width="125" height="70" rx="9"/></g>
+<g class="vdark"><text x="82" y="92">A B C D</text><text x="82" y="115">singletons</text><text x="252" y="92">Merge closest</text><text x="252" y="115">A + B</text><text x="422" y="92">Recompute</text><text x="422" y="115">linkage</text><text x="592" y="92">Merge again</text><text x="592" y="115">until done</text></g>
+<path d="M145 100 H185 M315 100 H355 M485 100 H525" class="vedge"/>
+<text x="725" y="93" class="vlabel" text-anchor="middle">Dendrogram</text><text x="725" y="115" class="vlabel" text-anchor="middle">records heights</text>
+<path d="M655 100 H675" class="vedge"/>
+<text x="410" y="180" class="vnote">AGNES starts with one cluster per point and repeatedly merges the closest pair.</text>
+</svg></div><p class="small">AGNES progresses from singleton clusters to larger groups; the merge heights form a dendrogram.</p></div>
+<h3 class="subsection-title">Linkage methods</h3>
+<div class="table-wrap"><table><tr><th>Linkage</th><th>Distance between clusters A and B</th><th>Behaviour</th></tr>
+<tr><td>Single</td><td>min d(a,b)</td><td>Can create long chains; sensitive to bridging points.</td></tr>
+<tr><td>Complete</td><td>max d(a,b)</td><td>Prefers compact clusters; can be sensitive to outliers.</td></tr>
+<tr><td>Average</td><td>Mean of all cross-cluster distances</td><td>Compromise between single and complete.</td></tr></table></div>
+
+<h3 class="subsection-title">PYQ · 2023, Make-up 2024, 2025 · AGNES on six points</h3>
+<p>A(1,1), B(1.5,1.5), C(5,5), D(3,4), E(4,4), F(3,3.5). Using Euclidean distance and <strong>single linkage</strong> (state this assumption because the question does not specify a linkage rule):</p>
+<div class="table-wrap"><table><tr><th>Merge</th><th>Distance</th><th>New cluster</th></tr><tr><td>D with F</td><td>0.500</td><td>{D,F}</td></tr><tr><td>A with B</td><td>0.707</td><td>{A,B}</td></tr><tr><td>E with {D,F}</td><td>1.000</td><td>{D,E,F}</td></tr><tr><td>C with {D,E,F}</td><td>1.414</td><td>{C,D,E,F}</td></tr><tr><td>{A,B} with {C,D,E,F}</td><td>2.500</td><td>All points</td></tr></table></div>
+
+<div class="visual-figure"><div class="visual-frame"><svg viewBox="0 0 820 300" role="img" aria-label="Single linkage dendrogram for points A to F">
+<g class="vedge"><path d="M90 230 V210 H160 V230 M280 230 V190 H350 V230 M350 190 V160 H455 V190 M520 230 V160 H455 V160 M160 210 V95 H455 V160 M630 230 V95 H455 V95"/></g>
+<g class="vlabel" text-anchor="middle"><text x="90" y="254">A</text><text x="160" y="254">B</text><text x="280" y="254">D</text><text x="350" y="254">F</text><text x="520" y="254">E</text><text x="630" y="254">C</text>
+<text x="195" y="197">0.707</text><text x="315" y="178">0.500</text><text x="408" y="147">1.000</text><text x="470" y="83">1.414</text><text x="305" y="72">2.500</text></g>
+<path d="M45 230 H765" stroke="#482c2d" stroke-width="1.5"/><text x="405" y="286" class="vnote">Conceptual dendrogram; merge heights are the linkage distances in the table.</text></svg></div><figcaption>Single-link merge order. A dendrogram should show the same order and heights.</figcaption></div>
+<h3 class="subsection-title">PYQ · July 2024 · Unit IV · Q7(c) · similarity matrix</h3>
+<p>For a similarity matrix, larger values mean more similar. Given P1–P5, the single-link similarity merge order is: P2–P5 at .98; add P3 at .85; add P4 at .76; add P1 at .55. For complete-link similarity: P2–P5 at .98; add P3 at .64; merge P1–P4 at .55; then merge the two larger clusters at minimum cross-similarity .10.</p>
+<div class="callout warn"><strong>Do not reverse the rule:</strong> For distance matrices, single link uses the minimum and complete link uses the maximum. For similarity matrices, single-link similarity uses the maximum and complete-link similarity uses the minimum.</div>
+<h3 class="subsection-title">PYQ · July/August 2025 · Unit IV · complete-link distance matrix</h3>
+
+<h3 class="subsection-title">PYQ · July/August 2025 · Unit IV · Q8(a) · 8 marks — single-link matrix</h3>
+<p>Distance matrix:</p>
+<div class="table-wrap"><table><tr><th></th><th>a</th><th>b</th><th>c</th><th>d</th><th>e</th></tr>
+<tr><td>a</td><td>0</td><td>9</td><td>3</td><td>6</td><td>11</td></tr>
+<tr><td>b</td><td>9</td><td>0</td><td>7</td><td>5</td><td>10</td></tr>
+<tr><td>c</td><td>3</td><td>7</td><td>0</td><td>9</td><td>2</td></tr>
+<tr><td>d</td><td>6</td><td>5</td><td>9</td><td>0</td><td>8</td></tr>
+<tr><td>e</td><td>11</td><td>10</td><td>2</td><td>8</td><td>0</td></tr></table></div>
+
+<div class="table-wrap"><table><tr><th>Merge step</th><th>Reason</th><th>Height</th></tr>
+<tr><td>c with e</td><td>Smallest distance = 2</td><td>2</td></tr>
+<tr><td>a joins {c,e}</td><td>min(d(a,c)=3,d(a,e)=11)=3</td><td>3</td></tr>
+<tr><td>b with d</td><td>Distance = 5</td><td>5</td></tr>
+<tr><td>{a,c,e} joins {b,d}</td><td>Minimum cross-distance = min(9,6,7,9,10,8)=6</td><td>6</td></tr></table></div>
+
+<div class="answer"><strong>Single-link dendrogram order:</strong> (c,e) at 2 → (a,c,e) at 3; (b,d) at 5; final merge at 6.</div>
+<h3 class="subsection-title">PYQ · Supplementary August 2025 · Unit IV · Q8(b) · DIANA matrix</h3>
+<p>For the supplied dissimilarity matrix on a,b,c,d,e, the average dissimilarities in the initial cluster are: a=7.25, b=7.75, c=5.25, d=7.00, e=7.75. There is a tie between b and e for the first splinter object; choose b and state the tie-break.</p>
+<p>Comparing each remaining object’s average distance to the splinter group with its average distance to the remaining group moves d into the splinter group first (d is 5 from b, while its average distance to a,c,e is 7.67). No further object moves in this first split. After moving d, recheck the remaining objects against the updated groups: for a, average to {b,d} is (9+6)/2=7.5 while average to {c,e} is (3+11)/2=7.0; for c, 8.0 versus 2.5; for e, 9.0 versus 6.5. None moves, so the split is stable.</p>
+<div class="answer"><strong>One valid first DIANA split under this tie-break:</strong> {b,d} and {a,c,e}. The next steps recursively split the cluster with the largest dissimilarity. A different choice of tied initial splinter (e) can produce a different but valid hierarchy.</div>
+
+<p>For P1…P5 with distances: P1–P2=.15, P1–P3=.20, P1–P4=.14, P1–P5=.25; P2–P3=.15, P2–P4=.28, P2–P5=.11; P3–P4=.29, P3–P5=.22; P4–P5=.39:</p>
+<div class="table-wrap"><table><tr><th>Merge</th><th>Complete-link distance</th></tr><tr><td>P2 with P5</td><td>0.11</td></tr><tr><td>P1 with P4</td><td>0.14</td></tr><tr><td>P3 joins {P2,P5}</td><td>max(.15,.22)=0.22</td></tr><tr><td>{P1,P4} joins {P2,P3,P5}</td><td>max cross-distance=.39</td></tr></table></div>
+
+<h3 class="subsection-title">PYQ · July 2026 · Unit IV · single link on A, B, C</h3>
+<p>Distances AB=.15, BC=.20, AC=.25. First merge A and B at .15. Distance from {A,B} to C under single link is min(.25,.20)=.20. Final merge occurs at .20.</p>
+
+<div class="deepwalk" id="detailed-hierarchical">
+<h3 class="subsection-title">Detailed AGNES: six-point Euclidean example — 2023 Unit IV, Q8(a); 2024 / Make-up 2024 / 2025 Unit IV</h3>
+<p>Points: A(1,1), B(1.5,1.5), C(5,5), D(3,4), E(4,4), F(3,3.5). Use Euclidean distance and single linkage for this worked hierarchy.</p>
+<h4>Step 1 — Calculate the pairwise distance matrix</h4>
+<div class="table-wrap"><table><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th></tr>
+<tr><th>A</th><td>0</td><td>0.707</td><td>5.657</td><td>3.606</td><td>4.243</td><td>3.202</td></tr>
+<tr><th>B</th><td>0.707</td><td>0</td><td>4.950</td><td>2.915</td><td>3.536</td><td>2.500</td></tr>
+<tr><th>C</th><td>5.657</td><td>4.950</td><td>0</td><td>2.236</td><td>1.414</td><td>2.500</td></tr>
+<tr><th>D</th><td>3.606</td><td>2.915</td><td>2.236</td><td>0</td><td>1.000</td><td>0.500</td></tr>
+<tr><th>E</th><td>4.243</td><td>3.536</td><td>1.414</td><td>1.000</td><td>0</td><td>1.118</td></tr>
+<tr><th>F</th><td>3.202</td><td>2.500</td><td>2.500</td><td>0.500</td><td>1.118</td><td>0</td></tr></table></div>
+<h4>Step 2 — Merge the closest pair at each level</h4>
+<div class="table-wrap"><table><tr><th>Step</th><th>Merge</th><th>Single-link calculation</th><th>Height</th></tr>
+<tr><td>1</td><td>D with F</td><td>Direct distance D–F</td><td>0.500</td></tr>
+<tr><td>2</td><td>A with B</td><td>Direct distance A–B</td><td>0.707</td></tr>
+<tr><td>3</td><td>E joins {D,F}</td><td>min(d(E,D),d(E,F))=min(1.000,1.118)</td><td>1.000</td></tr>
+<tr><td>4</td><td>C joins {D,E,F}</td><td>min(2.236,1.414,2.500)</td><td>1.414</td></tr>
+<tr><td>5</td><td>{A,B} joins {C,D,E,F}</td><td>minimum cross-distance = d(B,F)=2.500</td><td>2.500</td></tr></table></div>
+<p>Thus the dendrogram's merge order is \(D,F\) → \(A,B\) → \(E\) joins \(DF\) → \(C\) joins \(DEF\) → \(AB\) joins \(CDEF\). In the X-Y plane, the first compact group is {D,E,F}, then C joins it; A and B form a separate pair until the final merge.</p>
+
+<h3 class="subsection-title">Detailed single-link and complete-link on the 2024 similarity matrix — Unit IV, Q7(c) (7 marks)</h3>
+<p>The entries are <strong>similarities</strong>, so larger values mean closer objects. This is the reverse of a distance matrix.</p>
+<h4>Single-link similarity</h4>
+<ol><li>Largest entry is S(P2,P5)=0.98 → merge P2 and P5.</li><li>Similarity of {P2,P5} to P3 is max(0.64,0.85)=0.85 → add P3.</li><li>Similarity of {P2,P3,P5} to P4 is max(0.47,0.44,0.76)=0.76 → add P4.</li><li>Similarity of {P2,P3,P4,P5} to P1 is max(0.10,0.41,0.55,0.35)=0.55 → add P1.</li></ol>
+<div class="result">Single-link merge order: (P2,P5) at .98; +P3 at .85; +P4 at .76; +P1 at .55.</div>
+<h4>Complete-link similarity</h4>
+<ol><li>Merge P2 and P5 at .98.</li><li>Similarity of {P2,P5} to P3 is min(.64,.85)=.64; this is larger than P1-P4=.55, so add P3.</li><li>Merge P1 and P4 at .55.</li><li>Final similarity between {P2,P3,P5} and {P1,P4} is the minimum cross-similarity: min(.10,.47,.41,.44,.35,.76)=.10.</li></ol>
+<div class="result">Complete-link merge order: (P2,P5) at .98; +P3 at .64; (P1,P4) at .55; final merge at .10.</div>
+<div class="warning">For a similarity matrix, single-link uses the maximum pairwise similarity and complete-link uses the minimum pairwise similarity. Do not apply the distance-matrix min/max rules directly.</div>
+
+<h3 class="subsection-title">Detailed complete-link distance matrix — July/August 2025, Unit IV, Q7(c) / Q5? (8 marks)</h3>
+<p>Given P1…P5 distances: \(d_{12}=.15,d_{13}=.20,d_{14}=.14,d_{15}=.25,d_{23}=.15,d_{24}=.28,d_{25}=.11,d_{34}=.29,d_{35}=.22,d_{45}=.39\).</p>
+<ol><li>Smallest value is P2–P5=.11. Merge {P2,P5}.</li><li>Next smallest remaining singleton distance is P1–P4=.14. Merge {P1,P4}.</li><li>Complete-link distance from {P2,P5} to P3 is max(.15,.22)=.22. Add P3.</li><li>Final complete-link distance between {P1,P4} and {P2,P3,P5} is max(.15,.20,.25,.28,.29,.39)=.39.</li></ol>
+<div class="result">Merge heights: 0.11, 0.14, 0.22, 0.39.</div>
+
+<h3 class="subsection-title">Detailed single-link distance matrix — July/August 2025, Unit IV, Q8(a); Make-up August 2024, Unit IV, Q8(b) (8 marks)</h3>
+<p>Distance matrix on a,b,c,d,e:</p>
+<div class="table-wrap"><table><tr><th></th><th>a</th><th>b</th><th>c</th><th>d</th><th>e</th></tr>
+<tr><th>a</th><td>0</td><td>9</td><td>3</td><td>6</td><td>11</td></tr><tr><th>b</th><td>9</td><td>0</td><td>7</td><td>5</td><td>10</td></tr>
+<tr><th>c</th><td>3</td><td>7</td><td>0</td><td>9</td><td>2</td></tr><tr><th>d</th><td>6</td><td>5</td><td>9</td><td>0</td><td>8</td></tr>
+<tr><th>e</th><td>11</td><td>10</td><td>2</td><td>8</td><td>0</td></tr></table></div>
+<ol><li>Minimum distance is c-e=2 → merge {c,e}.</li><li>Distance from a to {c,e} is min(3,11)=3 → merge a, yielding {a,c,e}.</li><li>Next minimum is b-d=5 → merge {b,d}.</li><li>Distance between {a,c,e} and {b,d} is the minimum of cross pairs: min(9,6,7,9,10,8)=6 → final merge.</li></ol>
+<div class="result">Single-link hierarchy: (c,e) at 2; {a,c,e} at 3; (b,d) at 5; all points at 6.</div>
+
+<h3 class="subsection-title">Illustrative DIANA first split — July 2026, Unit IV, Q8(a) (the paper requests DIANA with an example; this matrix is an additional worked illustration)</h3>
+<p>For the same a-e dissimilarity matrix, compute each object's average dissimilarity to all other four objects:</p>
+<div class="table-wrap"><table><tr><th>Object</th><th>Sum of distances</th><th>Average</th></tr>
+<tr><td>a</td><td>9+3+6+11=29</td><td>7.25</td></tr><tr><td>b</td><td>9+7+5+10=31</td><td>7.75</td></tr>
+<tr><td>c</td><td>3+7+9+2=21</td><td>5.25</td></tr><tr><td>d</td><td>6+5+9+8=28</td><td>7.00</td></tr>
+<tr><td>e</td><td>11+10+2+8=31</td><td>7.75</td></tr></table></div>
+<p>b and e tie as the most dissimilar objects. Choose b as the first splinter object and state this tie-break.</p>
+<p>Compare each remaining object’s distance to splinter {b} with its average distance to the remaining group:</p>
+<ul><li>a: to b=9; average to {a,c,d,e} excluding itself = (3+6+11)/3=6.667 → keep with remainder.</li>
+<li>c: to b=7; average to {a,c,d,e} excluding itself = (3+9+2)/3=4.667 → keep.</li>
+<li>d: to b=5; average to {a,c,d,e} excluding itself = (6+9+8)/3=7.667 → move to splinter.</li>
+<li>e: to b=10; average to {a,c,d,e} excluding itself = (11+2+8)/3=7.000 → keep.</li></ul>
+<div class="result">First DIANA split with this tie-break is {b,d} and {a,c,e}. Subsequent splits are applied recursively to the most heterogeneous cluster. Because the first maximum has a tie (b and e), another tie-break can produce a different valid hierarchy.</div>
+
+<h3 class="subsection-title">Detailed single-linkage solution — July 2026, Unit IV, Q8(b) (7 marks)</h3>
+<p>Distances: AB=.15, AC=.25, BC=.20. The smallest distance is AB=.15, so merge A and B first. Single-link distance from cluster {A,B} to C is:</p>
+<div class="formula">\[d(\{A,B\},C)=\min(d(A,C),d(B,C))=\min(0.25,0.20)=0.20\]</div>
+<div class="result">Dendrogram: A and B merge at 0.15; C joins {A,B} at 0.20.</div>
+</div>
+
+
+
+
+<div class="deepwalk" id="detailed-link-vs-kmeans">
+<h3 class="subsection-title">PYQ: Average-link clustering versus k-means — July 2024 Q8(c), July/August 2025 Q8(c) (6 marks)</h3>
+<div class="table-wrap"><table><tr><th>Aspect</th><th>Average-link hierarchical clustering</th><th>k-means</th></tr>
+<tr><td>Approach</td><td>Bottom-up hierarchy: merge the two closest clusters.</td><td>Partitioning: assign points to the nearest centroid.</td></tr>
+<tr><td>Input choice</td><td>No k required at the beginning; choose a cut level later.</td><td>k must be specified before the algorithm runs.</td></tr>
+<tr><td>Distance between clusters</td><td>Average of all pairwise distances between points in the two clusters.</td><td>Distance from each point to cluster centroid during assignment.</td></tr>
+<tr><td>Output</td><td>Dendrogram and nested clusters.</td><td>One flat partition into k clusters.</td></tr>
+<tr><td>Update</td><td>Clusters are merged; merge decisions are generally irreversible.</td><td>Centroids are recomputed and assignments can change before convergence.</td></tr>
+<tr><td>Data types / shape</td><td>Can use a precomputed distance matrix and many dissimilarity choices.</td><td>Uses numeric feature vectors and centroid means; sensitive to scale and outliers.</td></tr>
+<tr><td>Cost</td><td>Typically more expensive for large datasets and dense distance matrices.</td><td>Usually faster and scalable for large numeric datasets.</td></tr></table></div>
+<p><strong>Average-link formula:</strong></p>
+<div class="formula">\[D_{avg}(A,B)=\frac{1}{|A||B|}\sum_{x\in A}\sum_{y\in B}d(x,y)\]</div>
+<p><strong>k-means objective:</strong></p>
+<div class="formula">\[WCSS=\sum_{j=1}^{k}\sum_{x\in C_j}\|x-\mu_j\|^2\]</div>
+<div class="result"><strong>Summary:</strong> Average-link creates a hierarchy by merging clusters based on average pairwise distance. k-means repeatedly assigns points to k centroids and minimises within-cluster squared error.</div>
+</div>
+
+</section>
+
+      <section class="note-section" id="density">
+<h2 class="section-title">6. Density-based clustering: DBSCAN</h2>
+<p>DBSCAN groups points in dense regions and labels isolated points as noise. It uses two parameters:</p>
+<ul><li><strong>ε (epsilon):</strong> neighbourhood radius.</li><li><strong>MinPts:</strong> minimum number of points in an ε-neighbourhood for the point to be considered core (conventions differ on whether the point itself is counted; state the convention).</li></ul>
+<div class="table-wrap"><table><tr><th>Point type</th><th>Definition</th></tr><tr><td>Core</td><td>Has at least MinPts points in its ε-neighbourhood.</td></tr><tr><td>Border</td><td>Has fewer than MinPts neighbours but lies within ε of a core point.</td></tr><tr><td>Noise</td><td>Neither core nor border; not density-reachable from a core point.</td></tr></table></div>
+
+<div class="visual-figure"><div class="visual-frame"><svg viewBox="0 0 820 270" role="img" aria-label="DBSCAN core border and noise points">
+<circle cx="200" cy="130" r="95" fill="#e8eee6" stroke="#55715e" stroke-dasharray="6 5" stroke-width="2"/>
+<g fill="#55715e"><circle cx="155" cy="110" r="9"/><circle cx="195" cy="85" r="9"/><circle cx="230" cy="130" r="9"/><circle cx="185" cy="160" r="9"/><circle cx="245" cy="185" r="9"/></g>
+<circle cx="265" cy="70" r="8" fill="#9a6a35"/><circle cx="115" cy="185" r="8" fill="#9a6a35"/>
+<g fill="#9a3d3b"><circle cx="550" cy="130" r="8"/><circle cx="650" cy="210" r="8"/></g>
+<g class="vlabel"><text x="170" y="30">ε-neighbourhood</text><text x="290" y="140">Core</text><text x="270" y="66">Border</text><text x="575" y="110">Noise</text></g>
+<path d="M400 130 H470" stroke="#986b60" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="610" y="250" class="vnote">Illustrative categories; actual status depends on ε and MinPts.</text></svg></div><figcaption>DBSCAN expands clusters from core points; border points attach to a nearby dense region; isolated points remain noise.</figcaption></div>
+<div class="visual-figure" role="group" aria-label="DBSCAN clustering flowchart">
+<div class="visual-frame"><svg viewBox="0 0 850 205" role="img" aria-label="DBSCAN point expansion flowchart">
+<defs><marker id="dbarr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="#986b60"/></marker></defs>
+<g fill="#702d3c" stroke="#4b2028" stroke-width="1.3"><rect x="15" y="55" width="150" height="72" rx="9"/><polygon points="245,45 315,91 245,137 175,91"/><rect x="365" y="20" width="170" height="62" rx="9"/><rect x="365" y="120" width="170" height="62" rx="9"/><rect x="625" y="55" width="200" height="72" rx="9"/></g>
+<g class="vtext" font-size="14"><text x="90" y="82">Pick</text><text x="90" y="103">unvisited point</text><text x="245" y="91">Core?</text><text x="450" y="47">Expand</text><text x="450" y="65">cluster</text><text x="450" y="147">Mark noise</text><text x="450" y="165">temporarily</text><text x="725" y="82">Continue until</text><text x="725" y="103">all points visited</text></g>
+<g class="vedge"><path d="M165 91 H175 M315 75 L360 51 M315 108 L360 151 M535 51 L620 80 M535 151 L620 105"/></g>
+<g class="vlabel"><text x="335" y="39">Yes</text><text x="335" y="145">No</text></g>
+</svg></div><p class="small">DBSCAN checks each point's epsilon neighbourhood; core points seed clusters and sparse points may be noise.</p></div>
+<h3 class="subsection-title">DBSCAN algorithm</h3>
+<ol><li>Visit an unprocessed point and find its ε-neighbours.</li><li>If it has fewer than MinPts, mark it temporarily as noise.</li><li>If it is a core point, start a cluster and recursively add density-reachable neighbours.</li><li>Continue until all points have been visited.</li></ol>
+<p>DBSCAN can find non-spherical clusters and detect noise, unlike k-means. It can struggle when cluster densities differ greatly or feature scaling is poor.</p>
+</section>
+
+      <section class="note-section" id="em">
+<h2 class="section-title">7. Expectation-Maximization (EM)</h2>
+<p>EM estimates parameters when data include hidden/latent assignments, as in a Gaussian Mixture Model (GMM). Each point has a probability of belonging to each component.</p>
+<div class="visual-figure"><div class="visual-frame"><svg viewBox="0 0 800 190" role="img" aria-label="EM algorithm expectation maximization cycle">
+<defs><marker id="emarr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="#986b60"/></marker></defs>
+<rect x="70" y="48" width="220" height="85" rx="12" fill="#702d3c"/><rect x="510" y="48" width="220" height="85" rx="12" fill="#702d3c"/>
+<g class="vtext"><text x="180" y="78">E-step</text><text x="180" y="105">estimate responsibilities</text><text x="620" y="78">M-step</text><text x="620" y="105">update parameters</text></g>
+<g class="vedge"><path d="M290 90 H505"/><path d="M510 150 C510 178 290 178 290 150"/></g>
+<text x="400" y="78" class="vlabel" text-anchor="middle">posterior weights</text><text x="400" y="183" class="vnote">Repeat until likelihood / parameter changes converge.</text></svg></div><figcaption>EM alternates between estimating hidden memberships and updating model parameters.</figcaption></div>
+<p>For mixture component k, responsibilities are:</p>
+<div class="formula math-equation"><div class="math-render">\[r_{ik}=\frac{\pi_k\,\mathcal{N}(\mathbf{x}_i\mid\boldsymbol{\mu}_k,\Sigma_k)}{\sum_{j=1}^{K}\pi_j\,\mathcal{N}(\mathbf{x}_i\mid\boldsymbol{\mu}_j,\Sigma_j)}\]</div></div>
+<p><strong>E-step:</strong> compute rᵢₖ. <strong>M-step:</strong> update mixture weights πₖ, means μₖ and covariances Σₖ using the responsibilities. Repeat until convergence.</p>
+
+<div class="deepwalk" id="detailed-manhattan-dbscan-em">
+<h3 class="subsection-title">Detailed Manhattan k-means assignment — 2023 Unit IV, Q8(b) (10 marks)</h3>
+<p>Initial centroids are OB2=(1,2,2) and OB6=(2,4,2). Use Manhattan distance \(d_1(x,c)=|x_1-c_1|+|x_2-c_2|+|x_3-c_3|\).</p>
+<div class="table-wrap"><table><tr><th>Object</th><th>Coordinates</th><th>To OB2 (1,2,2)</th><th>To OB6 (2,4,2)</th><th>Assignment</th></tr>
+<tr><td>OB1</td><td>(1,4,1)</td><td>0+2+1=3</td><td>1+0+1=2</td><td>C2</td></tr>
+<tr><td>OB2</td><td>(1,2,2)</td><td>0</td><td>1+2+0=3</td><td>C1</td></tr>
+<tr><td>OB3</td><td>(1,4,2)</td><td>0+2+0=2</td><td>1+0+0=1</td><td>C2</td></tr>
+<tr><td>OB4</td><td>(2,1,2)</td><td>1+1+0=2</td><td>0+3+0=3</td><td>C1</td></tr>
+<tr><td>OB5</td><td>(1,1,1)</td><td>0+1+1=2</td><td>1+3+1=5</td><td>C1</td></tr>
+<tr><td>OB6</td><td>(2,4,2)</td><td>1+2+0=3</td><td>0</td><td>C2</td></tr>
+<tr><td>OB7</td><td>(1,1,2)</td><td>0+1+0=1</td><td>1+3+0=4</td><td>C1</td></tr>
+<tr><td>OB8</td><td>(2,1,1)</td><td>1+1+1=3</td><td>0+3+1=4</td><td>C1</td></tr></table></div>
+<p>First assignment: C1={OB2,OB4,OB5,OB7,OB8}; C2={OB1,OB3,OB6}. If using the arithmetic-mean update specified by a course’s k-means convention, the new centroids are (1.4,1.2,1.6) and (1.333,4,1.667). Reassignment with the same L1 distance leaves the same two clusters.</p>
+<div class="warning">Strictly, arithmetic means minimise squared Euclidean distances, while coordinate-wise medians minimise L1 distances. If the question explicitly specifies Manhattan distance, follow the convention taught in class and state whether the update is the mean (k-means variant) or median (k-medians).</div>
+
+<h3 class="subsection-title">Worked DBSCAN example (illustrative)</h3>
+<p>Let \(\varepsilon=1.1\) and MinPts=3, counting the point itself. Points are A(0,0), B(0,1), C(1,0), D(1,1), E(4,4), F(4,5), G(5,4), H(8,8).</p>
+<div class="table-wrap"><table><tr><th>Point</th><th>ε-neighbours (including itself)</th><th>Count</th><th>Type / outcome</th></tr>
+<tr><td>A</td><td>A,B,C</td><td>3</td><td>Core; starts cluster 1</td></tr><tr><td>B</td><td>A,B,D</td><td>3</td><td>Core; cluster 1</td></tr>
+<tr><td>C</td><td>A,C,D</td><td>3</td><td>Core; cluster 1</td></tr><tr><td>D</td><td>B,C,D</td><td>3</td><td>Core; cluster 1</td></tr>
+<tr><td>E</td><td>E,F,G</td><td>3</td><td>Core; starts cluster 2</td></tr><tr><td>F</td><td>E,F</td><td>2</td><td>Border; attached to cluster 2</td></tr>
+<tr><td>G</td><td>E,G</td><td>2</td><td>Border; attached to cluster 2</td></tr><tr><td>H</td><td>H</td><td>1</td><td>Noise</td></tr></table></div>
+<div class="result">Clusters: {A,B,C,D} and {E,F,G}. H is noise.</div>
+
+<h3 class="subsection-title">Worked EM responsibility example (illustrative one-dimensional GMM)</h3>
+<p>Assume two Gaussian components with equal mixing weights \(\pi_1=\pi_2=0.5\), means \(\mu_1=0,\mu_2=5\), and variance 1 for both. Consider points x=1 and x=4. The E-step computes each point’s probability of belonging to each component:</p>
+<div class="formula">\[r_{ik}=\frac{\pi_k\,\mathcal N(x_i\mid\mu_k,1)}{\sum_j\pi_j\,\mathcal N(x_i\mid\mu_j,1)}\]</div>
+<p>For x=1, the common Gaussian normalising factor cancels. The relative exponential terms are \(e^{-1/2}\) and \(e^{-8}\):</p>
+<div class="formula">\[r_{1,1}=\frac{e^{-0.5}}{e^{-0.5}+e^{-8}}\approx0.99945,\quad r_{1,2}\approx0.00055\]</div>
+<p>For x=4, the distances to means 0 and 5 are 4 and 1:</p>
+<div class="formula">\[r_{2,1}=\frac{e^{-8}}{e^{-8}+e^{-0.5}}\approx0.00055,\quad r_{2,2}\approx0.99945\]</div>
+<p><strong>M-step:</strong> update effective counts \(N_k=\sum_i r_{ik}\), means \(\mu_k=\sum_i r_{ik}x_i/N_k\), and weights \(\pi_k=N_k/n\). With these near-one-hot responsibilities, the new means are approximately 1.0017 and 3.9983. Repeat E and M until the log-likelihood changes very little.</p>
+</div>
+
+</section>
+
+      <section class="note-section" id="revision">
+<h2 class="section-title">8. Unit IV exam map and checklist</h2>
+<div class="table-wrap"><table><tr><th>Paper</th><th>Unit IV / CO4 topics</th></tr>
+<tr><td>2023</td><td>k-means with Euclidean and Manhattan distance; PCA pattern example; AGNES and dendrogram.</td></tr>
+<tr><td>July 2024</td><td>k-means; AGNES vs DIANA; single/complete link from similarity matrix; Elbow; average-link vs k-means.</td></tr>
+<tr><td>Make-up Aug 2024</td><td>k-means algorithm and distance measures; AGNES; single/complete link.</td></tr>
+<tr><td>July/Aug 2025</td><td>k-means with two iterations; AGNES/DIANA; single/complete link; DBSCAN; average-link comparison.</td></tr>
+<tr><td>Supplementary Sep 2025</td><td>k-means; AGNES; DIANA distance matrix.</td></tr>
+<tr><td>July 2026</td><td>k-means one iteration; DBSCAN core/border/noise; Elbow; DIANA; single-link; EM.</td></tr></table></div>
+
+<h3 class="subsection-title">Extra practice</h3>
+<ol><li>Run k-means with k=2 on four points and show all distances.</li><li>Explain why k-means can converge to a local optimum.</li><li>For a distance matrix, explain how single and complete link differ.</li><li>Draw a dendrogram and list the merge sequence.</li><li>For DBSCAN, classify points after the ε and MinPts values are given.</li><li>Explain the E-step and M-step in one Gaussian mixture example.</li></ol>
+<div class="callout good"><strong>Numerical answer pattern:</strong> write the distance formula → show the full distance table → assign every point → recompute centroids/merge cluster pairs → repeat to the requested iteration or until convergence → state the final clusters.</div>
+</section>
+
+      <!-- Unit Navigation Footer -->
+      <footer class="unit-nav-footer">
+        <a href="../unit3/unit-3-notes.html" class="nav-arrow-btn">
+          <span class="nav-arrow-sub">&larr; Previous</span>
+          <span class="nav-arrow-title">Unit 3 Notes</span>
+        </a>
+        <a href="../../../index.html#subject/ml" class="nav-arrow-btn nav-back-center" style="text-align: center;">
+          <span class="nav-arrow-sub">Course Portal</span>
+          <span class="nav-arrow-title">IS51 Overview</span>
+        </a>
+        <a href="../unit5/unit-5-notes.html" class="nav-arrow-btn" style="text-align: right;">
+          <span class="nav-arrow-sub">Next &rarr;</span>
+          <span class="nav-arrow-title">Unit 5 Notes</span>
+        </a>
+      </footer>
+
+      <!-- Prescribed Syllabus Disclaimer -->
+      <p class="reference-disclaimer">
+        24IS51 · Machine Learning · Unit IV · Complete illustrated study edition with worked PYQ solutions. Verify conventions against S. Sridhar &amp; M. Vijayalakshmi and your faculty notes before the exam.
+      </p>
+    </main>
+  </div>
+
+  <!-- Shared Scripts: KaTeX Auto-Render & Notes Client Engine -->
+  <script src="../../../assets/katex/katex.min.js"></script>
+  <script src="../../../assets/katex/contrib/auto-render.min.js"></script>
+  <script src="../../../js/notes.js"></script>
+</body>
+</html>

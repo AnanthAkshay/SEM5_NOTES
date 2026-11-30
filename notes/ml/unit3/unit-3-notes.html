@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Unit 3: Regression Analysis & Regularization | ML Notes | SEM 5 ISE</title>
-  <meta name="description" content="Exam-focused interactive study notes for Machine Learning (24IS51) Unit 3 (CIE-1 Scope): Simple Linear Regression, OLS Normal Equations, Multiple Regression, Polynomial Regression, Ridge & Lasso Regularization, and Logistic Regression.">
+  <title>Unit 3: Similarity, Regression, Trees, Bayes & SVM | ML Notes | SEM 5 ISE</title>
+  <meta name="description" content="Complete illustrated exam study notes for Machine Learning (24IS51) Unit 3: similarity-based learning & KNN, weighted KNN & LWR, linear/multiple regression & evaluation metrics, decision trees & ID3, Bayesian learning & Naive Bayes, SVM, and solved 2023-2026 PYQs.">
 
   <!-- Prevent Theme Flash -->
   <script>
@@ -39,7 +39,7 @@
       <div class="topbar-left">
         <a href="../../../index.html#subject/ml" class="back-btn" title="Return to Machine Learning Page">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
-          <span>24IS51 Overview</span>
+          <span>IS51 Overview</span>
         </a>
         <nav class="breadcrumb-trail" aria-label="Breadcrumbs">
           <span class="breadcrumb-sep">/</span>
@@ -47,7 +47,7 @@
           <span class="breadcrumb-sep">/</span>
           <a href="../../../index.html#subject/ml">Machine Learning</a>
           <span class="breadcrumb-sep">/</span>
-          <span class="breadcrumb-current">Unit 3 (Regression)</span>
+          <span class="breadcrumb-current">Unit 3</span>
         </nav>
       </div>
 
@@ -69,7 +69,7 @@
     </div>
   </header>
 
-  <!-- Mobile 'On this page' Trigger Pill -->
+  <!-- Mobile 'On this page' Trigger Pill (under 1024px only) -->
   <div class="mobile-toc-bar">
     <button id="mobile-toc-btn" class="mobile-toc-pill" aria-expanded="false" aria-controls="notes-sidebar">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
@@ -78,872 +78,560 @@
     </button>
   </div>
 
+  <!-- Page Layout Container (max-width 1200px, 2 columns on desktop) -->
   <div class="notes-container">
+    <!-- Desktop Sticky Sidebar / Mobile Sheet Modal -->
     <aside class="notes-sidebar" id="notes-sidebar" aria-label="Table of Contents">
       <div class="sidebar-header">
-        <span class="sidebar-label">Unit 3 (Regression)</span>
+        <span class="sidebar-label">Unit 3 contents</span>
         <button id="close-toc-btn" class="close-toc-btn" aria-label="Close Table of Contents">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
         </button>
       </div>
       <nav class="toc-nav" id="toc-nav">
         <ol class="toc-list">
-          <li class="toc-item"><a href="#sec-intro-regression" class="toc-link">§ 1. Intro to Regression &amp; Metrics</a></li>
-          <li class="toc-item"><a href="#sec-linear-regression" class="toc-link">§ 2. Simple Linear Regression (OLS)</a></li>
-          <li class="toc-item"><a href="#sec-multiple-regression" class="toc-link">§ 3. Multiple Linear Regression</a></li>
-          <li class="toc-item"><a href="#sec-polynomial-regression" class="toc-link">§ 4. Polynomial Regression</a></li>
-          <li class="toc-item"><a href="#sec-regularization" class="toc-link">§ 5. Regularization: Ridge &amp; Lasso</a></li>
-          <li class="toc-item"><a href="#sec-gradient-descent" class="toc-link">§ 6. Gradient Descent Optimization</a></li>
-          <li class="toc-item"><a href="#sec-logistic-regression" class="toc-link">§ 7. Logistic Regression</a></li>
-          <li class="toc-item"><a href="#sec-revision-sheet" class="toc-link">Revision Sheet</a></li>
-          <li class="toc-item"><a href="#sec-important-questions" class="toc-link">Important Exam Questions</a></li>
-          <li class="toc-item"><a href="#sec-questions-asked-before" class="toc-link">Questions Asked Before</a></li>
-          <li class="toc-item"><a href="#sec-practice-problems" class="toc-link">Practice Problems</a></li>
+          <li class="toc-item"><a href="#study-guide" class="toc-link">How to use this guide</a></li>
+          <li class="toc-item"><a href="#overview" class="toc-link">1. Unit III overview</a></li>
+          <li class="toc-item"><a href="#knn" class="toc-link">2. Similarity-based learning and KNN</a></li>
+          <li class="toc-item"><a href="#weighted" class="toc-link">3. Weighted KNN, centroid and LWR</a></li>
+          <li class="toc-item"><a href="#regression" class="toc-link">4. Regression analysis and least squares</a></li>
+          <li class="toc-item"><a href="#metrics" class="toc-link">5. Regression evaluation metrics</a></li>
+          <li class="toc-item"><a href="#trees" class="toc-link">6. Decision-tree learning: concepts and splitting measures</a></li>
+          <li class="toc-item"><a href="#id3" class="toc-link">7. ID3: solved entropy and information gain</a></li>
+          <li class="toc-item"><a href="#bayes" class="toc-link">8. Bayesian learning and Naïve Bayes</a></li>
+          <li class="toc-item"><a href="#svm" class="toc-link">9. Support Vector Machines</a></li>
+          <li class="toc-item"><a href="#revision" class="toc-link">10. Unit III PYQ map and final checklist</a></li>
         </ol>
       </nav>
     </aside>
     <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
 
+    <!-- Main Content Column (max-width 760px, 72ch line length) -->
     <main class="notes-main" id="main-content">
-      <!-- CIE-1 Scope Notice Banner -->
-      <div class="cie1-scope-banner" style="background: linear-gradient(135deg, rgba(239,68,68,0.12), rgba(249,115,22,0.09)); border: 1.5px solid rgba(239,68,68,0.35); border-radius: 12px; padding: 14px 18px; margin-bottom: 24px;">
-        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 6px; flex-wrap: wrap;">
-          <span style="background: #ef4444; color: #fff; font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 6px; letter-spacing: 0.05em; text-transform: uppercase;">CIE-1 Scope</span>
-          <strong style="color: var(--text-primary); font-size: 14px;">Machine Learning (24IS51) · Unit 3: Regression Portion ONLY</strong>
-          <span style="margin-left: auto; font-size: 12px; color: var(--text-muted); font-weight: 600;">Exam: Thu 15-10-2026, 09:30–10:30</span>
-        </div>
-        <p style="margin: 0; font-size: 12.5px; color: var(--text-secondary); line-height: 1.5;">
-          <strong>In-Scope Portions:</strong> Introduction to Regression, Simple Linear Regression &amp; OLS Normal Equations, Multiple Linear Regression, Polynomial Regression, Ridge (L2) &amp; Lasso (L1) Regularization, Gradient Descent Optimization, Evaluation Metrics (MSE, RMSE, MAE, R², Adjusted R²), and Logistic Regression.<br/>
-          <strong>Out of CIE-1 Scope (Held for CIE-2/SEE):</strong> Nearest-Neighbor Learning / K-NN, Weighted K-NN, Nearest Centroid, Locally Weighted Regression (LWR), and Decision Tree Learning (ID3, C4.5, CART, Entropy).
-          <span style="display: block; margin-top: 6px; font-weight: 600; color: var(--accent);"><a href="../pyq/pyq-answers.html" style="color: inherit; text-decoration: underline;">→ Access Fully Solved Machine Learning PYQs (Ramaiah CIE-1, CIE-2 &amp; SEE 2023–2026)</a></span>
-        </p>
-      </div>
-
       <!-- Unit Header Hero Card -->
       <header class="notes-header-card" id="hero">
-        <div class="header-mono-label">24IS51 · UNIT 3 (REGRESSION) · ~26 min read</div>
-        <h1 class="notes-headline">Regression Analysis &amp; Regularization</h1>
-        <p class="notes-subheadline">Strictly limited to the CIE-1 syllabus scope: comprehensive derivations of Ordinary Least Squares, matrix normal equations for multiple regression, polynomial basis expansion, Ridge and Lasso regularization, gradient descent optimization, and logistic regression with verified exam numericals.</p>
+        <div class="header-mono-label">24IS51 · UNIT 3 · ~60 min read</div>
+        <h1 class="notes-headline">Supervised Learning: Similarity, Regression, Trees, Bayes & SVM</h1>
+        <p class="notes-subheadline">KNN & weighted KNN · LWR · least-squares regression & evaluation · ID3 & CART · Naïve Bayes · maximum-margin SVM — with worked 2023–2026 PYQ solutions.</p>
 
         <div class="syllabus-card">
           <div class="syllabus-header-row">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
-            <span>CIE-1 AUTHORITATIVE SYLLABUS TOPICS COVERED</span>
+            <span>OFFICIAL SYLLABUS TOPICS COVERED</span>
           </div>
           <ul class="syllabus-list">
-            <li><strong>Introduction to Regression:</strong> Dependent vs independent variables, Regression vs Classification, Performance evaluation metrics (MSE, RMSE, MAE, R², Adjusted R²).</li>
-            <li><strong>Simple Linear Regression:</strong> Model assumptions, Ordinary Least Squares (OLS) closed-form calculus derivations of slope $\beta_1$ and intercept $\beta_0$, line of best fit.</li>
-            <li><strong>Multiple Linear Regression:</strong> Matrix formulation $\mathbf{y} = \mathbf{X}\boldsymbol{\beta} + \boldsymbol{\epsilon}$, normal equations $\boldsymbol{\beta} = (\mathbf{X}^T\mathbf{X})^{-1}\mathbf{X}^T\mathbf{y}$, interpretation of partial slopes.</li>
-            <li><strong>Polynomial Regression:</strong> Non-linear modeling via polynomial feature expansion, bias-variance tradeoff with increasing degrees.</li>
-            <li><strong>Regularization:</strong> Ridge Regression ($L_2$ penalty, analytical solution $(\mathbf{X}^T\mathbf{X}+\lambda\mathbf{I})^{-1}\mathbf{X}^T\mathbf{y}$, shrinkage), Lasso Regression ($L_1$ penalty, sparsity &amp; feature selection), Elastic Net.</li>
-            <li><strong>Gradient Descent:</strong> Objective loss minimization, Batch GD, Stochastic GD (SGD), Mini-batch GD, learning rate $\alpha$.</li>
-            <li><strong>Logistic Regression:</strong> Sigmoid activation function $\sigma(z) = 1/(1+e^{-z})$, odds ratio, logit function, binary cross-entropy loss, classification decision boundary.</li>
+            <li><strong>Similarity-Based Learning:</strong> Lazy vs eager learners, KNN classification & regression, Euclidean/Manhattan/Minkowski/Chebyshev metrics, weighted KNN, Nearest Centroid, Locally Weighted Regression (LWR).</li>
+            <li><strong>Regression Analysis & Metrics:</strong> Simple & multiple linear regression, OLS closed form, MSE/RMSE/MAE/R²/Adjusted R², regularization & model comparison.</li>
+            <li><strong>Decision Tree Learning:</strong> Tree structure, Entropy & Information Gain, Gini index, ID3 step-by-step induction, CART, and overfitting/pruning.</li>
+            <li><strong>Bayesian Learning & SVM:</strong> Bayes theorem, MAP/ML hypotheses, Naïve Bayes discrete & Gaussian likelihoods, Support Vector Machines, margin maximization & kernels.</li>
           </ul>
         </div>
-
-        <div class="verification-box">
-          <div class="verif-header">
-            <span class="verif-badge">ACADEMIC AUDIT &amp; SOURCES</span>
-            <span class="verif-date">Audited: October 2026</span>
-          </div>
-          <p class="verif-text"><strong>Prescribed Textbooks:</strong> S. Sridhar &amp; M. Vijayalakshmi, <em>Machine Learning</em>, 1st Edition (2021), Oxford University Press (Chapter 5: Regression Analysis); Tom M. Mitchell, <em>Machine Learning</em>, McGraw-Hill (1997).</p>
-          <p class="verif-text"><strong>Faculty Courseware:</strong> Dr. Sumana M &amp; Prof. Shruti lecture slide decks (<code>Chapter_5_Regression_Analysis_Detailed.pptx</code>, <code>Chapter_5_1_5_2_5_3_Detailed_PPT_Problems_Solutions.pptx</code>) and verified problem sets (<code>Linear_Regression and multiple linear regression_problems.docx</code>, <code>Linear &amp; ridge regression....docx</code>, <code>Logistic Regression and multinomial logistic regression.docx</code>). All OLS slopes, intercepts, Ridge penalties, and logistic probabilities computed and cross-verified.</p>
+        <div class="source-links-card">
+          <span class="source-label">Course Hub:</span>
+          <a href="../../../index.html#subject/ml" class="source-link">24IS51 Syllabus &amp; Overview</a>
         </div>
       </header>
 
-<section class="notes-section" id="sec-intro-regression">
-        <span class="section-number">§ 1</span>
-        <h2 class="section-title">Introduction to Regression Analysis</h2>
-
-        <p>
-          Regression analysis models the functional relationship between one or more <strong>independent explanatory variables</strong> (features $\mathbf{X} = [x_1, \dots, x_d]$) and a <strong>continuous numerical dependent variable</strong> (target $Y$).
-        </p>
-
-        <h3 class="subsection-title">Regression vs. Classification</h3>
-        <ul>
-          <li><strong>Target Domain:</strong> Classification outputs discrete categorical classes ($Y \in \{0, 1\}$ or $\{C_1, \dots, C_k\}$); Regression outputs real-valued continuous numbers ($Y \in \mathbb{R}$).</li>
-          <li><strong>Evaluation Metrics:</strong> Classification uses Accuracy, Precision, Recall, $F_1$, and ROC-AUC; Regression uses Mean Squared Error (MSE), Root Mean Squared Error (RMSE), Mean Absolute Error (MAE), and Coefficient of Determination ($R^2$).</li>
-        </ul>
-
-        <div class="quick-recall-box">
-          <div class="quick-recall-label">Quick Recall</div>
-          <p>
-            Regression predicts continuous numerical quantities ($Y \in \mathbb{R}$). Evaluated via Mean Squared Error (MSE) and $R^2$.
-          </p>
-        </div>
-      </section>
-
-      <section class="notes-section" id="sec-linear-regression">
-        <span class="section-number">§ 2</span>
-        <h2 class="section-title">Linear Regression: Ordinary Least Squares (OLS)</h2>
-
-        <p>
-          Linear regression assumes a linear relationship between features and target.
-        </p>
-
-        <h3 class="subsection-title">Simple Linear Regression (Single Feature)</h3>
-        $$y = mx + c + \epsilon$$
-        <p>
-          Ordinary Least Squares (OLS) minimizes the Residual Sum of Squares ($RSS$):
-        </p>
-        $$RSS = \sum_{i=1}^n (y_i - (m x_i + c))^2$$
-        <p>
-          Taking partial derivatives with respect to $m$ and $c$ and setting them to zero yields the closed-form solutions:
-        </p>
-        <div class="callout callout-formula">
-          <span class="callout-label">OLS Closed-Form Formulas</span>
-          $$m = \frac{\sum_{i=1}^n (x_i - \bar{x})(y_i - \bar{y})}{\sum_{i=1}^n (x_i - \bar{x})^2} = \frac{\text{Cov}(X, Y)}{\text{Var}(X)}$$
-          $$c = \bar{y} - m \bar{x}$$
-        </div>
-
-        <h3 class="subsection-title">Multiple Linear Regression (Matrix Normal Equation)</h3>
-        <p>
-          For $d$ features, $\hat{y} = \mathbf{X} \mathbf{w}$. The closed-form analytical solution that minimizes Mean Squared Error is the <strong>Normal Equation</strong>:
-        </p>
-        $$\mathbf{w} = (\mathbf{X}^T \mathbf{X})^{-1} \mathbf{X}^T \mathbf{y}$$
-
-        <!-- ===============================================================
-             SOLVED PROBLEM 2: LINEAR REGRESSION BY HAND
-             =============================================================== -->
-        <div class="problem-card">
-          <div class="problem-header">
-            <span class="problem-badge exam">Solved Problem 2 · Exam Level</span>
-            <span class="pill-tag pill-tag-outline">Linear Regression</span>
-          </div>
-          <div class="problem-statement">
-            Given $n = 5$ data observations:
-            $$(1, 2), \; (2, 3), \; (3, 5), \; (4, 4), \; (5, 6)$$
-            <ol>
-              <li>Compute the slope $m$ and intercept $c$ using OLS.</li>
-              <li>State the fitted linear regression equation.</li>
-              <li>Predict the response $\hat{y}$ for a new input $x = 6$.</li>
-              <li>Calculate the Coefficient of Determination ($R^2$).</li>
-            </ol>
-          </div>
-
-          <div class="solution-steps">
-            <div class="step-item">
-              <div class="step-title">Step 1: Compute Means $\bar{x}$ and $\bar{y}$</div>
-              $$\bar{x} = \frac{1 + 2 + 3 + 4 + 5}{5} = \frac{15}{5} = 3.0$$
-              $$\bar{y} = \frac{2 + 3 + 5 + 4 + 6}{5} = \frac{20}{5} = 4.0$$
-            </div>
-
-            <div class="step-item">
-              <div class="step-title">Step 2: Construct OLS Deviations Table</div>
-              <div class="table-wrap">
-                <table class="data-table">
-                  <thead><tr><th>$x_i$</th><th>$y_i$</th><th>$x_i - \bar{x}$</th><th>$y_i - \bar{y}$</th><th>$(x_i - \bar{x})^2$</th><th>$(x_i - \bar{x})(y_i - \bar{y})$</th><th>$(y_i - \bar{y})^2$</th></tr></thead>
-                  <tbody>
-                    <tr><td>1</td><td>2</td><td>$-2$</td><td>$-2$</td><td>$4$</td><td>$+4$</td><td>$4$</td></tr>
-                    <tr><td>2</td><td>3</td><td>$-1$</td><td>$-1$</td><td>$1$</td><td>$+1$</td><td>$1$</td></tr>
-                    <tr><td>3</td><td>5</td><td>$0$</td><td>$+1$</td><td>$0$</td><td>$0$</td><td>$1$</td></tr>
-                    <tr><td>4</td><td>4</td><td>$+1$</td><td>$0$</td><td>$1$</td><td>$0$</td><td>$0$</td></tr>
-                    <tr><td>5</td><td>6</td><td>$+2$</td><td>$+2$</td><td>$4$</td><td>$+4$</td><td>$4$</td></tr>
-                    <tr><td><strong>Total</strong></td><td></td><td>$\mathbf{0}$</td><td>$\mathbf{0}$</td><td>$\mathbf{10}$</td><td>$\mathbf{9}$</td><td>$\mathbf{10}$</td></tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-
-            <div class="step-item">
-              <div class="step-title">Step 3: Solve for $m$ and $c$</div>
-              $$m = \frac{\sum (x_i - \bar{x})(y_i - \bar{y})}{\sum (x_i - \bar{x})^2} = \frac{9}{10} = \mathbf{0.90}$$
-              $$c = \bar{y} - m\bar{x} = 4.0 - (0.90 \times 3.0) = 4.0 - 2.70 = \mathbf{1.30}$$
-              $$\text{Fitted Equation: } \hat{y} = \mathbf{0.90x + 1.30}$$
-            </div>
-
-            <div class="step-item">
-              <div class="step-title">Step 4: Predict for $x = 6$</div>
-              $$\hat{y}(6) = 0.90(6) + 1.30 = 5.40 + 1.30 = \mathbf{6.70}$$
-            </div>
-
-            <div class="step-item">
-              <div class="step-title">Step 5: Compute Coefficient of Determination ($R^2$)</div>
-              $$\text{Total Sum of Squares } (SS_{\text{tot}}) = \sum (y_i - \bar{y})^2 = 10.0$$
-              <p>Evaluate fitted predictions and residuals:</p>
-              <ul>
-                <li>$\hat{y}_1 = 0.9(1) + 1.3 = 2.2 \implies (2 - 2.2)^2 = 0.04$</li>
-                <li>$\hat{y}_2 = 0.9(2) + 1.3 = 3.1 \implies (3 - 3.1)^2 = 0.01$</li>
-                <li>$\hat{y}_3 = 0.9(3) + 1.3 = 4.0 \implies (5 - 4.0)^2 = 1.00$</li>
-                <li>$\hat{y}_4 = 0.9(4) + 1.3 = 4.9 \implies (4 - 4.9)^2 = 0.81$</li>
-                <li>$\hat{y}_5 = 0.9(5) + 1.3 = 5.8 \implies (6 - 5.8)^2 = 0.04$</li>
-              </ul>
-              $$SS_{\text{res}} = 0.04 + 0.01 + 1.00 + 0.81 + 0.04 = 1.90$$
-              $$R^2 = 1 - \frac{SS_{\text{res}}}{SS_{\text{tot}}} = 1 - \frac{1.90}{10.0} = 1 - 0.19 = \mathbf{0.8100} \quad (81.0\%)$$
-            </div>
-          </div>
-
-          <div class="final-answer-box">
-            <span class="final-answer-label">Final Verified Results</span>
-            <span class="final-answer-value">y = 0.90x + 1.30 | ŷ(6) = 6.70 | R² = 0.8100 (81.0% variance explained)</span>
-          </div>
-        </div>
-
-        
-        <!-- FIGURE 3.1: LINEAR REGRESSION OLS BEST-FIT LINE & RESIDUALS (RAMAIAH CIE-1 Q1.c) -->
-        <figure class="diagram-card" id="fig-linear-regression">
-          <svg viewBox="0 0 780 360" width="100%" height="360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ordinary Least Squares Linear Regression Best-Fit Line and Residuals">
-  <!-- Background Canvas -->
-  <rect x="5" y="5" width="770" height="350" rx="14" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5" />
-  <text x="25" y="32" font-family="var(--font-display)" font-size="13" font-weight="700" fill="var(--ink)" letter-spacing="0.5">ORDINARY LEAST SQUARES (OLS) REGRESSION &amp; RESIDUALS (RAMAIAH CIE-1 Q1.c)</text>
-
-  <!-- Axes: X = 0 to 12 (mapped to pixel x: 90 to 710), Y = 40 to 100 (mapped to pixel y: 310 to 60) -->
-  <!-- Y Axis -->
-  <line x1="90" y1="50" x2="90" y2="310" stroke="var(--ink-muted)" stroke-width="2" />
-  <text x="45" y="180" font-family="var(--font-body)" font-size="12" font-weight="700" fill="var(--ink)" transform="rotate(-90 45 180)" text-anchor="middle">Exam Marks Y (%)</text>
-  <!-- Y Ticks: 40, 50, 60, 70, 80, 90, 100 -->
-  <text x="80" y="314" font-family="var(--font-mono)" font-size="10" fill="var(--ink-muted)" text-anchor="end">40</text>
-  <text x="80" y="272" font-family="var(--font-mono)" font-size="10" fill="var(--ink-muted)" text-anchor="end">50</text>
-  <text x="80" y="230" font-family="var(--font-mono)" font-size="10" fill="var(--ink-muted)" text-anchor="end">60</text>
-  <text x="80" y="188" font-family="var(--font-mono)" font-size="10" fill="var(--ink-muted)" text-anchor="end">70</text>
-  <text x="80" y="146" font-family="var(--font-mono)" font-size="10" fill="var(--ink-muted)" text-anchor="end">80</text>
-  <text x="80" y="104" font-family="var(--font-mono)" font-size="10" fill="var(--ink-muted)" text-anchor="end">90</text>
-  <text x="80" y="62" font-family="var(--font-mono)" font-size="10" fill="var(--ink-muted)" text-anchor="end">100</text>
-
-  <!-- X Axis -->
-  <line x1="90" y1="310" x2="730" y2="310" stroke="var(--ink-muted)" stroke-width="2" />
-  <text x="410" y="342" font-family="var(--font-body)" font-size="12" font-weight="700" fill="var(--ink)" text-anchor="middle">Study Hours X (Hours / Week)</text>
-  <!-- X Ticks: 0, 2, 4, 6, 7, 8, 10, 12 -->
-  <text x="90" y="325" font-family="var(--font-mono)" font-size="10" fill="var(--ink-muted)" text-anchor="middle">0</text>
-  <text x="193" y="325" font-family="var(--font-mono)" font-size="10" fill="var(--ink-muted)" text-anchor="middle">2</text>
-  <text x="296" y="325" font-family="var(--font-mono)" font-size="10" fill="var(--ink-muted)" text-anchor="middle">4</text>
-  <text x="400" y="325" font-family="var(--font-mono)" font-size="10" fill="var(--ink-muted)" text-anchor="middle">6</text>
-  <text x="451" y="325" font-family="var(--font-mono)" font-size="10" font-weight="700" fill="var(--brand)" text-anchor="middle">7*</text>
-  <text x="503" y="325" font-family="var(--font-mono)" font-size="10" fill="var(--ink-muted)" text-anchor="middle">8</text>
-  <text x="606" y="325" font-family="var(--font-mono)" font-size="10" fill="var(--ink-muted)" text-anchor="middle">10</text>
-
-  <!-- Regression Line: Y = 4.50*X + 41.00 -->
-  <!-- At X=0: Y=41.00 -> y = 310 - (1/60)*250 = 305.8 -->
-  <!-- At X=11: Y=90.50 -> y = 310 - (50.5/60)*250 = 99.6 -->
-  <!-- x_scale = 51.67 px / unit, y_scale = 4.167 px / unit from 40 -->
-  <line x1="90" y1="306" x2="658" y2="99" stroke="var(--brand)" stroke-width="2.5" />
-  <text x="665" y="95" font-family="var(--font-mono)" font-size="11" font-weight="800" fill="var(--brand)">&#x177; = 4.50X + 41.00</text>
-
-  <!-- Data Points: (2, 50), (4, 60), (6, 65), (8, 80), (10, 85) -->
-  <!-- Point 1: X=2 (193), Y=50 (268). Fitted Y=50.0 (268) -> residual = 0 -->
-  <line x1="193" y1="268" x2="193" y2="268" stroke="#EF4444" stroke-width="1.8" />
-  <circle cx="193" cy="268" r="5.5" fill="var(--green)" />
-  <text x="193" y="258" font-family="var(--font-mono)" font-size="9.5" fill="var(--ink)" text-anchor="middle">(2, 50)</text>
-
-  <!-- Point 2: X=4 (297), Y=60 (227). Fitted Y=59.0 (231) -> residual = +1.0 -->
-  <line x1="297" y1="227" x2="297" y2="231" stroke="#EF4444" stroke-width="2" />
-  <circle cx="297" cy="227" r="5.5" fill="var(--green)" />
-  <text x="297" y="217" font-family="var(--font-mono)" font-size="9.5" fill="var(--ink)" text-anchor="middle">(4, 60)</text>
-
-  <!-- Point 3: X=6 (400), Y=65 (206). Fitted Y=68.0 (193) -> residual = -3.0 -->
-  <line x1="400" y1="206" x2="400" y2="193" stroke="#EF4444" stroke-width="2" stroke-dasharray="3 2" />
-  <circle cx="400" cy="206" r="5.5" fill="var(--green)" />
-  <text x="400" y="222" font-family="var(--font-mono)" font-size="9.5" fill="var(--ink)" text-anchor="middle">(6, 65)</text>
-
-  <!-- Point 4: X=8 (503), Y=80 (143). Fitted Y=77.0 (156) -> residual = +3.0 -->
-  <line x1="503" y1="143" x2="503" y2="156" stroke="#EF4444" stroke-width="2" stroke-dasharray="3 2" />
-  <circle cx="503" cy="143" r="5.5" fill="var(--green)" />
-  <text x="503" y="133" font-family="var(--font-mono)" font-size="9.5" fill="var(--ink)" text-anchor="middle">(8, 80)</text>
-
-  <!-- Point 5: X=10 (606), Y=85 (122). Fitted Y=86.0 (118) -> residual = -1.0 -->
-  <line x1="606" y1="122" x2="606" y2="118" stroke="#EF4444" stroke-width="2" />
-  <circle cx="606" cy="122" r="5.5" fill="var(--green)" />
-  <text x="606" y="138" font-family="var(--font-mono)" font-size="9.5" fill="var(--ink)" text-anchor="middle">(10, 85)</text>
-
-  <!-- Target Prediction for X=7: Fitted Y = 4.5*7 + 41 = 72.50 (175) -->
-  <line x1="451" y1="310" x2="451" y2="175" stroke="var(--brand)" stroke-width="1.8" stroke-dasharray="4 3" />
-  <line x1="90" y1="175" x2="451" y2="175" stroke="var(--brand)" stroke-width="1.8" stroke-dasharray="4 3" />
-  <circle cx="451" cy="175" r="6" fill="var(--brand)" stroke="#FFFFFF" stroke-width="2" />
-  <rect x="462" y="160" width="160" height="26" rx="6" fill="var(--surface-alt)" stroke="var(--brand)" stroke-width="1.2" />
-  <text x="542" y="177" font-family="var(--font-mono)" font-size="10.5" font-weight="800" fill="var(--brand)" text-anchor="middle">&#x177;(7) = 72.50 Marks</text>
-
-  <!-- Legend Box -->
-  <g transform="translate(110, 60)">
-    <rect width="210" height="65" rx="8" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1" />
-    <circle cx="15" cy="16" r="4.5" fill="var(--green)" />
-    <text x="26" y="20" font-family="var(--font-body)" font-size="10.5" fill="var(--ink)">Observed Sample (x&#x1d62;, y&#x1d62;)</text>
-    <line x1="8" y1="36" x2="22" y2="36" stroke="var(--brand)" stroke-width="2.5" />
-    <text x="26" y="40" font-family="var(--font-body)" font-size="10.5" font-weight="700" fill="var(--brand)">OLS Fitted Regression Line</text>
-    <line x1="8" y1="52" x2="22" y2="52" stroke="#EF4444" stroke-width="2" stroke-dasharray="3 2" />
-    <text x="26" y="55" font-family="var(--font-body)" font-size="10.5" fill="#EF4444">Residual e&#x1d62; = y&#x1d62; - &#x177;&#x1d62;</text>
-  </g>
-</svg>
-          <figcaption class="diagram-title">Figure 3.1: Ordinary Least Squares (OLS) Regression Fit &amp; Residuals (Ramaiah CIE-1 Q1.c Solved)</figcaption>
-          <p class="diagram-caption" style="font-size:13px; color:var(--ink-muted); margin-top:0.4rem; text-align:center;">Study Hours ($X$) vs Exam Marks ($Y$) yields optimal least-squares line $\hat{Y} = 4.50X + 41.00$. Vertical red lines depict residuals $e_i = y_i - \hat{y}_i$. Target prediction for $X=7$ hours is $\hat{Y}(7) = 72.50$ marks.</p>
-        </figure>
-
-
-        <!-- INTERACTIVE LINEAR REGRESSION & ERROR MINIMIZATION EXPLORER -->
-        <div class="interactive-card" id="lr-explorer-widget">
-          <div class="interactive-header">
-            <div class="interactive-title">
-              <span>📈</span> Interactive Linear Regression &amp; Error Minimizer
-            </div>
-            <span class="interactive-badge">LIVE JS ENGINE</span>
-          </div>
-
-          <p style="font-size:14.5px; color:var(--ink-muted); margin-bottom:1.25rem;">
-            Adjust the slope ($m$) and intercept ($c$) sliders to observe how the Mean Squared Error ($MSE$) and Coefficient of Determination ($R^2$) respond across the Ramaiah CIE-1 exam dataset $[(2, 50), (4, 60), (6, 65), (8, 80), (10, 85)]$.
-          </p>
-
-          <div class="interactive-grid">
-            <div class="control-group">
-              <label for="slider-lr-slope" class="control-label">
-                <span>Slope ($m$):</span>
-                <span id="lbl-lr-slope" class="control-val">4.50</span>
-              </label>
-              <input type="range" id="slider-lr-slope" class="slider-input" min="1.0" max="8.0" step="0.05" value="4.50" aria-label="Regression Slope">
-            </div>
-
-            <div class="control-group">
-              <label for="slider-lr-intercept" class="control-label">
-                <span>Intercept ($c$):</span>
-                <span id="lbl-lr-intercept" class="control-val">41.00</span>
-              </label>
-              <input type="range" id="slider-lr-intercept" class="slider-input" min="20.0" max="60.0" step="0.25" value="41.00" aria-label="Regression Intercept">
-            </div>
-
-            <div class="control-group">
-              <label for="slider-lr-query" class="control-label">
-                <span>Query Study Hours ($X$):</span>
-                <span id="lbl-lr-query" class="control-val">7.0 hrs</span>
-              </label>
-              <input type="range" id="slider-lr-query" class="slider-input" min="1.0" max="12.0" step="0.5" value="7.0" aria-label="Query Study Hours">
-            </div>
-          </div>
-
-          <div class="results-grid" style="margin-top:1.25rem;">
-            <div class="res-card">
-              <span class="res-label">Regression Equation</span>
-              <span id="out-lr-eq" class="res-value" style="font-family:var(--font-mono); color:var(--brand);">&#x177; = 4.50X + 41.00</span>
-              <span class="res-sub">Line of best fit</span>
-            </div>
-            <div class="res-card">
-              <span class="res-label">Predicted Marks &#x177;(X)</span>
-              <span id="out-lr-pred" class="res-value" style="font-family:var(--font-mono); color:var(--green);">72.50 Marks</span>
-              <span id="out-lr-pred-sub" class="res-sub">For X = 7.0 study hours</span>
-            </div>
-            <div class="res-card">
-              <span class="res-label">Mean Squared Error (MSE)</span>
-              <span id="out-lr-mse" class="res-value" style="font-family:var(--font-mono); color:var(--ink);">4.00</span>
-              <span id="out-lr-mse-sub" class="res-sub">SSE / 5 = 20.00 / 5</span>
-            </div>
-            <div class="res-card">
-              <span class="res-label">Goodness of Fit (R&sup2;)</span>
-              <span id="out-lr-r2" class="res-value" style="font-family:var(--font-mono); color:var(--green);">0.9759 (97.59%)</span>
-              <span class="res-sub">1 - (SSE / SST)</span>
-            </div>
-          </div>
-        </div>
-
-        <script>
-        (function() {
-          var pts = [
-            { x: 2, y: 50 },
-            { x: 4, y: 60 },
-            { x: 6, y: 65 },
-            { x: 8, y: 80 },
-            { x: 10, y: 85 }
-          ];
-          var meanY = 68.0;
-          var sst = 0;
-          pts.forEach(function(p) { sst += Math.pow(p.y - meanY, 2); }); // 830.0
-
-          function updateLR() {
-            var m = parseFloat(document.getElementById('slider-lr-slope').value);
-            var c = parseFloat(document.getElementById('slider-lr-intercept').value);
-            var q = parseFloat(document.getElementById('slider-lr-query').value);
-
-            document.getElementById('lbl-lr-slope').textContent = m.toFixed(2);
-            document.getElementById('lbl-lr-intercept').textContent = c.toFixed(2);
-            document.getElementById('lbl-lr-query').textContent = q.toFixed(1) + ' hrs';
-
-            var sse = 0;
-            pts.forEach(function(p) {
-              var yHat = m * p.x + c;
-              sse += Math.pow(p.y - yHat, 2);
-            });
-            var mse = sse / pts.length;
-            var r2 = 1.0 - (sse / sst);
-
-            var pred = m * q + c;
-
-            document.getElementById('out-lr-eq').textContent = 'ŷ = ' + m.toFixed(2) + 'X + ' + c.toFixed(2);
-            document.getElementById('out-lr-pred').textContent = pred.toFixed(2) + ' Marks';
-            document.getElementById('out-lr-pred-sub').textContent = 'For X = ' + q.toFixed(1) + ' study hours';
-            document.getElementById('out-lr-mse').textContent = mse.toFixed(2);
-            document.getElementById('out-lr-mse-sub').textContent = 'SSE / 5 = ' + sse.toFixed(2) + ' / 5';
-
-            var r2El = document.getElementById('out-lr-r2');
-            r2El.textContent = (r2 * 100).toFixed(2) + '% (R² = ' + r2.toFixed(4) + ')';
-            r2El.style.color = r2 >= 0.90 ? 'var(--green)' : (r2 >= 0.70 ? 'var(--brand)' : '#EF4444');
-          }
-
-          var sM = document.getElementById('slider-lr-slope');
-          var sC = document.getElementById('slider-lr-intercept');
-          var sQ = document.getElementById('slider-lr-query');
-
-          if (sM && sC && sQ) {
-            sM.addEventListener('input', updateLR);
-            sC.addEventListener('input', updateLR);
-            sQ.addEventListener('input', updateLR);
-            updateLR();
-          }
-        })();
-        </script>
-
-        <div class="quick-recall-box">
-          <div class="quick-recall-label">Quick Recall</div>
-          <p>
-            OLS slope $m = \frac{\text{Cov}(X,Y)}{\text{Var}(X)}$ and $c = \bar{y} - m\bar{x}$. Matrix Normal Equation: $\mathbf{w} = (\mathbf{X}^T\mathbf{X})^{-1}\mathbf{X}^T\mathbf{y}$. $R^2 = 1 - \frac{SS_{res}}{SS_{tot}}$.
-          </p>
-        </div>
-      </section>
-
-      
-      <section class="notes-section" id="sec-multiple-regression">
-        <span class="section-number">§ 3</span>
-        <h2 class="section-title">Multiple Linear Regression &amp; Normal Equations</h2>
-
-        <p class="section-lead">When a continuous outcome $y$ depends on multiple predictors $x_1, x_2, \dots, x_p$, <strong>Multiple Linear Regression</strong> generalizes simple OLS into matrix algebra.</p>
-
-        <div class="callout callout-def">
-          <span class="callout-label">Matrix Formulation of Multiple Regression</span>
-          <p>For $n$ observations and $p$ features, the model is:
-            $$\mathbf{y} = \mathbf{X} \boldsymbol{\beta} + \boldsymbol{\epsilon}$$
-            where $\mathbf{y} \in \mathbb{R}^{n \times 1}$, design matrix $\mathbf{X} \in \mathbb{R}^{n \times (p+1)}$ (with leading column of 1s for intercept), coefficient vector $\boldsymbol{\beta} \in \mathbb{R}^{(p+1) \times 1}$, and residuals $\boldsymbol{\epsilon} \in \mathbb{R}^{n \times 1}$.
-          </p>
-        </div>
-
-        <h3 class="subsection-title">The Normal Equations (Closed-Form Analytical Solution)</h3>
-        <p>Minimizing the sum of squared errors $S(\boldsymbol{\beta}) = (\mathbf{y} - \mathbf{X}\boldsymbol{\beta})^T (\mathbf{y} - \mathbf{X}\boldsymbol{\beta})$ by setting the gradient $\nabla_{\boldsymbol{\beta}} S = \mathbf{0}$ yields the classic <strong>Normal Equations</strong>:</p>
-        $$\mathbf{X}^T \mathbf{X} \boldsymbol{\beta} = \mathbf{X}^T \mathbf{y} \implies \boldsymbol{\beta} = (\mathbf{X}^T \mathbf{X})^{-1} \mathbf{X}^T \mathbf{y}$$
-
-        <div class="callout callout-warning">
-          <span class="callout-label">Assumption &amp; Invertibility</span>
-          <p>For $(\mathbf{X}^T \mathbf{X})^{-1}$ to exist, matrix $\mathbf{X}$ must have full column rank ($p+1$). If features are linearly dependent (exact multicollinearity), $(\mathbf{X}^T \mathbf{X})$ becomes singular and cannot be inverted without regularization (Ridge regression).</p>
-        </div>
-
-        <h3 class="subsection-title">Worked Numerical: Two-Predictor House Price Prediction (SEE 2026 Q5.a)</h3>
-        <p>Predict house price ($Y$, in Lakhs) from Size ($X_1$, hundreds of sq.ft) and Bedrooms ($X_2$):</p>
-        <div class="table-container">
-          <table class="data-table">
-            <thead>
-              <tr><th>House</th><th>Size ($X_1$)</th><th>Bedrooms ($X_2$)</th><th>Price ($Y$, Lakhs)</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>H1</td><td>12</td><td>2</td><td>50</td></tr>
-              <tr><td>H2</td><td>15</td><td>3</td><td>65</td></tr>
-              <tr><td>H3</td><td>18</td><td>3</td><td>80</td></tr>
-              <tr><td>H4</td><td>20</td><td>4</td><td>90</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p>Solving via least squares yields estimated model: $\hat{Y} = -6.67 + 4.17 X_1 + 3.33 X_2$. Holding bedrooms fixed, each additional 100 sq.ft of area adds Rs. 4.17 Lakhs to the predicted price.</p>
-      </section>
-
-<section class="notes-section" id="sec-polynomial-regression">
-        <span class="section-number">§ 4</span>
-        <h2 class="section-title">Polynomial Regression & Bias-Variance Tradeoff</h2>
-
-        <p>
-          When the relationship between features and target is non-linear (e.g., parabolic or cyclical), fitting a straight line causes severe <strong>underfitting (high bias)</strong>. <strong>Polynomial Regression</strong> extends linear regression by introducing powers of features as new independent variables:
-        </p>
-        $$\hat{y} = w_0 + w_1 x + w_2 x^2 + w_3 x^3 + \dots + w_d x^d$$
-        <p>
-          Crucially, polynomial regression remains a <strong>linear model</strong> because it is linear in its parameters $\mathbf{w}$, and can be solved directly using the standard OLS Normal Equation over the transformed feature matrix $\boldsymbol{\Phi}(X)$.
-        </p>
-
-        <h3 class="subsection-title">The Bias-Variance Dilemma Across Polynomial Degrees</h3>
-        <div class="table-wrap">
-          <table class="data-table">
-            <thead><tr><th>Degree ($d$)</th><th>Model Behavior</th><th>Bias vs. Variance</th><th>Remedy</th></tr></thead>
-            <tbody>
-              <tr><td><strong>Degree 1 (Linear)</strong></td><td>Underfitting: straight line fails to capture curvature</td><td>High Bias, Low Variance</td><td>Increase polynomial degree</td></tr>
-              <tr><td><strong>Degree 2–3 (Optimal)</strong></td><td>Optimal generalization: captures underlying trend without fitting noise</td><td>Balanced Bias and Variance</td><td>Cross-validation model selection</td></tr>
-              <tr><td><strong>Degree 15+ (Excessive)</strong></td><td>Overfitting: oscillates wildly to pass through every individual noise point</td><td>Low Bias, High Variance</td><td>Regularization ($L_2$ Ridge / $L_1$ Lasso)</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="quick-recall-box">
-          <div class="quick-recall-label">Quick Recall</div>
-          <p>
-            Polynomial regression models non-linear phenomena via $\sum w_k x^k$. It is linear in parameters. High degree polynomials cause overfitting (high variance), mitigated via Ridge/Lasso regularization.
-          </p>
-        </div>
-      </section>
-
-      
-      <section class="notes-section" id="sec-regularization">
-        <span class="section-number">§ 5</span>
-        <h2 class="section-title">Regularization in Regression: Ridge (L2) &amp; Lasso (L1)</h2>
-
-        <p class="section-lead">When features are collinear or numerous ($p pprox n$), Ordinary Least Squares suffers from high variance (overfitting). <strong>Regularization</strong> constrains parameter magnitudes by adding a penalty term to the loss function.</p>
-
-        <div class="table-container">
-          <table class="data-table">
-            <thead>
-              <tr><th>Property</th><th>Ordinary Least Squares (OLS)</th><th>Ridge Regression ($L_2$)</th><th>Lasso Regression ($L_1$)</th></tr>
-            </thead>
-            <tbody>
-              <tr><td><strong>Penalty Term</strong></td><td>None</td><td>$\lambda \sum_{j=1}^p \beta_j^2 = \lambda \|\boldsymbol{\beta}\|_2^2$</td><td>$\lambda \sum_{j=1}^p |\beta_j| = \lambda \|\boldsymbol{\beta}\|_1$</td></tr>
-              <tr><td><strong>Objective Function</strong></td><td>$\min \frac{1}{2n}\|\mathbf{y} - \mathbf{X}\boldsymbol{\beta}\|^2$</td><td>$\min \left[ \text{MSE} + \lambda \|\boldsymbol{\beta}\|_2^2 \right]$</td><td>$\min \left[ \text{MSE} + \lambda \|\boldsymbol{\beta}\|_1 \right]$</td></tr>
-              <tr><td><strong>Analytical Solution</strong></td><td>$\boldsymbol{\beta} = (\mathbf{X}^T\mathbf{X})^{-1}\mathbf{X}^T\mathbf{y}$</td><td>$\boldsymbol{\beta} = (\mathbf{X}^T\mathbf{X} + \lambda \mathbf{I})^{-1}\mathbf{X}^T\mathbf{y}$</td><td>No closed form; solved via Coordinate Descent</td></tr>
-              <tr><td><strong>Sparsity / Feature Selection</strong></td><td>No</td><td>No (shrinks coefficients toward zero, never exactly 0)</td><td><strong>Yes</strong> (sets coefficients to exactly zero, eliminating features)</td></tr>
-              <tr><td><strong>Computational Benefit</strong></td><td>Can be singular if multicollinear</td><td>Guarantees $(\mathbf{X}^T\mathbf{X} + \lambda\mathbf{I})$ is invertible</td><td>Produces compact, interpretable models</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="callout callout-def">
-          <span class="callout-label">Faculty Problem Note (Shruti Mam's Problem Set)</span>
-          <p>In Ridge regression, increasing $\lambda$ increases bias but dramatically reduces model variance. For $\lambda = 0$, Ridge reverts to standard OLS. As $\lambda \to \infty$, all $\beta_j \to 0$, predicting the horizontal mean $\bar{Y}$.</p>
-        </div>
-      </section>
-
-
-      <section class="notes-section" id="sec-gradient-descent">
-        <span class="section-number">§ 6</span>
-        <h2 class="section-title">Gradient Descent Optimization for Regression</h2>
-
-        <p class="section-lead">When the number of features $p$ is large (e.g. $p > 10,000$), computing the analytical matrix inverse $(\mathbf{X}^T\mathbf{X})^{-1}$ with time complexity $O(p^3)$ is computationally prohibitive. <strong>Gradient Descent</strong> provides an iterative optimization alternative.</p>
-
-        <h3 class="subsection-title">Batch, Stochastic, and Mini-Batch Gradient Descent</h3>
-        <ul>
-          <li><strong>Batch Gradient Descent:</strong> Computes the gradient of MSE over the entire dataset $n$ at each step. Convergence is smooth and monotonic, but slow for large datasets.</li>
-          <li><strong>Stochastic Gradient Descent (SGD):</strong> Computes the gradient using a single random training sample at each step. Fast updates with noisy trajectory; can escape shallow local minima.</li>
-          <li><strong>Mini-Batch Gradient Descent:</strong> Computes the gradient over a small subset (e.g. $B = 32, 64, 128$). Combines the stability of batch descent with hardware vectorization speedups (GPU/SIMD).</li>
-        </ul>
-        <p><strong>Update Rule:</strong> $\boldsymbol{\beta}^{(t+1)} = \boldsymbol{\beta}^{(t)} - \alpha \nabla_{\boldsymbol{\beta}} J(\boldsymbol{\beta})$, where $\alpha$ is the learning rate hyperparameter.</p>
-      </section>
-
-<section class="notes-section" id="sec-logistic-regression">
-        <span class="section-number">§ 7</span>
-        <h2 class="section-title">Logistic Regression</h2>
-
-        <p>
-          Despite its name, <strong>Logistic Regression</strong> is a <strong>classification algorithm</strong> used to estimate the probability that an instance belongs to a binary class ($Y \in \{0, 1\}$).
-        </p>
-
-        <div class="callout callout-def">
-          <span class="callout-label">The Sigmoid (Logistic) Function</span>
-          <p>
-            Linear regression maps input features to unbounded real values: $z = \mathbf{w}^T \mathbf{x} \in (-\infty, +\infty)$. Logistic regression passes $z$ through the <strong>Sigmoid Activation Function</strong> $\sigma(z)$ to squash outputs into valid probabilities in $(0, 1)$:
-            $$P(Y = 1 \mid \mathbf{x}) = \sigma(z) = \frac{1}{1 + e^{-z}} = \frac{1}{1 + e^{-(\mathbf{w}^T \mathbf{x})}}$$
-            Properties: $\sigma(0) = 0.5$, $\sigma(z) \to 1$ as $z \to +\infty$, and $\sigma(z) \to 0$ as $z \to -\infty$.
-          </p>
-        </div>
-
-        <!-- Inline SVG: Sigmoid Curve -->
-        <div class="svg-wrap">
-          <svg viewBox="0 0 680 180" width="100%" height="180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sigmoid Activation Curve">
-            <title>Sigmoid Function</title>
-            <desc>S-shaped curve squashing inputs from minus infinity to plus infinity into the range zero to one, with threshold 0.5.</desc>
-            <!-- Axes -->
-            <line x1="60" y1="150" x2="620" y2="150" stroke="var(--border-strong)" stroke-width="1.5" />
-            <line x1="340" y1="160" x2="340" y2="20" stroke="var(--border-strong)" stroke-width="1.5" />
-            <text x="620" y="165" font-family="var(--font-mono)" font-size="11" fill="var(--ink-muted)">z</text>
-            <text x="345" y="25" font-family="var(--font-mono)" font-size="11" fill="var(--ink-muted)">σ(z)</text>
-
-            <!-- Probability levels -->
-            <line x1="60" y1="40" x2="620" y2="40" stroke="var(--border)" stroke-dasharray="3" />
-            <text x="35" y="44" font-family="var(--font-mono)" font-size="11" fill="var(--ink-muted)">1.0</text>
-            
-            <line x1="60" y1="95" x2="620" y2="95" stroke="var(--green)" stroke-dasharray="3" />
-            <text x="35" y="99" font-family="var(--font-mono)" font-size="11" fill="var(--green-tint-ink)">0.5</text>
-            <text x="35" y="154" font-family="var(--font-mono)" font-size="11" fill="var(--ink-muted)">0.0</text>
-
-            <!-- Sigmoid S-Curve -->
-            <path d="M 80 148 C 220 148, 280 120, 340 95 C 400 70, 460 42, 600 42" fill="none" stroke="var(--green)" stroke-width="3" />
-            
-            <circle cx="340" cy="95" r="5" fill="var(--green)" />
-            <text x="355" y="90" font-family="var(--font-display)" font-size="11" font-weight="700" fill="var(--green-tint-ink)">Threshold z=0, P=0.5</text>
-          </svg>
-          <div class="svg-caption">Figure 3.2: The logistic sigmoid curve mapping the real line into calibrated probabilities.</div>
-        </div>
-
-        <h3 class="subsection-title">Odds Ratio and the Logit Function</h3>
-        <p>
-          The <strong>Odds</strong> of an event is the ratio of probability of occurrence to non-occurrence:
-          $$\text{Odds} = \frac{p}{1 - p} = e^z$$
-          Taking the natural logarithm yields the <strong>Logit</strong>:
-          $$\ln\left(\frac{p}{1 - p}\right) = z = w_0 + w_1 x_1 + \dots + w_d x_d$$
-          Thus, logistic regression is linear in the log-odds space!
-        </p>
-
-        <h3 class="subsection-title">Loss Function: Binary Cross-Entropy (Log Loss)</h3>
-        <p>
-          We cannot use Mean Squared Error for logistic regression because squaring $\sigma(z)$ creates a non-convex loss surface plagued by local minima. Instead, we use Maximum Likelihood Estimation, leading to the convex <strong>Binary Cross-Entropy Loss</strong>:
-        </p>
-        $$J(\mathbf{w}) = - \frac{1}{n} \sum_{i=1}^n \Big[ y_i \ln(\hat{p}_i) + (1 - y_i) \ln(1 - \hat{p}_i) \Big]$$
-
-        <!-- ===============================================================
-             SOLVED PROBLEM 4: LOGISTIC REGRESSION ODDS & PROBABILITY
-             =============================================================== -->
-        <div class="problem-card">
-          <div class="problem-header">
-            <span class="problem-badge exam">Solved Problem 4 · Exam Level</span>
-            <span class="pill-tag pill-tag-outline">Logistic Classification</span>
-          </div>
-          <div class="problem-statement">
-            A trained binary logistic regression model for predicting cardiovascular risk has the following logit equation:
-            $$z = -3.0 + 0.5 x_1 + 0.2 x_2$$
-            Where $x_1$ is daily cigarette consumption and $x_2$ is patient body mass index (BMI).
-            <ol>
-              <li>Compute the logit value $z$ for a patient with $x_1 = 4$ cigarettes and $x_2 = 10$ BMI units above baseline.</li>
-              <li>Compute the odds of developing cardiovascular disease for this patient.</li>
-              <li>Compute the predicted probability $P(Y = 1 \mid \mathbf{x})$.</li>
-              <li>Using a classification threshold of $0.5$, predict the diagnostic class.</li>
-            </ol>
-          </div>
-
-          <div class="solution-steps">
-            <div class="step-item">
-              <div class="step-title">Step 1: Compute Logit $z$</div>
-              $$z = -3.0 + 0.5(4) + 0.2(10) = -3.0 + 2.0 + 2.0 = \mathbf{+1.0000}$$
-            </div>
-
-            <div class="step-item">
-              <div class="step-title">Step 2: Compute Odds</div>
-              $$\text{Odds} = e^z = e^{1.0} \approx \mathbf{2.7183}$$
-              <p>The patient is approximately $2.72$ times more likely to be at risk than healthy.</p>
-            </div>
-
-            <div class="step-item">
-              <div class="step-title">Step 3: Compute Predicted Probability $\sigma(z)$</div>
-              $$P(Y = 1 \mid \mathbf{x}) = \frac{1}{1 + e^{-z}} = \frac{1}{1 + e^{-1.0}} = \frac{1}{1 + 0.367879} = \frac{1}{1.367879} \approx \mathbf{0.7311} \quad (73.11\%)$$
-            </div>
-
-            <div class="step-item">
-              <div class="step-title">Step 4: Classification Decision</div>
-              <p>Since $P(Y = 1 \mid \mathbf{x}) = 0.7311 \ge 0.50$, the patient is classified into <strong>Class 1 (High Risk)</strong>.</p>
-            </div>
-          </div>
-
-          <div class="final-answer-box">
-            <span class="final-answer-label">Final Verified Results</span>
-            <span class="final-answer-value">Logit z = +1.0000 | Odds = 2.7183 | P(Y=1) = 0.7311 (73.11%) → Classified as Positive (1)</span>
-          </div>
-        </div>
-
-        <div class="quick-recall-box">
-          <div class="quick-recall-label">Quick Recall</div>
-          <p>
-            Logistic regression models probability via $\sigma(z) = \frac{1}{1 + e^{-z}}$. Linear in log-odds $\ln \frac{p}{1-p} = \mathbf{w}^T\mathbf{x}$. Optimized via Binary Cross-Entropy (Log Loss).
-          </p>
-        </div>
-      </section>
-
-      
-
-      <section class="revision-sheet" id="sec-revision-sheet">
-        <h2 class="section-title">Unit 3 Quick Revision Sheet (Regression Only)</h2>
-        <p>High-yield formula cheat sheet and algorithm summaries for rapid CIE-1 exam review.</p>
-
-        <div class="revision-grid">
-          <div class="revision-card">
-            <h4>Simple OLS Regression</h4>
-            <p>
-              $b_1 = \frac{n \sum XY - (\sum X)(\sum Y)}{n \sum X^2 - (\sum X)^2}$<br>
-              $b_0 = \bar{Y} - b_1 \bar{X}$<br>
-              $\hat{Y} = b_0 + b_1 X$<br>
-              $R^2 = 1 - \frac{SSE}{SST}$
-            </p>
-          </div>
-
-          <div class="revision-card">
-            <h4>Multiple Linear Regression</h4>
-            <p>
-              $\mathbf{y} = \mathbf{X} \boldsymbol{\beta} + \boldsymbol{\epsilon}$<br>
-              $\boldsymbol{\beta} = (\mathbf{X}^T \mathbf{X})^{-1} \mathbf{X}^T \mathbf{y}$<br>
-              $R^2_{\text{adj}} = 1 - \left[\frac{(1 - R^2)(n - 1)}{n - p - 1}\right]$
-            </p>
-          </div>
-
-          <div class="revision-card">
-            <h4>Ridge Regularization (L2)</h4>
-            <p>
-              Loss: $\text{MSE} + \lambda \sum \beta_j^2$<br>
-              $\boldsymbol{\beta}_{\text{Ridge}} = (\mathbf{X}^T \mathbf{X} + \lambda \mathbf{I})^{-1} \mathbf{X}^T \mathbf{y}$<br>
-              Shrinks weights; never zero.
-            </p>
-          </div>
-
-          <div class="revision-card">
-            <h4>Lasso Regularization (L1)</h4>
-            <p>
-              Loss: $\text{MSE} + \lambda \sum |\beta_j|$<br>
-              Enforces sparsity: sets weights to 0.<br>
-              Performs feature selection.
-            </p>
-          </div>
-
-          <div class="revision-card">
-            <h4>Gradient Descent Updates</h4>
-            <p>
-              $\boldsymbol{\beta}^{(t+1)} = \boldsymbol{\beta}^{(t)} - \alpha \nabla J(\boldsymbol{\beta})$<br>
-              Batch: full $n$; SGD: 1 sample;<br>
-              Mini-batch: size $B$ (e.g. 32, 64).
-            </p>
-          </div>
-
-          <div class="revision-card">
-            <h4>Logistic Classification</h4>
-            <p>
-              $\sigma(z) = \frac{1}{1 + e^{-z}}$<br>
-              $\text{Odds} = \frac{p}{1 - p} = e^z$<br>
-              $\text{Logit}(p) = \ln(\text{Odds}) = \mathbf{w}^T \mathbf{x} + b$<br>
-              Loss: Binary Cross-Entropy
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section class="questions-section" id="sec-important-questions">
-        <h2 class="section-title">Important Examination Questions (Regression)</h2>
-        <p>Curated questions structured according to VTU and Ramaiah examination standards.</p>
-
-        <h3 class="question-group-title">2-Mark / 3-Mark Questions</h3>
-
-        <details class="model-answer">
-          <summary>Q1. Differentiate between Linear Regression and Logistic Regression.</summary>
-          <div class="answer-body">
-            <strong>Linear Regression:</strong> Models continuous numerical targets $y \in \mathbb{R}$ using unbounded linear hypotheses $\hat{y} = \mathbf{w}^T\mathbf{x} + b$, evaluated via MSE.<br>
-            <strong>Logistic Regression:</strong> Models categorical class probabilities $P(y=1|\mathbf{x}) \in (0, 1)$ using the non-linear Sigmoid activation function, evaluated via Binary Cross-Entropy (Log-Loss).
-          </div>
-        </details>
-
-        <details class="model-answer">
-          <summary>Q2. Define the Sigmoid function and state its range and mathematical derivative.</summary>
-          <div class="answer-body">
-            The Sigmoid activation function is defined as $\sigma(z) = \frac{1}{1 + e^{-z}}$. It squashes any real-valued input from $(-\infty, +\infty)$ into the probability range $(0, 1)$. Its derivative is computationally efficient: $\sigma'(z) = \sigma(z)(1 - \sigma(z))$.
-          </div>
-        </details>
-
-        <details class="model-answer">
-          <summary>Q3. Why is Adjusted R² preferred over standard R² in Multiple Regression?</summary>
-          <div class="answer-body">
-            Standard $R^2$ mechanically increases or remains constant whenever a new predictor is added to a model, even if the feature is useless random noise. Adjusted $R^2$ introduces a degrees-of-freedom penalty for every additional parameter added: $R^2_{\text{adj}} = 1 - \left[\frac{(1 - R^2)(n - 1)}{n - p - 1}\right]$, ensuring it increases only if the new feature genuinely improves predictive accuracy.
-          </div>
-        </details>
-
-        <h3 class="question-group-title">5-Mark / 6-Mark Questions</h3>
-
-        <details class="model-answer">
-          <summary>Q4. Compare Ridge Regression (L2) and Lasso Regression (L1) with their loss functions and properties.</summary>
-          <div class="answer-body">
-            <strong>Ridge Regression:</strong> Adds an $L_2$ squared penalty $\lambda \sum \beta_j^2$. Has closed-form solution $\boldsymbol{\beta} = (\mathbf{X}^T\mathbf{X} + \lambda\mathbf{I})^{-1}\mathbf{X}^T\mathbf{y}$. Shrinks coefficients smoothly toward zero but never forces them to exact zero.<br><br>
-            <strong>Lasso Regression:</strong> Adds an $L_1$ absolute value penalty $\lambda \sum |\beta_j|$. Due to the sharp corners of the $L_1$ constraint diamond, it forces irrelevant coefficients to become identically zero, performing automatic embedded feature selection.
-          </div>
-        </details>
-
-        <details class="model-answer">
-          <summary>Q5. Explain the concept of Odds Ratio and Log-Odds (Logit function) in Logistic Regression.</summary>
-          <div class="answer-body">
-            <strong>Odds:</strong> The ratio of probability of occurrence to probability of non-occurrence: $\text{Odds} = \frac{p}{1-p} = e^z$.<br>
-            <strong>Logit:</strong> Taking the natural logarithm of odds yields the logit function: $\text{Logit}(p) = \ln\left(\frac{p}{1-p}\right) = z = \mathbf{w}^T\mathbf{x} + b$.<br>
-            This shows that Logistic Regression is a generalized linear model that assumes the log-odds of the positive class are a linear combination of the input predictors.
-          </div>
-        </details>
-
-        <h3 class="question-group-title">8-Mark / 10-Mark Questions</h3>
-
-        <details class="model-answer">
-          <summary>Q6. Derive the Ordinary Least Squares (OLS) closed-form formulas for slope b1 and intercept b0 in simple linear regression.</summary>
-          <div class="answer-body">
-            <strong>Objective:</strong> Minimize the Sum of Squared Residuals: $S(\beta_0, \beta_1) = \sum_{i=1}^n (y_i - (\beta_0 + \beta_1 x_i))^2$.<br><br>
-            <strong>1. Partial derivative with respect to $\beta_0$:</strong><br>
-            $\frac{\partial S}{\partial \beta_0} = -2 \sum (y_i - \beta_0 - \beta_1 x_i) = 0 \implies \sum y_i - n \beta_0 - \beta_1 \sum x_i = 0$<br>
-            Dividing by $n$: $\bar{y} - \beta_0 - \beta_1 \bar{x} = 0 \implies \mathbf{\beta_0 = \bar{y} - \beta_1 \bar{x}}$.<br><br>
-            <strong>2. Partial derivative with respect to $\beta_1$:</strong><br>
-            $\frac{\partial S}{\partial \beta_1} = -2 \sum x_i (y_i - \beta_0 - \beta_1 x_i) = 0 \implies \sum x_i y_i - \beta_0 \sum x_i - \beta_1 \sum x_i^2 = 0$<br>
-            Substitute $\beta_0 = \bar{y} - \beta_1 \bar{x}$:<br>
-            $\sum x_i y_i - (\bar{y} - \beta_1 \bar{x})\sum x_i - \beta_1 \sum x_i^2 = 0 \implies \sum x_i y_i - \bar{y}\sum x_i = \beta_1 \left( \sum x_i^2 - \bar{x}\sum x_i \right)$<br>
-            Using algebraic identities $\sum x_i y_i - n\bar{x}\bar{y} = \sum (x_i - \bar{x})(y_i - \bar{y})$ and $\sum x_i^2 - n\bar{x}^2 = \sum (x_i - \bar{x})^2$:<br>
-            $$\mathbf{\beta_1 = \frac{\sum_{i=1}^n (x_i - \bar{x})(y_i - \bar{y})}{\sum_{i=1}^n (x_i - \bar{x})^2} = \frac{n \sum x_i y_i - (\sum x_i)(\sum y_i)}{n \sum x_i^2 - (\sum x_i)^2}}$$
-          </div>
-        </details>
-      </section>
-
-      <section id="sec-questions-asked-before" class="notes-section exam-archive">
-        <div class="section-badge">&block; ARCHIVE</div>
-        <h2 class="section-title">Solved Questions from Past Department Examinations</h2>
-        <p class="section-lead">Transcribed directly from official Ramaiah Institute of Technology papers in <code>notes/ml/practice/ml-cie-1-2-see.pdf</code> (CIE-1 March 2026, Course Code 23IS62) and faculty coursework:</p>
-
-        <!-- CIE-1 Q1.c: Hours Studied vs Marks Regression -->
-        <div class="archive-item">
-          <div class="archive-header">
-            <span class="archive-source">Ramaiah Internal Assessment - I (March 2026) &bull; Q 1(c)</span>
-            <span class="archive-marks">[3 Marks &bull; Blooms L3, CO3]</span>
-          </div>
-          <p class="archive-q">"The following data represents hours studied (X) and marks obtained (Y): X = [2, 4, 6, 8, 10], Y = [50, 60, 65, 80, 85]. i. Compute slope (b) and intercept (a). ii. Write the regression equation. iii. Predict marks for X = 7 hours."</p>
-          <div class="archive-answer" style="margin-top:0.6rem; font-size:14.5px; line-height:1.6;">
-            <p><strong>Step 1: Compute Means ($n=5$):</strong></p>
-            $$\bar{X} = \frac{2 + 4 + 6 + 8 + 10}{5} = \frac{30}{5} = \mathbf{6.0}, \quad \bar{Y} = \frac{50 + 60 + 65 + 80 + 85}{5} = \frac{340}{5} = \mathbf{68.0}$$
-            <p><strong>Step 2: Compute Summations:</strong></p>
-            $$\sum X = 30, \quad \sum Y = 340, \quad \sum X^2 = 220, \quad \sum XY = (2)(50) + (4)(60) + (6)(65) + (8)(80) + (10)(85) = 2220$$
-            <p><strong>Step 3: Compute Slope (b) and Intercept (a):</strong></p>
-            $$b = \frac{n \sum XY - (\sum X)(\sum Y)}{n \sum X^2 - (\sum X)^2} = \frac{5(2220) - (30)(340)}{5(220) - (30)^2} = \frac{11100 - 10200}{1100 - 900} = \frac{900}{200} = \mathbf{4.5000}$$
-            $$a = \bar{Y} - b\bar{X} = 68.0 - (4.5000)(6.0) = 68.0 - 27.0 = \mathbf{41.0000}$$
-            <p><strong>Step 4: Regression Equation &amp; Prediction:</strong></p>
-            $$\text{Regression Equation: } \hat{Y} = 41.0000 + 4.5000 X$$
-            $$\text{For } X = 7 \text{ hours: } \hat{Y}(7) = 41.0000 + 4.5000(7) = 41.0000 + 31.50 = \mathbf{72.50 \text{ marks}}$$
-          </div>
-        </div>
-
-        <!-- CIE-1 Q2.c: Logistic vs Linear -->
-        <div class="archive-item">
-          <div class="archive-header">
-            <span class="archive-source">Ramaiah Internal Assessment - I (March 2026) &bull; Q 2(c)</span>
-            <span class="archive-marks">[3 Marks &bull; Blooms L2, CO3]</span>
-          </div>
-          <p class="archive-q">"Differentiate Logistic Regression and Linear Regression in machine learning."</p>
-          <div class="archive-answer" style="margin-top:0.6rem; font-size:14.5px; line-height:1.6;">
-            <p>1. <strong>Output Target:</strong> Linear Regression predicts continuous numeric quantities $y \in (-\infty, +\infty)$, whereas Logistic Regression predicts discrete probabilities $P(y=1|\mathbf{x}) \in (0, 1)$ mapped to class labels $\{0, 1\}$.</p>
-            <p>2. <strong>Hypothesis Function:</strong> Linear regression uses $\hat{y} = \mathbf{w}^T\mathbf{x} + b$; logistic regression wraps the linear score inside the Sigmoid function $\sigma(z) = 1/(1+e^{-z})$.</p>
-            <p>3. <strong>Loss Function:</strong> Linear regression minimizes Mean Squared Error (MSE), whereas logistic regression minimizes Binary Cross-Entropy (Log-Loss) because MSE is non-convex when combined with the sigmoid activation function.</p>
-          </div>
-        </div>
-      </section>
-
-      <section id="sec-practice-problems" class="notes-section practice-problems">
-        <div class="section-badge">&block; PRACTICE</div>
-        <h2 class="section-title">Practice Problems (Step-by-Step Verified Solutions)</h2>
-        <p class="section-lead">The following problems are drawn from the faculty problem sheets (<code>Linear_Regression and multiple linear regression_problems.docx</code> and <code>Linear &amp; ridge regression....docx</code>) with verified step-by-step arithmetic:</p>
-
-        <!-- Problem 1: Ice Cream Sales vs Temperature -->
-        <div class="practice-item">
-          <div class="practice-header">
-            <span class="practice-num">Problem 1: Simple Linear Regression &bull; Ice Cream Sales vs Temperature</span>
-            <span class="practice-difficulty">Easy &bull; Verified Formula</span>
-          </div>
-          <p class="practice-q">A shop records daily temperature (°C) and corresponding ice cream sales (units) for 8 days: $X = [20, 22, 24, 26, 28, 30, 32, 34]$, $Y = [120, 135, 150, 165, 180, 195, 210, 225]$. 1. Find the regression equation. 2. Predict sales when temperature is 29°C.</p>
-          <div class="practice-solution" style="margin-top:0.6rem; font-size:14.5px; line-height:1.6;">
-            <p><strong>Summations ($n=8$):</strong> $\sum X = 216 \implies \bar{X} = 27.00$, $\sum Y = 1380 \implies \bar{Y} = 172.50$, $\sum X^2 = 6000$, $\sum XY = 38520$.</p>
-            <p><strong>Slope:</strong> $b = \frac{8(38520) - (216)(1380)}{8(6000) - (216)^2} = \frac{308160 - 298080}{48000 - 46656} = \frac{10080}{1344} = \mathbf{7.5000}$.</p>
-            <p><strong>Intercept:</strong> $a = 172.50 - (7.5000)(27.00) = 172.50 - 202.50 = \mathbf{-30.0000}$.</p>
-            <p><strong>Equation:</strong> $\hat{Y} = -30.0000 + 7.5000 X$. For $X = 29^\circ\text{C}$: $\hat{Y}(29) = -30.0 + 7.5(29) = \mathbf{187.50 \text{ units}}$.</p>
-          </div>
-        </div>
-
-        <!-- Problem 2: Ridge Regression Penalty -->
-        <div class="practice-item">
-          <div class="practice-header">
-            <span class="practice-num">Problem 2: Regularization &bull; Ridge vs OLS Coefficient Shrinkage</span>
-            <span class="practice-difficulty">Moderate &bull; Verified Matrix Math</span>
-          </div>
-          <p class="practice-q">Given centered 1D feature data where $\sum x_i^2 = 100$ and $\sum x_i y_i = 400$. Calculate the OLS slope and the Ridge slope for regularization penalty $\lambda = 20$.</p>
-          <div class="practice-solution" style="margin-top:0.6rem; font-size:14.5px; line-height:1.6;">
-            <p><strong>OLS Slope:</strong> $\beta_{\text{OLS}} = \frac{\sum x_i y_i}{\sum x_i^2} = \frac{400}{100} = \mathbf{4.0000}$.</p>
-            <p><strong>Ridge Slope ($\lambda = 20$):</strong> $\beta_{\text{Ridge}} = \frac{\sum x_i y_i}{\sum x_i^2 + \lambda} = \frac{400}{100 + 20} = \frac{400}{120} = \mathbf{3.3333}$.</p>
-            <p><strong>Conclusion:</strong> The Ridge penalty successfully shrunk the coefficient from $4.00$ to $3.33$ (a 16.7% shrinkage), dampening sensitivity to potential noise in the feature.</p>
-          </div>
-        </div>
-      </section>
+      <!-- Unit Content Sections -->
+      <section class="note-section" id="study-guide"><div class="kicker">Autumn / Winter academic edition</div><h2 class="section-title">How to use this guide</h2><p>Study in this order: concept → formula → worked numerical → PYQ solution → self-check. For algorithm questions, show the steps and stopping condition. For numerical questions, show the formula, substitution, intermediate calculations and final interpretation.</p><div class="callout warn"><strong>Source and scope note:</strong> Based on the supplied IS61/IS62 question papers (2023–July 2026). The 120-page textbook extract contributes Chapter 4 Similarity-based Learning, Chapter 5 Regression Analysis, Chapter 6 Decision Tree Learning and Chapter 8 Bayesian Learning. SVM sections are expanded from PYQs and standard ML formulations. Confirm current unit boundaries against your course's latest syllabus.</div><span class="tag">Syllabus topic map</span><span class="tag">Worked numericals</span><span class="tag">PYQ solutions</span><span class="tag">Flowcharts</span><span class="tag">Revision checklist</span></section>
+
+      <section class="note-section" id="overview">
+<div class="kicker">CO3 · Supervised learning</div><h2 class="section-title">1. Unit III overview</h2>
+<p>The supplied IS61/IS62 papers place similarity-based learning, KNN, regression, decision trees (ID3/CART), Naïve Bayes and Support Vector Machines in Unit III / CO3.</p>
+<div class="table-wrap"><table><tr><th>Topic</th><th>Expected exam skills</th></tr><tr><td>KNN and similarity methods</td><td>Calculate distances, select neighbours, classify or regress, use weighted KNN.</td></tr><tr><td>Regression</td><td>Fit least-squares line, predict a value, interpret multiple regression and evaluate errors.</td></tr><tr><td>Decision trees</td><td>Calculate entropy, information gain, Gini and construct ID3/CART trees.</td></tr><tr><td>Naïve Bayes</td><td>Calculate priors, likelihoods, posterior class scores and classify a query.</td></tr><tr><td>SVM</td><td>Explain maximum margin, support vectors, hard/soft margin and kernels.</td></tr></table></div>
+
+<div class="callout good"><strong>Textbook coverage:</strong> the supplied 120-page PDF contains Chapter 4 Similarity-based Learning, Chapter 5 Regression Analysis, Chapter 6 Decision Tree Learning and Chapter 8 Bayesian Learning. SVM is included from the question papers and standard SVM formulations; the uploaded extract does not contain a full SVM chapter.</div>
+</section>
+
+      <section class="note-section" id="knn">
+<h2 class="section-title">2. Similarity-based (instance-based) learning</h2>
+<p>Similarity-based learning predicts a new instance by comparing it with stored training instances. It is also called <strong>instance-based</strong>, <strong>memory-based</strong> or <strong>lazy learning</strong>: the system stores examples and performs much of the work when a query arrives.</p>
+<h3 class="subsection-title">Instance-based versus model-based learning</h3>
+<div class="table-wrap"><table><tr><th>Instance-based / lazy</th><th>Model-based / eager</th></tr><tr><td>Retains training examples.</td><td>Builds a general model during training.</td></tr><tr><td>More computation at prediction time.</td><td>More computation at training time; often faster prediction.</td></tr><tr><td>Can make local predictions.</td><td>Usually uses a global fitted model.</td></tr><tr><td>KNN, weighted KNN, LWR.</td><td>Linear regression, decision tree, Naïve Bayes.</td></tr></table></div>
+
+<h3 class="subsection-title">K-Nearest Neighbour (KNN)</h3><p>KNN is a non-parametric algorithm for classification and regression. It finds the k closest training examples and uses their class labels or target values to predict the query.</p>
+<ol><li>Choose k and a distance measure.</li><li>Scale features if they use different units or ranges.</li><li>Compute the query-to-training distances.</li><li>Sort distances and select the k smallest.</li><li>Classification: majority vote. Regression: average target values.</li></ol>
+<div class="formula math-equation"><div class="equation-heading">Euclidean distance</div><div class="math-render">\[d(\mathbf{x},\mathbf{z})=\sqrt{\sum_{i=1}^{m}(x_i-z_i)^2}\]</div></div><div class="formula math-equation"><div class="equation-heading">Manhattan distance</div><div class="math-render">\[d(\mathbf{x},\mathbf{z})=\sum_{i=1}^{m}|x_i-z_i|\]</div></div><div class="formula math-equation"><div class="equation-heading">Minkowski distance</div><div class="math-render">\[d_p(\mathbf{x},\mathbf{z})=\left(\sum_{i=1}^{m}|x_i-z_i|^p\right)^{1/p}\]</div></div><div class="formula math-equation"><div class="equation-heading">Chebyshev distance</div><div class="math-render">\[d_\infty(\mathbf{x},\mathbf{z})=\max_i|x_i-z_i|\]</div></div>
+<figure class="visual-figure" role="group" aria-label="KNN scatter plot showing query and neighbour groups"><div class="visual-frame"><svg viewBox="0 0 820 300" role="img" aria-label="K nearest neighbours with query point"><circle cx="285" cy="150" r="105" fill="#e8eee6" fill-opacity=".75" stroke="#55715e" stroke-dasharray="7 5" stroke-width="2"/><circle cx="285" cy="150" r="155" fill="none" stroke="#b88d78" stroke-dasharray="5 6" stroke-width="1.5"/><g fill="#55715e"><circle cx="250" cy="105" r="8"/><circle cx="320" cy="118" r="8"/><circle cx="235" cy="188" r="8"/><circle cx="385" cy="185" r="8"/></g><g fill="#702d3c"><circle cx="470" cy="65" r="8"/><circle cx="530" cy="135" r="8"/><circle cx="450" cy="230" r="8"/></g><path d="M285 140 V160 M275 150 H295" stroke="#9a6a35" stroke-width="4"/><g class="vlabel"><text x="285" y="20" text-anchor="middle">Query instance</text><text x="285" y="282" text-anchor="middle">k = 3: three nearest points vote</text><text x="540" y="30">Farther examples</text></g><path d="M300 140 L460 65 M300 150 L520 135 M300 160 L450 230" stroke="#9a6a35" stroke-width="1.5" stroke-dasharray="4 4" fill="none"/></svg></div><figcaption>The query is classified using its k closest training examples; colours represent classes.</figcaption></figure>
+<h3 class="subsection-title">Worked example: classify a query with k=3</h3><p>Training instances: (1,1)→Pass, (2,1)→Pass, (4,3)→Fail, (5,4)→Fail. Query=(3,2).</p>
+<div class="table-wrap"><table><tr><th>Point</th><th>Class</th><th>Distance</th></tr><tr><td>(1,1)</td><td>Pass</td><td>√5=2.236</td></tr><tr><td>(2,1)</td><td>Pass</td><td>√2=1.414</td></tr><tr><td>(4,3)</td><td>Fail</td><td>√2=1.414</td></tr><tr><td>(5,4)</td><td>Fail</td><td>√8=2.828</td></tr></table></div>
+
+<div class="answer"><strong>Nearest three:</strong> (2,1) Pass, (4,3) Fail, (1,1) Pass. Pass gets two votes, so predict <strong>Pass</strong>.</div>
+<h3 class="subsection-title">Choosing k and common errors</h3><ul><li>Small k is sensitive to noise and can have high variance.</li><li>Large k smooths the boundary but can have higher bias.</li><li>Odd k can reduce ties in binary classification.</li><li>Cross-validation can select k.</li><li>Feature scaling is important because a large-range feature can dominate the distance.</li></ul>
+<div class="pyq"><div class="meta">PYQ · July 2024 and later papers · KNN / similarity</div><h4>How to structure a KNN answer</h4><p>Write the distance formula; calculate every distance; sort in ascending order; list the k selected neighbours; show majority vote or mean; then state the predicted class/value.</p></div>
+
+
+<div class="deepwalk" id="detailed-knn-regression">
+<h3 class="subsection-title">Detailed PYQ solution: KNN regression — 2023, Unit III, Q5(a) (10 marks)</h3>
+<p><strong>Question:</strong> Predict Weight for a new instance with Height = 5.5 and Age = 38, using k = 3. The target is continuous, so this is <em>KNN regression</em>, not majority-vote classification.</p>
+<h4>Step 1 — State the distance formula</h4>
+<div class="formula">\[d((h,a),(h_i,a_i))=\sqrt{(h-h_i)^2+(a-a_i)^2}\]</div>
+<p>Query point: \(Q=(5.5,38)\). Compute the distance from Q to every training row.</p>
+<h4>Step 2 — Calculate all ten distances</h4>
+<div class="table-wrap"><table>
+<tr><th>Row</th><th>(Height, Age)</th><th>Substitution</th><th>Distance</th><th>Weight</th></tr>
+<tr><td>1</td><td>(5.00,45)</td><td>\(\sqrt{(0.50)^2+(-7)^2}\)</td><td>7.0178</td><td>59</td></tr>
+<tr><td>2</td><td>(5.11,46)</td><td>\(\sqrt{(0.39)^2+(-8)^2}\)</td><td>8.0095</td><td>77</td></tr>
+<tr><td>3</td><td>(5.60,55)</td><td>\(\sqrt{(-0.10)^2+(-17)^2}\)</td><td>17.0003</td><td>61</td></tr>
+<tr><td>4</td><td>(5.70,56)</td><td>\(\sqrt{(-0.20)^2+(-18)^2}\)</td><td>18.0011</td><td>65</td></tr>
+<tr><td>5</td><td>(5.40,28)</td><td>\(\sqrt{(0.10)^2+10^2}\)</td><td>10.0005</td><td>50</td></tr>
+<tr><td>6</td><td>(5.30,35)</td><td>\(\sqrt{(0.20)^2+3^2}\)</td><td>3.0067</td><td>53</td></tr>
+<tr><td>7</td><td>(5.00,46)</td><td>\(\sqrt{(0.50)^2+(-8)^2}\)</td><td>8.0156</td><td>59</td></tr>
+<tr><td>8</td><td>(4.11,26)</td><td>\(\sqrt{(1.39)^2+12^2}\)</td><td>12.0803</td><td>67</td></tr>
+<tr><td>9</td><td>(5.30,57)</td><td>\(\sqrt{(0.20)^2+(-19)^2}\)</td><td>19.0011</td><td>57</td></tr>
+<tr><td>10</td><td>(5.50,43)</td><td>\(\sqrt{0^2+(-5)^2}\)</td><td>5.0000</td><td>55</td></tr>
+</table></div>
+<h4>Step 3 — Sort and select the k=3 nearest rows</h4>
+<p>The three smallest distances are row 6 (3.0067), row 10 (5.0000) and row 1 (7.0178).</p>
+<h4>Step 4 — Average their target values</h4>
+<div class="formula">\[\widehat{W}=\frac{53+55+59}{3}=\frac{167}{3}=55.6667\]</div>
+<div class="result"><strong>Predicted weight = 55.67 kg.</strong></div>
+<div class="warning"><strong>Exam distinction:</strong> The paper asks for KNN regression and does not specify distance weighting. The standard answer is the arithmetic mean of the three neighbour targets. Do not silently replace it with inverse-distance weighting. If explicitly asked for weighted KNN, state the weight rule and then calculate a weighted mean separately.</div>
+<h3 class="subsection-title">Detailed worked example: KNN classification</h3>
+<p>Training points: (1,1) Pass, (2,1) Pass, (4,3) Fail, (5,4) Fail. Query Q=(3,2), k=3.</p>
+<div class="table-wrap"><table><tr><th>Point</th><th>Distance calculation</th><th>Distance</th><th>Class</th></tr>
+<tr><td>(1,1)</td><td>\(\sqrt{(3-1)^2+(2-1)^2}=\sqrt5\)</td><td>2.236</td><td>Pass</td></tr>
+<tr><td>(2,1)</td><td>\(\sqrt{(3-2)^2+(2-1)^2}=\sqrt2\)</td><td>1.414</td><td>Pass</td></tr>
+<tr><td>(4,3)</td><td>\(\sqrt{(3-4)^2+(2-3)^2}=\sqrt2\)</td><td>1.414</td><td>Fail</td></tr>
+<tr><td>(5,4)</td><td>\(\sqrt{(3-5)^2+(2-4)^2}=\sqrt8\)</td><td>2.828</td><td>Fail</td></tr></table></div>
+<p>Nearest three: Pass, Fail, Pass. Pass gets 2 votes against 1.</p>
+<div class="result"><strong>Predicted class = Pass.</strong></div>
+</div>
+
+
+
+<div class="deepwalk" id="detailed-k-choice">
+<h3 class="subsection-title">Detailed PYQ: Effect of k in KNN — 2023, Q6(c) (4 marks)</h3>
+<p>Take a one-dimensional training set with labelled positions: A-class at 1, 2, 3 and B-class at 7, 8, 9. Query point is \(x=4.5\).</p>
+<div class="table-wrap"><table><tr><th>Training point</th><th>Distance from 4.5</th><th>Class</th></tr>
+<tr><td>3</td><td>1.5</td><td>A</td></tr><tr><td>7</td><td>2.5</td><td>B</td></tr>
+<tr><td>2</td><td>2.5</td><td>A</td></tr><tr><td>8</td><td>3.5</td><td>B</td></tr>
+<tr><td>1</td><td>3.5</td><td>A</td></tr><tr><td>9</td><td>4.5</td><td>B</td></tr></table></div>
+<ul><li><strong>k=1:</strong> only nearest point 3 votes → A.</li><li><strong>k=3:</strong> nearest labels A,B,A → A (2 votes).</li><li><strong>k=5:</strong> labels A,B,A,B,A → A (3 votes).</li><li><strong>k=6:</strong> all points vote, giving A=3 and B=3; this is a tie and requires a tie-breaking rule.</li></ul>
+<p>In general, a very small k produces a jagged, noise-sensitive boundary (low bias, higher variance). A very large k smooths the boundary and may allow distant points to dominate (higher bias, lower variance). Select k using validation or cross-validation; odd k is often convenient for binary classes because it reduces ties.</p>
+<div class="result"><strong>Exam conclusion:</strong> decreasing k makes KNN more local and sensitive to noise; increasing k makes it smoother but may underfit local structure.</div>
+</div>
+
+</section>
+
+      <section class="note-section" id="weighted">
+<h2 class="section-title">3. Weighted KNN, nearest centroid and LWR</h2>
+<h3 class="subsection-title">Weighted KNN</h3><p>Weighted KNN gives closer neighbours more influence than farther neighbours. A common inverse-distance weight is:</p><div class="formula math-equation"><div class="math-render">\[w_i=\frac{1}{d_i^p}\qquad (p=1\text{ or }2)\]</div></div><div class="formula math-equation"><div class="math-render">\[\widehat{y}=\frac{\sum_{i=1}^{k}w_i y_i}{\sum_{i=1}^{k}w_i}\]</div></div>
+<h4>Worked example</h4><p>Three neighbours have distances 1, 2, 4 and regression targets 10, 20, 30. With p=1:</p><div class="formula math-equation"><div class="math-render">\[\widehat{y}=\frac{\frac{10}{1}+\frac{20}{2}+\frac{30}{4}}{1+\frac12+\frac14}=\frac{27.5}{1.75}\approx 15.71\]</div></div><p>The ordinary average would be 20; weighting moves the prediction closer to the nearest target.</p>
+<h3 class="subsection-title">PYQ · 2023 · Unit III · Q5(a) · KNN regression</h3><p>Predict Weight for a query Height=5.5, Age=38, k=3, using the table in the paper:</p>
+<div class="table-wrap"><table><tr><th>Row</th><th>Height</th><th>Age</th><th>Weight</th></tr><tr><td>1</td><td>5.00</td><td>45</td><td>59</td></tr><tr><td>2</td><td>5.11</td><td>46</td><td>77</td></tr><tr><td>3</td><td>5.60</td><td>55</td><td>61</td></tr><tr><td>4</td><td>5.70</td><td>56</td><td>65</td></tr><tr><td>5</td><td>5.40</td><td>28</td><td>50</td></tr><tr><td>6</td><td>5.30</td><td>35</td><td>53</td></tr><tr><td>7</td><td>5.00</td><td>46</td><td>59</td></tr><tr><td>8</td><td>4.11</td><td>26</td><td>67</td></tr><tr><td>9</td><td>5.30</td><td>57</td><td>57</td></tr><tr><td>10</td><td>5.50</td><td>43</td><td>55</td></tr></table></div>
+
+<p>Using Euclidean distance in the (Height,Age) space, the three nearest rows are:</p>
+<div class="table-wrap"><table><tr><th>Row</th><th>Distance</th><th>Weight</th></tr><tr><td>6</td><td>√[(5.5−5.3)²+(38−35)²]=3.0067</td><td>53</td></tr><tr><td>10</td><td>5.0000</td><td>55</td></tr><tr><td>1</td><td>√[(0.5)²+7²]=7.0178</td><td>59</td></tr></table></div>
+
+<div class="answer"><strong>Ordinary KNN regression:</strong> (53+55+59)/3=<strong>55.67 kg</strong>. Inverse-distance weighting with w=1/d gives approximately <strong>54.86 kg</strong>. The paper does not specify a weighted-mean rule, so use ordinary averaging unless the instructor requires weighted KNN.</div>
+<h3 class="subsection-title">Nearest Centroid Classifier</h3><p>Compute the mean vector for each class, then assign the query to the nearest centroid:</p><div class="formula math-equation"><div class="math-render">\[\boldsymbol{\mu}_k=\frac{1}{n_k}\sum_{\mathbf{x}\in C_k}\mathbf{x}\]</div></div><p>Example: A centroid (4,2); B centroid (7,6); query (6,5). Distances are √13=3.606 to A and √2=1.414 to B. Predict B.</p>
+<h3 class="subsection-title">Locally Weighted Regression (LWR)</h3><p>LWR fits a local regression around the query. Nearby instances get higher Gaussian weights:</p><div class="formula math-equation"><div class="math-render">\[w_i=\exp\left(-\frac{\|\mathbf{x}_i-\mathbf{x}_0\|^2}{2\tau^2}\right)\]</div></div><div class="formula math-equation"><div class="math-render">\[J(\boldsymbol{\beta})=\sum_i w_i\left[y_i-(\beta_0+\beta_1x_i)\right]^2\]</div></div><p>τ is the bandwidth. Smaller τ focuses more strongly on close points; larger τ creates a smoother, more global fit.</p>
+</section>
+
+      <section class="note-section" id="regression">
+<h2 class="section-title">4. Regression analysis</h2><p>Regression is supervised learning for predicting a continuous numerical response. In simple regression, x is the predictor and y is the response.</p>
+<h3 class="subsection-title">Correlation, causation and linearity</h3><ul><li>Correlation measures association, not necessarily causation.</li><li>Regression predicts a response from input features.</li><li>A linear model fits a straight line; non-linear relationships may require transformations or other models.</li></ul>
+<h3 class="subsection-title">Simple linear regression</h3><div class="formula math-equation"><div class="math-render">\[\widehat{y}=a+bx\]</div></div><div class="formula math-equation"><div class="math-render">\[b=\frac{\sum_i(x_i-\bar{x})(y_i-\bar{y})}{\sum_i(x_i-\bar{x})^2},\qquad a=\bar{y}-b\bar{x}\]</div></div><div class="formula math-equation"><div class="math-render">\[\mathrm{SSE}=\sum_i\left[y_i-(a+bx_i)\right]^2\]</div></div>
+<figure class="visual-figure" role="group" aria-label="Linear regression scatter plot and fitted line"><div class="visual-frame"><svg viewBox="0 0 820 300" role="img" aria-label="Simple linear regression scatter and fitted line"><path d="M75 30 V245 H760" stroke="#482c2d" stroke-width="2" fill="none"/><g fill="#b88d78"><circle cx="145" cy="202" r="6"/><circle cx="235" cy="180" r="6"/><circle cx="330" cy="163" r="6"/><circle cx="420" cy="118" r="6"/><circle cx="510" cy="105" r="6"/><circle cx="600" cy="66" r="6"/><circle cx="690" cy="52" r="6"/></g><path d="M115 222 L720 34" stroke="#702d3c" stroke-width="3"/><g stroke="#9a6a35" stroke-width="1.5" stroke-dasharray="5 5"><path d="M420 118 V126"/><path d="M600 66 V68"/></g><g class="vlabel"><text x="410" y="280" text-anchor="middle">Predictor x</text><text x="35" y="35">Response y</text><text x="630" y="145">Fitted line ŷ=a+bx</text><text x="210" y="80">Residual = actual − predicted</text></g></svg></div><figcaption>Least-squares regression fits a line by minimising squared residuals.</figcaption></figure>
+<h3 class="subsection-title">PYQ · July 2024 · Unit III · Q5(a) · 6 marks</h3><p>Sales data: x=2005,2006,2007,2008,2009 and y=12,19,26,37,45 million dollars.</p>
+<div class="table-wrap"><table><tr><th>Quantity</th><th>Value</th></tr><tr><td>x̄</td><td>2007</td></tr><tr><td>ȳ</td><td>27.8</td></tr><tr><td>Σ(x−x̄)(y−ȳ)</td><td>84</td></tr><tr><td>Σ(x−x̄)²</td><td>10</td></tr></table></div>
+<div class="formula math-equation"><div class="math-render">\[a=\frac{84}{10}=8.4,\qquad b=27.8-8.4(2007)=-16831\]</div></div><div class="answer">Regression line: <strong>ŷ=8.4x−16831</strong>. At 2012, ŷ=8.4(2012)−16831=<strong>69.8 million dollars</strong>. An equivalent stable form is ŷ=12+8.4(year−2005).</div>
+<h3 class="subsection-title">PYQ · July/August 2025 · Unit III · Q5(a) · 8 marks</h3><p>x=0,1,2,3,4 and y=2,3,5,4,6. The paper writes the line as y=ax+b, where a is slope and b is intercept:</p><div class="formula math-equation"><div class="math-render">\[\bar{x}=2,\quad \bar{y}=4,\quad \sum_i(x_i-\bar{x})(y_i-\bar{y})=9,\quad \sum_i(x_i-\bar{x})^2=10\]</div></div><div class="answer">Slope a=0.9; intercept b=4−0.9(2)=2.2. Therefore <strong>ŷ=0.9x+2.2</strong>. At x=10, ŷ=<strong>11.2</strong>.</div>
+<h3 class="subsection-title">Multiple linear regression</h3><div class="formula math-equation"><div class="math-render">\[\widehat{y}=\beta_0+\beta_1x_1+\beta_2x_2+\cdots+\beta_px_p\]</div></div><div class="formula math-equation"><div class="math-render">\[\widehat{\boldsymbol{\beta}}=(X^{T}X)^{-1}X^{T}\mathbf{y}\]</div></div>
+<h3 class="subsection-title">PYQ · July 2026 · Unit III · Q5(a) · 8 marks</h3><p>Housing data: (Size, Bedrooms, Age, Price) = (1200,2,10,50), (1500,3,8,65), (1800,3,6,80), (2000,4,5,90).</p><p>With an intercept and three predictors, the four observations exactly determine four coefficients. The exact fit is:</p><div class="answer"><strong>Price=−10+0.05(Size)+0(Bedrooms)+0(Age)</strong>, i.e. Price=−10+0.05×Size for these four rows. This saturated model has no residual degrees of freedom; it does not prove bedrooms or age are irrelevant.</div>
+
+<div class="deepwalk" id="detailed-regression-pyqs">
+<h3 class="subsection-title">Detailed PYQ solution: Least-squares regression — July 2024, Unit III, Q5(a) (6 marks)</h3><p class="small"><strong>Notation from the paper:</strong> it prints \(y=ax+b\). In this question, \(a\) is the slope and \(b\) is the intercept. The generic chapter formula may use different letters.</p>
+<p><strong>Data:</strong> Year \(x\): 2005, 2006, 2007, 2008, 2009. Sales \(y\): 12, 19, 26, 37, 45 million dollars. Find the line \(y=a+bx\) and estimate sales for 2012.</p>
+<h4>Step 1 — Make the working table</h4>
+<div class="table-wrap"><table><tr><th>Year x</th><th>Sales y</th><th>\(x-\bar{x}\)</th><th>\(y-\bar{y}\)</th><th>Product</th><th>\((x-\bar{x})^2\)</th></tr>
+<tr><td>2005</td><td>12</td><td>−2</td><td>−15.8</td><td>31.6</td><td>4</td></tr>
+<tr><td>2006</td><td>19</td><td>−1</td><td>−8.8</td><td>8.8</td><td>1</td></tr>
+<tr><td>2007</td><td>26</td><td>0</td><td>−1.8</td><td>0</td><td>0</td></tr>
+<tr><td>2008</td><td>37</td><td>1</td><td>9.2</td><td>9.2</td><td>1</td></tr>
+<tr><td>2009</td><td>45</td><td>2</td><td>17.2</td><td>34.4</td><td>4</td></tr>
+<tr><th>Sum</th><th>139</th><th>0</th><th>0</th><th>84</th><th>10</th></tr></table></div>
+<p>\(\bar{x}=10035/5=2007\), and \(\bar{y}=139/5=27.8\).</p>
+<h4>Step 2 — Calculate slope</h4>
+<div class="formula">\[b=\frac{\sum(x_i-\bar{x})(y_i-\bar{y})}{\sum(x_i-\bar{x})^2}=\frac{84}{10}=8.4\]</div>
+<h4>Step 3 — Calculate intercept</h4>
+<div class="formula">\[a=\bar{y}-b\bar{x}=27.8-8.4(2007)=-16831\]</div>
+<div class="answer"><strong>Regression line:</strong> \(\widehat y=-16831+8.4x\).</div>
+<h4>Step 4 — Predict 2012 sales</h4>
+<div class="formula">\[\widehat y(2012)=-16831+8.4(2012)=69.8\]</div>
+<div class="result"><strong>Estimated 2012 sales = $69.8 million.</strong> A numerically clearer equivalent form is \(\widehat y=12+8.4(\text{Year}-2005)\).</div>
+
+<h3 class="subsection-title">Detailed PYQ solution: Regression — July/August 2025, Unit III, Q5(a) (8 marks)</h3><p class="small"><strong>Notation from the paper:</strong> \(y=ax+b\), with \(a\) as slope and \(b\) as intercept.</p>
+<p>Given \(x=(0,1,2,3,4)\), \(y=(2,3,5,4,6)\). Find \(\widehat y=a+bx\) and predict at x=10.</p>
+<div class="table-wrap"><table><tr><th>x</th><th>y</th><th>x−2</th><th>y−4</th><th>Product</th><th>Square</th></tr>
+<tr><td>0</td><td>2</td><td>−2</td><td>−2</td><td>4</td><td>4</td></tr>
+<tr><td>1</td><td>3</td><td>−1</td><td>−1</td><td>1</td><td>1</td></tr>
+<tr><td>2</td><td>5</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+<tr><td>3</td><td>4</td><td>1</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>4</td><td>6</td><td>2</td><td>2</td><td>4</td><td>4</td></tr>
+<tr><th>Sum</th><th>20</th><th>0</th><th>0</th><th>9</th><th>10</th></tr></table></div>
+<p>\(\bar x=2\), \(\bar y=4\). Therefore \(b=9/10=0.9\), and \(a=4-(0.9)(2)=2.2\).</p>
+<div class="formula">\[\boxed{\widehat y=2.2+0.9x}\qquad \widehat y(10)=2.2+9=11.2\]</div>
+<div class="result"><strong>Predicted value at x=10 is 11.2.</strong></div>
+
+<h3 class="subsection-title">Detailed PYQ solution: Multiple regression — July 2026, Unit III, Q5(a) (8 marks)</h3>
+<p>The question gives four houses and asks for price from size, bedrooms and age.</p>
+<div class="table-wrap"><table><tr><th>House</th><th>Size \(x_1\)</th><th>Bedrooms \(x_2\)</th><th>Age \(x_3\)</th><th>Price y</th></tr>
+<tr><td>1</td><td>1200</td><td>2</td><td>10</td><td>50</td></tr>
+<tr><td>2</td><td>1500</td><td>3</td><td>8</td><td>65</td></tr>
+<tr><td>3</td><td>1800</td><td>3</td><td>6</td><td>80</td></tr>
+<tr><td>4</td><td>2000</td><td>4</td><td>5</td><td>90</td></tr></table></div>
+<p>Assume the standard model \(\widehat y=\beta_0+\beta_1x_1+\beta_2x_2+\beta_3x_3\). Substituting each row gives four simultaneous equations:</p>
+<pre>β0 + 1200β1 + 2β2 + 10β3 = 50
+β0 + 1500β1 + 3β2 +  8β3 = 65
+β0 + 1800β1 + 3β2 +  6β3 = 80
+β0 + 2000β1 + 4β2 +  5β3 = 90</pre>
+<p>Subtract equation 1 from 2: \(15=300\beta_1+\beta_2-2\beta_3\). Subtract equation 2 from 3: \(15=300\beta_1-2\beta_3\). Subtract these two relations to obtain \(\beta_2=0\).</p>
+<p>Subtract equation 3 from 4: \(10=200\beta_1+\beta_2-\beta_3\). Since \(\beta_2=0\), \(\beta_3=200\beta_1-10\). Substitute into \(15=300\beta_1-2\beta_3\): \(15=300\beta_1-400\beta_1+20\), so \(\beta_1=0.05\). Then \(\beta_3=0\). Substituting into equation 1 gives \(\beta_0=-10\).</p>
+<div class="result"><strong>One exact fitted equation for these four rows:</strong> \(\widehat{\text{Price}}=-10+0.05(\text{Size})+0(\text{Bedrooms})+0(\text{Age})\), in ₹ lakhs.</div>
+<div class="warning">There are exactly four observations and four coefficients (including the intercept). This is a saturated, exactly determined fit with no residual degrees of freedom. The zero coefficients for bedrooms and age are a property of these four data rows, not evidence that those variables are generally unimportant.</div>
+</div>
+
+
+
+<div class="deepwalk" id="detailed-supplementary-regression">
+<h3 class="subsection-title">Detailed PYQ: Least-squares regression — Supplementary August 2025, Unit III, Q5(b) (6 marks)</h3>
+<p>Given \(x=(95,85,80,70,60)\) and \(y=(85,95,70,65,70)\), find the least-squares line. The paper uses \(y=ax+b\), so <strong>a is the slope and b is the intercept</strong>.</p>
+<div class="table-wrap"><table><tr><th>x</th><th>y</th><th>\(x-\bar x\)</th><th>\(y-\bar y\)</th><th>Product</th><th>Square</th></tr>
+<tr><td>95</td><td>85</td><td>17</td><td>8</td><td>136</td><td>289</td></tr>
+<tr><td>85</td><td>95</td><td>7</td><td>18</td><td>126</td><td>49</td></tr>
+<tr><td>80</td><td>70</td><td>2</td><td>−7</td><td>−14</td><td>4</td></tr>
+<tr><td>70</td><td>65</td><td>−8</td><td>−12</td><td>96</td><td>64</td></tr>
+<tr><td>60</td><td>70</td><td>−18</td><td>−7</td><td>126</td><td>324</td></tr>
+<tr><th>Sum</th><th>385</th><th>0</th><th>0</th><th>470</th><th>730</th></tr></table></div>
+<p>Means: \(\bar x=390/5=78\), \(\bar y=385/5=77\).</p>
+<div class="formula">\[a=\frac{\sum(x_i-\bar x)(y_i-\bar y)}{\sum(x_i-\bar x)^2}=\frac{470}{730}=0.643836\]</div>
+<div class="formula">\[b=\bar y-a\bar x=77-(0.6438356)(78)=26.780822\]</div>
+<div class="result"><strong>Regression equation:</strong> \(\boxed{\widehat y=0.643836x+26.780822}\).</div>
+<div class="warning">Coefficient naming varies across textbooks. In this paper, the expression is printed \(y=ax+b\), so \(a\) is the slope. In other sections of these notes, the conventional form \(\widehat y=a+bx\) is used; always define which symbol is slope before substituting.</div>
+</div>
+
+
+</section>
+
+      <section class="note-section" id="metrics">
+<h2 class="section-title">5. Regression evaluation</h2><p>Let yᵢ be actual, ŷᵢ predicted, and n the number of observations.</p>
+<div class="table-wrap"><table><tr><th>Metric</th><th>Formula</th><th>Meaning</th></tr><tr><td>MAE</td><td>(1/n)Σ|yᵢ−ŷᵢ|</td><td>Mean absolute error, same units as target.</td></tr><tr><td>MSE</td><td>(1/n)Σ(yᵢ−ŷᵢ)²</td><td>Mean squared error; penalises large errors more.</td></tr><tr><td>RMSE</td><td>√MSE</td><td>Same units as target.</td></tr><tr><td>Relative MSE</td><td>SSE/SST</td><td>Error relative to predicting the mean.</td></tr><tr><td>R²</td><td>1−SSE/SST</td><td>Fraction of variation explained by the model.</td></tr><tr><td>Residual standard error</td><td>√[SSE/(n−p−1)]</td><td>Typical residual size with p predictors.</td></tr></table></div>
+
+<h3 class="subsection-title">Worked example</h3><p>Actual y=[3,5,7], predicted ŷ=[2,5,9]. Residuals=[1,0,−2]. MAE=(1+0+2)/3=1. MSE=(1+0+4)/3=1.667. RMSE=√1.667≈1.291.</p>
+<h3 class="subsection-title">Validation cautions</h3><ul><li>Use a test set or cross-validation; do not report training error as generalisation error.</li><li>Inspect residuals for non-linearity and unequal variance.</li><li>Outliers can strongly influence least-squares regression.</li><li>Highly correlated predictors can cause unstable coefficient estimates.</li><li>Extrapolating beyond the observed x-range can be risky.</li></ul>
+</section>
+
+      <section class="note-section" id="trees">
+<h2 class="section-title">6. Decision-tree learning</h2><p>A decision tree is a supervised model with a root test, internal decision nodes, branches and leaf predictions. Classification trees predict categories; regression trees predict numerical values.</p>
+<figure class="visual-figure" role="group" aria-label="Decision tree root, decision nodes, branches and leaves"><div class="visual-frame"><svg viewBox="0 0 800 260" role="img" aria-label="Decision tree example"><g class="vedge"><path d="M400 48 L210 112 M400 48 L590 112 M210 145 L105 210 M210 145 L315 210 M590 145 L500 210 M590 145 L685 210"/></g><g fill="#702d3c" stroke="#4b2028" stroke-width="1.5"><circle cx="400" cy="40" r="35"/><polygon points="210,110 245,145 210,180 175,145"/><polygon points="590,110 625,145 590,180 555,145"/><rect x="65" y="205" width="80" height="38" rx="6"/><rect x="275" y="205" width="80" height="38" rx="6"/><rect x="460" y="205" width="80" height="38" rx="6"/><rect x="645" y="205" width="80" height="38" rx="6"/></g><g class="vtext"><text x="400" y="40">Outlook</text><text x="210" y="145">Sunny</text><text x="590" y="145">Rain</text><text x="105" y="225">No</text><text x="315" y="225">Yes</text><text x="500" y="225">Yes</text><text x="685" y="225">No</text></g><text x="130" y="190" class="vlabel">Hot</text><text x="270" y="190" class="vlabel">Cool</text><text x="470" y="190" class="vlabel">Weak</text><text x="660" y="190" class="vlabel">Strong</text></svg></div><figcaption>Illustrative decision tree: each root-to-leaf path is a classification rule.</figcaption></figure>
+<h3 class="subsection-title">Entropy and information gain (ID3)</h3><div class="formula math-equation"><div class="math-render">\[H(S)=-\sum_{i=1}^{c}p_i\log_2 p_i\]</div></div><div class="formula math-equation"><div class="math-render">\[\operatorname{Gain}(S,A)=H(S)-\sum_{v\in\operatorname{Values}(A)}\frac{|S_v|}{|S|}H(S_v)\]</div></div><p>ID3 chooses the attribute with maximum information gain. Entropy is zero for a pure node and is largest when classes are evenly mixed.</p>
+<h3 class="subsection-title">Gain Ratio (C4.5)</h3><div class="formula math-equation"><div class="math-render">\[\operatorname{GainRatio}(A)=\frac{\operatorname{Gain}(S,A)}{\operatorname{SplitInfo}(A)}\]</div></div><p>Split information penalises attributes with many branches.</p>
+<h3 class="subsection-title">Gini Index (CART)</h3><div class="formula math-equation"><div class="math-render">\[\operatorname{Gini}(S)=1-\sum_{i=1}^{c}p_i^2\]</div></div><div class="formula math-equation"><div class="math-render">\[\operatorname{GiniSplit}=\frac{n_L}{n}\operatorname{Gini}(L)+\frac{n_R}{n}\operatorname{Gini}(R)\]</div></div><p>CART commonly uses binary splits and chooses the split with the lowest weighted child Gini (equivalently, highest impurity reduction).</p>
+<h3 class="subsection-title">PYQ · July 2024 · Unit III · Q6(a) · Gini / CART</h3><p>Explain the algorithm: calculate the parent Gini; enumerate candidate binary splits; calculate the weighted Gini of each split; choose the minimum; recursively split child nodes; stop at purity or a stopping criterion; prune if needed to reduce overfitting.</p>
+</section>
+
+      <section class="note-section" id="id3">
+<h2 class="section-title">7. ID3: solved entropy and information gain</h2><h3 class="subsection-title">PYQ · July 2026 · Unit III · Q5(b) · 12 marks</h3><p>Ten-row Play? dataset: 6 Yes and 4 No. Thus:</p><div class="formula math-equation"><div class="math-render">\[H(S)=-\frac{6}{10}\log_2\frac{6}{10}-\frac{4}{10}\log_2\frac{4}{10}=0.97095\]</div></div><table><tr><th>Attribute</th><th>Weighted entropy</th><th>Information gain</th></tr><tr><td>Outlook</td><td>0.64902</td><td><strong>0.32193</strong></td></tr><tr><td>Temperature</td><td>0.87549</td><td>0.09546</td></tr><tr><td>Humidity</td><td>0.84644</td><td>0.12451</td></tr><tr><td>Wind</td><td>0.87967</td><td>0.09128</td></tr></table><p>Outlook has the largest information gain, so Outlook is the root. Overcast is pure Yes; Sunny splits by Temperature; Rain splits by Wind.</p>
+<figure class="visual-figure" role="group" aria-label="ID3 decision tree for Play dataset"><div class="visual-frame"><svg viewBox="0 0 900 300" role="img" aria-label="ID3 tree for Play Tennis dataset"><g class="vedge"><path d="M450 45 L160 115 M450 45 L450 115 M450 45 L740 115 M160 150 L75 225 M160 150 L245 225 M740 150 L660 225 M740 150 L820 225"/></g><g fill="#702d3c" stroke="#4b2028" stroke-width="1.4"><rect x="380" y="12" width="140" height="48" rx="8"/><rect x="85" y="115" width="150" height="42" rx="8"/><rect x="375" y="115" width="150" height="42" rx="8"/><rect x="665" y="115" width="150" height="42" rx="8"/><rect x="25" y="225" width="100" height="42" rx="7"/><rect x="195" y="225" width="100" height="42" rx="7"/><rect x="610" y="225" width="100" height="42" rx="7"/><rect x="770" y="225" width="100" height="42" rx="7"/></g><g class="vtext"><text x="450" y="36">Outlook</text><text x="160" y="136">Sunny</text><text x="450" y="136">Overcast</text><text x="740" y="136">Rain</text><text x="75" y="246">Hot: No</text><text x="245" y="246">Cool: Yes</text><text x="660" y="246">Weak: Yes</text><text x="820" y="246">Strong: No</text></g><text x="450" y="289" class="vnote">Simplified final branches; Sunny also includes Mild→No in the source dataset.</text></svg></div><figcaption>ID3 root is Outlook. Overcast→Yes; Sunny is refined by Temperature; Rain is refined by Wind.</figcaption></figure>
+<h3 class="subsection-title">PYQ · July 2024 · Unit III · Q5(b) · 6 marks</h3><p>Hiring dataset: Major, Experience, Tie → Hired. There are 4 Yes and 4 No, so parent entropy is 1.00. Information gains: Major=0, Experience=0, Tie=0.3113. Tie is the first split. The Ugly branch is pure Yes; the Pretty branch has 2 Yes and 4 No, and the remaining attributes have zero gain on that subset, so assign the majority class No.</p><div class="answer"><strong>First splitting attribute: Tie.</strong> Ugly→Yes; Pretty→No (majority class at the unsplittable subset).</div>
+<h3 class="subsection-title">PYQ · July/August 2025 · Unit III · Q5(b) · CART</h3><p>For the 14-row Play Tennis table: Gini(S)=1−(9/14)²−(5/14)²=0.45918. One minimum-Gini root split is Outlook {Rain,Sunny} vs Overcast, weighted Gini 0.35714. Overcast→Yes. Split {Rain,Sunny} by Humidity: High vs Normal (weighted Gini 0.32); continue the binary splits on Outlook/Wind as appropriate. A different tie-breaking convention can produce a different but valid binary tree; show the Gini at each selected split.</p>
+
+<div class="deepwalk" id="detailed-id3-cart">
+<h3 class="subsection-title">Detailed PYQ solution: ID3 first split — July 2024, Unit III, Q5(b) (6 marks)</h3>
+<p>Target Hired has 4 Yes and 4 No. The parent entropy is:</p>
+<div class="formula">\[H(S)=-\frac48\log_2\frac48-\frac48\log_2\frac48=1\text{ bit}\]</div>
+<p>Compute each candidate attribute's branch entropy:</p>
+<div class="table-wrap"><table><tr><th>Attribute</th><th>Branch counts</th><th>Weighted entropy</th><th>Gain</th></tr>
+<tr><td>Major</td><td>CS=(2Y,2N); Business=(2Y,2N)</td><td>\(1\)</td><td>\(1-1=0\)</td></tr>
+<tr><td>Experience</td><td>Programming=(2Y,2N); Management=(2Y,2N)</td><td>\(1\)</td><td>0</td></tr>
+<tr><td>Tie</td><td>Pretty=(2Y,4N), Ugly=(2Y,0N)</td><td>\(\frac68(0.9183)+\frac28(0)=0.6887\)</td><td><strong>0.3113</strong></td></tr></table></div>
+<p>For Pretty, \(H=-\frac26\log_2\frac26-\frac46\log_2\frac46=0.9183\). Ugly is pure Yes, so entropy is 0.</p>
+<div class="result"><strong>Root attribute = Tie</strong>, because it has the largest information gain (0.3113). Ugly → Yes. In the Pretty subset, Major and Experience both give zero gain; its majority class is No (4 No, 2 Yes), so Pretty → No.</div>
+
+<h3 class="subsection-title">Detailed PYQ solution: ID3 — July 2026, Unit III, Q5(b) (12 marks)</h3>
+<p>Ten records: 6 Yes and 4 No. First calculate the parent entropy:</p>
+<div class="formula">\[H(S)=-\frac6{10}\log_2\frac6{10}-\frac4{10}\log_2\frac4{10}=0.97095\]</div>
+<p>For Outlook, the groups are Overcast=(2Y,0N), Rain=(3Y,1N), Sunny=(1Y,3N). Their entropies are 0, 0.81128 and 0.81128.</p>
+<div class="formula">\[H(S\mid Outlook)=\frac2{10}(0)+\frac4{10}(0.81128)+\frac4{10}(0.81128)=0.64902\]</div>
+<div class="formula">\[\operatorname{Gain}(Outlook)=0.97095-0.64902=0.32193\]</div>
+<p>Repeat the same calculation for the remaining attributes:</p>
+<div class="table-wrap"><table><tr><th>Attribute</th><th>Weighted child entropy</th><th>Information gain</th></tr>
+<tr><td>Outlook</td><td>0.64902</td><td><strong>0.32193</strong></td></tr>
+<tr><td>Temperature</td><td>0.87549</td><td>0.09546</td></tr>
+<tr><td>Humidity</td><td>0.84644</td><td>0.12451</td></tr>
+<tr><td>Wind</td><td>0.87967</td><td>0.09128</td></tr></table></div>
+<p>Outlook is the root. Overcast is a pure Yes leaf. For Sunny, entropy is 0.81128; splitting by Temperature gives Hot=(0Y,2N), Mild=(0Y,1N), Cool=(1Y,0N), so weighted child entropy is 0 and gain is 0.81128. For Rain, splitting by Wind gives Weak=(3Y,0N), Strong=(0Y,1N), so weighted entropy is 0 and gain is 0.81128.</p>
+<div class="result"><strong>Final decision tree:</strong> Outlook=Overcast → Yes. Outlook=Sunny → Temperature: Hot→No, Mild→No, Cool→Yes. Outlook=Rain → Wind: Weak→Yes, Strong→No.</div>
+
+<h3 class="subsection-title">Detailed PYQ solution: CART and Gini — July/August 2025, Unit III, Q5(b) (12 marks)</h3>
+<p>For the 14-row Play-Tennis table, there are 9 Yes and 5 No:</p>
+<div class="formula">\[Gini(S)=1-\left(\frac9{14}\right)^2-\left(\frac5{14}\right)^2=0.45918\]</div>
+<p>CART uses binary splits. Test the binary split Outlook=Overcast versus Outlook∈{Sunny,Rain}:</p>
+<ul><li>Overcast child: 4 Yes, 0 No, so Gini=0.</li><li>Other child: 5 Yes, 5 No, so Gini=0.5.</li></ul>
+<div class="formula">\[Gini_{split}=\frac4{14}(0)+\frac{10}{14}(0.5)=0.35714\]</div>
+<p>The Overcast leaf is pure Yes. In the remaining 10 rows, there are 5 Yes and 5 No. Split on Humidity:</p>
+<ul><li>High: 1 Yes, 4 No, Gini \(=1-(1/5)^2-(4/5)^2=0.32\).</li><li>Normal: 4 Yes, 1 No, Gini \(=0.32\).</li></ul>
+<div class="formula">\[Gini_{split}=\frac5{10}(0.32)+\frac5{10}(0.32)=0.32\]</div>
+<p>Continue both branches:</p>
+<div class="table-wrap"><table><tr><th>Node</th><th>Chosen binary split</th><th>Left child</th><th>Right child</th><th>Weighted Gini</th></tr>
+<tr><td>High humidity (5 rows)</td><td>Outlook=Sunny vs Rain</td><td>Sunny: 3 No, pure</td><td>Rain: 1 Yes, 1 No</td><td>0.20</td></tr>
+<tr><td>Rain, High (2 rows)</td><td>Wind=Weak vs Strong</td><td>Weak: Yes</td><td>Strong: No</td><td>0</td></tr>
+<tr><td>Normal humidity (5 rows)</td><td>Wind=Weak vs Strong</td><td>Weak: 3 Yes, pure</td><td>Strong: 1 Yes, 1 No</td><td>0.20</td></tr>
+<tr><td>Strong, Normal (2 rows)</td><td>Outlook=Sunny vs Rain</td><td>Sunny: Yes</td><td>Rain: No</td><td>0</td></tr></table></div>
+<div class="result"><strong>Final CART structure:</strong> Outlook=Overcast → Yes. Otherwise split on Humidity. High → split Outlook; the Rain child splits on Wind. Normal → split Wind; the Strong child splits on Outlook. Every final leaf is pure.</div>
+<div class="warning">CART implementations can choose different splits when candidate Gini values tie. In an exam, show each weighted Gini and make the branch labels consistent with the exact table and your chosen tie-break.</div>
+</div>
+
+
+
+<div class="deepwalk" id="detailed-supplementary-covid-id3">
+<h3 class="subsection-title">Detailed PYQ: COVID-19 ID3 tree — Supplementary August 2025, Unit III, Q6(b) (8 marks)</h3>
+<p>Attributes are Fever, Cough and Breathing issues. Target is Infected. There are 14 records: 8 Yes and 6 No.</p>
+<div class="table-wrap"><table><tr><th>ID</th><th>Fever</th><th>Cough</th><th>Breathing issues</th><th>Infected</th></tr>
+<tr><td>1</td><td>No</td><td>No</td><td>No</td><td>No</td></tr><tr><td>2</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>3</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr><tr><td>4</td><td>Yes</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>5</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr><tr><td>6</td><td>No</td><td>Yes</td><td>No</td><td>No</td></tr>
+<tr><td>7</td><td>Yes</td><td>No</td><td>Yes</td><td>Yes</td></tr><tr><td>8</td><td>Yes</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>9</td><td>No</td><td>Yes</td><td>Yes</td><td>Yes</td></tr><tr><td>10</td><td>Yes</td><td>Yes</td><td>No</td><td>Yes</td></tr>
+<tr><td>11</td><td>No</td><td>Yes</td><td>No</td><td>No</td></tr><tr><td>12</td><td>No</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>13</td><td>No</td><td>Yes</td><td>Yes</td><td>No</td></tr><tr><td>14</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr></table></div>
+<h4>Step 1 — Parent entropy</h4>
+<div class="formula">\[H(S)=-\frac8{14}\log_2\frac8{14}-\frac6{14}\log_2\frac6{14}=0.98523\]</div>
+<h4>Step 2 — Calculate information gain at the root</h4>
+<div class="table-wrap"><table><tr><th>Attribute</th><th>Child counts</th><th>Weighted entropy</th><th>Gain</th></tr>
+<tr><td>Fever</td><td>No=(2Y,4N); Yes=(6Y,2N)</td><td>0.85714</td><td>0.12809</td></tr>
+<tr><td>Cough</td><td>No=(3Y,1N); Yes=(5Y,5N)</td><td>0.94608</td><td>0.03915</td></tr>
+<tr><td>Breathing issues</td><td>No=(1Y,5N); Yes=(7Y,1N)</td><td>0.58919</td><td><strong>0.39604</strong></td></tr></table></div>
+<p>Breathing issues has the largest information gain, so it becomes the root node.</p>
+<div class="formula">\[Gain(Breathing)=0.98523-0.58919=0.39604\]</div>
+<h4>Step 3 — Expand the Breathing=No branch</h4>
+<p>This subset contains 1 Yes and 5 No, with entropy \(H=0.65002\). Fever gives weighted entropy 0.45915 and gain 0.19087. Cough gives weighted entropy 0.60161 and gain 0.04842. Choose Fever.</p>
+<ul><li>Breathing=No, Fever=No: 0 Yes and 3 No → pure No leaf.</li><li>Breathing=No, Fever=Yes: 1 Yes and 2 No. Cough has only the value Yes in this subset, so it cannot split the records; assign the majority class No.</li></ul>
+<h4>Step 4 — Expand the Breathing=Yes branch</h4>
+<p>This subset contains 7 Yes and 1 No, with entropy \(H=0.54356\). Fever gives weighted entropy 0.34436 and gain 0.19920. Cough gives weighted entropy 0.45121 and gain 0.09236. Choose Fever.</p>
+<ul><li>Breathing=Yes, Fever=Yes: 5 Yes and 0 No → pure Yes leaf.</li><li>Breathing=Yes, Fever=No: 2 Yes and 1 No. Cough has only the value Yes in this subset, so no further split is possible; assign majority class Yes.</li></ul>
+<div class="visual-figure"><div class="visual-frame"><svg viewBox="0 0 780 300" role="img" aria-label="ID3 tree for supplementary August 2025 COVID dataset">
+<g class="vedge"><path d="M390 45 L190 115 M390 45 L590 115 M190 150 L95 225 M190 150 L285 225 M590 150 L495 225 M590 150 L685 225"/></g>
+<g fill="#702d3c" stroke="#4b2028" stroke-width="1.4"><rect x="310" y="10" width="160" height="45" rx="8"/><rect x="105" y="115" width="170" height="42" rx="8"/><rect x="505" y="115" width="170" height="42" rx="8"/><rect x="40" y="225" width="110" height="45" rx="7"/><rect x="230" y="225" width="110" height="45" rx="7"/><rect x="440" y="225" width="110" height="45" rx="7"/><rect x="630" y="225" width="110" height="45" rx="7"/></g>
+<g class="vtext" font-size="14"><text x="390" y="33">Breathing</text><text x="190" y="136">No → Fever</text><text x="590" y="136">Yes → Fever</text><text x="95" y="248">No → No</text><text x="285" y="248">Yes → No*</text><text x="495" y="248">No → Yes*</text><text x="685" y="248">Yes → Yes</text></g>
+<text x="390" y="290" class="vnote">* Leaf uses the majority class because no remaining attribute separates that subset.</text></svg></div><figcaption>Root is Breathing issues because it has the highest information gain; Fever is tested in both child subsets.</figcaption></div>
+<div class="result"><strong>Final ID3 classification:</strong> root = Breathing issues. If No, split on Fever: No→Infected No; Yes→Infected No (majority). If Yes, split on Fever: No→Infected Yes (majority); Yes→Infected Yes (pure). The displayed intermediate splits show the ID3 gain calculations before assigning the final leaves.</div>
+</div>
+
+
+</section>
+
+      <section class="note-section" id="bayes">
+<h2 class="section-title">8. Bayesian learning and Naïve Bayes</h2><p>Bayes' theorem updates the probability of a class after observing features:</p><div class="formula math-equation"><div class="math-render">\[P(C\mid X)=\frac{P(X\mid C)P(C)}{P(X)}\]</div></div><ul><li>Prior P(C): class probability before the query.</li><li>Likelihood P(X|C): probability of features given the class.</li><li>Posterior P(C|X): updated class probability after observing the query.</li></ul><p>Naïve Bayes assumes conditional independence of features given the class:</p><div class="formula math-equation"><div class="math-render">\[P(X\mid C)=\prod_{j=1}^{d}P(x_j\mid C),\qquad \operatorname{Score}(C)=P(C)\prod_{j=1}^{d}P(x_j\mid C)\]</div></div>
+<figure class="visual-figure" role="group" aria-label="Naive Bayes classification flowchart"><div class="visual-frame"><svg viewBox="0 0 840 220" role="img" aria-label="Naive Bayes posterior flow"><defs><marker id="nbarr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="#986b60"/></marker></defs><g fill="#702d3c" stroke="#4b2028" stroke-width="1.4"><rect x="20" y="58" width="150" height="82" rx="10"/><rect x="230" y="58" width="170" height="82" rx="10"/><rect x="460" y="58" width="160" height="82" rx="10"/><rect x="680" y="58" width="140" height="82" rx="10"/></g><g class="vtext" font-size="15"><text x="95" y="86">Observed</text><text x="95" y="109">features X</text><text x="315" y="86">Priors +</text><text x="315" y="109">likelihoods</text><text x="540" y="86">Posterior</text><text x="540" y="109">class scores</text><text x="750" y="86">Choose</text><text x="750" y="109">largest</text></g><g stroke="#986b60" stroke-width="2.2" fill="none" marker-end="url(#nbarr)"><path d="M170 99 H225"/><path d="M400 99 H455"/><path d="M620 99 H675"/></g><text x="420" y="185" class="vnote">Score(C) = P(C) × Πⱼ P(xⱼ | C); choose the class with the largest score.</text></svg></div><figcaption>Naïve Bayes combines class priors and conditional feature likelihoods, then compares posterior scores.</figcaption></figure>
+<h3 class="subsection-title">PYQ · 2024 / Supplementary 2025 · Stolen-car data</h3><p>There are 5 Stolen=Yes and 5 Stolen=No. Query: Red, Domestic, SUV.</p>
+<div class="table-wrap"><table><tr><th>Likelihood</th><th>Yes</th><th>No</th></tr><tr><td>Prior</td><td>0.5</td><td>0.5</td></tr><tr><td>Red</td><td>3/5=.6</td><td>2/5=.4</td></tr><tr><td>Domestic</td><td>2/5=.4</td><td>3/5=.6</td></tr><tr><td>SUV</td><td>1/5=.2</td><td>3/5=.6</td></tr></table></div>
+<div class="formula math-equation"><div class="math-render">\[\operatorname{Score}(\mathrm{Yes})=0.5(0.6)(0.4)(0.2)=0.024\]</div></div><div class="formula math-equation"><div class="math-render">\[\operatorname{Score}(\mathrm{No})=0.5(0.4)(0.6)(0.6)=0.072\]</div></div><div class="answer"><strong>Predict Not Stolen (No).</strong></div>
+<h3 class="subsection-title">PYQ · Supplementary Sep 2025 · Query Yellow, Sports, Imported</h3><div class="formula math-equation"><div class="math-render">\[\operatorname{Score}(\mathrm{Yes})=0.5\left(\frac25\right)\left(\frac45\right)\left(\frac25\right)=0.064\]</div></div><div class="formula math-equation"><div class="math-render">\[\operatorname{Score}(\mathrm{No})=0.5\left(\frac35\right)\left(\frac25\right)\left(\frac25\right)=0.048\]</div></div><div class="answer"><strong>Predict Stolen (Yes).</strong></div>
+<h3 class="subsection-title">PYQ · July 2025 · Species table</h3><p>Query Green, Legs=2, Tall, Smelly=No. Classes M/H each have four examples.</p><div class="formula math-equation"><div class="math-render">\[\operatorname{Score}(M)=0.5\left(\frac24\right)\left(\frac14\right)\left(\frac14\right)\left(\frac14\right)=0.00390625\]</div></div><div class="formula math-equation"><div class="math-render">\[\operatorname{Score}(H)=0.5\left(\frac14\right)(1)\left(\frac24\right)\left(\frac34\right)=0.046875\]</div></div><div class="answer">P(H|X)=.046875/(.046875+.00390625)≈.9231. <strong>Predict H.</strong></div>
+<h3 class="subsection-title">PYQ · January 2026 · Flu dataset</h3><p>There are 3 Flu=Yes and 2 Flu=No. Query: Fever=Yes, Cough=No. For Yes: Fever likelihood 1, cough-no likelihood 1/3. For No: Fever-yes likelihood 0, cough-no likelihood 1/2.</p><div class="formula math-equation"><div class="math-render">\[\operatorname{Score}(\mathrm{Yes})=\frac35(1)\frac13=0.2,\qquad \operatorname{Score}(\mathrm{No})=\frac25(0)\frac12=0\]</div></div><div class="answer"><strong>Predict Flu=Yes.</strong> Laplace smoothing handles zero-frequency likelihoods and still gives Yes here.</div>
+<h3 class="subsection-title">Worked Gaussian Naïve Bayes example (mixed continuous + categorical)</h3>
+<p><strong>Illustrative training summary:</strong> Pass prior=.6, CGPA mean=8.2 and variance=.16; among Pass rows, P(Interactiveness=Yes|Pass)=.7. Fail prior=.4, CGPA mean=7.2 and variance=.25; P(Interactiveness=Yes|Fail)=.2. Query: CGPA=7.8, Interactiveness=Yes.</p>
+<p>First calculate the Gaussian density for CGPA:</p>
+<div class="formula math-equation"><div class="math-render">\[p(7.8\mid\mathrm{Pass})=\frac{1}{\sqrt{2\pi(0.16)}}\exp\left[-\frac{(7.8-8.2)^2}{2(0.16)}\right]\approx0.604927\]</div></div>
+<div class="formula math-equation"><div class="math-render">\[p(7.8\mid\mathrm{Fail})=\frac{1}{\sqrt{2\pi(0.25)}}\exp\left[-\frac{(7.8-7.2)^2}{2(0.25)}\right]\approx0.388372\]</div></div>
+<p>Now multiply by the prior and the categorical likelihood:</p>
+<div class="formula math-equation"><div class="math-render">\[\operatorname{Score}(\mathrm{Pass})=0.6(0.604927)(0.7)\approx0.254069\]</div></div>
+<div class="formula math-equation"><div class="math-render">\[\operatorname{Score}(\mathrm{Fail})=0.4(0.388372)(0.2)\approx0.031070\]</div></div>
+<div class="answer">Normalised P(Pass|X)=.254069/(.254069+.031070)≈<strong>.8910</strong>. Predict <strong>Pass</strong>.</div>
+<div class="callout warn"><strong>Exam tip:</strong> If the question explicitly says Gaussian Naïve Bayes, do not convert CGPA into categories such as “less than 8” unless the question itself discretises it. Use the Gaussian density for continuous CGPA and ordinary conditional frequency for categorical features such as Interactiveness=Yes.</div>
+
+<h3 class="subsection-title">Worked Gini split example</h3>
+<p>Suppose a parent node has 6 Yes and 4 No. Its Gini impurity is:</p>
+<div class="formula math-equation"><div class="math-render">\[\operatorname{Gini}(\text{parent})=1-\left(\frac6{10}\right)^2-\left(\frac4{10}\right)^2=0.48\]</div></div>
+<p>A candidate split creates Left=(4 Yes,0 No) and Right=(2 Yes,4 No):</p>
+<div class="formula math-equation"><div class="math-render">\[\operatorname{Gini}(L)=0,\qquad \operatorname{Gini}(R)=1-\left(\frac26\right)^2-\left(\frac46\right)^2=\frac49\approx0.4444\]</div></div>
+<div class="formula math-equation"><div class="math-render">\[\operatorname{WeightedGini}=\frac4{10}(0)+\frac6{10}(0.4444)\approx0.2667\]</div></div>
+<div class="answer"><strong>Gini reduction=.48−.2667=.2133.</strong> Compare this value with other candidate splits; choose the split with the largest reduction (equivalently, the lowest weighted child Gini).</div>
+<h3 class="subsection-title">Gaussian Naïve Bayes for continuous data</h3><p>For continuous x, model the feature within each class using its Gaussian density:</p><div class="formula math-equation"><div class="math-render">\[p(x\mid C)=\frac{1}{\sqrt{2\pi\sigma_C^2}}\exp\left(-\frac{(x-\mu_C)^2}{2\sigma_C^2}\right)\]</div></div><p>Estimate class-specific mean μ and variance σ². Use Gaussian NB for continuous values such as CGPA, salary or age instead of arbitrarily discretising them.</p>
+<div class="callout warn"><strong>Source discrepancy:</strong> One PYQ text mentions “excellent attendance” but the printed table has only GPA, Effort and Hirable. Attendance frequencies are not supplied, so do not invent them. State the mismatch and calculate using the available table features.</div>
+
+<div class="deepwalk" id="detailed-bayes">
+<h3 class="subsection-title">Detailed PYQ solution: Naïve Bayes stolen vehicle — July 2024, Unit III, Q6(b) (6 marks)</h3>
+<p>There are 10 records: 5 Stolen=Yes and 5 Stolen=No. Query: Color=Red, Type=Sports? The question asks Red, Domestic, SUV; use exactly those three attributes.</p>
+<div class="table-wrap"><table><tr><th>Likelihood</th><th>Stolen=Yes</th><th>Stolen=No</th></tr>
+<tr><td>Prior</td><td>5/10=0.5</td><td>5/10=0.5</td></tr>
+<tr><td>Color=Red</td><td>3/5=0.6</td><td>2/5=0.4</td></tr>
+<tr><td>Origin=Domestic</td><td>2/5=0.4</td><td>3/5=0.6</td></tr>
+<tr><td>Type=SUV</td><td>1/5=0.2</td><td>3/5=0.6</td></tr></table></div>
+<p>Using conditional independence:</p>
+<div class="formula">\[Score(Yes)=0.5(0.6)(0.4)(0.2)=0.024\]</div>
+<div class="formula">\[Score(No)=0.5(0.4)(0.6)(0.6)=0.072\]</div>
+<p>Normalise if a posterior probability is required:</p>
+<div class="formula">\[P(Yes\mid X)=\frac{0.024}{0.024+0.072}=0.25,\quad P(No\mid X)=0.75\]</div>
+<div class="result"><strong>Prediction = Not Stolen (No).</strong></div>
+
+<h3 class="subsection-title">Correction and detailed solution: Naïve Bayes — Supplementary September 2025, Unit III, Q5(c) (8 marks)</h3>
+<p>Query is {Yellow, Sports, Imported}. Count the likelihoods directly from the 10-row table in the paper.</p>
+<div class="table-wrap"><table><tr><th>Likelihood</th><th>Stolen=Yes (5 rows)</th><th>Stolen=No (5 rows)</th></tr>
+<tr><td>Prior</td><td>5/10=0.5</td><td>5/10=0.5</td></tr>
+<tr><td>Yellow</td><td>2/5</td><td>3/5</td></tr>
+<tr><td>Sports</td><td>4/5</td><td>2/5</td></tr>
+<tr><td>Imported</td><td><strong>3/5</strong></td><td>2/5</td></tr></table></div>
+<p>The Yes-class Imported count is 3: rows 5, 7 and 10. This is the count that was previously understated.</p>
+<div class="formula">\[Score(Yes)=0.5\left(\frac25\right)\left(\frac45\right)\left(\frac35\right)=0.096\]</div>
+<div class="formula">\[Score(No)=0.5\left(\frac35\right)\left(\frac25\right)\left(\frac25\right)=0.048\]</div>
+<div class="formula">\[P(Yes\mid X)=\frac{0.096}{0.096+0.048}=\frac23\approx0.6667\]</div>
+<div class="result"><strong>Prediction = Stolen (Yes).</strong> The imported likelihood for Yes is 3/5, not 2/5.</div>
+
+<h3 class="subsection-title">Detailed PYQ solution: Gaussian Naïve Bayes — continuous CGPA example</h3>
+<p>This is an illustrative Gaussian NB example, not a table copied from a question paper. Suppose Pass has prior 0.6, CGPA mean 8.2, variance 0.16 and \(P(Interactive=Yes\mid Pass)=0.7\). Fail has prior 0.4, mean 7.2, variance 0.25 and \(P(Interactive=Yes\mid Fail)=0.2\). Query: CGPA=7.8 and Interactive=Yes.</p>
+<p>For each class use the Gaussian density, not a discrete frequency:</p>
+<div class="formula">\[p(x\mid C)=\frac{1}{\sqrt{2\pi\sigma_C^2}}\exp\left(-\frac{(x-\mu_C)^2}{2\sigma_C^2}\right)\]</div>
+<p>Pass: \(\mu=8.2,\sigma^2=0.16\). The squared deviation is \((7.8-8.2)^2=0.16\), and \(2\sigma^2=0.32\).</p>
+<div class="formula">\[p(7.8\mid Pass)=\frac{1}{\sqrt{2\pi(0.16)}}e^{-0.16/0.32}\approx0.60493\]</div>
+<p>Fail: \(\mu=7.2,\sigma^2=0.25\). The squared deviation is \((7.8-7.2)^2=0.36\), and \(2\sigma^2=0.50\).</p>
+<div class="formula">\[p(7.8\mid Fail)=\frac{1}{\sqrt{2\pi(0.25)}}e^{-0.36/0.50}\approx0.38837\]</div>
+<p>Multiply each density by the prior and the categorical likelihood:</p>
+<div class="formula">\[Score(Pass)=0.6(0.60493)(0.7)=0.25407\]</div>
+<div class="formula">\[Score(Fail)=0.4(0.38837)(0.2)=0.03107\]</div>
+<div class="formula">\[P(Pass\mid X)=\frac{0.25407}{0.25407+0.03107}\approx0.8910\]</div>
+<div class="result"><strong>Prediction = Pass.</strong> For a continuous feature such as CGPA, use the class-specific Gaussian density. Do not replace the exact value with “CGPA below 8” unless the question explicitly discretises it.</div>
+</div>
+
+
+
+
+<div class="deepwalk" id="detailed-2023-student-bayes">
+<h3 class="subsection-title">Detailed PYQ: Student hiring with Naïve Bayes — 2023, Q6(b) (8 marks)</h3>
+<p><strong>Question wording:</strong> Predict whether a student should be hired when the question describes excellent attendance, excellent GPA and some effort.</p>
+<p><strong>Important source issue:</strong> the printed training table contains only GPA, Effort and Hirable. There is no Attendance column and no attendance counts. It is therefore not mathematically valid to invent \(P(\text{excellent attendance}\mid C)\). The calculation below uses the two attributes actually supplied in the table and explicitly flags the missing attribute.</p>
+<div class="table-wrap"><table><tr><th>Student</th><th>GPA</th><th>Effort</th><th>Hirable</th></tr>
+<tr><td>Sarah</td><td>Poor</td><td>Lots</td><td>Yes</td></tr>
+<tr><td>Dana</td><td>Average</td><td>Some</td><td>No</td></tr>
+<tr><td>Alex</td><td>Average</td><td>Some</td><td>No</td></tr>
+<tr><td>Annie</td><td>Average</td><td>Lots</td><td>Yes</td></tr>
+<tr><td>Emily</td><td>Excellent</td><td>Lots</td><td>Yes</td></tr>
+<tr><td>Pete</td><td>Excellent</td><td>Lots</td><td>No</td></tr>
+<tr><td>John</td><td>Excellent</td><td>Lots</td><td>No</td></tr>
+<tr><td>Kathy</td><td>Poor</td><td>Some</td><td>No</td></tr></table></div>
+<h4>Step 1 — Calculate class priors</h4>
+<p>There are 3 Yes rows and 5 No rows among 8 students.</p>
+<div class="formula">\[P(Yes)=\frac38,\qquad P(No)=\frac58\]</div>
+<h4>Step 2 — Calculate feature likelihoods from counts</h4>
+<div class="table-wrap"><table><tr><th>Likelihood</th><th>Count within class</th><th>Probability</th></tr>
+<tr><td>\(P(GPA=Excellent\mid Yes)\)</td><td>1 of 3 Yes students</td><td>\(1/3\)</td></tr>
+<tr><td>\(P(Effort=Some\mid Yes)\)</td><td>0 of 3 Yes students</td><td>\(0/3=0\)</td></tr>
+<tr><td>\(P(GPA=Excellent\mid No)\)</td><td>2 of 5 No students</td><td>\(2/5\)</td></tr>
+<tr><td>\(P(Effort=Some\mid No)\)</td><td>3 of 5 No students</td><td>\(3/5\)</td></tr></table></div>
+<h4>Step 3 — Calculate unnormalised posterior scores</h4>
+<div class="formula">\[Score(Yes)=\frac38\times\frac13\times0=0\]</div>
+<div class="formula">\[Score(No)=\frac58\times\frac25\times\frac35=\frac{3}{20}=0.15\]</div>
+<h4>Step 4 — Compare</h4>
+<p>The No score is greater than the Yes score. Normalising the two available scores gives \(P(No\mid GPA,Effort)=1\) and \(P(Yes\mid GPA,Effort)=0\) under the unsmoothed calculation.</p>
+<div class="result"><strong>Prediction using the supplied attributes: No — the student should not be hired.</strong></div>
+<div class="warning"><strong>How to write this in the exam:</strong> mention that Attendance is present in the query sentence but missing from the data table. State that the probability for attendance cannot be estimated from the supplied data. Then show the GPA/Effort calculation. If the examiner intended an attendance column, the table must be corrected before a three-feature Naïve Bayes result can be calculated.</div>
+</div>
+
+
+
+<div class="deepwalk" id="detailed-makeup-activity-bayes">
+<h3 class="subsection-title">Detailed PYQ: Multi-class Naïve Bayes activity prediction — Make-up August 2024, Unit III, Q6(b) (8 marks)</h3>
+<p>Query: Deadline=Urgent, Party=No, Lazy=Yes. Target Activity has four classes: Party, Study, Pub and TV.</p>
+<div class="table-wrap"><table><tr><th>Deadline</th><th>Is there a party?</th><th>Lazy?</th><th>Activity</th></tr>
+<tr><td>Urgent</td><td>Yes</td><td>Yes</td><td>Party</td></tr><tr><td>Urgent</td><td>No</td><td>Yes</td><td>Study</td></tr>
+<tr><td>Near</td><td>Yes</td><td>Yes</td><td>Party</td></tr><tr><td>None</td><td>Yes</td><td>No</td><td>Party</td></tr>
+<tr><td>None</td><td>No</td><td>Yes</td><td>Pub</td></tr><tr><td>None</td><td>Yes</td><td>No</td><td>Party</td></tr>
+<tr><td>Near</td><td>No</td><td>No</td><td>Study</td></tr><tr><td>Near</td><td>No</td><td>Yes</td><td>TV</td></tr>
+<tr><td>Near</td><td>Yes</td><td>Yes</td><td>Party</td></tr><tr><td>Urgent</td><td>No</td><td>No</td><td>Study</td></tr></table></div>
+<h4>Step 1 — Class priors</h4>
+<p>Party occurs 5 times; Study 3 times; Pub once; TV once.</p>
+<div class="formula">\[P(Party)=\frac5{10},\quad P(Study)=\frac3{10},\quad P(Pub)=\frac1{10},\quad P(TV)=\frac1{10}\]</div>
+<h4>Step 2 — Query likelihoods for each class</h4>
+<div class="table-wrap"><table><tr><th>Conditional probability</th><th>Party (5)</th><th>Study (3)</th><th>Pub (1)</th><th>TV (1)</th></tr>
+<tr><td>\(P(Deadline=Urgent\mid C)\)</td><td>1/5</td><td>2/3</td><td>0/1</td><td>0/1</td></tr>
+<tr><td>\(P(Party=No\mid C)\)</td><td>0/5</td><td>3/3</td><td>1/1</td><td>1/1</td></tr>
+<tr><td>\(P(Lazy=Yes\mid C)\)</td><td>3/5</td><td>1/3</td><td>1/1</td><td>1/1</td></tr></table></div>
+<h4>Step 3 — Multiply prior by likelihoods</h4>
+<div class="formula">\[Score(Party)=\frac5{10}\times\frac15\times0\times\frac35=0\]</div>
+<div class="formula">\[Score(Study)=\frac3{10}\times\frac23\times1\times\frac13=\frac1{15}\approx0.06667\]</div>
+<div class="formula">\[Score(Pub)=\frac1{10}\times0\times1\times1=0\]</div>
+<div class="formula">\[Score(TV)=\frac1{10}\times0\times1\times1=0\]</div>
+<div class="result"><strong>Prediction = Study.</strong> Only Study has a non-zero class score for the specified query.</div>
+<div class="warning">This is an unsmoothed Naïve Bayes calculation, as is standard for the basic exam numerical. Add-one/Laplace smoothing would change zero likelihoods, but use it only if the question or lecturer asks for smoothing.</div>
+</div>
+
+</section>
+
+      <section class="note-section" id="svm">
+<h2 class="section-title">9. Support Vector Machines (SVM)</h2><p>SVM finds a separating hyperplane with the largest margin between classes. The training points closest to the boundary are the <strong>support vectors</strong>; these determine the maximum-margin solution.</p>
+<figure class="visual-figure" role="group" aria-label="SVM separating hyperplane and support vectors"><div class="visual-frame"><svg viewBox="0 0 800 280" role="img" aria-label="SVM maximum margin"><path d="M110 230 L680 45" stroke="#702d3c" stroke-width="3" fill="none"/><path d="M80 185 L650 0 M140 280 L710 95" stroke="#9a6a35" stroke-width="2" stroke-dasharray="8 6" fill="none"/><g fill="#55715e"><circle cx="195" cy="62" r="9"/><circle cx="255" cy="92" r="9"/><circle cx="320" cy="40" r="9"/><circle cx="390" cy="118" r="9"/></g><g fill="#702d3c"><circle cx="430" cy="205" r="9"/><circle cx="510" cy="220" r="9"/><circle cx="580" cy="165" r="9"/><circle cx="650" cy="200" r="9"/></g><circle cx="390" cy="118" r="15" fill="none" stroke="#9a6a35" stroke-width="2"/><circle cx="430" cy="205" r="15" fill="none" stroke="#9a6a35" stroke-width="2"/><text x="650" y="20" class="vlabel">Margin boundary</text><text x="480" y="110" class="vlabel">Separating hyperplane</text><text x="410" y="252" class="vlabel">Circled: support vectors</text></svg></div><figcaption>A maximum-margin classifier chooses the widest separating gap; circled points are support vectors.</figcaption></figure>
+<h3 class="subsection-title">Hyperplane and margin</h3><div class="formula math-equation"><div class="math-render">\[\mathbf{w}^{T}\mathbf{x}+b=0\]</div></div><p>For yᵢ∈{−1,+1}, canonical constraints are yᵢ(wᵀxᵢ+b)≥1. Margin width is:</p><div class="formula math-equation"><div class="math-render">\[\text{Margin width}=\frac{2}{\|\mathbf{w}\|}\]</div></div>
+<h3 class="subsection-title">Hard-margin SVM</h3><div class="formula math-equation"><div class="math-render">\[\begin{aligned}\text{Minimise}\quad &\frac12\|\mathbf{w}\|^2\\\text{subject to}\quad &y_i(\mathbf{w}^{T}\mathbf{x}_i+b)\geq1\end{aligned}\]</div></div><p>Assumes linearly separable data and allows no training violations.</p>
+<h3 class="subsection-title">Soft-margin SVM</h3><div class="formula math-equation"><div class="math-render">\[\begin{aligned}\text{Minimise}\quad &\frac12\|\mathbf{w}\|^2+C\sum_i\xi_i\\\text{subject to}\quad &y_i(\mathbf{w}^{T}\mathbf{x}_i+b)\geq1-\xi_i,\quad \xi_i\geq0\end{aligned}\]</div></div><p>C controls the penalty for margin violations: high C penalises errors strongly; low C allows more violations in exchange for a wider margin.</p>
+<h3 class="subsection-title">Kernel trick</h3><div class="formula math-equation"><div class="math-render">\[K(\mathbf{x},\mathbf{z})=\boldsymbol{\phi}(\mathbf{x})^{T}\boldsymbol{\phi}(\mathbf{z})\]</div></div><table><tr><th>Kernel</th><th>Formula</th></tr><tr><td>Linear</td><td>K=xᵀz</td></tr><tr><td>Polynomial</td><td>K=(γxᵀz+r)ᵈ</td></tr><tr><td>RBF / Gaussian</td><td>K=exp(−γ||x−z||²)</td></tr></table>
+<h3 class="subsection-title">PYQ · July 2024 · Unit III · Q6(c)</h3><p>Class 1: {(1,1),(1,2),(2,1)}. Class 2: {(0,0),(1,0),(0,1)}. The nearest points lie on x₁+x₂=2 for positive and x₁+x₂=1 for negative. Separator:</p><div class="answer"><strong>x₁+x₂=1.5</strong>. Canonical w=(2,2), b=−3. Support vectors: (1,0),(0,1),(1,1). Margin width=2/||w||=1/√2≈.7071.</div>
+<h3 class="subsection-title">PYQ · July/August 2025 · Unit III · Q5(b)</h3><p>Positive points: (3,1),(3,−1),(6,1),(6,−1). Negative points: (1,0),(0,1),(0,−1),(−1,0). With a bias term, maximum-margin separator is x=2; canonical w=(1,0), b=−2. Support vectors: (1,0),(3,1),(3,−1); margin width=2. If the bias is forced to zero, a separating hyperplane through the origin cannot classify all points correctly.</p>
+<h3 class="subsection-title">PYQ · July 2026 · Unit III · Q6(b)</h3><p>Fraud points (2,5),(3,6),(4,5); non-fraud (8,9),(9,8),(10,10). The supporting sums are 9 and 17; maximum-margin boundary is x₁+x₂=13. Support vectors are (4,5),(8,9),(9,8). For overlapping data, use soft margin and/or an RBF kernel.</p>
+
+<div class="deepwalk" id="detailed-svm">
+<h3 class="subsection-title">Detailed PYQ solution: maximum-margin hyperplane — July 2024, Unit III, Q6(c) (6 marks)</h3>
+<p>Class 1 (+1): (1,1), (1,2), (2,1). Class 2 (−1): (0,0), (1,0), (0,1).</p>
+<p>Observe the sums \(x_1+x_2\): Class 1 has minimum sum 2, while Class 2 has maximum sum 1. A separating line halfway between these supporting lines is:</p>
+<div class="formula">\[x_1+x_2=1.5\]</div>
+<p>Write the canonical form \(w^Tx+b=0\). Choose \(w=(2,2)\), \(b=-3\), so the decision function is \(f(x)=2x_1+2x_2-3\).</p>
+<ul><li>Positive support vector (1,1): \(f=2+2-3=1\).</li><li>Negative support vector (1,0): \(f=2-3=-1\).</li><li>Negative support vector (0,1): \(f=2-3=-1\).</li></ul>
+<p>The remaining points satisfy the margin inequality strictly. Therefore the support vectors are (1,1), (1,0), (0,1).</p>
+<div class="formula">\[\text{Margin width}=\frac2{\|w\|}=\frac2{\sqrt{2^2+2^2}}=\frac2{\sqrt8}=\frac1{\sqrt2}\approx0.7071\]</div>
+<div class="result"><strong>Optimal line:</strong> \(x_1+x_2=1.5\). <strong>Support vectors:</strong> (1,1), (1,0), (0,1). <strong>Margin width:</strong> approximately 0.7071.</div>
+
+<h3 class="subsection-title">Detailed PYQ solution: SVM with and without bias — July/August 2025, Unit III, Q6(b) (10 marks)</h3>
+<p>Positive points: (3,1), (3,−1), (6,1), (6,−1). Negative points: (1,0), (0,1), (0,−1), (−1,0).</p>
+<p>The positive points have \(x_1\geq3\); the rightmost negative point is (1,0). The nearest parallel supporting lines are \(x_1=1\) and \(x_1=3\). Their midpoint is \(x_1=2\).</p>
+<div class="formula">\[w=(1,0),\quad b=-2,\quad f(x)=x_1-2=0\]</div>
+<p>Support vectors are (1,0), (3,1), (3,−1). Since \(\|w\|=1\), the margin width is \(2/\|w\|=2\).</p>
+<p><strong>Without bias:</strong> the separator is constrained to pass through the origin, \(w^Tx=0\). Such a line cannot separate the given classes: the negative point (1,0) lies on the same positive-x side as all positive points, while other negative points lie on both sides. A nonzero intercept is required.</p>
+<div class="result"><strong>With bias:</strong> the maximum-margin separator is \(x_1=2\), margin 2. <strong>Without bias:</strong> no valid origin-passing separator exists for this dataset.</div>
+
+<h3 class="subsection-title">Detailed PYQ solution: Fraud boundary — July 2026, Unit III, Q6(b) (10 marks)</h3>
+<p>Fraudulent (−1): (2,5), (3,6), (4,5). Non-fraudulent (+1): (8,9), (9,8), (10,10).</p>
+<p>For each group, inspect the sum \(x_1+x_2\): fraud sums are 7, 9, 9; non-fraud sums are 17, 17, 20. The closest parallel supporting lines are \(x_1+x_2=9\) and \(x_1+x_2=17\); the midpoint separator is:</p>
+<div class="formula">\[x_1+x_2=13\]</div>
+<p>Canonical parameters are \(w=(1/4,1/4)\), \(b=-13/4\). Then the support vectors satisfy \(y_i(w^Tx_i+b)=1\): (4,5) on the fraud side and (8,9),(9,8) on the non-fraud side.</p>
+<div class="formula">\[\text{Margin width}=\frac{2}{\sqrt{(1/4)^2+(1/4)^2}}=4\sqrt2\approx5.657\]</div>
+<div class="result"><strong>Optimal boundary = \(x_1+x_2=13\).</strong> Support vectors are (4,5), (8,9), (9,8).</div>
+<p>If fraudulent and non-fraudulent patterns overlap, a hard-margin separator may not exist. Soft-margin SVM introduces slack variables \(\xi_i\) and penalty C; an RBF or polynomial kernel can model a curved boundary in an implicit feature space.</p>
+</div>
+
+</section>
+
+      <section class="note-section" id="revision">
+<h2 class="section-title">10. Unit III PYQ map and final checklist</h2>
+<div class="table-wrap"><table><tr><th>Paper</th><th>Topics</th></tr><tr><td>2023</td><td>Weighted KNN regression; SVM; Naïve Bayes hiring example; effect of k.</td></tr><tr><td>July 2024</td><td>Least-squares regression; ID3; KNN; CART/Gini; Naïve Bayes stolen car; SVM.</td></tr><tr><td>Make-up Aug 2024</td><td>KNN, ID3, Gini, Naïve Bayes, SVM advantages and hyperplane.</td></tr><tr><td>July/Aug 2025</td><td>Regression; CART; species Naïve Bayes; SVM hyperplane.</td></tr><tr><td>Supplementary Sep 2025</td><td>SVM; regression; Naïve Bayes; Gini; ID3; linear/non-linear separation.</td></tr><tr><td>July 2026</td><td>Multiple regression; full ID3 tree; Flu Naïve Bayes; SVM fraud boundary.</td></tr></table></div>
+<h3 class="subsection-title">Practice checklist</h3><ol><li>Perform KNN with k=3, showing every distance and the final vote.</li><li>Explain why feature scaling matters.</li><li>Fit a least-squares line and predict a new value.</li><li>Calculate entropy, information gain and Gini for candidate splits.</li><li>Calculate Naïve Bayes priors, likelihoods and posterior scores.</li><li>Draw an SVM separator and identify support vectors.</li><li>Differentiate hard margin, soft margin and kernel trick.</li></ol><div class="callout good"><strong>Numerical-answer pattern:</strong> formula → substitution → intermediate table → final value/class → one-sentence interpretation.</div>
+</section>
+
+      <!-- Unit Navigation Footer -->
+      <footer class="unit-nav-footer">
+        <a href="../unit2/unit-2-notes.html" class="nav-arrow-btn">
+          <span class="nav-arrow-sub">&larr; Previous</span>
+          <span class="nav-arrow-title">Unit 2 Notes</span>
+        </a>
+        <a href="../../../index.html#subject/ml" class="nav-arrow-btn nav-back-center" style="text-align: center;">
+          <span class="nav-arrow-sub">Course Portal</span>
+          <span class="nav-arrow-title">IS51 Overview</span>
+        </a>
+        <a href="../unit4/unit-4-notes.html" class="nav-arrow-btn" style="text-align: right;">
+          <span class="nav-arrow-sub">Next &rarr;</span>
+          <span class="nav-arrow-title">Unit 4 Notes</span>
+        </a>
+      </footer>
+
+      <!-- Prescribed Syllabus Disclaimer -->
+      <p class="reference-disclaimer">
+        24IS51 · Machine Learning · Unit III · Complete illustrated study edition with worked 2023–2026 PYQ solutions. Verify conventions against S. Sridhar &amp; M. Vijayalakshmi and your faculty notes before the exam.
+      </p>
     </main>
   </div>
 
-  <footer class="notes-footer">
-    <p>Department of Information Science &amp; Engineering &bull; Ramaiah Institute of Technology &bull; CIE-1 Academic Rebuild</p>
-  </footer>
-
-    <!-- Shared Scripts: KaTeX Auto-Render & Notes Client Engine -->
+  <!-- Shared Scripts: KaTeX Auto-Render & Notes Client Engine -->
   <script src="../../../assets/katex/katex.min.js"></script>
   <script src="../../../assets/katex/contrib/auto-render.min.js"></script>
   <script src="../../../js/notes.js"></script>
