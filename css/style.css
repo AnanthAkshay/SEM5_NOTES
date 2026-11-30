@@ -854,106 +854,429 @@ a {
   }
 }
 
-/* Hope Rise Style Subject Card (28px radius desktop, 24px mobile) */
+/* Editorial Dossier Subject Card */
 .subject-card {
   background-color: var(--surface);
   border: 1px solid var(--border);
-  border-radius: var(--radius-card);
-  padding: 1.75rem;
+  border-radius: 22px;
+  padding: 0;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  min-height: 270px;
+  min-height: 410px;
   cursor: pointer;
+  overflow: hidden;
   box-shadow: var(--shadow-faint);
-  transition: border-color var(--transition);
+  transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
   position: relative;
+}
+
+@media (max-width: 1024px) {
+  .subject-card {
+    min-height: 388px;
+  }
 }
 
 @media (max-width: 768px) {
   .subject-card {
-    border-radius: var(--radius-card-sm);
-    padding: 1.4rem;
+    border-radius: 20px;
   }
+}
+
+@media (max-width: 640px) {
+  .subject-card {
+    min-height: auto;
+  }
+}
+
+.subject-card:active {
+  transform: translateY(-1px);
+  border-color: var(--green);
+}
+
+.subject-card:focus-visible {
+  border-color: var(--green);
+  outline: 2px solid var(--green) !important;
+  outline-offset: 2px !important;
 }
 
 /* Hover: only under @media (hover: hover) */
 @media (hover: hover) {
   .subject-card:hover {
     border-color: var(--green);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(26, 26, 23, 0.06), 0 2px 8px rgba(46, 195, 107, 0.1);
+  }
+  [data-theme="dark"] .subject-card:hover {
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.38);
+  }
+  .subject-card:hover .card-watermark {
+    transform: translate3d(-4px, calc(-50% - 1px), 0);
+    color: rgba(145, 142, 118, 0.36);
+  }
+  [data-theme="dark"] .subject-card:hover .card-watermark {
+    color: rgba(246, 233, 207, 0.14);
   }
   .subject-card:hover .card-arrow-btn {
     background-color: var(--green);
     border-color: var(--green);
-    color: var(--green-ink);
+    color: #FFFFFF;
+    transform: translate(2px, -2px);
+  }
+  .subject-card:hover .card-arrow-btn svg {
+    transform: rotate(8deg);
   }
 }
 
+.card-dossier-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 1.35rem 1.45rem 1rem;
+}
+
+@media (max-width: 1024px) {
+  .card-dossier-body {
+    padding: 1.25rem 1.3rem 0.95rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .card-dossier-body {
+    padding: 1.2rem 1.2rem 0.9rem;
+  }
+}
+
+/* Section A: Subject Identity Header */
 .card-top-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 1.25rem;
+  gap: 0.5rem;
+  margin-bottom: 1.05rem;
 }
 
-/* Top-Left Circular Code Badge Icon */
-.card-code-circle {
-  display: inline-flex;
+.card-identity-left {
+  display: flex;
+  flex-direction: row;
   align-items: center;
-  justify-content: center;
-  width: 42px;
-  height: 42px;
-  border-radius: var(--radius-pill);
-  border: 1px solid var(--border);
-  background-color: var(--bg-soft);
-  color: var(--ink);
+  gap: 0.6rem;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.card-index {
   font-family: var(--font-mono);
+  font-size: 11px;
   font-weight: 700;
-  font-size: 13px;
-  line-height: 1;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.card-category {
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.card-identity-right {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  flex-shrink: 0;
 }
 
 .pin-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 32px;
+  width: 26px;
+  height: 26px;
   border-radius: var(--radius-pill);
+  border: 1px solid transparent;
   color: var(--ink-muted);
-  transition: color var(--transition);
+  opacity: 0.65;
+  transition: color var(--transition), opacity var(--transition), background-color var(--transition), border-color var(--transition);
+  flex-shrink: 0;
+}
+
+@media (max-width: 1024px) {
+  .card-top-row {
+    gap: 0.35rem;
+  }
+  .card-identity-left {
+    gap: 0.42rem;
+    flex-wrap: nowrap;
+  }
+  .card-index {
+    font-size: 10.5px;
+  }
+  .card-category {
+    font-size: 9.5px;
+    letter-spacing: 0.07em;
+  }
+  .pin-btn {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+@media (max-width: 768px) {
+  .pin-btn {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+.pin-btn:hover {
+  opacity: 1;
+  color: var(--ink);
+  background-color: var(--bg-soft);
+  border-color: var(--border);
 }
 
 .pin-btn.pinned {
-  color: var(--green);
+  opacity: 1;
+  color: var(--green-tint-ink);
+  background-color: var(--green-tint);
+  border-color: rgba(46, 195, 107, 0.3);
 }
 
-/* Middle: Title & Description */
-.card-main-info {
-  margin-bottom: 1.5rem;
+/* Section B: Editorial Subject Title + Italic Serif Watermark + Code/Credits + Description */
+.card-editorial-hero {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1rem;
+}
+
+.card-title-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 60px;
+  margin-bottom: 0.4rem;
+}
+
+.card-title-stage[data-wm-tier="short"] {
+  --wm-size: 3.75rem;
+  --wm-gutter: 6.45rem;
+}
+
+.card-title-stage[data-wm-tier="medium"] {
+  --wm-size: 2.95rem;
+  --wm-gutter: 7.1rem;
+}
+
+.card-title-stage[data-wm-tier="medium-long"] {
+  --wm-size: 2.05rem;
+  --wm-gutter: 7.4rem;
+}
+
+.card-title-stage[data-wm-tier="long"] {
+  --wm-size: 1.75rem;
+  --wm-gutter: 7.65rem;
+}
+
+@media (max-width: 1024px) {
+  .card-title-stage[data-wm-tier="short"] {
+    --wm-size: 3.25rem;
+    --wm-gutter: 5.5rem;
+  }
+  .card-title-stage[data-wm-tier="medium"] {
+    --wm-size: 2.55rem;
+    --wm-gutter: 6.2rem;
+  }
+  .card-title-stage[data-wm-tier="medium-long"] {
+    --wm-size: 1.8rem;
+    --wm-gutter: 6.5rem;
+  }
+  .card-title-stage[data-wm-tier="long"] {
+    --wm-size: 1.55rem;
+    --wm-gutter: 6.85rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .card-title-stage {
+    min-height: 54px;
+  }
+  .card-title-stage[data-wm-tier="short"] {
+    --wm-size: 3rem;
+    --wm-gutter: 5rem;
+  }
+  .card-title-stage[data-wm-tier="medium"] {
+    --wm-size: 2.35rem;
+    --wm-gutter: 5.75rem;
+  }
+  .card-title-stage[data-wm-tier="medium-long"] {
+    --wm-size: 1.7rem;
+    --wm-gutter: 6.1rem;
+  }
+  .card-title-stage[data-wm-tier="long"] {
+    --wm-size: 1.48rem;
+    --wm-gutter: 6.45rem;
+  }
+}
+
+.card-watermark {
+  position: absolute;
+  top: 50%;
+  right: 2px;
+  transform: translate3d(0, -50%, 0);
+  font-family: Georgia, 'Palatino Linotype', 'Book Antiqua', serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: var(--wm-size, 3.5rem);
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  color: rgba(145, 142, 118, 0.25);
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+  white-space: nowrap;
+  transition: transform 220ms ease, color 220ms ease;
+}
+
+[data-theme="dark"] .card-watermark {
+  color: rgba(246, 233, 207, 0.09);
 }
 
 .card-title {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding-right: var(--wm-gutter, 6.25rem);
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 1.35rem;
-  line-height: 1.2;
-  letter-spacing: -0.015em;
+  font-size: clamp(1.32rem, 1.72vw, 1.62rem);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
   color: var(--ink);
-  margin-bottom: 0.45rem;
+  margin: 0;
+}
+
+.card-title-tail {
+  white-space: nowrap;
+}
+
+.card-title-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--green);
+  margin-left: 5px;
+  vertical-align: baseline;
+}
+
+.card-code-credits {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-muted);
+  margin-bottom: 0.65rem;
+  line-height: 1.3;
+}
+
+.card-code-val {
+  font-weight: 700;
+  color: var(--label);
+}
+
+[data-theme="dark"] .card-code-val {
+  color: var(--ink);
 }
 
 .card-desc {
-  font-size: 14px;
-  line-height: 1.5;
+  position: relative;
+  z-index: 2;
+  font-size: 13px;
+  line-height: 1.48;
   color: var(--ink-muted);
-  margin-bottom: 0.75rem;
+  margin-bottom: 0;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
 
+/* Section C: Faculty & Workload Metadata */
+.card-metadata {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.card-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.75rem;
+  padding-top: 0.68rem;
+  border-top: 1px solid rgba(231, 222, 201, 0.78);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-muted);
+  line-height: 1.35;
+}
+
+[data-theme="dark"] .card-meta-row {
+  border-top-color: rgba(52, 48, 37, 0.85);
+}
+
+.card-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  min-width: 0;
+}
+
+.meta-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink-muted);
+  opacity: 0.85;
+  flex-shrink: 0;
+}
+
+.meta-dot {
+  color: var(--ink-muted);
+  opacity: 0.7;
+}
+
+.card-meta-faculty {
+  color: var(--label);
+  font-weight: 500;
+}
+
+.card-meta-hours {
+  color: var(--label);
+  font-weight: 600;
+  font-size: 11.5px;
+}
+
+[data-theme="dark"] .card-meta-faculty,
+[data-theme="dark"] .card-meta-hours {
+  color: var(--ink-muted);
+}
+
+/* Shared inline metadata line (used in Subject Detail & Scheme views) */
 .card-meta-line {
   font-family: var(--font-body);
   font-size: 12px;
@@ -964,11 +1287,10 @@ a {
 /* Progress Pill Bar inside Card */
 .card-progress-pill {
   width: 100%;
-  height: 4px;
+  height: 3px;
   background-color: var(--border);
   border-radius: var(--radius-pill);
   overflow: hidden;
-  margin-top: 0.75rem;
 }
 
 .card-progress-fill {
@@ -977,21 +1299,130 @@ a {
   border-radius: var(--radius-pill);
 }
 
-/* Footer Row: Hash-tag chips on left, Circular arrow button on right */
+/* Section D: Warm-Ivory Resource Footer */
+.card-resources-footer {
+  background-color: #F8F4EA;
+  background-color: color-mix(in srgb, var(--bg) 28%, var(--surface));
+  border-top: 1px solid var(--border);
+  padding: 0.9rem 1.45rem 1.15rem;
+}
+
+[data-theme="dark"] .card-resources-footer {
+  background-color: #191611;
+  background-color: color-mix(in srgb, var(--bg) 60%, var(--surface));
+}
+
+@media (max-width: 1024px) {
+  .card-resources-footer {
+    padding: 0.85rem 1.3rem 1.05rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .card-resources-footer {
+    padding: 0.85rem 1.2rem 1.05rem;
+  }
+}
+
+.card-resources-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.36rem;
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 0.55rem;
+}
+
+.card-resources-heading-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--green-tint-ink);
+  opacity: 0.85;
+}
+
 .card-footer-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-top: 1rem;
-  border-top: 1px solid var(--border);
-  gap: 0.75rem;
+  gap: 0.65rem;
 }
 
-.card-chips-left {
+.card-resources-chips {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
   flex-wrap: wrap;
+  gap: 0.36rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.resource-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  padding: 0.28rem 0.58rem;
+  min-height: 26px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  color: var(--label);
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(26, 26, 23, 0.03);
+  transition: border-color var(--transition), background-color var(--transition), color var(--transition);
+}
+
+[data-theme="dark"] .resource-chip {
+  box-shadow: none;
+}
+
+@media (max-width: 1024px) {
+  .card-resources-chips {
+    gap: 0.3rem;
+  }
+  .resource-chip {
+    min-height: 27px;
+    padding: 0.25rem 0.5rem;
+    font-size: 10.5px;
+    gap: 0.26rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .resource-chip {
+    min-height: 29px;
+  }
+}
+
+.resource-chip-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--green-tint-ink);
+  opacity: 0.88;
+  flex-shrink: 0;
+  transition: color var(--transition), opacity var(--transition);
+}
+
+@media (hover: hover) {
+  .resource-chip:hover {
+    border-color: var(--green);
+    background-color: var(--green-tint);
+    color: var(--green-tint-ink);
+  }
+  .resource-chip:hover .resource-chip-icon {
+    opacity: 1;
+    color: var(--green-tint-ink);
+  }
 }
 
 .card-arrow-btn {
@@ -1002,11 +1433,22 @@ a {
   height: 38px;
   min-width: 38px;
   border-radius: var(--radius-pill);
-  border: 1px solid var(--border);
-  background-color: transparent;
-  color: var(--ink);
-  transition: all var(--transition);
+  border: 1px solid rgba(46, 195, 107, 0.22);
+  background-color: var(--green-tint);
+  color: var(--green-tint-ink);
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, transform 180ms ease;
   font-size: 14px;
+  flex-shrink: 0;
+}
+
+[data-theme="dark"] .card-arrow-btn {
+  background-color: rgba(46, 195, 107, 0.14);
+  border-color: rgba(112, 226, 158, 0.22);
+  color: var(--green-tint-ink);
+}
+
+.card-arrow-btn svg {
+  transition: transform 180ms ease;
 }
 
 /* --- 9. SUBJECT DETAIL VIEW --- */
@@ -2077,30 +2519,8 @@ a {
 }
 
 /* ==========================================================================
-/* ==========================================================================
-   14. CIE-1 EXAM CHIP & SCOPE STYLING
+   14. SCOPE PILL STYLING
    ========================================================================== */
-.card-exam-chip {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  padding: 2px 8px;
-  border-radius: var(--radius-pill);
-  background-color: rgba(46, 195, 107, 0.12);
-  color: var(--green-tint-ink);
-  border: 1px solid rgba(46, 195, 107, 0.3);
-  display: inline-flex;
-  align-items: center;
-  white-space: nowrap;
-}
-
-[data-theme="dark"] .card-exam-chip {
-  background-color: rgba(46, 195, 107, 0.18);
-  color: #34d399;
-  border-color: rgba(52, 211, 153, 0.35);
-}
-
 .subject-scope-line {
   display: inline-flex;
   align-items: center;

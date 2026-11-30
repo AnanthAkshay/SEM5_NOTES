@@ -9,7 +9,7 @@
   // --- State & Constants ---
   const STORAGE_KEYS = {
     THEME: 'sem5_theme_v1',
-    PROGRESS: 'sem5_progress_v9',
+    PROGRESS: 'sem5_progress_v10',
     PINNED: 'sem5_pinned_v1'
   };
 
@@ -26,6 +26,7 @@
     }
 
     const raw = localStorage.getItem(STORAGE_KEYS.PROGRESS) ||
+                localStorage.getItem('sem5_progress_v9') ||
                 localStorage.getItem('sem5_progress_v8') ||
                 localStorage.getItem('sem5_progress_v7') ||
                 localStorage.getItem('sem5_progress_v6') ||
@@ -111,7 +112,14 @@
     eye: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>`,
     arrowLeft: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>`,
     printer: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>`,
-    check: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>`
+    check: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>`,
+    faculty: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>`,
+    workload: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>`,
+    resNotes: `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>`,
+    resHandwritten: `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>`,
+    resPractice: `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>`,
+    resLab: `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"></path><path d="M10 3v6l-4.8 8.4A2 2 0 0 0 6.9 20h10.2a2 2 0 0 0 1.7-2.6L14 9V3"></path><line x1="8" y1="14" x2="16" y2="14"></line></svg>`,
+    resPyq: `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>`
   };
 
   // --- Initial Setup ---
@@ -143,16 +151,60 @@
     }
   }
 
-  // --- Helpers for Date & CIE-1 Badges ---
-  function getExamChip(subject) {
-    if (!subject.examDate) return '';
-    const parts = subject.examDate.split('-');
-    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-    const day = parseInt(parts[2], 10);
-    const mon = months[parseInt(parts[1], 10) - 1] || '';
-    const startTime = (subject.examTime || '').split('–')[0].trim();
-    const label = startTime ? `${day} ${mon} · ${startTime}` : `${day} ${mon}`;
-    return `<span class="card-exam-chip" title="CIE-1 Exam Date & Time">${escapeHtml(label)}</span>`;
+  // --- Helpers for Subject Card Categories & Resources ---
+  function getSubjectCategoryLabel(subject) {
+    const tags = (subject.tags || []).map(t => t.toLowerCase());
+    if (tags.some(t => t.includes('core'))) return 'CORE SUBJECT';
+    if (tags.some(t => t.includes('program elective') || t === 'pec')) return 'ELECTIVE';
+    if (tags.some(t => t.includes('mandatory') || t === 'ncmc') || subject.credits === '0:0:0') return 'NON-CREDIT';
+    if (tags.some(t => t.includes('ability enhancement') || t.startsWith('aec'))) return 'AEC ELECTIVE';
+    if (tags.some(t => t.includes('humanities') || t === 'hsmc')) return 'HUMANITIES';
+    return (subject.tags && subject.tags[0] ? subject.tags[0] : 'SUBJECT').toUpperCase();
+  }
+
+  function renderEditorialTitle(name) {
+    const trimmed = String(name || '').trim();
+    if (!trimmed) return '';
+    const lastSpace = trimmed.lastIndexOf(' ');
+    if (lastSpace === -1) {
+      return `<span class="card-title-tail">${escapeHtml(trimmed)}<span class="card-title-dot" aria-hidden="true"></span></span>`;
+    }
+    const prefix = trimmed.slice(0, lastSpace);
+    const tail = trimmed.slice(lastSpace + 1);
+    return `${escapeHtml(prefix)} <span class="card-title-tail">${escapeHtml(tail)}<span class="card-title-dot" aria-hidden="true"></span></span>`;
+  }
+
+  function getSubjectResources(subject) {
+    const resources = [];
+    const units = subject.units || [];
+    const hasInteractiveNotes = units.some(u => u.files && u.files.some(f => f.type === 'notes'));
+    if (hasInteractiveNotes) {
+      resources.push({ label: 'Interactive Notes', icon: ICONS.resNotes, tab: 'notes', title: 'Open Interactive Notes' });
+    } else if (subject.status === 'full_notes') {
+      resources.push({ label: 'Notes', icon: ICONS.resNotes, tab: 'notes', title: 'Open Notes' });
+    } else if (subject.syllabus) {
+      resources.push({ label: 'Syllabus', icon: ICONS.resNotes, tab: 'syllabus', title: 'Open Official Syllabus' });
+    }
+
+    const hasHandwritten = units.some(u => u.files && u.files.some(f => f.type === 'handwritten'));
+    if (hasHandwritten) {
+      resources.push({ label: 'Handwritten PDFs', icon: ICONS.resHandwritten, tab: 'notes', title: 'Open Handwritten PDF Notebooks' });
+    }
+
+    const hasPractice = units.some(u => u.isPractice && u.unitNumber !== 'PYQ');
+    if (hasPractice) {
+      resources.push({ label: 'Practice', icon: ICONS.resPractice, tab: 'practice', title: 'Open Practice Materials' });
+    }
+
+    if (subject.lab) {
+      resources.push({ label: 'Lab', icon: ICONS.resLab, tab: 'lab', title: 'Open Laboratory Syllabus' });
+    }
+
+    const hasPyqs = units.some(u => u.unitNumber === 'PYQ' || (u.files && u.files.some(f => f.type === 'pyq' || f.isPYQ)));
+    if (hasPyqs) {
+      resources.push({ label: 'PYQs', icon: ICONS.resPyq, tab: 'pyq', title: 'Open Solved PYQs' });
+    }
+    return resources;
   }
 
   // --- Theme Management ---
@@ -208,12 +260,20 @@
   }
 
   // --- Routing & Navigation ---
+  let pendingSelfHash = null;
+
   function setupRouting() {
     window.addEventListener('hashchange', handleHashChange);
     handleHashChange();
   }
 
   function handleHashChange() {
+    if (pendingSelfHash !== null && window.location.hash === pendingSelfHash) {
+      pendingSelfHash = null;
+      return;
+    }
+    pendingSelfHash = null;
+
     const hash = window.location.hash.slice(1);
     if (hash === 'scheme') {
       openSchemeView(false);
@@ -226,16 +286,20 @@
     }
   }
 
-  function openSubject(subjectId, pushHistory = true) {
+  function openSubject(subjectId, pushHistory = true, targetTab = null) {
     const subject = state.data.subjects.find(s => s.id === subjectId);
     if (!subject) {
       closeSubjectView(pushHistory);
       return;
     }
     state.currentSubjectId = subjectId;
-    state.currentTab = subject.status === 'syllabus_only' ? 'syllabus' : 'notes';
+    state.currentTab = targetTab || (subject.status === 'syllabus_only' ? 'syllabus' : 'notes');
     if (pushHistory) {
-      window.location.hash = `subject/${subjectId}`;
+      const targetHash = `#subject/${subjectId}`;
+      if (window.location.hash !== targetHash) {
+        pendingSelfHash = targetHash;
+        window.location.hash = `subject/${subjectId}`;
+      }
     }
 
     renderSubjectDetail(subject);
@@ -245,9 +309,18 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
+  function openSubjectTab(subjectId, tab, e) {
+    if (e) {
+      e.stopPropagation();
+      e.preventDefault();
+    }
+    openSubject(subjectId, true, tab);
+  }
+
   function closeSubjectView(pushHistory = true) {
     state.currentSubjectId = null;
-    if (pushHistory) {
+    if (pushHistory && window.location.hash !== '') {
+      pendingSelfHash = '';
       window.location.hash = '';
     }
     elements.subjectView.classList.remove('active');
@@ -258,7 +331,8 @@
 
   function openSchemeView(pushHistory = true) {
     state.currentSubjectId = null;
-    if (pushHistory) {
+    if (pushHistory && window.location.hash !== '#scheme') {
+      pendingSelfHash = '#scheme';
       window.location.hash = 'scheme';
     }
     renderSchemeView();
@@ -269,7 +343,8 @@
   }
 
   function closeSchemeView(pushHistory = true) {
-    if (pushHistory) {
+    if (pushHistory && window.location.hash !== '') {
+      pendingSelfHash = '';
       window.location.hash = '';
     }
     if (elements.schemeView) elements.schemeView.classList.remove('active');
@@ -360,7 +435,7 @@
     }
   }
 
-  // --- Render Subjects Grid ("What We Do" Card Style) ---
+  // --- Render Subjects Grid (Editorial Academic Dossier Cards) ---
   function renderSubjectsGrid() {
     if (!elements.subjectsGrid) return;
 
@@ -382,68 +457,93 @@
       return 0;
     });
 
+    const totalShown = String(list.length).padStart(2, '0');
     const renderedCards = [];
-    list.forEach(subject => {
+    list.forEach((subject, idx) => {
       try {
         const isPinned = state.pinned.includes(subject.id);
         const progress = getSubjectProgress(subject);
         const shortInitial = subject.shortName || subject.code;
-
-        // Dynamic Hashtag chips based on actual contents
-        const chips = [];
-        const hasInteractiveNotes = subject.units && subject.units.some(u => u.files && u.files.some(f => f.type === 'notes'));
-        if (hasInteractiveNotes) {
-          chips.push('# Interactive notes');
-        } else if (subject.status === 'full_notes') {
-          chips.push('# Notes');
-        } else {
-          chips.push('# Syllabus only');
-        }
-        const hasHandwritten = subject.units && subject.units.some(u => u.files && u.files.some(f => f.type === 'handwritten'));
-        if (hasHandwritten) {
-          chips.push('# Handwritten notebooks');
-        }
-        if (subject.units && subject.units.some(u => u.isPractice)) {
-          chips.push('# Practice');
-        }
-        if (subject.lab) {
-          chips.push('# Lab (Syllabus only)');
-        }
+        const wmTier = shortInitial.length <= 2
+          ? 'short'
+          : (shortInitial.length <= 3 ? 'medium' : (shortInitial.length <= 5 ? 'medium-long' : 'long'));
+        const indexLabel = `${String(idx + 1).padStart(2, '0')} / ${totalShown}`;
+        const categoryLabel = getSubjectCategoryLabel(subject);
+        const resources = getSubjectResources(subject);
 
         renderedCards.push(`
-          <a href="#subject/${subject.id}" class="subject-card" data-subject="${subject.id}" data-href="#subject/${subject.id}" onclick="window.SEM5_APP.openSubject('${subject.id}'); return false;" role="button" tabindex="0" aria-label="Open ${escapeHtml(subject.name)} notes" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault(); window.SEM5_APP.openSubject('${subject.id}');}">
-            <div class="card-top-row">
-              <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;">
-                <span class="card-code-circle" aria-hidden="true">${escapeHtml(shortInitial)}</span>
-                ${getExamChip(subject)}
-              </div>
-              <button class="pin-btn ${isPinned ? 'pinned' : ''}" onclick="window.SEM5_APP.togglePinSubject('${subject.id}', event)" title="${isPinned ? 'Unpin' : 'Pin subject to top'}" aria-label="${isPinned ? 'Unpin' : 'Pin'}">
-                ${isPinned ? ICONS.pinnedFilled : ICONS.pin}
-              </button>
-            </div>
-
-            <div class="card-main-info">
-              <h3 class="card-title">${escapeHtml(subject.name)}</h3>
-              <p class="card-desc">${escapeHtml(subject.description)}</p>
-              <div class="card-meta-line">
-                <span>${escapeHtml(subject.credits || 'TBD')} Credits</span>
-                ${subject.coordinator ? ` · <span>${escapeHtml(subject.coordinator)}</span>` : ''}
-                ${subject.contactHours ? ` · <span>${escapeHtml(subject.contactHours)}</span>` : ''}
-              </div>
-              ${progress.total > 0 ? `
-                <div class="card-progress-pill" title="${progress.completed} of ${progress.total} studied (${progress.pct}%)">
-                  <div class="card-progress-fill" style="width: ${progress.pct}%;"></div>
+          <a href="#subject/${subject.id}" class="subject-card" data-subject="${subject.id}" data-href="#subject/${subject.id}" onclick="window.SEM5_APP.openSubject('${subject.id}'); return false;" role="button" tabindex="0" aria-label="Open ${escapeHtml(subject.name)} notes" onkeydown="if(event.target===this&&(event.key==='Enter'||event.key===' ')){event.preventDefault(); window.SEM5_APP.openSubject('${subject.id}');}">
+            <div class="card-dossier-body">
+              <!-- Section A: Subject Identity Header -->
+              <div class="card-top-row">
+                <div class="card-identity-left">
+                  <span class="card-index">${indexLabel}</span>
+                  <span class="card-category">${escapeHtml(categoryLabel)}</span>
                 </div>
-              ` : ''}
+                <div class="card-identity-right">
+                  <button type="button" class="pin-btn ${isPinned ? 'pinned' : ''}" onclick="window.SEM5_APP.togglePinSubject('${subject.id}', event)" onkeydown="if(event.key==='Enter'||event.key===' '){event.stopPropagation();}" title="${isPinned ? 'Unpin' : 'Pin subject to top'}" aria-label="${isPinned ? 'Unpin' : 'Pin'} ${escapeHtml(subject.name)}">
+                    ${isPinned ? ICONS.pinnedFilled : ICONS.pin}
+                  </button>
+                </div>
+              </div>
+
+              <!-- Section B: Editorial Subject Title + Watermark + Code/Credits -->
+              <div class="card-editorial-hero">
+                <div class="card-title-stage" data-wm-tier="${wmTier}">
+                  <span class="card-watermark" aria-hidden="true">${escapeHtml(shortInitial)}</span>
+                  <h3 class="card-title">${renderEditorialTitle(subject.name)}</h3>
+                </div>
+                <div class="card-code-credits">
+                  <span class="card-code-val">${escapeHtml(subject.code)}</span>
+                  <span class="meta-dot" aria-hidden="true">·</span>
+                  <span>${escapeHtml(subject.credits || 'TBD')} Credits</span>
+                </div>
+                <p class="card-desc">${escapeHtml(subject.description)}</p>
+              </div>
+
+              <!-- Section C: Faculty & Workload Metadata -->
+              <div class="card-metadata">
+                <div class="card-meta-row">
+                  ${subject.coordinator ? `
+                    <span class="card-meta-item card-meta-faculty">
+                      <span class="meta-icon" aria-hidden="true">${ICONS.faculty}</span>
+                      <span>${escapeHtml(subject.coordinator)}</span>
+                    </span>
+                  ` : ''}
+                  ${subject.contactHours ? `
+                    <span class="card-meta-item card-meta-hours">
+                      <span class="meta-icon" aria-hidden="true">${ICONS.workload}</span>
+                      <span>${escapeHtml(subject.contactHours)}</span>
+                    </span>
+                  ` : ''}
+                </div>
+                ${progress.completed > 0 ? `
+                  <div class="card-progress-pill" title="${progress.completed} of ${progress.total} studied (${progress.pct}%)">
+                    <div class="card-progress-fill" style="width: ${progress.pct}%;"></div>
+                  </div>
+                ` : ''}
+              </div>
             </div>
 
-            <div class="card-footer-row">
-              <div class="card-chips-left">
-                ${chips.map(chip => `<span class="hash-chip">${escapeHtml(chip)}</span>`).join('')}
+            <!-- Section D: Warm-Ivory Resource Footer -->
+            <div class="card-resources-footer">
+              <div class="card-resources-heading">
+                <span class="card-resources-heading-icon" aria-hidden="true">${ICONS.resNotes}</span>
+                <span>RESOURCES</span>
               </div>
-              <span class="card-arrow-btn" aria-hidden="true">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-              </span>
+              <div class="card-footer-row">
+                <div class="card-resources-chips">
+                  ${resources.map(r => `
+                    <button type="button" class="resource-chip" title="${escapeHtml(r.title)}" onclick="window.SEM5_APP.openSubjectTab('${subject.id}', '${r.tab}', event)" onkeydown="if(event.key==='Enter'||event.key===' '){event.stopPropagation();}">
+                      <span class="resource-chip-icon" aria-hidden="true">${r.icon}</span>
+                      <span>${escapeHtml(r.label)}</span>
+                    </button>
+                  `).join('')}
+                </div>
+                <span class="card-arrow-btn" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                </span>
+              </div>
             </div>
           </a>
         `);
@@ -962,9 +1062,9 @@
           <div class="books-grid">
             <div class="book-card">
               <span class="book-tag" style="background:var(--green-tint); color:var(--green-tint-ink);">Primary Scope Authority</span>
-              <h4 class="book-title">MSRIT Department Syllabus &amp; CIE-1 Schedule</h4>
+              <h4 class="book-title">MSRIT Department Syllabus &amp; Course Reference</h4>
               <p class="book-author">Autonomous Scheme (2024 Batch, V Semester ISE)</p>
-              <p style="font-size:0.75rem; color:var(--text-muted); margin-top:0.25rem;">Exam Schedule: ${escapeHtml(subject.examSchedule || 'October 2026')}</p>
+              <p style="font-size:0.75rem; color:var(--text-muted); margin-top:0.25rem;">Verified against official V Semester curriculum &amp; prescribed textbooks</p>
             </div>
             <div class="book-card">
               <span class="book-tag">Faculty Source Citations</span>
@@ -1778,6 +1878,7 @@
   window.SEM5_APP = {
     init,
     openSubject,
+    openSubjectTab,
     closeSubjectView,
     openSchemeView,
     closeSchemeView,
