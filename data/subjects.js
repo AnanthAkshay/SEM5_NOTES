@@ -818,7 +818,7 @@ window.SEM5_DATA = {
       "coordinator": "Dr. Krishna Raj RM",
       "prerequisites": "NIL",
       "description": "Integrated course covering professional software engineering ethics, processes models, Agile & Scrum, requirements engineering, system modeling, architectural design, testing pipelines, and project management with hands-on lab exercises.",
-      "cie1Scope": "Unit 1, Unit 2 (Full) — AY 2026–27 Syllabus",
+      "cie1Scope": "Units 1–5 (Complete Syllabus)",
       "tags": [
         "Core ISE",
         "IPCC",
@@ -939,6 +939,90 @@ window.SEM5_DATA = {
               "tag": "Recent Notes",
               "isConverted": true,
               "originalPath": "notes/se/recent-notes/unit-2-system-modeling.pptx"
+            }
+          ]
+        },
+        {
+          "unitNumber": 3,
+          "title": "Architectural Design, UML, Patterns & Implementation",
+          "topics": "Architectural Decisions & 4+1 Views, MVC/Layered/Repository/Client-Server/Pipe-and-Filter Patterns, OOD with UML, GoF Design Patterns (Observer), Reuse & Open Source...",
+          "isPractice": false,
+          "files": [
+            {
+              "id": "se-u3-notes",
+              "title": "Unit 3: Interactive Notes",
+              "originalName": "unit-3-notes.html",
+              "path": "notes/se/unit3/unit-3-notes.html",
+              "type": "notes",
+              "sizeBytes": 91462,
+              "size": "89 KB",
+              "tag": "Interactive notes"
+            },
+            {
+              "id": "se-u3-handwritten-pdf",
+              "title": "Handwritten notebook (PDF)",
+              "originalName": "se-unit3-handwritten.pdf",
+              "path": "notes/se/unit3/handwritten/se-unit3-handwritten.pdf",
+              "type": "handwritten",
+              "sizeBytes": 709211,
+              "size": "693 KB",
+              "tag": "Vector Handwritten"
+            }
+          ]
+        },
+        {
+          "unitNumber": 4,
+          "title": "Software Testing, Evolution & Maintenance",
+          "topics": "Development Testing, TDD (Red-Green-Refactor), Equivalence Partitioning & BVT (NextDate & Triangle), V&V, Release/User Testing, Software Evolution & Legacy Systems...",
+          "isPractice": false,
+          "files": [
+            {
+              "id": "se-u4-notes",
+              "title": "Unit 4: Interactive Notes",
+              "originalName": "unit-4-notes.html",
+              "path": "notes/se/unit4/unit-4-notes.html",
+              "type": "notes",
+              "sizeBytes": 63353,
+              "size": "62 KB",
+              "tag": "Interactive notes"
+            },
+            {
+              "id": "se-u4-handwritten-pdf",
+              "title": "Handwritten notebook (PDF)",
+              "originalName": "se-unit4-handwritten.pdf",
+              "path": "notes/se/unit4/handwritten/se-unit4-handwritten.pdf",
+              "type": "handwritten",
+              "sizeBytes": 667255,
+              "size": "652 KB",
+              "tag": "Vector Handwritten"
+            }
+          ]
+        },
+        {
+          "unitNumber": 5,
+          "title": "Project Management & Quality Management",
+          "topics": "Project Planning & Critical Path Scheduling, COCOMO II Cost Estimation & Pricing, Risk Management, Quality Management & Inspections, Software Metrics, People & CMMI...",
+          "isPractice": false,
+          "files": [
+            {
+              "id": "se-u5-notes",
+              "title": "Unit 5: Interactive Notes",
+              "originalName": "unit-5-notes.html",
+              "path": "notes/se/unit5/unit-5-notes.html",
+              "type": "notes",
+              "sizeBytes": 69653,
+              "size": "68 KB",
+              "tag": "Interactive notes"
+            },
+            {
+              "id": "se-u5-handwritten-pdf",
+              "title": "Handwritten notebook (PDF)",
+              "originalName": "se-unit5-handwritten.pdf",
+              "path": "notes/se/unit5/handwritten/se-unit5-handwritten.pdf",
+              "type": "handwritten",
+              "sizeBytes": 808046,
+              "size": "789 KB",
+              "tag": "Vector Handwritten"
             }
           ]
         },
@@ -1282,7 +1366,8 @@ window.SEM5_DATA = {
           "cie": "20 Marks Practical Component (15 marks continuous experiment evaluation + 5 marks lab test and viva).",
           "see": "Practical questions can be integrated into the 100-mark SEE theory question paper."
         }
-      }
+      },
+      "scopeLabel": "Course Scope"
     },
     {
       "id": "cn",
@@ -4035,9 +4120,9 @@ window.SEM5_DATA = {
     ]
   },
   "meta": {
-    "totalFiles": 170,
-    "totalSize": "153.0 MB",
-    "totalSizeBytes": 160434738,
+    "totalFiles": 176,
+    "totalSize": "155.3 MB",
+    "totalSizeBytes": 162843718,
     "lastUpdated": "2026-12-01",
     "academicYear": "2026–2027",
     "semester": "Semester V",

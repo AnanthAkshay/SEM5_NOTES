@@ -9,7 +9,7 @@
   // --- State & Constants ---
   const STORAGE_KEYS = {
     THEME: 'sem5_theme_v1',
-    PROGRESS: 'sem5_progress_v10',
+    PROGRESS: 'sem5_progress_v11',
     PINNED: 'sem5_pinned_v1'
   };
 
@@ -26,6 +26,7 @@
     }
 
     const raw = localStorage.getItem(STORAGE_KEYS.PROGRESS) ||
+                localStorage.getItem('sem5_progress_v10') ||
                 localStorage.getItem('sem5_progress_v9') ||
                 localStorage.getItem('sem5_progress_v8') ||
                 localStorage.getItem('sem5_progress_v7') ||
