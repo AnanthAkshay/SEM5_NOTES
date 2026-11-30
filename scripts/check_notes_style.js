@@ -8,7 +8,7 @@ const CHROME_PATH = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe'
 
 const subjects = [
   { id: 'ml', code: 'IS51', name: 'Machine Learning', units: [1, 2, 3, 4, 5] },
-  { id: 'se', code: 'IS52', name: 'Software Engineering', units: [1, 2] },
+  { id: 'se', code: 'IS52', name: 'Software Engineering', units: [1, 2, 3, 4, 5] },
   { id: 'cn', code: 'IS53', name: 'Computer Networks', units: [1, 2, 3] },
   { id: 'toc', code: 'IS54', name: 'Theory of Computation', units: [1, 2, 3, 4, 5] },
   { id: 'ai', code: 'ISE552', name: 'Artificial Intelligence', units: [1, 2] },
