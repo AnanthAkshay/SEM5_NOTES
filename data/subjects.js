@@ -1775,7 +1775,7 @@ window.SEM5_DATA = {
       "examDate": "2026-10-16",
       "examTime": "13:30–14:30",
       "examSchedule": "Fri 16-10-2026, 13:30–14:30",
-      "cie1Scope": "Unit 1, Unit 2 (Full)",
+      "cie1Scope": "Units 1–5 (Complete Syllabus)",
       "tags": [
         "Core ISE",
         "PCC",
@@ -1847,6 +1847,93 @@ window.SEM5_DATA = {
               "type": "handwritten",
               "sizeBytes": 931891,
               "size": "910 KB",
+              "tag": "Vector Handwritten"
+            }
+          ]
+        },
+        {
+          "unitNumber": 3,
+          "title": "Context-Free Grammars and Languages",
+          "topics": "Context-Free Grammars (CFG): Four-tuple G = (V, Sigma, P, S), derivations (LMD & RMD), parse trees and yield, ambiguity, CFG construction patterns, simplification (nullable, unit, useless), CNF, GNF, applications & solved PYQs...",
+          "isPractice": false,
+          "files": [
+            {
+              "id": "toc-u3-notes",
+              "title": "Unit 3: Interactive Notes",
+              "originalName": "unit-3-notes.html",
+              "path": "notes/toc/unit3/unit-3-notes.html",
+              "type": "notes",
+              "sizeBytes": 46655,
+              "size": "46 KB",
+              "tag": "Interactive notes"
+            },
+            {
+              "id": "toc-u3-handwritten-pdf",
+              "title": "Handwritten notebook (PDF)",
+              "originalName": "toc-unit3-handwritten.pdf",
+              "path": "notes/toc/unit3/handwritten/toc-unit3-handwritten.pdf",
+              "type": "handwritten",
+              "sizeBytes": 1159491,
+              "size": "1.1 MB",
+              "pages": 20,
+              "tag": "Vector Handwritten"
+            }
+          ]
+        },
+        {
+          "unitNumber": 4,
+          "title": "Pushdown Automata",
+          "topics": "Pushdown Automata (PDA): Seven-tuple M = (Q, Sigma, Gamma, delta, q0, Z0, F), working model, transition notation, instantaneous descriptions (IDs), acceptance by final state vs empty stack, DPDA vs NPDA, CFG-PDA equivalence & solved PYQs...",
+          "isPractice": false,
+          "files": [
+            {
+              "id": "toc-u4-notes",
+              "title": "Unit 4: Interactive Notes",
+              "originalName": "unit-4-notes.html",
+              "path": "notes/toc/unit4/unit-4-notes.html",
+              "type": "notes",
+              "sizeBytes": 37819,
+              "size": "37 KB",
+              "tag": "Interactive notes"
+            },
+            {
+              "id": "toc-u4-handwritten-pdf",
+              "title": "Handwritten notebook (PDF)",
+              "originalName": "toc-unit4-handwritten.pdf",
+              "path": "notes/toc/unit4/handwritten/toc-unit4-handwritten.pdf",
+              "type": "handwritten",
+              "sizeBytes": 831248,
+              "size": "812 KB",
+              "pages": 14,
+              "tag": "Vector Handwritten"
+            }
+          ]
+        },
+        {
+          "unitNumber": 5,
+          "title": "Introduction to Turing Machines & NP-Completeness",
+          "topics": "Turing Machines: Seven-tuple M = (Q, Sigma, Gamma, delta, q0, B, F), working principles, IDs, programming techniques, extensions, TM vs computers, marking constructions, monus, Halting Problem, P/NP/NP-Hard/NP-Complete & solved PYQs...",
+          "isPractice": false,
+          "files": [
+            {
+              "id": "toc-u5-notes",
+              "title": "Unit 5: Interactive Notes",
+              "originalName": "unit-5-notes.html",
+              "path": "notes/toc/unit5/unit-5-notes.html",
+              "type": "notes",
+              "sizeBytes": 57149,
+              "size": "56 KB",
+              "tag": "Interactive notes"
+            },
+            {
+              "id": "toc-u5-handwritten-pdf",
+              "title": "Handwritten notebook (PDF)",
+              "originalName": "toc-unit5-handwritten.pdf",
+              "path": "notes/toc/unit5/handwritten/toc-unit5-handwritten.pdf",
+              "type": "handwritten",
+              "sizeBytes": 989656,
+              "size": "966 KB",
+              "pages": 20,
               "tag": "Vector Handwritten"
             }
           ]
@@ -2099,7 +2186,8 @@ window.SEM5_DATA = {
             ]
           }
         ]
-      }
+      },
+      "scopeLabel": "Course Scope"
     },
     {
       "id": "ai",
@@ -3732,10 +3820,10 @@ window.SEM5_DATA = {
     }
   ],
   "meta": {
-    "totalFiles": 160,
-    "totalSize": "148.2 MB",
-    "totalSizeBytes": 155364262,
-    "lastUpdated": "2026-10-11",
+    "totalFiles": 166,
+    "totalSize": "151.1 MB",
+    "totalSizeBytes": 158486280,
+    "lastUpdated": "2026-11-30",
     "academicYear": "2026–2027",
     "semester": "Semester V",
     "department": "Department of Information Science & Engineering"

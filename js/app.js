@@ -9,7 +9,7 @@
   // --- State & Constants ---
   const STORAGE_KEYS = {
     THEME: 'sem5_theme_v1',
-    PROGRESS: 'sem5_progress_v8',
+    PROGRESS: 'sem5_progress_v9',
     PINNED: 'sem5_pinned_v1'
   };
 
@@ -26,6 +26,7 @@
     }
 
     const raw = localStorage.getItem(STORAGE_KEYS.PROGRESS) ||
+                localStorage.getItem('sem5_progress_v8') ||
                 localStorage.getItem('sem5_progress_v7') ||
                 localStorage.getItem('sem5_progress_v6') ||
                 localStorage.getItem('sem5_progress_v5') ||
@@ -505,7 +506,7 @@
 
         ${subject.cie1Scope ? `
           <div class="subject-scope-line" style="margin-top: 0.75rem;">
-            <span class="scope-pill-label">CIE-1 Scope:</span>
+            <span class="scope-pill-label">${escapeHtml(subject.scopeLabel || 'CIE-1 Scope')}:</span>
             <span class="scope-pill-text">${escapeHtml(subject.cie1Scope)}</span>
           </div>
         ` : ''}
@@ -768,7 +769,7 @@
 
       <div class="units-details-container">
         ${units.map((unit, idx) => {
-          const isSyllabusOnly = unit.isSyllabusOnly || unit.unitNumber === 4 || unit.unitNumber === 5 || !unit.files || unit.files.length === 0;
+          const isSyllabusOnly = unit.isSyllabusOnly || !unit.files || unit.files.length === 0;
           return `
           <details class="unit-pill-card" ${isOpen} ontoggle="window.SEM5_APP.syncToggleAllButton()">
             <summary class="unit-card-summary">
