@@ -216,7 +216,7 @@ async function buildHandwrittenNotebook(browser, subId, unitNum) {
       });
 
       // Pre-sanitize and mark diagrams/SVGs as atomic, isolating diagram text
-      const diagWrappers = Array.from(clone.querySelectorAll('.diagram-wrapper, .diagram-card, .diagram-container, figure'));
+      const diagWrappers = Array.from(clone.querySelectorAll('.diagram-wrapper, .diagram-card, .diagram-container, .diagram, figure'));
       diagWrappers.forEach(dw => {
         dw.setAttribute('data-atomic', 'true');
         dw.querySelectorAll('svg text').forEach(t => {
@@ -241,11 +241,18 @@ async function buildHandwrittenNotebook(browser, subId, unitNum) {
                      .replace(/\u2085/g, '5')
                      .replace(/\u2086/g, '6')
                      .replace(/\u2087/g, '7')
+                     .replace(/\u207f/g, 'n')
+                     .replace(/\u1d50/g, 'm')
+                     .replace(/\u1d3f/g, 'R')
+                     .replace(/\u02b2/g, 'j')
+                     .replace(/\u1d4f/g, 'k')
+                     .replace(/\u2071/g, 'i')
+                     .replace(/\u2090/g, 'a')
+                     .replace(/\u1d66/g, 'b')
                      .replace(/\u1d40/g, 'T')
                      .replace(/\u1d62/g, 'i')
                      .replace(/\u2c7c/g, 'j')
                      .replace(/\u2096/g, 'k')
-                     .replace(/\u2071/g, 'i')
                      .replace(/\u2092/g, '0')
                      .replace(/\u1d34/g, 'H')
                      .replace(/\u1d30/g, 'A');
@@ -261,9 +268,10 @@ async function buildHandwrittenNotebook(browser, subId, unitNum) {
         const cls = c.className;
         if (cls.includes('formula')) { type = 'formula'; badge = 'Key Formula'; }
         else if (cls.includes('example')) { type = 'example'; badge = 'Worked Example'; }
-        else if (cls.includes('tip')) { type = 'tip'; badge = 'Exam Tip'; }
-        else if (cls.includes('warning') || cls.includes('mistake')) { type = 'warning'; badge = 'Common Mistake'; }
+        else if (cls.includes('tip') || cls.includes('alert')) { type = 'tip'; badge = 'Exam Tip'; }
+        else if (cls.includes('warning') || cls.includes('warn') || cls.includes('mistake')) { type = 'warning'; badge = 'Important Note'; }
         else if (cls.includes('recall')) { type = 'recall'; badge = 'Quick Recall'; }
+        else if (cls.includes('good')) { type = 'def'; badge = 'Key Point'; }
         else if (cls.includes('note')) { type = 'example'; badge = 'Note'; }
 
         const existingLabel = c.querySelector('.callout-label, .callout-tag');
@@ -310,6 +318,13 @@ async function buildHandwrittenNotebook(browser, subId, unitNum) {
         .replace(/\u2c7c/g, '<sub>j</sub>')
         .replace(/\u2096/g, '<sub>k</sub>')
         .replace(/\u2071/g, '<sup>i</sup>')
+        .replace(/\u207f/g, '<sup>n</sup>')
+        .replace(/\u1d50/g, '<sup>m</sup>')
+        .replace(/\u1d3f/g, '<sup>R</sup>')
+        .replace(/\u02b2/g, '<sup>j</sup>')
+        .replace(/\u1d4f/g, '<sup>k</sup>')
+        .replace(/\u2090/g, '<sub>a</sub>')
+        .replace(/\u1d66/g, '<sub>b</sub>')
         .replace(/\u2092/g, '<sub>o</sub>')
         .replace(/\u1d34/g, '<sup>H</sup>')
         .replace(/\u1d30/g, '<sup>A</sup>')
@@ -343,10 +358,19 @@ async function buildHandwrittenNotebook(browser, subId, unitNum) {
       };
     });
 
+    const cleanSyllabus = syllabusText
+      .replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g, ' ')
+      .replace(/\u2080/g, '0').replace(/\u2081/g, '1').replace(/\u2082/g, '2')
+      .replace(/\u2083/g, '3').replace(/\u2084/g, '4').replace(/\u2085/g, '5')
+      .replace(/\u2086/g, '6').replace(/\u2087/g, '7').replace(/\u2088/g, '8').replace(/\u2089/g, '9')
+      .replace(/\u207f/g, 'n').replace(/\u1d50/g, 'm').replace(/\u1d3f/g, 'R')
+      .replace(/\u02b2/g, 'j').replace(/\u1d4f/g, 'k').replace(/\u2071/g, 'i')
+      .replace(/\u2090/g, 'a').replace(/\u1d66/g, 'b');
+
     return {
       headline,
       subheadline,
-      syllabusText: syllabusText.replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g, ' '),
+      syllabusText: cleanSyllabus,
       headerMeta,
       sections
     };

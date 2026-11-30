@@ -614,10 +614,10 @@ table.hand-table td {
 }
 
 /* Diagrams & Flowcharts (Full Text Column Width, Centered, Never Clipped) */
-.diagram-wrapper, .diagram-card, .diagram-container {
+.diagram-wrapper, .diagram-card, .diagram-container, .diagram, .visual-figure {
   width: 100%;
   max-width: 100%;
-  margin: 12px auto;
+  margin: 10px auto;
   text-align: center;
   background-color: transparent;
   border: none;
@@ -625,20 +625,35 @@ table.hand-table td {
   overflow: visible;
 }
 
-.diagram-wrapper svg, .diagram-card svg, .diagram-container svg, svg.svg-diagram {
+.visual-frame {
+  background: linear-gradient(135deg, #fbf6ee, #efe0d4);
+  border: 1px solid #dfcbbd;
+  border-radius: 6px;
+  padding: 6px 8px;
+}
+
+.diagram {
+  background: linear-gradient(135deg, #fbf6ee, #efe0d4);
+  border: 1px solid #dfcbbd;
+  border-radius: 6px;
+  padding: 6px 8px;
+}
+
+.diagram-wrapper svg, .diagram-card svg, .diagram-container svg, .diagram svg, .visual-frame svg, svg.svg-diagram {
   width: 100% !important;
   height: auto !important;
   max-width: 100%;
+  max-height: 220px;
   display: block;
   margin: 0 auto;
 }
 
-.diagram-title, .diagram-caption {
+.diagram-title, .diagram-caption, .visual-figure figcaption, .diagram .small {
   font-family: var(--font-heading);
-  font-size: 16px;
+  font-size: 15px;
   color: var(--ink-dark);
   margin: 4px auto;
-  font-style: italic;
+  font-style: normal;
   text-align: center;
 }
 
@@ -646,6 +661,86 @@ table.hand-table td {
 svg text {
   font-family: var(--font-heading), var(--font-body), sans-serif !important;
   fill: var(--ink-blue) !important;
+}
+
+.visual-frame svg text,
+.diagram svg text {
+  font-family: var(--font-heading), var(--font-body), sans-serif !important;
+  fill: initial !important;
+}
+
+.visual-frame .visual-text,
+.visual-frame g[fill="#fff5e9"] text,
+.visual-frame g[fill="#fff6ec"] text,
+.diagram g[fill="#fff6ec"] text,
+.diagram g[fill="#fff5e9"] text {
+  fill: #fff5e9 !important;
+}
+
+.visual-frame .visual-dark,
+.visual-frame .visual-tape-text,
+.diagram g[fill="#482c2d"] text,
+.diagram g[fill="#5a3c38"] text {
+  fill: #482c2d !important;
+}
+
+.visual-frame .visual-label { fill: #6b443d !important; font-weight: 700; }
+.visual-frame .visual-note { fill: #6e574d !important; }
+.visual-frame .visual-node { fill: #702d3c; stroke: #4b2028; stroke-width: 1.5; }
+.visual-frame .visual-node-light { fill: #eadbd1; stroke: #b88d78; stroke-width: 1.5; }
+.visual-frame .visual-edge { stroke: #986b60; stroke-width: 2; fill: none; }
+.visual-frame .visual-tape-cell { fill: #f8efe7; stroke: #b88d78; stroke-width: 1.4; }
+.visual-frame .visual-tape-mark { fill: #e6cfc0; stroke: #986b60; stroke-width: 1.6; }
+
+/* Illustrated Note Helpers in Handwritten Notebook */
+.kicker {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-green);
+  text-transform: uppercase;
+}
+
+.formula {
+  border: 1.5px solid rgba(107, 33, 168, 0.45);
+  border-radius: 4px;
+  background-color: rgba(250, 245, 255, 0.65);
+  padding: 4px 10px;
+  margin: 8px 0;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink-purple);
+}
+
+.answer {
+  border-left: 3px solid var(--ink-green);
+  background-color: rgba(240, 253, 244, 0.55);
+  padding: 6px 12px;
+  margin: 8px 0;
+}
+
+.grid2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 8px 0;
+}
+
+.tag {
+  display: inline-block;
+  border: 1px solid var(--ink-blue);
+  border-radius: 999px;
+  padding: 0 8px;
+  font-size: 14px;
+  margin-right: 4px;
+}
+
+.small {
+  font-size: 15px;
+  color: var(--ink-muted);
 }
 
 /* Interactive Note Callout (for explorers) */
