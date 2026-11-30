@@ -21,10 +21,7 @@ window.SEM5_DATA = {
       "coordinator": "Dr. Sumana M",
       "prerequisites": "NIL",
       "description": "Need for machine learning, data exploration & multivariate statistics, similarity-based learning, regression, decision trees, rule-based learning, Bayes models, ANNs, ensemble learning, and clustering.",
-      "examDate": "2026-10-15",
-      "examTime": "09:30–10:30",
-      "examSchedule": "Thu 15-10-2026, 09:30–10:30",
-      "cie1Scope": "Unit 1, Unit 2, Unit 3 strictly Regression Portion Only",
+      "cie1Scope": "Units 1–5 (Complete Syllabus)",
       "tags": [
         "Core ISE",
         "PCC",
@@ -44,7 +41,7 @@ window.SEM5_DATA = {
               "originalName": "unit-1-notes.html",
               "path": "notes/ml/unit1/unit-1-notes.html",
               "type": "notes",
-              "sizeBytes": 154008,
+              "sizeBytes": 153856,
               "size": "150 KB",
               "tag": "Interactive notes"
             },
@@ -132,7 +129,7 @@ window.SEM5_DATA = {
               "originalName": "unit-2-notes.html",
               "path": "notes/ml/unit2/unit-2-notes.html",
               "type": "notes",
-              "sizeBytes": 125791,
+              "sizeBytes": 125639,
               "size": "123 KB",
               "tag": "Interactive notes"
             },
@@ -162,8 +159,8 @@ window.SEM5_DATA = {
         },
         {
           "unitNumber": 3,
-          "title": "Regression Analysis & Regularization",
-          "topics": "Introduction to Regression: Regression definition, Dependent variable (Target) vs Independent variables (Predictors), Regression vs Classification, Simple Linea...",
+          "title": "Similarity, Regression, Decision Trees, Bayes & SVM",
+          "topics": "Similarity-Based Learning (KNN, Weighted KNN, Nearest Centroid, LWR), Regression Analysis & Metrics, Decision Trees (ID3 & CART), Naïve Bayes, and SVM...",
           "isPractice": false,
           "files": [
             {
@@ -172,8 +169,8 @@ window.SEM5_DATA = {
               "originalName": "unit-3-notes.html",
               "path": "notes/ml/unit3/unit-3-notes.html",
               "type": "notes",
-              "sizeBytes": 65877,
-              "size": "64 KB",
+              "sizeBytes": 81962,
+              "size": "80 KB",
               "tag": "Interactive notes"
             },
             {
@@ -182,8 +179,8 @@ window.SEM5_DATA = {
               "originalName": "ml-unit3-handwritten.pdf",
               "path": "notes/ml/unit3/handwritten/ml-unit3-handwritten.pdf",
               "type": "handwritten",
-              "sizeBytes": 577473,
-              "size": "564 KB",
+              "sizeBytes": 947855,
+              "size": "926 KB",
               "tag": "Vector Handwritten"
             },
             {
@@ -221,6 +218,62 @@ window.SEM5_DATA = {
               "tag": "Recent Notes",
               "isConverted": true,
               "originalPath": "notes/ml/recent-notes/ml-ch5-4-validation-of-regression-methods.pptx"
+            }
+          ]
+        },
+        {
+          "unitNumber": 4,
+          "title": "Clustering and Unsupervised Grouping",
+          "topics": "Distance & Proximity Measures, K-Means Clustering, Choosing Optimal k (Elbow & Silhouette), Hierarchical Clustering (AGNES, DIANA & Linkage), DBSCAN, and EM...",
+          "isPractice": false,
+          "files": [
+            {
+              "id": "ml-u4-notes",
+              "title": "Unit 4: Interactive Notes",
+              "originalName": "unit-4-notes.html",
+              "path": "notes/ml/unit4/unit-4-notes.html",
+              "type": "notes",
+              "sizeBytes": 67311,
+              "size": "66 KB",
+              "tag": "Interactive notes"
+            },
+            {
+              "id": "ml-u4-handwritten-pdf",
+              "title": "Handwritten notebook (PDF)",
+              "originalName": "ml-unit4-handwritten.pdf",
+              "path": "notes/ml/unit4/handwritten/ml-unit4-handwritten.pdf",
+              "type": "handwritten",
+              "sizeBytes": 729280,
+              "size": "712 KB",
+              "tag": "Vector Handwritten"
+            }
+          ]
+        },
+        {
+          "unitNumber": 5,
+          "title": "Neural Networks, PCA, Ensembles & Model Evaluation",
+          "topics": "Biological & Artificial Neurons, Perceptron & XOR, MLP Backpropagation, Gradient Descent, PCA, Bagging/Random Forest/AdaBoost, Feature Selection & Experimental Design...",
+          "isPractice": false,
+          "files": [
+            {
+              "id": "ml-u5-notes",
+              "title": "Unit 5: Interactive Notes",
+              "originalName": "unit-5-notes.html",
+              "path": "notes/ml/unit5/unit-5-notes.html",
+              "type": "notes",
+              "sizeBytes": 60438,
+              "size": "59 KB",
+              "tag": "Interactive notes"
+            },
+            {
+              "id": "ml-u5-handwritten-pdf",
+              "title": "Handwritten notebook (PDF)",
+              "originalName": "ml-unit5-handwritten.pdf",
+              "path": "notes/ml/unit5/handwritten/ml-unit5-handwritten.pdf",
+              "type": "handwritten",
+              "sizeBytes": 706743,
+              "size": "690 KB",
+              "tag": "Vector Handwritten"
             }
           ]
         },
@@ -322,7 +375,7 @@ window.SEM5_DATA = {
               "originalName": "pyq-answers.html",
               "path": "notes/ml/pyq/pyq-answers.html",
               "type": "pyq",
-              "sizeBytes": 114538,
+              "sizeBytes": 114515,
               "size": "112 KB",
               "tag": "Solved PYQ Bank"
             },
@@ -752,7 +805,8 @@ window.SEM5_DATA = {
           "cie": "50 Marks (Internal Test: 20 Marks, Case Study: 30 Marks)",
           "see": "50 Marks (Procedure write-up, experiment conduction, results, and viva voce)"
         }
-      }
+      },
+      "scopeLabel": "Course Scope"
     },
     {
       "id": "se",
@@ -764,9 +818,6 @@ window.SEM5_DATA = {
       "coordinator": "Dr. Krishna Raj RM",
       "prerequisites": "NIL",
       "description": "Integrated course covering professional software engineering ethics, processes models, Agile & Scrum, requirements engineering, system modeling, architectural design, testing pipelines, and project management with hands-on lab exercises.",
-      "examDate": "2026-10-14",
-      "examTime": "13:30–14:30",
-      "examSchedule": "Wed 14-10-2026, 13:30–14:30",
       "cie1Scope": "Unit 1, Unit 2 (Full) — AY 2026–27 Syllabus",
       "tags": [
         "Core ISE",
@@ -787,7 +838,7 @@ window.SEM5_DATA = {
               "originalName": "unit-1-notes.html",
               "path": "notes/se/unit1/unit-1-notes.html",
               "type": "notes",
-              "sizeBytes": 109315,
+              "sizeBytes": 109163,
               "size": "107 KB",
               "tag": "Interactive notes"
             },
@@ -851,7 +902,7 @@ window.SEM5_DATA = {
               "originalName": "unit-2-notes.html",
               "path": "notes/se/unit2/unit-2-notes.html",
               "type": "notes",
-              "sizeBytes": 88433,
+              "sizeBytes": 88281,
               "size": "86 KB",
               "tag": "Interactive notes"
             },
@@ -934,7 +985,7 @@ window.SEM5_DATA = {
               "originalName": "pyq-answers.html",
               "path": "notes/se/pyq/pyq-answers.html",
               "type": "pyq",
-              "sizeBytes": 139912,
+              "sizeBytes": 139889,
               "size": "137 KB",
               "tag": "Solved PYQ Bank"
             },
@@ -1243,9 +1294,6 @@ window.SEM5_DATA = {
       "coordinator": "Suresh Kumar K R",
       "prerequisites": "NIL",
       "description": "Data communication fundamentals, protocol layering, OSI and TCP/IP models, Data Link framing & MAC protocols, IPv4 and IPv6 network layers, routing algorithms, transport protocols, and DNS.",
-      "examDate": "2026-10-13",
-      "examTime": "09:30–10:30",
-      "examSchedule": "Tue 13-10-2026, 09:30–10:30",
       "cie1Scope": "Unit 1, Unit 2, Unit 3 up to 'IPv4 Addressing – Classless' (inclusive)",
       "tags": [
         "Core ISE",
@@ -1266,7 +1314,7 @@ window.SEM5_DATA = {
               "originalName": "unit-1-notes.html",
               "path": "notes/cn/unit1/unit-1-notes.html",
               "type": "notes",
-              "sizeBytes": 119502,
+              "sizeBytes": 119404,
               "size": "117 KB",
               "tag": "Interactive notes"
             },
@@ -1306,7 +1354,7 @@ window.SEM5_DATA = {
               "originalName": "unit-2-notes.html",
               "path": "notes/cn/unit2/unit-2-notes.html",
               "type": "notes",
-              "sizeBytes": 92276,
+              "sizeBytes": 92178,
               "size": "90 KB",
               "tag": "Interactive notes"
             },
@@ -1346,8 +1394,8 @@ window.SEM5_DATA = {
               "originalName": "unit-3-notes.html",
               "path": "notes/cn/unit3/unit-3-notes.html",
               "type": "notes",
-              "sizeBytes": 54796,
-              "size": "54 KB",
+              "sizeBytes": 54698,
+              "size": "53 KB",
               "tag": "Interactive notes"
             },
             {
@@ -1385,7 +1433,7 @@ window.SEM5_DATA = {
               "originalName": "pyq-answers.html",
               "path": "notes/cn/pyq/pyq-answers.html",
               "type": "pyq",
-              "sizeBytes": 119215,
+              "sizeBytes": 119196,
               "size": "116 KB",
               "tag": "Solved PYQ Bank"
             },
@@ -1772,9 +1820,6 @@ window.SEM5_DATA = {
       "coordinator": "Dr. Rajeshwari S B",
       "prerequisites": "NIL",
       "description": "Central concepts of automata theory, DFA, NFA, epsilon-NFA, regular expressions, pumping lemma, context-free grammars, parse trees, pushdown automata, Turing machines, and NP-completeness.",
-      "examDate": "2026-10-16",
-      "examTime": "13:30–14:30",
-      "examSchedule": "Fri 16-10-2026, 13:30–14:30",
       "cie1Scope": "Units 1–5 (Complete Syllabus)",
       "tags": [
         "Core ISE",
@@ -1795,7 +1840,7 @@ window.SEM5_DATA = {
               "originalName": "unit-1-notes.html",
               "path": "notes/toc/unit1/unit-1-notes.html",
               "type": "notes",
-              "sizeBytes": 83070,
+              "sizeBytes": 82922,
               "size": "81 KB",
               "tag": "Interactive notes"
             },
@@ -1835,7 +1880,7 @@ window.SEM5_DATA = {
               "originalName": "unit-2-notes.html",
               "path": "notes/toc/unit2/unit-2-notes.html",
               "type": "notes",
-              "sizeBytes": 113991,
+              "sizeBytes": 113843,
               "size": "111 KB",
               "tag": "Interactive notes"
             },
@@ -1949,7 +1994,7 @@ window.SEM5_DATA = {
               "originalName": "pyq-answers.html",
               "path": "notes/toc/pyq/pyq-answers.html",
               "type": "pyq",
-              "sizeBytes": 116878,
+              "sizeBytes": 116884,
               "size": "114 KB",
               "tag": "Solved PYQ Bank"
             },
@@ -2199,9 +2244,6 @@ window.SEM5_DATA = {
       "coordinator": "Dr. Jagadeesh Sai D",
       "prerequisites": "NIL",
       "description": "Foundations of intelligent agents, problem-solving search algorithms, game playing, propositional and first-order logic reasoning, uncertainty, and modern Generative AI foundations.",
-      "examDate": "2026-10-14",
-      "examTime": "09:30–10:30",
-      "examSchedule": "Wed 14-10-2026, 09:30–10:30",
       "cie1Scope": "Unit 1, Unit 2 (Full)",
       "tags": [
         "Program Elective",
@@ -2222,7 +2264,7 @@ window.SEM5_DATA = {
               "originalName": "unit-1-notes.html",
               "path": "notes/ai/unit1/unit-1-notes.html",
               "type": "notes",
-              "sizeBytes": 158842,
+              "sizeBytes": 158813,
               "size": "155 KB",
               "tag": "Interactive notes"
             },
@@ -2261,7 +2303,7 @@ window.SEM5_DATA = {
               "originalName": "unit-2-notes.html",
               "path": "notes/ai/unit2/unit-2-notes.html",
               "type": "notes",
-              "sizeBytes": 105470,
+              "sizeBytes": 105513,
               "size": "103 KB",
               "tag": "Interactive notes"
             },
@@ -2324,7 +2366,7 @@ window.SEM5_DATA = {
               "originalName": "pyq-answers.html",
               "path": "notes/ai/pyq/pyq-answers.html",
               "type": "pyq",
-              "sizeBytes": 107476,
+              "sizeBytes": 107457,
               "size": "105 KB",
               "tag": "Solved PYQ Bank"
             },
@@ -2625,9 +2667,6 @@ window.SEM5_DATA = {
       "coordinator": "Dr. Anitha P",
       "prerequisites": "NIL",
       "description": "Meaning of research, objectives, ethics, literature review & citations, experimental design, sampling & hypothesis testing (ANOVA, Chi-square), patents, TRIPS agreement, designs, trademarks, and copyrights.",
-      "examDate": "2026-10-15",
-      "examTime": "15:00–16:00",
-      "examSchedule": "Thu 15-10-2026, 15:00–16:00",
       "cie1Scope": "Unit 1, Unit 2, Unit 3 up to 'Characteristics of a Good Sample Design' (inclusive)",
       "tags": [
         "Humanities & Management",
@@ -2648,7 +2687,7 @@ window.SEM5_DATA = {
               "originalName": "unit-1-notes.html",
               "path": "notes/rmipr/unit1/unit-1-notes.html",
               "type": "notes",
-              "sizeBytes": 95256,
+              "sizeBytes": 95252,
               "size": "93 KB",
               "tag": "Interactive notes"
             },
@@ -2688,7 +2727,7 @@ window.SEM5_DATA = {
               "originalName": "unit-2-notes.html",
               "path": "notes/rmipr/unit2/unit-2-notes.html",
               "type": "notes",
-              "sizeBytes": 80068,
+              "sizeBytes": 80064,
               "size": "78 KB",
               "tag": "Interactive notes"
             },
@@ -2728,7 +2767,7 @@ window.SEM5_DATA = {
               "originalName": "unit-3-notes.html",
               "path": "notes/rmipr/unit3/unit-3-notes.html",
               "type": "notes",
-              "sizeBytes": 28650,
+              "sizeBytes": 28646,
               "size": "28 KB",
               "tag": "Interactive notes"
             },
@@ -2767,7 +2806,7 @@ window.SEM5_DATA = {
               "originalName": "pyq-answers.html",
               "path": "notes/rmipr/pyq/pyq-answers.html",
               "type": "pyq",
-              "sizeBytes": 116644,
+              "sizeBytes": 116650,
               "size": "114 KB",
               "tag": "Solved PYQ Bank"
             },
@@ -3171,9 +3210,6 @@ window.SEM5_DATA = {
       "coordinator": "J R Shruti",
       "prerequisites": "HTML, CSS, and JavaScript",
       "description": "Declarative UI, React philosophy, JSX compilation, functional & class components, props & state management, SyntheticEvents, controlled forms, React DevTools, React Router, Hooks, CSS styling, and Netlify deployment.",
-      "examDate": "2026-10-13",
-      "examTime": "13:30–14:30",
-      "examSchedule": "Tue 13-10-2026, 13:30–14:30",
       "cie1Scope": "Unit 1, Unit 2 (Full)",
       "tags": [
         "Ability Enhancement",
@@ -3194,8 +3230,8 @@ window.SEM5_DATA = {
               "originalName": "unit-1-notes.html",
               "path": "notes/reactjs/unit1/unit-1-notes.html",
               "type": "notes",
-              "sizeBytes": 91691,
-              "size": "90 KB",
+              "sizeBytes": 91593,
+              "size": "89 KB",
               "tag": "Interactive notes"
             },
             {
@@ -3234,7 +3270,7 @@ window.SEM5_DATA = {
               "originalName": "unit-2-notes.html",
               "path": "notes/reactjs/unit2/unit-2-notes.html",
               "type": "notes",
-              "sizeBytes": 84855,
+              "sizeBytes": 84757,
               "size": "83 KB",
               "tag": "Interactive notes"
             },
@@ -3287,7 +3323,7 @@ window.SEM5_DATA = {
               "originalName": "pyq-answers.html",
               "path": "notes/reactjs/pyq/pyq-answers.html",
               "type": "pyq",
-              "sizeBytes": 97434,
+              "sizeBytes": 97415,
               "size": "95 KB",
               "tag": "Solved PYQ Bank"
             },
@@ -3298,7 +3334,7 @@ window.SEM5_DATA = {
               "path": "notes/reactjs/pyq/handwritten/reactjs-pyq-handwritten.pdf",
               "type": "handwritten",
               "sizeBytes": 1238502,
-              "size": "1209 KB",
+              "size": "1.2 MB",
               "tag": "Vector Handwritten"
             }
           ]
@@ -3521,9 +3557,6 @@ window.SEM5_DATA = {
       "coordinator": "Dr. H U Raghavendra / Civil Faculty",
       "prerequisites": "NIL",
       "description": "Non-Credit Mandatory Course (NCMC) covering ecosystems, biodiversity conservation, natural resources (forest, water, mineral, food, land), environmental pollution, social issues, and human population impact. Evaluated for 100 Marks CIE only (No SEE).",
-      "examDate": "2026-10-16",
-      "examTime": "09:30–10:30",
-      "examSchedule": "Fri 16-10-2026, 09:30–10:30",
       "cie1Scope": "Unit 1, Unit 2 (Full)",
       "tags": [
         "Mandatory Course",
@@ -3544,7 +3577,7 @@ window.SEM5_DATA = {
               "originalName": "unit-1-notes.html",
               "path": "notes/evs/unit1/unit-1-notes.html",
               "type": "notes",
-              "sizeBytes": 75421,
+              "sizeBytes": 75269,
               "size": "74 KB",
               "tag": "Interactive notes"
             },
@@ -3584,7 +3617,7 @@ window.SEM5_DATA = {
               "originalName": "unit-2-notes.html",
               "path": "notes/evs/unit2/unit-2-notes.html",
               "type": "notes",
-              "sizeBytes": 66855,
+              "sizeBytes": 66703,
               "size": "65 KB",
               "tag": "Interactive notes"
             },
@@ -3623,7 +3656,7 @@ window.SEM5_DATA = {
               "originalName": "pyq-answers.html",
               "path": "notes/evs/pyq/pyq-answers.html",
               "type": "pyq",
-              "sizeBytes": 91586,
+              "sizeBytes": 91592,
               "size": "89 KB",
               "tag": "Solved PYQ Bank"
             },
@@ -4002,10 +4035,10 @@ window.SEM5_DATA = {
     ]
   },
   "meta": {
-    "totalFiles": 166,
-    "totalSize": "151.1 MB",
-    "totalSizeBytes": 158486280,
-    "lastUpdated": "2026-11-30",
+    "totalFiles": 170,
+    "totalSize": "153.0 MB",
+    "totalSizeBytes": 160434738,
+    "lastUpdated": "2026-12-01",
     "academicYear": "2026–2027",
     "semester": "Semester V",
     "department": "Department of Information Science & Engineering"
