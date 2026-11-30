@@ -12,7 +12,9 @@
 | TOC | Unit 5 | 20 | 0.94 | 4,601 | 4,989 | 1.08 | 12/12 | Yes | Yes | Yes | ✅ PASS |
 | ML | Unit 1 | 35 | 1.15 | 9,350 | 8,188 | 0.88 | 16/16 | Yes | Yes | Yes | ✅ PASS |
 | ML | Unit 2 | 32 | 1.04 | 8,575 | 7,250 | 0.85 | 14/14 | Yes | Yes | Yes | ✅ PASS |
-| ML | Unit 3 | 15 | 0.55 | 4,383 | 3,592 | 0.82 | 11/11 | Yes | Yes | Yes | ✅ PASS |
+| ML | Unit 3 | 21 | 0.9 | 7,951 | 4,751 | 0.6 | 11/11 | Yes | Yes | Yes | ✅ PASS |
+| ML | Unit 4 | 16 | 0.7 | 6,659 | 3,818 | 0.57 | 9/9 | Yes | Yes | Yes | ✅ PASS |
+| ML | Unit 5 | 16 | 0.67 | 5,314 | 3,747 | 0.71 | 11/11 | Yes | Yes | Yes | ✅ PASS |
 | AI | Unit 1 | 32 | 1.06 | 8,538 | 7,037 | 0.82 | 12/12 | Yes | Yes | Yes | ✅ PASS |
 | AI | Unit 2 | 30 | 0.96 | 7,547 | 7,162 | 0.95 | 12/12 | Yes | Yes | Yes | ✅ PASS |
 | SE | Unit 1 | 27 | 0.89 | 5,554 | 5,242 | 0.94 | 12/12 | Yes | Yes | Yes | ✅ PASS |
