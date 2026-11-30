@@ -83,8 +83,11 @@ async function runTestSuite() {
   });
 
   const testConfigs = [
+    { name: 'desktop_1440', width: 1440, height: 900, theme: 'light' },
     { name: 'desktop', width: 1280, height: 800, theme: 'dark' },
     { name: 'desktop', width: 1280, height: 800, theme: 'light' },
+    { name: 'tablet', width: 768, height: 1024, theme: 'light' },
+    { name: 'tablet', width: 768, height: 1024, theme: 'dark' },
     { name: 'mobile', width: 390, height: 844, theme: 'dark' },
     { name: 'mobile', width: 390, height: 844, theme: 'light' }
   ];
@@ -139,24 +142,81 @@ async function runTestSuite() {
         console.log(`  ✓ Exactly 8 subject cards rendered.`);
       }
 
-      // Assert card structure (code, title, desc, pin btn, exam chip)
-      const cardsValid = await page.evaluate(() => {
+      // Assert editorial dossier card structure, layout & zero overlap
+      const layoutAudit = await page.evaluate(() => {
         const cards = Array.from(document.querySelectorAll('.subject-card'));
-        return cards.every(c => {
-          const hasCode = !!c.querySelector('.card-code-circle');
-          const hasTitle = !!c.querySelector('.card-title');
-          const hasDesc = !!c.querySelector('.card-desc');
-          const hasPin = !!c.querySelector('.pin-btn');
-          const hasExamChip = !!c.querySelector('.card-exam-chip');
-          return hasCode && hasTitle && hasDesc && hasPin && hasExamChip;
+        const issues = [];
+        const heights = [];
+
+        const rectsOverlap = (a, b) => {
+          return !(a.right <= b.left + 1 || a.left >= b.right - 1 || a.bottom <= b.top + 1 || a.top >= b.bottom - 1);
+        };
+
+        cards.forEach((c, idx) => {
+          const id = c.getAttribute('data-subject');
+          const indexEl = c.querySelector('.card-index');
+          const catEl = c.querySelector('.card-category');
+          const examEl = c.querySelector('.card-exam-chip');
+          const pinEl = c.querySelector('.pin-btn');
+          const wmEl = c.querySelector('.card-watermark');
+          const titleEl = c.querySelector('.card-title');
+          const codeCreditsEl = c.querySelector('.card-code-credits');
+          const descEl = c.querySelector('.card-desc');
+          const metaEl = c.querySelector('.card-metadata');
+          const footerEl = c.querySelector('.card-resources-footer');
+          const chips = c.querySelectorAll('.resource-chip');
+          const arrowEl = c.querySelector('.card-arrow-btn');
+
+          if (!indexEl || !catEl || examEl || !pinEl || !wmEl || !titleEl || !codeCreditsEl || !descEl || !metaEl || !footerEl || chips.length === 0 || !arrowEl) {
+            issues.push(`Card ${id}: missing dossier section(s)`);
+            return;
+          }
+
+          const expectedIndex = `${String(idx + 1).padStart(2, '0')} / 08`;
+          if (indexEl.textContent.trim() !== expectedIndex) {
+            issues.push(`Card ${id}: index "${indexEl.textContent.trim()}" !== "${expectedIndex}"`);
+          }
+
+          if (c.scrollWidth > c.clientWidth + 1) {
+            issues.push(`Card ${id}: horizontal overflow (${c.scrollWidth} > ${c.clientWidth})`);
+          }
+
+          const wmRect = wmEl.getBoundingClientRect();
+          const codeCreditsRect = codeCreditsEl.getBoundingClientRect();
+          const descRect = descEl.getBoundingClientRect();
+          if (rectsOverlap(codeCreditsRect, wmRect)) {
+            issues.push(`Card ${id}: code/credits line overlaps watermark`);
+          }
+          if (rectsOverlap(descRect, wmRect)) {
+            issues.push(`Card ${id}: description overlaps watermark`);
+          }
+
+          // Check actual text nodes inside .card-title against .card-watermark
+          const range = document.createRange();
+          range.selectNodeContents(titleEl);
+          const textRects = Array.from(range.getClientRects());
+          textRects.forEach(tr => {
+            if (tr.width > 0 && tr.height > 0 && rectsOverlap(tr, wmRect)) {
+              issues.push(`Card ${id}: title line overlaps watermark (titleRight=${Math.round(tr.right)}, wmLeft=${Math.round(wmRect.left)})`);
+            }
+          });
+
+          heights.push(Math.round(c.getBoundingClientRect().height));
         });
+
+        const docOverflow = document.documentElement.scrollWidth > window.innerWidth;
+        if (docOverflow) {
+          issues.push(`Document horizontal overflow: ${document.documentElement.scrollWidth} > ${window.innerWidth}`);
+        }
+
+        return { issues, heights, minH: Math.min(...heights), maxH: Math.max(...heights) };
       });
 
-      if (!cardsValid) {
-        console.error(`  ❌ Card structure incomplete (missing code/title/desc/pin/exam-chip)`);
+      if (layoutAudit.issues.length > 0) {
+        console.error(`  ❌ Layout audit issues in ${cfg.name} ${cfg.theme}:`, layoutAudit.issues);
         allTestsPassed = false;
       } else {
-        console.log(`  ✓ All 8 cards have complete original structure with single exam chip.`);
+        console.log(`  ✓ All 8 dossier cards valid, zero overlap, zero overflow. Heights: [${layoutAudit.heights.join(', ')}] (min=${layoutAudit.minH}px, max=${layoutAudit.maxH}px)`);
       }
 
       // Assert that each card links to #subject/<id>
@@ -175,27 +235,29 @@ async function runTestSuite() {
         console.log(`  ✓ Each card links directly to #subject/<id>.`);
       }
 
-      // Test filter pills
-      // 1. All (8)
+      // Test filter pills & dynamic numbering
       await page.click('button[data-filter="all"]');
       const allCount = await page.evaluate(() => document.querySelectorAll('.subject-card').length);
-      // 2. Core ISE
       await page.click('button[data-filter="core"]');
-      const coreCount = await page.evaluate(() => document.querySelectorAll('.subject-card').length);
-      // 3. Electives & AEC
+      const coreCheck = await page.evaluate(() => {
+        const cards = Array.from(document.querySelectorAll('.subject-card'));
+        const indices = cards.map(c => c.querySelector('.card-index').textContent.trim());
+        return { count: cards.length, indices };
+      });
       await page.click('button[data-filter="elective"]');
       const elecCount = await page.evaluate(() => document.querySelectorAll('.subject-card').length);
-      // 4. Practice Ready
       await page.click('button[data-filter="practice"]');
       const pracCount = await page.evaluate(() => document.querySelectorAll('.subject-card').length);
-      // Reset to all
       await page.click('button[data-filter="all"]');
 
-      console.log(`  ✓ Filter Pills: All=${allCount}, Core=${coreCount}, Electives=${elecCount}, Practice=${pracCount}`);
-      if (allCount !== 8 || coreCount !== 4 || elecCount !== 4 || pracCount !== 8) {
-        console.error(`  ❌ Filter counts unexpected! Expected 8, 4, 4, 8.`);
+      console.log(`  ✓ Filter Pills: All=${allCount}, Core=${coreCheck.count} (${coreCheck.indices.join(', ')}), Electives=${elecCount}, Practice=${pracCount}`);
+      if (allCount !== 8 || coreCheck.count !== 4 || elecCount !== 4 || pracCount !== 8 || coreCheck.indices[0] !== '01 / 04') {
+        console.error(`  ❌ Filter counts or dynamic numbering unexpected!`);
         allTestsPassed = false;
       }
+
+      // Move pointer away so resting screenshots don't retain accidental filter-button hover
+      await page.mouse.move(0, 0);
 
       // Scroll to subjects section to capture the subject cards clearly
       await page.evaluate(() => document.getElementById('subjects-section').scrollIntoView({ behavior: 'instant' }));
@@ -206,8 +268,77 @@ async function runTestSuite() {
       await page.screenshot({ path: path.join(SCREENSHOT_DIR, shotName), fullPage: false });
       console.log(`  📸 Screenshot saved: ${shotName}`);
 
-      // If desktop dark, test clicking subject card to open subject view
+      // Capture full-grid screenshot on 1280px desktop light & dark so all 8 cards are visible without sticky nav overlap
+      if (cfg.name === 'desktop') {
+        await page.evaluate(() => {
+          const grid = document.getElementById('subjects-grid');
+          if (grid) {
+            const top = grid.getBoundingClientRect().top + window.scrollY - 96;
+            window.scrollTo({ top, behavior: 'instant' });
+          }
+        });
+        await page.waitForTimeout(150);
+        const gridEl = await page.$('#subjects-grid');
+        if (gridEl) {
+          await gridEl.screenshot({ path: path.join(SCREENSHOT_DIR, `grid_all8_${cfg.theme}.png`) });
+          console.log(`  📸 Full 8-card grid screenshot saved: grid_all8_${cfg.theme}.png`);
+        }
+      }
+
+      // If desktop 1280 dark, test interactions: pin reorder, chip tab routing, and card navigation
       if (cfg.name === 'desktop' && cfg.theme === 'dark') {
+        console.log('\nTesting Pinning & Resource Chip Routing...');
+        await page.click('.subject-card[data-subject="toc"] .pin-btn');
+        await page.waitForTimeout(150);
+        const firstAfterPin = await page.evaluate(() => {
+          const first = document.querySelector('.subject-card');
+          return {
+            id: first.getAttribute('data-subject'),
+            index: first.querySelector('.card-index').textContent.trim()
+          };
+        });
+        if (firstAfterPin.id !== 'toc' || firstAfterPin.index !== '01 / 08') {
+          console.error('  ❌ Pinning failed to promote TOC to 01 / 08:', firstAfterPin);
+          allTestsPassed = false;
+        } else {
+          console.log('  ✓ Pinning promoted TOC to top with dynamic index 01 / 08.');
+        }
+        // Unpin TOC to restore order
+        await page.click('.subject-card[data-subject="toc"] .pin-btn');
+        await page.waitForTimeout(150);
+
+        // Click Lab chip on ML card -> should land directly on Laboratory tab
+        await page.click('.subject-card[data-subject="ml"] .resource-chip:has-text("Lab")');
+        await page.waitForTimeout(250);
+        const mlLabTabActive = await page.evaluate(() => {
+          const activeTab = document.querySelector('.segmented-tab.active');
+          return activeTab ? activeTab.textContent.trim() : '';
+        });
+        if (!mlLabTabActive.includes('Laboratory')) {
+          console.error('  ❌ Clicking Lab resource chip did not open Laboratory tab, got:', mlLabTabActive);
+          allTestsPassed = false;
+        } else {
+          console.log(`  ✓ Clicking Lab chip opened directly to "${mlLabTabActive}" tab.`);
+        }
+        await page.click('.back-pill-btn');
+        await page.waitForTimeout(250);
+
+        // Click PYQs chip on TOC card -> should land directly on Solved PYQs tab
+        await page.click('.subject-card[data-subject="toc"] .resource-chip:has-text("PYQs")');
+        await page.waitForTimeout(250);
+        const tocPyqTabActive = await page.evaluate(() => {
+          const activeTab = document.querySelector('.segmented-tab.active');
+          return activeTab ? activeTab.textContent.trim() : '';
+        });
+        if (!tocPyqTabActive.includes('Solved PYQs')) {
+          console.error('  ❌ Clicking PYQs resource chip did not open Solved PYQs tab, got:', tocPyqTabActive);
+          allTestsPassed = false;
+        } else {
+          console.log(`  ✓ Clicking PYQs chip opened directly to "${tocPyqTabActive}" tab.`);
+        }
+        await page.click('.back-pill-btn');
+        await page.waitForTimeout(250);
+
         console.log('\nTesting Subject View Interaction (clicking Computer Networks)...');
         // Click CN card
         await page.click('.subject-card[data-subject="cn"]');

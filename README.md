@@ -10,15 +10,15 @@
 > A bespoke, lightweight, and data-driven study portal crafted for 5th Semester ISE engineering students. Built with pure HTML5, modern CSS3 variables, and vanilla JavaScript—zero external build steps, 100% relative paths, and instant deployment on GitHub Pages.
 
 > [!IMPORTANT]
-> **CIE-1 Examination Scope & Verification Notice**:  
-> The portal has been strictly trimmed and rebuilt for the **5th Semester CIE-1 Examinations (13–16 October 2026)**. All definitions, algorithm traces, network diagrams, and numerical calculations are compiled directly from prescribed textbooks, faculty lecture slides, and department question papers. Out-of-scope portions are archived under git tag `pre-cie1-scope`. See [`CIE1_SCOPE.md`](./CIE1_SCOPE.md) for full authoritative scope boundaries.
+> **Semester V Syllabus Scope & Verification Notice**:  
+> All definitions, algorithm traces, network diagrams, and numerical calculations are compiled directly from prescribed textbooks, faculty lecture slides, and department question papers. Pre-refactor archives remain under git tag `pre-cie1-scope`. See [`CIE1_SCOPE.md`](./CIE1_SCOPE.md) for CIE-1 scope reference notes.
 > 
-> **Syllabus Coverage (22 Active Units & 8 Solved PYQ Banks)**:  
+> **Syllabus Coverage (24 Active Units & 8 Solved PYQ Banks)**:  
 > - **Computer Networks (`24IS53`):** Units 1, 2, 3 up to "IPv4 Addressing – Classless" (CIDR/VLSM included; NAT/IPv6 out)  
 > - **React JS (`24ISAEC594`):** Units 1 & 2 (Full)  
 > - **Artificial Intelligence (`24ISE552`):** Units 1 & 2 (Full) + Faculty 9-question priority list  
 > - **Software Engineering (`24IS52`):** Units 1 & 2 (Full)  
-> - **Machine Learning (`24IS51`):** Units 1, 2, 3 (Regression portion only; KNN/Decision Trees out)  
+> - **Machine Learning (`24IS51`):** Units 1–5 (Complete Syllabus: Understanding Data, Similarity/KNN, Regression, Decision Trees, Bayes, SVM, Clustering, Neural Nets, PCA, Ensembles & Evaluation)  
 > - **Research Methodology & IPR (`24AL58`):** Units 1, 2, 3 up to "Characteristics of a Good Sample Design"  
 > - **Environmental Studies (`24HS510`):** Units 1 & 2 (Full)  
 > - **Theory of Computation (`24IS54`):** Units 1–5 (Complete Syllabus: FA, RE, CFG, PDA, Turing Machines & NP-Completeness)
@@ -130,20 +130,20 @@ This study website consolidates materials into an intuitive web interface with:
 
 ---
 
-## 📊 Subject Coverage & Inventory (CIE-1 Examination Schedule: 13–16 Oct 2026)
+## 📊 Subject Coverage & Inventory
 
-| Exam Date & Time | Course Code | Subject Name | Type | Coordinator | CIE-1 Scope Portion | Registered Files & Size | Notes, PYQ & Handwritten Status |
-|---|---|---|---|---|---|---|---|
-| **Tue 13-10-2026, 09:30–10:30** | `24IS53` | **Computer Networks** | PCC | Suresh Kumar K R | Units 1, 2, Unit 3 up to "IPv4 Addressing – Classless" | **18 files** · 27.9 MB | **CIE-1 Ready:** Units 1–3 Notes, 20 Solved PYQs, 4 Vector Handwritten Notebooks, Recent Notes (Complete Unit 1 & 2 decks, Unit 3 IPv4) |
-| **Tue 13-10-2026, 13:30–14:30** | `24ISAEC594` | **Frontend Dev using React JS** | AEC | J R Shruti | Units 1 & 2 (Full) | **10 files** · 6.7 MB | **CIE-1 Ready:** Units 1–2 Notes, 21 Solved PYQs, 3 Vector Handwritten Notebooks, Recent Notes (Complete Unit 1 & 2 decks) |
-| **Wed 14-10-2026, 09:30–10:30** | `24ISE552` | **Artificial Intelligence** | PEC | Dr. Jagadeesh Sai D | Units 1 & 2 (Full) | **18 files** · 12.4 MB | **CIE-1 Ready:** Units 1–2 Notes, 22 Solved PYQs, 2 Vector Handwritten Notebooks, Recent Notes (Unit 1 Notes, Unit 2 Notes) |
-| **Wed 14-10-2026, 13:30–14:30** | `24IS52` | **Software Engineering** | IPCC | Mushtaq Ahmed D M | Units 1 & 2 (Full) | **20 files** · 8.1 MB | **CIE-1 Ready:** Units 1–2 Notes, Units 1 & 2 Important Questions (28-page PPT Answers), 20 Solved PYQs, 3 Vector Handwritten Notebooks, Recent Notes (Unit 1.1–1.3, Unit 2.1–2.2), Agile Lab Manual |
-| **Thu 15-10-2026, 09:30–10:30** | `24IS51` | **Machine Learning** | PCC | Dr. Sumana M | Units 1, 2, Unit 3 (Regression only) | **33 files** · 19.5 MB | **CIE-1 Ready:** Units 1–3 Notes, 20 Solved PYQs, 4 Vector Handwritten Notebooks, Recent Notes (Ch 2–5 regression decks), Lab Notebooks |
-| **Thu 15-10-2026, 15:00–16:00** | `24AL58` | **Research Methodology & IPR** | HSMC | Dr. Anitha P | Units 1, 2, Unit 3 up to Sample Design Characteristics | **32 files** · 13.8 MB | **CIE-1 Ready:** Units 1–3 Notes, 23 Solved PYQs, 4 Vector Handwritten Notebooks, Recent Notes (Units 1–3 PPTXs) |
-| **Fri 16-10-2026, 09:30–10:30** | `24HS510` | **Environmental Studies** | NCMC | Civil / H&S Faculty | Units 1 & 2 (Full) | **18 files** · 11.6 MB | **CIE-1 Ready:** Units 1–2 Notes, 25 Solved PYQs, 3 Vector Handwritten Notebooks, Recent Notes (Unit 1 & 2 PPTXs, Unit 2 Topic PDFs) |
-| **Fri 16-10-2026, 13:30–14:30** | `24IS54` | **Theory of Computation** | PCC | Dr. Rajeshwari S B | Units 1–5 (Complete Syllabus) | **17 files** · 51.3 MB | **Complete (Units 1–5):** Units 1–5 Interactive Illustrated Notes (with 2024–2026 PYQ solutions), 20 CIE-1 Solved PYQs, 6 Vector Handwritten Notebooks, Recent Notes (Complete Course Notebook, 43.5 MB) |
+| Course Code | Subject Name | Type | Coordinator | Scope Portion | Registered Files & Size | Notes, PYQ & Handwritten Status |
+|---|---|---|---|---|---|---|
+| `24IS53` | **Computer Networks** | PCC | Suresh Kumar K R | Units 1, 2, Unit 3 up to "IPv4 Addressing – Classless" | **18 files** · 27.9 MB | **CIE-1 Ready:** Units 1–3 Notes, 20 Solved PYQs, 4 Vector Handwritten Notebooks, Recent Notes (Complete Unit 1 & 2 decks, Unit 3 IPv4) |
+| `24ISAEC594` | **Frontend Dev using React JS** | AEC | J R Shruti | Units 1 & 2 (Full) | **10 files** · 6.7 MB | **CIE-1 Ready:** Units 1–2 Notes, 21 Solved PYQs, 3 Vector Handwritten Notebooks, Recent Notes (Complete Unit 1 & 2 decks) |
+| `24ISE552` | **Artificial Intelligence** | PEC | Dr. Jagadeesh Sai D | Units 1 & 2 (Full) | **18 files** · 12.4 MB | **CIE-1 Ready:** Units 1–2 Notes, 22 Solved PYQs, 2 Vector Handwritten Notebooks, Recent Notes (Unit 1 Notes, Unit 2 Notes) |
+| `24IS52` | **Software Engineering** | IPCC | Mushtaq Ahmed D M | Units 1 & 2 (Full) | **20 files** · 8.1 MB | **CIE-1 Ready:** Units 1–2 Notes, Units 1 & 2 Important Questions (28-page PPT Answers), 20 Solved PYQs, 3 Vector Handwritten Notebooks, Recent Notes (Unit 1.1–1.3, Unit 2.1–2.2), Agile Lab Manual |
+| `24IS51` | **Machine Learning** | PCC | Dr. Sumana M | Units 1–5 (Complete Syllabus) | **37 files** · 21.3 MB | **Complete (Units 1–5):** Units 1–5 Interactive Illustrated Notes (with 2023–2026 PYQ solutions), 20 Solved PYQs, 6 Vector Handwritten Notebooks, Recent Notes (Ch 2–5 decks), Lab Notebooks |
+| `24AL58` | **Research Methodology & IPR** | HSMC | Dr. Anitha P | Units 1, 2, Unit 3 up to Sample Design Characteristics | **32 files** · 13.8 MB | **CIE-1 Ready:** Units 1–3 Notes, 23 Solved PYQs, 4 Vector Handwritten Notebooks, Recent Notes (Units 1–3 PPTXs) |
+| `24HS510` | **Environmental Studies** | NCMC | Civil / H&S Faculty | Units 1 & 2 (Full) | **18 files** · 11.6 MB | **CIE-1 Ready:** Units 1–2 Notes, 25 Solved PYQs, 3 Vector Handwritten Notebooks, Recent Notes (Unit 1 & 2 PPTXs, Unit 2 Topic PDFs) |
+| `24IS54` | **Theory of Computation** | PCC | Dr. Rajeshwari S B | Units 1–5 (Complete Syllabus) | **17 files** · 51.3 MB | **Complete (Units 1–5):** Units 1–5 Interactive Illustrated Notes (with 2024–2026 PYQ solutions), 20 CIE-1 Solved PYQs, 6 Vector Handwritten Notebooks, Recent Notes (Complete Course Notebook, 43.5 MB) |
 
-**Total Registry**: **166 registered files** across 8 subjects (**151.1 MB** total), **455 indexed search items**.
+**Total Registry**: **170 registered files** across 8 subjects (**153.0 MB** total), **479 indexed search items**.
 
 ---
 

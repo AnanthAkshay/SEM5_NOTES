@@ -260,8 +260,6 @@ def run_gate_7_site(subjects_data, notes_index):
     for s in subjects:
         if s.get("status") != "cie1_ready":
             errors.append(f"Subject {s.get('id')} status is {s.get('status')}, expected 'cie1_ready'")
-        if not s.get("examSchedule"):
-            errors.append(f"Subject {s.get('id')} missing examSchedule")
         if not s.get("cie1Scope"):
             errors.append(f"Subject {s.get('id')} missing cie1Scope")
 
