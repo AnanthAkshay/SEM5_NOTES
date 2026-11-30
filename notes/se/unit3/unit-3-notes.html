@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unit 3: Architectural Design, UML, Patterns & Implementation | SE Notes | SEM 5 ISE</title>
+  <meta name="description" content="Complete illustrated study notes for Software Engineering (24IS52) Unit 3: architectural design decisions & views (4+1), layered/repository/MVC/pipe-and-filter/client-server patterns, OOD with UML, GoF design patterns (Observer), application architectures, open-source & implementation issues with solved 2023-2026 PYQs.">
+
+  <!-- Prevent Theme Flash -->
+  <script>
+    (function() {
+      var saved = localStorage.getItem('sem5_theme_v1');
+      var theme = saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+
+  <!-- Google Fonts Preconnect & Styles -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Self-Hosted KaTeX Math Styles -->
+  <link rel="stylesheet" href="../../../assets/katex/katex.min.css">
+
+  <!-- Single Shared Notes Stylesheet -->
+  <link rel="stylesheet" href="../../../css/notes.css">
+</head>
+<body>
+  <!-- Accessibility Skip Link -->
+  <a href="#main-content" class="skip-link">Skip to main notes</a>
+
+  <!-- Top Reading Progress Bar -->
+  <div id="reading-progress-bar" role="progressbar" aria-label="Reading progress" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+
+  <!-- Sticky Topbar Navigation -->
+  <header class="notes-topbar">
+    <div class="notes-topbar-inner">
+      <div class="topbar-left">
+        <a href="../../../index.html#subject/se" class="back-btn" title="Return to Software Engineering Page">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+          <span>IS52 Overview</span>
+        </a>
+        <nav class="breadcrumb-trail" aria-label="Breadcrumbs">
+          <span class="breadcrumb-sep">/</span>
+          <a href="../../../index.html">Semester V</a>
+          <span class="breadcrumb-sep">/</span>
+          <a href="../../../index.html#subject/se">Software Engineering</a>
+          <span class="breadcrumb-sep">/</span>
+          <span class="breadcrumb-current">Unit 3</span>
+        </nav>
+      </div>
+
+      <div class="topbar-right">
+        <button id="mark-done-btn" class="pill-action-btn" data-file-id="se-u3-notes" title="Mark this unit as studied">
+          <svg class="check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span>MARK AS DONE</span>
+        </button>
+
+        <button id="print-btn" class="pill-action-btn" title="Print notes or save as PDF">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+          <span class="btn-label-desktop">PRINT</span>
+        </button>
+
+        <button id="theme-toggle-btn" class="pill-action-btn icon-only" aria-label="Switch Theme" title="Toggle Dark/Light Mode">
+          <span id="theme-icon"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile 'On this page' Trigger Pill (under 1024px only) -->
+  <div class="mobile-toc-bar">
+    <button id="mobile-toc-btn" class="mobile-toc-pill" aria-expanded="false" aria-controls="notes-sidebar">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      <span>On this page</span>
+      <span class="toc-badge">Unit 3</span>
+    </button>
+  </div>
+
+  <!-- Page Layout Container (max-width 1200px, 2 columns on desktop) -->
+  <div class="notes-container">
+    <!-- Desktop Sticky Sidebar / Mobile Sheet Modal -->
+    <aside class="notes-sidebar" id="notes-sidebar" aria-label="Table of Contents">
+      <div class="sidebar-header">
+        <span class="sidebar-label">Unit 3 contents</span>
+        <button id="close-toc-btn" class="close-toc-btn" aria-label="Close Table of Contents">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <nav class="toc-nav" id="toc-nav">
+        <ol class="toc-list">
+          <li class="toc-item"><a href="#study-guide" class="toc-link">How to use this guide</a></li>
+          <li class="toc-item"><a href="#arch-decisions" class="toc-link">1. Architectural design decisions</a></li>
+          <li class="toc-item"><a href="#views" class="toc-link">2. Architectural views and documentation</a></li>
+          <li class="toc-item"><a href="#patterns" class="toc-link">3. Architectural patterns and application architectures</a></li>
+          <li class="toc-item"><a href="#uml" class="toc-link">4. Object-oriented design using UML</a></li>
+          <li class="toc-item"><a href="#design-patterns" class="toc-link">5. Design patterns and Observer</a></li>
+          <li class="toc-item"><a href="#application-arch" class="toc-link">6. Application architecture patterns</a></li>
+          <li class="toc-item"><a href="#implementation" class="toc-link">7. Implementation issues and open-source development</a></li>
+        </ol>
+      </nav>
+    </aside>
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- Main Content Column (max-width 760px, 72ch line length) -->
+    <main class="notes-main" id="main-content">
+      <!-- Unit Header Hero Card -->
+      <header class="notes-header-card" id="hero">
+        <div class="header-mono-label">24IS52 · UNIT 3 · ~60 min read</div>
+        <h1 class="notes-headline">Architectural Design, UML, Patterns & Implementation</h1>
+        <p class="notes-subheadline">Architectural decisions & 4+1 views · MVC, layered, repository, client-server & pipe-and-filter patterns · OOD with UML · Observer & design patterns · implementation & open-source development — with 2023–2026 solved PYQs.</p>
+
+        <div class="syllabus-card">
+          <div class="syllabus-header-row">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+            <span>OFFICIAL SYLLABUS TOPICS COVERED</span>
+          </div>
+          <ul class="syllabus-list">
+            <li><strong>Architectural Design & Views:</strong> Architectural design decisions, quality attribute trade-offs, Kruchten 4+1 views (logical, process, development, physical, scenarios) and architecture documentation.</li>
+            <li><strong>Architectural & Application Patterns:</strong> MVC, Layered, Repository, Client–Server, and Pipe-and-Filter patterns; Transaction processing and Language processing systems.</li>
+            <li><strong>Object-Oriented Design & Patterns:</strong> OOD process, generalization/aggregation/composition, UML class & sequence modeling, GoF design patterns (Observer pattern worked example).</li>
+            <li><strong>Implementation Issues & Open Source:</strong> Software reuse tiers, configuration management, host–target development, and open-source licensing models (GPL, LGPL, BSD/MIT).</li>
+          </ul>
+        </div>
+        <div class="source-links-card">
+          <span class="source-label">Course Hub:</span>
+          <a href="../../../index.html#subject/se" class="source-link">24IS52 Syllabus &amp; Overview</a>
+        </div>
+      </header>
+
+      <!-- Unit Content Sections -->
+      <section class="note-section" id="study-guide"><div class="kicker">Autumn / Winter academic edition</div>
+<h2 class="section-title">How to use this guide</h2>
+<p>For a 5-mark answer, write a precise definition, 4–5 key points and a small example/diagram. For an 8–10 mark answer, add structure, process steps, a labelled diagram/table, advantages and limitations, and a short conclusion. For design questions, state actors, responsibilities, relationships and assumptions clearly.</p>
+<div class="callout warn"><strong>Source and scope note:</strong> Source basis: supplied syllabus screenshot (Unit III) and uploaded SEE PYQs 2023, February 2024, February/March 2025 (IS51), February/March 2025 (IS53/OOO) and January 2026. PYQs are grouped by CO3. The examples and diagrams are explanatory study material; where a paper leaves design assumptions open, the assumption is stated.</div>
+<div><span class="tag">Syllabus mapped</span><span class="tag">Detailed PYQs</span><span class="tag">UML diagrams</span><span class="tag">Solved examples</span><span class="tag">Revision checklists</span></div>
+</section>
+
+      <section class="note-section" id="arch-decisions"><div class="kicker">1. Architectural design decisions</div>
+<h2 class="section-title">Architectural design: purpose and decisions</h2>
+<p>Software architecture is the high-level organisation of a software system. It identifies the major subsystems/components, their responsibilities, the interfaces through which they interact, and the constraints that guide construction and evolution. Architecture is not source code; it is the structural blueprint that connects requirements to implementation.</p>
+<h3 class="subsection-title">Why architecture matters</h3>
+<ul><li><strong>Shared understanding:</strong> gives developers, testers, managers and customers a common model.</li><li><strong>Early quality reasoning:</strong> allows analysis of performance, security, availability, safety and modifiability before detailed coding.</li><li><strong>Reuse:</strong> recurring architectural structures and frameworks can be applied across products.</li><li><strong>Change management:</strong> helps estimate the impact of a requirement or technology change.</li><li><strong>Communication and planning:</strong> provides units for assigning teams, estimating effort and defining integration points.</li></ul>
+<h3 class="subsection-title">Key architectural design decisions</h3>
+<div class="table-wrap"><table><tr><th>Decision</th><th>Question to answer</th><th>Example / impact</th></tr>
+<tr><td>System decomposition</td><td>What are the major subsystems and responsibilities?</td><td>ATM interface, transaction service, account service, bank database.</td></tr>
+<tr><td>Control model</td><td>Who initiates and coordinates work?</td><td>Central controller, event-driven control, distributed peer control.</td></tr>
+<tr><td>Data architecture</td><td>Where is data stored and who owns it?</td><td>Central repository, service-owned databases, replicated stores.</td></tr>
+<tr><td>Distribution</td><td>Which components run on which machines?</td><td>Browser/client, application server, database server.</td></tr>
+<tr><td>Concurrency</td><td>How are simultaneous requests handled?</td><td>Threads, queues, locks, transactions and conflict resolution.</td></tr>
+<tr><td>Security</td><td>How are users authenticated and actions authorised?</td><td>Identity provider, roles, least privilege, audit logging.</td></tr>
+<tr><td>Quality trade-offs</td><td>Which qualities are prioritised?</td><td>Extra caching may improve performance but increase complexity and stale-data risk.</td></tr></table></div>
+<div class="callout good"><strong>Exam-ready method:</strong> identify the requirement or quality attribute first, list the possible design choices, compare trade-offs, select a suitable option, and document the reason. No architectural pattern is universally best.</div>
+<h3 class="subsection-title">Quality attributes that influence architecture</h3>
+<p>Performance, security, availability, reliability, safety, scalability, modifiability, testability, usability and deployability should be made concrete. For example, “fast” is vague; “95% of account enquiries return within 2 seconds under 500 concurrent users” is testable.</p>
+</section>
+
+      <section class="note-section" id="views"><div class="kicker">2. Architectural views and documentation</div>
+<h2 class="section-title">Architectural views</h2>
+<p>A single architecture diagram cannot communicate every concern. An architectural view presents the system from a particular stakeholder perspective. A view is a representation; a viewpoint specifies the conventions and concerns used to create that view.</p>
+<div class="visual-figure"><div class="visual-frame"><svg aria-label="Four plus one architectural views" role="img" viewBox="0 0 1000 390">
+<g class="vedge" fill="none" stroke-width="2.4">
+<path d="M290 94 L380 178"></path>
+<path d="M710 94 L620 178"></path>
+<path d="M290 308 L380 218"></path>
+<path d="M710 308 L620 218"></path>
+<path d="M500 95 V155"></path>
+</g>
+<g fill="#702d3c" stroke="#4b2028" stroke-width="1.4">
+<rect height="90" rx="12" width="240" x="380" y="155"></rect>
+<rect height="78" rx="10" width="240" x="50" y="55"></rect>
+<rect height="78" rx="10" width="240" x="710" y="55"></rect>
+<rect height="78" rx="10" width="240" x="50" y="270"></rect>
+<rect height="78" rx="10" width="240" x="710" y="270"></rect>
+<rect height="70" rx="10" width="200" x="400" y="25"></rect>
+</g>
+<g class="vtext" font-size="17">
+<text x="500" y="187">Software</text><text x="500" y="216">Architecture</text>
+<text x="170" y="85">Logical view</text><text x="170" y="110">key abstractions</text>
+<text x="830" y="85">Process view</text><text x="830" y="110">runtime behaviour</text>
+<text x="170" y="300">Development view</text><text x="170" y="325">code modules</text>
+<text x="830" y="300">Physical view</text><text x="830" y="325">deployment nodes</text>
+<text x="500" y="53">Use-case view</text><text x="500" y="77">scenarios</text>
+</g>
+</svg></div><figcaption>The common 4+1 view model: logical, process, development, physical and use-case/scenario views.</figcaption></div>
+<div class="table-wrap"><table><tr><th>View</th><th>Focus</th><th>Typical notation / audience</th></tr>
+<tr><td>Logical</td><td>Important domain abstractions, classes, objects and relationships.</td><td>UML class diagrams; designers and analysts.</td></tr>
+<tr><td>Process</td><td>Processes, threads, communication, concurrency and performance.</td><td>Sequence/activity diagrams; runtime and performance teams.</td></tr>
+<tr><td>Development / implementation</td><td>Modules, packages, components, layers and code organisation.</td><td>Package/component diagrams; developers and build teams.</td></tr>
+<tr><td>Physical / deployment</td><td>Hardware nodes, network links, containers and deployment mapping.</td><td>Deployment diagrams; DevOps and infrastructure teams.</td></tr>
+<tr><td>Use-case / scenario</td><td>Important user scenarios that validate and connect the other views.</td><td>Use-case diagrams and scenarios; customers and all stakeholders.</td></tr></table></div>
+<h3 class="subsection-title">Architecture documentation</h3>
+<ol><li>Describe the system purpose, scope, context and main constraints.</li><li>Identify stakeholders and their concerns.</li><li>Document each view using consistent names and notation.</li><li>Record interfaces, data ownership, dependencies and quality assumptions.</li><li>Explain major decisions, alternatives considered and trade-offs.</li><li>Record deployment assumptions, risks, security boundaries and change history.</li></ol>
+<div class="callout warn"><strong>Common exam distinction:</strong> a model is not the whole architecture. Use multiple views so that a class diagram is not incorrectly expected to explain deployment, concurrency and network topology too.</div>
+<div class="topic-pyq-group"><h3 class="subsection-title">Previous-year questions with detailed answers</h3><div class="pyq"><div class="meta">2025 · Unit III · Q5(a) · 5 marks</div><h4>Discuss briefly how to effectively document the architectural design.</h4><p>Architectural design documentation records the system's high-level structure and the reasoning behind it so stakeholders can understand, implement, test and maintain the system.</p><ol><li>Identify stakeholders and their concerns (developers, users, operators, security, performance).</li><li>Describe system context, scope, external systems and major constraints.</li><li>Use appropriate architectural views/models: logical, process, development and physical, connected by important scenarios.</li><li>For each component, state its responsibility, provided/required interfaces, data ownership and dependencies.</li><li>Record significant decisions, alternatives considered, rationale and quality trade-offs.</li><li>Document assumptions, security boundaries, deployment constraints, risks and change history.</li><li>Keep diagrams consistent, version-controlled and updated when the architecture changes.</li></ol>
+<div class="answer"><strong>Conclusion:</strong> good documentation is stakeholder-oriented, consistent, traceable to requirements and maintained throughout the project.</div></div><div class="pyq"><div class="meta">2025 · Unit III · Q5(c) · 5 marks</div><h4>Discuss the advantages of explicitly designing and documenting a software architecture.</h4><ul><li><strong>Communication:</strong> gives stakeholders a shared high-level understanding.</li><li><strong>Early quality analysis:</strong> performance, security, availability and modifiability risks can be considered before coding.</li><li><strong>Risk reduction:</strong> exposes major interface, integration and technology risks early.</li><li><strong>Planning:</strong> subsystems and interfaces provide a basis for work allocation, estimates and schedules.</li><li><strong>Reuse:</strong> recurring structures and components can be reused.</li><li><strong>Change impact:</strong> dependencies and responsibilities help predict the consequences of changes.</li></ul>
+<p>For example, a documented layered design makes it easier to replace the database implementation without redesigning the presentation layer, provided the data-access interface remains stable.</p></div><div class="pyq"><div class="meta">2025 · Unit III · Q6(a) · 5 marks</div><h4>Discuss the architecture models to be developed as products in an architectural design document.</h4><p>A common answer is the 4+1 view model:</p>
+<div class="table-wrap"><table><tr><th>Model / view</th><th>What it shows</th><th>Example diagram</th></tr>
+<tr><td>Logical view</td><td>Key abstractions, classes and domain relationships.</td><td>UML class diagram.</td></tr>
+<tr><td>Process view</td><td>Runtime processes, threads, communication and concurrency.</td><td>Sequence/activity or process diagram.</td></tr>
+<tr><td>Development view</td><td>Modules, packages, components and code organisation.</td><td>Package/component diagram.</td></tr>
+<tr><td>Physical / deployment view</td><td>Hardware nodes, network links and placement of software components.</td><td>Deployment diagram.</td></tr>
+<tr><td>Use-case / scenario view</td><td>Important scenarios used to validate and connect the other views.</td><td>Use-case diagram and scenario description.</td></tr></table></div>
+<p>The views complement each other; a class diagram alone does not explain deployment or concurrency. Select the views that address stakeholder concerns.</p></div></div>
+<h3 class="subsection-title">Architectural design documentation — what to include</h3>
+<p>A useful architecture document explains system context, stakeholders and concerns; architectural decisions and rationale; views/models; component responsibilities; interfaces and data flow; deployment constraints; quality attributes; assumptions; risks; and traceability to requirements. Use consistent names across diagrams and explain every arrow, boundary and multiplicity.</p>
+<p>For the 2025 IS51 paper, the expected answer should explain how architecture is documented, why multiple views are needed, and why documentation must be maintained when decisions change.</p>
+</section>
+
+      <section class="note-section" id="patterns"><div class="kicker">3. Architectural patterns and application architectures</div>
+<h2 class="section-title">Architectural patterns</h2>
+<p>An architectural pattern is a reusable high-level solution to a recurring system-organisation problem in a known context. It describes components/subsystems, responsibilities, connectors and constraints. A pattern is more abstract than a detailed design pattern.</p>
+<h3 class="subsection-title">Layered architecture</h3>
+<div class="visual-figure"><div class="visual-frame"><svg aria-label="Layered architecture with downward service calls" role="img" viewBox="0 0 820 315">
+<defs><marker id="layerArrow" markerHeight="10" markerWidth="10" orient="auto" refx="8" refy="5"><path d="M0 0 L10 5 L0 10 Z" fill="#986b60"></path></marker></defs>
+<g fill="#702d3c" stroke="#4b2028" stroke-width="1.4">
+<rect height="48" rx="8" width="440" x="190" y="15"></rect><rect height="48" rx="8" width="440" x="190" y="102"></rect>
+<rect height="48" rx="8" width="440" x="190" y="189"></rect><rect height="30" rx="8" width="440" x="190" y="276"></rect>
+</g>
+<g class="vtext">
+<text x="410" y="39">Presentation / UI layer</text><text x="410" y="126">Application / service layer</text>
+<text x="410" y="213">Domain / business logic layer</text><text x="410" y="291">Data access / persistence layer</text>
+</g>
+<g class="vedge" fill="none" marker-end="url(#layerArrow)">
+<path d="M410 64 V96"></path><path d="M410 151 V183"></path><path d="M410 238 V270"></path>
+</g>
+</svg></div><figcaption>Each layer provides services to the layer above and uses services of the layer below. Some architectures allow only adjacent-layer calls; others allow controlled skipping.</figcaption></div>
+<p><strong>Advantages:</strong> separation of concerns, replaceable layers, easier testing, reuse and maintainability. <strong>Disadvantages:</strong> extra call overhead, difficult placement of cross-cutting functions, and strict layers can make simple operations unnecessarily indirect.</p>
+<h3 class="subsection-title">Repository architecture</h3>
+<div class="visual-figure"><div class="visual-frame"><svg aria-label="Repository architecture shared data store" preserveAspectRatio="xMidYMid meet" role="img" style="overflow:visible" viewBox="0 0 850 250"><defs><marker id="repoArrow" markerHeight="10" markerUnits="strokeWidth" markerWidth="10" orient="auto" refx="8" refy="5"><path d="M0 0 L10 5 L0 10 Z" fill="#986b60"></path></marker></defs><g class="vedge"><path d="M200 52 L300 100" marker-end="url(#repoArrow)" marker-start="url(#repoArrow)"></path><path d="M650 52 L550 100" marker-end="url(#repoArrow)" marker-start="url(#repoArrow)"></path><path d="M200 202 L300 150" marker-end="url(#repoArrow)" marker-start="url(#repoArrow)"></path><path d="M650 202 L550 150" marker-end="url(#repoArrow)" marker-start="url(#repoArrow)"></path></g>
+<rect fill="#702d3c" height="90" rx="12" stroke="#4b2028" stroke-width="1.5" width="250" x="300" y="80"></rect>
+<g fill="#eadbd1" stroke="#b88d78" stroke-width="1.3"><rect height="55" rx="8" width="170" x="30" y="25"></rect><rect height="55" rx="8" width="170" x="650" y="25"></rect><rect height="55" rx="8" width="170" x="30" y="175"></rect><rect height="55" rx="8" width="170" x="650" y="175"></rect></g>
+<g class="vtext"><text x="425" y="111">Shared repository</text><text x="425" y="139">Central data store</text></g>
+<g class="vdark"><text x="115" y="54">Subsystem A</text><text x="735" y="54">Subsystem B</text><text x="115" y="204">Subsystem C</text><text x="735" y="204">Subsystem D</text></g>
+</svg></div><figcaption>Subsystems read and write shared information through a central repository. The repository may also notify components when data changes.</figcaption></div>
+<p><strong>Advantages:</strong> consistent shared data, centralised backup/security, easier integration of data-oriented tools. <strong>Disadvantages:</strong> repository can become a bottleneck or single point of failure; schema changes affect many clients; distributed access may be difficult.</p>
+<h3 class="subsection-title">Client-server architecture</h3>
+<div class="visual-figure"><div class="visual-frame"><svg aria-label="Client server architecture" role="img" viewBox="0 0 960 310">
+<defs><marker id="csArrow2" markerHeight="9" markerWidth="9" orient="auto" refx="7" refy="4"><path d="M0,0 L8,4 L0,8 Z" fill="#986b60"></path></marker></defs>
+<g class="vedge" fill="none" marker-end="url(#csArrow2)" stroke-width="2.2">
+<path d="M250 85 L365 135"></path>
+<path d="M250 220 L365 170"></path>
+<path d="M590 153 H705"></path>
+</g>
+<g fill="#eadbd1" stroke="#b88d78" stroke-width="1.7">
+<rect height="90" rx="12" width="215" x="35" y="40"></rect>
+<rect height="90" rx="12" width="215" x="35" y="175"></rect>
+<rect height="115" rx="12" width="225" x="365" y="95"></rect>
+<rect height="115" rx="12" width="220" x="705" y="95"></rect>
+</g>
+<g class="vdark" font-size="16">
+<text x="142" y="72">Client 1</text><text x="142" y="98">Browser / web app</text>
+<text x="142" y="207">Client 2</text><text x="142" y="233">Mobile app</text>
+<text x="477" y="140">Application</text><text x="477" y="168">server</text>
+<text x="815" y="140">Database</text><text x="815" y="168">server</text>
+</g>
+<g fill="#fbf7f1" stroke="#dfcbbd" stroke-width="1">
+<rect height="23" rx="7" width="78" x="272" y="37"></rect>
+<rect height="23" rx="7" width="78" x="272" y="238"></rect>
+<rect height="23" rx="7" width="66" x="620" y="118"></rect>
+</g>
+<g class="vlabel" font-size="12" text-anchor="middle">
+<text x="311" y="49">Requests</text>
+<text x="311" y="250">Requests</text>
+<text x="653" y="130">Queries</text>
+</g>
+</svg></div><figcaption>Clients request services; server processes requests and returns responses. Servers can be replicated or divided by responsibility.</figcaption></div>
+<p><strong>Advantages:</strong> centralised management, easier service sharing, access control and scaling of server capacity. <strong>Disadvantages:</strong> network dependence, server failure or overload, latency and possible bottlenecks.</p>
+<h3 class="subsection-title">Model-View-Controller (MVC)</h3>
+<div class="visual-figure"><div class="visual-frame"><svg aria-label="Model View Controller architecture" preserveAspectRatio="xMidYMid meet" role="img" style="overflow:visible" viewBox="0 0 920 355"><g class="vedge" fill="none" marker-end="url(#mvcArrow)">
+<path d="M250 145 L355 90" marker-end="url(#mvcArrow)"></path>
+<path d="M565 90 L670 145" marker-end="url(#mvcArrow)"></path>
+<path d="M770 205 V275 H150 V205" marker-end="url(#mvcArrow)"></path>
+</g>
+<defs><marker id="mvcArrow" markerHeight="9" markerWidth="9" orient="auto" refx="7" refy="4"><path d="M0,0 L8,4 L0,8 Z" fill="#986b60"></path></marker></defs>
+<g fill="#702d3c" stroke="#4b2028" stroke-width="1.5">
+<rect height="100" rx="12" width="210" x="40" y="105"></rect>
+<rect height="100" rx="12" width="210" x="355" y="35"></rect>
+<rect height="100" rx="12" width="210" x="670" y="105"></rect>
+</g>
+<g class="vtext" font-size="17">
+<text x="145" y="140">View</text><text x="145" y="169">User interface</text>
+<text x="460" y="70">Controller</text><text x="460" y="99">Input / routing</text>
+<text x="775" y="140">Model</text><text x="775" y="169">Data + rules</text>
+</g>
+<g fill="#fbf7f1" stroke="#dfcbbd" stroke-width="1"><rect height="23" rx="7" width="82" x="254" y="82"></rect><rect height="23" rx="7" width="90" x="580" y="82"></rect></g><g class="vlabel" font-size="12" text-anchor="middle">
+<text x="295" y="93">User event</text>
+<text x="625" y="93">Update model</text>
+<rect fill="#fbf7f1" height="28" rx="8" stroke="#dfcbbd" width="235" x="342" y="284"></rect>
+<text x="459" y="302">Model change / view refresh</text>
+</g>
+</svg></div><figcaption>MVC separates domain data/rules (Model), presentation (View) and input coordination (Controller). Specific frameworks vary in the exact notification flow.</figcaption></div>
+<p><strong>Advantages:</strong> separation of concerns, multiple views over one model, testable business logic and parallel development. <strong>Disadvantages:</strong> more components and indirection; can be excessive for tiny applications; careful synchronisation is needed.</p>
+<h3 class="subsection-title">Classical architectural styles — exam classification</h3>
+<div class="table-wrap"><table><tr><th>Style</th><th>Organisation</th><th>Example</th><th>Trade-off</th></tr>
+<tr><td>Data-centred / data repository</td><td>Independent components share a common data store.</td><td>CASE tools using a central project repository.</td><td>Data consistency is easier; repository may be a bottleneck.</td></tr>
+<tr><td>Data-flow / pipe-and-filter</td><td>Data is transformed through a sequence of filters.</td><td>Compiler stages, ETL and media processing.</td><td>Filters can be reused; less suitable for highly interactive shared-state workflows.</td></tr>
+<tr><td>Call-and-return</td><td>Hierarchical control where a main program calls subprograms.</td><td>Traditional procedural application.</td><td>Simple control structure; changes can create tight call dependencies.</td></tr>
+<tr><td>Object-oriented</td><td>System is organised as interacting objects that encapsulate state and behaviour.</td><td>Domain model for library or rental application.</td><td>Supports encapsulation and reuse; object boundaries need careful design.</td></tr>
+<tr><td>Layered</td><td>System divided into layers of services and abstractions.</td><td>Presentation, business, data access and database layers.</td><td>Separation and testability; possible overhead and awkward cross-layer needs.</td></tr>
+<tr><td>Client-server / distributed</td><td>Clients request services from one or more servers over a network.</td><td>Browser-based banking system.</td><td>Central service management; network/server dependence.</td></tr></table></div>
+<h3 class="subsection-title">Other common architectural patterns</h3>
+<div class="table-wrap"><table><tr><th>Pattern</th><th>Core organisation</th><th>Suitable example</th></tr>
+<tr><td>Pipe-and-filter</td><td>Data passes through independent transformations (filters) connected by pipes.</td><td>Compiler phases, ETL pipeline, media processing.</td></tr>
+<tr><td>Event-driven</td><td>Components publish events; subscribers react asynchronously.</td><td>Notification services, IoT, real-time collaboration.</td></tr>
+<tr><td>Microservices</td><td>Small independently deployable services communicate through APIs/events.</td><td>Large commerce platform with order, payment and inventory services.</td></tr>
+<tr><td>Peer-to-peer</td><td>Each node can act as client and server.</td><td>Distributed file sharing and some collaborative systems.</td></tr></table></div>
+<h3 class="subsection-title">Application architectures</h3>
+<p>Application architecture is a reusable organisation for a particular class of application. Examples include data-processing applications (batch input/process/output), transaction-processing applications (requests handled as transactions), event-processing applications (react to external events), language-processing applications (parser, translator and execution components), and information systems (UI, business logic, data management).</p>
+<div class="topic-pyq-group"><h3 class="subsection-title">Previous-year questions with detailed answers</h3><div class="pyq"><div class="meta">2024 · Unit III · Q5(a) · 10 marks; 2025 · Q5(b) · 10 marks</div><h4>Explain repository and layered architectural styles with neat sketches, advantages and disadvantages.</h4>
+<p><strong>Repository:</strong> independent components exchange information through a central shared data store. Advantages: consistent shared data, central backup and easy integration. Disadvantages: bottleneck/single point of failure, schema changes affect clients and distribution can be difficult.</p>
+<p><strong>Layered:</strong> system arranged as ordered layers, each offering services to the layer above. Advantages: separation of concerns, replaceability, testability and reuse. Disadvantages: extra overhead, strict layer boundaries can be awkward and some functions do not fit neatly into one layer.</p>
+<div class="answer"><strong>Sketch marks:</strong> draw a central data store with connected subsystems for repository; draw stacked Presentation → Application → Domain → Data layers for layered architecture. Label the arrows and describe the direction of service use.</div></div><div class="pyq"><div class="meta">January 2026 · Unit III · Q5(b) and Q5(c)</div><h4>CollabSoft real-time collaborative editor: select a pattern and compare Repository with Client-Server.</h4>
+<p><strong>Recommended pattern:</strong> Client-Server for the core real-time functionality, normally combined with event-driven communication. Each browser/editor is a client. A collaboration server authenticates users, receives edits, orders or reconciles concurrent operations, broadcasts updates and persists document versions. A persistent channel such as WebSocket supports low-latency two-way updates.</p>
+<p>Concurrent edits require a conflict-resolution strategy such as Operational Transformation (OT) or Conflict-free Replicated Data Types (CRDTs). MVC can organise each client application's UI/model/controller, but MVC alone does not coordinate changes across users. Peer-to-peer is possible but makes central authorisation, persistence, conflict resolution and consistency more difficult.</p>
+<div class="table-wrap"><table><tr><th>Repository</th><th>Client-server</th></tr><tr><td>Components communicate through a shared central data store.</td><td>Clients request services from server processes.</td></tr><tr><td>Emphasis is on shared information and schema.</td><td>Emphasis is on service interfaces and network communication.</td></tr><tr><td>Useful in data-centric tools and shared engineering repositories.</td><td>Useful for web/mobile applications and central business services.</td></tr><tr><td>Risks include repository bottleneck, schema coupling and single point of failure.</td><td>Risks include network latency, server availability and server overload.</td></tr></table></div>
+</div><div class="pyq"><div class="meta">2023 · Unit III · Q5(a) · 8 marks; 2025(O) · Unit III · Q5(a) · 10 marks</div><h4>Define an architectural pattern and explain the organisation of Model–View–Controller (MVC).</h4><p>An architectural pattern is a reusable high-level organisation for solving a recurring system-structure problem. MVC separates an application into Model, View and Controller responsibilities.</p>
+<ol><li><strong>Model:</strong> owns domain data and business rules, validates input and performs domain operations.</li><li><strong>View:</strong> presents the model state to the user and captures user interaction.</li><li><strong>Controller:</strong> receives input, interprets the request, invokes model operations and selects or updates the view.</li></ol>
+<p><strong>Example:</strong> the user submits a search. Controller receives the search event and calls the Catalogue model/service; the model retrieves books and returns results; View renders them. The same Model can support both web and mobile views.</p>
+<p><strong>Advantages:</strong> separation of concerns, reusable business logic, testable model, multiple presentations and parallel development. <strong>Limitations:</strong> extra indirection, more components and possible synchronisation overhead.</p></div><div class="pyq"><div class="meta">2025 · Unit III · Q5(b) · 10 marks</div><h4>Explain different types of architectural styles with suitable examples.</h4><p>An architectural style defines a family of systems in terms of component types, connectors and constraints on their composition.</p>
+<div class="table-wrap"><table><tr><th>Style</th><th>Organisation</th><th>Example</th><th>Trade-off</th></tr>
+<tr><td>Data-centred / repository</td><td>Independent subsystems share a central data store.</td><td>CASE tools sharing a design repository.</td><td>Consistent data; repository may become a bottleneck.</td></tr>
+<tr><td>Data-flow / pipe-and-filter</td><td>Data passes through a sequence of transformations.</td><td>Compiler phases or ETL pipeline.</td><td>Reusable filters; less suitable for highly interactive shared state.</td></tr>
+<tr><td>Call-and-return</td><td>Main program invokes subordinate modules hierarchically.</td><td>Traditional procedural program.</td><td>Simple control; call dependencies may become rigid.</td></tr>
+<tr><td>Layered</td><td>Each layer provides services to the layer above.</td><td>Presentation, business and data-access layers.</td><td>Separation and testability; possible call overhead.</td></tr>
+<tr><td>Object-oriented</td><td>Interacting objects encapsulate state and behaviour.</td><td>Library or rental domain model.</td><td>Encapsulation/reuse; responsibilities need careful design.</td></tr>
+<tr><td>Client-server</td><td>Clients request services from networked servers.</td><td>Online banking.</td><td>Central service management; network/server dependence.</td></tr></table></div>
+<p>Pattern choice depends on data sharing, control, distribution, performance, security and maintainability. Systems often combine styles.</p></div></div></section>
+
+      <section class="note-section" id="uml"><div class="kicker">4. Object-oriented design using UML</div>
+<h2 class="section-title">Object-oriented design (OOD)</h2>
+<p>Object-oriented design transforms requirements and analysis models into classes, objects, interfaces and interactions that can be implemented. Each object combines state (attributes) and behaviour (operations). The design should have high cohesion and low coupling.</p>
+<h3 class="subsection-title">Activities from concept to detail</h3>
+<ol><li><strong>System context and interaction:</strong> identify external actors, neighbouring systems and system boundary.</li><li><strong>Architecture design:</strong> choose major components/subsystems and allocate responsibilities.</li><li><strong>Object/class identification:</strong> examine domain nouns, use cases, data records and responsibilities; refine into meaningful classes.</li><li><strong>Model design:</strong> define attributes, operations, associations, inheritance, aggregation/composition and constraints.</li><li><strong>Interface design:</strong> specify public operations, parameters, return values, exceptions and contracts.</li><li><strong>Interaction design:</strong> model message order and object collaboration using sequence/communication diagrams.</li><li><strong>State and behaviour design:</strong> specify state transitions for objects with lifecycle-dependent behaviour.</li><li><strong>Review and refine:</strong> check completeness, cohesion, coupling, testability and traceability to requirements.</li></ol>
+<p>These activities are iterative, not strictly sequential. A sequence diagram may expose a missing class; a class diagram may reveal a required interface; implementation feedback can lead to architecture revision.</p>
+<h3 class="subsection-title">UML diagrams and their uses</h3>
+<div class="table-wrap"><table><tr><th>Diagram</th><th>Purpose</th><th>Example</th></tr>
+<tr><td>Use case</td><td>Actors and user-visible goals.</td><td>Member borrows book; librarian manages catalogue.</td></tr>
+<tr><td>Class</td><td>Static structure: classes, attributes, operations and relationships.</td><td>Book, Member, Loan, Librarian.</td></tr>
+<tr><td>Sequence</td><td>Time-ordered messages among actors/objects.</td><td>Member requests a book; catalogue checks availability; loan records issue.</td></tr>
+<tr><td>Activity</td><td>Workflow, decisions, parallel activities.</td><td>Checkout process.</td></tr>
+<tr><td>State machine</td><td>States and event-triggered transitions of an entity.</td><td>Weather station or book-copy lifecycle.</td></tr>
+<tr><td>Component</td><td>Implementation modules and provided/required interfaces.</td><td>UI, service, repository.</td></tr>
+<tr><td>Deployment</td><td>Runtime nodes and component placement.</td><td>Browser, application server, database server.</td></tr></table></div>
+<h3 class="subsection-title">Relationships in a class diagram</h3>
+<ul><li><strong>Association:</strong> structural link between classes.</li><li><strong>Aggregation:</strong> weak whole-part relationship; part can exist independently.</li><li><strong>Composition:</strong> strong ownership; part lifecycle is tied to whole.</li><li><strong>Generalisation:</strong> inheritance / “is-a” relationship.</li><li><strong>Dependency:</strong> one element temporarily uses another.</li></ul>
+<div class="visual-figure"><div class="visual-frame"><svg aria-label="Library class diagram example" preserveAspectRatio="xMidYMid meet" role="img" style="overflow:visible" viewBox="0 0 850 260"><g class="vedge"><path d="M245 125 H320 M530 125 H605"></path></g>
+<g fill="#fffaf4" stroke="#702d3c" stroke-width="1.6"><rect height="185" rx="6" width="210" x="35" y="30"></rect><rect height="185" rx="6" width="210" x="320" y="30"></rect><rect height="185" rx="6" width="210" x="605" y="30"></rect></g>
+<g fill="#702d3c"><rect height="35" rx="6" width="210" x="35" y="30"></rect><rect height="35" rx="6" width="210" x="320" y="30"></rect><rect height="35" rx="6" width="210" x="605" y="30"></rect></g>
+<g class="vtext"><text x="140" y="48">Member</text><text x="425" y="48">Loan</text><text x="710" y="48">BookCopy</text></g>
+<g class="vdark"><text text-anchor="start" x="48" y="88">memberId</text><text text-anchor="start" x="48" y="111">name</text><text text-anchor="start" x="48" y="145">borrow()</text><text text-anchor="start" x="48" y="168">returnBook()</text><text text-anchor="start" x="333" y="88">loanId</text><text text-anchor="start" x="333" y="111">issueDate</text><text text-anchor="start" x="333" y="145">dueDate</text><text text-anchor="start" x="333" y="168">close()</text><text text-anchor="start" x="618" y="88">copyId</text><text text-anchor="start" x="618" y="111">status</text><text text-anchor="start" x="618" y="145">markIssued()</text><text text-anchor="start" x="618" y="168">markAvailable()</text></g>
+<g class="vlabel"><text text-anchor="middle" x="280" y="114">1</text><text text-anchor="middle" x="285" y="145">0..*</text><text text-anchor="middle" x="565" y="114">1</text><text text-anchor="middle" x="565" y="145">1</text></g>
+</svg></div><figcaption>Illustrative class structure: one member may have many loans; each loan refers to a book copy. Multiplicities should reflect the chosen requirements.</figcaption></div>
+<h3 class="subsection-title">Design principles for class-based components</h3>
+<div class="table-wrap"><table><tr><th>Principle</th><th>Meaning</th><th>Practical design effect</th></tr>
+<tr><td>Single Responsibility</td><td>A class has one coherent reason to change.</td><td>Separate Invoice calculation from email sending.</td></tr>
+<tr><td>Open-Closed</td><td>Open for extension, closed for modification.</td><td>Add a new payment strategy through an interface rather than editing stable code.</td></tr>
+<tr><td>Liskov Substitution</td><td>Subtypes must preserve the behavioural contract of their base type.</td><td>A subtype must not unexpectedly reject valid base-class operations.</td></tr>
+<tr><td>Interface Segregation</td><td>Prefer small client-specific interfaces over one oversized interface.</td><td>Read-only clients should not implement update methods.</td></tr>
+<tr><td>Dependency Inversion</td><td>High-level policy depends on abstractions, not concrete low-level details.</td><td>OrderService depends on PaymentGateway interface.</td></tr>
+<tr><td>High cohesion</td><td>Responsibilities inside a module strongly belong together.</td><td>Keep book-loan rules in LoanService/Loan domain logic.</td></tr>
+<tr><td>Low coupling</td><td>Minimise knowledge and dependencies between modules.</td><td>Use interfaces and explicit contracts rather than direct access to internals.</td></tr></table></div>
+<div class="topic-pyq-group"><h3 class="subsection-title">Previous-year questions with detailed answers</h3><div class="pyq"><div class="meta">2023 · Unit III · Q5(b) · 12 marks</div><h4>Draw a state diagram with at least five states for a weather-station system and explain.</h4>
+<p><strong>Assumption:</strong> model the station controller lifecycle rather than the weather values themselves. Events and guards are shown on transitions.</p>
+<div class="visual-figure"><div class="visual-frame"><svg aria-label="Weather station state machine" role="img" viewBox="0 0 1000 455">
+<defs>
+<marker id="weatherArrow" markerHeight="9" markerWidth="9" orient="auto" refx="7" refy="4">
+<path d="M0,0 L8,4 L0,8 Z" fill="#986b60"></path>
+</marker>
+</defs>
+<g fill="none" marker-end="url(#weatherArrow)" stroke="#986b60" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5">
+<path d="M88 180 H150"></path>
+<path d="M310 180 H385"></path>
+<path d="M555 155 L625 95"></path>
+<path d="M805 75 L845 145"></path>
+<path d="M470 220 V255 H625 V325"></path>
+<path d="M625 325 H230 V220"></path>
+<path d="M915 220 V390 H230 V220"></path>
+</g>
+<g fill="#fbf7f1" stroke="#dfcbbd" stroke-width="1.1">
+<rect height="24" rx="8" width="65" x="75" y="132"></rect>
+<rect height="24" rx="8" width="103" x="306" y="111"></rect>
+<rect height="24" rx="8" width="78" x="525" y="105"></rect>
+<rect height="24" rx="8" width="50" x="790" y="118"></rect>
+<rect height="24" rx="8" width="112" x="493" y="231"></rect>
+<rect height="24" rx="8" width="118" x="390" y="336"></rect>
+<rect height="24" rx="8" width="180" x="385" y="398"></rect>
+</g>
+<g class="vlabel" font-size="12" text-anchor="middle">
+<text x="107" y="148">Power on</text>
+<text x="357" y="127">Timer / request</text>
+<text x="564" y="121">Valid data</text>
+<text x="815" y="130">Send</text>
+<text x="549" y="247">Sensor failure</text>
+<text x="449" y="352">Reset / retry</text>
+<text x="475" y="414">Next sampling cycle</text>
+</g>
+<circle cx="75" cy="180" fill="#702d3c" r="13" stroke="#4b2028" stroke-width="1.6"></circle>
+<g fill="#702d3c" stroke="#4b2028" stroke-width="1.6">
+<rect height="80" rx="12" width="160" x="150" y="140"></rect>
+<rect height="80" rx="12" width="170" x="385" y="140"></rect>
+<rect height="80" rx="12" width="180" x="625" y="35"></rect>
+<rect height="80" rx="12" width="130" x="845" y="140"></rect>
+<rect height="80" rx="12" width="180" x="625" y="285"></rect>
+</g>
+<g class="vtext" font-size="17">
+<text x="230" y="172">Idle</text><text x="230" y="197">Sleep / wait</text>
+<text x="470" y="172">Sampling</text><text x="470" y="197">Read sensors</text>
+<text x="715" y="67">Processing</text><text x="715" y="92">Validate data</text>
+<text x="910" y="172">Transmit</text><text x="910" y="197">Report</text>
+<text x="715" y="317">Fault</text><text x="715" y="342">Diagnostics</text>
+</g>
+</svg></div><figcaption>One valid five-state-plus-start model: Idle, Sampling, Processing, Transmit and Fault. A solution may use different states if transitions are logically defined.</figcaption></div>
+<div class="table-wrap"><table><tr><th>State</th><th>Behaviour</th><th>Transition</th></tr>
+<tr><td>Idle</td><td>Waits for sampling timer or operator request.</td><td>Timer expires → Sampling.</td></tr><tr><td>Sampling</td><td>Reads temperature, pressure, wind and humidity sensors.</td><td>Read complete → Processing; sensor failure → Fault.</td></tr>
+<tr><td>Processing</td><td>Checks ranges, filters noise and calculates derived values.</td><td>Valid → Transmit; invalid sensor data → Fault or retry.</td></tr>
+<tr><td>Transmit</td><td>Sends observation to central server/display and records timestamp.</td><td>Transmission complete → Idle; network failure → retry/Fault.</td></tr>
+<tr><td>Fault</td><td>Logs diagnostic information and may alert an operator.</td><td>Repair/reset → Idle or Sampling.</td></tr></table></div>
+<div class="answer"><strong>Exam tip:</strong> every state should have a meaningful activity; every transition should be labelled with an event/condition. Include an initial state and a recovery path.</div></div><div class="pyq"><div class="meta">2023 · Unit III · Q6(b) · 8 marks</div><h4>Activities in object-oriented design and how objects are identified.</h4>
+<p>Explain context/interaction modelling, architecture design, object/class identification, model design, interface design and detailed design. Object identification is iterative and may use:</p>
+<ul><li>nouns in requirements/use cases (Member, Book, Loan);</li><li>tangible domain entities and external systems;</li><li>roles, events and transactions (Librarian, Reservation, Payment);</li><li>responsibility analysis: what information does an object own and what behaviour should it perform;</li><li>existing domain models/classes and reuse opportunities.</li></ul>
+<p>Do not turn every noun into a class automatically. Remove duplicates, attributes mistaken for classes and implementation details that do not represent domain concepts.</p></div><div class="pyq"><div class="meta">2024 · Unit III · Q6(a) · 10 marks; 2025(O) · Q5(b) · 10 marks</div><h4>Explain five design principles for class-based components.</h4>
+<p>Explain five of: single responsibility, open-closed, Liskov substitution, interface segregation, dependency inversion, high cohesion and low coupling. For each: give definition + one concrete consequence. Example: OrderService should depend on a PaymentGateway interface, not directly on a particular bank API; this is dependency inversion.</p></div><div class="pyq"><div class="meta">2025 · Unit III · Q6(b) · 5 marks</div><h4>Justify “a software system must be loosely coupled and highly cohesive”.</h4>
+<p><strong>Cohesion</strong> measures how strongly the responsibilities inside one module belong together. High cohesion means a module has a focused purpose. <strong>Coupling</strong> measures dependencies between modules. Low coupling means changes in one module have limited impact on others.</p>
+<div class="answer"><strong>Example:</strong> a PaymentService that validates and processes payments has high cohesion. If it depends on a PaymentGateway interface rather than directly calling a specific vendor library, it has lower coupling. Such a design is easier to test, maintain and replace.</div></div><div class="pyq"><div class="meta">2024 · Unit III · Q5(b) · 10 marks; January 2026 · Unit III · Q5(a) · 8 marks</div><h4>Library Management System: three use-case diagrams, three class diagrams (2024) and an end-to-end sequence diagram (January 2026).</h4>
+<p><strong>System boundary and actors:</strong> Member, Librarian, Administrator and optionally an external Payment Service. Divide the system into Member Services, Circulation and Administration so the three use-case diagrams remain readable.</p>
+<h5>Use-case view 1 — Member Services</h5>
+<pre>Actor: Member
+  ├── Search catalogue
+  ├── View book details
+  ├── Reserve book
+  └── View current loans / due dates</pre>
+<h5>Use-case view 2 — Circulation Services</h5>
+<pre>Actor: Librarian
+  ├── Issue book copy
+  ├── Receive returned copy
+  ├── Renew loan
+  └── Calculate / record overdue fine</pre>
+<h5>Use-case view 3 — Administration</h5>
+<pre>Actor: Administrator
+  ├── Add / update / remove book record
+  ├── Register / suspend member
+  ├── Manage physical copies
+  └── Generate circulation and inventory reports</pre>
+<p>In each diagram, draw the actor outside a rectangle labelled <em>Library Management System</em>; draw the use cases as ovals inside; connect the actor to each use case with an association line.</p>
+<h5>Class diagram 1 — Catalogue</h5>
+<div class="table-wrap"><table><tr><th>Class</th><th>Attributes</th><th>Operations</th><th>Relationships</th></tr>
+<tr><td>Book</td><td>ISBN, title, subject, publisher</td><td>getDetails()</td><td>1 Book — 1..* BookCopy</td></tr>
+<tr><td>BookCopy</td><td>copyId, status, shelfLocation</td><td>markIssued(), markAvailable()</td><td>Each copy belongs to one Book.</td></tr>
+<tr><td>Author</td><td>authorId, name</td><td>getBiography()</td><td>Book and Author may be many-to-many.</td></tr></table></div>
+<h5>Class diagram 2 — Member and circulation</h5>
+<div class="table-wrap"><table><tr><th>Class</th><th>Attributes</th><th>Operations</th><th>Relationships</th></tr>
+<tr><td>Member</td><td>memberId, name, email, status</td><td>reserve(), viewLoans()</td><td>1 Member — 0..* Loan</td></tr>
+<tr><td>Loan</td><td>loanId, issueDate, dueDate, returnDate</td><td>renew(), close(), isOverdue()</td><td>Each Loan links one Member and one BookCopy.</td></tr>
+<tr><td>Reservation</td><td>reservationId, requestDate, status</td><td>cancel(), fulfil()</td><td>One Member may have many Reservations.</td></tr>
+<tr><td>Fine</td><td>fineId, amount, paidStatus</td><td>calculate(), pay()</td><td>May be associated with an overdue Loan.</td></tr></table></div>
+<h5>Class diagram 3 — Staff and administration</h5>
+<div class="table-wrap"><table><tr><th>Class</th><th>Attributes</th><th>Operations</th><th>Relationships</th></tr>
+<tr><td>Staff</td><td>staffId, name, role</td><td>login(), logout()</td><td>General base class.</td></tr>
+<tr><td>Librarian</td><td>counterId</td><td>issueCopy(), receiveReturn()</td><td>Inherits Staff.</td></tr>
+<tr><td>Administrator</td><td>permissions</td><td>manageCatalogue(), generateReport()</td><td>Inherits Staff.</td></tr>
+<tr><td>Report</td><td>reportId, period, generatedAt</td><td>generate()</td><td>Reads loan, member and catalogue data.</td></tr></table></div>
+<h5>Sequence diagram — Borrow a book copy</h5>
+<pre>Member        Library UI       LoanService       Catalogue/DB
+  |                |                |                  |
+  |--borrow(id)---&gt;|                |                  |
+  |                |--issue(id)----&gt;|                  |
+  |                |                |--checkStatus----&gt;|
+  |                |                |&lt;--Available------|
+  |                |                |--createLoan-----&gt;|
+  |                |                |--markIssued-----&gt;|
+  |                |&lt;--success------|                  |
+  |&lt;--confirmation-|                |                  |</pre>
+<p><strong>OOD justification:</strong> BookCopy owns physical-copy status; Loan owns issue/due/return dates; LoanService coordinates issuing; Catalogue handles search; interfaces isolate database and notification implementations. In the class diagrams, use multiplicity labels such as 1 and 0..* and a hollow triangle for inheritance. Use composition only when a part cannot meaningfully exist without its whole.</p>
+<div class="answer"><strong>For full marks:</strong> label all three system boundaries, actors, associations, class attributes, operations, multiplicities, inheritance/associations and the sequence messages in time order.</div>
+<h5>Use-case diagram 1 — Member services</h5><svg aria-label="Member services" role="img" viewBox="0 0 760 335">
+<g class="vedge" fill="none" stroke-width="1.9"><path d="M134 117 L345 92"></path><path d="M150 140 L345 157"></path><path d="M134 165 L345 222"></path><path d="M140 188 L345 287"></path></g>
+<rect fill="#fbf4ec" height="295" rx="14" stroke="#986b60" stroke-width="2" width="455" x="280" y="20"></rect>
+<text class="vlabel" text-anchor="middle" x="507" y="48">Member services</text>
+<ellipse cx="520" cy="92" fill="#eadbd1" rx="175" ry="22" stroke="#b88d78" stroke-width="1.5"></ellipse><ellipse cx="520" cy="157" fill="#eadbd1" rx="175" ry="22" stroke="#b88d78" stroke-width="1.5"></ellipse><ellipse cx="520" cy="222" fill="#eadbd1" rx="175" ry="22" stroke="#b88d78" stroke-width="1.5"></ellipse><ellipse cx="520" cy="287" fill="#eadbd1" rx="175" ry="22" stroke="#b88d78" stroke-width="1.5"></ellipse>
+<text class="vdark" x="520" y="97">Search catalogue</text><text class="vdark" x="520" y="162">View book details</text><text class="vdark" x="520" y="227">Reserve book</text><text class="vdark" x="520" y="292">View own loans</text>
+<g fill="none" stroke="#702d3c" stroke-width="2">
+<circle cx="120" cy="100" r="16"></circle>
+<path d="M120 116 V185 M85 140 H150 M120 185 L95 220 M120 185 L145 220"></path>
+</g>
+<text class="vlabel" text-anchor="middle" x="120" y="73">Member</text>
+</svg><h5>Use-case diagram 2 — Circulation</h5><svg aria-label="Circulation" role="img" viewBox="0 0 760 335">
+<g class="vedge" fill="none" stroke-width="1.9"><path d="M134 117 L345 92"></path><path d="M150 140 L345 157"></path><path d="M134 165 L345 222"></path><path d="M140 188 L345 287"></path></g>
+<rect fill="#fbf4ec" height="295" rx="14" stroke="#986b60" stroke-width="2" width="455" x="280" y="20"></rect>
+<text class="vlabel" text-anchor="middle" x="507" y="48">Circulation</text>
+<ellipse cx="520" cy="92" fill="#eadbd1" rx="175" ry="22" stroke="#b88d78" stroke-width="1.5"></ellipse><ellipse cx="520" cy="157" fill="#eadbd1" rx="175" ry="22" stroke="#b88d78" stroke-width="1.5"></ellipse><ellipse cx="520" cy="222" fill="#eadbd1" rx="175" ry="22" stroke="#b88d78" stroke-width="1.5"></ellipse><ellipse cx="520" cy="287" fill="#eadbd1" rx="175" ry="22" stroke="#b88d78" stroke-width="1.5"></ellipse>
+<text class="vdark" x="520" y="97">Issue book copy</text><text class="vdark" x="520" y="162">Receive return</text><text class="vdark" x="520" y="227">Renew loan</text><text class="vdark" x="520" y="292">Calculate fine</text>
+<g fill="none" stroke="#702d3c" stroke-width="2">
+<circle cx="120" cy="100" r="16"></circle>
+<path d="M120 116 V185 M85 140 H150 M120 185 L95 220 M120 185 L145 220"></path>
+</g>
+<text class="vlabel" text-anchor="middle" x="120" y="73">Librarian</text>
+</svg><h5>Use-case diagram 3 — Administration</h5><svg aria-label="Administration" role="img" viewBox="0 0 760 335">
+<g class="vedge" fill="none" stroke-width="1.9"><path d="M134 117 L345 92"></path><path d="M150 140 L345 157"></path><path d="M134 165 L345 222"></path><path d="M140 188 L345 287"></path></g>
+<rect fill="#fbf4ec" height="295" rx="14" stroke="#986b60" stroke-width="2" width="455" x="280" y="20"></rect>
+<text class="vlabel" text-anchor="middle" x="507" y="48">Administration</text>
+<ellipse cx="520" cy="92" fill="#eadbd1" rx="175" ry="22" stroke="#b88d78" stroke-width="1.5"></ellipse><ellipse cx="520" cy="157" fill="#eadbd1" rx="175" ry="22" stroke="#b88d78" stroke-width="1.5"></ellipse><ellipse cx="520" cy="222" fill="#eadbd1" rx="175" ry="22" stroke="#b88d78" stroke-width="1.5"></ellipse><ellipse cx="520" cy="287" fill="#eadbd1" rx="175" ry="22" stroke="#b88d78" stroke-width="1.5"></ellipse>
+<text class="vdark" x="520" y="97">Add / update book</text><text class="vdark" x="520" y="162">Manage copies</text><text class="vdark" x="520" y="227">Manage members</text><text class="vdark" x="520" y="292">Generate reports</text>
+<g fill="none" stroke="#702d3c" stroke-width="2">
+<circle cx="120" cy="100" r="16"></circle>
+<path d="M120 116 V185 M85 140 H150 M120 185 L95 220 M120 185 L145 220"></path>
+</g>
+<text class="vlabel" text-anchor="middle" x="120" y="73">Administrator</text>
+</svg><h5>Class diagram 1 — Catalogue</h5><div class="visual-figure"><div class="visual-frame"><svg aria-label="Catalogue classes Book BookCopy Author" preserveAspectRatio="xMidYMid meet" role="img" style="overflow:visible" viewBox="0 0 800 210"><path class="vedge" d="M240 100 H290 M510 100 H560"></path><g fill="#fffaf4" stroke="#702d3c" stroke-width="2"><rect height="150" rx="6" width="220" x="20" y="30"></rect><rect height="150" rx="6" width="220" x="290" y="30"></rect><rect height="150" rx="6" width="220" x="560" y="30"></rect></g><g fill="#702d3c"><rect height="34" rx="6" width="220" x="20" y="30"></rect><rect height="34" rx="6" width="220" x="290" y="30"></rect><rect height="34" rx="6" width="220" x="560" y="30"></rect></g><g class="vtext"><text x="130" y="52">Book</text><text x="400" y="52">BookCopy</text><text x="670" y="52">Author</text></g><g class="vleft"><text x="32" y="90">ISBN, title, subject</text><text x="32" y="120">getDetails()</text><text x="302" y="90">copyId, status, shelf</text><text x="302" y="120">markIssued()</text><text x="302" y="145">markAvailable()</text><text x="572" y="90">authorId, name</text><text x="572" y="120">getBiography()</text></g><g class="vlabel"><text x="260" y="90">1</text><text x="260" y="125">1..*</text><text x="530" y="90">0..*</text><text x="530" y="125">1..*</text></g></svg></div><figcaption>Book has physical copies; book-author relationship can be many-to-many.</figcaption></div><h5>Class diagram 2 — Member and circulation</h5><div class="visual-figure"><div class="visual-frame"><svg aria-label="Member Loan Reservation classes" preserveAspectRatio="xMidYMid meet" role="img" style="overflow:visible" viewBox="0 0 800 205"><path class="vedge" d="M240 100 H290 M510 100 H560"></path><g fill="#fffaf4" stroke="#702d3c" stroke-width="2"><rect height="145" rx="6" width="220" x="20" y="30"></rect><rect height="145" rx="6" width="220" x="290" y="30"></rect><rect height="145" rx="6" width="220" x="560" y="30"></rect></g><g fill="#702d3c"><rect height="34" rx="6" width="220" x="20" y="30"></rect><rect height="34" rx="6" width="220" x="290" y="30"></rect><rect height="34" rx="6" width="220" x="560" y="30"></rect></g><g class="vtext"><text x="130" y="52">Member</text><text x="400" y="52">Loan</text><text x="670" y="52">Reservation</text></g><g class="vleft"><text x="32" y="90">memberId, name, email</text><text x="32" y="120">reserve(), viewLoans()</text><text x="302" y="90">loanId, issue/due date</text><text x="302" y="120">renew(), close()</text><text x="572" y="90">reservationId, status</text><text x="572" y="120">cancel(), fulfil()</text></g><g class="vlabel"><text x="260" y="90">1</text><text x="260" y="125">0..*</text><text x="530" y="90">1</text><text x="530" y="125">0..*</text></g></svg></div><figcaption>One Member can have many Loans and Reservations.</figcaption></div><h5>Class diagram 3 — Staff administration</h5><div class="visual-figure"><div class="visual-frame"><svg aria-label="Staff Librarian Administrator class inheritance" role="img" viewBox="0 0 800 255">
+<defs><marker id="staffGeneralization" markerHeight="9" markerWidth="9" orient="auto" refx="7" refy="4"><path d="M0,0 L8,4 L0,8 Z" fill="#fbf7f1" stroke="#702d3c"></path></marker></defs>
+<g fill="none" stroke="#702d3c" stroke-width="2">
+<path d="M195 135 L310 90"></path><path d="M605 135 L490 90"></path>
+</g>
+<g fill="#fffaf4" stroke="#702d3c" stroke-width="2">
+<rect height="75" rx="7" width="220" x="290" y="15"></rect>
+<rect height="105" rx="7" width="300" x="45" y="135"></rect>
+<rect height="105" rx="7" width="300" x="455" y="135"></rect>
+</g>
+<g fill="#702d3c">
+<rect height="34" rx="7" width="220" x="290" y="15"></rect>
+<rect height="34" rx="7" width="300" x="45" y="135"></rect>
+<rect height="34" rx="7" width="300" x="455" y="135"></rect>
+</g>
+<g class="vtext" font-size="16">
+<text x="400" y="37">Staff</text><text x="195" y="157">Librarian</text><text x="605" y="157">Administrator</text>
+</g>
+<g class="vdark" font-size="14">
+<text x="400" y="69">staffId · name · role</text>
+<text x="195" y="197">issueCopy()</text><text x="195" y="220">receiveReturn()</text>
+<text x="605" y="197">manageCatalogue()</text><text x="605" y="220">generateReports()</text>
+</g>
+</svg></div><figcaption>Librarian and Administrator specialise Staff; in UML, use hollow-triangle generalisation arrows pointing to Staff.</figcaption></div></div><div class="pyq"><div class="meta">2025 · Unit III · Q6(c) · 10 marks</div><h4>Car Rental System case study: design a use-case diagram, class diagram and explain OOD principles.</h4>
+<p><strong>Actors:</strong> Customer, Administrator and external Payment Gateway. Customer goals include search cars, view availability, book, pay and view/cancel bookings. Administrator goals include add/update cars, manage inventory, manage bookings and view reports.</p>
+<h5>Use-case model (draw inside a system boundary)</h5>
+<pre>Customer ── Search cars
+         ├─ View car details
+         ├─ Check availability
+         ├─ Create booking ── include ──&gt; Check availability
+         ├─ Make payment ──── include ──&gt; Process payment
+         └─ View / cancel booking
+
+Administrator ── Add / update / remove car
+              ├─ Manage booking status
+              └─ Generate rental reports
+
+Payment Gateway ── Process payment / return payment status</pre>
+<h5>Class model</h5>
+<div class="table-wrap"><table><tr><th>Class</th><th>Attributes</th><th>Operations</th></tr>
+<tr><td>User (abstract)</td><td>userId, name, email, passwordHash</td><td>login(), updateProfile()</td></tr>
+<tr><td>Customer extends User</td><td>licenceNo, phone</td><td>searchCars(), createBooking(), cancelBooking()</td></tr>
+<tr><td>Administrator extends User</td><td>employeeId, role</td><td>manageInventory(), updateBooking(), viewReports()</td></tr>
+<tr><td>Car</td><td>carId, model, category, ratePerDay, status</td><td>isAvailable(), updateStatus()</td></tr>
+<tr><td>Booking</td><td>bookingId, startDate, endDate, status, totalAmount</td><td>calculateAmount(), confirm(), cancel()</td></tr>
+<tr><td>Payment</td><td>paymentId, amount, method, status, transactionRef</td><td>process(), refund()</td></tr></table></div>
+<p><strong>Relationships:</strong> Customer 1 — 0..* Booking; Booking 1 — 1 Car for a simple single-car booking (use BookingItem if multi-car bookings are required); Booking 1 — 0..* PaymentAttempt; Administrator manages 0..* Cars. Customer and Administrator inherit shared identity behaviour from User.</p>
+<h5>Sequence: book and pay for a car</h5>
+<pre>Customer  -&gt; SearchService: search(criteria)
+SearchService -&gt; CarRepository: findAvailable(criteria)
+CarRepository --&gt; SearchService: availableCars
+SearchService --&gt; Customer: showResults
+Customer -&gt; BookingService: book(carId, dates)
+BookingService -&gt; CarRepository: verifyAvailability
+BookingService -&gt; PaymentGateway: charge(amount)
+PaymentGateway --&gt; BookingService: success / failure
+BookingService -&gt; BookingRepository: save(confirmedBooking)
+BookingService --&gt; Customer: bookingConfirmation</pre>
+<p><strong>OOD principles:</strong> encapsulation protects booking/payment state; inheritance shares common User properties; polymorphism can support card/wallet payment strategies; high cohesion puts booking rules in BookingService; low coupling uses PaymentGateway and repository interfaces rather than concrete vendor/database classes.</p>
+<h5>Class relationship sketch</h5><div class="visual-figure"><div class="visual-frame"><svg aria-label="Car Rental class diagram" role="img" viewBox="0 0 930 440">
+<defs><marker id="carClassArrow" markerHeight="8" markerWidth="8" orient="auto" refx="6" refy="4"><path d="M0,0 L7,4 L0,8 Z" fill="#986b60"></path></marker></defs>
+<g class="vedge" fill="none" marker-end="url(#carClassArrow)">
+<path d="M270 115 H325"></path>
+<path d="M575 115 H630"></path>
+<path d="M450 195 V265"></path>
+</g>
+<g fill="#fffaf4" stroke="#702d3c" stroke-width="2">
+<rect height="160" rx="8" width="250" x="20" y="35"></rect>
+<rect height="160" rx="8" width="250" x="325" y="35"></rect>
+<rect height="160" rx="8" width="280" x="630" y="35"></rect>
+<rect height="145" rx="8" width="250" x="325" y="265"></rect>
+</g>
+<g fill="#702d3c">
+<rect height="38" rx="8" width="250" x="20" y="35"></rect>
+<rect height="38" rx="8" width="250" x="325" y="35"></rect>
+<rect height="38" rx="8" width="280" x="630" y="35"></rect>
+<rect height="38" rx="8" width="250" x="325" y="265"></rect>
+</g>
+<g class="vtext" font-size="17">
+<text x="145" y="60">Customer</text>
+<text x="450" y="60">Booking</text>
+<text x="770" y="60">Car</text>
+<text x="450" y="290">Payment</text>
+</g>
+<g class="vleft" font-size="14">
+<text x="40" y="103">customerId, name, email</text>
+<text x="40" y="132">licenceNo, phone</text>
+<text x="40" y="161">searchCars(), createBooking()</text>
+<text x="345" y="103">bookingId, startDate, endDate</text>
+<text x="345" y="132">status, totalAmount</text>
+<text x="345" y="161">confirm(), cancel(), calculateAmount()</text>
+<text x="650" y="103">carId, model, category</text>
+<text x="650" y="132">ratePerDay, status</text>
+<text x="650" y="161">isAvailable(), updateStatus()</text>
+<text x="345" y="333">paymentId, amount, method</text>
+<text x="345" y="362">status, transactionRef</text>
+<text x="345" y="391">process(), refund()</text>
+</g>
+<g class="vlabel" font-size="12" text-anchor="middle">
+<text x="282" y="99">1</text><text x="313" y="99">0..*</text>
+<text x="588" y="99">0..*</text><text x="617" y="99">1</text>
+<text x="466" y="220">1</text><text x="466" y="246">0..*</text>
+</g>
+</svg></div><figcaption>Customer creates bookings; a booking selects a car; payment attempts are associated with the booking.</figcaption></div><div class="visual-figure"><div class="visual-frame"><svg aria-label="Car Rental use-case diagram" role="img" viewBox="0 0 940 465">
+<rect fill="#fbf4ec" height="420" rx="14" stroke="#986b60" stroke-width="2" width="650" x="270" y="20"></rect>
+<text class="vlabel" text-anchor="middle" x="595" y="46">Car Rental System</text>
+<g class="vedge" fill="none" stroke-width="1.9">
+<path d="M145 112 L415 95"></path>
+<path d="M152 140 L415 170"></path>
+<path d="M137 168 L415 245"></path>
+<path d="M145 310 L415 315"></path>
+<path d="M152 338 L415 385"></path>
+</g>
+<g fill="#eadbd1" stroke="#b88d78" stroke-width="1.5">
+<ellipse cx="605" cy="95" rx="190" ry="24"></ellipse>
+<ellipse cx="605" cy="170" rx="190" ry="24"></ellipse>
+<ellipse cx="605" cy="245" rx="190" ry="24"></ellipse>
+<ellipse cx="605" cy="315" rx="190" ry="24"></ellipse>
+<ellipse cx="605" cy="385" rx="190" ry="24"></ellipse>
+</g>
+<g class="vdark" font-size="15">
+<text x="605" y="100">Search / view available cars</text>
+<text x="605" y="175">Check car availability</text>
+<text x="605" y="250">Create booking and make payment</text>
+<text x="605" y="320">Manage car inventory</text>
+<text x="605" y="390">View rental reports</text>
+</g>
+<g fill="none" stroke="#702d3c" stroke-width="2">
+<circle cx="110" cy="92" r="16"></circle><path d="M110 108 V177 M76 140 H150 M110 177 L85 210 M110 177 L135 210"></path>
+<circle cx="110" cy="290" r="16"></circle><path d="M110 306 V375 M76 338 H150 M110 375 L85 408 M110 375 L135 408"></path>
+</g>
+<g class="vlabel" font-size="13">
+<text x="110" y="64">Customer</text>
+<text x="110" y="262">Administrator</text>
+</g>
+</svg></div><figcaption>Car Rental use cases. Add a separate external Payment Gateway actor linked to Make payment when drawing the final UML diagram.</figcaption></div><p class="small"><strong>External actor:</strong> add Payment Gateway outside the system boundary and associate it with Make payment. If the question requires only two actors, Customer and Administrator are the primary actors; payment service is an external supporting actor.</p></div><div class="pyq"><div class="meta">2025(O) · Unit III · Q6(b) · 10 marks</div><h4>Discuss the activities involved in developing an object-oriented system design from concept to detail. Are these activities sequential?</h4><p>Object-oriented design develops the analysis model into implementable classes, interfaces and collaborations. The activities are iterative, not strictly sequential.</p>
+<ol><li><strong>Understand system context and interactions:</strong> identify external actors, services and system boundary.</li><li><strong>Architecture design:</strong> decompose the system into subsystems and allocate high-level responsibilities.</li><li><strong>Object/class identification:</strong> analyse use cases, domain nouns, events and responsibilities to identify candidate classes.</li><li><strong>Model design:</strong> specify attributes, operations, associations, inheritance, aggregation/composition and constraints.</li><li><strong>Interface design:</strong> define public operations, parameters, return types, exceptions and contracts.</li><li><strong>Interaction design:</strong> describe how objects collaborate using sequence/communication diagrams.</li><li><strong>State/behaviour design:</strong> define state-dependent behaviour and event-triggered transitions.</li><li><strong>Refinement:</strong> review coupling, cohesion, reuse, testability, security and implementation constraints.</li></ol>
+<p><strong>Are they sequential?</strong> No. For example, a sequence diagram may reveal a missing class; class responsibilities may change after interface design; implementation feedback may force architecture revision. OOD proceeds iteratively until the design is consistent and detailed enough to implement.</p></div></div>
+<h3 class="subsection-title">UML diagram quality checklist</h3>
+<ul><li>Use case: actors outside the system boundary; use cases inside as ovals; association lines connect actors to their use cases.</li><li>Class: class name, attributes, operations, relationships and multiplicities; hollow triangle for inheritance; diamonds for whole-part relationships.</li><li>Sequence: lifelines, time from top to bottom, labelled messages and a clearly identified scenario.</li><li>Keep names consistent across all diagrams and state assumptions if the question leaves details open.</li></ul>
+</section>
+
+      <section class="note-section" id="design-patterns"><div class="kicker">5. Design patterns and Observer</div>
+<h2 class="section-title">Design patterns</h2>
+<p>A design pattern is a proven, reusable solution template for a recurring design problem in a particular context. It is not a ready-made program; it describes the roles, collaborations and consequences that a designer adapts to the problem.</p>
+<h3 class="subsection-title">Essential elements of a design pattern</h3>
+<ol><li><strong>Pattern name:</strong> a short identifier used in communication.</li><li><strong>Problem:</strong> context, forces and conditions that make the problem occur.</li><li><strong>Solution:</strong> the general arrangement of elements, responsibilities and collaborations.</li><li><strong>Consequences:</strong> benefits, costs and trade-offs of applying it.</li></ol>
+<p>Pattern descriptions may additionally include intent, motivation, structure/class diagram, participants, collaborations, implementation notes, known uses and related patterns.</p>
+<h3 class="subsection-title">Pattern categories</h3>
+<div class="table-wrap"><table><tr><th>Category</th><th>Purpose</th><th>Examples</th></tr><tr><td>Creational</td><td>Object creation and lifecycle.</td><td>Factory Method, Abstract Factory, Builder, Singleton.</td></tr><tr><td>Structural</td><td>Composition of classes/objects.</td><td>Adapter, Facade, Decorator, Composite.</td></tr><tr><td>Behavioural</td><td>Communication and responsibility assignment.</td><td>Observer, Strategy, Command, State, Iterator.</td></tr></table></div>
+<h3 class="subsection-title">Observer pattern — UML and operation</h3>
+<div class="visual-figure"><div class="visual-frame"><svg aria-label="Observer pattern UML" preserveAspectRatio="xMidYMid meet" role="img" style="overflow:visible" viewBox="0 0 850 300"><defs><marker id="observerArrow" markerHeight="10" markerUnits="strokeWidth" markerWidth="10" orient="auto" refx="8" refy="5"><path d="M0 0 L10 5 L0 10 Z" fill="#986b60"></path></marker></defs><g class="vedge"><path d="M255 140 H315" marker-end="url(#observerArrow)"></path><path d="M535 130 L610 72" marker-end="url(#observerArrow)"></path><path d="M535 180 L610 228" marker-end="url(#observerArrow)"></path></g>
+<g fill="#702d3c" stroke="#4b2028" stroke-width="1.4"><rect height="130" rx="8" width="220" x="35" y="90"></rect><rect height="130" rx="8" width="220" x="315" y="90"></rect><rect height="105" rx="8" width="205" x="610" y="20"></rect><rect height="105" rx="8" width="205" x="610" y="175"></rect></g>
+<g class="vtext"><text x="145" y="112">Subject</text><text x="425" y="112">Observer</text><text x="712" y="43">ConcreteObserver A</text><text x="712" y="198">ConcreteObserver B</text></g>
+<g class="vtext" font-size="13"><text x="145" y="145">attach()</text><text x="145" y="168">detach()</text><text x="145" y="191">notify()</text><text x="425" y="145">update()</text><text x="712" y="75">update()</text><text x="712" y="230">update()</text></g>
+<text class="vlabel" x="565" y="40">notifies</text><text class="vlabel" x="565" y="260">notifies</text>
+</svg></div><figcaption>Subject maintains a list of observers. When its state changes, it calls update/notification on registered observers.</figcaption></div>
+<ol><li>Concrete observers register using attach/subscribe.</li><li>Subject changes internal state.</li><li>Subject invokes notify().</li><li>Each observer receives update() and refreshes its view or dependent action.</li><li>An observer can detach when it no longer needs updates.</li></ol>
+<p><strong>Example:</strong> a weather station is the Subject. A phone display, web dashboard and wall display are Observers. When temperature changes, all subscribed displays update without the station needing to know each display's concrete implementation.</p>
+<div class="answer"><strong>Advantages:</strong> loose coupling, dynamic subscription, broadcast updates. <strong>Limitations:</strong> update order may be unpredictable; many observers can create performance overhead; careless subscriptions can cause memory leaks or update loops.</div>
+<div class="topic-pyq-group"><h3 class="subsection-title">Previous-year questions with detailed answers</h3><div class="pyq"><div class="meta">2023 · Unit III · Q6(a) · 5 marks</div><h4>Explain the essential elements of design patterns.</h4>
+<p>Write the four GoF-style elements: <strong>Name, Problem, Solution and Consequences.</strong> Explain each and give a short example. For Observer: name identifies the pattern; problem is notifying many dependants when one object changes; solution is a Subject with attach/detach/notify and Observer.update; consequences include loose coupling but possible notification overhead.</p></div><div class="pyq"><div class="meta">January 2026 · Unit III · Q6(b) · 7 marks</div><h4>Explain the importance of design patterns and, with a diagram, the UML model of Observer.</h4><p>Design patterns record proven solutions to recurring design problems. They provide a shared vocabulary, reduce repeated design effort, improve communication and help designers evaluate trade-offs. A pattern is a template, not a ready-made program.</p>
+<p><strong>Observer</strong> is a behavioural pattern defining a one-to-many dependency: when a Subject changes state, registered Observers are notified and updated.</p>
+<div class="table-wrap"><table><tr><th>Participant</th><th>Responsibility</th></tr><tr><td>Subject</td><td>Maintains observers; attach(), detach(), notify().</td></tr><tr><td>ConcreteSubject</td><td>Stores state and calls notify() when it changes.</td></tr><tr><td>Observer</td><td>Declares update() interface.</td></tr><tr><td>ConcreteObserver</td><td>Implements update() to refresh its display/action.</td></tr></table></div>
+<p>Example: a WeatherStation notifies a phone display, dashboard and wall display when temperature changes. The subject does not need concrete knowledge of each display.</p>
+<p><strong>Advantages:</strong> loose coupling and dynamic subscription. <strong>Limitations:</strong> notification order may be unpredictable; many observers add overhead; careless subscriptions may leak memory or cause loops.</p></div></div></section>
+
+      <section class="note-section" id="application-arch"><div class="kicker">6. Application architecture patterns</div>
+<h2 class="section-title">Application architecture families</h2>
+<p>Application architectures describe common ways to organise applications that share a domain or processing style. A system may combine several of these structures.</p>
+<div class="table-wrap"><table><tr><th>Family</th><th>Typical decomposition</th><th>Example / concern</th></tr>
+<tr><td>Data-processing / batch</td><td>Input → validate → transform → output/report.</td><td>Payroll or statement generation; throughput and recovery matter.</td></tr>
+<tr><td>Transaction-processing</td><td>Request handler → business transaction → database commit/response.</td><td>Banking, reservations, order processing; atomicity and concurrency matter.</td></tr>
+<tr><td>Event-processing</td><td>Event producer → broker/queue → subscribers/handlers.</td><td>Sensor monitoring, alerts and activity feeds; ordering/retry/idempotency matter.</td></tr>
+<tr><td>Language-processing</td><td>Parser → syntax tree → semantic analysis → interpreter/compiler.</td><td>Compiler or query processor; correctness of translation matters.</td></tr>
+<tr><td>Information-system</td><td>Presentation → application/business services → data management.</td><td>Library, student, HR or inventory system.</td></tr></table></div>
+<div class="callout good"><strong>ATM example:</strong> a transaction-processing architecture fits an ATM because each withdrawal/deposit is a request with validation, business rules, account updates and a response. The user interface is often layered or MVC; the bank host is a remote server.</div>
+<div class="topic-pyq-group"><h3 class="subsection-title">Previous-year questions with detailed answers</h3><div class="pyq"><div class="meta">2024 · Unit III · Q6(b); 2025(O) · Q6(a); January 2026 · Q6(a)</div><h4>ATM software architecture: input, process and output components.</h4>
+<p><strong>Input:</strong> card reader, keypad/touchscreen, cash deposit slot and user selections. <strong>Process:</strong> session manager, authentication/PIN validation, transaction controller, account service, bank host communication, transaction logging and error handling. <strong>Output:</strong> display prompts/receipts, cash dispenser, card return and confirmation messages.</p>
+<div class="visual-figure"><div class="visual-frame"><svg aria-label="ATM input process output architecture" role="img" viewBox="0 0 850 230">
+<defs><marker id="atmArrow" markerHeight="10" markerWidth="10" orient="auto" refx="8" refy="5"><path d="M0 0 L10 5 L0 10 Z" fill="#986b60"></path></marker></defs>
+<g fill="#702d3c" stroke="#4b2028" stroke-width="1.3">
+<rect height="125" rx="10" width="210" x="20" y="50"></rect><rect height="125" rx="10" width="210" x="320" y="50"></rect><rect height="125" rx="10" width="210" x="620" y="50"></rect>
+</g>
+<g class="vtext">
+<text x="125" y="78">INPUT</text><text x="125" y="108">Card / PIN</text><text x="125" y="132">Menu / amount</text>
+<text x="425" y="78">PROCESS</text><text x="425" y="108">Authenticate</text><text x="425" y="132">Authorise / transact</text>
+<text x="725" y="78">OUTPUT</text><text x="725" y="108">Cash / receipt</text><text x="725" y="132">Message / card</text>
+</g>
+<g class="vedge" fill="none" marker-end="url(#atmArrow)"><path d="M230 110 H310" marker-end="url(#atmArrow)"></path><path d="M530 110 H610" marker-end="url(#atmArrow)"></path></g>
+<g fill="#fbf7f1" stroke="#dfcbbd"><rect height="22" rx="7" width="54" x="244" y="78"></rect><rect height="22" rx="7" width="50" x="546" y="78"></rect></g>
+<g class="vlabel" text-anchor="middle"><text x="271" y="89">Input</text><text x="571" y="89">Result</text></g>
+</svg></div><figcaption>ATM input-process-output architecture. Process communicates with the bank host and hardware controllers; output is released only after authorisation.</figcaption></div>
+<p><strong>Withdrawal flow:</strong> read card → obtain PIN → authenticate → choose withdrawal and amount → verify balance/limits → reserve/debit funds using a transaction → command dispenser → record result → print receipt → eject card. If dispensing fails after debit, compensation/reversal is needed.</p></div></div></section>
+
+      <section class="note-section" id="implementation"><div class="kicker">7. Implementation issues and open-source development</div>
+<h2 class="section-title">Design and implementation issues</h2>
+<p>Implementation converts detailed design into executable software. Important issues include:</p>
+<ul><li><strong>Reuse:</strong> decide whether to build, buy, configure or integrate existing components. Reuse saves time but creates dependency, licensing and compatibility considerations.</li><li><strong>Configuration management:</strong> control versions of source, libraries, configuration, database scripts and build artefacts.</li><li><strong>Host-target development:</strong> development and target environments may differ (for example, coding on a PC but deploying to an embedded device/server).</li><li><strong>Integration:</strong> define stable interfaces, API contracts and test stubs; integrate continuously rather than postponing all integration.</li><li><strong>Security and reliability:</strong> validate inputs, protect secrets, handle exceptions and log safely.</li><li><strong>Build and deployment:</strong> use repeatable automated builds and environment-specific configuration.</li></ul>
+<h3 class="subsection-title">Open-source software development</h3>
+<p>Open-source development makes source code available under a licence that grants specified rights to use, study, modify and redistribute the software. Development is often collaborative and distributed through repositories, issue trackers, mailing lists, code review and release processes.</p>
+<h3 class="subsection-title">General licensing models</h3>
+<div class="table-wrap"><table><tr><th>Licence family</th><th>Core permission/condition</th><th>Examples</th></tr>
+<tr><td>Permissive</td><td>Allows reuse in open or closed products, subject to notices/conditions.</td><td>MIT, BSD, Apache 2.0.</td></tr>
+<tr><td>Strong copyleft</td><td>Redistributed derivative works under the licence generally must provide corresponding source under the same licence.</td><td>GNU GPL.</td></tr>
+<tr><td>Weak copyleft</td><td>Copyleft applies more narrowly, often to the covered library/component while allowing linking with differently licensed modules under conditions.</td><td>GNU LGPL, MPL-style licences.</td></tr>
+<tr><td>Proprietary / closed source</td><td>Rights are restricted by vendor licence; source may not be available.</td><td>Commercial closed-source products.</td></tr></table></div>
+<h3 class="subsection-title">Typical open-source development workflow</h3>
+<ol><li>Project maintainers publish a roadmap and contribution rules.</li><li>Contributors fork/clone the repository and create a branch.</li><li>They implement a change with tests and documentation.</li><li>A pull request is reviewed, discussed and revised.</li><li>Automated tests and maintainers' approval gate merging.</li><li>Maintainers package and publish a release with notes.</li></ol>
+<p><strong>Benefits:</strong> broad review, transparency, reuse, community contributions and faster defect discovery. <strong>Challenges:</strong> sustainability, uneven participation, governance, security vulnerabilities, compatibility and licence compliance.</p>
+<div class="topic-pyq-group"><h3 class="subsection-title">Previous-year questions with detailed answers</h3><div class="pyq"><div class="meta">January 2026 · Unit III · Q6(c) · 5 marks; 2023 · Q6(c) · 7 marks</div><h4>Discuss open-source development and give an example; explain general open-source licensing models.</h4>
+<p>Open-source development is collaborative development around source code that can be inspected and modified under the terms of its licence. The process often includes public issue tracking, contribution guidelines, forks, pull requests, review, automated tests and maintainer-approved releases.</p>
+<p><strong>Example:</strong> an operating-system or database project accepts community patches through a public repository, runs automated tests and publishes versioned releases.</p>
+<p>Licensing: permissive licences (MIT/BSD/Apache) allow broad redistribution with notices and licence conditions; strong copyleft (GPL) requires covered derivative distributions to remain under compatible copyleft terms; weak copyleft (LGPL/MPL) applies source-sharing obligations more narrowly. Licence obligations must be checked before combining or redistributing code.</p></div></div></section>
+
+      <!-- Unit Navigation Footer -->
+      <footer class="unit-nav-footer">
+        <a href="../unit2/unit-2-notes.html" class="nav-arrow-btn">
+          <span class="nav-arrow-sub">&larr; Previous</span>
+          <span class="nav-arrow-title">Unit 2 Notes</span>
+        </a>
+        <a href="../../../index.html#subject/se" class="nav-arrow-btn nav-back-center" style="text-align: center;">
+          <span class="nav-arrow-sub">Course Portal</span>
+          <span class="nav-arrow-title">IS52 Overview</span>
+        </a>
+        <a href="../unit4/unit-4-notes.html" class="nav-arrow-btn" style="text-align: right;">
+          <span class="nav-arrow-sub">Next &rarr;</span>
+          <span class="nav-arrow-title">Unit 4 Notes</span>
+        </a>
+      </footer>
+
+      <!-- Prescribed Syllabus Disclaimer -->
+      <p class="reference-disclaimer">
+        24IS52 · Software Engineering · Unit III · Complete illustrated study edition with 2023–2026 solved PYQs. Verify conventions against Ian Sommerville and your faculty notes before the exam.
+      </p>
+    </main>
+  </div>
+
+  <!-- Shared Scripts: KaTeX Auto-Render & Notes Client Engine -->
+  <script src="../../../assets/katex/katex.min.js"></script>
+  <script src="../../../assets/katex/contrib/auto-render.min.js"></script>
+  <script src="../../../js/notes.js"></script>
+</body>
+</html>

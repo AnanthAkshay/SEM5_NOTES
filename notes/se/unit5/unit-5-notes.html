@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unit 5: Project Management & Quality Management | SE Notes | SEM 5 ISE</title>
+  <meta name="description" content="Complete illustrated study notes for Software Engineering (24IS52) Unit 5: project planning & scheduling, Gantt/PERT charts, software estimation & COCOMO II, pricing, risk management, software quality & ISO 9001 reviews, software metrics, people management & CMMI.">
+
+  <!-- Prevent Theme Flash -->
+  <script>
+    (function() {
+      var saved = localStorage.getItem('sem5_theme_v1');
+      var theme = saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+
+  <!-- Google Fonts Preconnect & Styles -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Self-Hosted KaTeX Math Styles -->
+  <link rel="stylesheet" href="../../../assets/katex/katex.min.css">
+
+  <!-- Single Shared Notes Stylesheet -->
+  <link rel="stylesheet" href="../../../css/notes.css">
+</head>
+<body>
+  <!-- Accessibility Skip Link -->
+  <a href="#main-content" class="skip-link">Skip to main notes</a>
+
+  <!-- Top Reading Progress Bar -->
+  <div id="reading-progress-bar" role="progressbar" aria-label="Reading progress" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+
+  <!-- Sticky Topbar Navigation -->
+  <header class="notes-topbar">
+    <div class="notes-topbar-inner">
+      <div class="topbar-left">
+        <a href="../../../index.html#subject/se" class="back-btn" title="Return to Software Engineering Page">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+          <span>IS52 Overview</span>
+        </a>
+        <nav class="breadcrumb-trail" aria-label="Breadcrumbs">
+          <span class="breadcrumb-sep">/</span>
+          <a href="../../../index.html">Semester V</a>
+          <span class="breadcrumb-sep">/</span>
+          <a href="../../../index.html#subject/se">Software Engineering</a>
+          <span class="breadcrumb-sep">/</span>
+          <span class="breadcrumb-current">Unit 5</span>
+        </nav>
+      </div>
+
+      <div class="topbar-right">
+        <button id="mark-done-btn" class="pill-action-btn" data-file-id="se-u5-notes" title="Mark this unit as studied">
+          <svg class="check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span>MARK AS DONE</span>
+        </button>
+
+        <button id="print-btn" class="pill-action-btn" title="Print notes or save as PDF">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+          <span class="btn-label-desktop">PRINT</span>
+        </button>
+
+        <button id="theme-toggle-btn" class="pill-action-btn icon-only" aria-label="Switch Theme" title="Toggle Dark/Light Mode">
+          <span id="theme-icon"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile 'On this page' Trigger Pill (under 1024px only) -->
+  <div class="mobile-toc-bar">
+    <button id="mobile-toc-btn" class="mobile-toc-pill" aria-expanded="false" aria-controls="notes-sidebar">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      <span>On this page</span>
+      <span class="toc-badge">Unit 5</span>
+    </button>
+  </div>
+
+  <!-- Page Layout Container (max-width 1200px, 2 columns on desktop) -->
+  <div class="notes-container">
+    <!-- Desktop Sticky Sidebar / Mobile Sheet Modal -->
+    <aside class="notes-sidebar" id="notes-sidebar" aria-label="Table of Contents">
+      <div class="sidebar-header">
+        <span class="sidebar-label">Unit 5 contents</span>
+        <button id="close-toc-btn" class="close-toc-btn" aria-label="Close Table of Contents">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <nav class="toc-nav" id="toc-nav">
+        <ol class="toc-list">
+          <li class="toc-item"><a href="#study-guide" class="toc-link">How to use this guide</a></li>
+          <li class="toc-item"><a href="#pm-foundations" class="toc-link">1. Software project management and management activities</a></li>
+          <li class="toc-item"><a href="#planning" class="toc-link">2. Project planning and iterative plan review</a></li>
+          <li class="toc-item"><a href="#scheduling" class="toc-link">3. Project scheduling process and solved example</a></li>
+          <li class="toc-item"><a href="#estimation" class="toc-link">4. Software estimation techniques</a></li>
+          <li class="toc-item"><a href="#pricing" class="toc-link">Software pricing</a></li>
+          <li class="toc-item"><a href="#risk" class="toc-link">5. Project risk management and solved PYQs</a></li>
+          <li class="toc-item"><a href="#quality" class="toc-link">6. Quality management, attributes, standards and reviews</a></li>
+          <li class="toc-item"><a href="#metrics" class="toc-link">7. Software measurement and metrics</a></li>
+          <li class="toc-item"><a href="#people" class="toc-link">8a. People management</a></li>
+          <li class="toc-item"><a href="#cmmi" class="toc-link">8b. CMMI process improvement framework</a></li>
+          <li class="toc-item"><a href="#lab" class="toc-link">10. Lab exercises</a></li>
+        </ol>
+      </nav>
+    </aside>
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- Main Content Column (max-width 760px, 72ch line length) -->
+    <main class="notes-main" id="main-content">
+      <!-- Unit Header Hero Card -->
+      <header class="notes-header-card" id="hero">
+        <div class="header-mono-label">24IS52 · UNIT 5 · ~55 min read</div>
+        <h1 class="notes-headline">Project Management and Quality Management</h1>
+        <p class="notes-subheadline">Project planning &amp; critical-path scheduling · COCOMO II &amp; algorithmic cost estimation · risk management · software quality, ISO standards &amp; inspections · metrics · People &amp; CMMI.</p>
+
+        <div class="syllabus-card">
+          <div class="syllabus-header-row">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+            <span>OFFICIAL SYLLABUS TOPICS COVERED</span>
+          </div>
+          <ul class="syllabus-list">
+            <li><strong>Project Planning & Scheduling:</strong> Management activities, proposal/startup/periodic plan lifecycle, bar charts, activity networks, critical path worked numericals & agile sprint planning.</li>
+            <li><strong>Software Estimation & Pricing:</strong> Productivity factors, COCOMO II early design & post-architecture estimation worked formulas, and market vs cost-plus pricing strategies.</li>
+            <li><strong>Risk & Quality Management:</strong> Risk identification/analysis/planning/monitoring, quality attributes, ISO 9001 & inspection reviews, static metrics, coupling/cohesion.</li>
+            <li><strong>People Management & CMMI:</strong> Maslow motivation factors, teamwork & communication, P-CMM, and CMMI Initial-to-Optimizing maturity levels.</li>
+          </ul>
+        </div>
+        <div class="source-links-card">
+          <span class="source-label">Course Hub:</span>
+          <a href="../../../index.html#subject/se" class="source-link">24IS52 Syllabus &amp; Overview</a>
+        </div>
+      </header>
+
+      <!-- Unit Content Sections -->
+      <section class="note-section" id="study-guide"><div class="kicker">Autumn / Winter academic edition</div>
+<h2 class="section-title">How to use this guide</h2>
+<p>For a 5-mark answer, write a precise definition, 4–5 key points and a small example/diagram. For an 8–10 mark answer, add structure, process steps, a labelled diagram/table, advantages and limitations, and a short conclusion. For design questions, state actors, responsibilities, relationships and assumptions clearly.</p>
+<div class="callout warn"><strong>Source and scope note:</strong> Source basis: supplied syllabus screenshot (Unit V) and uploaded SEE PYQs 2023, February 2024, February/March 2025 (IS51), February/March 2025 (IS53/OOO) and January 2026. PYQs are grouped by CO5. Estimation and example calculations are illustrative where the papers ask for descriptive answers.</div>
+<div><span class="tag">Syllabus mapped</span><span class="tag">Detailed PYQs</span><span class="tag">UML diagrams</span><span class="tag">Solved examples</span><span class="tag">Revision checklists</span></div>
+</section>
+
+      <section class="note-section" id="pm-foundations"><div class="kicker">1. Software project management and management activities</div>
+<h2 class="section-title">Software project management</h2>
+<p>Software project management is the planning, coordination, monitoring and control of people, work, budget, schedule, risks and quality needed to deliver a software product. Software is intangible and knowledge-intensive; requirements change, progress is hard to measure from physical output, and people/communication are central to success.</p>
+<h3 class="subsection-title">Main management activities</h3>
+<div class="table-wrap"><table><tr><th>Activity</th><th>Purpose</th><th>Output</th></tr><tr><td>Proposal / feasibility</td><td>Assess business value, technical feasibility and resource need.</td><td>Proposal and feasibility decision.</td></tr><tr><td>Planning</td><td>Estimate work, resources, schedule, cost, risk and quality approach.</td><td>Project plan / baseline.</td></tr><tr><td>Scheduling</td><td>Break work into activities, dependencies and milestones.</td><td>Gantt chart / network schedule.</td></tr><tr><td>Risk management</td><td>Identify, analyse and control uncertainties.</td><td>Risk register and response actions.</td></tr><tr><td>Monitoring and review</td><td>Compare actual progress with plan and take corrective action.</td><td>Status reports, revised estimates and decisions.</td></tr><tr><td>People management</td><td>Recruit, motivate, communicate and resolve conflict.</td><td>Team capability and collaboration.</td></tr><tr><td>Quality management</td><td>Define standards, reviews, testing and measures.</td><td>Quality plan and quality evidence.</td></tr></table></div>
+<h3 class="subsection-title">Project success constraints</h3>
+<p>Scope, time, cost, quality, people, risk and stakeholder satisfaction interact. Increasing scope without changing time/resources increases delivery risk. A manager continuously negotiates trade-offs rather than optimising one dimension in isolation.</p>
+<div class="topic-pyq-group"><h3 class="subsection-title">Previous-year questions with detailed answers</h3><div class="pyq"><div class="meta">2025 · Unit V · Q9(a) · 10 marks</div><h4>Goals of project management and how software engineering differs from other engineering.</h4>
+<p>Goals: deliver agreed functionality and quality; meet schedule and budget; manage risk; use resources effectively; satisfy users/customer; coordinate teams and suppliers; ensure maintainability/support. Software differs because it is intangible, does not wear out physically, is highly changeable, is often bespoke, and progress is less visible than physical construction. However, software can degrade in practice through changes, dependencies and environment drift.</p></div></div>
+<h3 class="subsection-title">Project management goals and software engineering versus other engineering</h3>
+<p>Goals are to deliver agreed functionality and quality, meet realistic schedule and budget, manage risk, use resources effectively, coordinate teams and suppliers, satisfy stakeholders and support the product after release.</p>
+<div class="table-wrap"><table><tr><th>Software engineering</th><th>Traditional physical engineering</th></tr><tr><td>Product is intangible; progress is less visible.</td><td>Physical artefacts and construction stages are often visible.</td></tr><tr><td>Software can be copied at low marginal cost, but changes can introduce regression.</td><td>Each physical unit has material and manufacturing cost.</td></tr><tr><td>Requirements and technology may evolve rapidly.</td><td>Physical constraints and interfaces are often more fixed after manufacture.</td></tr><tr><td>Software does not wear out physically, but can become obsolete or degraded by changes and environment drift.</td><td>Physical systems can wear out through fatigue and environmental effects.</td></tr></table></div>
+</section>
+
+      <section class="note-section" id="planning"><div class="kicker">2. Project planning and iterative plan review</div>
+<h2 class="section-title">Project planning</h2>
+<p>A project plan documents the work to be done, resources, responsibilities, schedule, costs, risks, quality activities, communication and monitoring arrangements. It is a working model, not an immutable promise.</p>
+<h3 class="subsection-title">Typical plan contents</h3>
+<ol><li>Project scope, objectives, deliverables and exclusions.</li><li>Work breakdown structure (WBS) and work packages.</li><li>Effort, duration, cost and resource estimates.</li><li>Milestones, task dependencies and schedule.</li><li>Team roles, communication and stakeholder responsibilities.</li><li>Risk register and contingency plans.</li><li>Quality plan: standards, reviews, testing, acceptance criteria.</li><li>Configuration, change and release management.</li><li>Monitoring, reporting and change-control procedures.</li></ol>
+<h3 class="subsection-title">Why planning is iterative</h3>
+<ul><li>Requirements are clarified and may change.</li><li>Early estimates have uncertainty; actual velocity/productivity becomes visible later.</li><li>Technical discoveries reveal dependencies and integration risks.</li><li>Team availability, supplier delivery and customer decisions change.</li><li>Risk responses can alter the work sequence and cost.</li></ul>
+<p>Review the plan at milestones/iterations, compare actual effort and progress with baseline, update remaining estimates, assess risks and agree changes with stakeholders. Keep a version history and record why a baseline changes.</p>
+<h3 class="subsection-title">Plan-driven versus agile planning</h3>
+<div class="table-wrap"><table><tr><th>Plan-driven</th><th>Agile</th></tr><tr><td>Detailed upfront plan and formal baselines.</td><td>Rolling-wave planning and short iteration plans.</td></tr><tr><td>Scope and change controlled through formal process.</td><td>Prioritised backlog; scope can be adjusted each iteration.</td></tr><tr><td>Useful for stable requirements, contracts, safety/regulatory settings.</td><td>Useful for uncertain requirements and frequent feedback.</td></tr><tr><td>Progress measured against milestones and deliverables.</td><td>Progress measured through working increments, backlog and team velocity.</td></tr><tr><td>Risk: plan may become obsolete if assumptions change.</td><td>Risk: less long-term predictability if dependencies and scope are unmanaged.</td></tr></table></div>
+<div class="callout good"><strong>Hybrid example:</strong> plan-driven governance can set budget, release dates and regulatory gates; agile teams can deliver features in two-week iterations within that framework.</div>
+<div class="topic-pyq-group"><h3 class="subsection-title">Previous-year questions with detailed answers</h3><div class="pyq"><div class="meta">2024 · Unit V · Q10(a) · 10 marks</div><h4>Why is project planning iterative, and why must a project plan be continually reviewed?</h4><p>Planning is iterative because the initial information is incomplete and project conditions change. Requirements become clearer; technical investigation reveals complexity; supplier/approval dates change; staff availability changes; actual productivity differs from estimates; and risks may materialise.</p>
+<p>A plan should be reviewed at regular milestones and iteration boundaries:</p>
+<ol><li>Compare actual completed work, effort and expenditure with the baseline.</li><li>Re-estimate the remaining work using evidence from completed tasks.</li><li>Review requirement changes, dependencies, assumptions and risks.</li><li>Check resource availability and quality/test results.</li><li>Agree corrective actions: re-sequence, add resources, reduce/defer scope or revise dates/budget.</li><li>Record the decision, owner, rationale and updated baseline/version.</li></ol>
+<p><strong>Example:</strong> if integration reveals a third-party API is more complex than expected, update the remaining effort, add a mock/fallback task, revise the risk register and negotiate the milestone before the delay becomes critical.</p>
+<div class="answer"><strong>Conclusion:</strong> a project plan is a controlled, evolving forecast—not a document prepared once and ignored.</div></div><div class="pyq"><div class="meta">2023 · Unit V · Q9(c) · 5 marks; 2025 · Unit V · Q9(b) · 10 marks; January 2026 · Unit V · Q9(b) · 6 marks</div><h4>Explain plan-driven development, its advantages and limitations, and compare it with agile planning.</h4><div class="table-wrap"><table><tr><th>Plan-driven</th><th>Agile planning</th></tr><tr><td>Scope, architecture, schedule and deliverables are planned in detail early.</td><td>Plans are refined continuously; work is prioritised in a backlog and iterations.</td></tr><tr><td>Formal change control and baselines.</td><td>Frequent reprioritisation based on feedback.</td></tr><tr><td>Progress tracked against milestones and documents.</td><td>Progress tracked through working increments and team goals.</td></tr><tr><td>Useful for stable requirements, regulated contracts and fixed procurement.</td><td>Useful when requirements are uncertain and user feedback is frequent.</td></tr><tr><td>Risk: the plan can become obsolete when assumptions change.</td><td>Risk: long-term cost/date predictability can be harder without disciplined roadmap and dependency management.</td></tr></table></div>
+<p><strong>Advantages of plan-driven:</strong> predictability, explicit roles, documentation, auditability and coordination of large dependencies. <strong>Limitations:</strong> slow response to change, high upfront planning cost and risk of building against outdated assumptions.</p>
+<p><strong>Hybrid example:</strong> a government banking project may use a fixed governance plan, security gates and release milestones while individual teams build approved features in two-week agile iterations.</p></div></div></section>
+
+      <section class="note-section" id="scheduling"><div class="kicker">3. Project scheduling process and solved example</div>
+<h2 class="section-title">Project scheduling</h2>
+<p>Scheduling identifies tasks, estimates their duration/resources, orders dependencies, allocates people and establishes milestones. A schedule is refined as estimates and actual progress become available.</p>
+<div class="visual-figure"><div class="visual-frame"><svg aria-label="Project scheduling steps" preserveAspectRatio="xMidYMid meet" role="img" style="overflow:visible" viewBox="0 0 880 230"><defs><marker id="scheduleArrow" markerHeight="10" markerUnits="strokeWidth" markerWidth="10" orient="auto" refx="8" refy="5"><path d="M0 0 L10 5 L0 10 Z" fill="#986b60"></path></marker></defs><g class="vedge"><path d="M160 107 H180" marker-end="url(#scheduleArrow)"></path><path d="M335 107 H355" marker-end="url(#scheduleArrow)"></path><path d="M510 107 H530" marker-end="url(#scheduleArrow)"></path><path d="M685 107 H705" marker-end="url(#scheduleArrow)"></path></g>
+<g fill="#702d3c" stroke="#4b2028" stroke-width="1.2"><rect height="85" rx="9" width="150" x="10" y="65"></rect><rect height="85" rx="9" width="150" x="185" y="65"></rect><rect height="85" rx="9" width="150" x="360" y="65"></rect><rect height="85" rx="9" width="150" x="535" y="65"></rect><rect height="85" rx="9" width="160" x="710" y="65"></rect></g>
+<g class="vtext" font-size="14"><text x="85" y="92">Identify</text><text x="85" y="113">activities</text><text x="260" y="92">Estimate effort</text><text x="260" y="113">and duration</text><text x="435" y="92">Define</text><text x="435" y="113">dependencies</text><text x="610" y="92">Allocate</text><text x="610" y="113">resources</text><text x="790" y="92">Monitor</text><text x="790" y="113">and revise</text></g>
+<text class="vnote" x="440" y="190">Use milestones, Gantt charts and dependency networks to communicate and control the schedule.</text></svg></div><figcaption>Scheduling workflow from task breakdown through estimates, dependencies, resource allocation and monitoring.</figcaption></div>
+<h3 class="subsection-title">WBS and dependency types</h3>
+<p>A Work Breakdown Structure decomposes a deliverable into manageable work packages. Dependencies may be finish-to-start (B starts after A finishes), start-to-start, finish-to-finish or start-to-finish. The most common is finish-to-start.</p>
+<h3 class="subsection-title">Gantt chart</h3>
+<p>A Gantt chart displays tasks against calendar time. Bars show start and finish; milestones are zero-duration checkpoints. It is easy to communicate but may hide complex dependency logic.</p>
+<h3 class="subsection-title">Critical Path Method (CPM) worked example</h3>
+<div class="table-wrap"><table><tr><th>Activity</th><th>Duration (days)</th><th>Predecessor</th></tr><tr><td>A: Requirements</td><td>3</td><td>—</td></tr><tr><td>B: UI design</td><td>2</td><td>A</td></tr><tr><td>C: Database design</td><td>4</td><td>A</td></tr><tr><td>D: Implementation</td><td>5</td><td>B and C</td></tr><tr><td>E: Testing</td><td>3</td><td>D</td></tr></table></div>
+<p>Path A-B-D-E = 3+2+5+3 = 13 days. Path A-C-D-E = 3+4+5+3 = 15 days. Therefore A-C-D-E is the critical path and the minimum planned project duration is 15 days, assuming resources are available and durations are fixed.</p>
+<div class="answer"><strong>Critical path:</strong> A → C → D → E. Activities on this path have zero total float in this simplified network. Delay in any critical activity delays the project unless the schedule is changed.</div>
+<h3 class="subsection-title">Scheduling risks</h3>
+<p>Resource conflicts, unrealistic estimates, dependencies on suppliers, staff absence, integration uncertainty and late requirements can invalidate a schedule. Resource levelling and re-estimation may extend dates; crashing/fast-tracking may shorten dates but usually increases cost or risk.</p>
+<div class="topic-pyq-group"><h3 class="subsection-title">Previous-year questions with detailed answers</h3><div class="pyq"><div class="meta">2023 · Unit V · Q9(b) · 9 marks; 2024 · Q9(a) · 10 marks</div><h4>Draw and describe the project scheduling process.</h4>
+<p>Explain activity identification, task decomposition, duration/effort estimation, dependency identification, resource allocation, schedule construction, milestone selection, monitoring and revision. Draw the workflow in Section 3. Include Gantt charts and activity networks. Explain that critical-path activities have zero float and control minimum completion time.</p></div></div>
+<div class="callout good"><strong>How to present the scheduling PYQ:</strong> draw the activity sequence, list duration and predecessor for each activity, calculate all path durations, identify the longest path as critical, and explain that delaying a critical activity delays project completion unless corrective action is taken.</div>
+</section>
+
+      <section class="note-section" id="estimation"><div class="kicker">4. Software estimation techniques</div>
+<h2 class="section-title">Software estimation</h2>
+<p>Effort is the amount of work (often person-months); duration is elapsed calendar time; cost includes labour and non-labour expenses. They are related but not interchangeable: adding people does not reduce duration linearly because of communication and coordination overhead.</p>
+<div class="table-wrap"><table><tr><th>Technique</th><th>How it works</th><th>Strength / limitation</th></tr>
+<tr><td>Expert judgement</td><td>Experienced engineers/managers estimate from knowledge of similar work.</td><td>Fast; may be biased or inconsistent.</td></tr>
+<tr><td>Estimation by analogy</td><td>Compare with completed projects and adjust for differences.</td><td>Grounded in history; depends on comparable data.</td></tr>
+<tr><td>Top-down</td><td>Estimate whole project then allocate effort to components.</td><td>Useful early; can miss component-specific work.</td></tr>
+<tr><td>Bottom-up</td><td>Estimate work packages then sum them.</td><td>Detailed; needs a sufficiently decomposed design.</td></tr>
+<tr><td>Algorithmic / parametric</td><td>Use model such as COCOMO with size and cost drivers.</td><td>Consistent; accuracy depends on calibration and inputs.</td></tr>
+<tr><td>Function points</td><td>Estimate size from user-visible inputs, outputs, inquiries, files and interfaces.</td><td>Language-independent; counting needs expertise.</td></tr>
+<tr><td>Use-case points / story points</td><td>Estimate relative complexity/effort from use cases or backlog items.</td><td>Useful for iterative teams; needs local calibration.</td></tr></table></div>
+<h3 class="subsection-title">COCOMO-style estimation idea</h3>
+<p>Basic COCOMO relates effort to estimated software size:</p>
+<div class="formula">Effort = <i>a</i> × (KLOC)<sup><i>b</i></sup> <span class="unit-note">person-months</span></div>
+<p>Schedule can be estimated with a second calibrated relationship. Constants depend on project mode/model. Never invent a,b values; state the model and calibration source if a numerical problem supplies them.</p>
+<h3 class="subsection-title">Estimation good practice</h3>
+<ul><li>Estimate size before effort, and document assumptions.</li><li>Use multiple techniques and compare their results.</li><li>Include integration, testing, documentation, deployment and maintenance preparation.</li><li>Record uncertainty ranges (optimistic, most likely, pessimistic).</li><li>Re-estimate from actual performance as work progresses.</li></ul>
+</section>
+
+      <section class="note-section" id="pricing"><div class="kicker">Software pricing</div><h2 class="section-title">Pricing principles and strategies</h2><p>Price is the amount charged to a customer; cost is the internal effort and expense required to deliver the software. They are related but not identical.</p><div class="topic-pyq-group"><h3 class="subsection-title">Previous-year questions with detailed answers</h3><div class="pyq"><div class="meta">2023 · Unit V · Q9(a) · 6 marks; 2025(O) · Unit V · Q10(b) · 10 marks; January 2026 · Unit V · Q10(b) · 6 marks</div><h4>Explain software pricing and factors affecting price. Select a pricing strategy for a custom ERP system for a small business.</h4>
+<p><strong>Software pricing</strong> is the amount charged to a customer for a software product or project. It is not necessarily equal to development cost: the quoted price also reflects market conditions, customer value, competition, risk and contractual obligations.</p>
+<h5>Factors affecting price</h5>
+<ul><li>Estimated development effort, staff cost and infrastructure.</li><li>Size, complexity, technical novelty and integration effort.</li><li>Requirement volatility and uncertainty.</li><li>Delivery deadline, penalties and contractual risk.</li><li>Customer budget and perceived business value.</li><li>Competitor offerings and market conditions.</li><li>Support, maintenance, training, warranty and future upgrades.</li><li>Intellectual property, licensing and reuse rights.</li></ul>
+<h5>Three pricing strategies</h5>
+<div class="table-wrap"><table><tr><th>Strategy</th><th>Basis</th><th>Advantage</th><th>Limitation</th></tr>
+<tr><td>Cost-based</td><td>Estimate cost and add a margin.</td><td>Protects against underpricing if costs are estimated well.</td><td>May ignore market willingness to pay and customer value.</td></tr>
+<tr><td>Market-based</td><td>Compare competitor prices and market rates.</td><td>Maintains market competitiveness.</td><td>Competitors may offer different scope, quality or support.</td></tr>
+<tr><td>Value-based</td><td>Price relative to benefits delivered to the customer.</td><td>Reflects business outcome and willingness to pay.</td><td>Requires credible value evidence and scope agreement.</td></tr></table></div>
+<h5>Worked recommendation: custom ERP for a small business</h5>
+<p>Value-based pricing is suitable where the ERP is expected to reduce manual work, inventory errors and billing delays. First quantify the expected benefit with the customer. Use a paid discovery phase to define processes and integrations, then price implementation by agreed milestones or modules. Cost estimates should still be used internally to protect margin; market prices provide a reasonableness check. Quote support, hosting and future change requests separately.</p>
+<div class="answer"><strong>Conclusion:</strong> choose value-based pricing when business benefits can be measured and agreed; use milestone payments and a controlled scope to manage uncertainty.</div>
+</div></div>
+<h3 class="subsection-title">Pricing versus estimation</h3>
+<p>Estimation predicts required effort, duration and resources. Pricing also reflects market conditions, customer value, contractual risk and business strategy. A quote below cost may be a deliberate market-entry decision; a high-value or high-risk project may justify a premium, but assumptions should be explicit.</p>
+</section>
+
+      <section class="note-section" id="risk"><div class="kicker">5. Project risk management and solved PYQs</div>
+<h2 class="section-title">Risk management</h2>
+<p>A risk is an uncertain event or condition that may affect project objectives. A risk differs from an issue: an issue has already occurred; a risk may occur in the future. Risk management proactively identifies, analyses, plans responses to and monitors risks.</p>
+<div class="visual-figure"><div class="visual-frame"><svg aria-label="Risk management workflow" preserveAspectRatio="xMidYMid meet" role="img" style="overflow:visible" viewBox="0 0 880 225"><defs><marker id="riskArrow" markerHeight="10" markerUnits="strokeWidth" markerWidth="10" orient="auto" refx="8" refy="5"><path d="M0 0 L10 5 L0 10 Z" fill="#986b60"></path></marker></defs><g class="vedge"><path d="M170 98 H185" marker-end="url(#riskArrow)"></path><path d="M350 98 H365" marker-end="url(#riskArrow)"></path><path d="M530 98 H545" marker-end="url(#riskArrow)"></path><path d="M700 98 H715" marker-end="url(#riskArrow)"></path></g><path class="vedge" d="M795 135 V180 H90 V140" marker-end="url(#riskArrow)"></path>
+<g fill="#702d3c" stroke="#4b2028" stroke-width="1.2"><rect height="75" rx="9" width="160" x="10" y="60"></rect><rect height="75" rx="9" width="160" x="190" y="60"></rect><rect height="75" rx="9" width="160" x="370" y="60"></rect><rect height="75" rx="9" width="150" x="550" y="60"></rect><rect height="75" rx="9" width="150" x="720" y="60"></rect></g>
+<g class="vtext" font-size="14"><text x="90" y="88">Identify</text><text x="90" y="108">risk</text><text x="270" y="88">Analyse</text><text x="270" y="108">probability / impact</text><text x="450" y="88">Plan response</text><text x="450" y="108">avoid / reduce</text><text x="625" y="88">Monitor</text><text x="625" y="108">triggers</text><text x="795" y="88">Control</text><text x="795" y="108">and review</text></g>
+<text class="vnote" x="440" y="208">Risk management is continuous: update the register as assumptions, delivery and exposure change.</text></svg></div><figcaption>Risk management loop: identify → analyse → plan responses → monitor → control/review.</figcaption></div>
+<h3 class="subsection-title">Risk categories and examples</h3>
+<div class="table-wrap"><table><tr><th>Category</th><th>Meaning</th><th>Example</th></tr><tr><td>Project risks</td><td>Affect schedule/resources.</td><td>Key developer leaves; vendor API is delayed.</td></tr><tr><td>Product / technical risks</td><td>Affect quality or performance.</td><td>Chosen database cannot meet throughput target.</td></tr><tr><td>Business risks</td><td>Affect business value or viability.</td><td>Customer funding ends; market need changes.</td></tr></table></div>
+<h3 class="subsection-title">Risk checklist examples</h3>
+<p>Technology risk, people risk, organisational risk, requirements risk, estimation risk, tools/technology risk, security/regulatory risk, supplier risk and market/business risk.</p>
+<h3 class="subsection-title">Risk analysis: probability, impact and exposure</h3>
+<div class="formula">Risk Exposure (<i>RE</i>) = Probability × Potential Loss</div>
+<p>If a risk has a 30% chance of causing a ₹2,00,000 loss, exposure = 0.30×2,00,000 = ₹60,000. Exposure helps prioritise but does not replace judgement about safety, legal or reputational consequences.</p>
+<div class="table-wrap"><table><tr><th>Risk</th><th>Probability</th><th>Impact score (1–5)</th><th>Priority</th><th>Mitigation</th></tr><tr><td>Critical developer unavailable</td><td>Medium</td><td>5</td><td>High</td><td>Pairing, documentation, backup owner.</td></tr><tr><td>API vendor outage</td><td>Medium</td><td>4</td><td>High</td><td>Retry, fallback, SLA and mock service.</td></tr><tr><td>UI colour mismatch</td><td>Low</td><td>1</td><td>Low</td><td>Design review.</td></tr></table></div>
+<h3 class="subsection-title">Risk response strategies</h3>
+<ul><li><strong>Avoid:</strong> change plan to eliminate risk source.</li><li><strong>Reduce/mitigate:</strong> lower probability or impact.</li><li><strong>Transfer/share:</strong> shift part of exposure through contract, insurance or supplier agreement.</li><li><strong>Accept:</strong> retain risk with contingency and owner if mitigation is not justified.</li></ul>
+<div class="pyq"><div class="meta">2025 · Unit V · Q10(a) · 10 marks; January 2026 · Unit V · Q9(a) and Q10(c)</div><h4>Explain three risk categories and stages of risk management.</h4>
+<p>Define project, product/technical and business risks with examples. Then describe identification, analysis, planning, monitoring and control. Use the workflow diagram above. A good answer includes a risk register with description, probability, impact, exposure, owner, mitigation, contingency and trigger.</p></div>
+<h3 class="subsection-title">Risk checklist — categories for an exam answer</h3>
+<div class="table-wrap"><table><tr><th>Checklist area</th><th>Typical risk</th></tr><tr><td>Technology</td><td>Unproven framework, performance limitation, integration incompatibility.</td></tr><tr><td>People</td><td>Skill shortage, staff turnover, key-person dependency, conflict.</td></tr><tr><td>Organisational</td><td>Priority changes, management delay, budget cut, resource reallocation.</td></tr><tr><td>Requirements</td><td>Ambiguity, scope creep, conflicting stakeholder needs, late change.</td></tr><tr><td>Estimation</td><td>Underestimated size/effort or unrealistic deadline.</td></tr><tr><td>Tools/suppliers</td><td>Tool failure, vendor delay, service/API outage.</td></tr><tr><td>Security/legal</td><td>Data breach, privacy non-compliance, licensing or regulatory change.</td></tr></table></div>
+<div class="topic-pyq-group"><h3 class="subsection-title">Previous-year questions with detailed answers</h3><div class="pyq"><div class="meta">2025(O) · Unit V · Q9(a) · 10 marks</div><h4>What is risk identification? Discuss types of risks included in a risk checklist with examples.</h4><p><strong>Risk identification</strong> is the systematic activity of discovering and documenting uncertain events that may affect project objectives. It should occur early and continue throughout the project. Each risk should have a description, cause, possible consequence, owner and trigger.</p>
+<div class="table-wrap"><table><tr><th>Risk checklist category</th><th>Example</th><th>Possible effect</th></tr>
+<tr><td>Technology / product</td><td>Unproven framework or poor performance of selected database.</td><td>Rework, low reliability or missed performance target.</td></tr>
+<tr><td>People</td><td>Loss of key developer or shortage of specialised skills.</td><td>Schedule delay and knowledge loss.</td></tr>
+<tr><td>Organisational</td><td>Management changes project priorities or moves staff elsewhere.</td><td>Scope/resource disruption.</td></tr>
+<tr><td>Requirements</td><td>Requirements are ambiguous or frequently changed.</td><td>Rework, scope creep and acceptance disputes.</td></tr>
+<tr><td>Estimation</td><td>Effort, size or duration is underestimated.</td><td>Budget overrun and late delivery.</td></tr>
+<tr><td>Tools / suppliers</td><td>Vendor API becomes unavailable or hardware is delayed.</td><td>Integration and delivery delays.</td></tr>
+<tr><td>Business / market</td><td>Customer funding ends or market need changes.</td><td>Project cancellation or loss of business value.</td></tr>
+<tr><td>Legal / security</td><td>Privacy law, licence or security requirements are missed.</td><td>Compliance breach, penalty or data exposure.</td></tr></table></div>
+<p>After identification, analyse probability and impact, prioritise, assign an owner, plan avoidance/reduction/transfer/acceptance, and monitor triggers.</p></div><div class="pyq"><div class="meta">January 2026 · Unit V · Q9(a) · 8 marks</div><h4>Explain how risk identification, analysis and mitigation contribute to project success.</h4><p><strong>Identification</strong> discovers uncertainties early and records their causes and consequences. <strong>Analysis</strong> estimates probability and impact, ranks priority and identifies which risks require action. <strong>Mitigation</strong> reduces probability or impact through planned responses, assigned owners and triggers.</p>
+<p><strong>Example:</strong> risk — a key payment API may be unavailable close to release. Probability = 0.30; potential loss = ₹2,00,000. Risk exposure = <span aria-label="zero point three times two lakh rupees equals sixty thousand rupees" class="math-inline">0.30 × ₹2,00,000 = ₹60,000</span>. Mitigation: test a sandbox early, implement retries and a fallback/manual process, agree vendor escalation and assign an owner. Trigger: API failure rate exceeds the agreed threshold. Contingency: switch to fallback and notify stakeholders.</p>
+<p>These activities protect schedule, budget, product quality and stakeholder confidence by reducing surprises and making response decisions before the risk becomes an issue.</p></div></div></section>
+
+      <section class="note-section" id="quality"><div class="kicker">6. Quality management, attributes, standards and reviews</div>
+<h2 class="section-title">Software quality management</h2>
+<p>Software quality management establishes processes and evidence to ensure that the product and development process meet agreed requirements and standards. It includes quality planning, quality assurance, quality control and continuous improvement.</p>
+<h3 class="subsection-title">Software quality attributes</h3>
+<div class="table-wrap"><table><tr><th>Attribute</th><th>Meaning</th><th>Example measure / evidence</th></tr><tr><td>Functional suitability</td><td>Features meet stated needs.</td><td>Requirements coverage and acceptance tests.</td></tr><tr><td>Reliability</td><td>Service performs consistently under stated conditions.</td><td>Failure rate, availability, recovery time.</td></tr><tr><td>Usability</td><td>Users can learn and operate the system effectively.</td><td>Task completion rate, error rate, user feedback.</td></tr><tr><td>Performance efficiency</td><td>Response time and resource use are appropriate.</td><td>Latency, throughput, CPU/memory use.</td></tr><tr><td>Security</td><td>Protects confidentiality, integrity and availability.</td><td>Access-control tests, vulnerability findings.</td></tr><tr><td>Maintainability</td><td>Can be analysed, modified and tested efficiently.</td><td>Complexity, change lead time, test coverage.</td></tr><tr><td>Portability</td><td>Can be adapted/deployed across environments.</td><td>Supported platform/build matrix.</td></tr></table></div>
+<h3 class="subsection-title">Quality standards and process frameworks</h3>
+<p>Standards provide agreed requirements or guidance. Examples include ISO 9001 for quality management systems, ISO/IEC 25010 for software product quality characteristics, and ISO/IEC/IEEE 12207 for software life-cycle processes. A project should follow the edition and contractual/regulatory requirements applicable to its context.</p>
+<h3 class="subsection-title">Quality assurance vs quality control</h3>
+<p><strong>Quality assurance</strong> is process-oriented and aims to prevent defects by defining practices, standards, training and audits. <strong>Quality control</strong> is product-oriented and checks whether deliverables meet criteria through reviews, inspections, analysis and testing.</p>
+<h3 class="subsection-title">Reviews and inspections</h3>
+<div class="table-wrap"><table><tr><th>Review type</th><th>Purpose</th></tr><tr><td>Informal review</td><td>Quick peer feedback and early issue discovery.</td></tr><tr><td>Walkthrough</td><td>Author explains artefact step-by-step; participants ask questions and identify issues.</td></tr><tr><td>Technical review</td><td>Peers assess technical correctness, alternatives and compliance.</td></tr><tr><td>Formal inspection</td><td>Structured roles, preparation, checklist, defect logging and follow-up.</td></tr></table></div>
+<p>Inspection roles may include author, moderator, reader, recorder and inspectors. A typical process is planning → individual preparation → inspection meeting → rework → follow-up. The purpose is defect detection, not assigning blame.</p>
+<div class="topic-pyq-group"><h3 class="subsection-title">Previous-year questions with detailed answers</h3><div class="pyq"><div class="meta">2025(O) · Unit V · Q10(a) · 10 marks</div><h4>List six software quality attributes and explain any two.</h4><div class="table-wrap"><table><tr><th>Attribute</th><th>Meaning</th><th>Example indicator</th></tr>
+<tr><td>Functional suitability</td><td>Functions satisfy specified needs.</td><td>Acceptance-test and requirements coverage.</td></tr>
+<tr><td>Reliability</td><td>System operates consistently under stated conditions.</td><td>Availability, failure rate, recovery time.</td></tr>
+<tr><td>Usability</td><td>Users can learn and operate the system effectively.</td><td>Task success rate, user error rate.</td></tr>
+<tr><td>Performance efficiency</td><td>Response time and resources are appropriate.</td><td>Latency, throughput, CPU/memory use.</td></tr>
+<tr><td>Security</td><td>Protects confidentiality, integrity and availability.</td><td>Access-control tests and vulnerability results.</td></tr>
+<tr><td>Maintainability</td><td>Software can be analysed, modified and tested efficiently.</td><td>Change lead time, modularity, complexity.</td></tr>
+<tr><td>Portability</td><td>Software can be adapted to different environments.</td><td>Supported platform/build matrix.</td></tr></table></div>
+<p><strong>Explain reliability:</strong> the system should continue to provide correct service over time under stated conditions. For example, a banking application should have high availability, recover safely after failure and avoid losing committed transactions.</p>
+<p><strong>Explain maintainability:</strong> developers should be able to understand, correct, adapt and test the software without excessive effort. Modular design, readable code, documentation and automated regression tests improve maintainability.</p></div></div></section>
+
+      <section class="note-section" id="metrics"><div class="kicker">7. Software measurement and metrics</div>
+<h2 class="section-title">Software measurement</h2>
+<p>Measurement assigns a value to an attribute of a product, process or project. A metric is a quantitative measure used to assess or compare an aspect of software. Metrics support estimation, quality control, process improvement, project monitoring and management decisions.</p>
+<h3 class="subsection-title">Why measure?</h3>
+<ul><li>Estimate and monitor effort, cost and schedule.</li><li>Assess product quality and reliability.</li><li>Identify defect trends and areas of technical risk.</li><li>Evaluate process improvement and productivity.</li><li>Support evidence-based decisions rather than intuition alone.</li></ul>
+<h3 class="subsection-title">Types of software metrics</h3>
+<div class="table-wrap"><table><tr><th>Metric class</th><th>Examples</th><th>Question answered</th></tr><tr><td>Product metrics</td><td>Size, complexity, defect density, response time, maintainability.</td><td>How good/complex is the product?</td></tr><tr><td>Process metrics</td><td>Defect removal efficiency, review yield, cycle time.</td><td>How effective is the development process?</td></tr><tr><td>Project metrics</td><td>Effort, cost variance, schedule variance, velocity, risk count.</td><td>Is the project on track?</td></tr></table></div>
+<h3 class="subsection-title">Examples and formulas</h3>
+<div class="formula">Defect density = <span aria-label="Number of confirmed defects divided by Size (KLOC or function points)" class="frac" role="math"><span class="frac-num">Number of confirmed defects</span><span class="frac-den">Size (KLOC or function points)</span></span></div>
+<div class="formula">Schedule variance = Actual progress − Planned progress</div>
+<div class="formula">Test pass rate = <span aria-label="Passed tests divided by Executed tests" class="frac" role="math"><span class="frac-num">Passed tests</span><span class="frac-den">Executed tests</span></span> × 100%</div>
+<div class="formula">Availability = <span aria-label="Uptime divided by Uptime + Downtime" class="frac" role="math"><span class="frac-num">Uptime</span><span class="frac-den">Uptime + Downtime</span></span> × 100%</div>
+<p><strong>Example:</strong> a 20 KLOC release has 40 confirmed defects. Defect density = 40/20 = 2 defects per KLOC. After a corrective release, 12 new defects are found in the same 20 KLOC: density = 0.6 defects/KLOC. The comparison is meaningful only if counting rules and scope are consistent.</p>
+<h3 class="subsection-title">What a good manager looks for in measurement</h3>
+<ul><li>Measures tied to goals and decisions, not numbers collected for their own sake.</li><li>Clear definitions, repeatable collection and comparable time periods.</li><li>Trends and distributions rather than isolated values.</li><li>Context: team size, product complexity, risk and changes in scope.</li><li>Balanced measures that avoid harmful incentives (e.g. lines of code as a productivity target).</li><li>Privacy, fairness and transparency when measuring people or teams.</li></ul>
+<div class="callout warn"><strong>Metric misuse:</strong> metrics can be gamed. A rising test count does not automatically mean quality is higher; a high code-coverage percentage does not prove assertions are meaningful. Interpret metrics with qualitative evidence.</div>
+<div class="topic-pyq-group"><h3 class="subsection-title">Previous-year questions with detailed answers</h3><div class="pyq"><div class="meta">2023 · Unit V · Q10(b) · 10 marks; 2024 · Unit V · Q9(b) · 10 marks; January 2026 · Unit V · Q9(c) · 6 marks</div><h4>Explain the need for software measurement and metrics. What should a good manager look for?</h4>
+<p><strong>Measurement</strong> assigns a value to an attribute of a product, process or project. A <strong>metric</strong> is a quantitative measure derived from measurements and used to assess performance or quality.</p>
+<h5>Why measurement is needed</h5>
+<ol><li>Estimate effort, cost, duration and required resources.</li><li>Track progress against schedule and budget.</li><li>Assess product quality, reliability, complexity and maintainability.</li><li>Find defect trends and high-risk modules.</li><li>Compare process performance over time and evaluate improvement.</li><li>Support objective decisions and communicate project status.</li></ol>
+<h5>Types of metrics</h5>
+<div class="table-wrap"><table><tr><th>Metric type</th><th>Examples</th><th>What it measures</th></tr>
+<tr><td>Product metrics</td><td>Size, cyclomatic complexity, defect density, response time, availability</td><td>Characteristics of software deliverables.</td></tr>
+<tr><td>Process metrics</td><td>Review yield, defect removal efficiency, cycle time, escaped defects</td><td>Effectiveness of development and quality processes.</td></tr>
+<tr><td>Project metrics</td><td>Effort, cost variance, schedule variance, milestone completion, risk exposure</td><td>Project performance and control.</td></tr></table></div>
+<h5>Worked example</h5>
+<p>Suppose a release contains 20 KLOC and 40 confirmed defects. Defect density is:</p>
+<div class="formula">Defect density = <span aria-label="40 divided by 20" class="frac" role="math"><span class="frac-num">40</span><span class="frac-den">20</span></span> = 2 defects per KLOC</div>
+<p>After a corrective release, 12 defects are recorded across the same 20 KLOC: <span aria-label="twelve twentieths equals zero point six" class="math-inline"><span aria-label="12 divided by 20" class="frac" role="math"><span class="frac-num">12</span><span class="frac-den">20</span></span> = 0.6</span> defects per KLOC. The reduction suggests improvement, provided both releases use the same defect-counting rule and comparable scope.</p>
+<p>If 90 tests pass out of 100 executed tests, test pass rate is <span aria-label="ninety over one hundred times one hundred percent equals ninety percent" class="math-inline"><span aria-label="90 divided by 100" class="frac" role="math"><span class="frac-num">90</span><span class="frac-den">100</span></span> × 100% = 90%</span>. A high pass rate alone does not prove quality; failed-test severity and test coverage matter.</p>
+<h5>What a good manager looks for</h5>
+<ul><li>Metrics linked to a decision or business objective.</li><li>Clear definitions and consistent collection methods.</li><li>Trends over time rather than isolated values.</li><li>Context such as scope, team size, complexity and risk.</li><li>A balanced set of product, process and project metrics.</li><li>Measures that cannot easily be gamed or used to punish individuals.</li></ul>
+<div class="callout warn"><strong>Important:</strong> lines of code alone are not a reliable productivity measure. More code can mean more functionality, unnecessary complexity or duplication. Coverage percentage also does not prove that test assertions are meaningful.</div>
+</div></div></section>
+
+      <section class="note-section" id="people"><div class="kicker">8. People management and CMMI</div>
+<h2 class="section-title">People management</h2>
+<p>Software projects depend on specialised knowledge and collaboration. Managers should create an environment where people can contribute effectively, learn and solve problems.</p>
+<h3 class="subsection-title">Four important people-management factors</h3>
+<div class="table-wrap"><table><tr><th>Factor</th><th>Meaning</th><th>Manager behaviour</th></tr>
+<tr><td>Consistency</td><td>Apply policies and decisions fairly and predictably.</td><td>Use clear expectations, fair workload allocation and transparent feedback.</td></tr>
+<tr><td>Respect</td><td>Value individuals' skills, opinions and contribution.</td><td>Listen, recognise expertise and avoid humiliation/blame.</td></tr>
+<tr><td>Inclusion</td><td>Ensure all team members can participate and share information.</td><td>Invite quieter voices, remove barriers and share decisions.</td></tr>
+<tr><td>Honesty</td><td>Communicate truthfully about goals, risk, progress and problems.</td><td>Do not hide bad news; provide realistic status and constructive feedback.</td></tr></table></div>
+<h3 class="subsection-title">Maslow's hierarchy of needs</h3>
+<div class="visual-figure"><div class="visual-frame"><svg aria-label="Maslow hierarchy of needs pyramid" preserveAspectRatio="xMidYMid meet" role="img" style="overflow:visible" viewBox="0 0 800 300">
+<path d="M400 15 L300 82 H500 Z" fill="#702d3c"></path><path d="M300 82 L235 145 H565 L500 82 Z" fill="#8a4050"></path><path d="M235 145 L170 208 H630 L565 145 Z" fill="#b57969"></path><path d="M170 208 L105 278 H695 L630 208 Z" fill="#d1b09a"></path>
+<g class="vtext"><text x="400" y="53">Self-actualisation</text><text x="400" y="112">Esteem</text><text x="400" y="175">Social / belonging</text><text x="400" y="245">Safety and physiological needs</text></g>
+</svg></div><figcaption>Maslow's hierarchy is often drawn from basic physiological and safety needs to belonging, esteem and self-actualisation. People can be motivated by several needs simultaneously.</figcaption></div>
+<p>For software teams, belonging, esteem and opportunities to achieve/master meaningful work can be particularly important, while basic safety and fair working conditions remain essential.</p>
+<h3 class="subsection-title">Managing conflict under tight deadlines</h3>
+<ol><li>Listen separately and jointly to understand interests, not only positions.</li><li>Restate the shared goal and facts; separate technical disagreement from personal conflict.</li><li>Make scope, priorities and constraints explicit with the product owner/stakeholders.</li><li>Agree ownership, interface contracts and a short action plan.</li><li>Pair on difficult tasks and use evidence (tests, prototypes, estimates) to resolve technical disputes.</li><li>Review progress frequently, recognise collaboration and escalate resource/scope problems early.</li></ol>
+</section>
+
+      <section class="note-section" id="cmmi">
+<h2 class="section-title">CMMI process improvement framework</h2>
+<p>Capability Maturity Model Integration (CMMI) is a process-improvement framework that organises practices into process areas/capability areas and maturity/capability progression. It helps organisations assess process discipline and plan improvement. Explain the version/model used by your course if specified.</p>
+<div class="table-wrap"><table><tr><th>Maturity level (staged representation)</th><th>Meaning</th><th>Typical characteristics</th></tr>
+<tr><td>1. Initial</td><td>Process is unpredictable and reactive.</td><td>Success depends heavily on individuals.</td></tr>
+<tr><td>2. Managed</td><td>Projects plan and track work.</td><td>Requirements, schedule, cost and configuration are managed.</td></tr>
+<tr><td>3. Defined</td><td>Organisation has standard, documented processes.</td><td>Tailoring and training are institutionalised.</td></tr>
+<tr><td>4. Quantitatively Managed</td><td>Processes are measured and statistically controlled.</td><td>Quantitative quality/performance objectives guide control.</td></tr>
+<tr><td>5. Optimizing</td><td>Focus on continuous improvement.</td><td>Root-cause analysis, innovation and defect prevention.</td></tr></table></div>
+<p>Process areas commonly discussed in course notes include process management (organisational process focus/definition/training), project management (planning, monitoring, risk, supplier management), engineering (requirements, design, implementation, verification/validation) and support (configuration, quality assurance, measurement and analysis).</p>
+<div class="callout warn"><strong>Exam caution:</strong> CMMI model/version terminology has evolved. Use the maturity-level names and process-area list taught in your course/book. The five-level staged representation above is the standard form commonly asked in older software-engineering question papers.</div>
+<div class="topic-pyq-group"><h3 class="subsection-title">Previous-year questions with detailed answers</h3><div class="pyq"><div class="meta">2023 · Unit V · Q10(a) · 10 marks; 2024 · Unit V · Q10(b) · 10 marks</div><h4>Explain the CMMI process improvement framework, process areas and goals.</h4>
+<p><strong>CMMI (Capability Maturity Model Integration)</strong> is a process-improvement framework used to assess and improve how an organisation develops, delivers and maintains products/services. The traditional staged maturity representation has five levels.</p>
+<div class="table-wrap"><table><tr><th>Level</th><th>Name</th><th>Characteristics / goal</th></tr>
+<tr><td>1</td><td>Initial</td><td>Work is ad hoc and unpredictable; success depends heavily on individuals.</td></tr>
+<tr><td>2</td><td>Managed</td><td>Projects plan and track requirements, work, cost, schedule and configuration.</td></tr>
+<tr><td>3</td><td>Defined</td><td>Organisation uses documented, standard processes and tailors them for projects.</td></tr>
+<tr><td>4</td><td>Quantitatively Managed</td><td>Process and product performance are measured and controlled using quantitative objectives.</td></tr>
+<tr><td>5</td><td>Optimizing</td><td>Continuous improvement, defect prevention, causal analysis and innovation are institutionalised.</td></tr></table></div>
+<h5>Common process-area groups in the traditional software-engineering treatment</h5>
+<ul><li><strong>Project management:</strong> project planning, project monitoring/control, risk management, supplier agreement management.</li><li><strong>Engineering:</strong> requirements development/management, technical solution, product integration, verification and validation.</li><li><strong>Support:</strong> configuration management, process/product quality assurance, measurement and analysis, decision analysis.</li><li><strong>Process management:</strong> organisational process focus, process definition, training and improvement.</li></ul>
+<p><strong>Example progression:</strong> at Level 1, a team fixes defects reactively with no reliable estimates. At Level 2, it tracks plans, requirements and defects. At Level 3, it adopts organisation-wide development and review processes. At Level 4, it uses metrics to control defect and schedule variation. At Level 5, it performs root-cause analysis and prevents recurring defects.</p>
+<div class="callout warn"><strong>Terminology note:</strong> CMMI product versions and model structures have evolved. This answer uses the five-level staged representation commonly taught in classic software-engineering syllabi and question papers. Follow the specific version named by your lecturer if one is prescribed.</div>
+</div><div class="pyq"><div class="meta">January 2026 · Unit V · Q10(a) · 6 marks</div><h4>Apply people-management principles to resolve conflict in a development team working under tight deadlines.</h4><ol><li>Listen to both sides and identify the cause: unclear ownership, dependency, quality disagreement, workload or deadline.</li><li>Restate the shared delivery goal and agree the facts and constraints.</li><li>Prioritise essential scope with the product owner; defer low-value work rather than silently sacrificing quality.</li><li>Agree a short action plan with clear owners, interfaces and deadlines; use pairing or a technical spike to resolve technical uncertainty.</li><li>Review progress frequently, remove blockers and escalate resource/scope issues early.</li></ol><p>Apply consistency, respect, inclusion and honesty. Record decisions and recognise collaboration.</p></div><div class="pyq"><div class="meta">2025 · Unit V · Q10(b) · 5 marks</div><h4>Illustrate Maslow's hierarchy of human needs and explain three needs important from a management point of view.</h4><p>Maslow's hierarchy is commonly presented as five levels, from basic needs to growth needs:</p>
+<ol><li><strong>Physiological:</strong> basic needs such as rest, food and reasonable working conditions.</li><li><strong>Safety:</strong> job security, safe workplace, predictable policies and financial stability.</li><li><strong>Social / belonging:</strong> teamwork, friendship, inclusion and a sense of belonging.</li><li><strong>Esteem:</strong> recognition, trust, responsibility, achievement and respect.</li><li><strong>Self-actualisation:</strong> personal growth, creativity, autonomy and meaningful challenging work.</li></ol>
+<p>For software-team management, belonging, esteem and self-actualisation are particularly relevant: create team inclusion, recognise good work, provide ownership and opportunities to learn. Safety and fair working conditions are foundational. People may be motivated by several levels at once; the hierarchy is a useful model, not a rigid law.</p></div><div class="pyq"><div class="meta">2025(O) · Unit V · Q9(b) · 10 marks</div><h4>Discuss the four critical factors used in people management.</h4><p>The classic four factors are consistency, respect, inclusion and honesty.</p>
+<ol><li><strong>Consistency:</strong> apply rules, expectations and decisions fairly and predictably. Example: allocate on-call duties and review standards transparently.</li><li><strong>Respect:</strong> value each person's skills, experience and contribution. Example: listen to a junior developer's technical concern rather than dismiss it.</li><li><strong>Inclusion:</strong> ensure all team members can participate and access the information needed to contribute. Example: invite remote and quieter members into design decisions.</li><li><strong>Honesty:</strong> communicate goals, progress, risks and problems truthfully. Example: report a likely delay early with an action plan rather than hiding it.</li></ol>
+<p>These factors build trust, motivation, cooperation and a healthier team environment.</p></div></div></section>
+
+      <section class="note-section" id="lab"><div class="kicker">10. Lab exercises</div>
+<h2 class="section-title">Lab exercises: project planning case study</h2>
+<h3 class="subsection-title">Lab exercise: prepare a complete project plan for a case study</h3>
+<p>Example case: a small Library Management System with catalogue search, member registration, borrowing/return, fines and reports. A project plan should include scope, deliverables, work packages, estimates, owners, dependencies, milestones, risk, quality and communication.</p>
+<div class="table-wrap"><table><tr><th>WBS ID</th><th>Work package</th><th>Duration (working days)</th><th>Dependency</th><th>Deliverable</th></tr>
+<tr><td>1</td><td>Requirements and stakeholder review</td><td>3</td><td>—</td><td>Approved requirements</td></tr>
+<tr><td>2</td><td>Architecture and UML design</td><td>3</td><td>1</td><td>Architecture + class/sequence models</td></tr>
+<tr><td>3</td><td>Database and API design</td><td>2</td><td>2</td><td>Schema and interface contracts</td></tr>
+<tr><td>4</td><td>Core implementation</td><td>6</td><td>3</td><td>Catalogue, member and loan services</td></tr>
+<tr><td>5</td><td>Integration and system testing</td><td>4</td><td>4</td><td>Test report and defect fixes</td></tr>
+<tr><td>6</td><td>User acceptance and release</td><td>2</td><td>5</td><td>Acceptance sign-off and release</td></tr></table></div>
+<p>Example critical path if tasks are strictly sequential: 3+3+2+6+4+2 = 20 working days. In a real plan, identify parallel tasks, staff availability, review time and contingency rather than assuming every task is sequential.</p>
+<h4>Sample risk register</h4>
+<div class="table-wrap"><table><tr><th>Risk</th><th>Probability</th><th>Impact</th><th>Owner</th><th>Mitigation / contingency</th></tr>
+<tr><td>Requirements change late</td><td>Medium</td><td>High</td><td>Project manager</td><td>Baseline scope; change-impact review; reserve contingency.</td></tr>
+<tr><td>Database design causes slow search</td><td>Medium</td><td>Medium</td><td>Tech lead</td><td>Index review; performance test with representative data.</td></tr>
+<tr><td>Key developer unavailable</td><td>Low</td><td>High</td><td>Project manager</td><td>Pairing, shared documentation and backup owner.</td></tr>
+<tr><td>Integration API mismatch</td><td>Medium</td><td>High</td><td>Integration lead</td><td>Agree contracts early; use mocks and CI tests.</td></tr></table></div>
+<h4>Quality and communication plan</h4>
+<ul><li>Require code review for every pull request.</li><li>Run unit tests and static analysis on every push; run integration tests before release.</li><li>Track critical/high defects and prohibit release with unresolved critical defects.</li><li>Hold a short daily team sync; weekly stakeholder status; milestone review at design, integration and acceptance.</li><li>Record change requests, decisions, risks and action owners.</li></ul>
+<h3 class="subsection-title">Lab exercise: static analysis, code smells and technical debt</h3>
+<p>Static analysis examines source code without executing the application. It can detect style violations, suspicious constructs, unused code, complexity, duplication and certain security issues.</p>
+<div class="table-wrap"><table><tr><th>Code smell / debt signal</th><th>Example</th><th>Why it matters</th><th>Possible refactoring</th></tr>
+<tr><td>Long method</td><td>One function validates, calculates, saves and emails.</td><td>Hard to test and understand.</td><td>Extract methods / separate services.</td></tr>
+<tr><td>Duplicate code</td><td>Same fine calculation repeated in two modules.</td><td>Fixes must be repeated; behaviour drifts.</td><td>Extract shared function/service.</td></tr>
+<tr><td>God class</td><td>LibraryManager controls users, books, loans and reports.</td><td>Too many responsibilities and dependencies.</td><td>Split by domain responsibility.</td></tr>
+<tr><td>Long parameter list</td><td>Function receives 12 unrelated fields.</td><td>Call sites are hard to maintain.</td><td>Introduce cohesive parameter object.</td></tr>
+<tr><td>Magic numbers</td><td>Fine rate 20 and loan limit 5 appear throughout code.</td><td>Rules are hidden and inconsistent.</td><td>Named constants or configuration.</td></tr>
+<tr><td>Dead code / unused dependency</td><td>Obsolete method or package remains.</td><td>Increases maintenance/security surface.</td><td>Remove after checking references.</td></tr></table></div>
+<p>Example tools depend on language and stack: linters and type checkers, SonarQube, PMD/Checkstyle/SpotBugs for Java, ESLint for JavaScript/TypeScript, and Ruff/Pylint for Python. Treat tool findings as review signals; not every warning is a real defect.</p>
+<p><strong>Technical debt</strong> is the future cost incurred by choosing a quick or suboptimal solution now. Record debt item, cause, impact, interest/risk, owner and repayment plan. Prioritise debt that slows changes, threatens security/reliability or creates repeated defects.</p>
+<div class="callout good"><strong>Lab output:</strong> include a static-analysis report, list of confirmed code smells, severity/impact, proposed refactoring and a short before/after test result showing behaviour was preserved.</div>
+</section>
+
+      <!-- Unit Navigation Footer -->
+      <footer class="unit-nav-footer">
+        <a href="../unit4/unit-4-notes.html" class="nav-arrow-btn">
+          <span class="nav-arrow-sub">&larr; Previous</span>
+          <span class="nav-arrow-title">Unit 4 Notes</span>
+        </a>
+        <a href="../../../index.html#subject/se" class="nav-arrow-btn nav-back-center" style="text-align: center;">
+          <span class="nav-arrow-sub">Course Portal</span>
+          <span class="nav-arrow-title">IS52 Overview</span>
+        </a>
+
+      </footer>
+
+      <!-- Prescribed Syllabus Disclaimer -->
+      <p class="reference-disclaimer">
+        24IS52 · Software Engineering · Unit V · Complete illustrated study edition with worked PYQs. Verify conventions against Ian Sommerville and your faculty notes before the exam.
+      </p>
+    </main>
+  </div>
+
+  <!-- Shared Scripts: KaTeX Auto-Render & Notes Client Engine -->
+  <script src="../../../assets/katex/katex.min.js"></script>
+  <script src="../../../assets/katex/contrib/auto-render.min.js"></script>
+  <script src="../../../js/notes.js"></script>
+</body>
+</html>
