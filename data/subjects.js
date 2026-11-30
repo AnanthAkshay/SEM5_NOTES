@@ -3819,6 +3819,188 @@ window.SEM5_DATA = {
       }
     }
   ],
+  "scheme": {
+    "title": "Scheme of Teaching & Evaluation - V Semester (2024 Batch)",
+    "degree": "B.E. Information Science and Engineering",
+    "totalCredits": 22,
+    "totalContactHoursPerWeek": 26,
+    "creditBreakdown": {
+      "L": 18,
+      "T": 1,
+      "P": 3,
+      "S": 18,
+      "Total": 22
+    },
+    "courses": [
+      {
+        "slNo": 1,
+        "code": "24IS51",
+        "name": "Machine Learning",
+        "dept": "ISE",
+        "category": "PCC",
+        "credits": "3:0:0",
+        "totalCredits": 3,
+        "contactHours": "3 L, 3 S",
+        "coordinator": "Dr. Sumana M"
+      },
+      {
+        "slNo": 2,
+        "code": "24IS52",
+        "name": "Software Engineering",
+        "dept": "ISE",
+        "category": "IPCC",
+        "credits": "2:0:1",
+        "totalCredits": 3,
+        "contactHours": "2 L, 2 P, 2 S",
+        "coordinator": "Dr. Krishna Raj RM"
+      },
+      {
+        "slNo": 3,
+        "code": "24IS53",
+        "name": "Computer Networks",
+        "dept": "ISE",
+        "category": "PCC",
+        "credits": "4:0:0",
+        "totalCredits": 4,
+        "contactHours": "4 L, 4 S",
+        "coordinator": "Suresh Kumar K R"
+      },
+      {
+        "slNo": 4,
+        "code": "24IS54",
+        "name": "Theory of Computation",
+        "dept": "ISE",
+        "category": "PCC",
+        "credits": "2:1:0",
+        "totalCredits": 3,
+        "contactHours": "2 L, 2 T, 2 S",
+        "coordinator": "Dr. Rajeshwari S B"
+      },
+      {
+        "slNo": 5,
+        "code": "24ISE552",
+        "name": "Artificial Intelligence (Program Elective 1)",
+        "dept": "ISE",
+        "category": "PEC",
+        "credits": "3:0:0",
+        "totalCredits": 3,
+        "contactHours": "3 L, 3 S",
+        "coordinator": "Dr. Jagadeesh Sai D"
+      },
+      {
+        "slNo": 6,
+        "code": "ISL56",
+        "name": "Machine Learning Lab -1",
+        "dept": "ISE",
+        "category": "PCC",
+        "credits": "0:0:1",
+        "totalCredits": 1,
+        "contactHours": "2 P",
+        "coordinator": "Dr. Shruti G"
+      },
+      {
+        "slNo": 7,
+        "code": "ISL57",
+        "name": "Computer Networks Laboratory",
+        "dept": "ISE",
+        "category": "PCC",
+        "credits": "0:0:1",
+        "totalCredits": 1,
+        "contactHours": "2 P",
+        "coordinator": "Charunayana V"
+      },
+      {
+        "slNo": 8,
+        "code": "24AL58",
+        "name": "Research Methodology & Intellectual Property Rights",
+        "dept": "ISE",
+        "category": "HSMC",
+        "credits": "3:0:0",
+        "totalCredits": 3,
+        "contactHours": "3 L, 3 S",
+        "coordinator": "Dr. Anitha P"
+      },
+      {
+        "slNo": 9,
+        "code": "24ISAEC594",
+        "name": "Frontend Development using React JS (AEC-V)",
+        "dept": "ISE",
+        "category": "AEC",
+        "credits": "1:0:0",
+        "totalCredits": 1,
+        "contactHours": "1 L, 1 S",
+        "coordinator": "J R Shruti"
+      },
+      {
+        "slNo": 10,
+        "code": "24HS510",
+        "name": "Environmental Studies",
+        "dept": "Civil / H&S",
+        "category": "NCMC",
+        "credits": "0:0:0",
+        "totalCredits": 0,
+        "contactHours": "1 Hour allocated in timetable",
+        "coordinator": "Dr. H U Raghavendra / Civil Faculty"
+      }
+    ],
+    "evaluationRules": [
+      {
+        "category": "IPCC (Integrated Course: IS52)",
+        "title": "Integrated Professional Core Course (Theory Integrated with Practical)",
+        "points": [
+          "Theory sessions: 3 hours/week, Practical sessions: 2 hours/week.",
+          "Theory component evaluated through both Continuous Internal Evaluation (CIE) and Semester End Examination (SEE).",
+          "Practical component assessed ONLY through CIE (No SEE for lab, though questions from practical component can be in SEE).",
+          "CIE: Two internal tests of 30 marks each (average taken for 30 marks) + Practical component evaluated for 20 marks (experiments 10 marks scaled to 15 + lab test & viva 5 marks) = Total CIE 50 Marks.",
+          "SEE: Evaluated for 100 marks, scaled down to 50 marks (10 questions with internal choice, answer any 5 full questions)."
+        ]
+      },
+      {
+        "category": "PCC, PEC & HSMC (Theory Courses: IS51, IS53, IS54, ISE552, AL58)",
+        "title": "Professional Core, Elective & Humanities Courses (With/Without Tutorials)",
+        "points": [
+          "1 theory credit = 1 contact hour/week; 1 tutorial credit = 2 contact hours/week.",
+          "Evaluated through Continuous Internal Evaluation (CIE: 50%) and Semester End Examination (SEE: 50%).",
+          "CIE: Evaluated for 50 marks through internal tests (average of two tests for 30 marks) and other components (20 marks: assignments, tutorial tests, quizzes, surprise tests, mini-projects).",
+          "SEE: Evaluated for 100 marks, scaled down to 50 marks. Consists of 10 questions with internal choice (two questions per unit); answer any 5 full questions selecting at least one from each unit."
+        ]
+      },
+      {
+        "category": "AEC (Ability Enhancement Course: ISAEC594)",
+        "title": "Ability Enhancement Course (1 Credit, 1 Contact Hour/Week)",
+        "points": [
+          "Evaluated through CIE (50%) and SEE (50%).",
+          "CIE: Two tests of 30 marks each having Part-A with MCQs for 6 marks and Part-B with descriptive questions (average taken for 30 marks) + 20 marks other components (micro-project/assignments).",
+          "SEE: Evaluated for 50 marks (Part-A MCQs 10 marks + Part-B descriptive 5x8=40 marks, or 100 scaled down to 50)."
+        ]
+      },
+      {
+        "category": "PCC Laboratory (ISL56 ML Lab, ISL57 CN Lab)",
+        "title": "Professional Core Laboratory Courses (1 Credit, 2 Hours Lab/Week)",
+        "points": [
+          "CIE totals 50 marks: 30 marks for lab sessions (each experiment evaluated for 10 marks, scaled to 30), 15 marks from lab internal test, and 5 marks for viva voce.",
+          "SEE totals 50 marks: 40 marks for procedure write-up, experiment conduction & results, and 10 marks for viva voce."
+        ]
+      },
+      {
+        "category": "NCMC (Non-Credit Mandatory Course: HS510)",
+        "title": "Environmental Studies (0 Credits, 1 Contact Hour/Week, CIE-Only)",
+        "points": [
+          "Students must attend classes and complete all formalities of attendance and CIE.",
+          "CIE shall be evaluated for 100 marks. Minimum 40% marks required to pass; otherwise deemed 'F' grade.",
+          "This course has a CIE component ONLY and NO SEE component. Completion is mandatory for award of the B.E. degree."
+        ]
+      },
+      {
+        "category": "AICTE Activity Points",
+        "title": "Mandatory Degree Requirement (100 Activity Points)",
+        "points": [
+          "Regular BE students must earn 100 Activity Points (75 points for lateral entry).",
+          "Points are non-credit and not counted in SGPA/CGPA, but mandatory for degree award and reflected on the 8th semester grade card."
+        ]
+      }
+    ]
+  },
   "meta": {
     "totalFiles": 166,
     "totalSize": "151.1 MB",

@@ -253,17 +253,26 @@ def sync_subjects():
     with open(scope_file, 'r', encoding='utf-8') as f:
         scope_data = json.load(f)
 
-    # 2. Baseline course schemas from git pre-sync-folders
+    # 2. Baseline course schemas & scheme metadata from existing subjects.js / git pre-sync-folders
     existing_subjects_map = {}
-    try:
-        raw_base = subprocess.check_output(['git', 'show', 'pre-sync-folders:data/subjects.js'], cwd=REPO_ROOT).decode('utf-8')
-        m_base = re.search(r'window\.SEM5_DATA\s*=\s*(\{[\s\S]*?\n\});', raw_base)
-        if m_base:
-            parsed_base = json.loads(m_base.group(1))
-            for s in parsed_base.get('subjects', []):
-                existing_subjects_map[s['id']] = s
-    except Exception as e:
-        print(f"Notice: git baseline load: {e}")
+    existing_scheme = None
+    subjects_js_path = os.path.join(REPO_ROOT, 'data', 'subjects.js')
+    for source_label, loader in [
+        ('current data/subjects.js', lambda: open(subjects_js_path, 'r', encoding='utf-8').read() if os.path.exists(subjects_js_path) else ''),
+        ('git pre-sync-folders:data/subjects.js', lambda: subprocess.check_output(['git', 'show', 'pre-sync-folders:data/subjects.js'], cwd=REPO_ROOT).decode('utf-8')),
+    ]:
+        try:
+            raw_base = loader()
+            m_base = re.search(r'window\.SEM5_DATA\s*=\s*(\{[\s\S]*?\n\});', raw_base)
+            if m_base:
+                parsed_base = json.loads(m_base.group(1))
+                if not existing_subjects_map:
+                    for s in parsed_base.get('subjects', []):
+                        existing_subjects_map[s['id']] = s
+                if existing_scheme is None and 'scheme' in parsed_base:
+                    existing_scheme = parsed_base['scheme']
+        except Exception as e:
+            print(f"Notice: {source_label} load: {e}")
 
     notes_dir = os.path.join(REPO_ROOT, 'notes')
     subjects_order = ['ml', 'se', 'cn', 'toc', 'ai', 'rmipr', 'reactjs', 'evs']
@@ -574,6 +583,7 @@ def sync_subjects():
 
     final_data = {
         'subjects': new_subjects,
+        **({'scheme': existing_scheme} if existing_scheme is not None else {}),
         'meta': {
             'totalFiles': total_files,
             'totalSize': total_size_mb,

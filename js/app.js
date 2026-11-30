@@ -1193,19 +1193,20 @@
     elements.schemeContainer.innerHTML = `
       <div class="scheme-hero-header">
         <div class="back-btn-row">
-          <button class="back-btn" onclick="window.SEM5_APP.closeSchemeView()">
-            ${ICONS.arrowLeft} <span>Back to Home</span>
+          <button class="back-pill-btn" onclick="window.SEM5_APP.closeSchemeView()">
+            ${ICONS.arrowLeft} <span>ALL SUBJECTS</span>
           </button>
-          <button class="btn-secondary" onclick="window.print()" title="Print Scheme & Guidelines">
-            ${ICONS.printer} <span>Print Scheme</span>
+          <button class="pill-btn-outline pill-btn-sm" onclick="window.print()" title="Print Scheme &amp; Guidelines">
+            ${ICONS.printer} <span>PRINT SCHEME</span>
           </button>
         </div>
 
-        <p class="section-subtitle" style="margin-top: 1rem;">
-          Official Autonomous Syllabus Scheme · ${escapeHtml(scheme.degree)}
-        </p>
+        <div class="subject-meta-pill-bar">
+          <span class="pill-tag-green">Autonomous Curriculum · 2024 Batch</span>
+          <span class="card-meta-line">${escapeHtml(scheme.degree)}</span>
+        </div>
 
-        <h1 class="subject-view-title" style="margin-top: 0.5rem;">${escapeHtml(scheme.title)}</h1>
+        <h1 class="subject-view-title">${escapeHtml(scheme.title)}</h1>
         <p class="subject-view-desc">
           Complete structure of 5th semester courses, teaching department allocations, lecture-tutorial-practical-self study (L:T:P:S) credit breakdown, and examination evaluation regulations.
         </p>
