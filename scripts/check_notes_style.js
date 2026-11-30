@@ -10,7 +10,7 @@ const subjects = [
   { id: 'ml', code: 'IS51', name: 'Machine Learning', units: [1, 2, 3] },
   { id: 'se', code: 'IS52', name: 'Software Engineering', units: [1, 2] },
   { id: 'cn', code: 'IS53', name: 'Computer Networks', units: [1, 2, 3] },
-  { id: 'toc', code: 'IS54', name: 'Theory of Computation', units: [1, 2] },
+  { id: 'toc', code: 'IS54', name: 'Theory of Computation', units: [1, 2, 3, 4, 5] },
   { id: 'ai', code: 'ISE552', name: 'Artificial Intelligence', units: [1, 2] },
   { id: 'rmipr', code: 'AL58', name: 'Research Methodology & IPR', units: [1, 2, 3] },
   { id: 'reactjs', code: 'ISAEC594', name: 'ReactJS', units: [1, 2] },
