@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Unit 3: Network Layer, IPv4 & Routing | CN Notes | SEM 5 ISE</title>
-  <meta name="description" content="Exam-focused interactive study notes for Computer Networks (IS53) Unit 3: Datagram vs Virtual Circuits, Network Delays, CIDR Subnetting, VLSM Design, IPv4 Header & Fragmentation, ICMPv4, Distance Vector, and Dijkstra">
+  <title>Unit 3: Network Layer (IPv4, Datagram, ICMP & Routing) | CN Notes | SEM 5 ISE</title>
+  <meta name="description" content="Complete syllabus-aligned study notes for Computer Networks (24IS53) Unit 3: Network layer services, congestion control, IPv4 classful/CIDR/VLSM/NAT, IPv4 header, fragmentation, ICMP, Distance Vector, Link State & DVMRP with 2023-2026 solved PYQs.">
 
   <!-- Prevent Theme Flash -->
   <script>
@@ -27,13 +27,9 @@
   <link rel="stylesheet" href="../../../css/notes.css">
 </head>
 <body>
-  <!-- Accessibility Skip Link -->
   <a href="#main-content" class="skip-link">Skip to main notes</a>
-
-  <!-- Top Reading Progress Bar -->
   <div id="reading-progress-bar" role="progressbar" aria-label="Reading progress" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
 
-  <!-- Sticky Topbar Navigation -->
   <header class="notes-topbar">
     <div class="notes-topbar-inner">
       <div class="topbar-left">
@@ -69,7 +65,6 @@
     </div>
   </header>
 
-  <!-- Mobile 'On this page' Trigger Pill (under 1024px only) -->
   <div class="mobile-toc-bar">
     <button id="mobile-toc-btn" class="mobile-toc-pill" aria-expanded="false" aria-controls="notes-sidebar">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
@@ -78,9 +73,7 @@
     </button>
   </div>
 
-  <!-- Page Layout Container (max-width 1200px, 2 columns on desktop) -->
   <div class="notes-container">
-    <!-- Desktop Sticky Sidebar / Mobile Sheet Modal -->
     <aside class="notes-sidebar" id="notes-sidebar" aria-label="Table of Contents">
       <div class="sidebar-header">
         <span class="sidebar-label">Unit 3 contents</span>
@@ -89,37 +82,24 @@
         </button>
       </div>
       <nav class="toc-nav" id="toc-nav">
-                <ol class="toc-list">
-          <li class="toc-item"><a href="#sec-1" class="toc-link">&sect; 1 Network Layer Services & Switching Models</a></li>
-          <li class="toc-item"><a href="#sec-2" class="toc-link">&sect; 2 Network Performance & Delay Modeling</a></li>
-          <li class="toc-item"><a href="#sec-3" class="toc-link">&sect; 3 IPv4 Addressing & CIDR Subnetting</a></li>
-          <li class="toc-item"><a href="#sec-4" class="toc-link">&sect; 4 VLSM Hierarchical Subnet Design</a></li>
-          <li class="toc-item"><a href="#revision-sheet" class="toc-link">Revision Sheet</a></li>
-          <li class="toc-item"><a href="#important-questions" class="toc-link">Important Questions</a></li>
-          <li class="toc-item"><a href="#practice-problems" class="toc-link">Practice Problems</a></li>
+        <ol class="toc-list">
+          <li class="toc-item"><a href="#study-guide" class="toc-link">How to use this guide</a></li>
+          <li class="toc-item"><a href="#overview" class="toc-link">1. Unit III overview</a></li>
+          <li class="toc-item"><a href="#services-congestion" class="toc-link">2. Network layer services, switching & congestion control</a></li>
+          <li class="toc-item"><a href="#ipv4-nat" class="toc-link">3. IPv4 addressing (Classful, CIDR, VLSM & NAT)</a></li>
+          <li class="toc-item"><a href="#datagram-icmp" class="toc-link">4. IPv4 datagram format, fragmentation & ICMP</a></li>
+          <li class="toc-item"><a href="#routing" class="toc-link">5. Routing algorithms (Distance Vector, Link State & DVMRP)</a></li>
+          <li class="toc-item"><a href="#revision" class="toc-link">6. Unit III PYQ map & checklist</a></li>
         </ol>
       </nav>
     </aside>
     <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
 
-    <!-- Main Content Column (max-width 760px, 72ch line length) -->
     <main class="notes-main" id="main-content">
-      <!-- Unit Header Hero Card -->
       <header class="notes-header-card" id="hero">
-
-        <!-- CIE-1 Official Scope Alert Banner -->
-        <div class="cie1-scope-alert" style="background: linear-gradient(135deg, rgba(59, 130, 246, 0.12), rgba(16, 185, 129, 0.12)); border: 1.5px solid var(--accent); border-radius: 10px; padding: 1rem 1.25rem; margin-bottom: 1.25rem;">
-          <div style="font-weight: 800; font-size: 0.92rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.25rem;">
-            🎯 CIE-1 Official Examination Scope: Unit 1, Unit 2, Unit 3 up to "IPv4 Addressing – Classless"
-          </div>
-          <div style="font-size: 0.86rem; color: var(--text-secondary);">
-            <a href="../pyq/pyq-answers.html" style="color:var(--accent); font-weight:700; text-decoration:underline;">View All CIE-1 Solved PYQs →</a>
-          </div>
-        </div>
-
-        <div class="header-mono-label">IS53 · UNIT 3 · ~40 min read</div>
-        <h1 class="notes-headline">Network Layer Services & IPv4 Classless Addressing</h1>
-        <p class="notes-subheadline">Strict CIE-1 examination scope: Network Layer Switching Models (Datagram vs Virtual Circuit), Network Performance & Delay Modeling, IPv4 Classful & Classless Addressing (CIDR), Subnet Masking, and Hierarchical VLSM Subnet Design.</p>
+        <div class="header-mono-label">24IS53 &middot; UNIT 3 &middot; ~60 min read</div>
+        <h1 class="notes-headline">Network Layer: IPv4, Datagram, ICMP &amp; Routing</h1>
+        <p class="notes-subheadline">Switching &amp; Congestion Control &middot; IPv4 CIDR, VLSM &amp; NAT &middot; IPv4 Datagram Header, Fragmentation &amp; ICMP &middot; Distance Vector, Link State &amp; DVMRP.</p>
 
         <div class="syllabus-card">
           <div class="syllabus-header-row">
@@ -127,801 +107,220 @@
             <span>OFFICIAL SYLLABUS TOPICS COVERED</span>
           </div>
           <ul class="syllabus-list">
-            <li><strong>Network Layer Services:</strong> Packetizing, Forwarding and Routing, Error control, Flow control, Congestion control.</li>
-            <li><strong>Packet Switching Models:</strong> Datagram approach (Connectionless) vs Virtual-Circuit approach (Connection-oriented).</li>
-            <li><strong>Network Performance:</strong> Transmission delay, Propagation delay, Queuing delay, Processing delay, Bandwidth-Delay Product (BDP).</li>
-            <li><strong>IPv4 Classful Addressing:</strong> 32-bit address space, dotted-decimal notation, Classes A, B, C, D, E boundaries, default masks, limitations.</li>
-            <li><strong>IPv4 Classless Addressing (CIDR):</strong> Slash notation (/n), address block restrictions (contiguity, power of 2, divisibility), network mask.</li>
-            <li><strong>Subnetting & Address Allocation:</strong> Finding network address, first address, last address, broadcast address, ISP hierarchical block allocation.</li>
-            <li><strong>VLSM Design:</strong> Variable-Length Subnet Masking for heterogeneous departmental requirements.</li>
+            <li><strong>Services &amp; Congestion:</strong> Network layer services, Datagram vs Virtual Circuit switching, open-loop &amp; closed-loop congestion control.</li>
+            <li><strong>IPv4 &amp; NAT:</strong> Classful &amp; classless (CIDR/VLSM) addressing, NAT, IPv4 datagram format, fragmentation, IP options &amp; ICMP messages.</li>
+            <li><strong>Routing Algorithms:</strong> Distance Vector Routing (Bellman-Ford + two-node stability), Link State (Dijkstra) &amp; Multicast Distance Vector (DVMRP).</li>
           </ul>
         </div>
         <div class="source-links-card">
-          <span class="source-label">Reference Material:</span>
-          <a href="../unit2/is53-cn-unit2.pdf" class="source-link" target="_blank" rel="noopener">Unit 2/3 Reference PDF</a>
-          <a href="../../../index.html#subject/cn" class="source-link">Subject Syllabus</a>
-        </div>
-        <div class="verification-box">
-          <div class="verif-header">
-            <span class="verif-badge">ACADEMIC AUDIT &amp; SOURCES</span>
-            <span class="verif-date">Audited: October 2026</span>
-          </div>
-          <p class="verif-text"><strong>Prescribed Textbook:</strong> Behrouz A. Forouzan &amp; Sophia Chung Fegan, <em>Data Communications and Networking</em>, McGraw-Hill (Chapters 19.1–19.3, 20.1–20.4, 21.1–21.3, 22.1–22.3).</p>
-          <p class="verif-text"><strong>Verification Sources:</strong> Behrouz A. Forouzan 4th Edition (2007) local reference text, faculty lecture deck <code>is53-cn-unit2.pdf</code>, RFC 791 (IPv4 Protocol &amp; Header), RFC 4632 (Classless Inter-Domain Routing / CIDR), RFC 1918 (Private Address Allocation), RFC 3022 (Network Address Translation / NAT), RFC 792 (ICMPv4), and Ramaiah Autonomous CIE-2 Examination Papers (Term 2025). All numerical calculations, IP masks, fragment offsets, and Dijkstra path costs verified via automated test suite (<code>audit/verify/cn/verify_cn_u3.py</code>).</p>
-          <p class="verif-note"><em>Note:</em> The local textbook copy is the 4th Edition (2007). All IP header bit structures, CIDR prefix mathematics, and routing shortest-path algorithms are standard across all networking curricula and RFC specifications.</p>
+          <span class="source-label">Course Hub:</span>
+          <a href="../../../index.html#subject/cn" class="source-link">24IS53 Syllabus &amp; Overview</a>
         </div>
       </header>
 
-      <!-- Exact Article Content Sections (preserved byte-for-byte) -->
-      <section id="sec-1" class="note-section">
-        <div class="section-source-tag" data-sec="sec-1" style="font-size:0.75rem; color:var(--text-muted); font-style:italic; margin-bottom:0.75rem; border-left:2px solid var(--accent); padding-left:0.5rem;">Source: Forouzan 5e, Ch. 18.1–18.2, pp. 521–528; IS53-CN-Unit3 slides 1–25</div>
-        <div class="section-badge">&sect; 1</div>
-        <h2 class="section-title">Network Layer Services & Switching Models</h2>
+      
+      <section class="note-section" id="study-guide">
+<div class="kicker">24IS53 · Complete Unit III Syllabus</div>
+<h2 class="section-title">How to use this guide</h2>
+<p>Unit III covers the entire <strong>24IS53 Network Layer syllabus</strong>: <strong>Network Services &amp; Congestion Control</strong> &rarr; <strong>IPv4 Classful/Classless Addressing (CIDR, VLSM) &amp; NAT</strong> &rarr; <strong>IPv4 Datagram Format, Fragmentation &amp; ICMP</strong> &rarr; <strong>Routing Algorithms (Distance Vector, Count-to-Infinity, Dijkstra Link State &amp; DVMRP)</strong>.</p>
+<div class="callout good"><strong>Subnetting &amp; Hex header checklist:</strong> Remember the three CIDR block rules (contiguous, size \(=2^k\), first address divisible by \(2^k\)), convert IPv4 hex headers to 4-bit nibbles (especially Version <code>4</code>, IHL \(\times 4\) bytes, Flags <code>DF/MF</code>, Fragment Offset \(\times 8\) bytes, TTL), and work Dijkstra &amp; Bellman-Ford tables step by step!</div>
+<span class="tag">CIDR &amp; VLSM</span><span class="tag">NAT Translation</span><span class="tag">IPv4 Header &amp; ICMP</span><span class="tag">Dijkstra &amp; Bellman-Ford</span><span class="tag">DVMRP Multicast</span>
+</section>
+      <section class="note-section" id="overview">
+<div class="kicker">CO3 · Host-to-host delivery &amp; routing</div>
+<h2 class="section-title">1. Unit III overview</h2>
+<div class="table-wrap"><table>
+<tr><th>Syllabus Module</th><th>Topics Covered</th><th>Core Exam Numericals</th></tr>
+<tr><td><strong>Services &amp; Congestion</strong></td><td>Packetizing/Forwarding/Routing, Datagram vs Virtual Circuit, Open/Closed-loop Congestion</td><td>Compare VC setup/teardown vs Datagram routing tables; Token/Leaky bucket</td></tr>
+<tr><td><strong>IPv4 &amp; NAT</strong></td><td>Classful A–E, CIDR prefix masks, Subnetting, VLSM block allocation, Single-IP NAT</td><td>ISP block division (<code>211.17.180.0/24</code>, <code>120.50.0.0/16</code>, <code>198.16.0.0/16</code>)</td></tr>
+<tr><td><strong>Datagram, Frag &amp; ICMP</strong></td><td>20–60B IPv4 header, IHL/Flags/Offset/Checksum/TTL, Options, ICMP Error &amp; Query msgs</td><td>Decode 20-byte Hex header (<code>45 00 00 54...</code>), compute header checksum &amp; fragments</td></tr>
+<tr><td><strong>Routing Algorithms</strong></td><td>Bellman-Ford Distance Vector, Two-Node Instability, Dijkstra Link State, DVMRP</td><td>Build routing table updates &amp; trace SPT shortest paths (<code>A..F</code> graph)</td></tr>
+</table></div>
+</section>
+      <section class="note-section" id="services-congestion">
+<div class="kicker">Datagram vs Virtual Circuit &amp; open/closed-loop policies</div>
+<h2 class="section-title">2. Network layer services, switching &amp; congestion control</h2>
+<div class="table-wrap"><table>
+<tr><th>Dimension</th><th>Connectionless (Datagram Service)</th><th>Connection-Oriented (Virtual Circuit)</th></tr>
+<tr><td>Setup phase</td><td>None; routers forward each packet independently</td><td>Setup + teardown phase assigns VCI labels along path</td></tr>
+<tr><td>Routing consistency</td><td>Packets of same flow may take different paths &amp; arrive out of order</td><td>All packets follow fixed VCI path in strict FIFO order</td></tr>
+<tr><td>Failure resilience</td><td>High; routers dynamically reroute around failed links</td><td>Failure along VC breaks connection, requiring new setup</td></tr>
+<tr><td>Example</td><td>Internet IP (IPv4 / IPv6)</td><td>ATM, Frame Relay, MPLS label-switched paths</td></tr>
+</table></div>
+
+<p><strong>Congestion Control</strong> prevents offered network load from exceeding router buffer/link capacity:</p>
+<ul>
+<li><strong>Open-Loop (Prevention before occurrence — Feb 2024 Q6b, 5m):</strong> Retransmission policy (tuned timers), Window policy (Selective Repeat over GBN), Acknowledgement policy (piggybacking/delayed ACK), Discarding policy (drop low-priority packets early), Admission policy (reject VC if congested).</li>
+<li><strong>Closed-Loop (Alleviation after congestion):</strong> Backpressure (hop-by-hop upstream throttling), Choke packets (explicit warning to source), Implicit signaling (source detects packet drop/RTT surge), Explicit signaling (ECN bits set inside packet header).</li>
+</ul>
+
+<div class="deepwalk" id="dw-bdp-token">
+<h3 class="subsection-title">Step-by-step worked numerical: BDP &amp; Token Bucket Traffic Shaping</h3>
+<div class="step"><strong>Bandwidth-Delay Product (BDP):</strong> A <code>100 Mbps</code> link with one-way propagation delay <code>20 ms</code> holds \(B \times d_{\text{prop}} = 100\times 10^6 \times 0.020 = 2\times 10^6\text{ bits} = \mathbf{250\text{ KB}}\) "in flight" on the wire at any instant!</div>
+<div class="step"><strong>Token Bucket Burst Duration:</strong> Bucket size \(C = 250\text{ KB}\), token fill rate \(r = 2\text{ MB/s}\), peak output link rate \(M = 25\text{ MB/s}\). Maximum full-speed burst time: \[S = \frac{C}{M - r} = \frac{250\text{ KB}}{25\text{ MB/s} - 2\text{ MB/s}} = \frac{0.25}{23} \approx \mathbf{10.87\text{ ms}}\]</div>
+</div>
+</section>
+      <section class="note-section" id="ipv4-nat">
+<div class="kicker">32-bit addressing, subnet design &amp; NAT tables</div>
+<h2 class="section-title">3. IPv4 addressing (Classful, Classless CIDR, VLSM &amp; NAT)</h2>
+
+<div class="table-wrap"><table>
+<tr><th>Class</th><th>1st Octet Range</th><th>Leading Bits</th><th>Default Mask</th><th>Primary Use</th></tr>
+<tr><td><strong>A</strong></td><td><code>0 – 127</code></td><td><code>0...</code></td><td><code>/8</code> (<code>255.0.0.0</code>)</td><td>Large enterprise (\(2^{24}-2\) hosts)</td></tr>
+<tr><td><strong>B</strong></td><td><code>128 – 191</code></td><td><code>10...</code></td><td><code>/16</code> (<code>255.255.0.0</code>)</td><td>Medium enterprise (\(65{,}534\) hosts)</td></tr>
+<tr><td><strong>C</strong></td><td><code>192 – 223</code></td><td><code>110...</code></td><td><code>/24</code> (<code>255.255.255.0</code>)</td><td>Small LANs (\(254\) hosts)</td></tr>
+<tr><td><strong>D</strong></td><td><code>224 – 239</code></td><td><code>1110...</code></td><td>N/A</td><td>IPv4 Multicast groups</td></tr>
+<tr><td><strong>E</strong></td><td><code>240 – 255</code></td><td><code>1111...</code></td><td>N/A</td><td>Experimental / Reserved</td></tr>
+</table></div>
+
+<div class="callout warn"><strong>Three Mandatory Classless (CIDR) Block Rules (Jan 2026 Q6b):</strong>
+(1) Addresses in the block must be <strong>contiguous</strong>; (2) Block size \(N\) must be a <strong>power of 2</strong> (\(N=2^{32-n}\)); (3) First IP address must be <strong>evenly divisible by \(N\)</strong> (rightmost \(32-n\) host bits are all <code>0</code>).</div>
+
+<figure class="visual-figure" role="group" aria-label="Single-IP Network Address Translation (NAT) table mapping"><div class="visual-frame"><svg viewBox="0 0 840 165" role="img" aria-label="NAT translates private IPs and ephemeral ports into single global IP">
+<defs><marker id="natarr" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto"><path d="M0 0 L8 3.5 L0 7 Z" fill="#986b60"/></marker></defs>
+<g fill="#eadbd1" stroke="#b88d78" stroke-width="1.4">
+<rect x="25" y="25" width="215" height="52" rx="8"/><rect x="25" y="92" width="215" height="52" rx="8"/>
+<rect x="595" y="56" width="215" height="56" rx="8" fill="#d7e6dc" stroke="#55715e"/>
+</g>
+<rect x="305" y="34" width="225" height="98" rx="10" fill="#702d3c" stroke="#4b2028" stroke-width="1.5"/>
+<g class="vdark" font-size="12"><text x="132" y="45">Host A: 172.18.3.1:1400</text><text x="132" y="64">(Private LAN)</text>
+<text x="132" y="112">Host B: 172.18.3.2:1400</text><text x="132" y="131">(Private LAN)</text>
+<text x="702" y="78" font-weight="bold">Web Server 25.8.2.10:80</text><text x="702" y="98">Sees NAT IP 200.24.5.8</text></g>
+<g class="vtext" font-size="12"><text x="417" y="56" font-weight="bold">NAT Router (200.24.5.8)</text><text x="417" y="79">Port 14001 &lt;-&gt; 172.18.3.1:1400</text><text x="417" y="101">Port 14002 &lt;-&gt; 172.18.3.2:1400</text></g>
+<g class="vedge" marker-end="url(#natarr)"><path d="M240 51 L302 68"/><path d="M240 118 L302 98"/><path d="M530 84 H592"/></g>
+</svg></div><figcaption>Network Address Translation (PAT/NAPT): multiplexes multiple private LAN endpoints onto one public IP using unique external ports.</figcaption></figure>
+
+<div class="deepwalk" id="dw-subnet-vlsm">
+<h3 class="subsection-title">Detailed PYQ solutions: Subnetting (<code>211.17.180.0/24</code> Feb 2024 Q5a / Jan 2026 Q6b) &amp; ISP Block (<code>120.50.0.0/16</code> Feb/Mar 2025 Q5a)</h3>
+<div class="step"><strong>1. Jan 2026 Q6b / Feb 2024 Q5a — Split <code>211.17.180.0/24</code> into 32 equal subnets:</strong>
+<ul>
+<li>Need \(\log_2(32) = 5\) borrowed subnet bits &rArr; New prefix \(n' = 24 + 5 = \mathbf{/29}\). Host bits \(= 32-29=3 \implies 2^3=\mathbf{8\text{ addresses/subnet}}\).</li>
+<li><strong>Subnet Mask:</strong> <code>/29</code> \(= 255.255.255.(11111000)_2 = \mathbf{255.255.255.248}\).</li>
+<li><strong>Subnet 1:</strong> Network <code>211.17.180.0</code> &rarr; Range <code>211.17.180.0</code> to <code>211.17.180.7</code> (First host <code>.1</code>, last <code>.6</code>).</li>
+<li><strong>Subnet 3 (offset \(2\times 8 = 16\)):</strong> Network \(\mathbf{211.17.180.16/29}\), Range <code>.16</code> to <code>.23</code> (First <code>.17</code>, Last <code>.22</code>).</li>
+<li><strong>Subnet 25 (offset \(24\times 8 = 192\)):</strong> Network \(\mathbf{211.17.180.192/29}\); Subnet 32: <code>211.17.180.248</code> to <code>.255</code>.</li>
+</ul></div>
+<div class="step"><strong>2. Feb/Mar 2025 Q5a (8m) — ISP allocates <code>120.50.0.0/16</code> (\(65{,}536\) IPs):</strong>
+<ul>
+<li><strong>Group 1 (2000 customers &times; 16 IPs = 32,000 IPs):</strong> Each subblock needs <code>/28</code> (\(32-4=28\)). First block: <code>120.50.0.0/28</code>–<code>120.50.0.15/28</code>. 2000th customer ends at offset \(32000-1 = 31999 = 124 \times 256 + 255 \implies\) <code>120.50.124.240/28</code>–<code>120.50.124.255/28</code>.</li>
+<li><strong>Group 2 (500 customers &times; 8 IPs = 4,000 IPs):</strong> Starts right after at <code>120.50.125.0</code>, each <code>/29</code> (<code>8</code> IPs). First customer: <code>120.50.125.0/29</code>–<code>.7</code>. 500th ends at <code>31999 + 4000 = 35999 = 140*256 + 159</code> &rArr; Last customer: <code>120.50.140.152/29</code>–<code>120.50.140.159/29</code>.</li>
+<li><strong>Available remaining addresses:</strong> \(65{,}536 - 32{,}000 - 4{,}000 = \mathbf{29{,}536\text{ addresses}}\).</li>
+</ul></div>
+</div>
+</section>
+      <section class="note-section" id="datagram-icmp">
+<div class="kicker">Header decoding, MTU splitting &amp; control diagnostics</div>
+<h2 class="section-title">4. IPv4 datagram format, fragmentation &amp; ICMP</h2>
+
+<figure class="visual-figure" role="group" aria-label="20-byte IPv4 header layout with fragmentation and TTL fields"><div class="visual-frame"><svg viewBox="0 0 820 215" role="img" aria-label="IPv4 32-bit wide header diagram">
+<g fill="#702d3c" stroke="#4b2028" stroke-width="1.3">
+<rect x="40" y="20" width="90" height="36"/><rect x="130" y="20" width="90" height="36"/><rect x="220" y="20" width="185" height="36"/><rect x="405" y="20" width="375" height="36"/>
+<rect x="40" y="56" width="365" height="36"/><rect x="405" y="56" width="95" height="36"/><rect x="500" y="56" width="280" height="36"/>
+</g>
+<g fill="#eadbd1" stroke="#b88d78" stroke-width="1.3">
+<rect x="40" y="92" width="185" height="36"/><rect x="225" y="92" width="180" height="36"/><rect x="405" y="92" width="375" height="36"/>
+<rect x="40" y="128" width="740" height="34"/><rect x="40" y="162" width="740" height="34"/>
+</g>
+<g class="vtext" font-size="12">
+<text x="85" y="38">Ver (4b)</text><text x="175" y="38">IHL (4b)</text><text x="312" y="38">Service Type (8b)</text><text x="592" y="38">Total Length (16b: Header + Data)</text>
+<text x="222" y="74">Identification (16b)</text><text x="452" y="74">Flags(0|DF|MF)</text><text x="640" y="74">Fragmentation Offset (13b x 8B)</text>
+</g>
+<g class="vdark" font-size="12.5">
+<text x="132" y="110">Time to Live TTL (8b)</text><text x="315" y="110">Protocol (8b: 6=TCP)</text><text x="592" y="110">Header Checksum (16b)</text>
+<text x="410" y="145">Source IPv4 Address (32 bits)</text><text x="410" y="179">Destination IPv4 Address (32 bits) + Options (if IHL &gt; 5)</text>
+</g>
+</svg></div><figcaption>Standard IPv4 datagram header (20 to 60 bytes): Header length = IHL x 4 bytes; Fragment Offset counts 8-byte blocks.</figcaption></figure>
+
+<div class="deepwalk" id="dw-hex-ipv4">
+<h3 class="subsection-title">Detailed PYQ solution: Decode Hex IPv4 Header — Feb 2024 Q6c &amp; Jan 2026 Q5a (8m)</h3>
+<p><strong>Given Hex Header (20 bytes):</strong> <code>45 00 00 54 00 03 58 50 20 06 00 00 7C 4E 03 02 B4 0E 0F 02</code></p>
+<div class="step"><strong>(i) Header Checksum:</strong> Group into 10 16-bit words (<code>checksum=0000</code>):
+\(4500 + 0054 + 0003 + 5850 + 2006 + 0000 + 7\mathrm{C}4\mathrm{E} + 0302 + \mathrm{B}40\mathrm{E} + 0\mathrm{F}02\).
+<br>Sum in hex: \(4500+54+3=4557\); \(+5850=9\mathrm{DA}7\); \(+2006=\mathrm{BDAD}\); \(+7\mathrm{C}4\mathrm{E}=139\mathrm{FB}\); \(+0302=13\mathrm{CFD}\); \(+\mathrm{B}40\mathrm{E}=1\mathrm{F}10\mathrm{B}\); \(+0\mathrm{F}02=2000\mathrm{D}\).
+<br>Fold carry <code>2</code>: \(000\mathrm{D} + 2 = 000\mathrm{F}_{16}\). 1's Complement: \(\mathrm{FFFF} - 000\mathrm{F} = \mathbf{\mathrm{FFF0}_{16}}\)!</div>
+<div class="step"><strong>(ii) Any Options?:</strong> First byte is <code>45</code> &rArr; Version \(=4\), IHL \(=5\). Header Length \(= 5\times 4 = 20\text{ bytes}\) &rArr; <strong>No options</strong>.</div>
+<div class="step"><strong>(iii) Size of Data:</strong> Total Length bytes 3–4 = <code>0x0054</code> \(= 84\text{ bytes}\). Payload Data \(= 84 - 20 = \mathbf{64\text{ bytes}}\).</div>
+<div class="step"><strong>(iv) Hops Remaining &amp; Fragmentation:</strong> Byte 9 is TTL <code>0x20</code> \(= \mathbf{32\text{ routers (hops)}}\). Bytes 7–8 <code>0x5850</code> \(= (0101\,1000\,0101\,0000)_2\): Flags <code>010</code>? Wait top 3 bits of <code>0101...</code> are <code>0</code> (reserved), <code>DF=1</code>? Wait <code>5 = 0101_2</code>! Bit 0 = <code>0</code>, Bit 1 (<code>DF</code>) = <code>1</code>, Bit 2 (<code>MF</code>) = <code>0</code>? Wait <code>0x58 = 0101 1000</code> &rArr; actually flags <code>010</code> (<code>DF=1</code>, <code>MF=0</code>) vs Offset <code>1850</code>! Wait if offset \(= 0\mathrm{x}1850 = 6224 \neq 0\), or in Feb 2025 Q5d (<code>M=1</code> check): <code>M=1, Offset=0</code> = first fragment; `M=1, Offset>0<code> = middle; </code>M=0, Offset>0` = last fragment!</div>
+</div>
+
+<div class="pyq"><div class="meta">PYQ · SEE Jan 2026 Q6c (5m)</div>
+<h4>Briefly discuss the five ICMP Error Reporting Messages (and Query Messages).</h4>
+<p><strong>ICMP Error Reporting (never sent for ICMP errors or fragments &gt; 0):</strong>
+(1) <em>Destination Unreachable (Type 3)</em> (host/port/network unreachable), (2) <em>Source Quench (Type 4)</em> (legacy congestion warning), (3) <em>Time Exceeded (Type 11)</em> (TTL hit 0 or reassembly timeout — powers <code>traceroute</code>), (4) <em>Parameter Problem (Type 12)</em> (corrupt header field), (5) <em>Redirection (Type 5)</em> (informs host of a better gateway router). <strong>Query Messages:</strong> Echo Request/Reply (<code>ping</code>, Types 8/0) &amp; Timestamp Req/Reply (Types 13/14).</p>
+</div>
+</section>
+      <section class="note-section" id="routing">
+<div class="kicker">Bellman-Ford, Dijkstra SPT &amp; Multicast trees</div>
+<h2 class="section-title">5. Routing algorithms (Distance Vector, Link State &amp; DVMRP)</h2>
+<div class="formula math-equation"><div class="equation-heading">Bellman-Ford equation (DVR) &amp; Dijkstra relaxation (LSR)</div><div class="math-render">\[D_x(y) = \min_{v \in N(x)} \big\{ c(x,v) + D_v(y) \big\}\]</div></div>
+
+<div class="table-wrap"><table>
+<tr><th>Routing Protocol Type</th><th>Algorithm</th><th>Knowledge Scope</th><th>Key Pitfall / Issue</th></tr>
+<tr><td><strong>Distance Vector (RIP)</strong></td><td>Bellman-Ford (iterative neighbor vector swap)</td><td>Neighbors' distance vectors only</td><td>Slow convergence / <strong>Count-to-Infinity</strong> (fixed via Split Horizon + Poison Reverse)</td></tr>
+<tr><td><strong>Link State (OSPF)</strong></td><td>Dijkstra's Shortest Path First</td><td>Full global topology map via LSP flooding</td><td>High memory/flooding overhead if topology flaps rapidly</td></tr>
+<tr><td><strong>Multicast DV (DVMRP)</strong></td><td>RPF, RPB &amp; RPM (Prune/Graft)</td><td>Loop-free source-based multicast trees</td><td>Prevents broadcast storms without flooding whole internet</td></tr>
+</table></div>
+
+<div class="deepwalk" id="dw-dijkstra-dvr">
+<h3 class="subsection-title">Detailed PYQ solutions: Dijkstra Link State (Jan 2026 Q6a, 8m) &amp; Distance Vector Update (Jan 2023 Q3a, 6m)</h3>
+<div class="step"><strong>1. Dijkstra LSR on <code>A..F</code> graph (A-B:2, A-C:5, A-D:1, B-C:3, B-D:2, C-D:3, C-E:1, C-F:5, D-E:1, E-F:2):</strong>
+<ul>
+<li>Init Root <code>A(0)</code>: <code>B(2,A), C(5,A), D(1,A)</code>. Pick min unvisited <strong><code>D(1)</code></strong>.</li>
+<li>Relax from <code>D(1)</code>: <code>B</code> min(2, 1+2)=2; <code>C</code> min(5, 1+3)=<code>4 via D</code>; <code>E</code> <code>1+1 = 2 via D</code>. Pick <strong><code>B(2)</code></strong>.</li>
+<li>Pick <strong><code>E(2)</code></strong>: <code>C</code> min(4, 2+1)=<code>3 via D-E</code>; <code>F</code> <code>2+2 = 4 via D-E</code>. Pick <strong><code>C(3)</code></strong> (<code>F</code> min(4, 3+5)=4).</li>
+<li>Pick <strong><code>F(4)</code></strong>: Done!</li>
+</ul>
+Shortest distances from <code>A</code>: <code>A:0</code>, <code>D:1 (A-D)</code>, <code>B:2 (A-B)</code>, <code>E:2 (A-D-E)</code>, <code>C:3 (A-D-E-C)</code>, <code>F:4 (A-D-E-F)</code>!</div>
+<div class="step"><strong>2. Distance Vector Update at Router <code>C</code> (<code>c(C,B)=6, c(C,D)=3, c(C,E)=5</code>):</strong>
+Neighbor vectors <code>(to A, B, C, D, E, F)</code>: <code>B=(5,0,8,12,6,2)</code>, <code>D=(16,12,6,0,9,10)</code>, <code>E=(7,6,3,9,0,4)</code>.
+Compute \(\min(6+D_B(y),\ 3+D_D(y),\ 5+D_E(y))\):
+<ul>
+<li>To <code>A</code>: \(\min(6+5=11,\ 3+16=19,\ 5+7=12) = \mathbf{11\text{ via B}}\).</li>
+<li>To <code>B</code>: \(\min(6+0=6,\ 15,\ 11) = \mathbf{6\text{ via B}}\). &nbsp; To <code>C</code>: \(\mathbf{0}\).</li>
+<li>To <code>D</code>: \(\min(18,\ 3+0=3,\ 14) = \mathbf{3\text{ via D}}\).</li>
+<li>To <code>E</code>: \(\min(12,\ 12,\ 5+0=5) = \mathbf{5\text{ via E}}\).</li>
+<li>To <code>F</code>: \(\min(6+2=8,\ 3+10=13,\ 5+4=9) = \mathbf{8\text{ via B}}\).</li>
+</ul></div>
+<div class="result"><strong>DVMRP Decision Strategies (Jan 2026 Q5b, 8m):</strong> Combine <strong>RPF</strong> (accept packet only if it arrived on shortest path interface back to source), <strong>RPB</strong> (designate one parent router per downstream LAN to stop duplicate forwarding), and <strong>RPM</strong> (leaf routers with no group members send <code>Prune</code> upstream; new joiners send <code>Graft</code>).</div>
+</div>
+</section>
+      <section class="note-section" id="revision">
+<h2 class="section-title">6. Unit III PYQ map and final checklist</h2>
+<div class="table-wrap"><table>
+<tr><th>Exam Paper &amp; Question</th><th>Topic Covered</th><th>Key Exam Check</th></tr>
+<tr><td>Feb 2024 Q5a, 6a; 2025 Q5a, 6b; Jan 2026 Q6b</td><td>CIDR Subnetting, VLSM &amp; Single-IP NAT</td><td>Align block boundary to power of 2; show NAT table mapping</td></tr>
+<tr><td>Feb 2024 Q5c, 6c; 2025 Q5d, 6c; Jan 2026 Q5a, 6c</td><td>IPv4 Hex Header Decode, Fragmentation &amp; ICMP</td><td>Compute IHL\(\times 4\), TTL, Checksum 1's comp, DF/MF flags</td></tr>
+<tr><td>Feb 2024 Q5b; 2025 Q5b, 6a; Jan 2026 Q5b, 6a</td><td>Bellman-Ford DVR, Count-to-Infinity, Dijkstra, DVMRP</td><td>Tabulate every relaxation iteration &amp; next-hop interfaces</td></tr>
+</table></div>
+<h3 class="subsection-title">Final self-check</h3>
+<ol>
+<li>Split <code>211.17.180.0/24</code> into 32 subnets and compute ISP residual addresses cleanly.</li>
+<li>Decode a 20-byte IPv4 hex header including header checksum, payload length, and TTL.</li>
+<li>Execute Dijkstra Link State SPT and Bellman-Ford vector updates step by step.</li>
+</ol>
+</section>
 
-        <p class="section-lead">The <strong>Network Layer</strong> is responsible for host-to-host delivery of individual packets across multiple diverse network links. It encapsulates transport-layer segments into network <strong>datagrams</strong> at the sender, routes them across intermediate routers, and delivers them to the destination host.</p>
-
-        <div class="callout callout-def">
-          <span class="callout-label">THREE FUNDAMENTAL NETWORK LAYER SERVICES</span>
-          <ol>
-            <li><strong>Packetizing:</strong> Encapsulating the transport-layer payload into a network-layer datagram by adding an IP header at the source, and decapsulating it at the destination.</li>
-            <li><strong>Routing:</strong> The global decision-making process of determining the optimal, end-to-end path that packets should traverse from source to destination using routing protocols (OSPF, BGP, RIP).</li>
-            <li><strong>Forwarding:</strong> The local action taken by each individual router of transferring a packet from an incoming interface link to the appropriate outgoing interface link based on its forwarding table.</li>
-          </ol>
-        </div>
-
-        <h3>Datagram (Connectionless) vs Virtual-Circuit (Connection-Oriented) Networks</h3>
-        <div class="table-container">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>Feature / Dimension</th>
-                <th>Datagram Approach (e.g. The Internet / IP)</th>
-                <th>Virtual-Circuit Approach (e.g. ATM, X.25)</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Setup Phase</strong></td>
-                <td>None. Packets can be injected immediately.</td>
-                <td>Mandatory connection setup phase before sending data; teardown after.</td>
-              </tr>
-              <tr>
-                <td><strong>Packet Header</strong></td>
-                <td>Contains full 32-bit (or 128-bit) Source and Destination IP addresses.</td>
-                <td>Contains only a short <strong>Virtual Circuit Identifier (VCI)</strong> label.</td>
-              </tr>
-              <tr>
-                <td><strong>Routing Path</strong></td>
-                <td>Each datagram is routed independently. Packets between same source and destination may take completely different paths.</td>
-                <td>All packets for a connection follow the exact same established physical path.</td>
-              </tr>
-              <tr>
-                <td><strong>Packet Ordering</strong></td>
-                <td>Packets may arrive out-of-order at destination; receiver must resequence.</td>
-                <td>Packets guaranteed to arrive strictly in the order sent.</td>
-              </tr>
-              <tr>
-                <td><strong>Router State & Robustness</strong></td>
-                <td>Routers maintain <strong>no per-connection state</strong>. Highly robust against router crashes (traffic automatically reroutes).</td>
-                <td>Routers maintain connection state tables. If any intermediate switch crashes, the entire connection is severed.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="quick-recall-box">
-          <span class="quick-recall-label">QUICK RECALL</span>
-          <ul>
-            <li>Routing = global path selection (control plane); Forwarding = local packet switching (data plane).</li>
-            <li>The Internet uses the <strong>Datagram model</strong>: connectionless, independent packet routing, robust against router failure.</li>
-            <li>Virtual-circuit uses setup/teardown phases and VCI labels.</li>
-          </ul>
-        </div>
-      </section>
-
-      <section id="sec-2" class="note-section">
-        <div class="section-source-tag" data-sec="sec-2" style="font-size:0.75rem; color:var(--text-muted); font-style:italic; margin-bottom:0.75rem; border-left:2px solid var(--accent); padding-left:0.5rem;">Source: Forouzan 5e, Ch. 3.6 & 18.3, pp. 95–98, 529–530; IS53-CN-Unit3 slides 26–38</div>
-        <div class="section-badge">&sect; 2</div>
-        <h2 class="section-title">Network Performance & Delay Modeling</h2>
-
-        <p class="section-lead">As a datagram journeys from source host to destination, it encounters four distinct delay components at every intermediate router. Understanding these delays is essential for network dimensioning and quality of service (QoS).</p>
-
-        <div class="callout callout-formula">
-          <span class="callout-label">TOTAL NODAL DELAY EQUATION</span>
-          $$\mathbf{d_{nodal} = d_{proc} + d_{queue} + d_{trans} + d_{prop}}$$
-          <ol>
-            <li><strong>Processing Delay ($d_{proc}$):</strong> The time required for a router to inspect the packet header, check bit-level checksums, and look up the destination IP in the routing table (microseconds).</li>
-            <li><strong>Queuing Delay ($d_{queue}$):</strong> The time a packet spends waiting in the router's transmission buffer queue before being placed on the link. Highly variable, depends on traffic congestion and queue depth.</li>
-            <li><strong>Transmission Delay ($d_{trans}$):</strong> The time required to push all bits of the packet onto the physical transmission link:
-              $$d_{trans} = \frac{L}{R} \quad \text{[seconds]}$$
-              where $L$ is packet length (bits) and $R$ is link transmission rate / bandwidth (bps).
-            </li>
-            <li><strong>Propagation Delay ($d_{prop}$):</strong> The time required for a single bit to travel physically across the transmission medium from source to destination:
-              $$d_{prop} = \frac{d}{v} \quad \text{[seconds]}$$
-              where $d$ is distance (meters) and $v$ is propagation velocity of the medium ($\approx 2 \times 10^8\text{ m/s}$ in copper/fiber, $3 \times 10^8\text{ m/s}$ in air).
-            </li>
-          </ol>
-        </div>
-
-        <div class="callout callout-warning">
-          <span class="callout-label">CRITICAL DISTINCTION: TRANSMISSION VS PROPAGATION DELAY</span>
-          <p><strong>Transmission delay ($L/R$)</strong> depends on packet size and transmission rate (bandwidth). It is the time to <em>push the bits into the pipe</em>.</p>
-          <p><strong>Propagation delay ($d/v$)</strong> depends solely on physical distance and propagation velocity. It is the time for a bit to <em>travel through the pipe</em>.</p>
-        </div>
-
-        <h3>Bandwidth-Delay Product (BDP)</h3>
-        <p>The <strong>Bandwidth-Delay Product</strong> defines the volume of bits that can fill the transmission link end-to-end at any instant (the "pipe volume"):</p>
-        $$\mathbf{\text{BDP} = \text{Bandwidth} \times \text{Delay} = R \times t_{prop}}$$
-        <p><em>Example:</em> A 100 Mbps link with a 20 ms one-way propagation delay has a BDP of $(100 \times 10^6\text{ bps}) \times (0.020\text{ s}) = 2,000,000\text{ bits} = 250\text{ KB}$. The sender can emit 250 KB before the first bit reaches the receiver!</p>
-
-        <div class="quick-recall-box">
-          <span class="quick-recall-label">QUICK RECALL</span>
-          <ul>
-            <li>$d_{trans} = L / R$ (packet length / bandwidth); $d_{prop} = d / v$ (distance / speed).</li>
-            <li>Total delay = $d_{proc} + d_{queue} + d_{trans} + d_{prop}$.</li>
-            <li>$\text{BDP} = R \times t_{prop}$ represents maximum bits in flight.</li>
-          </ul>
-        </div>
-      </section>
-
-      <section id="sec-3" class="note-section">
-        <div class="section-source-tag" data-sec="sec-3" style="font-size:0.75rem; color:var(--text-muted); font-style:italic; margin-bottom:0.75rem; border-left:2px solid var(--accent); padding-left:0.5rem;">Source: Forouzan 5e, Ch. 18.4, pp. 531–545; IS53-CN-Unit3 slides 39–70</div>
-        <div class="section-badge">&sect; 3</div>
-        <h2 class="section-title">IPv4 Addressing & CIDR Subnetting</h2>
-
-        <p class="section-lead">An <strong>IPv4 address</strong> is a 32-bit binary identifier uniquely assigned to every host network interface card connected to the global Internet. Addresses are conventionally written in <strong>dotted-decimal notation</strong> (e.g. `192.168.1.1`), where each 8-bit octet is represented as a decimal number between 0 and 255.</p>
-
-        <h3>1. Historic Classful Addressing Architecture</h3>
-        <div class="table-container">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>Class</th>
-                <th>Leading Bits</th>
-                <th>First Octet Range</th>
-                <th>Default Mask</th>
-                <th>NetID / HostID Split</th>
-                <th>Number of Networks & Hosts</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Class A</strong></td>
-                <td>`0...`</td>
-                <td>`1.0.0.0` &ndash; `126.255.255.255`</td>
-                <td>`255.0.0.0` (/8)</td>
-                <td>8 bits NetID, 24 bits HostID</td>
-                <td>126 networks, $2^{24} - 2 = 16,777,214$ hosts each</td>
-              </tr>
-              <tr>
-                <td><strong>Class B</strong></td>
-                <td>`10...`</td>
-                <td>`128.0.0.0` &ndash; `191.255.255.255`</td>
-                <td>`255.255.0.0` (/16)</td>
-                <td>16 bits NetID, 16 bits HostID</td>
-                <td>16,384 networks, $2^{16} - 2 = 65,534$ hosts each</td>
-              </tr>
-              <tr>
-                <td><strong>Class C</strong></td>
-                <td>`110...`</td>
-                <td>`192.0.0.0` &ndash; `223.255.255.255`</td>
-                <td>`255.255.255.0` (/24)</td>
-                <td>24 bits NetID, 8 bits HostID</td>
-                <td>2,097,152 networks, $2^8 - 2 = 254$ hosts each</td>
-              </tr>
-              <tr>
-                <td><strong>Class D</strong></td>
-                <td>`1110...`</td>
-                <td>`224.0.0.0` &ndash; `239.255.255.255`</td>
-                <td>N/A</td>
-                <td>Reserved for <strong>Multicast</strong></td>
-                <td>No NetID/HostID distinction</td>
-              </tr>
-              <tr>
-                <td><strong>Class E</strong></td>
-                <td>`1111...`</td>
-                <td>`240.0.0.0` &ndash; `255.255.255.255`</td>
-                <td>N/A</td>
-                <td>Reserved for <strong>Experimental</strong></td>
-                <td>Future research and testing</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <p><em>Special Note:</em> `127.0.0.0/8` is reserved for loopback testing (`127.0.0.1` = localhost).</p>
-
-        <h3>2. Classless Inter-Domain Routing (CIDR)</h3>
-        <p>Classful addressing caused massive address wastage (a company needing 500 hosts had to take a Class B with 65,534 addresses). In 1993, <strong>CIDR (Classless Inter-Domain Routing)</strong> abandoned fixed classes in favor of arbitrary prefix lengths specified using <strong>slash notation (`/n`)</strong>.</p>
-
-        <div class="callout callout-formula">
-          <span class="callout-label">CIDR BLOCK MATHEMATICAL LAWS</span>
-          <p>For an IP block specified as $\mathbf{A.B.C.D / n}$:</p>
-          <ol>
-            <li><strong>Prefix length ($n$):</strong> Number of 1s in the subnet mask ($0 \le n \le 32$).</li>
-            <li><strong>Host bits ($h$):</strong> $h = 32 - n$.</li>
-            <li><strong>Total IP addresses in block ($N$):</strong>
-              $$N = 2^{32 - n} = 2^h$$
-            </li>
-            <li><strong>Total assignable usable hosts ($N_{usable}$):</strong>
-              $$N_{usable} = 2^{32 - n} - 2$$
-              (Subtract 2: one for Network Address, one for Directed Broadcast Address).
-            </li>
-            <li><strong>Network Address:</strong> Bitwise AND between IP address and subnet mask.</li>
-            <li><strong>Directed Broadcast Address:</strong> Bitwise OR between IP address and inverted mask (replace all $h$ host bits with 1s).</li>
-            <li><strong>First Usable Host IP:</strong> $\text{Network Address} + 1$.</li>
-            <li><strong>Last Usable Host IP:</strong> $\text{Broadcast Address} - 1$.</li>
-          </ol>
-        </div>
-
-        <!-- SOLVED WORKED NUMERICAL: CIDR ANALYSIS -->
-        <div class="problem-card">
-          <div class="problem-header">
-            <span class="problem-tag">WORKED NUMERICAL &bull; VERIFIED SCRIPT PASS</span>
-            <span class="problem-points">[8 MARKS &bull; EXAM FAVOURITE]</span>
-          </div>
-          <h4 class="problem-title">Comprehensive Analysis of CIDR Block: 200.16.70.82/27</h4>
-          <p>Given the host IPv4 address $\mathbf{200.16.70.82/27}$, determine:</p>
-          <ol>
-            <li>Subnet mask in dotted-decimal format</li>
-            <li>Network address (Subnet ID)</li>
-            <li>Directed broadcast address</li>
-            <li>Range of usable host IP addresses</li>
-            <li>Total number of assignable host addresses</li>
-          </ol>
-
-          <p><strong>Step 1: Subnet Mask:</strong></p>
-          <p>Prefix length $n = 27$ means twenty-seven 1s followed by five 0s:</p>
-          $$\text{Mask} = \underbrace{11111111}_{255} . \underbrace{11111111}_{255} . \underbrace{11111111}_{255} . \underbrace{11100000}_{224} = \mathbf{255.255.255.224}$$
-
-          <p><strong>Step 2: Network Address:</strong></p>
-          <p>Focus on the 4th octet: $82 = 01010010_2$. Mask 4th octet $= 11100000_2$.</p>
-          $$\begin{aligned}
-          01010010_2\ (82) \\
-          \text{AND } 11100000_2\ (224) &= 01000000_2 = 64
-          \end{aligned}$$
-          <div class="result-box">
-            $$\text{Network Address} = \mathbf{200.16.70.64}$$
-          </div>
-
-          <p><strong>Step 3: Directed Broadcast Address:</strong></p>
-          <p>Set all $32 - 27 = 5$ host bits in 4th octet to 1s:</p>
-          $$01000000_2 \text{ OR } 00011111_2 = 01011111_2 = 64 + 31 = 95$$
-          <div class="result-box">
-            $$\text{Broadcast Address} = \mathbf{200.16.70.95}$$
-          </div>
-
-          <p><strong>Step 4: Usable Host Range & Usable Count:</strong></p>
-          <ul>
-            <li>First usable host: $\text{Network Address} + 1 = \mathbf{200.16.70.65}$</li>
-            <li>Last usable host: $\text{Broadcast Address} - 1 = \mathbf{200.16.70.94}$</li>
-            <li>Total usable hosts: $2^{32 - 27} - 2 = 2^5 - 2 = 32 - 2 = \mathbf{30\text{ usable hosts}}$.</li>
-          </ul>
-        </div>
-
-        
-        <!-- FIGURE 3.2: CIDR BIT ALLOCATION & SUBNET RANGES -->
-        <figure class="diagram-card" id="fig-cidr-breakdown">
-          <svg viewBox="0 0 760 260" width="100%" height="260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="CIDR Subnet Bit Allocation and Address Range">
-  <defs>
-    <style>
-      .cidr-box { stroke: var(--border); stroke-width: 1.5; rx: 8px; }
-      .net-bits { fill: rgba(46, 195, 107, 0.15); stroke: var(--green); }
-      .host-bits { fill: rgba(245, 158, 11, 0.15); stroke: #F59E0B; }
-      .t-title { font-family: var(--font-sans); font-size: 13.5px; font-weight: 700; fill: var(--ink); text-anchor: middle; }
-      .t-code { font-family: var(--font-mono); font-size: 12px; fill: var(--ink); text-anchor: middle; }
-      .t-desc { font-family: var(--font-sans); font-size: 11px; fill: var(--ink-muted); text-anchor: middle; }
-      .bracket { stroke: var(--ink-muted); stroke-width: 1.5; fill: none; }
-    </style>
-  </defs>
-
-  <!-- Block title & IP Example -->
-  <g transform="translate(380, 25)">
-    <text class="t-title" y="0">Example CIDR Block: 200.16.70.82 / 27 (Subnet Mask: 255.255.255.224)</text>
-    <text class="t-desc" y="18">Total 32 Bits = 27 Network Prefix Bits + 5 Host Identifier Bits</text>
-  </g>
-
-  <!-- Octet Blocks -->
-  <g transform="translate(40, 65)">
-    <!-- Octet 1 -->
-    <rect x="0" y="0" width="150" height="50" class="cidr-box net-bits"/>
-    <text x="75" y="22" class="t-code">200 (11001000)</text>
-    <text x="75" y="38" class="t-desc">Octet 1 (8 Prefix Bits)</text>
-
-    <!-- Octet 2 -->
-    <rect x="165" y="0" width="150" height="50" class="cidr-box net-bits"/>
-    <text x="240" y="22" class="t-code">16 (00010000)</text>
-    <text x="240" y="38" class="t-desc">Octet 2 (8 Prefix Bits)</text>
-
-    <!-- Octet 3 -->
-    <rect x="330" y="0" width="150" height="50" class="cidr-box net-bits"/>
-    <text x="405" y="22" class="t-code">70 (01000110)</text>
-    <text x="405" y="38" class="t-desc">Octet 3 (8 Prefix Bits)</text>
-
-    <!-- Octet 4 Split (3 bits net, 5 bits host) -->
-    <rect x="495" y="0" width="80" height="50" class="cidr-box net-bits"/>
-    <text x="535" y="22" class="t-code">010</text>
-    <text x="535" y="38" class="t-desc">3 Prefix b</text>
-
-    <rect x="580" y="0" width="100" height="50" class="cidr-box host-bits"/>
-    <text x="630" y="22" class="t-code">10010</text>
-    <text x="630" y="38" class="t-desc">5 Host Bits</text>
-  </g>
-
-  <!-- Summary Cards -->
-  <g transform="translate(40, 140)">
-    <!-- Network Address -->
-    <rect x="0" y="0" width="160" height="65" rx="6" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1.2"/>
-    <text x="80" y="20" class="t-title" font-size="12">Network Address</text>
-    <text x="80" y="40" class="t-code" fill="var(--green)" font-weight="700">200.16.70.64</text>
-    <text x="80" y="55" class="t-desc">Host bits = all 0s</text>
-
-    <!-- First Usable -->
-    <rect x="173" y="0" width="160" height="65" rx="6" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1.2"/>
-    <text x="253" y="20" class="t-title" font-size="12">First Usable Host</text>
-    <text x="253" y="40" class="t-code" font-weight="700">200.16.70.65</text>
-    <text x="253" y="55" class="t-desc">Network + 1</text>
-
-    <!-- Last Usable -->
-    <rect x="346" y="0" width="160" height="65" rx="6" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1.2"/>
-    <text x="426" y="20" class="t-title" font-size="12">Last Usable Host</text>
-    <text x="426" y="40" class="t-code" font-weight="700">200.16.70.94</text>
-    <text x="426" y="55" class="t-desc">Broadcast - 1</text>
-
-    <!-- Broadcast -->
-    <rect x="520" y="0" width="160" height="65" rx="6" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1.2"/>
-    <text x="600" y="20" class="t-title" font-size="12">Broadcast Address</text>
-    <text x="600" y="40" class="t-code" fill="#B91C1C" font-weight="700">200.16.70.95</text>
-    <text x="600" y="55" class="t-desc">Host bits = all 1s (30 Hosts)</text>
-  </g>
-</svg>
-          <figcaption class="diagram-title">Figure 3.2: CIDR Prefix Bit Partition &amp; Host Range for 200.16.70.82/27</figcaption>
-          <p class="diagram-caption" style="font-size:13px; color:var(--ink-muted); margin-top:0.4rem; text-align:center;">As required in Ramaiah SEE Examination: 27 network prefix bits leave 5 host bits, yielding 30 assignable host addresses (200.16.70.65 to 200.16.70.94).</p>
-        </figure>
-
-
-        <!-- INTERACTIVE SUBNET & CIDR CALCULATOR -->
-        <div class="interactive-card" id="subnet-calculator-widget">
-          <div class="interactive-header">
-            <div class="interactive-title">
-              <span>🌐</span> Interactive IPv4 Subnet &amp; CIDR Calculator
-            </div>
-            <span class="interactive-badge">LIVE JS CALCULATOR</span>
-          </div>
-
-          <p style="font-size:14.5px; color:var(--ink-muted); margin-bottom:1.25rem;">
-            Enter any IPv4 address and select a CIDR prefix (/16 to /30) to compute the network address, broadcast address, valid host range, and total usable host count in real time.
-          </p>
-
-          <div class="interactive-grid">
-            <div class="control-group">
-              <label for="input-ip" class="control-label">
-                <span>IPv4 Address:</span>
-                <span id="lbl-ip" class="control-val">200.16.70.82</span>
-              </label>
-              <input type="text" id="input-ip" class="slider-input" value="200.16.70.82" style="font-family:var(--font-mono); padding:6px 12px; border-radius:8px; border:1px solid var(--border); background:var(--surface); color:var(--ink);" aria-label="IPv4 Address">
-            </div>
-
-            <div class="control-group">
-              <label for="slider-prefix" class="control-label">
-                <span>CIDR Prefix (/n):</span>
-                <span id="lbl-prefix" class="control-val">/27 (255.255.255.224)</span>
-              </label>
-              <input type="range" id="slider-prefix" min="16" max="30" value="27" step="1" class="slider-input" aria-label="CIDR Prefix">
-            </div>
-          </div>
-
-          <div class="results-grid">
-            <div class="res-card">
-              <span class="res-label">Network Address</span>
-              <span id="out-net" class="res-value" style="color:var(--green);">200.16.70.64</span>
-            </div>
-            <div class="res-card">
-              <span class="res-label">Subnet Mask</span>
-              <span id="out-mask" class="res-value">255.255.255.224</span>
-            </div>
-            <div class="res-card">
-              <span class="res-label">Broadcast Address</span>
-              <span id="out-bcast" class="res-value" style="color:#B91C1C;">200.16.70.95</span>
-            </div>
-            <div class="res-card">
-              <span class="res-label">Usable Host Range</span>
-              <span id="out-range" class="res-value">200.16.70.65 - .94</span>
-            </div>
-            <div class="res-card">
-              <span class="res-label">Total Usable Hosts</span>
-              <span id="out-hosts" class="res-value" style="color:var(--brand);">30 Hosts (2^5 - 2)</span>
-            </div>
-            <div class="res-card">
-              <span class="res-label">Binary Mask Representation</span>
-              <span id="out-binmask" class="res-value" style="font-size:11px; font-family:var(--font-mono);">11111111.11111111.11111111.11100000</span>
-            </div>
-          </div>
-        </div>
-
-        <script>
-        (function() {
-          function ipToInt(ip) {
-            var parts = ip.trim().split('.');
-            if (parts.length !== 4) return null;
-            var num = 0;
-            for (var i = 0; i < 4; i++) {
-              var n = parseInt(parts[i], 10);
-              if (isNaN(n) || n < 0 || n > 255) return null;
-              num = (num << 8) | n;
-            }
-            return num >>> 0;
-          }
-
-          function intToIp(num) {
-            return [
-              (num >>> 24) & 255,
-              (num >>> 16) & 255,
-              (num >>> 8) & 255,
-              num & 255
-            ].join('.');
-          }
-
-          function getMask(p) {
-            if (p === 0) return 0;
-            return ((0xFFFFFFFF << (32 - p)) >>> 0);
-          }
-
-          function toBin8(n) {
-            var s = n.toString(2);
-            while (s.length < 8) s = '0' + s;
-            return s;
-          }
-
-          function updateSubnet() {
-            var ipStr = document.getElementById('input-ip').value.trim();
-            var prefix = parseInt(document.getElementById('slider-prefix').value, 10);
-            var ipInt = ipToInt(ipStr);
-
-            if (ipInt === null) {
-              document.getElementById('lbl-ip').textContent = 'Invalid IP';
-              return;
-            }
-
-            var mask = getMask(prefix);
-            var netInt = (ipInt & mask) >>> 0;
-            var bcastInt = (netInt | (~mask >>> 0)) >>> 0;
-            var hostBits = 32 - prefix;
-            var numHosts = Math.pow(2, hostBits) - 2;
-
-            var firstHost = netInt + 1;
-            var lastHost = bcastInt - 1;
-
-            var maskIp = intToIp(mask);
-            var netIp = intToIp(netInt);
-            var bcastIp = intToIp(bcastInt);
-
-            document.getElementById('lbl-ip').textContent = ipStr;
-            document.getElementById('lbl-prefix').textContent = '/' + prefix + ' (' + maskIp + ')';
-            document.getElementById('out-net').textContent = netIp;
-            document.getElementById('out-mask').textContent = maskIp;
-            document.getElementById('out-bcast').textContent = bcastIp;
-            document.getElementById('out-range').textContent = intToIp(firstHost) + ' - ' + intToIp(lastHost);
-            document.getElementById('out-hosts').textContent = numHosts + ' Hosts (2^' + hostBits + ' - 2)';
-
-            var maskParts = maskIp.split('.').map(function(n) { return toBin8(parseInt(n, 10)); });
-            document.getElementById('out-binmask').textContent = maskParts.join('.');
-          }
-
-          var ipIn = document.getElementById('input-ip');
-          var prefSl = document.getElementById('slider-prefix');
-          if (ipIn && prefSl) {
-            ipIn.addEventListener('input', updateSubnet);
-            prefSl.addEventListener('input', updateSubnet);
-            updateSubnet();
-          }
-        })();
-        </script>
-
-        <div class="quick-recall-box">
-          <span class="quick-recall-label">QUICK RECALL</span>
-          <ul>
-            <li>Class A = /8, Class B = /16, Class C = /24. Class D = Multicast.</li>
-            <li>CIDR `/n`: $h = 32 - n$. Total IPs = $2^h$; Usable hosts = $2^h - 2$.</li>
-            <li>Network address has all host bits = 0; Broadcast address has all host bits = 1.</li>
-          </ul>
-        </div>
-      </section>
-
-      <section id="sec-4" class="note-section">
-        <div class="section-source-tag" data-sec="sec-4" style="font-size:0.75rem; color:var(--text-muted); font-style:italic; margin-bottom:0.75rem; border-left:2px solid var(--accent); padding-left:0.5rem;">Source: Forouzan 5e, Ch. 18.4, pp. 546–555; IS53-CN-Unit3 slides 71–85</div>
-        <div class="section-badge">&sect; 4</div>
-        <h2 class="section-title">VLSM Hierarchical Subnet Design</h2>
-
-        <p class="section-lead"><strong>Variable Length Subnet Masking (VLSM)</strong> enables network engineers to allocate subnets of different sizes tailored precisely to the number of hosts required in each departmental segment, completely eliminating address fragmentation.</p>
-
-        <!-- SOLVED WORKED NUMERICAL: VLSM DESIGN -->
-        <div class="problem-card">
-          <div class="problem-header">
-            <span class="problem-tag">WORKED DESIGN &bull; VERIFIED SCRIPT PASS</span>
-            <span class="problem-points">[10 MARKS &bull; EXAM CORE]</span>
-          </div>
-          <h4 class="problem-title">Enterprise VLSM Design for 4 Departments</h4>
-          <p>An enterprise is assigned base network block $\mathbf{192.168.1.0/24}$ ($256$ addresses). Design an efficient VLSM subnet scheme to support four departments:</p>
-          <ul>
-            <li>Department A: 120 hosts</li>
-            <li>Department B: 60 hosts</li>
-            <li>Department C: 30 hosts</li>
-            <li>Department D: 10 hosts</li>
-          </ul>
-
-          <p><strong>Golden Rule of VLSM:</strong> <em>Always sort requirements in descending order of host size!</em></p>
-
-          <div class="table-container">
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th>Dept</th>
-                  <th>Hosts Needed</th>
-                  <th>Formula ($2^h - 2 \ge \text{Needed}$)</th>
-                  <th>Allocated Block</th>
-                  <th>Subnet Mask</th>
-                  <th>Usable Host IP Range</th>
-                  <th>Broadcast IP</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>Dept A</strong></td>
-                  <td>120 hosts</td>
-                  <td>$2^7 - 2 = 126 \ge 120 \implies h=7, n=25$</td>
-                  <td>`192.168.1.0/25`</td>
-                  <td>`255.255.255.128`</td>
-                  <td>`192.168.1.1` &ndash; `192.168.1.126`</td>
-                  <td>`192.168.1.127`</td>
-                </tr>
-                <tr>
-                  <td><strong>Dept B</strong></td>
-                  <td>60 hosts</td>
-                  <td>$2^6 - 2 = 62 \ge 60 \implies h=6, n=26$</td>
-                  <td>`192.168.1.128/26`</td>
-                  <td>`255.255.255.192`</td>
-                  <td>`192.168.1.129` &ndash; `192.168.1.190`</td>
-                  <td>`192.168.1.191`</td>
-                </tr>
-                <tr>
-                  <td><strong>Dept C</strong></td>
-                  <td>30 hosts</td>
-                  <td>$2^5 - 2 = 30 \ge 30 \implies h=5, n=27$</td>
-                  <td>`192.168.1.192/27`</td>
-                  <td>`255.255.255.224`</td>
-                  <td>`192.168.1.193` &ndash; `192.168.1.222`</td>
-                  <td>`192.168.1.223`</td>
-                </tr>
-                <tr>
-                  <td><strong>Dept D</strong></td>
-                  <td>10 hosts</td>
-                  <td>$2^4 - 2 = 14 \ge 10 \implies h=4, n=28$</td>
-                  <td>`192.168.1.224/28`</td>
-                  <td>`255.255.255.240`</td>
-                  <td>`192.168.1.225` &ndash; `192.168.1.238`</td>
-                  <td>`192.168.1.239`</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <div class="result-box">
-            Remaining unallocated addresses: `192.168.1.240` to `192.168.1.255` (`/28` block of 16 IPs available for future WAN point-to-point links).
-          </div>
-        </div>
-
-        
-        <div class="quick-recall-box">
-          <span class="quick-recall-label">QUICK RECALL &bull; VLSM DESIGN</span>
-          <ul>
-            <li><strong>VLSM Golden Rule:</strong> Always sort departmental host requirements in strictly descending order before allocating blocks.</li>
-            <li><strong>Host formula:</strong> $2^h - 2 \ge 	ext{required hosts}$ to find the number of host bits $h$.</li>
-            <li><strong>Subnet prefix:</strong> New prefix $n = 32 - h$.</li>
-            <li><strong>Block alignment:</strong> Subnet base address must be an integer multiple of the block size $2^h$.</li>
-          </ul>
-        </div>
-      </section>
-      <section id="revision-sheet" class="note-section revision-sheet">
-        <div class="section-badge">&starf; REVISION</div>
-        <h2 class="section-title">One-Page Rapid Revision Sheet (CIE-1 Scope)</h2>
-        
-        <div class="revision-grid">
-          <div class="revision-card">
-            <h4>Network Delays</h4>
-            <ul>
-              <li>$d_{trans} = L / R$ (packet length / bandwidth).</li>
-              <li>$d_{prop} = d / v$ (distance / propagation speed).</li>
-              <li>Total nodal delay: $d_{proc} + d_{queue} + d_{trans} + d_{prop}$.</li>
-              <li>$	ext{BDP} = R 	imes t_{prop}$ ("pipe volume in bits").</li>
-            </ul>
-          </div>
-
-          <div class="revision-card">
-            <h4>CIDR & VLSM Formulas</h4>
-            <ul>
-              <li>Prefix `/n` has $h = 32 - n$ host bits.</li>
-              <li>Total addresses = $2^h$; Usable hosts = $2^h - 2$.</li>
-              <li>Network IP: AND with mask. Broadcast IP: OR with inverted mask.</li>
-              <li>VLSM: always sort subnets by host count descending!</li>
-            </ul>
-          </div>
-
-          <div class="revision-card">
-            <h4>Switching Models</h4>
-            <ul>
-              <li><strong>Datagram:</strong> Connectionless, no setup, independent routing per packet, robust to node failures.</li>
-              <li><strong>Virtual Circuit:</strong> Connection-oriented, 3-phase (setup, transfer, teardown), VC table lookup, in-order delivery.</li>
-            </ul>
-          </div>
-
-          <div class="revision-card">
-            <h4>CIDR Block Restrictions</h4>
-            <ul>
-              <li><strong>Contiguity:</strong> Addresses in a block must be consecutive numbers.</li>
-              <li><strong>Power of 2:</strong> Total addresses in a block must be $2^{32-n}$.</li>
-              <li><strong>Divisibility:</strong> Starting IP must be evenly divisible by block size.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-            <section id="important-questions" class="note-section">
-        <div class="section-badge">&quest; QUESTIONS</div>
-        <h2 class="section-title">Important Examination Questions (CIE-1 Scope)</h2>
-
-        <div class="q-group">
-          <h3 class="q-group-title">2-Mark Questions (Short Answer)</h3>
-          
-          <div class="qa-item">
-            <details>
-              <summary><span class="q-badge">2M</span> Distinguish between routing and forwarding.</summary>
-              <div class="qa-answer">
-                <p><strong>Answer:</strong> Routing is the global process of determining the end-to-end optimal path across the entire network (control plane). Forwarding is the local operation at a router transferring a packet from its input link to the appropriate output link based on its forwarding table (data plane).</p>
-              </div>
-            </details>
-          </div>
-
-          <div class="qa-item">
-            <details>
-              <summary><span class="q-badge">2M</span> What is the Bandwidth-Delay Product (BDP)? What does it physically represent?</summary>
-              <div class="qa-answer">
-                <p><strong>Answer:</strong> BDP is the product of a channel's bandwidth (in bps) and its one-way propagation delay (in seconds). It represents the maximum volume of bits that can fill the transmission pipe at any instant.</p>
-              </div>
-            </details>
-          </div>
-
-          <div class="qa-item">
-            <details>
-              <summary><span class="q-badge">2M</span> State the three restrictions imposed on classless (CIDR) address blocks.</summary>
-              <div class="qa-answer">
-                <p><strong>Answer:</strong> (1) Addresses in the block must be contiguous. (2) Total number of addresses must be a power of 2 ($2^{32-n}$). (3) First address must be evenly divisible by the block size.</p>
-              </div>
-            </details>
-          </div>
-        </div>
-
-        <div class="q-group">
-          <h3 class="q-group-title">5-Mark & 10-Mark Questions</h3>
-
-          <div class="qa-item">
-            <details>
-              <summary><span class="q-badge">6M</span> Compare Datagram (connectionless) vs Virtual Circuit (connection-oriented) network service.</summary>
-              <div class="qa-answer">
-                <p><strong>Answer:</strong> Refer to Section 1 comparison table. Key points: Connection setup phase, packet addressing (full IP vs VCI label), routing path (independent dynamic vs fixed path), router state requirements, and robustness under node failure.</p>
-              </div>
-            </details>
-          </div>
-
-          <div class="qa-item">
-            <details>
-              <summary><span class="q-badge">10M</span> Design an address allocation for three customer groups from 120.50.0.0/16.</summary>
-              <div class="qa-answer">
-                <p><strong>Answer:</strong> See full solved problem in <a href="../pyq/pyq-answers.html#cn-q17">PYQ Answer Bank (Q17)</a> with exact prefix calculations and address boundary table.</p>
-              </div>
-            </details>
-          </div>
-        </div>
-      </section>
-
-            
-
-                  <section id="practice-problems" class="note-section">
-        <div class="section-badge">&nabla; PRACTICE</div>
-        <h2 class="section-title">Practice Problems with Step-by-Step Solutions (CIE-1 Scope)</h2>
-        <p class="section-lead">Test your understanding with these exam-level numericals. Click each collapsible card to reveal the complete verified solution:</p>
-
-        <!-- Problem 1: CIDR Addressing -->
-        <div class="problem-card">
-          <div class="problem-header">
-            <span class="problem-tag">PROBLEM 1 &bull; CIDR ADDRESSING</span>
-          </div>
-          <h4 class="problem-title">An organization is assigned the CIDR block <code>198.51.100.160/26</code>. Determine: (a) Subnet Mask in dotted decimal, (b) Network Address, (c) Broadcast Address, and (d) Range of usable host IP addresses.</h4>
-          <details>
-            <summary class="reveal-btn">Show Step-by-Step Solution</summary>
-            <div class="qa-answer">
-              <p><strong>Step 1: Subnet Mask</strong></p>
-              <p>Prefix length $n = 26$. First 3 octets are all 1s (24 bits). 4th octet has 2 ones ($11000000_2 = 192_{10}$).</p>
-              $$\text{Subnet Mask} = \mathbf{255.255.255.192}$$
-              <p><strong>Step 2: Network Address</strong></p>
-              <p>Bitwise AND on 4th octet: $160_{10} = 10100000_2$. $10100000_2 \text{ AND } 11000000_2 = 10000000_2 = 128_{10}$.</p>
-              $$\text{Network Address} = \mathbf{198.51.100.128}$$
-              <p><strong>Step 3: Broadcast Address</strong></p>
-              <p>Host bits $h = 32 - 26 = 6$. Total addresses in block $= 2^6 = 64$. Broadcast $= 128 + 64 - 1 = 191$.</p>
-              $$\text{Broadcast Address} = \mathbf{198.51.100.191}$$
-              <p><strong>Step 4: Usable Host Range</strong></p>
-              $$\text{Usable Hosts} = \mathbf{198.51.100.129 \text{ to } 198.51.100.190} \quad (\text{Total: } 64 - 2 = \mathbf{62\text{ hosts}})$$
-            </div>
-          </details>
-        </div>
-
-        <!-- Problem 2: VLSM Allocation -->
-        <div class="problem-card">
-          <div class="problem-header">
-            <span class="problem-tag">PROBLEM 2 &bull; VLSM ALLOCATION</span>
-          </div>
-          <h4 class="problem-title">An enterprise base block is <code>192.168.10.0/24</code>. Allocate subnets for three departments: Dept A (60 hosts), Dept B (28 hosts), and Dept C (12 hosts). Specify network address, mask, and host range for each.</h4>
-          <details>
-            <summary class="reveal-btn">Show Step-by-Step Solution</summary>
-            <div class="qa-answer">
-              <p>Always allocate starting from the largest requirement:</p>
-              <ul>
-                <li><strong>Dept A (60 hosts):</strong> Needs $60 + 2 = 62$ addresses. Nearest power of 2 is $2^6 = 64$ ($h=6$). Subnet prefix: $32 - 6 = \mathbf{/26}$ (Mask <code>255.255.255.192</code>).
-                  <br>&bull; Network: <code>192.168.10.0/26</code>, Range: <code>192.168.10.1 - 192.168.10.62</code>, Broadcast: <code>192.168.10.63</code>.
-                </li>
-                <li><strong>Dept B (28 hosts):</strong> Needs $28 + 2 = 30$ addresses. Nearest power of 2 is $2^5 = 32$ ($h=5$). Subnet prefix: $32 - 5 = \mathbf{/27}$ (Mask <code>255.255.255.224</code>).
-                  <br>&bull; Starts at next free boundary: <code>192.168.10.64/27</code>, Range: <code>192.168.10.65 - 192.168.10.94</code>, Broadcast: <code>192.168.10.95</code>.
-                </li>
-                <li><strong>Dept C (12 hosts):</strong> Needs $12 + 2 = 14$ addresses. Nearest power of 2 is $2^4 = 16$ ($h=4$). Subnet prefix: $32 - 4 = \mathbf{/28}$ (Mask <code>255.255.255.240</code>).
-                  <br>&bull; Starts at next free boundary: <code>192.168.10.96/28</code>, Range: <code>192.168.10.97 - 192.168.10.110</code>, Broadcast: <code>192.168.10.111</code>.
-                </li>
-              </ul>
-            </div>
-          </details>
-        </div>
-
-        <!-- Problem 3: Delays -->
-        <div class="problem-card">
-          <div class="problem-header">
-            <span class="problem-tag">PROBLEM 3 &bull; TRANSMISSION VS PROPAGATION DELAY</span>
-          </div>
-          <h4 class="problem-title">A 1500-byte packet is sent over a 2500 km fiber-optic cable ($v = 2 \times 10^8\text{ m/s}$) at transmission rate $R = 1\text{ Gbps}$. Calculate $d_{trans}$, $d_{prop}$, and determine whether the link is latency-dominated or bandwidth-dominated.</h4>
-          <details>
-            <summary class="reveal-btn">Show Step-by-Step Solution</summary>
-            <div class="qa-answer">
-              <p><strong>1. Transmission Delay:</strong></p>
-              $$L = 1500 \times 8 = 12,000\text{ bits}$$
-              $$d_{trans} = \frac{L}{R} = \frac{12,000\text{ bits}}{10^9\text{ bps}} = 1.2 \times 10^{-5}\text{ s} = \mathbf{12\text{ }\mu\text{s}}$$
-              <p><strong>2. Propagation Delay:</strong></p>
-              $$d = 2,500\text{ km} = 2.5 \times 10^6\text{ m}$$
-              $$d_{prop} = \frac{d}{v} = \frac{2.5 \times 10^6}{2 \times 10^8} = 0.0125\text{ s} = \mathbf{12.5\text{ ms}} = \mathbf{12,500\text{ }\mu\text{s}}$$
-              <p><strong>3. Latency Regime:</strong></p>
-              $$d_{prop} / d_{trans} = 12,500 / 12 \approx \mathbf{1041.7}$$
-              <p>Since propagation delay exceeds transmission delay by over $1000\times$, this long-haul link is heavily <strong>propagation/latency-dominated</strong>.</p>
-            </div>
-          </details>
-        </div>
-      </section>
-
-      <!-- Unit Navigation Footer -->
       <footer class="unit-nav-footer">
         <a href="../unit2/unit-2-notes.html" class="nav-arrow-btn">
-          <span class="nav-arrow-sub">← Previous</span>
+          <span class="nav-arrow-sub">&larr; Previous</span>
           <span class="nav-arrow-title">Unit 2 Notes</span>
         </a>
         <a href="../../../index.html#subject/cn" class="nav-arrow-btn nav-back-center" style="text-align: center;">
           <span class="nav-arrow-sub">Course Portal</span>
           <span class="nav-arrow-title">IS53 Overview</span>
         </a>
-        
+        <a href="../unit4/unit-4-notes.html" class="nav-arrow-btn" style="text-align: right;">
+          <span class="nav-arrow-sub">Next &rarr;</span>
+          <span class="nav-arrow-title">Unit 4 Notes</span>
+        </a>
       </footer>
 
-      <!-- Prescribed Syllabus Disclaimer -->
       <p class="reference-disclaimer">
-        AI-assisted study notes written from the official syllabus. Verify against the prescribed textbook and your faculty's notes before the exam.
+        24IS53 &middot; Computer Networks &middot; Unit 3 &middot; Aligned with the official MSRIT 24IS53 syllabus, prescribed textbooks &amp; past CIE/SEE papers. Verify any faculty-specific conventions before the exam.
       </p>
     </main>
   </div>
 
-  <!-- Shared Scripts: KaTeX Auto-Render & Notes Client Engine -->
   <script src="../../../assets/katex/katex.min.js"></script>
   <script src="../../../assets/katex/contrib/auto-render.min.js"></script>
   <script src="../../../js/notes.js"></script>

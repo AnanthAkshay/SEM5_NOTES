@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unit 4: IPv6 & Transport Layer ARQ Protocols | CN Notes | SEM 5 ISE</title>
+  <meta name="description" content="Syllabus-aligned study notes for Computer Networks (24IS53) Unit 4: IPv6 addressing, 40-byte header, Extension headers, IPv4-to-IPv6 transitions, Transport services, Stop-and-Wait, Go-Back-N, Selective Repeat, and Piggybacking with solved PYQs.">
+
+  <!-- Prevent Theme Flash -->
+  <script>
+    (function() {
+      var saved = localStorage.getItem('sem5_theme_v1');
+      var theme = saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+
+  <!-- Google Fonts Preconnect & Styles -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Self-Hosted KaTeX Math Styles -->
+  <link rel="stylesheet" href="../../../assets/katex/katex.min.css">
+
+  <!-- Single Shared Notes Stylesheet -->
+  <link rel="stylesheet" href="../../../css/notes.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main notes</a>
+  <div id="reading-progress-bar" role="progressbar" aria-label="Reading progress" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+
+  <header class="notes-topbar">
+    <div class="notes-topbar-inner">
+      <div class="topbar-left">
+        <a href="../../../index.html#subject/cn" class="back-btn" title="Return to Computer Networks Page">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+          <span>IS53 Overview</span>
+        </a>
+        <nav class="breadcrumb-trail" aria-label="Breadcrumbs">
+          <span class="breadcrumb-sep">/</span>
+          <a href="../../../index.html">Semester V</a>
+          <span class="breadcrumb-sep">/</span>
+          <a href="../../../index.html#subject/cn">Computer Networks</a>
+          <span class="breadcrumb-sep">/</span>
+          <span class="breadcrumb-current">Unit 4</span>
+        </nav>
+      </div>
+
+      <div class="topbar-right">
+        <button id="mark-done-btn" class="pill-action-btn" data-file-id="cn-u4-notes" title="Mark this unit as studied">
+          <svg class="check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span>MARK AS DONE</span>
+        </button>
+
+        <button id="print-btn" class="pill-action-btn" title="Print notes or save as PDF">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+          <span class="btn-label-desktop">PRINT</span>
+        </button>
+
+        <button id="theme-toggle-btn" class="pill-action-btn icon-only" aria-label="Switch Theme" title="Toggle Dark/Light Mode">
+          <span id="theme-icon"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-toc-bar">
+    <button id="mobile-toc-btn" class="mobile-toc-pill" aria-expanded="false" aria-controls="notes-sidebar">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      <span>On this page</span>
+      <span class="toc-badge">Unit 4</span>
+    </button>
+  </div>
+
+  <div class="notes-container">
+    <aside class="notes-sidebar" id="notes-sidebar" aria-label="Table of Contents">
+      <div class="sidebar-header">
+        <span class="sidebar-label">Unit 4 contents</span>
+        <button id="close-toc-btn" class="close-toc-btn" aria-label="Close Table of Contents">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <nav class="toc-nav" id="toc-nav">
+        <ol class="toc-list">
+          <li class="toc-item"><a href="#study-guide" class="toc-link">How to use this guide</a></li>
+          <li class="toc-item"><a href="#overview" class="toc-link">1. Unit IV overview</a></li>
+          <li class="toc-item"><a href="#ipv6" class="toc-link">2. IPv6 addressing, packet format & extension headers</a></li>
+          <li class="toc-item"><a href="#ipv6-transition" class="toc-link">3. IPv4-to-IPv6 transition strategies</a></li>
+          <li class="toc-item"><a href="#transport-intro" class="toc-link">4. Transport services, Stop-and-Wait & Simple protocols</a></li>
+          <li class="toc-item"><a href="#arq-sliding" class="toc-link">5. Sliding window: Go-Back-N, Selective Repeat & Piggybacking</a></li>
+          <li class="toc-item"><a href="#revision" class="toc-link">6. Unit IV PYQ map & checklist</a></li>
+        </ol>
+      </nav>
+    </aside>
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <main class="notes-main" id="main-content">
+      <header class="notes-header-card" id="hero">
+        <div class="header-mono-label">24IS53 &middot; UNIT 4 &middot; ~45 min read</div>
+        <h1 class="notes-headline">IPv6 &amp; Transport Layer Reliability Protocols</h1>
+        <p class="notes-subheadline">IPv6 Addressing &amp; Extension Headers &middot; Dual Stack, Tunneling &amp; Translation &middot; Process-to-Process Ports &middot; Stop-and-Wait, Go-Back-N, Selective Repeat &amp; Piggybacking.</p>
+
+        <div class="syllabus-card">
+          <div class="syllabus-header-row">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+            <span>OFFICIAL SYLLABUS TOPICS COVERED</span>
+          </div>
+          <ul class="syllabus-list">
+            <li><strong>IPv6 Protocol:</strong> 128-bit IPv6 address representation, 40-byte packet format, Extension headers &amp; IPv4-to-IPv6 transition strategies.</li>
+            <li><strong>Transport Layer Basics:</strong> Port/socket addressing, Connectionless vs Connection-oriented services (FSMs excluded).</li>
+            <li><strong>ARQ Protocols:</strong> Simple protocol, Stop-and-Wait, Go-Back-N (\(W_s &lt; 2^m\)), Selective Repeat (\(W_s \le 2^{m-1}\)) &amp; Piggybacking.</li>
+          </ul>
+        </div>
+        <div class="source-links-card">
+          <span class="source-label">Course Hub:</span>
+          <a href="../../../index.html#subject/cn" class="source-link">24IS53 Syllabus &amp; Overview</a>
+        </div>
+      </header>
+
+      
+      <section class="note-section" id="study-guide">
+<div class="kicker">24IS53 · Syllabus-aligned edition</div>
+<h2 class="section-title">How to use this guide</h2>
+<p>Unit IV strictly follows the <strong>24IS53 Unit IV syllabus</strong>: <strong>IPv6 Addressing &amp; Packet Format</strong> &rarr; <strong>Extension Headers &amp; IPv4-to-IPv6 Transition</strong> &rarr; <strong>Transport Layer Services &amp; Basic Protocols</strong> &rarr; <strong>Stop-and-Wait, Go-Back-N, Selective Repeat &amp; Piggybacking</strong>.</p>
+<div class="callout good"><strong>ARQ Proof Priority (Jan 2026 Q8a &amp; CIE PYQs):</strong> Note that Transport Layer FSMs are excluded per syllabus, while <strong>window-size proofs (\(W_s &lt; 2^m\) for GBN and \(W_s \le 2^{m-1}\) for Selective Repeat)</strong> and IPv6 vs IPv4 header comparisons carry high marks!</div>
+<span class="tag">IPv6 40-Byte Header</span><span class="tag">Dual Stack &amp; Tunneling</span><span class="tag">Stop-and-Wait ARQ</span><span class="tag">Go-Back-N &amp; SR Proofs</span><span class="tag">2024–2026 PYQs</span>
+</section>
+      <section class="note-section" id="overview">
+<div class="kicker">CO4 · IPv6 &amp; reliable transport ARQ</div>
+<h2 class="section-title">1. Unit IV overview</h2>
+<div class="table-wrap"><table>
+<tr><th>Syllabus Module</th><th>Topics Covered</th><th>Core Exam Focus</th></tr>
+<tr><td><strong>IPv6 Addressing &amp; Format</strong></td><td>128-bit colon-hex, zero compression, 40B fixed base header, Extension headers</td><td>Draw 40B IPv6 header; contrast 8 fixed fields vs IPv4 variable fields</td></tr>
+<tr><td><strong>IPv4 &rarr; IPv6 Transition</strong></td><td>Dual Stack, 6in4 Tunneling, Header Translation (NAT64), Source fragmentation</td><td>Diagram packet encapsulation across IPv4 core islands</td></tr>
+<tr><td><strong>Transport Services</strong></td><td>Process-to-process port delivery, Connectionless vs Connection-Oriented, Simple/Stop-Wait</td><td>Explain socket multiplexing; calculate Stop-Wait link utilization</td></tr>
+<tr><td><strong>Sliding Window Protocols</strong></td><td>Go-Back-N (\(W_s &lt; 2^m\)), Selective Repeat (\(W_s \le 2^{m-1}\)), Piggybacking</td><td>Construct sequence-wrap ambiguity counterexamples for \(m = 2\)</td></tr>
+</table></div>
+</section>
+      <section class="note-section" id="ipv6">
+<div class="kicker">128-bit next-generation Internet Protocol</div>
+<h2 class="section-title">2. IPv6 addressing, packet format &amp; extension headers</h2>
+<p><strong>IPv6</strong> expands addresses from 32 bits to <strong>128 bits</strong> (\(3.4 \times 10^{38}\) addresses) written as 8 groups of 4 hex digits separated by colons (<code>2001:0DB8:0000:0000:0000:0000:0000:0001</code>), supporting Unicast, Anycast (nearest member), and Multicast (eliminating IPv4 broadcast storms).</p>
+
+<figure class="visual-figure" role="group" aria-label="Fixed 40-byte IPv6 base header format"><div class="visual-frame"><svg viewBox="0 0 820 205" role="img" aria-label="IPv6 40-byte base header fields">
+<g fill="#702d3c" stroke="#4b2028" stroke-width="1.3">
+<rect x="40" y="20" width="110" height="36"/><rect x="150" y="20" width="180" height="36"/><rect x="330" y="20" width="450" height="36"/>
+<rect x="40" y="56" width="370" height="36"/><rect x="410" y="56" width="185" height="36"/><rect x="595" y="56" width="185" height="36"/>
+</g>
+<g fill="#eadbd1" stroke="#b88d78" stroke-width="1.3">
+<rect x="40" y="92" width="740" height="44"/><rect x="40" y="136" width="740" height="44"/>
+</g>
+<g class="vtext" font-size="12.5">
+<text x="95" y="38">Ver=6 (4b)</text><text x="240" y="38">Traffic Class (8b)</text><text x="555" y="38">Flow Label (20 bits)</text>
+<text x="225" y="74">Payload Length (16 bits)</text><text x="502" y="74">Next Header (8b)</text><text x="687" y="74">Hop Limit (8b)</text>
+</g>
+<g class="vdark" font-size="13"><text x="410" y="114">Source IPv6 Address (128 bits = 16 bytes)</text><text x="410" y="158">Destination IPv6 Address (128 bits = 16 bytes)</text></g>
+</svg></div><figcaption>Fixed 40-byte IPv6 base header: drops checksum and intermediate-router fragmentation fields for hardware-speed forwarding.</figcaption></figure>
+
+<div class="table-wrap"><table>
+<tr><th>Comparison Criterion</th><th>IPv4 Header</th><th>IPv6 Header</th></tr>
+<tr><td>Address Size &amp; Base Length</td><td>32-bit; variable 20–60 bytes</td><td>128-bit; fixed 40 bytes (8 fields total)</td></tr>
+<tr><td>Header Checksum</td><td>Included (recomputed at every router!)</td><td><strong>Removed</strong> (handled by Link &amp; Transport layers)</td></tr>
+<tr><td>Fragmentation</td><td>Routers OR Source may fragment</td><td><strong>Source-only</strong> via Fragment Extension Header (MTU discovery)</td></tr>
+<tr><td>Options</td><td>Inside base header (<code>IHL &gt; 5</code>)</td><td>Moved cleanly to chained <strong>Next Header</strong> Extension Headers</td></tr>
+</table></div>
+
+<div class="deepwalk" id="dw-ipv6-compress">
+<h3 class="subsection-title">Step-by-step IPv6 compression &amp; Next-Header chaining</h3>
+<div class="step"><strong>Zero Compression Rules:</strong> (1) Drop leading zeros inside each 16-bit block (<code>0DB8</code> &rarr; <code>DB8</code>, <code>0000</code> &rarr; <code>0</code>); (2) Replace <strong>at most one</strong> contiguous run of <code>0</code> blocks with <code>::</code>. Thus <code>FE80:0000:0000:0000:0202:B3FF:FE1E:8329</code> becomes \(\mathbf{FE80::202:B3FF:FE1E:8329}\).</div>
+<div class="step"><strong>Extension Header Order (RFC 8200):</strong> Base Header (<code>Next Header = 0</code> Hop-by-Hop) &rarr; Routing (<code>43</code>) &rarr; Fragment (<code>44</code>) &rarr; Authentication AH (<code>51</code>) / ESP (<code>50</code>) &rarr; TCP (<code>6</code>) or UDP (<code>17</code>).</div>
+</div>
+</section>
+      <section class="note-section" id="ipv6-transition">
+<div class="kicker">Incremental Internet migration</div>
+<h2 class="section-title">3. Transition strategies from IPv4 to IPv6</h2>
+<figure class="visual-figure" role="group" aria-label="Three IPv4-to-IPv6 transition architectures"><div class="visual-frame"><svg viewBox="0 0 820 155" role="img" aria-label="Dual Stack, 6in4 Tunneling, and NAT64 Header Translation">
+<g fill="#702d3c" stroke="#4b2028" stroke-width="1.4">
+<rect x="25" y="25" width="235" height="105" rx="9"/><rect x="292" y="25" width="235" height="105" rx="9"/><rect x="560" y="25" width="235" height="105" rx="9" fill="#55715e" stroke="#364b3d"/>
+</g>
+<g class="vtext" font-size="12.5">
+<text x="142" y="50" font-weight="bold">1. Dual Stack Nodes</text><text x="142" y="75">Run IPv4 + IPv6 stacks</text><text x="142" y="98">Choose stack via DNS A/AAAA</text>
+<text x="410" y="50" font-weight="bold">2. Tunneling (6in4)</text><text x="410" y="75">Encapsulate IPv6 packet inside</text><text x="410" y="98">IPv4 payload (Proto = 41)</text>
+<text x="677" y="50" font-weight="bold">3. Header Translation</text><text x="677" y="75">Translate IPv6 &lt;-&gt; IPv4 header</text><text x="677" y="98">at NAT64 border gateway</text>
+</g>
+</svg></div><figcaption>Three coexistence mechanisms letting IPv6 islands communicate across legacy IPv4 infrastructure.</figcaption></figure>
+
+<div class="pyq"><div class="meta">PYQ · SEE Feb 2024 Q7a (8m), Feb/Mar 2025 Q7b/8b/8c (10+7+3m) &amp; Jan 2026 Q7a/c/8b</div>
+<h4>Discuss the three strategies for transitioning from IPv4 to IPv6, and contrast fragmentation in IPv4 vs IPv6.</h4>
+<p><strong>Solutions:</strong> (1) <strong>Dual Stack:</strong> Host/router supports both protocols simultaneously until target DNS proves compatibility; (2) <strong>Tunneling:</strong> Two IPv6 islands traverse an IPv4-only core by wrapping the IPv6 datagram as payload inside an IPv4 packet with <code>Protocol = 41</code>; (3) <strong>Header Translation:</strong> When an IPv6 sender communicates with an IPv4-only host, an intermediate gateway strips IPv6 fields and synthesizes an IPv4 header. <strong>Fragmentation Contrast:</strong> IPv4 routers fragment mid-path if packet &gt; link MTU; IPv6 forbids router fragmentation (routers return ICMPv6 <em>Packet Too Big</em>, forcing source Path MTU adjustment).</p>
+</div>
+</section>
+      <section class="note-section" id="transport-intro">
+<div class="kicker">Process-to-process sockets &amp; basic flow control</div>
+<h2 class="section-title">4. Transport layer services &amp; Stop-and-Wait protocol</h2>
+<p>While the Network layer delivers packets <em>host-to-host</em> (via IP), the <strong>Transport layer</strong> delivers segments <strong>process-to-process</strong> using 16-bit <strong>port numbers</strong> (<code>0–1023</code> Well-Known, <code>1024–49151</code> Registered, <code>49152–65535</code> Ephemeral). A unique communication endpoint is a <strong>socket address</strong> <code>(IP, Port)</code>.</p>
+
+<div class="formula math-equation"><div class="equation-heading">Stop-and-Wait efficiency (Link utilization U)</div><div class="math-render">\[U = \frac{T_{fr}}{T_{fr} + 2 T_p} = \frac{1}{1 + 2a},\qquad\text{where } a = \frac{T_p}{T_{fr}}\]</div></div>
+
+<div class="deepwalk" id="dw-stop-wait">
+<h3 class="subsection-title">Step-by-step worked numerical: Stop-and-Wait utilization &amp; ARQ recovery</h3>
+<p>Sender sends <code>1000-byte</code> (<code>8000-bit</code>) packets over a <code>10 Mbps</code> link of length <code>3000 km</code> (\(v=2\times 10^8\text{ m/s}\)):</p>
+<div class="step"><strong>Step 1 — Transmission &amp; Propagation Delays:</strong> \(T_{fr} = \frac{8000}{10^7} = 0.8\text{ ms}\);\quad \(T_p = \frac{3\times 10^6}{2\times 10^8} = 15\text{ ms}\).</div>
+<div class="step"><strong>Step 2 — Utilization \(U\):</strong> RTT \(= 2T_p = 30\text{ ms}\). So \(U = \frac{0.8}{0.8 + 30} = \frac{0.8}{30.8} \approx \mathbf{2.6\%}\)!</div>
+<div class="result"><strong>Why Pipelining Is Essential:</strong> Stop-and-Wait leaves the <code>10 Mbps</code> fiber idle <code>97.4%</code> of the time waiting for ACKs!</div>
+</div>
+
+<div class="pyq"><div class="meta">PYQ · SEE Feb 2024 Q7b, 8b, 8c &amp; Jan 2026 Q7b, 8c (6–8m)</div>
+<h4>Explain process-to-process communication &amp; Stop-and-Wait protocol behavior with flow diagram.</h4>
+<p>Show how sender buffers <code>Packet_i</code>, transmits with 1-bit alternating <code>seqNo (0/1)</code>, starts a retransmission timer, and discards duplicates at receiver via <code>ackNo = (R_n + 1) mod 2</code> if ACKs get lost, ensuring in-order delivery without silent loss.</p>
+</div>
+</section>
+      <section class="note-section" id="arq-sliding">
+<div class="kicker">Pipelined transport reliability &amp; window bounds</div>
+<h2 class="section-title">5. Go-Back-N, Selective Repeat &amp; Piggybacking</h2>
+<div class="table-wrap"><table>
+<tr><th>Protocol</th><th>Sender Window \(W_s\)</th><th>Receiver Window \(W_r\)</th><th>Packet Loss Handling &amp; Max Window Proof</th></tr>
+<tr><td><strong>Stop-and-Wait</strong></td><td>\(1\)</td><td>\(1\)</td><td>Wait ACK for every packet (\(2^{1}-1=1\))</td></tr>
+<tr><td><strong>Go-Back-N (GBN)</strong></td><td>\(\mathbf{2^m - 1}\)</td><td>\(1\) (strict FIFO)</td><td>Timeout resends <em>entire unacknowledged window</em>; \(W_s &lt; 2^m\) avoids ACK wraparound!</td></tr>
+<tr><td><strong>Selective Repeat (SR)</strong></td><td>\(\mathbf{2^{m-1}}\)</td><td>\(\mathbf{2^{m-1}}\)</td><td>Out-of-order packets buffered; only lost packet resent; \(W_s + W_r \le 2^m \implies W \le 2^{m-1}\)!</td></tr>
+</table></div>
+<p><strong>Piggybacking:</strong> In bidirectional full-duplex streams, rather than burning an entire empty header just to send an ACK, the host waits briefly for outgoing reverse data and attaches the <code>ACK</code> number inside that data packet's header.</p>
+
+<figure class="visual-figure" role="group" aria-label="Sequence wraparound failure diagram for GBN and Selective Repeat"><div class="visual-frame"><svg viewBox="0 0 820 155" role="img" aria-label="Sequence space m=2 showing safe window vs ambiguous wraparound">
+<g fill="#d7e6dc" stroke="#55715e" stroke-width="1.5">
+<rect x="35" y="38" width="85" height="44" rx="6"/><rect x="125" y="38" width="85" height="44" rx="6"/><rect x="215" y="38" width="85" height="44" rx="6"/>
+</g>
+<rect x="305" y="38" width="85" height="44" rx="6" fill="#f8e9e5" stroke="#9a3d3b" stroke-dasharray="5 4"/>
+<g fill="#d7e6dc" stroke="#55715e" stroke-width="1.5">
+<rect x="445" y="38" width="85" height="44" rx="6"/><rect x="535" y="38" width="85" height="44" rx="6"/>
+</g>
+<rect x="625" y="38" width="85" height="44" rx="6" fill="#f8e9e5" stroke="#9a3d3b" stroke-dasharray="5 4"/>
+<rect x="715" y="38" width="85" height="44" rx="6" fill="#f8e9e5" stroke="#9a3d3b" stroke-dasharray="5 4"/>
+<g class="vdark" font-size="13"><text x="77" y="60">Seq 0</text><text x="167" y="60">Seq 1</text><text x="257" y="60">Seq 2</text><text x="347" y="60">Seq 3 (guard)</text>
+<text x="487" y="60">Seq 0</text><text x="577" y="60">Seq 1</text><text x="667" y="60">Seq 2 (Rx)</text><text x="757" y="60">Seq 3 (Rx)</text></g>
+<text x="212" y="114" class="vlabel" text-anchor="middle">GBN (m=2): Max Ws = 2^2 - 1 = 3</text>
+<text x="622" y="114" class="vlabel" text-anchor="middle">SR (m=2): Max Ws = Wr = 2^(2-1) = 2</text>
+</svg></div><figcaption>Sequence-number space separation for m = 2 (seq numbers 0, 1, 2, 3): leaving unused slots prevents new packets from colliding with retransmitted old packets.</figcaption></figure>
+
+<div class="deepwalk" id="dw-gbn-sr-proof">
+<h3 class="subsection-title">Detailed PYQ solutions: Window Size Proofs (<code>m = 2</code>) — Jan 2026 Q8a &amp; CIE PYQs (6–8m)</h3>
+<div class="step"><strong>1. Why GBN requires \(W_s &lt; 2^m\) (<code>m = 2</code>, sequence space <code>{0,1,2,3}</code>):</strong>
+Suppose wrongly we use \(W_s = 2^2 = 4\). Sender sends <code>0, 1, 2, 3</code>, Receiver accepts all 4 and advances \(R_n\) back around to <code>0</code> (<code>ACK 0</code>). If ALL ACKs are lost, Sender times out and resends old packet <code>0</code>. Receiver is expecting <em>new</em> packet <code>0</code>, so it silently accepts the stale duplicate as new data! Keeping \(W_s \le 3\) leaves <code>Seq 3</code> impossible for the new window, guaranteeing old <code>0..2</code> vs new <code>3</code> never collide!</div>
+<div class="step"><strong>2. Why Selective Repeat requires \(W_s \le 2^{m-1}\) (<code>m = 2</code>, \(W_s = W_r = 2\)):</strong>
+If \(W_s = W_r = 3\) with <code>m=2</code>, Sender sends <code>0, 1, 2</code>; Receiver accepts all and slides receive window to accept <code>{3, 0, 1}</code>. If all ACKs are lost, Sender resends <code>0</code> &mdash; and Receiver mistakes old <code>0</code> for new <code>0</code> because <code>{3, 0, 1}</code> overlaps old <code>{0, 1, 2}</code>! Halving to \(W_s + W_r \le 2^m \implies W_s = W_r = 2\) keeps Sender <code>{0, 1}</code> disjoint from advanced Receiver <code>{2, 3}</code>!</div>
+</div>
+</section>
+      <section class="note-section" id="revision">
+<h2 class="section-title">6. Unit IV PYQ map and final checklist</h2>
+<div class="table-wrap"><table>
+<tr><th>Exam Paper &amp; Question</th><th>Topic Covered</th><th>Key Requirement</th></tr>
+<tr><td>Feb 2024 Q7a; 2025 Q7b,8b,8c; Jan 2026 Q7a,7c,8b</td><td>IPv6 Header, Extension Headers &amp; Transitions</td><td>Draw 40B layout; explain Dual Stack, 6in4 Tunnel (Proto=41), NAT64</td></tr>
+<tr><td>Feb 2024 Q7b,8b,8c; 2025 Q8a; Jan 2026 Q7b,8a,8c</td><td>Ports/Sockets, Stop-Wait, GBN (\(W_s &lt; 2^m\)) &amp; SR (\(2^{m-1}\))</td><td>Prove sequence wraparound counterexample at \(m = 2\)!</td></tr>
+</table></div>
+<h3 class="subsection-title">Final self-check</h3>
+<ol>
+<li>Compress IPv6 hex addresses cleanly and list all 8 fields of the 40-byte base header.</li>
+<li>Contrast Dual Stack, Tunneling, and Header Translation for IPv4 &rarr; IPv6 migration.</li>
+<li>Prove \(W_s &lt; 2^m\) for Go-Back-N and \(W_s = 2^{m-1}\) for Selective Repeat using <code>m=2</code>.</li>
+</ol>
+</section>
+
+      <footer class="unit-nav-footer">
+        <a href="../unit3/unit-3-notes.html" class="nav-arrow-btn">
+          <span class="nav-arrow-sub">&larr; Previous</span>
+          <span class="nav-arrow-title">Unit 3 Notes</span>
+        </a>
+        <a href="../../../index.html#subject/cn" class="nav-arrow-btn nav-back-center" style="text-align: center;">
+          <span class="nav-arrow-sub">Course Portal</span>
+          <span class="nav-arrow-title">IS53 Overview</span>
+        </a>
+        <a href="../unit5/unit-5-notes.html" class="nav-arrow-btn" style="text-align: right;">
+          <span class="nav-arrow-sub">Next &rarr;</span>
+          <span class="nav-arrow-title">Unit 5 Notes</span>
+        </a>
+      </footer>
+
+      <p class="reference-disclaimer">
+        24IS53 &middot; Computer Networks &middot; Unit 4 &middot; Aligned with the official MSRIT 24IS53 syllabus, prescribed textbooks &amp; past CIE/SEE papers. Verify any faculty-specific conventions before the exam.
+      </p>
+    </main>
+  </div>
+
+  <script src="../../../assets/katex/katex.min.js"></script>
+  <script src="../../../assets/katex/contrib/auto-render.min.js"></script>
+  <script src="../../../js/notes.js"></script>
+</body>
+</html>

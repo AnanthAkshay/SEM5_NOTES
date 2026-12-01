@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unit 5: UDP, TCP Congestion Control & DNS | CN Notes | SEM 5 ISE</title>
+  <meta name="description" content="Syllabus-aligned study notes for Computer Networks (24IS53) Unit 5: Transport ports, UDP, TCP segment structure, 3-way handshake, TCP error & Reno congestion control, and DNS namespace/resolution with 2024-2026 solved PYQs.">
+
+  <!-- Prevent Theme Flash -->
+  <script>
+    (function() {
+      var saved = localStorage.getItem('sem5_theme_v1');
+      var theme = saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+
+  <!-- Google Fonts Preconnect & Styles -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Self-Hosted KaTeX Math Styles -->
+  <link rel="stylesheet" href="../../../assets/katex/katex.min.css">
+
+  <!-- Single Shared Notes Stylesheet -->
+  <link rel="stylesheet" href="../../../css/notes.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main notes</a>
+  <div id="reading-progress-bar" role="progressbar" aria-label="Reading progress" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+
+  <header class="notes-topbar">
+    <div class="notes-topbar-inner">
+      <div class="topbar-left">
+        <a href="../../../index.html#subject/cn" class="back-btn" title="Return to Computer Networks Page">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+          <span>IS53 Overview</span>
+        </a>
+        <nav class="breadcrumb-trail" aria-label="Breadcrumbs">
+          <span class="breadcrumb-sep">/</span>
+          <a href="../../../index.html">Semester V</a>
+          <span class="breadcrumb-sep">/</span>
+          <a href="../../../index.html#subject/cn">Computer Networks</a>
+          <span class="breadcrumb-sep">/</span>
+          <span class="breadcrumb-current">Unit 5</span>
+        </nav>
+      </div>
+
+      <div class="topbar-right">
+        <button id="mark-done-btn" class="pill-action-btn" data-file-id="cn-u5-notes" title="Mark this unit as studied">
+          <svg class="check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span>MARK AS DONE</span>
+        </button>
+
+        <button id="print-btn" class="pill-action-btn" title="Print notes or save as PDF">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+          <span class="btn-label-desktop">PRINT</span>
+        </button>
+
+        <button id="theme-toggle-btn" class="pill-action-btn icon-only" aria-label="Switch Theme" title="Toggle Dark/Light Mode">
+          <span id="theme-icon"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-toc-bar">
+    <button id="mobile-toc-btn" class="mobile-toc-pill" aria-expanded="false" aria-controls="notes-sidebar">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      <span>On this page</span>
+      <span class="toc-badge">Unit 5</span>
+    </button>
+  </div>
+
+  <div class="notes-container">
+    <aside class="notes-sidebar" id="notes-sidebar" aria-label="Table of Contents">
+      <div class="sidebar-header">
+        <span class="sidebar-label">Unit 5 contents</span>
+        <button id="close-toc-btn" class="close-toc-btn" aria-label="Close Table of Contents">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <nav class="toc-nav" id="toc-nav">
+        <ol class="toc-list">
+          <li class="toc-item"><a href="#study-guide" class="toc-link">How to use this guide</a></li>
+          <li class="toc-item"><a href="#overview" class="toc-link">1. Unit V overview</a></li>
+          <li class="toc-item"><a href="#udp" class="toc-link">2. Port numbers & User Datagram Protocol (UDP)</a></li>
+          <li class="toc-item"><a href="#tcp-segment" class="toc-link">3. TCP features, segment & 3-way handshake</a></li>
+          <li class="toc-item"><a href="#tcp-congestion" class="toc-link">4. TCP error control & Reno congestion control</a></li>
+          <li class="toc-item"><a href="#dns" class="toc-link">5. Domain Name System (DNS) & name resolution</a></li>
+          <li class="toc-item"><a href="#revision" class="toc-link">6. Unit V PYQ map & checklist</a></li>
+        </ol>
+      </nav>
+    </aside>
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <main class="notes-main" id="main-content">
+      <header class="notes-header-card" id="hero">
+        <div class="header-mono-label">24IS53 &middot; UNIT 5 &middot; ~50 min read</div>
+        <h1 class="notes-headline">Transport Protocols (UDP, TCP) &amp; DNS</h1>
+        <p class="notes-subheadline">Port Numbers &amp; UDP &middot; TCP Segment &amp; 3-Way Handshake &middot; Lost Segment Recovery &amp; TCP Reno Congestion Control &middot; Domain Name System (DNS).</p>
+
+        <div class="syllabus-card">
+          <div class="syllabus-header-row">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+            <span>OFFICIAL SYLLABUS TOPICS COVERED</span>
+          </div>
+          <ul class="syllabus-list">
+            <li><strong>UDP &amp; Services:</strong> Transport services, 16-bit port addressing, 8-byte UDP datagram &amp; applications.</li>
+            <li><strong>Transmission Control Protocol:</strong> TCP services/features, 20-byte segment, 3-way handshake, error control &amp; Reno congestion control (Slow Start, AIMD, Fast Recovery).</li>
+            <li><strong>Domain Name System (DNS):</strong> Hierarchical namespace (Generic/Country), resource records &amp; Iterative/Recursive name resolution.</li>
+          </ul>
+        </div>
+        <div class="source-links-card">
+          <span class="source-label">Course Hub:</span>
+          <a href="../../../index.html#subject/cn" class="source-link">24IS53 Syllabus &amp; Overview</a>
+        </div>
+      </header>
+
+      
+      <section class="note-section" id="study-guide">
+<div class="kicker">24IS53 · Syllabus-aligned edition</div>
+<h2 class="section-title">How to use this guide</h2>
+<p>Unit V matches the official <strong>24IS53 Unit V syllabus</strong>: <strong>Transport Layer Port Numbers &amp; UDP</strong> &rarr; <strong>TCP Services, 20-Byte Segment Structure &amp; 3-Way Handshaking</strong> &rarr; <strong>TCP Flow/Error Control &amp; Reno Congestion Control</strong> &rarr; <strong>Domain Name System (DNS Namespace &amp; Iterative vs Recursive Resolution)</strong>.</p>
+<div class="callout good"><strong>High-probability 10-mark questions:</strong> Drawing the TCP 20-byte segment header &amp; 3-way handshake, sketching TCP Reno's sawtooth <code>cwnd</code> diagram (Slow Start, Congestion Avoidance, 3-Dup-ACK Fast Recovery vs Timeout), and comparing Iterative vs Recursive DNS name resolution!</div>
+<span class="tag">UDP 8B Header</span><span class="tag">TCP Segment &amp; Handshake</span><span class="tag">TCP Reno cwnd</span><span class="tag">DNS Resolution</span><span class="tag">2024–2026 PYQs</span>
+</section>
+      <section class="note-section" id="overview">
+<div class="kicker">CO5 · Transport protocols &amp; Internet naming</div>
+<h2 class="section-title">1. Unit V overview</h2>
+<div class="table-wrap"><table>
+<tr><th>Syllabus Module</th><th>Topics Covered</th><th>Key Exam Deliverables</th></tr>
+<tr><td><strong>UDP &amp; Ports</strong></td><td>Well-known ports, 8-byte header, pseudo-header checksum, streaming/DNS apps</td><td>Draw 8B UDP layout &amp; justify low-latency UDP over TCP</td></tr>
+<tr><td><strong>TCP Features &amp; Segment</strong></td><td>Byte-stream, full-duplex, 20–60B header, 6 flags, 3-way SYN handshake, 4-way teardown</td><td>Trace <code>SYN, SYN+ACK, ACK</code> with explicit <code>Seq</code>/<code>Ack</code> increments</td></tr>
+<tr><td><strong>TCP Error &amp; Congestion</strong></td><td>Lost segment recovery (RTO vs 3 Dup-ACK), Slow Start, Congestion Avoidance, Fast Recovery</td><td>Plot Reno <code>cwnd</code> progression &amp; <code>ssthresh</code> halving rounds</td></tr>
+<tr><td><strong>DNS</strong></td><td>Hierarchical domain space (Root, Generic, Country), DNS RR types, Iterative/Recursive lookup</td><td>Diagram local resolver to Root &rarr; TLD &rarr; Authoritative servers</td></tr>
+</table></div>
+</section>
+      <section class="note-section" id="udp">
+<div class="kicker">Lightweight connectionless multiplexing</div>
+<h2 class="section-title">2. Transport port numbers &amp; User Datagram Protocol (UDP)</h2>
+<p><strong>UDP</strong> adds minimal process-to-process multiplexing and optional checksum error checking directly on top of IP without connection handshakes, ACKs, flow control, or ordering delays.</p>
+
+<figure class="visual-figure" role="group" aria-label="8-byte UDP header and pseudo-header diagram"><div class="visual-frame"><svg viewBox="0 0 820 140" role="img" aria-label="UDP 8-byte header: Source Port, Dest Port, Length, Checksum">
+<g fill="#702d3c" stroke="#4b2028" stroke-width="1.4">
+<rect x="40" y="25" width="370" height="40"/><rect x="410" y="25" width="370" height="40"/>
+<rect x="40" y="65" width="370" height="40"/><rect x="410" y="65" width="370" height="40"/>
+</g>
+<g class="vtext" font-size="13.5">
+<text x="225" y="45">Source Port Number (16 bits)</text><text x="595" y="45">Destination Port Number (16 bits)</text>
+<text x="225" y="85">Total Length (16 bits: 8B header + data)</text><text x="595" y="85">UDP Checksum (16 bits + pseudo-header)</text>
+</g>
+</svg></div><figcaption>Complete 8-byte UDP header layout; Checksum covers a 12-byte IP pseudo-header (Src/Dst IP + Proto=17 + UDP Len) plus UDP segment.</figcaption></figure>
+
+<div class="table-wrap"><table>
+<tr><th>Standard Protocol</th><th>Default Port</th><th>Transport</th><th>Why UDP or TCP?</th></tr>
+<tr><td><strong>DNS</strong> (Query) / <strong>DHCP</strong> / <strong>SNMP</strong></td><td>53 / 67-68 / 161</td><td>UDP</td><td>Single request-response completes faster than a 3-way handshake!</td></tr>
+<tr><td><strong>VoIP / Live Streaming</strong></td><td>App-specific (RTP)</td><td>UDP</td><td>Late retransmitted audio frames are useless; timeliness &gt; 100% delivery</td></tr>
+<tr><td><strong>HTTP / HTTPS / SMTP / FTP</strong></td><td>80 / 443 / 25 / 20-21</td><td>TCP</td><td>Requires reliable, ordered, congestion-controlled byte streams</td></tr>
+</table></div>
+
+<div class="deepwalk" id="dw-udp-hex">
+<h3 class="subsection-title">Step-by-step worked numerical: Decode 8-byte UDP Hex Header</h3>
+<p>Given hex UDP header: <code>CB 84 00 0D 00 1C E2 17</code>:</p>
+<div class="step"><strong>Source &amp; Dest Ports:</strong> <code>0xCB84</code> \(= \mathbf{52100}\) (ephemeral client port); <code>0x000D</code> \(= \mathbf{13}\) (Daytime protocol server port).</div>
+<div class="step"><strong>Total Length &amp; Payload:</strong> <code>0x001C</code> \(= \mathbf{28\text{ bytes}}\) total datagram length. Data payload size \(= 28 - 8 = \mathbf{20\text{ bytes}}\).</div>
+</div>
+</section>
+      <section class="note-section" id="tcp-segment">
+<div class="kicker">Reliable full-duplex byte-stream connection</div>
+<h2 class="section-title">3. Transmission Control Protocol (TCP): segment &amp; 3-way handshake</h2>
+<p><strong>TCP</strong> provides connection-oriented, full-duplex, reliable, in-order byte-stream delivery. Every payload byte carries a 32-bit sequence number, allowing cumulative <code>ACK = next expected byte</code>.</p>
+
+<figure class="visual-figure" role="group" aria-label="20-byte TCP header and 3-way handshake timeline"><div class="visual-frame"><svg viewBox="0 0 840 245" role="img" aria-label="TCP 20-byte header fields">
+<g fill="#702d3c" stroke="#4b2028" stroke-width="1.3">
+<rect x="40" y="20" width="380" height="36"/><rect x="420" y="20" width="380" height="36"/>
+<rect x="40" y="56" width="760" height="36"/><rect x="40" y="92" width="760" height="36"/>
+</g>
+<g fill="#eadbd1" stroke="#b88d78" stroke-width="1.3">
+<rect x="40" y="128" width="110" height="36"/><rect x="150" y="128" width="90" height="36"/><rect x="240" y="128" width="180" height="36"/><rect x="420" y="128" width="380" height="36"/>
+<rect x="40" y="164" width="380" height="36"/><rect x="420" y="164" width="380" height="36"/>
+</g>
+<g class="vtext" font-size="12.5">
+<text x="230" y="38">Source Port (16 bits)</text><text x="610" y="38">Destination Port (16 bits)</text>
+<text x="420" y="74">Sequence Number (32 bits — first payload byte in segment)</text>
+<text x="420" y="110">Acknowledgement Number (32 bits — next byte expected)</text>
+</g>
+<g class="vdark" font-size="12">
+<text x="95" y="146">HLEN (4b)</text><text x="195" y="146">Res (6b)</text><text x="330" y="146">U | A | P | R | S | F</text><text x="610" y="146">Window Size rwnd (16 bits)</text>
+<text x="230" y="182">TCP Checksum (16 bits)</text><text x="610" y="182">Urgent Pointer (16 bits) + Options</text>
+</g>
+</svg></div><figcaption>20-byte minimum TCP Segment Header (5 x 4 bytes; up to 60 bytes with MSS/Window-Scale/SACK options).</figcaption></figure>
+
+<div class="deepwalk" id="dw-tcp-handshake">
+<h3 class="subsection-title">Detailed PYQ solution: TCP 3-Way Handshaking &amp; Byte Progression — Jan 2026 Q9c &amp; Feb 2024 Q10a (6–10m)</h3>
+<div class="step"><strong>Step 1 — <code>SYN</code> (`Client -> Server`):</strong> Client allocates <code>ISN = 8000</code> (consumes 1 sequence number even with 0 payload bytes!): sends <code>SYN=1, Seq=8000</code>.</div>
+<div class="step"><strong>Step 2 — <code>SYN + ACK</code> (`Server -> Client`):</strong> Server synchronizes its own <code>ISN = 15000</code> and acknowledges client's <code>SYN</code>: sends <code>SYN=1, ACK=1, Seq=15000, Ack=8001, rwnd=5000</code>.</div>
+<div class="step"><strong>Step 3 — <code>ACK</code> (`Client -> Server`):</strong> Client confirms Server's <code>ISN</code> (<code>Ack = 15001</code>) while keeping <code>Seq = 8001</code> (pure <code>ACK</code> with 0 payload consumes 0 seq numbers!). Full-duplex data transfer now begins!</div>
+<div class="step"><strong>4-Way Teardown (<code>FIN</code> + <code>ACK</code> per direction):</strong> Because TCP is full-duplex, either side sends <code>FIN=1</code> independently (closing its outbound half) until both directions close cleanly.</div>
+</div>
+</section>
+      <section class="note-section" id="tcp-congestion">
+<div class="kicker">Lost segments, Slow Start, AIMD &amp; Fast Recovery</div>
+<h2 class="section-title">4. TCP error control &amp; congestion control (Tahoe / Reno)</h2>
+
+<div class="formula math-equation"><div class="equation-heading">Effective transmission window &amp; Reno AIMD rules</div><div class="math-render">\[W_{\text{eff}} = \min(\mathrm{cwnd},\ \mathrm{rwnd}),\qquad \text{Slow Start: }\mathrm{cwnd} \leftarrow \mathrm{cwnd} + 1\ \text{per ACK},\qquad \text{CA: }\mathrm{cwnd} \leftarrow \mathrm{cwnd} + \frac{1}{\mathrm{cwnd}}\]</div></div>
+
+<figure class="visual-figure" role="group" aria-label="TCP Reno congestion window cwnd sawtooth progression"><div class="visual-frame"><svg viewBox="0 0 820 215" role="img" aria-label="Slow Start exponential rise, Congestion Avoidance linear climb, Fast Recovery on 3 Dup-ACK vs Timeout">
+<path d="M75 180 H765 M75 180 V25" stroke="#482c2d" stroke-width="2" fill="none"/>
+<path d="M75 170 L145 140 L185 60 L295 42 L295 102 L420 55 L420 170 L495 122 L595 95" fill="none" stroke="#702d3c" stroke-width="3"/>
+<line x1="75" y1="102" x2="755" y2="102" stroke="#55715e" stroke-dasharray="5 5" stroke-width="1.5"/>
+<g class="vlabel" font-size="11.5">
+<text x="165" y="135" fill="#702d3c">Slow Start (2x/RTT)</text>
+<text x="235" y="38">AIMD (+1/RTT)</text>
+<text x="310" y="88" fill="#55715e">3-Dup-ACK: Reno Fast Recovery (cwnd -&gt; ssthresh)</text>
+<text x="480" y="158" fill="#9a3d3b">RTO Timeout drops cwnd -&gt; 1 MSS!</text>
+</g>
+</svg></div><figcaption>TCP Reno congestion trajectory: gentle halving to ssthresh on 3 Duplicate ACKs (Fast Recovery) vs resetting cwnd = 1 MSS on hard Timeout.</figcaption></figure>
+
+<div class="deepwalk" id="dw-tcp-loss-reno">
+<h3 class="subsection-title">Detailed PYQ solutions: Handling Lost Segments (Feb 2024 Q9a) &amp; Reno TCP (Jan 2026 Q9a, 10m)</h3>
+<div class="step"><strong>1. Lost Segment Recovery (3-Duplicate ACKs = Fast Retransmit vs Timeout):</strong>
+Sender transmits Segments <code>1 (201..300)</code>, <code>2 (301..400)</code>, <code>3 (401..500)</code>, <code>4 (501..600)</code>, <code>5 (601..700)</code>. Segment <code>3</code> is lost. Receiver ACKs <code>401</code> on Segment <code>2</code>, and for out-of-order Segments <code>4</code>, <code>5</code>, <code>6</code> immediately sends three duplicate <code>ACK 401</code>! On receipt of the <strong>3rd duplicate ACK</strong>, TCP Reno immediately retransmits <code>401..500</code> <em>without waiting for the RTO timer to expire</em>!</div>
+<div class="step"><strong>2. Complete TCP Reno <code>cwnd</code> Trace (<code>MSS = 1</code>, init <code>ssthresh = 8</code>):</strong>
+<ul>
+<li>RTT 1–3 (Slow Start): `cwnd = 1 -> 2 -> 4 -> 8<code> (hits </code>ssthresh = 8`).</li>
+<li>RTT 4–7 (Congestion Avoidance AIMD): `cwnd = 9 -> 10 -> 11 -> 12`.</li>
+<li>At <code>cwnd = 12</code>, **3 Duplicate ACKs arrive**: Reno sets <code>ssthresh = 12/2 = 6</code>, enters Fast Recovery (<code>cwnd = 6+3 = 9</code>), and on recovery new-ACK resumes **linear Congestion Avoidance from <code>cwnd = 6</code>** (`6 -> 7 -> 8...`)!</li>
+<li>If a hard **Timeout** occurs at <code>cwnd = 12</code>, Reno sets <code>ssthresh = 6</code> and restarts Slow Start from <code>cwnd = 1</code>!</li>
+</ul></div>
+</div>
+</section>
+      <section class="note-section" id="dns">
+<div class="kicker">Hierarchical namespace &amp; query resolution</div>
+<h2 class="section-title">5. Domain Name System (DNS): hierarchy &amp; resolution</h2>
+<p><strong>DNS</strong> translates human-readable hostnames (<code>www.msrit.edu</code>) into numeric IP addresses via a distributed hierarchical tree divided into <strong>Generic Domains</strong> (<code>.com</code>, <code>.edu</code>, <code>.org</code>, <code>.gov</code>, <code>.net</code>), <strong>Country Domains</strong> (<code>.in</code>, <code>.uk</code>, <code>.jp</code>), and <strong>Inverse Domains</strong> (<code>in-addr.arpa</code> mapping IP &rarr; domain name).</p>
+
+<figure class="visual-figure" role="group" aria-label="Iterative vs Recursive DNS lookup hierarchy"><div class="visual-frame"><svg viewBox="0 0 820 195" role="img" aria-label="Client Recursive query to Local DNS, Iterative steps to Root, TLD, and Authoritative NS">
+<defs><marker id="dnsarr" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto"><path d="M0 0 L8 3.5 L0 7 Z" fill="#986b60"/></marker></defs>
+<g fill="#702d3c" stroke="#4b2028" stroke-width="1.4">
+<rect x="25" y="75" width="150" height="52" rx="9"/><rect x="255" y="75" width="175" height="52" rx="9" fill="#55715e" stroke="#364b3d"/>
+</g>
+<g fill="#eadbd1" stroke="#b88d78" stroke-width="1.4">
+<rect x="545" y="20" width="245" height="40" rx="8"/><rect x="545" y="80" width="245" height="40" rx="8"/><rect x="545" y="140" width="245" height="40" rx="8"/>
+</g>
+<g class="vtext" font-size="13"><text x="100" y="101">Stub Resolver</text><text x="342" y="101">Local DNS Server</text></g>
+<g class="vdark" font-size="12.5"><text x="667" y="40">1. Root Server (.)</text><text x="667" y="100">2. TLD Server (.edu / .in)</text><text x="667" y="160">3. Authoritative NS (msrit.edu)</text></g>
+<g class="vedge" marker-end="url(#dnsarr)">
+<path d="M175 101 H252"/><path d="M430 88 L542 44"/><path d="M430 101 H542"/><path d="M430 114 L542 156"/>
+</g>
+<text x="213" y="88" class="vlabel" text-anchor="middle">Recursive</text>
+<text x="485" y="34" class="vlabel" text-anchor="middle">Iterative</text>
+</svg></div><figcaption>Hybrid Internet DNS resolution: client sends 1 recursive query to its Local Resolver, which performs iterative referrals down Root -&gt; TLD -&gt; Authoritative NS and caches with TTL.</figcaption></figure>
+
+<div class="pyq"><div class="meta">PYQ · SEE Feb 2024 Q9b, 10b, 10c; Feb/Mar 2025 Q10a &amp; Jan 2026 Q10b (6–10m)</div>
+<h4>Explain Iterative vs Recursive DNS resolution and illustrate how DNS helps an e-mail program find a recipient's mail server IP.</h4>
+<p><strong>Solved Walkthrough (Feb 2024 Q10c):</strong> Suppose user sends email to <code>bob@example.edu</code>: (1) Sender's Mail Transfer Agent (MTA, e.g., SMTP client) strips domain <code>example.edu</code>; (2) Queries DNS for an <strong>MX (Mail Exchanger)</strong> resource record of <code>example.edu</code>; (3) DNS returns canonical mail host <code>mail.example.edu</code>; (4) MTA then issues a second DNS query for the <strong>A / AAAA record</strong> of <code>mail.example.edu</code>, receives IPv4/IPv6 address, and opens TCP Port 25 SMTP connection!</p>
+</div>
+</section>
+      <section class="note-section" id="revision">
+<h2 class="section-title">6. Unit V PYQ map and final checklist</h2>
+<div class="table-wrap"><table>
+<tr><th>Exam Paper &amp; Question</th><th>Topic Covered</th><th>Key Requirement</th></tr>
+<tr><td>Feb 2024 Q8a; Jan 2026 Q9b</td><td>UDP Header &amp; Applications</td><td>Draw 8B header, explain pseudo-header &amp; DNS/VoIP speed advantage</td></tr>
+<tr><td>Feb 2024 Q9a,10a; 2025 Q9a,9b; Jan 2026 Q9a,9c,10a</td><td>TCP Segment, 3-Way Handshake, Lost Segments &amp; Reno <code>cwnd</code></td><td>Show <code>SYN/ACK</code> numbers, Fast Retransmit vs RTO, Slow Start/AIMD curve</td></tr>
+<tr><td>Feb 2024 Q9b,10b,10c; 2025 Q10a; Jan 2026 Q10b</td><td>DNS Namespace, Record Types &amp; Resolution</td><td>Contrast Recursive vs Iterative resolution &amp; MX+A e-mail resolution</td></tr>
+</table></div>
+<h3 class="subsection-title">Final self-check</h3>
+<ol>
+<li>Explain UDP's 8-byte header and why DNS, DHCP, and streaming prefer UDP.</li>
+<li>Trace a complete TCP 3-way handshake and 4-way teardown with explicit sequence numbers.</li>
+<li>Sketch TCP Reno congestion control contrasting 3-Dup-ACK Fast Recovery vs Timeout reset.</li>
+<li>Trace Recursive + Iterative DNS queries including MX mail lookup and TTL caching.</li>
+</ol>
+</section>
+
+      <footer class="unit-nav-footer">
+        <a href="../unit4/unit-4-notes.html" class="nav-arrow-btn">
+          <span class="nav-arrow-sub">&larr; Previous</span>
+          <span class="nav-arrow-title">Unit 4 Notes</span>
+        </a>
+        <a href="../../../index.html#subject/cn" class="nav-arrow-btn nav-back-center" style="text-align: center;">
+          <span class="nav-arrow-sub">Course Portal</span>
+          <span class="nav-arrow-title">IS53 Overview</span>
+        </a>
+      </footer>
+
+      <p class="reference-disclaimer">
+        24IS53 &middot; Computer Networks &middot; Unit 5 &middot; Aligned with the official MSRIT 24IS53 syllabus, prescribed textbooks &amp; past CIE/SEE papers. Verify any faculty-specific conventions before the exam.
+      </p>
+    </main>
+  </div>
+
+  <script src="../../../assets/katex/katex.min.js"></script>
+  <script src="../../../assets/katex/contrib/auto-render.min.js"></script>
+  <script src="../../../js/notes.js"></script>
+</body>
+</html>

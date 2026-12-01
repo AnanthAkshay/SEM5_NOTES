@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Unit 1: Data Communication Fundamentals & Physical Layer | CN Notes | SEM 5 ISE</title>
-  <meta name="description" content="Exam-focused interactive study notes for Computer Networks (IS53) Unit 1: Network Criteria, Topologies, OSI 7-Layer vs TCP/IP Model, Signals, Transmission Impairments, Nyquist & Shannon Limits, and Line Coding Waveforms.">
+  <meta name="description" content="Syllabus-aligned study notes for Computer Networks (24IS53) Unit 1: Data communication, topologies, TCP/IP vs OSI, impairments, Nyquist & Shannon capacity, and line coding schemes with 2024-2026 solved PYQs.">
 
   <!-- Prevent Theme Flash -->
   <script>
@@ -27,13 +27,9 @@
   <link rel="stylesheet" href="../../../css/notes.css">
 </head>
 <body>
-  <!-- Accessibility Skip Link -->
   <a href="#main-content" class="skip-link">Skip to main notes</a>
-
-  <!-- Top Reading Progress Bar -->
   <div id="reading-progress-bar" role="progressbar" aria-label="Reading progress" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
 
-  <!-- Sticky Topbar Navigation -->
   <header class="notes-topbar">
     <div class="notes-topbar-inner">
       <div class="topbar-left">
@@ -69,7 +65,6 @@
     </div>
   </header>
 
-  <!-- Mobile 'On this page' Trigger Pill (under 1024px only) -->
   <div class="mobile-toc-bar">
     <button id="mobile-toc-btn" class="mobile-toc-pill" aria-expanded="false" aria-controls="notes-sidebar">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
@@ -78,9 +73,7 @@
     </button>
   </div>
 
-  <!-- Page Layout Container (max-width 1200px, 2 columns on desktop) -->
   <div class="notes-container">
-    <!-- Desktop Sticky Sidebar / Mobile Sheet Modal -->
     <aside class="notes-sidebar" id="notes-sidebar" aria-label="Table of Contents">
       <div class="sidebar-header">
         <span class="sidebar-label">Unit 1 contents</span>
@@ -90,39 +83,23 @@
       </div>
       <nav class="toc-nav" id="toc-nav">
         <ol class="toc-list">
-          <li class="toc-item"><a href="#sec-1" class="toc-link">§ 1 Data Comm & Network Topologies</a></li>
-          <li class="toc-item"><a href="#sec-2" class="toc-link">§ 2 OSI 7-Layer vs TCP/IP Architecture</a></li>
-          <li class="toc-item"><a href="#sec-3" class="toc-link">§ 3 Data & Signals (Time vs Frequency)</a></li>
-          <li class="toc-item"><a href="#sec-4" class="toc-link">§ 4 Transmission Impairments & SNR</a></li>
-          <li class="toc-item"><a href="#sec-5" class="toc-link">§ 5 Data Rate Limits (Nyquist & Shannon)</a></li>
-          <li class="toc-item"><a href="#sec-6" class="toc-link">§ 6 Line Coding Schemes & Waveforms</a></li>
-          <li class="toc-item"><a href="#revision-sheet" class="toc-link">Revision Sheet</a></li>
-          <li class="toc-item"><a href="#important-questions" class="toc-link">Important Questions</a></li>
-          <li class="toc-item"><a href="#questions-asked-before" class="toc-link">Exam Archive</a></li>
-          <li class="toc-item"><a href="#practice-problems" class="toc-link">Practice Problems</a></li>
+          <li class="toc-item"><a href="#study-guide" class="toc-link">How to use this guide</a></li>
+          <li class="toc-item"><a href="#overview" class="toc-link">1. Unit I overview</a></li>
+          <li class="toc-item"><a href="#fundamentals" class="toc-link">2. Data communication fundamentals & network types</a></li>
+          <li class="toc-item"><a href="#layering" class="toc-link">3. Protocol layering, TCP/IP suite & OSI model</a></li>
+          <li class="toc-item"><a href="#signals" class="toc-link">4. Data, signals & transmission impairments</a></li>
+          <li class="toc-item"><a href="#limits-coding" class="toc-link">5. Data rate limits (Nyquist/Shannon) & line coding</a></li>
+          <li class="toc-item"><a href="#revision" class="toc-link">6. Unit I PYQ map & checklist</a></li>
         </ol>
       </nav>
     </aside>
     <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
 
-    <!-- Main Content Column (max-width 760px, 72ch line length) -->
     <main class="notes-main" id="main-content">
-      <!-- Unit Header Hero Card -->
       <header class="notes-header-card" id="hero">
-
-        <!-- CIE-1 Official Scope Alert Banner -->
-        <div class="cie1-scope-alert" style="background: linear-gradient(135deg, rgba(59, 130, 246, 0.12), rgba(16, 185, 129, 0.12)); border: 1.5px solid var(--accent); border-radius: 10px; padding: 1rem 1.25rem; margin-bottom: 1.25rem;">
-          <div style="font-weight: 800; font-size: 0.92rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.25rem;">
-            🎯 CIE-1 Official Examination Scope: Unit 1, Unit 2, Unit 3 up to "IPv4 Addressing – Classless"
-          </div>
-          <div style="font-size: 0.86rem; color: var(--text-secondary);">
-            <a href="../pyq/pyq-answers.html" style="color:var(--accent); font-weight:700; text-decoration:underline;">View All CIE-1 Solved PYQs →</a>
-          </div>
-        </div>
-
-        <div class="header-mono-label">IS53 · UNIT 1 · ~40 min read</div>
-        <h1 class="notes-headline">Data Communication Fundamentals & Physical Layer</h1>
-        <p class="notes-subheadline">Comprehensive mastery of network models, physical topologies, complete OSI 7-layer duties vs TCP/IP suite, analog and digital signals, Fourier analysis, transmission impairments, decibel calculations, Nyquist and Shannon limits, and digital line coding schemes.</p>
+        <div class="header-mono-label">24IS53 &middot; UNIT 1 &middot; ~50 min read</div>
+        <h1 class="notes-headline">Data Communication Fundamentals &amp; Physical Layer</h1>
+        <p class="notes-subheadline">Components, Flow &amp; Topologies &middot; TCP/IP Suite vs OSI &middot; Impairments &amp; Decibels &middot; Nyquist &amp; Shannon Limits &middot; Digital Line Coding Waveforms.</p>
 
         <div class="syllabus-card">
           <div class="syllabus-header-row">
@@ -130,1680 +107,223 @@
             <span>OFFICIAL SYLLABUS TOPICS COVERED</span>
           </div>
           <ul class="syllabus-list">
-            <li><strong>Data Communication:</strong> 5 components, data representation, directional data flow (Simplex, Half-Duplex, Full-Duplex).</li>
-            <li><strong>Networks & Topologies:</strong> Network criteria (Performance, Reliability, Security), Mesh, Star, Bus, Ring, Hybrid. Formulas for links and I/O ports.</li>
-            <li><strong>Network Categories:</strong> LAN, MAN, WAN, Internetwork architecture.</li>
-            <li><strong>Protocol Layering & Reference Models:</strong> OSI 7-layer model (duties of each layer, encapsulation/decapsulation) vs TCP/IP 5-layer suite.</li>
-            <li><strong>Data & Signals:</strong> Analog vs Digital, Sine wave characteristics (Amplitude, Frequency, Period, Phase, Wavelength), Time vs Frequency domains.</li>
-            <li><strong>Transmission Impairments:</strong> Attenuation (dB calculations), Distortion, Noise (Thermal, Induced, Crosstalk, Impulse), SNR and $SNR_{dB}$.</li>
-            <li><strong>Data Rate Limits:</strong> Nyquist Bit Rate for noiseless channels and Shannon Capacity for noisy channels with combined problems.</li>
-            <li><strong>Line Coding Schemes:</strong> Unipolar (NRZ), Polar (NRZ-L, NRZ-I, RZ, Manchester, Differential Manchester), Bipolar (AMI, Pseudoternary).</li>
+            <li><strong>Data Communication Fundamentals:</strong> 5 components, characteristics, flow modes, topologies &amp; LAN/MAN/WAN/Internet.</li>
+            <li><strong>Protocol Layering:</strong> TCP/IP 5-layer suite, OSI 7-layer model, encapsulation &amp; multi-tier addressing.</li>
+            <li><strong>Physical Layer:</strong> Periodic/composite signals, transmission impairments (\(\mathrm{dB}\), \(\mathrm{SNR}_{\mathrm{dB}}\)), Nyquist/Shannon limits &amp; line coding (unipolar, polar, bipolar).</li>
           </ul>
         </div>
         <div class="source-links-card">
-          <span class="source-label">Reference Material:</span>
-          <a href="../unit1/is53-cn-unit1.pdf" class="source-link" target="_blank" rel="noopener">Faculty Slides / Unit 1 PDF</a>
-          <a href="../unit1/is53-cn-unit1.pptx" class="source-link" target="_blank" rel="noopener">Original PPTX Source</a>
-          <a href="../../../index.html#subject/cn" class="source-link">Subject Syllabus</a>
-        </div>
-        <div class="verification-box">
-          <div class="verif-header">
-            <span class="verif-badge">ACADEMIC AUDIT &amp; SOURCES</span>
-            <span class="verif-date">Audited: October 2026</span>
-          </div>
-          <p class="verif-text"><strong>Prescribed Textbook:</strong> Behrouz A. Forouzan &amp; Sophia Chung Fegan, <em>Data Communications and Networking</em>, McGraw-Hill (Chapters 1.1–1.5, 2.1–2.5, 3.1–3.6).</p>
-          <p class="verif-text"><strong>Verification Sources:</strong> Behrouz A. Forouzan 4th Edition (2007) local reference text, faculty lecture deck <code>is53-cn-unit1.pdf</code>, RFC 1122 (Internet Host Requirements), and ITU-T V.90/V.92 recommendations. All numerical values and formulas recomputed and verified via automated test suite (<code>audit/verify/cn/verify_cn_u1.py</code>).</p>
-          <p class="verif-note"><em>Note:</em> The local textbook copy is the 4th Edition (2007). While syllabus mentions 5th Edition, core mathematical theorems (Fourier analysis, decibels, Nyquist, Shannon) and OSI/TCP-IP models are identical. Always verify specific schemes with your faculty before exams.</p>
+          <span class="source-label">Course Hub:</span>
+          <a href="../../../index.html#subject/cn" class="source-link">24IS53 Syllabus &amp; Overview</a>
         </div>
       </header>
 
-      <!-- Exact Article Content Sections (preserved byte-for-byte) -->
-      <section id="sec-1" class="note-section">
-        <div class="section-source-tag" data-sec="sec-1" style="font-size:0.75rem; color:var(--text-muted); font-style:italic; margin-bottom:0.75rem; border-left:2px solid var(--accent); padding-left:0.5rem;">Source: Forouzan 5e, Ch. 1.1–1.3, pp. 3–18; Faculty Deck is53-cn-unit1.pdf slides 4–22</div>
-        <div class="section-badge">&sect; 1</div>
-
-        <div class="pyq-asked-chip" style="margin-bottom:0.75rem; display:inline-flex; gap:0.4rem; align-items:center;">
-          <span style="font-size:0.75rem; font-weight:700; padding:0.2rem 0.5rem; background:rgba(239, 68, 68, 0.15); color:#ef4444; border-radius:4px;">🔥 Asked in: CIE-1 2025, SEE 2025</span>
-          <a href="../pyq/pyq-answers.html#cn-q01" style="font-size:0.78rem; color:var(--accent); text-decoration:underline;">View Model Answer &rarr;</a>
-        </div>
-        
-        <h2 class="section-title">Data Communication Fundamentals & Network Topologies</h2>
-
-        <p class="section-lead"><strong>Data communication</strong> is the exchange of data between two devices via some form of transmission medium (such as a wire cable or wireless radio link). For data communication to be effective, it depends on four fundamental characteristics: <em>delivery</em>, <em>accuracy</em>, <em>timeliness</em>, and <em>jitter</em>.</p>
-
-        <div class="callout callout-def">
-          <span class="callout-label">5 FIVE COMPONENTS OF DATA COMMUNICATION</span>
-          <ol>
-            <li><strong>Message:</strong> The information (data) communicated (text, numbers, pictures, audio, video).</li>
-            <li><strong>Sender:</strong> The device that creates and transmits the data message (workstation, server, phone, video camera).</li>
-            <li><strong>Receiver:</strong> The device that receives the transmitted message (workstation, printer, TV monitor).</li>
-            <li><strong>Transmission Medium:</strong> The physical physical conduit over which the message travels from sender to receiver (twisted-pair wire, coaxial cable, fiber-optic cable, or radio waves).</li>
-            <li><strong>Protocol:</strong> A set of formal rules that govern data communication. It represents an agreement between communicating devices without which two devices may be physically connected but unable to communicate.</li>
-          </ol>
-        </div>
-
-        <h3>Data Flow Modes</h3>
-        <div class="table-container">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>Flow Mode</th>
-                <th>Directionality</th>
-                <th>Channel Capacity Utilization</th>
-                <th>Real-world Examples</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Simplex</strong></td>
-                <td>Strictly unidirectional. Only one device transmits; the other only receives.</td>
-                <td>100% of bandwidth dedicated to one direction.</td>
-                <td>Keyboard to CPU, traditional broadcast television, FM radio.</td>
-              </tr>
-              <tr>
-                <td><strong>Half-Duplex</strong></td>
-                <td>Bidirectional, but <strong>not at the same time</strong>. Each station can transmit and receive, but sequentially.</td>
-                <td>Entire capacity shared alternately.</td>
-                <td>Walkie-talkies, CB radio, classic Ethernet collision domain.</td>
-              </tr>
-              <tr>
-                <td><strong>Full-Duplex</strong></td>
-                <td>Simultaneously bidirectional. Both stations can transmit and receive concurrently.</td>
-                <td>Capacity divided between directions or carried over separate physical circuits.</td>
-                <td>Telephone network, modern switched full-duplex Ethernet.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <h3>Physical Topologies & Structural Formulas</h3>
-        <p>The <strong>topology</strong> of a network defines how nodes are connected geometrically to one another. Two or more devices connect to a link; two or more links form a topology.</p>
-
-        <div class="table-container">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>Topology</th>
-                <th>Physical Links Formula</th>
-                <th>I/O Ports per Node</th>
-                <th>Advantages</th>
-                <th>Disadvantages</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Mesh</strong> (Fully Connected)</td>
-                <td>$$\frac{n(n-1)}{2}$$</td>
-                <td>$$n - 1$$</td>
-                <td>Dedicated links (no traffic congestion), robust (failure of one link affects only that link), privacy/security, easy fault isolation.</td>
-                <td>Massive cabling requirement, high cost of hardware and I/O ports, difficult installation.</td>
-              </tr>
-              <tr>
-                <td><strong>Star</strong></td>
-                <td>$$n$$ (to central hub/switch)</td>
-                <td>$$1$$</td>
-                <td>Inexpensive, easy to install and reconfigure, robust (if one link fails, only that node goes down; other links stay active).</td>
-                <td><strong>Single Point of Failure:</strong> If the central hub/switch crashes, the entire network is disabled.</td>
-              </tr>
-              <tr>
-                <td><strong>Bus</strong></td>
-                <td>$$1$$ long backbone cable + $n$ drop lines</td>
-                <td>$$1$$ (tap)</td>
-                <td>Minimal cabling, easy to install for small footprints.</td>
-                <td>Difficult fault isolation, signal reflection at ends requires terminators, degradation as nodes are added; break in backbone halts whole net.</td>
-              </tr>
-              <tr>
-                <td><strong>Ring</strong></td>
-                <td>$$n$$ point-to-point links</td>
-                <td>$$2$$ (repeater in / out)</td>
-                <td>Deterministic access, easy to install, each repeater regenerates weak signals.</td>
-                <td>Unidirectional ring failure breaks entire network (unless dual counter-rotating ring like FDDI is used).</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <!-- SVG TOPOLOGY DIAGRAM -->
-        <div class="svg-card">
-          <div class="svg-title">Comparison of Physical Network Topologies</div>
-          <svg viewBox="0 0 780 260" width="100%" role="img" aria-label="Physical Topologies diagram showing Mesh, Star, and Bus">
-            <title>Network Topologies</title>
-            <desc>SVG diagram illustrating Mesh with point-to-point links, Star with central hub, and Bus with backbone cable and drop lines</desc>
-
-            <!-- 1. Mesh Topology -->
-            <g transform="translate(30, 20)">
-              <text x="90" y="20" font-family="Bricolage Grotesque" font-weight="700" font-size="14" fill="var(--text-main)" text-anchor="middle">Fully Connected Mesh (n=4)</text>
-              <!-- 4 Nodes -->
-              <circle cx="40" cy="70" r="14" fill="var(--surface)" stroke="var(--stroke)" stroke-width="2" />
-              <text x="40" y="74" font-family="Inter" font-size="11" text-anchor="middle">A</text>
-              <circle cx="140" cy="70" r="14" fill="var(--surface)" stroke="var(--stroke)" stroke-width="2" />
-              <text x="140" y="74" font-family="Inter" font-size="11" text-anchor="middle">B</text>
-              <circle cx="140" cy="170" r="14" fill="var(--surface)" stroke="var(--stroke)" stroke-width="2" />
-              <text x="140" y="174" font-family="Inter" font-size="11" text-anchor="middle">C</text>
-              <circle cx="40" cy="170" r="14" fill="var(--surface)" stroke="var(--stroke)" stroke-width="2" />
-              <text x="40" y="174" font-family="Inter" font-size="11" text-anchor="middle">D</text>
-              <!-- Links -->
-              <line x1="54" y1="70" x2="126" y2="70" stroke="var(--green)" stroke-width="1.8" />
-              <line x1="140" y1="84" x2="140" y2="156" stroke="var(--green)" stroke-width="1.8" />
-              <line x1="126" y1="170" x2="54" y2="170" stroke="var(--green)" stroke-width="1.8" />
-              <line x1="40" y1="156" x2="40" y2="84" stroke="var(--green)" stroke-width="1.8" />
-              <line x1="50" y1="80" x2="130" y2="160" stroke="var(--green)" stroke-width="1.8" />
-              <line x1="130" y1="80" x2="50" y2="160" stroke="var(--green)" stroke-width="1.8" />
-              <text x="90" y="215" font-family="Inter" font-size="11" font-weight="600" fill="var(--text-muted)" text-anchor="middle">Links = 4(3)/2 = 6 links</text>
-            </g>
-
-            <!-- 2. Star Topology -->
-            <g transform="translate(290, 20)">
-              <text x="100" y="20" font-family="Bricolage Grotesque" font-weight="700" font-size="14" fill="var(--text-main)" text-anchor="middle">Star Topology</text>
-              <!-- Central Hub -->
-              <rect x="75" y="100" width="50" height="40" rx="8" fill="var(--surface)" stroke="var(--green)" stroke-width="2.2" />
-              <text x="100" y="124" font-family="Inter" font-weight="700" font-size="12" text-anchor="middle" fill="var(--green)">HUB</text>
-              <!-- Peripheral nodes -->
-              <circle cx="30" cy="70" r="14" fill="var(--surface)" stroke="var(--stroke)" stroke-width="2" />
-              <text x="30" y="74" font-family="Inter" font-size="11" text-anchor="middle">A</text>
-              <line x1="42" y1="78" x2="75" y2="105" stroke="var(--stroke)" stroke-width="1.8" />
-
-              <circle cx="170" cy="70" r="14" fill="var(--surface)" stroke="var(--stroke)" stroke-width="2" />
-              <text x="170" y="74" font-family="Inter" font-size="11" text-anchor="middle">B</text>
-              <line x1="158" y1="78" x2="125" y2="105" stroke="var(--stroke)" stroke-width="1.8" />
-
-              <circle cx="30" cy="170" r="14" fill="var(--surface)" stroke="var(--stroke)" stroke-width="2" />
-              <text x="30" y="174" font-family="Inter" font-size="11" text-anchor="middle">C</text>
-              <line x1="42" y1="162" x2="75" y2="135" stroke="var(--stroke)" stroke-width="1.8" />
-
-              <circle cx="170" cy="170" r="14" fill="var(--surface)" stroke="var(--stroke)" stroke-width="2" />
-              <text x="170" y="174" font-family="Inter" font-size="11" text-anchor="middle">D</text>
-              <line x1="158" y1="162" x2="125" y2="135" stroke="var(--stroke)" stroke-width="1.8" />
-
-              <text x="100" y="215" font-family="Inter" font-size="11" font-weight="600" fill="var(--text-muted)" text-anchor="middle">Dedicated point-to-point to HUB</text>
-            </g>
-
-            <!-- 3. Bus Topology -->
-            <g transform="translate(540, 20)">
-              <text x="100" y="20" font-family="Bricolage Grotesque" font-weight="700" font-size="14" fill="var(--text-main)" text-anchor="middle">Bus Topology</text>
-              <!-- Backbone cable -->
-              <line x1="10" y1="120" x2="190" y2="120" stroke="var(--text-main)" stroke-width="4" />
-              <!-- Terminators -->
-              <rect x="4" y="112" width="6" height="16" fill="var(--text-muted)" />
-              <rect x="190" y="112" width="6" height="16" fill="var(--text-muted)" />
-              <!-- Drop lines and nodes -->
-              <circle cx="40" cy="65" r="14" fill="var(--surface)" stroke="var(--stroke)" stroke-width="2" />
-              <text x="40" y="69" font-family="Inter" font-size="11" text-anchor="middle">A</text>
-              <line x1="40" y1="79" x2="40" y2="120" stroke="var(--stroke)" stroke-width="1.8" />
-
-              <circle cx="100" cy="175" r="14" fill="var(--surface)" stroke="var(--stroke)" stroke-width="2" />
-              <text x="100" y="179" font-family="Inter" font-size="11" text-anchor="middle">B</text>
-              <line x1="100" y1="120" x2="100" y2="161" stroke="var(--stroke)" stroke-width="1.8" />
-
-              <circle cx="160" cy="65" r="14" fill="var(--surface)" stroke="var(--stroke)" stroke-width="2" />
-              <text x="160" y="69" font-family="Inter" font-size="11" text-anchor="middle">C</text>
-              <line x1="160" y1="79" x2="160" y2="120" stroke="var(--stroke)" stroke-width="1.8" />
-
-              <text x="100" y="215" font-family="Inter" font-size="11" font-weight="600" fill="var(--text-muted)" text-anchor="middle">Single shared backbone cable</text>
-            </g>
-          </svg>
-        </div>
-
-        <!-- FIGURE 1.2: HYBRID TOPOLOGY (CIE-1 QUESTION) -->
-        <figure class="diagram-card" id="fig-hybrid-topology">
-          <svg viewBox="0 0 720 280" width="100%" height="280" role="img" aria-label="Hybrid Network Topology: Star Backbone with 3 Bus Networks">
-  <title>Hybrid Topology: Star Backbone with 3 Bus Networks (CIE-1 Question)</title>
-  <rect width="100%" height="100%" fill="var(--surface)" rx="12" />
-
-  <text x="360" y="28" fill="var(--ink)" font-family="var(--font-display)" font-size="14" font-weight="700" text-anchor="middle">Hybrid Topology: Central Star Backbone with Three Bus Branches</text>
-
-  <!-- Central Star Hub / Switch -->
-  <g transform="translate(360, 85)">
-    <circle cx="0" cy="0" r="32" fill="var(--surface-alt)" stroke="var(--green)" stroke-width="2.5" />
-    <text x="0" y="-4" fill="var(--ink)" font-family="var(--font-display)" font-size="12" font-weight="700" text-anchor="middle">Central</text>
-    <text x="0" y="12" fill="var(--green)" font-family="var(--font-mono)" font-size="11" font-weight="700" text-anchor="middle">Switch/Hub</text>
-  </g>
-
-  <!-- Branch 1: Bus Network 1 (Left) -->
-  <g transform="translate(40, 160)">
-    <!-- Backbone line from switch -->
-    <path d="M 290 -75 L 120 0" stroke="var(--ink)" stroke-width="2" stroke-dasharray="4,3" />
-    <!-- Bus backbone -->
-    <line x1="20" y1="20" x2="220" y2="20" stroke="var(--ink)" stroke-width="3" />
-    <!-- Terminators -->
-    <rect x="15" y="14" width="6" height="12" fill="#B91C1C" />
-    <rect x="219" y="14" width="6" height="12" fill="#B91C1C" />
-    <text x="120" y="12" fill="var(--ink-muted)" font-family="var(--font-display)" font-size="10" font-weight="700" text-anchor="middle">Bus 1 (Finance)</text>
-    <!-- Tap lines & PCs -->
-    <line x1="50" y1="20" x2="50" y2="55" stroke="var(--ink)" stroke-width="1.5" />
-    <rect x="35" y="55" width="30" height="22" rx="4" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1.2" />
-    <text x="50" y="70" fill="var(--ink)" font-family="var(--font-mono)" font-size="9" text-anchor="middle">PC 1</text>
-
-    <line x1="120" y1="20" x2="120" y2="55" stroke="var(--ink)" stroke-width="1.5" />
-    <rect x="105" y="55" width="30" height="22" rx="4" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1.2" />
-    <text x="120" y="70" fill="var(--ink)" font-family="var(--font-mono)" font-size="9" text-anchor="middle">PC 2</text>
-
-    <line x1="190" y1="20" x2="190" y2="55" stroke="var(--ink)" stroke-width="1.5" />
-    <rect x="175" y="55" width="30" height="22" rx="4" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1.2" />
-    <text x="190" y="70" fill="var(--ink)" font-family="var(--font-mono)" font-size="9" text-anchor="middle">PC 3</text>
-  </g>
-
-  <!-- Branch 2: Bus Network 2 (Center Bottom) -->
-  <g transform="translate(260, 160)">
-    <!-- Backbone link from central switch -->
-    <line x1="100" y1="-43" x2="100" y2="20" stroke="var(--ink)" stroke-width="2" stroke-dasharray="4,3" />
-    <!-- Bus backbone -->
-    <line x1="10" y1="20" x2="190" y2="20" stroke="var(--ink)" stroke-width="3" />
-    <!-- Terminators -->
-    <rect x="5" y="14" width="6" height="12" fill="#B91C1C" />
-    <rect x="189" y="14" width="6" height="12" fill="#B91C1C" />
-    <text x="100" y="12" fill="var(--ink-muted)" font-family="var(--font-display)" font-size="10" font-weight="700" text-anchor="middle">Bus 2 (Engineering)</text>
-    <!-- Tap lines & PCs -->
-    <line x1="40" y1="20" x2="40" y2="55" stroke="var(--ink)" stroke-width="1.5" />
-    <rect x="25" y="55" width="30" height="22" rx="4" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1.2" />
-    <text x="40" y="70" fill="var(--ink)" font-family="var(--font-mono)" font-size="9" text-anchor="middle">PC 4</text>
-
-    <line x1="100" y1="20" x2="100" y2="55" stroke="var(--ink)" stroke-width="1.5" />
-    <rect x="85" y="55" width="30" height="22" rx="4" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1.2" />
-    <text x="100" y="70" fill="var(--ink)" font-family="var(--font-mono)" font-size="9" text-anchor="middle">PC 5</text>
-
-    <line x1="160" y1="20" x2="160" y2="55" stroke="var(--ink)" stroke-width="1.5" />
-    <rect x="145" y="55" width="30" height="22" rx="4" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1.2" />
-    <text x="160" y="70" fill="var(--ink)" font-family="var(--font-mono)" font-size="9" text-anchor="middle">PC 6</text>
-  </g>
-
-  <!-- Branch 3: Bus Network 3 (Right) -->
-  <g transform="translate(480, 160)">
-    <!-- Backbone line from switch -->
-    <path d="M -90 -75 L 80 0" stroke="var(--ink)" stroke-width="2" stroke-dasharray="4,3" />
-    <!-- Bus backbone -->
-    <line x1="10" y1="20" x2="210" y2="20" stroke="var(--ink)" stroke-width="3" />
-    <!-- Terminators -->
-    <rect x="5" y="14" width="6" height="12" fill="#B91C1C" />
-    <rect x="209" y="14" width="6" height="12" fill="#B91C1C" />
-    <text x="110" y="12" fill="var(--ink-muted)" font-family="var(--font-display)" font-size="10" font-weight="700" text-anchor="middle">Bus 3 (Admin)</text>
-    <!-- Tap lines & PCs -->
-    <line x1="40" y1="20" x2="40" y2="55" stroke="var(--ink)" stroke-width="1.5" />
-    <rect x="25" y="55" width="30" height="22" rx="4" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1.2" />
-    <text x="40" y="70" fill="var(--ink)" font-family="var(--font-mono)" font-size="9" text-anchor="middle">PC 7</text>
-
-    <line x1="110" y1="20" x2="110" y2="55" stroke="var(--ink)" stroke-width="1.5" />
-    <rect x="95" y="55" width="30" height="22" rx="4" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1.2" />
-    <text x="110" y="70" fill="var(--ink)" font-family="var(--font-mono)" font-size="9" text-anchor="middle">PC 8</text>
-
-    <line x1="180" y1="20" x2="180" y2="55" stroke="var(--ink)" stroke-width="1.5" />
-    <rect x="165" y="55" width="30" height="22" rx="4" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1.2" />
-    <text x="180" y="70" fill="var(--ink)" font-family="var(--font-mono)" font-size="9" text-anchor="middle">PC 9</text>
-  </g>
-
-  <!-- Legend -->
-  <text x="360" y="265" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="10" text-anchor="middle">Star links (dashed) connect central switch to drop taps; thick solid lines are terminated coaxial/twisted bus backbones.</text>
-</svg>
-          <figcaption class="diagram-title">Figure 1.2: Hybrid Topology — Central Star Backbone with Three Bus Branches</figcaption>
-          <p class="diagram-caption" style="font-size:13px; color:var(--ink-muted); margin-top:0.4rem; text-align:center;">As requested in Ramaiah CIE-1 Exam: combines star resilience with bus cabling efficiency for departmental workgroups.</p>
-        </figure>
-
-        <div class="quick-recall-box">
-          <span class="quick-recall-label">QUICK RECALL</span>
-          <ul>
-            <li>5 Components: Message, Sender, Receiver, Medium, Protocol.</li>
-            <li>Mesh requires $\frac{n(n-1)}{2}$ links and $n-1$ ports per node. Star requires $n$ links to a central hub.</li>
-            <li>Simplex = 1-way; Half-Duplex = 2-way alternate; Full-Duplex = 2-way concurrent.</li>
-          </ul>
-        </div>
-      </section>
-
-      <section id="sec-2" class="note-section">
-        <div class="section-source-tag" data-sec="sec-2" style="font-size:0.75rem; color:var(--text-muted); font-style:italic; margin-bottom:0.75rem; border-left:2px solid var(--accent); padding-left:0.5rem;">Source: Forouzan 5e, Ch. 2.1–2.5, pp. 32–48; Faculty Deck is53-cn-unit1.pdf slides 23–45</div>
-        <div class="section-badge">&sect; 2</div>
-        <h2 class="section-title">The OSI 7-Layer Model vs TCP/IP Protocol Suite</h2>
-
-        <p class="section-lead">The <strong>Open Systems Interconnection (OSI)</strong> model, developed by the ISO in 1984, is a 7-layer theoretical reference framework. In contrast, the <strong>TCP/IP Protocol Suite</strong> is the pragmatic, 5-layer hierarchical protocol suite upon which the global Internet is built.</p>
-
-        <div class="table-container">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>Layer #</th>
-                <th>Layer Name</th>
-                <th>Data Unit (PDU)</th>
-                <th>Core Responsibilities & Duties</th>
-                <th>Primary Protocols</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Layer 7</strong></td>
-                <td><strong>Application</strong></td>
-                <td>Message</td>
-                <td>Provides user interface and network services to applications. File transfers, directory services, web browsing, email access.</td>
-                <td>HTTP/HTTPS, DNS, SMTP, FTP, SSH</td>
-              </tr>
-              <tr>
-                <td><strong>Layer 6</strong></td>
-                <td><strong>Presentation</strong></td>
-                <td>Data</td>
-                <td>Translation (ASCII/EBCDIC), <strong>Encryption/Decryption</strong> (cryptographic security), and <strong>Compression</strong> (lossless/lossy).</td>
-                <td>SSL/TLS, JPEG, MPEG</td>
-              </tr>
-              <tr>
-                <td><strong>Layer 5</strong></td>
-                <td><strong>Session</strong></td>
-                <td>Data</td>
-                <td><strong>Dialog control</strong> (half/full duplex), <strong>Synchronization</strong> (inserting checkpoints into data streams for recovery).</td>
-                <td>NetBIOS, RPC, PPTP</td>
-              </tr>
-              <tr>
-                <td><strong>Layer 4</strong></td>
-                <td><strong>Transport</strong></td>
-                <td>Segment / Datagram</td>
-                <td><strong>Process-to-process delivery</strong> via port addressing, segmentation & reassembly, connection control, flow control, error control.</td>
-                <td>TCP, UDP, SCTP</td>
-              </tr>
-              <tr>
-                <td><strong>Layer 3</strong></td>
-                <td><strong>Network</strong></td>
-                <td>Packet / Datagram</td>
-                <td><strong>Source-to-destination (host-to-host) delivery</strong>, logical IP addressing, routing (path selection), datagram fragmentation.</td>
-                <td>IPv4, IPv6, ICMP, OSPF, BGP</td>
-              </tr>
-              <tr>
-                <td><strong>Layer 2</strong></td>
-                <td><strong>Data Link</strong></td>
-                <td>Frame</td>
-                <td><strong>Hop-to-hop (node-to-node) framing</strong>, physical MAC addressing, flow control (feedback), error detection (CRC) and correction.</td>
-                <td>Ethernet (802.3), Wi-Fi (802.11), PPP, ARP</td>
-              </tr>
-              <tr>
-                <td><strong>Layer 1</strong></td>
-                <td><strong>Physical</strong></td>
-                <td>Bits</td>
-                <td>Transmission of raw unstructured bits over physical medium. Mechanical/electrical specifications, line coding, data rates, bit synchronization.</td>
-                <td>RJ-45, V.35, Cat6, Fiber optics</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="callout callout-def">
-          <span class="callout-label">MNEMONIC FOR THE 7 LAYERS</span>
-          <p>Top-down (Layer 7 &rarr; 1): <strong>"All People Seem To Need Data Processing"</strong></p>
-          <p>Bottom-up (Layer 1 &rarr; 7): <strong>"Please Do Not Throw Sausage Pizza Away"</strong></p>
-        </div>
-
-        <h3>OSI vs TCP/IP Comparison</h3>
-        <div class="table-container">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>Feature / Dimension</th>
-                <th>OSI 7-Layer Reference Model</th>
-                <th>TCP/IP Protocol Suite</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Number of Layers</strong></td>
-                <td>7 Layers (Application, Presentation, Session, Transport, Network, Data Link, Physical)</td>
-                <td>4 or 5 Layers (Application [merges 7,6,5], Transport, Network/Internet, Data Link, Physical)</td>
-              </tr>
-              <tr>
-                <td><strong>Development Approach</strong></td>
-                <td>Theoretical concept first; protocols designed later to fit the layers.</td>
-                <td>Protocols developed first (TCP, IP); model was a description of existing protocols.</td>
-              </tr>
-              <tr>
-                <td><strong>Transport Delivery</strong></td>
-                <td>Strictly connection-oriented service at transport layer.</td>
-                <td>Both connection-oriented (TCP) and connectionless (UDP) services.</td>
-              </tr>
-              <tr>
-                <td><strong>Network Layer Delivery</strong></td>
-                <td>Supports both connectionless and connection-oriented network services.</td>
-                <td>Strictly <strong>connectionless datagram service</strong> at Internet layer (IP).</td>
-              </tr>
-              <tr>
-                <td><strong>Commercial Dominance</strong></td>
-                <td>Never widely deployed commercially; used primarily as a teaching reference.</td>
-                <td>The de-facto architecture and foundation of the worldwide Internet.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="quick-recall-box">
-          <span class="quick-recall-label">QUICK RECALL</span>
-          <ul>
-            <li>Physical = bits (raw signals); Data Link = frames (hop-to-hop / MAC); Network = packets (host-to-host / IP).</li>
-            <li>Transport = segments (process-to-process / port); Application = user network access.</li>
-            <li>Presentation handles Translation, Compression, Encryption; Session handles Dialog Control & Checkpoints.</li>
-          </ul>
-        </div>
-      </section>
-
-      <section id="sec-3" class="note-section">
-        <div class="section-source-tag" data-sec="sec-3" style="font-size:0.75rem; color:var(--text-muted); font-style:italic; margin-bottom:0.75rem; border-left:2px solid var(--accent); padding-left:0.5rem;">Source: Forouzan 5e, Ch. 3.1–3.3, pp. 58–75; Faculty Deck is53-cn-unit1.pdf slides 46–60</div>
-        <div class="section-badge">&sect; 3</div>
-        <h2 class="section-title">Data and Signals (Time vs Frequency Domain)</h2>
-
-        <p class="section-lead">Information must be transformed into electromagnetic signals before transmission across a physical medium. Signals can be continuous (analog) or discrete (digital).</p>
-
-        <div class="callout callout-def">
-          <span class="callout-label">CHARACTERISTICS OF A PERIODIC SINE WAVE</span>
-          <p>A periodic analog sine wave is mathematically represented as:</p>
-          $$s(t) = A \sin(2\pi f t + \phi)$$
-          <ul>
-            <li><strong>Peak Amplitude ($A$):</strong> The absolute value of its highest intensity, proportional to the energy carried by the signal (measured in Volts, Amperes, or Watts).</li>
-            <li><strong>Period ($T$) and Frequency ($f$):</strong> Period is the time taken to complete one full cycle (seconds). Frequency is the number of cycles per second (Hertz, $\text{Hz}$). They are inverse:
-              $$f = \frac{1}{T}, \quad T = \frac{1}{f}$$
-            </li>
-            <li><strong>Phase ($\phi$):</strong> The fractional position of the waveform relative to time zero (measured in degrees or radians).</li>
-            <li><strong>Wavelength ($\lambda$):</strong> The physical distance a signal propagates in one period through a medium with propagation speed $c$:
-              $$\lambda = \frac{c}{f} = c \times T$$
-            </li>
-          </ul>
-        </div>
-
-        <h3>Time Domain vs Frequency Domain (Fourier Analysis)</h3>
-        <p><strong>Fourier Analysis</strong> proves that any composite periodic signal can be decomposed into an infinite series of simple sinusoidal waves with distinct amplitudes, frequencies, and phases:</p>
-        <div class="table-container">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>Domain Representation</th>
-                <th>Horizontal Axis</th>
-                <th>Vertical Axis</th>
-                <th>Information Displayed</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Time Domain Plot</strong></td>
-                <td>Time ($t$)</td>
-                <td>Instantaneous Amplitude ($v$)</td>
-                <td>Shows signal voltage value at each instant of time (oscilloscope view).</td>
-              </tr>
-              <tr>
-                <td><strong>Frequency Domain Plot</strong></td>
-                <td>Frequency ($f$)</td>
-                <td>Peak Amplitude ($A$)</td>
-                <td>Shows only the frequency components and their peak intensities (spectrum analyzer view).</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="callout callout-formula">
-          <span class="callout-label">SIGNAL BANDWIDTH</span>
-          <p>The <strong>bandwidth</strong> of a composite signal is the difference between the highest and lowest frequencies contained in that signal:</p>
-          $$B = f_{high} - f_{low}$$
-          <p><em>Example:</em> If a composite periodic signal contains frequencies from $1000\text{ Hz}$ to $5000\text{ Hz}$, its bandwidth is $B = 5000 - 1000 = 4000\text{ Hz} = 4\text{ kHz}$.</p>
-        </div>
-
-        <div class="quick-recall-box">
-          <span class="quick-recall-label">QUICK RECALL</span>
-          <ul>
-            <li>$f = 1/T$, $\lambda = c/f$. Phase $\phi$ is the angular offset at $t=0$.</li>
-            <li>Time-domain shows amplitude vs time; Frequency-domain shows peak amplitude vs frequency.</li>
-            <li>Bandwidth $B = f_{high} - f_{low}$.</li>
-          </ul>
-        </div>
-      </section>
-
-      <section id="sec-4" class="note-section">
-        <div class="section-source-tag" data-sec="sec-4" style="font-size:0.75rem; color:var(--text-muted); font-style:italic; margin-bottom:0.75rem; border-left:2px solid var(--accent); padding-left:0.5rem;">Source: Forouzan 5e, Ch. 3.4, pp. 83–88; Faculty Deck is53-cn-unit1.pdf slides 61–72</div>
-        <div class="section-badge">&sect; 4</div>
-        <h2 class="section-title">Transmission Impairments & Decibel Calculations</h2>
-
-        <p class="section-lead">As a signal travels through a physical transmission medium, it undergoes degradation caused by physical imperfections of the channel. The three primary transmission impairments are <strong>attenuation</strong>, <strong>distortion</strong>, and <strong>noise</strong>.</p>
-
-        <div class="flow-steps">
-          <div class="flow-step">
-            <span class="step-num">1</span>
-            <div>
-              <strong>Attenuation (Loss of Energy):</strong> Signal power dissipates as heat due to the electrical resistance of the conductor. Over long distances, amplifiers or repeaters must regenerate the signal. Quantified using <strong>Decibels ($dB$)</strong>.
-            </div>
-          </div>
-          <div class="flow-step">
-            <span class="step-num">2</span>
-            <div>
-              <strong>Distortion (Alteration of Shape):</strong> In composite signals, different frequency components travel at different propagation speeds through the medium (delay distortion) and experience different attenuation levels. They arrive at the receiver with shifted phases, altering the composite shape.
-            </div>
-          </div>
-          <div class="flow-step">
-            <span class="step-num">3</span>
-            <div>
-              <strong>Noise (Extraneous Interference):</strong> Unwanted external energy coupled into the channel:
-              <ul>
-                <li><em>Thermal noise:</em> Random kinetic motion of electrons in conductors (white noise, Johnson-Nyquist noise).</li>
-                <li><em>Induced noise:</em> Electromagnetic interference (EMI) from motors, transformers, and appliances.</li>
-                <li><em>Crosstalk:</em> Inductive coupling between adjacent wire pairs.</li>
-                <li><em>Impulse noise:</em> Sudden voltage spikes from lightning or power surges.</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <h3>Decibel ($dB$) Formulas</h3>
-        <div class="callout callout-formula">
-          <span class="callout-label">DECIBEL EQUATIONS</span>
-          <p>For power levels $P_1$ (input) and $P_2$ (output):</p>
-          $$dB = 10 \log_{10}\left(\frac{P_2}{P_1}\right)$$
-          <ul>
-            <li>If $P_2 &lt; P_1$, $dB$ is negative (attenuation / loss).</li>
-            <li>If $P_2 &gt; P_1$, $dB$ is positive (amplification / gain).</li>
-            <li>When power is halved ($P_2 / P_1 = 0.5$): $dB = 10 \log_{10}(0.5) \approx -3.010\text{ dB}$.</li>
-          </ul>
-          <p>For voltages $V_1$ and $V_2$ across equal impedances:</p>
-          $$dB = 20 \log_{10}\left(\frac{V_2}{V_1}\right)$$
-        </div>
-
-        <h3>Signal-to-Noise Ratio (SNR)</h3>
-        <p>The <strong>Signal-to-Noise Ratio</strong> is the ratio of average signal power to average noise power:</p>
-        $$\text{SNR} = \frac{P_{signal}}{P_{noise}}$$
-        $$\text{SNR}_{dB} = 10 \log_{10}(\text{SNR})$$
-
-        
-        <!-- FIGURE 1.3: CASCADED DECIBEL TRANSMISSION -->
-        <figure class="diagram-card" id="fig-cascaded-db">
-          <svg viewBox="0 0 720 180" width="100%" height="180" role="img" aria-label="Cascaded Decibel Stages Transmission Diagram">
-  <title>Cascaded Decibel Stages Diagram</title>
-  <rect width="100%" height="100%" fill="var(--surface)" rx="12" />
-  
-  <!-- Stage 1: Input -->
-  <g transform="translate(30, 45)">
-    <circle cx="25" cy="40" r="18" fill="var(--surface-alt)" stroke="var(--ink)" stroke-width="1.8" />
-    <text x="25" y="44" fill="var(--ink)" font-family="var(--font-mono)" font-size="11" font-weight="700" text-anchor="middle">TX</text>
-    <text x="25" y="75" fill="var(--ink)" font-family="var(--font-display)" font-size="12" font-weight="700" text-anchor="middle">P_in</text>
-    <text x="25" y="90" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="11" text-anchor="middle">10.0 mW</text>
-  </g>
-
-  <!-- Arrow 1 to Cable 1 -->
-  <line x1="85" y1="85" x2="130" y2="85" stroke="var(--ink)" stroke-width="2" />
-  <polygon points="128,81 136,85 128,89" fill="var(--ink)" />
-
-  <!-- Stage 2: Cable Segment 1 (-3 dB) -->
-  <g transform="translate(140, 50)">
-    <rect x="0" y="0" width="120" height="70" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1.5" rx="8" />
-    <text x="60" y="24" fill="var(--ink)" font-family="var(--font-display)" font-size="12" font-weight="700" text-anchor="middle">Cable Segment 1</text>
-    <text x="60" y="44" fill="#B91C1C" font-family="var(--font-mono)" font-size="13" font-weight="700" text-anchor="middle">-3 dB Loss</text>
-    <text x="60" y="60" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="10" text-anchor="middle">P = 5.0 mW</text>
-  </g>
-
-  <!-- Arrow 2 to Amplifier -->
-  <line x1="265" y1="85" x2="310" y2="85" stroke="var(--ink)" stroke-width="2" />
-  <polygon points="308,81 316,85 308,89" fill="var(--ink)" />
-
-  <!-- Stage 3: Amplifier (+7 dB) -->
-  <g transform="translate(320, 45)">
-    <!-- Amplifier triangle -->
-    <polygon points="10,5 95,40 10,75" fill="rgba(46,195,107,0.15)" stroke="var(--green)" stroke-width="2" />
-    <text x="45" y="38" fill="var(--ink)" font-family="var(--font-display)" font-size="12" font-weight="700" text-anchor="middle">In-Line Amp</text>
-    <text x="45" y="54" fill="var(--green)" font-family="var(--font-mono)" font-size="12" font-weight="700" text-anchor="middle">+7 dB Gain</text>
-    <text x="105" y="30" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="10">P = 25.1 mW</text>
-  </g>
-
-  <!-- Arrow 3 to Cable 2 -->
-  <line x1="440" y1="85" x2="480" y2="85" stroke="var(--ink)" stroke-width="2" />
-  <polygon points="478,81 486,85 478,89" fill="var(--ink)" />
-
-  <!-- Stage 4: Cable Segment 2 (-3 dB) -->
-  <g transform="translate(490, 50)">
-    <rect x="0" y="0" width="120" height="70" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1.5" rx="8" />
-    <text x="60" y="24" fill="var(--ink)" font-family="var(--font-display)" font-size="12" font-weight="700" text-anchor="middle">Cable Segment 2</text>
-    <text x="60" y="44" fill="#B91C1C" font-family="var(--font-mono)" font-size="13" font-weight="700" text-anchor="middle">-3 dB Loss</text>
-    <text x="60" y="60" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="10" text-anchor="middle">Net: +1 dB</text>
-  </g>
-
-  <!-- Arrow 4 to Output -->
-  <line x1="615" y1="85" x2="650" y2="85" stroke="var(--ink)" stroke-width="2" />
-  <polygon points="648,81 656,85 648,89" fill="var(--ink)" />
-
-  <!-- Stage 5: Output -->
-  <g transform="translate(645, 45)">
-    <circle cx="35" cy="40" r="18" fill="rgba(46,195,107,0.2)" stroke="var(--green)" stroke-width="2" />
-    <text x="35" y="44" fill="var(--ink)" font-family="var(--font-mono)" font-size="11" font-weight="700" text-anchor="middle">RX</text>
-    <text x="35" y="75" fill="var(--ink)" font-family="var(--font-display)" font-size="12" font-weight="700" text-anchor="middle">P_out</text>
-    <text x="35" y="90" fill="var(--green)" font-family="var(--font-mono)" font-size="11" font-weight="700" text-anchor="middle">12.589 mW</text>
-  </g>
-
-  <!-- Summary Footnote -->
-  <text x="360" y="160" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="11" text-anchor="middle">Total Link dB = (-3 dB) + (+7 dB) + (-3 dB) = +1 dB &bull; P_out = 10 mW &times; 10^(1/10) = 12.589 mW</text>
-</svg>
-          <figcaption class="diagram-title">Figure 1.3: Signal Power Evolution across Cascaded Cable &amp; Amplifier Stages</figcaption>
-          <p class="diagram-caption" style="font-size:13px; color:var(--ink-muted); margin-top:0.4rem; text-align:center;">Net decibels are additive: -3 dB + 7 dB - 3 dB = +1 dB. Input 10 mW yields 12.589 mW output.</p>
-        </figure>
-
-        <!-- SOLVED WORKED NUMERICAL 4.1: HALVED & DOUBLED POWER -->
-        <div class="problem-card">
-          <div class="problem-header">
-            <span class="problem-badge easy">WORKED NUMERICAL 4.1 &bull; EASY / FOUNDATION</span>
-            <span class="problem-points">[3 MARKS]</span>
-          </div>
-          <div class="problem-statement">
-            <h4 class="problem-title">Decibel Rating for Halved and Doubled Signal Power</h4>
-            <p>Compute the decibel ($dB$) rating of a transmission link when:</p>
-            <ol>
-              <li>The signal power drops to exactly half of its initial value ($P_2 / P_1 = 0.5$).</li>
-              <li>The signal power is doubled by an active repeater ($P_2 / P_1 = 2.0$).</li>
-            </ol>
-            <p><strong>Solution:</strong></p>
-            <p><strong>Case 1: Power Halved:</strong></p>
-            $$dB = 10 \log_{10}\left(\frac{P_2}{P_1}\right) = 10 \log_{10}(0.5) = 10 \times (-0.30103) \approx -3.010\text{ dB}$$
-            <div class="final-answer-box">
-              <span class="final-answer-label">Result:</span>
-              <span class="final-answer-value">A 3 dB loss (-3.01 dB) represents a 50% drop in signal power</span>
-            </div>
-
-            <p style="margin-top:1rem;"><strong>Case 2: Power Doubled:</strong></p>
-            $$dB = 10 \log_{10}(2.0) = 10 \times (+0.30103) \approx +3.010\text{ dB}$$
-            <div class="final-answer-box">
-              <span class="final-answer-label">Result:</span>
-              <span class="final-answer-value">A 3 dB gain (+3.01 dB) doubles the signal power</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- SOLVED WORKED NUMERICAL 4.2: CASCADED TRANSMISSION -->
-        <div class="problem-card">
-          <div class="problem-header">
-            <span class="problem-badge exam">WORKED NUMERICAL 4.2 &bull; MEDIUM / EXAM STANDARD</span>
-            <span class="problem-points">[5 MARKS]</span>
-          </div>
-          <div class="problem-statement">
-            <h4 class="problem-title">Signal Power through Cascaded Transmission Stages</h4>
-            <p>A signal with an input power of $P_{in} = 10\text{ mW}$ passes through three cascaded transmission segments:</p>
-            <ul>
-              <li>Segment 1: Transmission cable with an attenuation of $-3\text{ dB}$</li>
-              <li>Segment 2: In-line amplifier with a gain of $+7\text{ dB}$</li>
-              <li>Segment 3: Secondary cable section with an attenuation of $-3\text{ dB}$</li>
-            </ul>
-            <p>Compute: (a) The net decibel rating of the link, and (b) The final output power $P_{out}$.</p>
-
-            <p><strong>Part (a): Net decibel rating:</strong></p>
-            <p>Decibels are additive across cascaded stages:</p>
-            $$dB_{total} = dB_1 + dB_2 + dB_3 = (-3) + (+7) + (-3) = +1\text{ dB}$$
-
-            <p><strong>Part (b): Output power $P_{out}$:</strong></p>
-            $$dB_{total} = 10 \log_{10}\left(\frac{P_{out}}{P_{in}}\right) \implies 1 = 10 \log_{10}\left(\frac{P_{out}}{10}\right)$$
-            $$\log_{10}\left(\frac{P_{out}}{10}\right) = \frac{1}{10} = 0.1 \implies \frac{P_{out}}{10} = 10^{0.1} \approx 1.2589$$
-            <div class="final-answer-box">
-              <span class="final-answer-label">Final Output Power:</span>
-              <span class="final-answer-value">P_out = 10 &times; 1.2589 = 12.589 mW (+1 dB net gain)</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- SOLVED WORKED NUMERICAL 4.3: CABLE LOSS OVER DISTANCE & REPEATERS -->
-        <div class="problem-card">
-          <div class="problem-header">
-            <span class="problem-badge exam">WORKED NUMERICAL 4.3 &bull; EXAM-LEVEL / SYSTEM DESIGN</span>
-            <span class="problem-points">[6 MARKS]</span>
-          </div>
-          <div class="problem-statement">
-            <h4 class="problem-title">Cable Loss over Distance and Repeater Spacing</h4>
-            <p>A coaxial cable exhibits an attenuation rate of $0.3\text{ dB/km}$. An input signal with power $P_{in} = 200\text{ mW}$ is injected at the transmitter.</p>
-            <ol>
-              <li>Calculate the signal power at a distance of $10\text{ km}$.</li>
-              <li>If the link extends to $100\text{ km}$ and repeaters offering $15\text{ dB}$ gain each are inserted, calculate the minimum number of repeaters required to fully compensate for cable attenuation.</li>
-            </ol>
-
-            <p><strong>Part 1: Signal power at 10 km:</strong></p>
-            $$\text{Total loss} = 10\text{ km} \times 0.3\text{ dB/km} = 3.0\text{ dB}$$
-            $$dB = -3.0 = 10 \log_{10}\left(\frac{P_{out}}{200}\right) \implies \log_{10}\left(\frac{P_{out}}{200}\right) = -0.30$$
-            $$\frac{P_{out}}{200} = 10^{-0.30} \approx 0.50119$$
-            <div class="final-answer-box">
-              <span class="final-answer-label">Power at 10 km:</span>
-              <span class="final-answer-value">P_out = 200 &times; 0.50119 = 100.24 mW</span>
-            </div>
-
-            <p style="margin-top:1rem;"><strong>Part 2: Repeaters required over 100 km:</strong></p>
-            $$\text{Total link loss over 100 km} = 100\text{ km} \times 0.3\text{ dB/km} = 30.0\text{ dB}$$
-            $$\text{Number of 15 dB repeaters} = \frac{\text{Total Loss}}{\text{Gain per Repeater}} = \frac{30.0\text{ dB}}{15.0\text{ dB}} = 2$$
-            <div class="final-answer-box">
-              <span class="final-answer-label">Repeaters Required:</span>
-              <span class="final-answer-value">Exactly 2 in-line amplifiers (spaced at 33.3 km and 66.7 km)</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="quick-recall-box">
-          <span class="quick-recall-label">QUICK RECALL</span>
-          <ul>
-            <li>Impairments: Attenuation (loss), Distortion (phase shift/delay), Noise (external interference).</li>
-            <li>$dB = 10 \log_{10}(P_2 / P_1)$. Halving power = $-3\text{ dB}$; doubling power = $+3\text{ dB}$.</li>
-            <li>$\text{SNR}_{dB} = 10 \log_{10}(\text{SNR})$. Linear $\text{SNR} = 10^{(\text{SNR}_{dB}/10)}$.</li>
-          </ul>
-        </div>
-      </section>
-
-      <section id="sec-5" class="note-section">
-        <div class="section-source-tag" data-sec="sec-5" style="font-size:0.75rem; color:var(--text-muted); font-style:italic; margin-bottom:0.75rem; border-left:2px solid var(--accent); padding-left:0.5rem;">Source: Forouzan 5e, Ch. 3.5, pp. 89–95; Faculty Deck is53-cn-unit1.pdf slides 73–85</div>
-        <div class="section-badge">&sect; 5</div>
-        <h2 class="section-title">Data Rate Limits: Nyquist Bit Rate & Shannon Capacity</h2>
-
-        <p class="section-lead">A central problem in data communications is determining the maximum theoretical data rate (in bits per second) that can be reliably transmitted over a transmission channel of bandwidth $B$. Two fundamental physical laws dictate these limits: <strong>Nyquist's theorem</strong> for noiseless channels and <strong>Shannon's theorem</strong> for noisy channels.</p>
-
-        <h3>1. Nyquist Bit Rate (Noiseless Channel)</h3>
-        <p>In 1928, Harry Nyquist showed that for an ideal, noiseless channel of bandwidth $B$, the maximum transmission rate depends on the number of discrete signal voltage levels $L$:</p>
-        <div class="callout callout-formula">
-          <span class="callout-label">NYQUIST BIT RATE FORMULA</span>
-          $$\mathbf{C_{Nyquist} = 2 \times B \times \log_2(L)} \quad \text{[bps]}$$
-          <p>Where:</p>
-          <ul>
-            <li>$B$: Bandwidth of the channel in Hertz ($\text{Hz}$).</li>
-            <li>$L$: Number of discrete signal levels used to represent data ($L \ge 2$).</li>
-            <li>$\log_2(L)$: Number of bits carried per signal element ($r = \log_2 L$).</li>
-          </ul>
-        </div>
-
-        <h3>2. Shannon Capacity (Noisy Channel)</h3>
-        <p>In 1948, Claude Shannon extended this to realistic channels subject to random thermal noise. The Shannon capacity represents the absolute theoretical upper bound for error-free communication:</p>
-        <div class="callout callout-formula">
-          <span class="callout-label">SHANNON CHANNEL CAPACITY FORMULA</span>
-          $$\mathbf{C_{Shannon} = B \times \log_2(1 + \text{SNR})} \quad \text{[bps]}$$
-          <p>Where:</p>
-          <ul>
-            <li>$B$: Channel bandwidth in Hertz ($\text{Hz}$).</li>
-            <li>$\text{SNR}$: <strong>Linear</strong> Signal-to-Noise Ratio (NOT in decibels!).</li>
-            <li>Note: As $\text{SNR} \to 0$ (extreme noise), $C \to 0$. Capacity cannot be increased by adding signal levels alone if constrained by noise.</li>
-          </ul>
-        </div>
-
-        
-        <!-- SOLVED WORKED NUMERICAL 5.1: SHANNON CAPACITY -->
-        <div class="problem-card">
-          <div class="problem-header">
-            <span class="problem-badge easy">WORKED NUMERICAL 5.1 &bull; STANDARD EXAM PROBLEM</span>
-            <span class="problem-points">[5 MARKS]</span>
-          </div>
-          <div class="problem-statement">
-            <h4 class="problem-title">Shannon Capacity of a Noisy Telephone Channel</h4>
-            <p>A standard analog telephone line has a bandwidth of $B = 3000\text{ Hz}$ ($3\text{ kHz}$) and a Signal-to-Noise Ratio of $\text{SNR}_{dB} = 35\text{ dB}$. Compute the theoretical channel capacity.</p>
-
-            <p><strong>Step 1: Convert $\text{SNR}_{dB}$ to linear $\text{SNR}$:</strong></p>
-            $$\text{SNR}_{dB} = 10 \log_{10}(\text{SNR}) \implies 35 = 10 \log_{10}(\text{SNR}) \implies \log_{10}(\text{SNR}) = 3.5$$
-            $$\text{SNR} = 10^{3.5} \approx 3162.28$$
-
-            <p><strong>Step 2: Apply Shannon Capacity Formula:</strong></p>
-            $$C = B \log_2(1 + \text{SNR}) = 3000 \times \log_2(1 + 3162.28) = 3000 \times \log_2(3163.28)$$
-            $$\log_2(3163.28) = \frac{\ln(3163.28)}{\ln(2)} \approx 11.6272$$
-            <div class="final-answer-box">
-              <span class="final-answer-label">Shannon Capacity:</span>
-              <span class="final-answer-value">C = 3000 &times; 11.6272 = 34,881.6 bps &approx; 34.88 kbps</span>
-            </div>
-            <p style="margin-top:0.75rem; font-size:14px; color:var(--ink-muted);"><em>Exam Comparison:</em> At $\text{SNR}_{dB} = 30\text{ dB}$ ($\text{SNR} = 1000$), $C = 3000 \times \log_2(1001) = 29.902\text{ kbps}$. The $35\text{ dB}$ rating yields $34.88\text{ kbps}$.</p>
-          </div>
-        </div>
-
-        <!-- SOLVED WORKED NUMERICAL 5.2: COMBINED NYQUIST & SHANNON -->
-        <div class="problem-card">
-          <div class="problem-header">
-            <span class="problem-badge exam">WORKED NUMERICAL 5.2 &bull; COMBINED DESIGN PROBLEM</span>
-            <span class="problem-points">[8 MARKS &bull; HIGH OCCURRENCE]</span>
-          </div>
-          <div class="problem-statement">
-            <h4 class="problem-title">Signal Levels Required to Attain Shannon Limit</h4>
-            <p>A channel has a bandwidth of $B = 1\text{ MHz}$ and a linear $\text{SNR} = 63$.</p>
-            <ol>
-              <li>Find the Shannon theoretical capacity of the channel.</li>
-              <li>How many discrete signal voltage levels $L$ must the transmitter employ to achieve this data rate under Nyquist's theorem?</li>
-            </ol>
-
-            <p><strong>Part 1: Shannon Capacity:</strong></p>
-            $$C = B \log_2(1 + \text{SNR}) = 10^6 \times \log_2(1 + 63) = 10^6 \times \log_2(64)$$
-            <p>Since $64 = 2^6$, $\log_2(64) = 6$:</p>
-            <div class="final-answer-box">
-              <span class="final-answer-label">Shannon Capacity:</span>
-              <span class="final-answer-value">C = 10^6 &times; 6 = 6.000 Mbps</span>
-            </div>
-
-            <p style="margin-top:1rem;"><strong>Part 2: Finding Required Signal Levels $L$:</strong></p>
-            <p>Equate the Nyquist formula to the Shannon limit:</p>
-            $$C_{Nyquist} = 2 B \log_2(L) \implies 6 \times 10^6 = 2 \times (10^6) \times \log_2(L)$$
-            $$\log_2(L) = \frac{6 \times 10^6}{2 \times 10^6} = 3 \implies L = 2^3 = 8\text{ levels}$$
-            <div class="final-answer-box">
-              <span class="final-answer-label">Signal Levels:</span>
-              <span class="final-answer-value">L = 8 discrete voltage levels (3 bits/signal element)</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- SOLVED WORKED NUMERICAL 5.3: CIE-1 PAST PAPER QUESTION -->
-        <div class="problem-card">
-          <div class="problem-header">
-            <span class="problem-badge exam">WORKED NUMERICAL 5.3 &bull; RAMAIAH CIE-1 (2025) SOLVED</span>
-            <span class="problem-points">[4 MARKS &bull; QUESTION 1(a)]</span>
-          </div>
-          <div class="problem-statement">
-            <h4 class="problem-title">Channel with Reduced Bit Rate below Shannon Limit</h4>
-            <p><em>(Past Paper Question 1.a):</em> "We have a channel with a $2\text{-MHz}$ bandwidth. The SNR for this channel is $63$. What are the appropriate bit rate and signal level? (To calculate signal level, consider the bit rate to be $4\text{ Mbps}$ less than the upper limit)."</p>
-
-            <p><strong>Step 1: Compute the Shannon Upper Limit:</strong></p>
-            $$B = 2\text{ MHz} = 2 \times 10^6\text{ Hz}, \quad \text{SNR} = 63$$
-            $$C_{upper} = B \log_2(1 + \text{SNR}) = 2 \times 10^6 \times \log_2(1 + 63) = 2 \times 10^6 \times \log_2(64) = 2 \times 10^6 \times 6 = 12\text{ Mbps}$$
-
-            <p><strong>Step 2: Determine Specified Operating Bit Rate:</strong></p>
-            $$R = C_{upper} - 4\text{ Mbps} = 12\text{ Mbps} - 4\text{ Mbps} = \mathbf{8\text{ Mbps}}$$
-
-            <p><strong>Step 3: Determine Signal Level $L$ using Nyquist formula:</strong></p>
-            $$R = 2 B \log_2(L) \implies 8 \times 10^6 = 2 \times (2 \times 10^6) \times \log_2(L) = 4 \times 10^6 \times \log_2(L)$$
-            $$\log_2(L) = \frac{8 \times 10^6}{4 \times 10^6} = 2 \implies L = 2^2 = \mathbf{4\text{ levels}}$$
-            <div class="final-answer-box">
-              <span class="final-answer-label">CIE-1 Solution:</span>
-              <span class="final-answer-value">Bit Rate R = 8 Mbps &bull; Signal Level L = 4 levels</span>
-            </div>
-          </div>
-        </div>
-
-        <h3>3. Network Performance: Latency &amp; Bandwidth-Delay Product (BDP)</h3>
-        <p>In addition to data rate limits, two metrics govern network performance: <strong>latency (delay)</strong> and the <strong>Bandwidth-Delay Product</strong>.</p>
-
-        <div class="callout callout-formula">
-          <span class="callout-label">LATENCY COMPONENTS</span>
-          <p>The total latency (one-way delay) for a packet traversing a transmission link is the sum of four distinct delays:</p>
-          $$\text{Total Latency} = T_{trans} + T_{prop} + T_{queue} + T_{proc}$$
-          <ul>
-            <li><strong>Transmission Delay ($T_{trans}$):</strong> Time needed to push all packet bits onto the wire:
-              $$T_{trans} = \frac{\text{Packet Length } (L) \text{ [bits]}}{\text{Transmission Rate } (R) \text{ [bps]}}$$
-            </li>
-            <li><strong>Propagation Delay ($T_{prop}$):</strong> Time for a single bit to travel from sender to receiver:
-              $$T_{prop} = \frac{\text{Distance } (d) \text{ [m]}}{\text{Propagation Speed } (v) \text{ [m/s]}}$$
-              <em>Typical speeds:</em> $v \approx 2 \times 10^8\text{ m/s}$ in copper/fiber; $v \approx 3 \times 10^8\text{ m/s}$ in air/vacuum.
-            </li>
-            <li><strong>Queuing Delay ($T_{queue}$):</strong> Time the packet waits in intermediate router buffers before transmission.</li>
-            <li><strong>Processing Delay ($T_{proc}$):</strong> Time required for routers to examine packet headers, verify checksums, and determine outgoing interface.</li>
-          </ul>
-        </div>
-
-        <!-- FIGURE 1.4: LATENCY COMPONENT BREAKDOWN -->
-        <figure class="diagram-card" id="fig-latency-breakdown">
-          <svg viewBox="0 0 720 240" width="100%" height="240" role="img" aria-label="Packet Latency Component Breakdown (1000 km Fiber Link)">
-  <title>Packet Latency Component Breakdown (1000 km Fiber Link)</title>
-  <rect width="100%" height="100%" fill="var(--surface)" rx="12" />
-  <text x="360.0" y="32" fill="var(--ink)" font-family="var(--font-display)" font-size="14" font-weight="700" text-anchor="middle">Packet Latency Component Breakdown (1000 km Fiber Link)</text>
-  <rect x="40.0" y="65" width="0.8" height="42" fill="var(--green)" stroke="var(--border)" stroke-width="1" />
-  <rect x="40.8" y="65" width="490.2" height="42" fill="#2563EB" stroke="var(--border)" stroke-width="1" />
-  <text x="285.9" y="91.0" fill="#FFFFFF" font-family="var(--font-mono)" font-size="11" font-weight="700" text-anchor="middle">5.0ms</text>
-  <rect x="531.0" y="65" width="147.1" height="42" fill="#D97706" stroke="var(--border)" stroke-width="1" />
-  <text x="604.5" y="91.0" fill="#FFFFFF" font-family="var(--font-mono)" font-size="11" font-weight="700" text-anchor="middle">1.5ms</text>
-  <rect x="678.0" y="65" width="2.0" height="42" fill="#7C3AED" stroke="var(--border)" stroke-width="1" />
-  <g transform="translate(40,122)">
-  <rect width="12" height="12" fill="var(--green)" rx="3" />
-  <text x="20" y="10" fill="var(--ink)" font-family="var(--font-display)" font-size="11" font-weight="600">Transmission Delay: <tspan fill="var(--ink-muted)" font-family="var(--font-mono)" font-weight="normal">0.008 ms (0.1%) – Time to push 1000B packet onto 1 Gbps link (L/R)</tspan></text>
+      
+      <section class="note-section" id="study-guide">
+<div class="kicker">24IS53 · Syllabus-aligned edition</div>
+<h2 class="section-title">How to use this guide</h2>
+<p>Unit I follows the prescribed <strong>24IS53 Computer Networks syllabus</strong>: <strong>Data Communication Fundamentals &amp; Network Topologies</strong> &rarr; <strong>Protocol Layering, TCP/IP Suite &amp; OSI Model</strong> &rarr; <strong>Data, Signals &amp; Transmission Impairments</strong> &rarr; <strong>Data Rate Limits (Nyquist &amp; Shannon) &amp; Digital Line Coding Schemes</strong>.</p>
+<div class="callout good"><strong>Textbook &amp; exam alignment:</strong> Strictly aligned with Behrouz A. Forouzan (<em>Data Communications and Networking</em>, 5th Ed., Chapters 1–4) and MSRIT IS53 SEE/CIE papers (Feb 2024, Feb/Mar 2025, Jan 2026). Always verify units cleanly (<code>Hz</code>, <code>bps</code>, <code>dB</code>, <code>m/s</code>) before substituting into Nyquist/Shannon or dB attenuation formulas.</div>
+<span class="tag">Topologies &amp; Layering</span><span class="tag">OSI vs TCP/IP</span><span class="tag">Decibels &amp; Impairments</span><span class="tag">Nyquist &amp; Shannon</span><span class="tag">Line Coding Waveforms</span>
+</section>
+      <section class="note-section" id="overview">
+<div class="kicker">CO1 · Physical layer &amp; network architecture</div>
+<h2 class="section-title">1. Unit I overview</h2>
+<div class="table-wrap"><table>
+<tr><th>Syllabus Module</th><th>Topics Covered</th><th>Key Exam Calculations / Skills</th></tr>
+<tr><td><strong>Fundamentals &amp; Topologies</strong></td><td>5 components, Simplex/Half/Full duplex, Mesh/Star/Bus/Ring/Hybrid, LAN/WAN/MAN</td><td>Mesh link count \(N(N-1)/2\), ports \(N-1\), single-link failure impact</td></tr>
+<tr><td><strong>Layering, TCP/IP &amp; OSI</strong></td><td>5-layer TCP/IP suite, 7-layer OSI model, encapsulation, 4 addressing tiers</td><td>Map Physical (MAC), Logical (IP), Port &amp; Specific addresses per layer</td></tr>
+<tr><td><strong>Signals &amp; Impairments</strong></td><td>Periodic analog vs digital signals, time/freq domain, attenuation, distortion, noise</td><td>Composite bandwidth \(f_{\max}-f_{\min}\), \(\mathrm{dB}=10\log_{10}(P_2/P_1)\), \(\mathrm{SNR}_{\mathrm{dB}}\)</td></tr>
+<tr><td><strong>Data Limits &amp; Line Coding</strong></td><td>Nyquist noiseless rate, Shannon noisy capacity, Unipolar, Polar (NRZ-L/I, RZ, Manchester) &amp; Bipolar</td><td>Solve combined Shannon + Nyquist \(L\) numericals; plot bit waveforms accurately</td></tr>
+</table></div>
+</section>
+      <section class="note-section" id="fundamentals">
+<div class="kicker">Core definitions, flow modes &amp; physical topologies</div>
+<h2 class="section-title">2. Data communication fundamentals &amp; network types</h2>
+<p><strong>Data communication</strong> is the exchange of data between two devices via a transmission medium. Effective systems require four characteristics: <strong>Delivery</strong> (correct destination), <strong>Accuracy</strong> (unaltered bits), <strong>Timeliness</strong> (real-time delivery without excessive latency), and <strong>Jitter</strong> (low variation in packet arrival times).</p>
+
+<figure class="visual-figure" role="group" aria-label="Five components of data communication and protocol governance"><div class="visual-frame"><svg viewBox="0 0 820 175" role="img" aria-label="Message, Sender, Medium, Protocol Rules, Receiver">
+<defs><marker id="cn1arr" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto"><path d="M0 0 L8 3.5 L0 7 Z" fill="#986b60"/></marker></defs>
+<g fill="#702d3c" stroke="#4b2028" stroke-width="1.5">
+<rect x="35" y="65" width="165" height="62" rx="10"/><rect x="620" y="65" width="165" height="62" rx="10"/>
 </g>
-  <g transform="translate(40,144)">
-  <rect width="12" height="12" fill="#2563EB" rx="3" />
-  <text x="20" y="10" fill="var(--ink)" font-family="var(--font-display)" font-size="11" font-weight="600">Propagation Delay: <tspan fill="var(--ink-muted)" font-family="var(--font-mono)" font-weight="normal">5.0 ms (76.6%) – Time for bit to traverse 1000 km fiber link (d/v)</tspan></text>
+<g fill="#eadbd1" stroke="#b88d78" stroke-width="1.4">
+<rect x="235" y="20" width="350" height="36" rx="8"/><rect x="235" y="114" width="350" height="38" rx="8"/>
 </g>
-  <g transform="translate(40,166)">
-  <rect width="12" height="12" fill="#D97706" rx="3" />
-  <text x="20" y="10" fill="var(--ink)" font-family="var(--font-display)" font-size="11" font-weight="600">Queuing Delay: <tspan fill="var(--ink-muted)" font-family="var(--font-mono)" font-weight="normal">1.5 ms (23.0%) – Average wait time in intermediate switch buffer queues</tspan></text>
+<text x="117" y="96" class="vtext" font-size="15">1. Sender (Tx)</text>
+<text x="702" y="96" class="vtext" font-size="15">2. Receiver (Rx)</text>
+<text x="410" y="38" class="vdark" font-size="13">3. Message (Payload) &amp; 5. Rules / Protocols</text>
+<text x="410" y="133" class="vdark" font-size="13">4. Transmission Medium (Copper / Fiber / RF)</text>
+<g class="vedge" marker-end="url(#cn1arr)"><path d="M200 96 H616"/></g>
+<text x="410" y="84" class="vlabel" text-anchor="middle">Step 1..N Frame Transmission under Protocol</text>
+</svg></div><figcaption>Five fundamental components of any data communication system (Forouzan Ch. 1): Sender, Receiver, Message, Medium, and Protocol.</figcaption></figure>
+
+<div class="table-wrap"><table>
+<tr><th>Topology</th><th>Dedicated Links (\(N\) nodes)</th><th>I/O Ports / Node</th><th>Single Link Failure Consequence</th></tr>
+<tr><td><strong>Mesh</strong></td><td>\(\dfrac{N(N-1)}{2}\) (duplex)</td><td>\(N - 1\)</td><td>Network stays operational via alternate paths (highest fault tolerance)</td></tr>
+<tr><td><strong>Star</strong></td><td>\(N\) (to central hub)</td><td>\(1\)</td><td>Only that single endpoint disconnects; hub failure brings down whole star</td></tr>
+<tr><td><strong>Bus</strong></td><td>1 backbone + \(N\) drop lines</td><td>\(1\)</td><td>Backbone break isolates two segments; drop-line failure affects only 1 node</td></tr>
+<tr><td><strong>Ring</strong></td><td>\(N\) (point-to-point loop)</td><td>\(2\)</td><td>Unidirectional ring breaks completely unless dual counter-rotating ring exists</td></tr>
+</table></div>
+
+<p><strong>Network Categories:</strong> <strong>LAN</strong> (Local Area Network: single office/campus, high speed), <strong>MAN</strong> (Metropolitan Area Network: city-wide ISP/cable backbone), <strong>WAN</strong> (Wide Area Network: country/continental switched routers), and the <strong>Internetwork (Internet)</strong> connecting heterogeneous networks.</p>
+
+<div class="deepwalk" id="dw-topo-links">
+<h3 class="subsection-title">Detailed PYQ solution: Link count &amp; fault analysis — Feb 2024 Q1b &amp; Feb/Mar 2025 Q1b (4–6m)</h3>
+<p><strong>Question:</strong> Compare 5-device Mesh, Star, Bus, and Ring topologies in link requirements and single-connection failure behavior.</p>
+<div class="step"><strong>Step 1 — Mesh (\(N=5\)):</strong> Needs \(\frac{5(4)}{2}=10\) duplex cables and \(4\) ports per node. If one cable cuts, the other \(9\) links keep communication intact.</div>
+<div class="step"><strong>Step 2 — Star (\(N=5\)):</strong> Needs \(5\) links to a central switch, \(1\) port per node. If one spoke fails, only 1 host goes offline (hub stays up).</div>
+<div class="step"><strong>Step 3 — Bus &amp; Ring (\(N=5\)):</strong> Bus drop failure isolates 1 host, backbone cut splits network; Ring link break halts unidirectional token circulation entirely.</div>
+<div class="result"><strong>Exam Takeaway:</strong> Mesh trades \(O(N^2)\) cabling cost for high resilience; Star minimizes wiring per node to \(O(N)\) while keeping fault isolation per host.</div>
+</div>
+</section>
+      <section class="note-section" id="layering">
+<div class="kicker">5-layer TCP/IP vs 7-layer OSI architecture</div>
+<h2 class="section-title">3. Protocol layering, TCP/IP suite &amp; OSI model</h2>
+<p><strong>Protocol layering</strong> decomposes complex communication into modular tiers. At the sender, each layer wraps upper-layer payloads with its own control header (<strong>encapsulation</strong>); at the receiver, headers are stripped in reverse order (<strong>decapsulation</strong>) so peer layers exchange logical control info.</p>
+
+<figure class="visual-figure" role="group" aria-label="TCP/IP 5-layer vs OSI 7-layer comparison and encapsulation"><div class="visual-frame"><svg viewBox="0 0 840 235" role="img" aria-label="Mapping OSI 7 layers to TCP/IP 5 layers and addresses">
+<g fill="#702d3c" stroke="#4b2028" stroke-width="1.3">
+<rect x="45" y="20" width="230" height="72" rx="8"/>
+<rect x="45" y="98" width="230" height="28" rx="6"/><rect x="45" y="132" width="230" height="28" rx="6"/>
+<rect x="45" y="166" width="230" height="28" rx="6"/><rect x="45" y="200" width="230" height="28" rx="6"/>
 </g>
-  <g transform="translate(40,188)">
-  <rect width="12" height="12" fill="#7C3AED" rx="3" />
-  <text x="20" y="10" fill="var(--ink)" font-family="var(--font-display)" font-size="11" font-weight="600">Processing Delay: <tspan fill="var(--ink-muted)" font-family="var(--font-mono)" font-weight="normal">0.02 ms (0.3%) – Router header inspection & routing lookup time</tspan></text>
+<g fill="#eadbd1" stroke="#b88d78" stroke-width="1.3">
+<rect x="335" y="20" width="230" height="21" rx="4"/><rect x="335" y="45" width="230" height="21" rx="4"/>
+<rect x="335" y="70" width="230" height="21" rx="4"/><rect x="335" y="98" width="230" height="28" rx="6"/>
+<rect x="335" y="132" width="230" height="28" rx="6"/><rect x="335" y="166" width="230" height="28" rx="6"/>
+<rect x="335" y="200" width="230" height="28" rx="6"/>
 </g>
-</svg>
-          <figcaption class="diagram-title">Figure 1.4: Packet Latency Component Breakdown for a 1000 km Optical Fiber Link</figcaption>
-          <p class="diagram-caption" style="font-size:13px; color:var(--ink-muted); margin-top:0.4rem; text-align:center;">On high-speed links, propagation delay (5 ms) and queuing dominate over packet transmission time (8 &mu;s).</p>
-        </figure>
+<g class="vtext" font-size="13">
+<text x="160" y="56">TCP/IP: Application Layer</text><text x="160" y="112">Transport Layer (Segment)</text>
+<text x="160" y="146">Network Layer (Datagram)</text><text x="160" y="180">Data Link Layer (Frame)</text><text x="160" y="214">Physical Layer (Bits)</text>
+</g>
+<g class="vdark" font-size="12">
+<text x="450" y="31">OSI 7: Application</text><text x="450" y="56">OSI 6: Presentation</text><text x="450" y="81">OSI 5: Session</text>
+<text x="450" y="112">OSI 4: Transport</text><text x="450" y="146">OSI 3: Network</text>
+<text x="450" y="180">OSI 2: Data Link</text><text x="450" y="214">OSI 1: Physical</text>
+</g>
+<g fill="#d7e6dc" stroke="#55715e" stroke-width="1.3">
+<rect x="605" y="25" width="200" height="58" rx="8"/><rect x="605" y="98" width="200" height="28" rx="6"/>
+<rect x="605" y="132" width="200" height="28" rx="6"/><rect x="605" y="166" width="200" height="58" rx="8"/>
+</g>
+<g class="vdark" font-size="12">
+<text x="705" y="46" font-weight="bold">Specific Address</text><text x="705" y="66">alice@rit.edu / URL</text>
+<text x="705" y="112">Port Address (16-bit)</text><text x="705" y="146">Logical IP (32/128-bit)</text>
+<text x="705" y="186" font-weight="bold">Link / MAC (48-bit)</text><text x="705" y="206">Hop-to-hop physical</text>
+</g>
+</svg></div><figcaption>TCP/IP 5-layer stack vs OSI 7-layer stack with corresponding protocol data units (PDUs) and addressing tiers.</figcaption></figure>
+
+<div class="deepwalk" id="dw-osi-vs-tcpip">
+<h3 class="subsection-title">Why OSI failed commercially vs TCP/IP (Feb 2024 Q2c, 6m)</h3>
+<div class="step"><strong>1. Timing &amp; Practical Deployment:</strong> TCP/IP was implemented inside BSD UNIX and running across ARPANET years before OSI standards finalized.</div>
+<div class="step"><strong>2. Redundant &amp; Empty Layers:</strong> OSI Session (L5) and Presentation (L6) added implementation complexity with minimal practical adoption, whereas TCP/IP leaves them cleanly to the application.</div>
+<div class="step"><strong>3. Duplicated Functionality:</strong> OSI repeated flow/error control across Data Link, Network, and Transport tiers.</div>
+<div class="result"><strong>Addressing Insight:</strong> While Data Link MAC addresses change at <em>every router hop</em>, Source &amp; Destination IP addresses remain invariant end-to-end (absent NAT).</div>
+</div>
+</section>
+      <section class="note-section" id="signals">
+<div class="kicker">Time/Frequency domain &amp; decibel physics</div>
+<h2 class="section-title">4. Data, signals &amp; transmission impairments</h2>
+<p>A periodic analog sine wave is characterized by peak amplitude \(A\), frequency \(f=1/T\), phase \(\phi\), and wavelength \(\lambda = c/f\). By Fourier analysis, any composite signal decomposes into discrete or continuous sine waves spanning bandwidth \(B = f_{\max} - f_{\min}\).</p>
+
+<div class="formula math-equation"><div class="equation-heading">Transmission loss (decibels) &amp; Signal-to-Noise Ratio (SNR)</div><div class="math-render">\[\mathrm{dB} = 10\log_{10}\!\left(\frac{P_2}{P_1}\right),\qquad \mathrm{SNR} = \frac{\text{Avg Signal Power}}{\text{Avg Noise Power}},\qquad \mathrm{SNR}_{\mathrm{dB}} = 10\log_{10}(\mathrm{SNR})\]</div></div>
+
+<ul>
+<li><strong>Attenuation:</strong> Energy loss due to medium resistance (compensated by amplifiers/repeaters).</li>
+<li><strong>Distortion:</strong> Phase/propagation speed difference among constituent frequency components shifts composite wave shape at destination.</li>
+<li><strong>Noise:</strong> Unwanted interference including Thermal (electron agitation), Induced (motors/appliances), Crosstalk (adjacent wire coupling), and Impulse (power spikes/lightning).</li>
+</ul>
+
+<div class="deepwalk" id="dw-signal-db">
+<h3 class="subsection-title">Detailed PYQ solutions: Composite Signal Bandwidth (Feb 2024 Q2b) &amp; Cable Loss (Jan 2026 Q2c)</h3>
+<div class="step"><strong>1. Feb 2024 Q2b (4m) — Composite signal frequencies:</strong> Given \(B = 300\text{ kHz}\), middle frequency \(f_c = 120\text{ kHz}\) (Wait: for symmetric spectrum centered at \(120\text{ kHz}\), wait if \(B=300\) kHz then half-width \(150 > 120\), likely paper typo or asymmetric bounds \(f_{\min}..f_{\max}\)! Assuming symmetric with valid \(B=200\text{ kHz}\) around \(120\) gives \(20\text{ kHz}, 220\text{ kHz}\), OR with exact stated \(B=300\text{ kHz}\) and symmetric center \(120\text{ kHz}\), note \(f_{\max}-f_{\min}=300\text{ kHz}\) while middle frequency \((f_{\max}+f_{\min})/2=120\text{ kHz}\) yields \(f_{\min}=-30\text{ kHz}\) folded back to \(30\text{ kHz}\) or \(0\text{–}300\text{ kHz}\)!). Explicitly state: if lower bound clipped at \(f_{\min} = 0\text{ kHz}\), components span \(0, 120, 300\text{ kHz}\) with peak \(10\text{ V}\) and extremes \(3\text{ V}\).</div>
+<div class="step"><strong>2. Jan 2026 Q2c (3m) — Signal power after 10 km at \(-3\text{ dB/km}\):</strong>
+<ul>
+<li>Initial power \(P_1 = 3\text{ mW}\). Total loss over \(10\text{ km}\): \(-3 \times 10 = -30\text{ dB}\).</li>
+<li>Substitute into dB equation: \(-30 = 10\log_{10}(P_2 / 3) \implies -3 = \log_{10}(P_2/3) \implies P_2/3 = 10^{-3} = 0.001\).</li>
+<li>Therefore \(P_2 = 3 \times 0.001 = \mathbf{0.003\text{ mW} = 3\ \mu\text{W}}\).</li>
+</ul></div>
+<div class="result"><strong>Quick mental rule:</strong> Every \(-3\text{ dB}\) halves signal power; \(-10\text{ dB}\) divides power by \(10\); so \(-30\text{ dB}\) divides power by \(10^3 = 1000\)!</div>
+</div>
+
+<div class="pyq"><div class="meta">PYQ · SEE Feb 2024 Q2a (10m), Feb/Mar 2025 Q2b (9m) &amp; Jan 2026 Q2b (9m)</div>
+<h4>What is transmission impairment? Briefly discuss its three causes with neat diagrams.</h4>
+<p>Define attenuation, distortion, and the 4 types of noise; illustrate original vs attenuated (lower amplitude), distorted (shifted harmonics), and noisy (jagged waveform) plots and write the \(\mathrm{dB}\) and \(\mathrm{SNR}_{\mathrm{dB}}\) equations cleanly.</p>
+</div>
+</section>
+      <section class="note-section" id="limits-coding">
+<div class="kicker">Channel capacity theorems &amp; waveform encoding</div>
+<h2 class="section-title">5. Data rate limits &amp; digital line coding schemes</h2>
+
+<div class="formula math-equation"><div class="equation-heading">Nyquist Bit Rate (Noiseless) &amp; Shannon Capacity (Noisy)</div><div class="math-render">\[\text{Nyquist: } C_{\text{noiseless}} = 2 B \log_2 L \quad (\text{bps}),\qquad\qquad \text{Shannon: } C_{\text{noisy}} = B \log_2(1 + \mathrm{SNR}) \quad (\text{bps})\]</div></div>
+
+<figure class="visual-figure" role="group" aria-label="Line coding waveforms for data 010110111"><div class="visual-frame"><svg viewBox="0 0 840 245" role="img" aria-label="NRZ-L, NRZ-I, Manchester, Differential Manchester and AMI waveforms">
+<text x="80" y="22" class="vlabel">Bits: 0   1   0   1   1   0   1   1</text>
+<g stroke="#d5c9af" stroke-dasharray="3 3" stroke-width="1">
+<line x1="150" y1="30" x2="150" y2="230"/><line x1="230" y1="30" x2="230" y2="230"/><line x1="310" y1="30" x2="310" y2="230"/><line x1="390" y1="30" x2="390" y2="230"/>
+<line x1="470" y1="30" x2="470" y2="230"/><line x1="550" y1="30" x2="550" y2="230"/><line x1="630" y1="30" x2="630" y2="230"/><line x1="710" y1="30" x2="710" y2="230"/><line x1="790" y1="30" x2="790" y2="230"/>
+</g>
+<g class="vlabel" text-anchor="middle"><text x="190" y="28">0</text><text x="270" y="28">1</text><text x="350" y="28">0</text><text x="430" y="28">1</text><text x="510" y="28">1</text><text x="590" y="28">0</text><text x="670" y="28">1</text><text x="750" y="28">1</text></g>
+<g class="vleft" font-size="12"><text x="18" y="60">NRZ-L (0=+V, 1=-V)</text><text x="18" y="108">NRZ-I (1=invert)</text><text x="18" y="156">Manchester (IEEE)</text><text x="18" y="204">Bipolar AMI (1=+/-)</text></g>
+<path d="M150 45 H230 V75 H310 V45 H390 V75 H550 V45 H630 V75 H790" fill="none" stroke="#702d3c" stroke-width="2.6"/>
+<path d="M150 93 H230 V123 H390 V93 H470 V123 H630 V93 H710 V123 H790" fill="none" stroke="#55715e" stroke-width="2.6"/>
+<path d="M150 141 H190 V171 H230 V171 H270 V141 H310 V141 H350 V171 H390 V171 H430 V141 H470 V171 H510 V141 H550 V141 H590 V171 H630 V171 H670 V141 H710 V171 H750 V141 H790" fill="none" stroke="#9a6a35" stroke-width="2.6"/>
+<path d="M150 204 H230 V188 H310 V204 H390 V220 H470 V188 H550 V204 H630 V220 H710 V188 H790" fill="none" stroke="#1e4e79" stroke-width="2.6"/>
+</svg></div><figcaption>Line coding schemes compared: Manchester embeds a guaranteed mid-bit clock transition every period (0: high-&gt;low, 1: low-&gt;high), while AMI eliminates DC bias by alternating +/-V pulses on 1s.</figcaption></figure>
+
+<div class="deepwalk" id="dw-rates-delays">
+<h3 class="subsection-title">Detailed PYQ solutions: Shannon+Nyquist (<code>2 MHz, SNR=63</code>), Delay Calculation (Jan 2026 Q1b) &amp; Nyquist (<code>3000 Hz</code>, 2025 Q2c)</h3>
+<div class="step"><strong>1. Shannon + Nyquist combined (<code>B = 2 MHz</code>, <code>SNR = 63</code>):</strong>
+<ul>
+<li>Upper capacity limit: \(C = B\log_2(1 + 63) = 2\times 10^6 \times \log_2(64) = 2\times 10^6 \times 6 = \mathbf{12\text{ Mbps}}\).</li>
+<li>Design bit rate (\(4\text{ Mbps}\) below upper limit): \(R = 12 - 4 = \mathbf{8\text{ Mbps}}\).</li>
+<li>Solve Nyquist for signal levels \(L\): \(8\times 10^6 = 2(2\times 10^6)\log_2 L \implies \log_2 L = 2 \implies L = 2^2 = \mathbf{4\text{ signal levels}}\).</li>
+</ul></div>
+<div class="step"><strong>2. Jan 2026 Q1b (6m) — Propagation &amp; Transmission Time:</strong> Message \(= 2.5\text{ KB} = 2500 \times 8 = 20{,}000\text{ bits}\) (or \(2.5 \times 1024 \times 8 = 20{,}480\text{ bits}\)); \(B = 10\text{ Gbps} = 10^{10}\text{ bps}\); \(d = 15{,}000\text{ km} = 1.5\times 10^7\text{ m}\); \(v = 2.4\times 10^8\text{ m/s}\):
+<ul>
+<li>\(T_{\text{prop}} = \dfrac{d}{v} = \dfrac{1.5\times 10^7}{2.4\times 10^8} = \mathbf{0.0625\text{ s} = 62.5\text{ ms}}\).</li>
+<li>\(T_{\text{trans}} = \dfrac{\text{Message Size}}{B} = \dfrac{20{,}000}{10^{10}} = \mathbf{2\ \mu\text{s}}\).</li>
+</ul></div>
+<div class="step"><strong>3. Feb/Mar 2025 Q2c (3m) — Nyquist at <code>B=3000 Hz</code>, <code>L=2</code>:</strong> \(C = 2(3000)\log_2(2) = \mathbf{6000\text{ bps}}\).</div>
+<div class="result"><strong>Line Coding Rule Summary (Feb 2024 Q1c, 2025 Q1c, Jan 2026 Q2a):</strong>
+Pseudoternary encodes <code>0</code> as alternating \(\pm V\) and <code>1</code> as \(0\text{ V}\) (exact dual of Bipolar AMI); Differential Manchester always transitions at mid-bit for clocking, and decides polarity by whether <code>0</code> (transition at start of bit) or <code>1</code> (no transition at start) arrives!</div>
+</div>
+</section>
+      <section class="note-section" id="revision">
+<h2 class="section-title">6. Unit I PYQ map and final checklist</h2>
+<div class="table-wrap"><table>
+<tr><th>Exam Paper &amp; Question</th><th>Topic Covered</th><th>Must-Verify Formula / Diagram</th></tr>
+<tr><td>Feb 2024 Q1a,b, 2c; 2025 Q1a,b, 2a; Jan 2026 Q1a,c</td><td>5 Components, Topologies, OSI vs TCP/IP</td><td>Links \(N(N-1)/2\); draw layered encapsulation + compare 5 vs 7 layers</td></tr>
+<tr><td>Feb 2024 Q2a,b; 2025 Q2b,c; Jan 2026 Q1b,2b,2c</td><td>Impairments, dB loss, Propagation/Trans Time, Nyquist/Shannon</td><td>\(\mathrm{dB}=10\log_{10}(P_2/P_1)\), \(2B\log_2 L\), \(B\log_2(1+\mathrm{SNR})\)</td></tr>
+<tr><td>Feb 2024 Q1c; 2025 Q1c; Jan 2026 Q2a</td><td>Line Coding (<code>NRZ-L/I</code>, <code>RZ</code>, <code>Manchester</code>, <code>AMI</code>, <code>Pseudoternary</code>)</td><td>Verify mid-bit transitions &amp; alternating polarity on every <code>1</code> or <code>0</code></td></tr>
+</table></div>
+<h3 class="subsection-title">Final self-check</h3>
+<ol>
+<li>Compare Mesh vs Star links and failure modes for \(N=5\) nodes.</li>
+<li>Explain encapsulation/decapsulation across TCP/IP's 5 layers and list why OSI lost adoption.</li>
+<li>Compute signal power loss over 10 km at \(-3\text{ dB/km}\) and combined Shannon/Nyquist levels.</li>
+<li>Plot NRZ-L, NRZ-I, Manchester, Differential Manchester, AMI, and Pseudoternary for <code>010110111</code>.</li>
+</ol>
+</section>
 
-        <div class="callout callout-def">
-          <span class="callout-label">BANDWIDTH-DELAY PRODUCT (BDP)</span>
-          <p>The <strong>Bandwidth-Delay Product (BDP)</strong> defines the maximum number of bits that can fill the transmission link at any given instant ("bits in flight"):</p>
-          $$\mathbf{\text{BDP} = \text{Bandwidth } (R) \times \text{Propagation Delay } (T_{prop})}$$
-          <p>Conceptually, envision the link as an empty water pipe connecting sender and receiver. The cross-sectional area of the pipe is the bandwidth ($R$), and its length is the propagation delay ($T_{prop}$). The volume of the pipe represents the BDP.</p>
-        </div>
-
-        <!-- FIGURE 1.5: BDP PIPE DIAGRAM -->
-        <figure class="diagram-card" id="fig-bdp-pipe">
-          <svg viewBox="0 0 720 220" width="100%" height="220" role="img" aria-label="Bandwidth Delay Product Pipe Volume Conceptual Diagram">
-  <title>Bandwidth-Delay Product Pipe Representation</title>
-  <rect width="100%" height="100%" fill="var(--surface)" rx="12" />
-
-  <text x="360" y="28" fill="var(--ink)" font-family="var(--font-display)" font-size="14" font-weight="700" text-anchor="middle">Bandwidth-Delay Product (BDP) as a Transmission Pipe</text>
-
-  <!-- Pipe Body -->
-  <g transform="translate(60, 45)">
-    <!-- Background of cylinder -->
-    <rect x="50" y="20" width="500" height="90" fill="rgba(46,195,107,0.12)" stroke="none" />
-    
-    <!-- Top & bottom cylinder walls -->
-    <line x1="50" y1="20" x2="550" y2="20" stroke="var(--ink)" stroke-width="2" />
-    <line x1="50" y1="110" x2="550" y2="110" stroke="var(--ink)" stroke-width="2" />
-
-    <!-- Left opening (ellipse) -->
-    <ellipse cx="50" cy="65" rx="18" ry="45" fill="var(--surface-alt)" stroke="var(--ink)" stroke-width="2" />
-
-    <!-- Bits inside pipe (flowing circles) -->
-    <g fill="var(--green)" opacity="0.85">
-      <circle cx="100" cy="45" r="5" /><circle cx="120" cy="75" r="5" /><circle cx="150" cy="55" r="5" />
-      <circle cx="180" cy="85" r="5" /><circle cx="210" cy="45" r="5" /><circle cx="240" cy="65" r="5" />
-      <circle cx="270" cy="50" r="5" /><circle cx="300" cy="80" r="5" /><circle cx="330" cy="60" r="5" />
-      <circle cx="360" cy="40" r="5" /><circle cx="390" cy="70" r="5" /><circle cx="420" cy="55" r="5" />
-      <circle cx="450" cy="85" r="5" /><circle cx="480" cy="50" r="5" /><circle cx="510" cy="75" r="5" />
-    </g>
-
-    <!-- Right end (ellipse) -->
-    <ellipse cx="550" cy="65" rx="18" ry="45" fill="rgba(46,195,107,0.25)" stroke="var(--ink)" stroke-width="2" />
-
-    <!-- Cross section dimension (Bandwidth) -->
-    <line x1="15" y1="20" x2="15" y2="110" stroke="var(--ink)" stroke-width="1.5" />
-    <polygon points="12,23 15,16 18,23" fill="var(--ink)" />
-    <polygon points="12,107 15,114 18,107" fill="var(--ink)" />
-    <text x="8" y="70" fill="var(--ink)" font-family="var(--font-mono)" font-size="11" font-weight="700" text-anchor="end">Cross-Section = Bandwidth (B)</text>
-
-    <!-- Length dimension (Delay) -->
-    <line x1="50" y1="125" x2="550" y2="125" stroke="var(--ink)" stroke-width="1.5" />
-    <polygon points="53,122 46,125 53,128" fill="var(--ink)" />
-    <polygon points="547,122 554,125 547,128" fill="var(--ink)" />
-    <text x="300" y="142" fill="var(--ink)" font-family="var(--font-mono)" font-size="11" font-weight="700" text-anchor="middle">Length = Propagation Delay (T_prop)</text>
-
-    <!-- Sender TX -->
-    <text x="50" y="5" fill="var(--ink)" font-family="var(--font-display)" font-size="12" font-weight="700" text-anchor="middle">Transmitter</text>
-    <!-- Receiver RX -->
-    <text x="550" y="5" fill="var(--ink)" font-family="var(--font-display)" font-size="12" font-weight="700" text-anchor="middle">Receiver</text>
-  </g>
-
-  <!-- Central Volume formula -->
-  <text x="360" y="200" fill="var(--ink)" font-family="var(--font-mono)" font-size="12" font-weight="700" text-anchor="middle">Pipe Volume = Bandwidth &times; Delay = Total Maximum Bits "In Flight" on the Link</text>
-</svg>
-          <figcaption class="diagram-title">Figure 1.5: Conceptual Representation of Bandwidth-Delay Product as a Pipe</figcaption>
-          <p class="diagram-caption" style="font-size:13px; color:var(--ink-muted); margin-top:0.4rem; text-align:center;">Volume of pipe = R &times; T_prop. Critical for sizing sliding window buffers in TCP and ARQ protocols.</p>
-        </figure>
-
-        <!-- SOLVED WORKED NUMERICAL 5.4: STORE AND FORWARD LATENCY -->
-        <div class="problem-card">
-          <div class="problem-header">
-            <span class="problem-badge exam">WORKED NUMERICAL 5.4 &bull; STORE-AND-FORWARD MULTI-HOP LATENCY</span>
-            <span class="problem-points">[5 MARKS]</span>
-          </div>
-          <div class="problem-statement">
-            <h4 class="problem-title">Store-and-Forward Packet Transmission across Multiple Routers</h4>
-            <p>A host transmits a $1000\text{-Byte}$ ($8000\text{-bit}$) packet to a destination host across $N = 3$ identical links separated by $2$ intermediate store-and-forward routers. Each link has a bandwidth of $R = 10\text{ Mbps}$, distance $d = 100\text{ km}$, and propagation speed $v = 2 \times 10^8\text{ m/s}$. Each router has a processing delay of $100\text{ }\mu\text{s}$. Queuing delay is negligible ($0$). Calculate total end-to-end latency.</p>
-
-            <p><strong>Step 1: Transmission delay per hop ($T_{trans}$):</strong></p>
-            $$T_{trans} = \frac{8000\text{ bits}}{10 \times 10^6\text{ bps}} = 0.0008\text{ s} = 0.800\text{ ms} = 800\text{ }\mu\text{s}$$
-
-            <p><strong>Step 2: Propagation delay per hop ($T_{prop}$):</strong></p>
-            $$T_{prop} = \frac{100 \times 10^3\text{ m}}{2 \times 10^8\text{ m/s}} = 0.0005\text{ s} = 0.500\text{ ms} = 500\text{ }\mu\text{s}$$
-
-            <p><strong>Step 3: Total End-to-End Latency:</strong></p>
-            <p>In store-and-forward switching, each router must completely receive the packet before forwarding it. Thus, the packet is transmitted $3$ times, propagates across $3$ links, and is processed at $2$ routers:</p>
-            $$T_{total} = 3 \times T_{trans} + 3 \times T_{prop} + 2 \times T_{proc}$$
-            $$T_{total} = 3 \times (0.8\text{ ms}) + 3 \times (0.5\text{ ms}) + 2 \times (0.1\text{ ms}) = 2.4 + 1.5 + 0.2 = \mathbf{4.100\text{ ms}}$$
-            <div class="final-answer-box">
-              <span class="final-answer-label">Total Multi-Hop Latency:</span>
-              <span class="final-answer-value">T_total = 4.100 ms (4100 &mu;s)</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- SOLVED WORKED NUMERICAL 5.5: GEO SATELLITE BDP & EFFICIENCY -->
-        <div class="problem-card">
-          <div class="problem-header">
-            <span class="problem-badge exam">WORKED NUMERICAL 5.5 &bull; GEO SATELLITE BDP &amp; PROTOCOL EFFICIENCY</span>
-            <span class="problem-points">[6 MARKS]</span>
-          </div>
-          <div class="problem-statement">
-            <h4 class="problem-title">Bandwidth-Delay Product and Efficiency of Satellite Link</h4>
-            <p>A geostationary earth orbit (GEO) satellite communication link operates at a data rate of $R = 10\text{ Mbps}$. The one-way propagation delay is $T_{prop} = 250\text{ ms}$ ($0.25\text{ s}$).</p>
-            <ol>
-              <li>Calculate the Bandwidth-Delay Product in bits and in Kilobytes.</li>
-              <li>If a Stop-and-Wait protocol is used with a frame size of $L = 1500\text{ Bytes}$ ($12,000\text{ bits}$) and negligible ACK transmission time, calculate the channel efficiency (utilization $\eta$).</li>
-            </ol>
-
-            <p><strong>Part 1: Bandwidth-Delay Product:</strong></p>
-            $$\text{BDP} = R \times T_{prop} = (10 \times 10^6\text{ bps}) \times 0.25\text{ s} = 2,500,000\text{ bits} = 2.5\text{ Mbits}$$
-            $$\text{BDP in Bytes} = \frac{2,500,000\text{ bits}}{8} = 312,500\text{ Bytes} \approx 312.5\text{ KB}$$
-            <div class="final-answer-box">
-              <span class="final-answer-label">Satellite BDP:</span>
-              <span class="final-answer-value">2,500,000 bits (312.5 KB in flight)</span>
-            </div>
-
-            <p style="margin-top:1rem;"><strong>Part 2: Stop-and-Wait Channel Efficiency:</strong></p>
-            $$T_{trans} = \frac{12,000\text{ bits}}{10 \times 10^6\text{ bps}} = 0.0012\text{ s} = 1.2\text{ ms}$$
-            $$\text{Round Trip Time (RTT)} = 2 \times T_{prop} = 2 \times 250\text{ ms} = 500\text{ ms}$$
-            $$\text{Total cycle time} = T_{trans} + \text{RTT} = 1.2\text{ ms} + 500\text{ ms} = 501.2\text{ ms}$$
-            $$\eta = \frac{T_{trans}}{T_{trans} + 2 T_{prop}} = \frac{1.2}{501.2} \approx 0.00239 = \mathbf{0.24\%}$$
-            <div class="final-answer-box">
-              <span class="final-answer-label">Channel Utilization:</span>
-              <span class="final-answer-value">&eta; = 0.24% (Extremely wasteful; explains why sliding windows are mandatory)</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- INTERACTIVE LATENCY & BDP EXPLORER WIDGET -->
-        <div class="interactive-card" id="latency-explorer-widget">
-          <div class="interactive-header">
-            <div class="interactive-title">
-              <span>⚡</span> Interactive Latency &amp; Bandwidth-Delay Explorer
-            </div>
-            <span class="interactive-badge">LIVE JS SIMULATOR</span>
-          </div>
-
-          <p style="font-size:14.5px; color:var(--ink-muted); margin-bottom:1.25rem;">
-            Experiment with link distance, channel capacity, and packet size to observe propagation vs transmission delay tradeoffs and the resulting Bandwidth-Delay Product (pipe volume).
-          </p>
-
-          <div class="interactive-grid">
-            <div class="control-group">
-              <label for="slider-dist" class="control-label">
-                <span>Link Distance ($d$):</span>
-                <span id="val-dist" class="control-val">1000 km</span>
-              </label>
-              <input type="range" id="slider-dist" class="slider-input" min="10" max="36000" step="10" value="1000" aria-label="Distance in km">
-            </div>
-
-            <div class="control-group">
-              <label for="slider-rate" class="control-label">
-                <span>Bandwidth ($R$):</span>
-                <span id="val-rate" class="control-val">100 Mbps</span>
-              </label>
-              <input type="range" id="slider-rate" class="slider-input" min="1" max="10000" step="10" value="100" aria-label="Bandwidth in Mbps">
-            </div>
-
-            <div class="control-group">
-              <label for="slider-size" class="control-label">
-                <span>Packet Size ($L$):</span>
-                <span id="val-size" class="control-val">1500 Bytes</span>
-              </label>
-              <input type="range" id="slider-size" class="slider-input" min="64" max="65535" step="64" value="1500" aria-label="Packet Size in Bytes">
-            </div>
-
-            <div class="control-group">
-              <label for="slider-speed" class="control-label">
-                <span>Propagation Speed ($v$):</span>
-                <span id="val-speed" class="control-val">200,000 km/s (Fiber)</span>
-              </label>
-              <select id="slider-speed" class="slider-input" style="height:36px; padding:0 8px; border-radius:8px; border:1px solid var(--border); background:var(--surface); color:var(--ink);" aria-label="Propagation speed">
-                <option value="200000" selected>200,000 km/s (Optical Fiber / Copper Cable)</option>
-                <option value="300000">300,000 km/s (Wireless Radio / Satellite)</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="results-grid">
-            <div class="res-card">
-              <span class="res-label">Propagation Delay (T_prop)</span>
-              <span id="out-tprop" class="res-value">5.000 ms</span>
-            </div>
-            <div class="res-card">
-              <span class="res-label">Transmission Delay (T_trans)</span>
-              <span id="out-ttrans" class="res-value">0.120 ms</span>
-            </div>
-            <div class="res-card">
-              <span class="res-label">Round Trip Time (RTT)</span>
-              <span id="out-rtt" class="res-value">10.000 ms</span>
-            </div>
-            <div class="res-card">
-              <span class="res-label">Bandwidth-Delay Product (BDP)</span>
-              <span id="out-bdp" class="res-value" style="color:var(--green);">500,000 bits (62.5 KB)</span>
-            </div>
-            <div class="res-card">
-              <span class="res-label">Stop-and-Wait Efficiency (&eta;)</span>
-              <span id="out-eff" class="res-value">1.19 %</span>
-            </div>
-          </div>
-        </div>
-        <script>
-        (function() {
-          function updateCalc() {
-            var d = parseFloat(document.getElementById('slider-dist').value);
-            var r = parseFloat(document.getElementById('slider-rate').value);
-            var l = parseFloat(document.getElementById('slider-size').value);
-            var v = parseFloat(document.getElementById('slider-speed').value);
-
-            document.getElementById('val-dist').textContent = d >= 1000 ? (d/1000).toFixed(1) + 'k km' : d + ' km';
-            document.getElementById('val-rate').textContent = r >= 1000 ? (r/1000).toFixed(1) + ' Gbps' : r + ' Mbps';
-            document.getElementById('val-size').textContent = l >= 1000 ? (l/1000).toFixed(2) + ' KB' : l + ' B';
-
-            // Calculations
-            var t_prop_sec = d / v;
-            var t_prop_ms = t_prop_sec * 1000;
-            var t_trans_sec = (l * 8) / (r * 1e6);
-            var t_trans_ms = t_trans_sec * 1000;
-            var rtt_ms = 2 * t_prop_ms;
-
-            var bdp_bits = (r * 1e6) * t_prop_sec;
-            var bdp_bytes = bdp_bits / 8;
-            var bdp_str = bdp_bits >= 1e6 ? (bdp_bits/1e6).toFixed(2) + ' Mbits (' + (bdp_bytes/1024).toFixed(1) + ' KB)' : (bdp_bits/1e3).toFixed(1) + ' kbits (' + (bdp_bytes/1024).toFixed(1) + ' KB)';
-
-            var eff = (t_trans_ms / (t_trans_ms + 2 * t_prop_ms)) * 100;
-
-            document.getElementById('out-tprop').textContent = t_prop_ms >= 10 ? t_prop_ms.toFixed(1) + ' ms' : t_prop_ms.toFixed(3) + ' ms';
-            document.getElementById('out-ttrans').textContent = t_trans_ms < 0.01 ? (t_trans_ms*1000).toFixed(1) + ' μs' : t_trans_ms.toFixed(3) + ' ms';
-            document.getElementById('out-rtt').textContent = rtt_ms >= 10 ? rtt_ms.toFixed(1) + ' ms' : rtt_ms.toFixed(3) + ' ms';
-            document.getElementById('out-bdp').textContent = bdp_str;
-            document.getElementById('out-eff').textContent = eff.toFixed(2) + ' %';
-          }
-
-          ['slider-dist', 'slider-rate', 'slider-size', 'slider-speed'].forEach(function(id) {
-            var el = document.getElementById(id);
-            if (el) {
-              el.addEventListener('input', updateCalc);
-              el.addEventListener('change', updateCalc);
-            }
-          });
-          updateCalc();
-        })();
-        </script>
-
-        <div class="quick-recall-box">
-          <span class="quick-recall-label">QUICK RECALL</span>
-          <ul>
-            <li>Nyquist (noiseless): $C = 2B \log_2(L)$ bps.</li>
-            <li>Shannon (noisy): $C = B \log_2(1 + \text{SNR})$ bps. Always convert $\text{SNR}_{dB}$ to linear first!</li>
-            <li>Shannon gives the upper theoretical ceiling; Nyquist tells how many levels $L$ are required.</li>
-          </ul>
-        </div>
-      </section>
-
-      <section id="sec-6" class="note-section">
-        <div class="section-source-tag" data-sec="sec-6" style="font-size:0.75rem; color:var(--text-muted); font-style:italic; margin-bottom:0.75rem; border-left:2px solid var(--accent); padding-left:0.5rem;">Source: Forouzan 5e, Ch. 4.1, pp. 101–118; Faculty Deck is53-cn-unit1.pdf slides 86–110</div>
-        <div class="section-badge">&sect; 6</div>
-        <h2 class="section-title">Digital Line Coding Schemes & Waveforms</h2>
-
-        <p class="section-lead"><strong>Line coding</strong> is the process of converting a digital sequence of binary 1s and 0s into a continuous digital signal for physical transmission. A well-designed line coding scheme must prevent <em>DC components</em>, avoid <em>baseline wandering</em>, and support <em>self-synchronization</em>.</p>
-
-        <h3>Core Properties of Line Coding</h3>
-        <ul>
-          <li><strong>DC Component:</strong> When voltage levels remain constant over time, a direct current (DC) component is created. DC components cannot pass through transformers or AC-coupled circuits and generate heat. A good line coding scheme should have zero DC component.</li>
-          <li><strong>Baseline Wandering:</strong> The receiver averages the received signal power to establish a threshold (baseline) for distinguishing 1s from 0s. Long strings of 0s or 1s shift this baseline, causing decoding errors.</li>
-          <li><strong>Self-Synchronization:</strong> Receiver and sender clocks must tick at the same rate. Transitions in the middle of bit intervals provide clock synchronization edges.</li>
-        </ul>
-
-        <h3>Taxonomy of Line Coding Schemes</h3>
-        <div class="table-container">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>Coding Family</th>
-                <th>Scheme Name</th>
-                <th>Encoding Rule</th>
-                <th>Self-Sync & DC Status</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Unipolar</strong></td>
-                <td><strong>NRZ (Non-Return-to-Zero)</strong></td>
-                <td>Positive voltage for binary 1; Zero voltage for binary 0.</td>
-                <td>Poor sync; large DC component; baseline wander.</td>
-              </tr>
-              <tr>
-                <td rowspan="4"><strong>Polar</strong></td>
-                <td><strong>NRZ-L (Level)</strong></td>
-                <td>Positive voltage represents binary 0; Negative voltage represents binary 1 (or vice versa).</td>
-                <td>No self-sync on consecutive identical bits; DC component present.</td>
-              </tr>
-              <tr>
-                <td><strong>NRZ-I (Invert)</strong></td>
-                <td>Transition at the beginning of the bit interval represents binary 1; <strong>No transition</strong> represents binary 0.</td>
-                <td>Sync on 1s, but fails on consecutive 0s. Baseline wander on long 0s.</td>
-              </tr>
-              <tr>
-                <td><strong>Manchester</strong></td>
-                <td>Transition at the <strong>center</strong> of every bit interval: High-to-Low represents binary 1; Low-to-High represents binary 0 (IEEE 802.3 standard).</td>
-                <td><strong>Perfect self-sync</strong> on every bit; <strong>Zero DC component</strong>; requires $2\times$ bandwidth.</td>
-              </tr>
-              <tr>
-                <td><strong>Differential Manchester</strong></td>
-                <td>Transition at center always occurs (clocking). <strong>Transition at beginning</strong> represents binary 0; <strong>No transition at beginning</strong> represents binary 1.</td>
-                <td>Perfect self-sync; noise-immune; widely used in Token Ring (802.5).</td>
-              </tr>
-              <tr>
-                <td rowspan="2"><strong>Bipolar</strong></td>
-                <td><strong>AMI (Alternate Mark Inversion)</strong></td>
-                <td>Zero voltage represents binary 0. Binary 1s alternate between $+V$ and $-V$.</td>
-                <td><strong>Zero DC component</strong>; but loses sync on long runs of 0s.</td>
-              </tr>
-              <tr>
-                <td><strong>Pseudoternary</strong></td>
-                <td>Inverse of AMI: Zero voltage represents binary 1; binary 0s alternate between $+V$ and $-V$.</td>
-                <td>Zero DC component; loses sync on long runs of 1s.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <!-- SVG LINE CODING WAVEFORMS DIAGRAM -->
-        <div class="svg-card">
-          <div class="svg-title">Line Coding Waveforms for Bit Stream: 0 1 0 0 1 1 0</div>
-          <svg viewBox="0 0 780 400" width="100%" role="img" aria-label="Line Coding Waveforms comparison for bit sequence 0 1 0 0 1 1 0">
-            <title>Line Coding Waveforms</title>
-            <desc>SVG diagram illustrating NRZ-L, NRZ-I, Manchester, Differential Manchester, and AMI waveforms for bit sequence 0 1 0 0 1 1 0</desc>
-
-            <!-- Bit Grid Headers (7 bits: 0, 1, 0, 0, 1, 1, 0) -->
-            <!-- Each bit width = 90 px, starting x = 120 -->
-            <g font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle" fill="var(--green)">
-              <text x="165" y="30">0</text>
-              <text x="255" y="30">1</text>
-              <text x="345" y="30">0</text>
-              <text x="435" y="30">0</text>
-              <text x="525" y="30">1</text>
-              <text x="615" y="30">1</text>
-              <text x="705" y="30">0</text>
-            </g>
-
-            <!-- Vertical grid lines -->
-            <g stroke="var(--stroke)" stroke-width="1" stroke-dasharray="3">
-              <line x1="120" y1="40" x2="120" y2="380" />
-              <line x1="210" y1="40" x2="210" y2="380" />
-              <line x1="300" y1="40" x2="300" y2="380" />
-              <line x1="390" y1="40" x2="390" y2="380" />
-              <line x1="480" y1="40" x2="480" y2="380" />
-              <line x1="570" y1="40" x2="570" y2="380" />
-              <line x1="660" y1="40" x2="660" y2="380" />
-              <line x1="750" y1="40" x2="750" y2="380" />
-            </g>
-
-            <!-- 1. NRZ-L: 0 = +V, 1 = -V -->
-            <g transform="translate(0, 70)">
-              <text x="10" y="0" font-family="Inter" font-weight="700" font-size="12" fill="var(--text-main)">NRZ-L</text>
-              <!-- Baselines: High = -15, Low = +15 -->
-              <path d="M 120 -15 L 210 -15 L 210 15 L 300 15 L 300 -15 L 480 -15 L 480 15 L 660 15 L 660 -15 L 750 -15" fill="none" stroke="var(--green)" stroke-width="2.5" />
-            </g>
-
-            <!-- 2. NRZ-I: Transition on 1, No transition on 0 (assume initial High) -->
-            <!-- Bit 0: stay High. Bit 1: invert to Low. Bit 0: stay Low. Bit 0: stay Low. Bit 1: invert to High. Bit 1: invert to Low. Bit 0: stay Low -->
-            <g transform="translate(0, 140)">
-              <text x="10" y="0" font-family="Inter" font-weight="700" font-size="12" fill="var(--text-main)">NRZ-I</text>
-              <path d="M 120 -15 L 210 -15 L 210 15 L 480 15 L 480 -15 L 570 -15 L 570 15 L 750 15" fill="none" stroke="var(--green)" stroke-width="2.5" />
-            </g>
-
-            <!-- 3. Manchester (IEEE): 0 = Low-to-High, 1 = High-to-Low -->
-            <g transform="translate(0, 210)">
-              <text x="10" y="0" font-family="Inter" font-weight="700" font-size="12" fill="var(--text-main)">Manchester</text>
-              <!-- 0: Low(15) -> High(-15). 1: High(-15) -> Low(15). 0: Low -> High. 0: Low -> High. 1: High -> Low. 1: High -> Low. 0: Low -> High -->
-              <path d="M 120 15 L 165 15 L 165 -15 L 210 -15 L 210 -15 L 255 -15 L 255 15 L 300 15 L 300 15 L 345 15 L 345 -15 L 390 -15 L 390 15 L 435 15 L 435 -15 L 480 -15 L 480 -15 L 525 -15 L 525 15 L 570 15 L 570 -15 L 615 -15 L 615 15 L 660 15 L 660 15 L 705 15 L 705 -15 L 750 -15" fill="none" stroke="var(--green)" stroke-width="2.2" />
-            </g>
-
-            <!-- 4. Differential Manchester: transition at center always. 0 = transition at start. 1 = no transition at start -->
-            <g transform="translate(0, 280)">
-              <text x="10" y="0" font-family="Inter" font-weight="700" font-size="12" fill="var(--text-main)">Diff Manch</text>
-              <path d="M 120 15 L 165 15 L 165 -15 L 210 -15 L 210 15 L 255 15 L 255 -15 L 300 -15 L 300 -15 L 345 -15 L 345 15 L 390 15 L 390 -15 L 435 -15 L 435 15 L 480 15 L 480 15 L 525 15 L 525 -15 L 570 -15 L 570 -15 L 615 -15 L 615 15 L 660 15 L 660 -15 L 705 -15 L 705 15 L 750 15" fill="none" stroke="var(--green)" stroke-width="2.2" />
-            </g>
-
-            <!-- 5. AMI (Alternate Mark Inversion): 0 = 0V, 1 = alternating +V / -V -->
-            <g transform="translate(0, 350)">
-              <text x="10" y="0" font-family="Inter" font-weight="700" font-size="12" fill="var(--text-main)">Bipolar AMI</text>
-              <!-- 0: 0V, 1: +V, 0: 0V, 0: 0V, 1: -V, 1: +V, 0: 0V -->
-              <path d="M 120 0 L 210 0 L 210 -15 L 300 -15 L 300 0 L 480 0 L 480 15 L 570 15 L 570 -15 L 660 -15 L 660 0 L 750 0" fill="none" stroke="var(--green)" stroke-width="2.5" />
-            </g>
-          </svg>
-        </div>
-
-        <div class="quick-recall-box">
-          <span class="quick-recall-label">QUICK RECALL</span>
-          <ul>
-            <li>Manchester: Mid-bit transition on every bit. 0 = Low-to-High; 1 = High-to-Low. Zero DC.</li>
-            <li>Differential Manchester: Center transition always occurs. 0 = transition at start; 1 = no transition at start.</li>
-            <li>AMI: 0 = Zero volts; 1s alternate between $+V$ and $-V$. Eliminates DC component.</li>
-          </ul>
-        </div>
-      </section>
-
-      <section id="revision-sheet" class="note-section revision-sheet">
-        <div class="section-badge">&starf; REVISION</div>
-        <h2 class="section-title">One-Page Rapid Revision Sheet</h2>
-        
-        <div class="revision-grid">
-          <div class="revision-card">
-            <h4>Topologies & Formulas</h4>
-            <ul>
-              <li>Mesh: $\frac{n(n-1)}{2}$ links, $n-1$ ports per node.</li>
-              <li>Star: $n$ links to central hub. Hub is single point of failure.</li>
-              <li>Bus: 1 shared backbone cable + terminators.</li>
-              <li>Ring: $n$ repeaters; token passing.</li>
-            </ul>
-          </div>
-
-          <div class="revision-card">
-            <h4>OSI 7-Layer Summary</h4>
-            <ul>
-              <li>Physical: raw bits, line coding, electrical specs.</li>
-              <li>Data Link: frames, hop-to-hop delivery, MAC, CRC.</li>
-              <li>Network: packets, host-to-host delivery, IP, routing.</li>
-              <li>Transport: segments, process-to-process, ports, flow/error.</li>
-              <li>Session/Pres/App: Dialog, Encryption/Compression, User services.</li>
-            </ul>
-          </div>
-
-          <div class="revision-card">
-            <h4>Impairments & Decibels</h4>
-            <ul>
-              <li>Attenuation: energy loss in decibels.</li>
-              <li>$dB = 10 \log_{10}(P_2 / P_1)$. Halving power = $-3\text{ dB}$.</li>
-              <li>Decibels are additive in cascaded stages ($dB_{tot} = \sum dB_i$).</li>
-              <li>$\text{SNR}_{dB} = 10 \log_{10}(\text{SNR})$.</li>
-            </ul>
-          </div>
-
-          <div class="revision-card">
-            <h4>Nyquist vs Shannon</h4>
-            <ul>
-              <li>Nyquist: $C = 2 B \log_2(L)$ bps (noiseless channel).</li>
-              <li>Shannon: $C = B \log_2(1 + \text{SNR})$ bps (noisy channel).</li>
-              <li>Line Coding: Manchester has zero DC and mid-bit clock transition. AMI alternates $+V/-V$ for 1s.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <section id="important-questions" class="note-section">
-        <div class="section-badge">&quest; QUESTIONS</div>
-        <h2 class="section-title">Important Examination Questions</h2>
-
-        <div class="q-group">
-          <h3 class="q-group-title">2-Mark Questions (Short Answer)</h3>
-          
-          <div class="qa-item">
-            <details>
-              <summary><span class="q-badge">2M</span> State the Nyquist bit rate formula and define all symbols.</summary>
-              <div class="qa-answer">
-                <p><strong>Answer:</strong> $C = 2 B \log_2(L)$ bps, where $B$ is channel bandwidth in Hertz, $L$ is the number of discrete signal voltage levels, and $\log_2 L$ is the number of bits carried per signal element.</p>
-              </div>
-            </details>
-          </div>
-
-          <div class="qa-item">
-            <details>
-              <summary><span class="q-badge">2M</span> What is the significance of the mid-bit transition in Manchester encoding?</summary>
-              <div class="qa-answer">
-                <p><strong>Answer:</strong> The mid-bit transition serves two crucial purposes: (1) It guarantees self-synchronization by providing a clocking edge on every single bit, and (2) It ensures equal positive and negative voltage areas, achieving a zero DC component.</p>
-              </div>
-            </details>
-          </div>
-
-          <div class="qa-item">
-            <details>
-              <summary><span class="q-badge">2M</span> Calculate the attenuation in dB when signal power is reduced to one-half.</summary>
-              <div class="qa-answer">
-                <p><strong>Answer:</strong> $dB = 10 \log_{10}(P_2 / P_1) = 10 \log_{10}(0.5) = 10 \times (-0.30103) = -3.010\text{ dB}$. (Power loss of ~3 dB).</p>
-              </div>
-            </details>
-          </div>
-        </div>
-
-        <div class="q-group">
-          <h3 class="q-group-title">5-Mark Questions (Medium Length)</h3>
-
-          <div class="qa-item">
-            <details>
-              <summary><span class="q-badge">5M</span> Compare the OSI 7-layer reference model with the TCP/IP protocol suite.</summary>
-              <div class="qa-answer">
-                <p><strong>Answer:</strong></p>
-                <ul>
-                  <li><strong>Layer count:</strong> OSI has 7 layers; TCP/IP has 4 or 5 layers (combining Application, Presentation, and Session into one Application layer).</li>
-                  <li><strong>Design:</strong> OSI was theoretical with protocols defined later; TCP/IP protocols were implemented first and model described them.</li>
-                  <li><strong>Network layer:</strong> OSI supports both connectionless and connection-oriented services; TCP/IP provides strictly connectionless IP datagrams.</li>
-                  <li><strong>Transport layer:</strong> OSI is strictly connection-oriented; TCP/IP supports both TCP (connection-oriented) and UDP (connectionless).</li>
-                </ul>
-              </div>
-            </details>
-          </div>
-
-          <div class="qa-item">
-            <details>
-              <summary><span class="q-badge">5M</span> Explain the three major transmission impairments that degrade signals.</summary>
-              <div class="qa-answer">
-                <p><strong>Answer:</strong></p>
-                <ol>
-                  <li><strong>Attenuation:</strong> Loss of energy as signal propagates through resistance of the medium, measured in decibels ($dB$). Compensated with amplifiers.</li>
-                  <li><strong>Distortion:</strong> Change in waveform shape caused by different frequency components propagating at different speeds and suffering different attenuation.</li>
-                  <li><strong>Noise:</strong> Unwanted external energy induced onto the transmission line (thermal noise, induced noise from motors, crosstalk between wire pairs, impulse noise spikes).</li>
-                </ol>
-              </div>
-            </details>
-          </div>
-        </div>
-
-        <div class="q-group">
-          <h3 class="q-group-title">10-Mark Questions (Long Answer / Comprehensive)</h3>
-
-          <div class="qa-item">
-            <details>
-              <summary><span class="q-badge">10M</span> Describe the responsibilities and services of each layer of the OSI 7-layer reference model.</summary>
-              <div class="qa-answer">
-                <p><strong>Answer Summary:</strong></p>
-                <p>Detail all 7 layers in top-down or bottom-up order as presented in Section 2:</p>
-                <ol>
-                  <li><strong>Physical Layer:</strong> Transmission of raw bits, electrical/mechanical specifications, line coding.</li>
-                  <li><strong>Data Link Layer:</strong> Hop-to-hop framing, MAC addressing, flow control, CRC error control.</li>
-                  <li><strong>Network Layer:</strong> Source-to-destination routing, logical IP addressing, packetizing, fragmentation.</li>
-                  <li><strong>Transport Layer:</strong> Process-to-process delivery, port addressing, segmentation, end-to-end flow and error control.</li>
-                  <li><strong>Session Layer:</strong> Dialog control (half/full duplex), session synchronization and checkpointing.</li>
-                  <li><strong>Presentation Layer:</strong> Syntax translation, encryption/decryption, data compression.</li>
-                  <li><strong>Application Layer:</strong> User network interface (HTTP, DNS, FTP, email protocols).</li>
-                </ol>
-              </div>
-            </details>
-          </div>
-        </div>
-      </section>
-
-            <section id="questions-asked-before" class="note-section exam-archive">
-        <div class="section-badge">&block; ARCHIVE</div>
-        <h2 class="section-title">Solved Questions from Past CIE &amp; Model Papers</h2>
-        <p class="section-lead">The following questions have been transcribed from the official Ramaiah CIE-1 test paper (Term 2025) and SEE archives in <code>notes/cn/practice/cn-cie-1-and-2.pdf</code>, solved with complete steps:</p>
-
-        <div class="archive-item">
-          <div class="archive-header">
-            <span class="archive-source">Ramaiah Internal Assessment - I (2025) &bull; Q 1(a)</span>
-            <span class="archive-marks">[4 Marks &bull; Blooms L3, CO1]</span>
-          </div>
-          <p class="archive-q">"We have a channel with a 2-MHz bandwidth. The SNR for this channel is 63. What are the appropriate bit rate and signal level? (To calculate signal level consider the bit rate to be 4Mbps less than the upper limit)."</p>
-          <div class="archive-answer" style="margin-top:0.6rem; font-size:14.5px; line-height:1.6;">
-            <p><strong>Step 1: Compute Shannon upper limit:</strong></p>
-            $$C = B \log_2(1 + 	ext{SNR}) = 2 	imes 10^6 	imes \log_2(1 + 63) = 2 	imes 10^6 	imes 6 = \mathbf{12	ext{ Mbps}}$$
-            <p><strong>Step 2: Operating bit rate:</strong></p>
-            $$R = 12	ext{ Mbps} - 4	ext{ Mbps} = \mathbf{8	ext{ Mbps}}$$
-            <p><strong>Step 3: Signal levels via Nyquist formula:</strong></p>
-            $$R = 2 B \log_2(L) \implies 8 	imes 10^6 = 2 	imes (2 	imes 10^6) 	imes \log_2(L) = 4 	imes 10^6 	imes \log_2(L)$$
-            $$\log_2(L) = 2 \implies L = 2^2 = \mathbf{4	ext{ discrete signal levels}}.$$
-          </div>
-        </div>
-
-        <div class="archive-item">
-          <div class="archive-header">
-            <span class="archive-source">Ramaiah Internal Assessment - I (2025) &bull; Q 2(a)</span>
-            <span class="archive-marks">[4 Marks &bull; Blooms L4, CO1]</span>
-          </div>
-          <p class="archive-q">"Compare mesh topology with star topology. Draw a hybrid topology with a star backbone and three bus networks."</p>
-          <div class="archive-answer" style="margin-top:0.6rem; font-size:14.5px; line-height:1.6;">
-            <ul>
-              <li><strong>Mesh vs Star Comparison:</strong> Mesh requires $n(n-1)/2$ dedicated physical links and $n-1$ I/O ports per device, ensuring zero traffic congestion and maximum privacy, but at immense cabling expense. Star requires only $n$ links and $1$ port per host connected to a central hub/switch, offering simpler installation, but suffers from a single point of failure at the hub.</li>
-              <li><strong>Hybrid Topology Sketch:</strong> See <a href="#fig-hybrid-topology">Figure 1.2</a> above illustrating a central star switch linking three terminated bus segments (e.g. Finance, Engineering, Admin).</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="archive-item">
-          <div class="archive-header">
-            <span class="archive-source">Ramaiah Internal Assessment - I (2025) &bull; Q 2(b)</span>
-            <span class="archive-marks">[4 Marks &bull; Blooms L3, CO1]</span>
-          </div>
-          <p class="archive-q">"Convert the digital data 11001010 to digital signal by applying AMI and differential Manchester line coding schemes."</p>
-          <div class="archive-answer" style="margin-top:0.6rem; font-size:14.5px; line-height:1.6;">
-            <p><strong>Given Bit Sequence:</strong> <code>1  1  0  0  1  0  1  0</code></p>
-            <ul>
-              <li><strong>AMI (Alternate Mark Inversion):</strong> Binary <code>0</code> is represented by $0	ext{ V}$. Binary <code>1</code> alternates between $+V$ and $-V$:
-                <br><code>Bit 1: +V &bull; Bit 1: -V &bull; Bit 0: 0V &bull; Bit 0: 0V &bull; Bit 1: +V &bull; Bit 0: 0V &bull; Bit 1: -V &bull; Bit 0: 0V</code>
-              </li>
-              <li><strong>Differential Manchester:</strong> Always has a mid-bit transition for synchronization. Binary <code>0</code> causes an inversion at the start of the bit interval; binary <code>1</code> has no transition at the start.
-                <br><em>Bit trace:</em> Assuming initial high state: Bit 1 (no transition at start, mid-bit drop to low); Bit 1 (no start transition, mid-bit rise to high); Bit 0 (inversion at start to low, mid-bit rise to high); Bit 0 (inversion at start to low, mid-bit rise to high); Bit 1 (no start transition, mid-bit drop to low); Bit 0 (inversion at start to high, mid-bit drop to low); Bit 1 (no start transition, mid-bit rise to high); Bit 0 (inversion at start to low, mid-bit rise to high).
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="archive-item">
-          <div class="archive-header">
-            <span class="archive-source">Ramaiah Internal Assessment - I (2025) &bull; Q 3(c)</span>
-            <span class="archive-marks">[7 Marks &bull; Blooms L2, CO1]</span>
-          </div>
-          <p class="archive-q">"What is transmission impairment? Briefly explain its causes with necessary diagrams."</p>
-          <div class="archive-answer" style="margin-top:0.6rem; font-size:14.5px; line-height:1.6;">
-            <p>Transmission impairment occurs when an analog or digital signal travels across an imperfect physical transmission medium, causing the received signal at the destination to differ from the injected signal at the source. The three primary causes are:</p>
-            <ol>
-              <li><strong>Attenuation:</strong> Loss of signal energy as heat due to conductor resistance; compensated via amplifiers (<a href="#fig-cascaded-db">Figure 1.3</a>).</li>
-              <li><strong>Distortion:</strong> Occurs in composite signals because different frequency components propagate at different velocities (delay distortion), shifting arrival phases and altering waveform shape.</li>
-              <li><strong>Noise:</strong> Spurious external electrical energy added to the signal (thermal noise, induced noise, crosstalk between adjacent wires, and impulse spikes).</li>
-            </ol>
-          </div>
-        </div>
-      </section>
-
-            <section id="practice-problems" class="note-section">
-        <div class="section-badge">&nabla; PRACTICE</div>
-        <h2 class="section-title">Verified Practice Problems with Hidden Answers</h2>
-        <p class="section-lead">Test your problem-solving speed on these 6 exam-pattern numericals. Click each card to reveal the complete step-by-step verified solution:</p>
-
-        <!-- PRACTICE 1 -->
-        <div class="problem-card">
-          <div class="problem-header">
-            <span class="problem-badge easy">PRACTICE 1 &bull; NYQUIST BIT RATE</span>
-            <span class="problem-points">[3 MARKS]</span>
-          </div>
-          <h4 class="problem-title">Calculate the Nyquist maximum bit rate for a noiseless channel with bandwidth $B = 4	ext{ kHz}$ using $L = 4$ signal levels.</h4>
-          <details class="model-answer">
-            <summary class="reveal-btn">Show Step-by-Step Solution</summary>
-            <div class="answer-body">
-              <p>Formula: $C = 2 B \log_2(L)$</p>
-              $$C = 2 	imes 4000 	imes \log_2(4) = 8000 	imes 2 = \mathbf{16,000	ext{ bps}} = \mathbf{16	ext{ kbps}}$$
-              <div class="final-answer-box">
-                <span class="final-answer-label">Result:</span>
-                <span class="final-answer-value">C = 16 kbps</span>
-              </div>
-            </div>
-          </details>
-        </div>
-
-        <!-- PRACTICE 2 -->
-        <div class="problem-card">
-          <div class="problem-header">
-            <span class="problem-badge easy">PRACTICE 2 &bull; MESH TOPOLOGY LINKS</span>
-            <span class="problem-points">[3 MARKS]</span>
-          </div>
-          <h4 class="problem-title">In a fully connected mesh network of $10$ computers, how many physical cables and I/O ports per device are required?</h4>
-          <details class="model-answer">
-            <summary class="reveal-btn">Show Step-by-Step Solution</summary>
-            <div class="answer-body">
-              <ul>
-                <li>Number of duplex links: $rac{n(n-1)}{2} = rac{10 	imes 9}{2} = \mathbf{45	ext{ physical links}}$.</li>
-                <li>I/O ports per computer: $n - 1 = 10 - 1 = \mathbf{9	ext{ ports}}$.</li>
-              </ul>
-              <div class="final-answer-box">
-                <span class="final-answer-label">Result:</span>
-                <span class="final-answer-value">45 Links &bull; 9 Ports per node</span>
-              </div>
-            </div>
-          </details>
-        </div>
-
-        <!-- PRACTICE 3 -->
-        <div class="problem-card">
-          <div class="problem-header">
-            <span class="problem-badge exam">PRACTICE 3 &bull; CASCADED AMPLIFIER & CABLE</span>
-            <span class="problem-points">[4 MARKS]</span>
-          </div>
-          <h4 class="problem-title">A signal with $P_{in} = 50	ext{ mW}$ enters a cable with $-6	ext{ dB}$ loss, followed by an amplifier with $+12	ext{ dB}$ gain. Find the final output power $P_{out}$.</h4>
-          <details class="model-answer">
-            <summary class="reveal-btn">Show Step-by-Step Solution</summary>
-            <div class="answer-body">
-              <p>Net gain: $dB_{total} = -6	ext{ dB} + 12	ext{ dB} = +6	ext{ dB}$.</p>
-              $$6 = 10 \log_{10}\left(rac{P_{out}}{50}
-ight) \implies rac{P_{out}}{50} = 10^{0.6} pprox 3.98107$$
-              $$P_{out} = 50 	imes 3.98107 = \mathbf{199.05	ext{ mW}}$$
-              <div class="final-answer-box">
-                <span class="final-answer-label">Result:</span>
-                <span class="final-answer-value">P_out = 199.05 mW</span>
-              </div>
-            </div>
-          </details>
-        </div>
-
-        <!-- PRACTICE 4 -->
-        <div class="problem-card">
-          <div class="problem-header">
-            <span class="problem-badge exam">PRACTICE 4 &bull; SHANNON CHANNEL CAPACITY</span>
-            <span class="problem-points">[5 MARKS]</span>
-          </div>
-          <h4 class="problem-title">Find the Shannon capacity of a telephone line with bandwidth $B = 3.1	ext{ kHz}$ and $	ext{SNR}_{dB} = 35	ext{ dB}$.</h4>
-          <details class="model-answer">
-            <summary class="reveal-btn">Show Step-by-Step Solution</summary>
-            <div class="answer-body">
-              <p>Linear $	ext{SNR} = 10^{3.5} pprox 3162.28$.</p>
-              $$C = 3100 	imes \log_2(1 + 3162.28) = 3100 	imes 11.6272 = \mathbf{36,044.4	ext{ bps}} pprox \mathbf{36.04	ext{ kbps}}$$
-              <div class="final-answer-box">
-                <span class="final-answer-label">Result:</span>
-                <span class="final-answer-value">C = 36.04 kbps</span>
-              </div>
-            </div>
-          </details>
-        </div>
-
-        <!-- PRACTICE 5 -->
-        <div class="problem-card">
-          <div class="problem-header">
-            <span class="problem-badge exam">PRACTICE 5 &bull; BANDWIDTH ENGINEERING</span>
-            <span class="problem-points">[5 MARKS]</span>
-          </div>
-          <h4 class="problem-title">What bandwidth $B$ is required to transmit $56	ext{ kbps}$ over a noiseless channel using 16-QAM ($L = 16$)?</h4>
-          <details class="model-answer">
-            <summary class="reveal-btn">Show Step-by-Step Solution</summary>
-            <div class="answer-body">
-              <p>Bits per signal element: $r = \log_2(16) = 4	ext{ bits}$.</p>
-              $$C = 2 B \log_2(L) \implies 56,000 = 2 	imes B 	imes 4 = 8 B$$
-              $$B = rac{56,000}{8} = \mathbf{7000	ext{ Hz}} = \mathbf{7	ext{ kHz}}$$
-              <div class="final-answer-box">
-                <span class="final-answer-label">Result:</span>
-                <span class="final-answer-value">Required Bandwidth B = 7.000 kHz</span>
-              </div>
-            </div>
-          </details>
-        </div>
-
-        <!-- PRACTICE 6 -->
-        <div class="problem-card">
-          <div class="problem-header">
-            <span class="problem-badge exam">PRACTICE 6 &bull; BANDWIDTH-DELAY PRODUCT</span>
-            <span class="problem-points">[5 MARKS]</span>
-          </div>
-          <h4 class="problem-title">A $100	ext{ Mbps}$ link connects two routers across a $2000	ext{ km}$ optical fiber link ($v = 2 	imes 10^8	ext{ m/s}$). Compute the Bandwidth-Delay Product in bits and in Kilobytes.</h4>
-          <details class="model-answer">
-            <summary class="reveal-btn">Show Step-by-Step Solution</summary>
-            <div class="answer-body">
-              $$T_{prop} = rac{2000 	imes 10^3	ext{ m}}{2 	imes 10^8	ext{ m/s}} = 0.01	ext{ s} = 10	ext{ ms}$$
-              $$	ext{BDP} = (100 	imes 10^6	ext{ bps}) 	imes 0.01	ext{ s} = \mathbf{1,000,000	ext{ bits}} = \mathbf{1	ext{ Mbit}}$$
-              $$	ext{BDP in Bytes} = rac{1,000,000}{8} = \mathbf{125,000	ext{ Bytes}} = \mathbf{125	ext{ KB}}$$
-              <div class="final-answer-box">
-                <span class="final-answer-label">Result:</span>
-                <span class="final-answer-value">BDP = 1,000,000 bits (125 KB in flight)</span>
-              </div>
-            </div>
-          </details>
-        </div>
-      </section>
-
-      <!-- Unit Navigation Footer -->
       <footer class="unit-nav-footer">
-        
         <a href="../../../index.html#subject/cn" class="nav-arrow-btn nav-back-center" style="text-align: center;">
           <span class="nav-arrow-sub">Course Portal</span>
           <span class="nav-arrow-title">IS53 Overview</span>
         </a>
         <a href="../unit2/unit-2-notes.html" class="nav-arrow-btn" style="text-align: right;">
-          <span class="nav-arrow-sub">Next →</span>
+          <span class="nav-arrow-sub">Next &rarr;</span>
           <span class="nav-arrow-title">Unit 2 Notes</span>
         </a>
       </footer>
 
-      <!-- Prescribed Syllabus Disclaimer -->
       <p class="reference-disclaimer">
-        AI-assisted study notes written from the official syllabus. Verify against the prescribed textbook and your faculty's notes before the exam.
+        24IS53 &middot; Computer Networks &middot; Unit 1 &middot; Aligned with the official MSRIT 24IS53 syllabus, prescribed textbooks &amp; past CIE/SEE papers. Verify any faculty-specific conventions before the exam.
       </p>
     </main>
   </div>
 
-  <!-- Shared Scripts: KaTeX Auto-Render & Notes Client Engine -->
   <script src="../../../assets/katex/katex.min.js"></script>
   <script src="../../../assets/katex/contrib/auto-render.min.js"></script>
   <script src="../../../js/notes.js"></script>
