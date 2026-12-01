@@ -9,7 +9,7 @@
   // --- State & Constants ---
   const STORAGE_KEYS = {
     THEME: 'sem5_theme_v1',
-    PROGRESS: 'sem5_progress_v11',
+    PROGRESS: 'sem5_progress_v13',
     PINNED: 'sem5_pinned_v1'
   };
 
@@ -26,6 +26,8 @@
     }
 
     const raw = localStorage.getItem(STORAGE_KEYS.PROGRESS) ||
+                localStorage.getItem('sem5_progress_v12') ||
+                localStorage.getItem('sem5_progress_v11') ||
                 localStorage.getItem('sem5_progress_v10') ||
                 localStorage.getItem('sem5_progress_v9') ||
                 localStorage.getItem('sem5_progress_v8') ||
@@ -607,7 +609,7 @@
 
         ${subject.cie1Scope ? `
           <div class="subject-scope-line" style="margin-top: 0.75rem;">
-            <span class="scope-pill-label">${escapeHtml(subject.scopeLabel || 'CIE-1 Scope')}:</span>
+            <span class="scope-pill-label">${escapeHtml(subject.scopeLabel || 'Syllabus Scope')}:</span>
             <span class="scope-pill-text">${escapeHtml(subject.cie1Scope)}</span>
           </div>
         ` : ''}
@@ -795,7 +797,7 @@
         <div class="scheme-section-card" style="margin-bottom:0;">
           <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.75rem; margin-bottom:1.25rem;">
             <div>
-              <h2 class="syl-card-title" style="margin:0 0 0.25rem 0;">CIE-1 In-Scope Solved Questions (${questions.length})</h2>
+              <h2 class="syl-card-title" style="margin:0 0 0.25rem 0;">Verified Solved Questions (${questions.length})</h2>
               <p style="font-size:12px; color:var(--ink-muted); margin:0;">Click any question to view its verified model answer or mark it as revised.</p>
             </div>
             <a href="notes/${subject.id}/pyq/pyq-answers.html" class="pill-btn-outline pill-btn-sm">
@@ -1054,11 +1056,11 @@
           </div>
         </div>
 
-        <!-- CIE-1 Academic Sources & Faculty Citations -->
+        <!-- Academic Sources & Faculty Citations -->
         <div class="syllabus-section-card">
-          <h2 class="syl-card-title">CIE-1 Academic Sources &amp; Faculty Citations</h2>
+          <h2 class="syl-card-title">Academic Sources &amp; Faculty Citations</h2>
           <p style="font-size:13px; color:var(--ink-muted); line-height:1.5; margin-bottom:1rem;">
-            Every definition, algorithm step, network diagram, automata state, and solved mathematical numerical in the CIE-1 notes is strictly traceable to prescribed textbooks and faculty materials:
+            Every definition, algorithm step, network diagram, automata state, and solved mathematical numerical in these notes is strictly traceable to prescribed textbooks and faculty materials:
           </p>
           <div class="books-grid">
             <div class="book-card">

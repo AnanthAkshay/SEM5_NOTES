@@ -21,6 +21,7 @@ window.SEM5_DATA = {
       "coordinator": "Dr. Sumana M",
       "prerequisites": "NIL",
       "description": "Need for machine learning, data exploration & multivariate statistics, similarity-based learning, regression, decision trees, rule-based learning, Bayes models, ANNs, ensemble learning, and clustering.",
+      "scopeLabel": "Syllabus Scope",
       "cie1Scope": "Units 1–5 (Complete Syllabus)",
       "tags": [
         "Core ISE",
@@ -159,8 +160,8 @@ window.SEM5_DATA = {
         },
         {
           "unitNumber": 3,
-          "title": "Similarity, Regression, Decision Trees, Bayes & SVM",
-          "topics": "Similarity-Based Learning (KNN, Weighted KNN, Nearest Centroid, LWR), Regression Analysis & Metrics, Decision Trees (ID3 & CART), Naïve Bayes, and SVM...",
+          "title": "Similarity-Based Learning, Regression Analysis & Decision Trees",
+          "topics": "Similarity-Based Learning: Instance-based vs model-based learning, K-Nearest Neighbour (KNN) classification & regression, Euclidean, Manhattan, Minkowski & Cheb...",
           "isPractice": false,
           "files": [
             {
@@ -169,8 +170,8 @@ window.SEM5_DATA = {
               "originalName": "unit-3-notes.html",
               "path": "notes/ml/unit3/unit-3-notes.html",
               "type": "notes",
-              "sizeBytes": 81962,
-              "size": "80 KB",
+              "sizeBytes": 64385,
+              "size": "63 KB",
               "tag": "Interactive notes"
             },
             {
@@ -179,8 +180,8 @@ window.SEM5_DATA = {
               "originalName": "ml-unit3-handwritten.pdf",
               "path": "notes/ml/unit3/handwritten/ml-unit3-handwritten.pdf",
               "type": "handwritten",
-              "sizeBytes": 947855,
-              "size": "926 KB",
+              "sizeBytes": 806663,
+              "size": "788 KB",
               "tag": "Vector Handwritten"
             },
             {
@@ -223,8 +224,8 @@ window.SEM5_DATA = {
         },
         {
           "unitNumber": 4,
-          "title": "Clustering and Unsupervised Grouping",
-          "topics": "Distance & Proximity Measures, K-Means Clustering, Choosing Optimal k (Elbow & Silhouette), Hierarchical Clustering (AGNES, DIANA & Linkage), DBSCAN, and EM...",
+          "title": "Rule-Based Learning, Bayesian Learning & Artificial Neural Networks",
+          "topics": "Rule-Based Learning: IF-THEN rule coverage and accuracy, ordered vs unordered rules, Sequential Covering Algorithm (Learn-One-Rule / CN2 / RIPPER), First-Order ...",
           "isPractice": false,
           "files": [
             {
@@ -233,7 +234,7 @@ window.SEM5_DATA = {
               "originalName": "unit-4-notes.html",
               "path": "notes/ml/unit4/unit-4-notes.html",
               "type": "notes",
-              "sizeBytes": 67311,
+              "sizeBytes": 67441,
               "size": "66 KB",
               "tag": "Interactive notes"
             },
@@ -243,16 +244,16 @@ window.SEM5_DATA = {
               "originalName": "ml-unit4-handwritten.pdf",
               "path": "notes/ml/unit4/handwritten/ml-unit4-handwritten.pdf",
               "type": "handwritten",
-              "sizeBytes": 729280,
-              "size": "712 KB",
+              "sizeBytes": 878359,
+              "size": "858 KB",
               "tag": "Vector Handwritten"
             }
           ]
         },
         {
           "unitNumber": 5,
-          "title": "Neural Networks, PCA, Ensembles & Model Evaluation",
-          "topics": "Biological & Artificial Neurons, Perceptron & XOR, MLP Backpropagation, Gradient Descent, PCA, Bagging/Random Forest/AdaBoost, Feature Selection & Experimental Design...",
+          "title": "Ensemble Learning & Clustering Algorithms",
+          "topics": "Ensemble Learning & Parallel Ensembles: Motivation, hard/soft voting, Bagging (Bootstrap Aggregating), Random Forests & worked bagging instability PYQ, Incremen...",
           "isPractice": false,
           "files": [
             {
@@ -261,8 +262,8 @@ window.SEM5_DATA = {
               "originalName": "unit-5-notes.html",
               "path": "notes/ml/unit5/unit-5-notes.html",
               "type": "notes",
-              "sizeBytes": 60438,
-              "size": "59 KB",
+              "sizeBytes": 86687,
+              "size": "85 KB",
               "tag": "Interactive notes"
             },
             {
@@ -271,8 +272,8 @@ window.SEM5_DATA = {
               "originalName": "ml-unit5-handwritten.pdf",
               "path": "notes/ml/unit5/handwritten/ml-unit5-handwritten.pdf",
               "type": "handwritten",
-              "sizeBytes": 706743,
-              "size": "690 KB",
+              "sizeBytes": 1025461,
+              "size": "1001 KB",
               "tag": "Vector Handwritten"
             }
           ]
@@ -366,12 +367,12 @@ window.SEM5_DATA = {
         },
         {
           "unitNumber": "PYQ",
-          "title": "CIE-1 PYQ Bank & Model Answers",
+          "title": "PYQ Bank & Model Answers",
           "isPractice": true,
           "files": [
             {
               "id": "ml-pyq-answers",
-              "title": "CIE-1 Solved PYQ Bank (Interactive)",
+              "title": "Solved PYQ Bank (Interactive)",
               "originalName": "pyq-answers.html",
               "path": "notes/ml/pyq/pyq-answers.html",
               "type": "pyq",
@@ -805,8 +806,7 @@ window.SEM5_DATA = {
           "cie": "50 Marks (Internal Test: 20 Marks, Case Study: 30 Marks)",
           "see": "50 Marks (Procedure write-up, experiment conduction, results, and viva voce)"
         }
-      },
-      "scopeLabel": "Course Scope"
+      }
     },
     {
       "id": "se",
@@ -818,6 +818,7 @@ window.SEM5_DATA = {
       "coordinator": "Dr. Krishna Raj RM",
       "prerequisites": "NIL",
       "description": "Integrated course covering professional software engineering ethics, processes models, Agile & Scrum, requirements engineering, system modeling, architectural design, testing pipelines, and project management with hands-on lab exercises.",
+      "scopeLabel": "Syllabus Scope",
       "cie1Scope": "Units 1–5 (Complete Syllabus)",
       "tags": [
         "Core ISE",
@@ -838,8 +839,8 @@ window.SEM5_DATA = {
               "originalName": "unit-1-notes.html",
               "path": "notes/se/unit1/unit-1-notes.html",
               "type": "notes",
-              "sizeBytes": 109163,
-              "size": "107 KB",
+              "sizeBytes": 27519,
+              "size": "27 KB",
               "tag": "Interactive notes"
             },
             {
@@ -848,8 +849,8 @@ window.SEM5_DATA = {
               "originalName": "se-unit1-handwritten.pdf",
               "path": "notes/se/unit1/handwritten/se-unit1-handwritten.pdf",
               "type": "handwritten",
-              "sizeBytes": 931410,
-              "size": "910 KB",
+              "sizeBytes": 383350,
+              "size": "374 KB",
               "tag": "Vector Handwritten"
             },
             {
@@ -902,8 +903,8 @@ window.SEM5_DATA = {
               "originalName": "unit-2-notes.html",
               "path": "notes/se/unit2/unit-2-notes.html",
               "type": "notes",
-              "sizeBytes": 88281,
-              "size": "86 KB",
+              "sizeBytes": 26080,
+              "size": "25 KB",
               "tag": "Interactive notes"
             },
             {
@@ -912,8 +913,8 @@ window.SEM5_DATA = {
               "originalName": "se-unit2-handwritten.pdf",
               "path": "notes/se/unit2/handwritten/se-unit2-handwritten.pdf",
               "type": "handwritten",
-              "sizeBytes": 639359,
-              "size": "624 KB",
+              "sizeBytes": 370935,
+              "size": "362 KB",
               "tag": "Vector Handwritten"
             },
             {
@@ -945,7 +946,7 @@ window.SEM5_DATA = {
         {
           "unitNumber": 3,
           "title": "Architectural Design, UML, Patterns & Implementation",
-          "topics": "Architectural Decisions & 4+1 Views, MVC/Layered/Repository/Client-Server/Pipe-and-Filter Patterns, OOD with UML, GoF Design Patterns (Observer), Reuse & Open Source...",
+          "topics": "Architectural Design Decisions: System decomposition, control model, data architecture, distribution, concurrency, security, quality attribute trade-offs, Archi...",
           "isPractice": false,
           "files": [
             {
@@ -954,8 +955,8 @@ window.SEM5_DATA = {
               "originalName": "unit-3-notes.html",
               "path": "notes/se/unit3/unit-3-notes.html",
               "type": "notes",
-              "sizeBytes": 91462,
-              "size": "89 KB",
+              "sizeBytes": 97273,
+              "size": "95 KB",
               "tag": "Interactive notes"
             },
             {
@@ -964,8 +965,8 @@ window.SEM5_DATA = {
               "originalName": "se-unit3-handwritten.pdf",
               "path": "notes/se/unit3/handwritten/se-unit3-handwritten.pdf",
               "type": "handwritten",
-              "sizeBytes": 709211,
-              "size": "693 KB",
+              "sizeBytes": 833425,
+              "size": "814 KB",
               "tag": "Vector Handwritten"
             }
           ]
@@ -973,7 +974,7 @@ window.SEM5_DATA = {
         {
           "unitNumber": 4,
           "title": "Software Testing, Evolution & Maintenance",
-          "topics": "Development Testing, TDD (Red-Green-Refactor), Equivalence Partitioning & BVT (NextDate & Triangle), V&V, Release/User Testing, Software Evolution & Legacy Systems...",
+          "topics": "Development Testing: Test pyramid (Unit, Component, System testing), interface testing, object class testing, automated testing & regression, Test-Driven Develo...",
           "isPractice": false,
           "files": [
             {
@@ -982,8 +983,8 @@ window.SEM5_DATA = {
               "originalName": "unit-4-notes.html",
               "path": "notes/se/unit4/unit-4-notes.html",
               "type": "notes",
-              "sizeBytes": 63353,
-              "size": "62 KB",
+              "sizeBytes": 66210,
+              "size": "65 KB",
               "tag": "Interactive notes"
             },
             {
@@ -992,8 +993,8 @@ window.SEM5_DATA = {
               "originalName": "se-unit4-handwritten.pdf",
               "path": "notes/se/unit4/handwritten/se-unit4-handwritten.pdf",
               "type": "handwritten",
-              "sizeBytes": 667255,
-              "size": "652 KB",
+              "sizeBytes": 723291,
+              "size": "706 KB",
               "tag": "Vector Handwritten"
             }
           ]
@@ -1001,7 +1002,7 @@ window.SEM5_DATA = {
         {
           "unitNumber": 5,
           "title": "Project Management & Quality Management",
-          "topics": "Project Planning & Critical Path Scheduling, COCOMO II Cost Estimation & Pricing, Risk Management, Quality Management & Inspections, Software Metrics, People & CMMI...",
+          "topics": "Software Project Management & Planning: Management activities, project plan structure, proposal/startup/periodic planning lifecycle, agile sprint planning, Proj...",
           "isPractice": false,
           "files": [
             {
@@ -1010,8 +1011,8 @@ window.SEM5_DATA = {
               "originalName": "unit-5-notes.html",
               "path": "notes/se/unit5/unit-5-notes.html",
               "type": "notes",
-              "sizeBytes": 69653,
-              "size": "68 KB",
+              "sizeBytes": 71128,
+              "size": "69 KB",
               "tag": "Interactive notes"
             },
             {
@@ -1020,8 +1021,8 @@ window.SEM5_DATA = {
               "originalName": "se-unit5-handwritten.pdf",
               "path": "notes/se/unit5/handwritten/se-unit5-handwritten.pdf",
               "type": "handwritten",
-              "sizeBytes": 808046,
-              "size": "789 KB",
+              "sizeBytes": 875368,
+              "size": "855 KB",
               "tag": "Vector Handwritten"
             }
           ]
@@ -1060,12 +1061,12 @@ window.SEM5_DATA = {
         },
         {
           "unitNumber": "PYQ",
-          "title": "CIE-1 PYQ Bank & Model Answers",
+          "title": "PYQ Bank & Model Answers",
           "isPractice": true,
           "files": [
             {
               "id": "se-pyq-answers",
-              "title": "CIE-1 Solved PYQ Bank (Interactive)",
+              "title": "Solved PYQ Bank (Interactive)",
               "originalName": "pyq-answers.html",
               "path": "notes/se/pyq/pyq-answers.html",
               "type": "pyq",
@@ -1090,17 +1091,6 @@ window.SEM5_DATA = {
           "title": "Practice, Question Banks & Examination Papers",
           "isPractice": true,
           "files": [
-            {
-              "id": "se-units-1-2-important-questions-pdf",
-              "title": "Units 1 & 2 – Important Questions",
-              "originalName": "se-units-1-2-important-questions.pdf",
-              "path": "notes/se/practice/se-units-1-2-important-questions.pdf",
-              "type": "pdf",
-              "sizeBytes": 783686,
-              "size": "765 KB",
-              "pages": 28,
-              "tag": "Important Questions"
-            },
             {
               "id": "se-se-cie-1-and-2-pdf",
               "title": "CIE-1 & CIE-2 Question Papers",
@@ -1160,6 +1150,16 @@ window.SEM5_DATA = {
               "sizeBytes": 318112,
               "size": "311 KB",
               "tag": "SEE Past Paper"
+            },
+            {
+              "id": "se-se-units-1-2-important-questions-pdf",
+              "title": "Units 1 2 Important Questions",
+              "originalName": "se-units-1-2-important-questions.pdf",
+              "path": "notes/se/practice/se-units-1-2-important-questions.pdf",
+              "type": "pdf",
+              "sizeBytes": 783686,
+              "size": "765 KB",
+              "tag": "Practice"
             }
           ]
         }
@@ -1366,8 +1366,7 @@ window.SEM5_DATA = {
           "cie": "20 Marks Practical Component (15 marks continuous experiment evaluation + 5 marks lab test and viva).",
           "see": "Practical questions can be integrated into the 100-mark SEE theory question paper."
         }
-      },
-      "scopeLabel": "Course Scope"
+      }
     },
     {
       "id": "cn",
@@ -1379,7 +1378,8 @@ window.SEM5_DATA = {
       "coordinator": "Suresh Kumar K R",
       "prerequisites": "NIL",
       "description": "Data communication fundamentals, protocol layering, OSI and TCP/IP models, Data Link framing & MAC protocols, IPv4 and IPv6 network layers, routing algorithms, transport protocols, and DNS.",
-      "cie1Scope": "Unit 1, Unit 2, Unit 3 up to 'IPv4 Addressing – Classless' (inclusive)",
+      "scopeLabel": "Syllabus Scope",
+      "cie1Scope": "Units 1–5 (Complete Syllabus)",
       "tags": [
         "Core ISE",
         "PCC",
@@ -1399,8 +1399,8 @@ window.SEM5_DATA = {
               "originalName": "unit-1-notes.html",
               "path": "notes/cn/unit1/unit-1-notes.html",
               "type": "notes",
-              "sizeBytes": 119404,
-              "size": "117 KB",
+              "sizeBytes": 29822,
+              "size": "29 KB",
               "tag": "Interactive notes"
             },
             {
@@ -1409,8 +1409,8 @@ window.SEM5_DATA = {
               "originalName": "cn-unit1-handwritten.pdf",
               "path": "notes/cn/unit1/handwritten/cn-unit1-handwritten.pdf",
               "type": "handwritten",
-              "sizeBytes": 1095726,
-              "size": "1.0 MB",
+              "sizeBytes": 411671,
+              "size": "402 KB",
               "tag": "Vector Handwritten"
             },
             {
@@ -1439,8 +1439,8 @@ window.SEM5_DATA = {
               "originalName": "unit-2-notes.html",
               "path": "notes/cn/unit2/unit-2-notes.html",
               "type": "notes",
-              "sizeBytes": 92178,
-              "size": "90 KB",
+              "sizeBytes": 26854,
+              "size": "26 KB",
               "tag": "Interactive notes"
             },
             {
@@ -1449,8 +1449,8 @@ window.SEM5_DATA = {
               "originalName": "cn-unit2-handwritten.pdf",
               "path": "notes/cn/unit2/handwritten/cn-unit2-handwritten.pdf",
               "type": "handwritten",
-              "sizeBytes": 855538,
-              "size": "835 KB",
+              "sizeBytes": 403465,
+              "size": "394 KB",
               "tag": "Vector Handwritten"
             },
             {
@@ -1469,8 +1469,8 @@ window.SEM5_DATA = {
         },
         {
           "unitNumber": 3,
-          "title": "Network Layer: Services & IPv4 Addressing",
-          "topics": "Network Layer Services: Packetizing, Routing and Forwarding, Error control, Flow control, Congestion control, Packet Switching: Datagram approach (Connectionles...",
+          "title": "Network Layer: IPv4, NAT, Routing Algorithms & ICMP",
+          "topics": "Network Layer Services: Packetizing, Routing & Forwarding, Datagram vs Virtual-Circuit Switching, Performance (Delay, Throughput, Packet Loss), IPv4 Addressing:...",
           "isPractice": false,
           "files": [
             {
@@ -1479,8 +1479,8 @@ window.SEM5_DATA = {
               "originalName": "unit-3-notes.html",
               "path": "notes/cn/unit3/unit-3-notes.html",
               "type": "notes",
-              "sizeBytes": 54698,
-              "size": "53 KB",
+              "sizeBytes": 29797,
+              "size": "29 KB",
               "tag": "Interactive notes"
             },
             {
@@ -1489,8 +1489,8 @@ window.SEM5_DATA = {
               "originalName": "cn-unit3-handwritten.pdf",
               "path": "notes/cn/unit3/handwritten/cn-unit3-handwritten.pdf",
               "type": "handwritten",
-              "sizeBytes": 556600,
-              "size": "544 KB",
+              "sizeBytes": 461096,
+              "size": "450 KB",
               "tag": "Vector Handwritten"
             },
             {
@@ -1508,13 +1508,69 @@ window.SEM5_DATA = {
           ]
         },
         {
+          "unitNumber": 4,
+          "title": "Next-Generation IPv6 & Transport Layer (UDP & TCP)",
+          "topics": "IPv6 Addressing & Packet Format: 128-bit colon-hex notation, zero compression, fixed 40-byte header, Extension Headers & Dual-Stack / Tunneling transition, Tran...",
+          "isPractice": false,
+          "files": [
+            {
+              "id": "cn-u4-notes",
+              "title": "Unit 4: Interactive Notes",
+              "originalName": "unit-4-notes.html",
+              "path": "notes/cn/unit4/unit-4-notes.html",
+              "type": "notes",
+              "sizeBytes": 25242,
+              "size": "25 KB",
+              "tag": "Interactive notes"
+            },
+            {
+              "id": "cn-u4-handwritten-pdf",
+              "title": "Handwritten notebook (PDF)",
+              "originalName": "cn-unit4-handwritten.pdf",
+              "path": "notes/cn/unit4/handwritten/cn-unit4-handwritten.pdf",
+              "type": "handwritten",
+              "sizeBytes": 364045,
+              "size": "356 KB",
+              "tag": "Vector Handwritten"
+            }
+          ]
+        },
+        {
+          "unitNumber": 5,
+          "title": "Application Layer Protocols: DNS, HTTP, SMTP, FTP & SSH",
+          "topics": "Client-Server & Peer-to-Peer Paradigms: Sockets, Ports, Iterative vs Concurrent servers, Domain Name System (DNS): Hierarchy (Root, TLD, Authoritative), Recursi...",
+          "isPractice": false,
+          "files": [
+            {
+              "id": "cn-u5-notes",
+              "title": "Unit 5: Interactive Notes",
+              "originalName": "unit-5-notes.html",
+              "path": "notes/cn/unit5/unit-5-notes.html",
+              "type": "notes",
+              "sizeBytes": 25224,
+              "size": "25 KB",
+              "tag": "Interactive notes"
+            },
+            {
+              "id": "cn-u5-handwritten-pdf",
+              "title": "Handwritten notebook (PDF)",
+              "originalName": "cn-unit5-handwritten.pdf",
+              "path": "notes/cn/unit5/handwritten/cn-unit5-handwritten.pdf",
+              "type": "handwritten",
+              "sizeBytes": 360082,
+              "size": "352 KB",
+              "tag": "Vector Handwritten"
+            }
+          ]
+        },
+        {
           "unitNumber": "PYQ",
-          "title": "CIE-1 PYQ Bank & Model Answers",
+          "title": "PYQ Bank & Model Answers",
           "isPractice": true,
           "files": [
             {
               "id": "cn-pyq-answers",
-              "title": "CIE-1 Solved PYQ Bank (Interactive)",
+              "title": "Solved PYQ Bank (Interactive)",
               "originalName": "pyq-answers.html",
               "path": "notes/cn/pyq/pyq-answers.html",
               "type": "pyq",
@@ -1905,6 +1961,7 @@ window.SEM5_DATA = {
       "coordinator": "Dr. Rajeshwari S B",
       "prerequisites": "NIL",
       "description": "Central concepts of automata theory, DFA, NFA, epsilon-NFA, regular expressions, pumping lemma, context-free grammars, parse trees, pushdown automata, Turing machines, and NP-completeness.",
+      "scopeLabel": "Syllabus Scope",
       "cie1Scope": "Units 1–5 (Complete Syllabus)",
       "tags": [
         "Core ISE",
@@ -1925,8 +1982,8 @@ window.SEM5_DATA = {
               "originalName": "unit-1-notes.html",
               "path": "notes/toc/unit1/unit-1-notes.html",
               "type": "notes",
-              "sizeBytes": 82922,
-              "size": "81 KB",
+              "sizeBytes": 43031,
+              "size": "42 KB",
               "tag": "Interactive notes"
             },
             {
@@ -1935,8 +1992,8 @@ window.SEM5_DATA = {
               "originalName": "toc-unit1-handwritten.pdf",
               "path": "notes/toc/unit1/handwritten/toc-unit1-handwritten.pdf",
               "type": "handwritten",
-              "sizeBytes": 643126,
-              "size": "628 KB",
+              "sizeBytes": 574672,
+              "size": "561 KB",
               "tag": "Vector Handwritten"
             },
             {
@@ -1948,8 +2005,7 @@ window.SEM5_DATA = {
               "sizeBytes": 45578825,
               "size": "43.5 MB",
               "tag": "Recent Notes",
-              "coverageTag": "Covers Units 1-2",
-              "scopeTag": "Partly beyond CIE-1 scope"
+              "coverageTag": "Covers Units 1–5"
             }
           ]
         },
@@ -1965,8 +2021,8 @@ window.SEM5_DATA = {
               "originalName": "unit-2-notes.html",
               "path": "notes/toc/unit2/unit-2-notes.html",
               "type": "notes",
-              "sizeBytes": 113843,
-              "size": "111 KB",
+              "sizeBytes": 42454,
+              "size": "41 KB",
               "tag": "Interactive notes"
             },
             {
@@ -1975,8 +2031,8 @@ window.SEM5_DATA = {
               "originalName": "toc-unit2-handwritten.pdf",
               "path": "notes/toc/unit2/handwritten/toc-unit2-handwritten.pdf",
               "type": "handwritten",
-              "sizeBytes": 931891,
-              "size": "910 KB",
+              "sizeBytes": 595556,
+              "size": "582 KB",
               "tag": "Vector Handwritten"
             }
           ]
@@ -1984,7 +2040,7 @@ window.SEM5_DATA = {
         {
           "unitNumber": 3,
           "title": "Context-Free Grammars and Languages",
-          "topics": "Context-Free Grammars (CFG): Four-tuple G = (V, Sigma, P, S), derivations (LMD & RMD), parse trees and yield, ambiguity, CFG construction patterns, simplification (nullable, unit, useless), CNF, GNF, applications & solved PYQs...",
+          "topics": "Context-Free Grammars (CFG): Four-tuple G = (V, Sigma, P, S), terminals, non-terminals, productions, sentential forms, sentences, CFG vs CFL, Derivations & Pars...",
           "isPractice": false,
           "files": [
             {
@@ -1993,8 +2049,8 @@ window.SEM5_DATA = {
               "originalName": "unit-3-notes.html",
               "path": "notes/toc/unit3/unit-3-notes.html",
               "type": "notes",
-              "sizeBytes": 46655,
-              "size": "46 KB",
+              "sizeBytes": 40708,
+              "size": "40 KB",
               "tag": "Interactive notes"
             },
             {
@@ -2003,9 +2059,8 @@ window.SEM5_DATA = {
               "originalName": "toc-unit3-handwritten.pdf",
               "path": "notes/toc/unit3/handwritten/toc-unit3-handwritten.pdf",
               "type": "handwritten",
-              "sizeBytes": 1159491,
-              "size": "1.1 MB",
-              "pages": 20,
+              "sizeBytes": 531916,
+              "size": "519 KB",
               "tag": "Vector Handwritten"
             }
           ]
@@ -2013,7 +2068,7 @@ window.SEM5_DATA = {
         {
           "unitNumber": 4,
           "title": "Pushdown Automata",
-          "topics": "Pushdown Automata (PDA): Seven-tuple M = (Q, Sigma, Gamma, delta, q0, Z0, F), working model, transition notation, instantaneous descriptions (IDs), acceptance by final state vs empty stack, DPDA vs NPDA, CFG-PDA equivalence & solved PYQs...",
+          "topics": "Pushdown Automata (PDA): Seven-tuple M = (Q, Sigma, Gamma, delta, q0, Z0, F), stack operations (push, pop, replace), leftmost-is-top convention, Working Model &...",
           "isPractice": false,
           "files": [
             {
@@ -2022,8 +2077,8 @@ window.SEM5_DATA = {
               "originalName": "unit-4-notes.html",
               "path": "notes/toc/unit4/unit-4-notes.html",
               "type": "notes",
-              "sizeBytes": 37819,
-              "size": "37 KB",
+              "sizeBytes": 30640,
+              "size": "30 KB",
               "tag": "Interactive notes"
             },
             {
@@ -2032,9 +2087,8 @@ window.SEM5_DATA = {
               "originalName": "toc-unit4-handwritten.pdf",
               "path": "notes/toc/unit4/handwritten/toc-unit4-handwritten.pdf",
               "type": "handwritten",
-              "sizeBytes": 831248,
-              "size": "812 KB",
-              "pages": 14,
+              "sizeBytes": 414527,
+              "size": "405 KB",
               "tag": "Vector Handwritten"
             }
           ]
@@ -2042,7 +2096,7 @@ window.SEM5_DATA = {
         {
           "unitNumber": 5,
           "title": "Introduction to Turing Machines & NP-Completeness",
-          "topics": "Turing Machines: Seven-tuple M = (Q, Sigma, Gamma, delta, q0, B, F), working principles, IDs, programming techniques, extensions, TM vs computers, marking constructions, monus, Halting Problem, P/NP/NP-Hard/NP-Complete & solved PYQs...",
+          "topics": "Turing Machine Fundamentals: Seven-tuple M = (Q, Sigma, Gamma, delta, q0, B, F), tape, read/write head, finite control, ID notation, Programming Techniques: Sto...",
           "isPractice": false,
           "files": [
             {
@@ -2051,8 +2105,8 @@ window.SEM5_DATA = {
               "originalName": "unit-5-notes.html",
               "path": "notes/toc/unit5/unit-5-notes.html",
               "type": "notes",
-              "sizeBytes": 57149,
-              "size": "56 KB",
+              "sizeBytes": 35146,
+              "size": "34 KB",
               "tag": "Interactive notes"
             },
             {
@@ -2061,21 +2115,20 @@ window.SEM5_DATA = {
               "originalName": "toc-unit5-handwritten.pdf",
               "path": "notes/toc/unit5/handwritten/toc-unit5-handwritten.pdf",
               "type": "handwritten",
-              "sizeBytes": 989656,
-              "size": "966 KB",
-              "pages": 20,
+              "sizeBytes": 452200,
+              "size": "442 KB",
               "tag": "Vector Handwritten"
             }
           ]
         },
         {
           "unitNumber": "PYQ",
-          "title": "CIE-1 PYQ Bank & Model Answers",
+          "title": "PYQ Bank & Model Answers",
           "isPractice": true,
           "files": [
             {
               "id": "toc-pyq-answers",
-              "title": "CIE-1 Solved PYQ Bank (Interactive)",
+              "title": "Solved PYQ Bank (Interactive)",
               "originalName": "pyq-answers.html",
               "path": "notes/toc/pyq/pyq-answers.html",
               "type": "pyq",
@@ -2316,8 +2369,7 @@ window.SEM5_DATA = {
             ]
           }
         ]
-      },
-      "scopeLabel": "Course Scope"
+      }
     },
     {
       "id": "ai",
@@ -2328,8 +2380,9 @@ window.SEM5_DATA = {
       "contactHours": "45L+45S",
       "coordinator": "Dr. Jagadeesh Sai D",
       "prerequisites": "NIL",
-      "description": "Foundations of intelligent agents, problem-solving search algorithms, game playing, propositional and first-order logic reasoning, uncertainty, and modern Generative AI foundations.",
-      "cie1Scope": "Unit 1, Unit 2 (Full)",
+      "description": "Foundations of intelligent agents, uninformed/informed/local & adversarial search, propositional and first-order logic reasoning, Bayesian networks, Generative AI & Transformers, prompt engineering, and responsible AI applications.",
+      "scopeLabel": "Syllabus Scope",
+      "cie1Scope": "Units 1–5 (Complete Syllabus)",
       "tags": [
         "Program Elective",
         "PEC",
@@ -2349,8 +2402,8 @@ window.SEM5_DATA = {
               "originalName": "unit-1-notes.html",
               "path": "notes/ai/unit1/unit-1-notes.html",
               "type": "notes",
-              "sizeBytes": 158813,
-              "size": "155 KB",
+              "sizeBytes": 31940,
+              "size": "31 KB",
               "tag": "Interactive notes"
             },
             {
@@ -2359,19 +2412,18 @@ window.SEM5_DATA = {
               "originalName": "ai-unit1-handwritten.pdf",
               "path": "notes/ai/unit1/handwritten/ai-unit1-handwritten.pdf",
               "type": "handwritten",
-              "sizeBytes": 1109446,
-              "size": "1.1 MB",
+              "sizeBytes": 442273,
+              "size": "432 KB",
               "tag": "Vector Handwritten"
             },
             {
-              "id": "ai-u1-recent-notes-pdf",
+              "id": "ai-ai-unit-1-pdf",
               "title": "Unit 1 Notes",
-              "originalName": "Unit-1.pdf",
+              "originalName": "ai-unit-1.pdf",
               "path": "notes/ai/recent-notes/ai-unit-1.pdf",
               "type": "pdf",
               "sizeBytes": 2682142,
               "size": "2.6 MB",
-              "pages": 115,
               "tag": "Recent Notes"
             }
           ]
@@ -2388,8 +2440,8 @@ window.SEM5_DATA = {
               "originalName": "unit-2-notes.html",
               "path": "notes/ai/unit2/unit-2-notes.html",
               "type": "notes",
-              "sizeBytes": 105513,
-              "size": "103 KB",
+              "sizeBytes": 31143,
+              "size": "30 KB",
               "tag": "Interactive notes"
             },
             {
@@ -2398,20 +2450,103 @@ window.SEM5_DATA = {
               "originalName": "ai-unit2-handwritten.pdf",
               "path": "notes/ai/unit2/handwritten/ai-unit2-handwritten.pdf",
               "type": "handwritten",
-              "sizeBytes": 1003293,
-              "size": "980 KB",
+              "sizeBytes": 419461,
+              "size": "410 KB",
               "tag": "Vector Handwritten"
             },
             {
-              "id": "ai-u2-recent-notes-pdf",
+              "id": "ai-ai-unit-2-pdf",
               "title": "Unit 2 Notes",
-              "originalName": "Unit-2.pdf",
+              "originalName": "ai-unit-2.pdf",
               "path": "notes/ai/recent-notes/ai-unit-2.pdf",
               "type": "pdf",
               "sizeBytes": 2020673,
               "size": "1.9 MB",
-              "pages": 96,
               "tag": "Recent Notes"
+            }
+          ]
+        },
+        {
+          "unitNumber": 3,
+          "title": "Knowledge-Based Agents, Propositional & First-Order Logic, Reasoning",
+          "topics": "Knowledge-Based Agents: Knowledge & intelligence, KB TELL/ASK inference engine, Wumpus World PEAS & logical entailment, Propositional Logic: Syntax, 5 connectiv...",
+          "isPractice": false,
+          "files": [
+            {
+              "id": "ai-u3-notes",
+              "title": "Unit 3: Interactive Notes",
+              "originalName": "unit-3-notes.html",
+              "path": "notes/ai/unit3/unit-3-notes.html",
+              "type": "notes",
+              "sizeBytes": 36775,
+              "size": "36 KB",
+              "tag": "Interactive notes"
+            },
+            {
+              "id": "ai-u3-handwritten-pdf",
+              "title": "Handwritten notebook (PDF)",
+              "originalName": "ai-unit3-handwritten.pdf",
+              "path": "notes/ai/unit3/handwritten/ai-unit3-handwritten.pdf",
+              "type": "handwritten",
+              "sizeBytes": 486435,
+              "size": "475 KB",
+              "tag": "Vector Handwritten"
+            }
+          ]
+        },
+        {
+          "unitNumber": 4,
+          "title": "Uncertainty, Bayes Theorem, Bayesian Networks & Generative AI",
+          "topics": "Uncertainty in AI: Laziness & ignorance sources, Kolmogorov probability axioms, Full Joint Distributions, Marginalization & Conditioning, Bayes Theorem & Bayesi...",
+          "isPractice": false,
+          "files": [
+            {
+              "id": "ai-u4-notes",
+              "title": "Unit 4: Interactive Notes",
+              "originalName": "unit-4-notes.html",
+              "path": "notes/ai/unit4/unit-4-notes.html",
+              "type": "notes",
+              "sizeBytes": 27736,
+              "size": "27 KB",
+              "tag": "Interactive notes"
+            },
+            {
+              "id": "ai-u4-handwritten-pdf",
+              "title": "Handwritten notebook (PDF)",
+              "originalName": "ai-unit4-handwritten.pdf",
+              "path": "notes/ai/unit4/handwritten/ai-unit4-handwritten.pdf",
+              "type": "handwritten",
+              "sizeBytes": 413518,
+              "size": "404 KB",
+              "tag": "Vector Handwritten"
+            }
+          ]
+        },
+        {
+          "unitNumber": 5,
+          "title": "Prompt Engineering, Responsible AI & Applications",
+          "topics": "Prompt Engineering: Zero-shot, Few-shot, Role prompting, Structured JSON/CoT prompting, Evaluation (Exact Match, pass@k), Hallucinations & RAG grounding, Respon...",
+          "isPractice": false,
+          "files": [
+            {
+              "id": "ai-u5-notes",
+              "title": "Unit 5: Interactive Notes",
+              "originalName": "unit-5-notes.html",
+              "path": "notes/ai/unit5/unit-5-notes.html",
+              "type": "notes",
+              "sizeBytes": 29115,
+              "size": "28 KB",
+              "tag": "Interactive notes"
+            },
+            {
+              "id": "ai-u5-handwritten-pdf",
+              "title": "Handwritten notebook (PDF)",
+              "originalName": "ai-unit5-handwritten.pdf",
+              "path": "notes/ai/unit5/handwritten/ai-unit5-handwritten.pdf",
+              "type": "handwritten",
+              "sizeBytes": 422436,
+              "size": "413 KB",
+              "tag": "Vector Handwritten"
             }
           ]
         },
@@ -2442,12 +2577,12 @@ window.SEM5_DATA = {
         },
         {
           "unitNumber": "PYQ",
-          "title": "CIE-1 PYQ Bank & Model Answers",
+          "title": "PYQ Bank & Model Answers",
           "isPractice": true,
           "files": [
             {
               "id": "ai-pyq-answers",
-              "title": "CIE-1 Solved PYQ Bank (Interactive)",
+              "title": "Solved PYQ Bank (Interactive)",
               "originalName": "pyq-answers.html",
               "path": "notes/ai/pyq/pyq-answers.html",
               "type": "pyq",
@@ -2752,7 +2887,8 @@ window.SEM5_DATA = {
       "coordinator": "Dr. Anitha P",
       "prerequisites": "NIL",
       "description": "Meaning of research, objectives, ethics, literature review & citations, experimental design, sampling & hypothesis testing (ANOVA, Chi-square), patents, TRIPS agreement, designs, trademarks, and copyrights.",
-      "cie1Scope": "Unit 1, Unit 2, Unit 3 up to 'Characteristics of a Good Sample Design' (inclusive)",
+      "scopeLabel": "Syllabus Scope",
+      "cie1Scope": "Units 1–5 (Complete Syllabus)",
       "tags": [
         "Humanities & Management",
         "HSMC",
@@ -2762,8 +2898,8 @@ window.SEM5_DATA = {
       "units": [
         {
           "unitNumber": 1,
-          "title": "Introduction to Research & Technical Literature Review",
-          "topics": "Introduction to Research: Meaning and definition of research, Objectives of research (Exploratory/Formulative, Descriptive, Diagnostic, Hypothesis-testing), Mot...",
+          "title": "Introduction to Research, Literature Review & Citations",
+          "topics": "Introduction to Research: Meaning, Objectives, 4 classification pairs (Descriptive/Analytical, Applied/Fundamental, Quant/Qual, Conceptual/Empirical), Engineeri...",
           "isPractice": false,
           "files": [
             {
@@ -2772,8 +2908,8 @@ window.SEM5_DATA = {
               "originalName": "unit-1-notes.html",
               "path": "notes/rmipr/unit1/unit-1-notes.html",
               "type": "notes",
-              "sizeBytes": 95252,
-              "size": "93 KB",
+              "sizeBytes": 28047,
+              "size": "27 KB",
               "tag": "Interactive notes"
             },
             {
@@ -2782,8 +2918,8 @@ window.SEM5_DATA = {
               "originalName": "rmipr-unit1-handwritten.pdf",
               "path": "notes/rmipr/unit1/handwritten/rmipr-unit1-handwritten.pdf",
               "type": "handwritten",
-              "sizeBytes": 903375,
-              "size": "882 KB",
+              "sizeBytes": 371688,
+              "size": "363 KB",
               "tag": "Vector Handwritten"
             },
             {
@@ -2802,8 +2938,8 @@ window.SEM5_DATA = {
         },
         {
           "unitNumber": 2,
-          "title": "Defining the Research Problem & Research Design",
-          "topics": "Defining the Research Problem: What is a research problem?, Necessity of defining the problem, Technique involved in defining a problem (Statement of problem in...",
+          "title": "Research Design & Experimental Designs",
+          "topics": "Research Design Concepts: Need & features, Dependent/Independent variables, Extraneous vs Confounded variables, Common Control, Research Hypothesis, Experimenta...",
           "isPractice": false,
           "files": [
             {
@@ -2812,8 +2948,8 @@ window.SEM5_DATA = {
               "originalName": "unit-2-notes.html",
               "path": "notes/rmipr/unit2/unit-2-notes.html",
               "type": "notes",
-              "sizeBytes": 80064,
-              "size": "78 KB",
+              "sizeBytes": 25186,
+              "size": "25 KB",
               "tag": "Interactive notes"
             },
             {
@@ -2822,8 +2958,8 @@ window.SEM5_DATA = {
               "originalName": "rmipr-unit2-handwritten.pdf",
               "path": "notes/rmipr/unit2/handwritten/rmipr-unit2-handwritten.pdf",
               "type": "handwritten",
-              "sizeBytes": 805884,
-              "size": "787 KB",
+              "sizeBytes": 334439,
+              "size": "327 KB",
               "tag": "Vector Handwritten"
             },
             {
@@ -2842,8 +2978,8 @@ window.SEM5_DATA = {
         },
         {
           "unitNumber": 3,
-          "title": "Data Collection Methods & Sampling Design Fundamentals",
-          "topics": "Methods of Data Collection: Primary data vs Secondary data distinction, Collection of Primary Data: Observation method, Interview method (Personal, Telephone, S...",
+          "title": "Data Collection, Sampling & Hypothesis Testing",
+          "topics": "Data Collection Methods: Primary (Observation, Interview, Questionnaire vs Schedule) & Secondary Data precautions (Reliability, Suitability, Adequacy), Sampling...",
           "isPractice": false,
           "files": [
             {
@@ -2852,8 +2988,8 @@ window.SEM5_DATA = {
               "originalName": "unit-3-notes.html",
               "path": "notes/rmipr/unit3/unit-3-notes.html",
               "type": "notes",
-              "sizeBytes": 28646,
-              "size": "28 KB",
+              "sizeBytes": 30071,
+              "size": "29 KB",
               "tag": "Interactive notes"
             },
             {
@@ -2862,8 +2998,8 @@ window.SEM5_DATA = {
               "originalName": "rmipr-unit3-handwritten.pdf",
               "path": "notes/rmipr/unit3/handwritten/rmipr-unit3-handwritten.pdf",
               "type": "handwritten",
-              "sizeBytes": 345732,
-              "size": "338 KB",
+              "sizeBytes": 413729,
+              "size": "404 KB",
               "tag": "Vector Handwritten"
             },
             {
@@ -2881,13 +3017,69 @@ window.SEM5_DATA = {
           ]
         },
         {
+          "unitNumber": 4,
+          "title": "Intellectual Property Rights (IPR) & Patents",
+          "topics": "Introduction to IPR: 6 forms of IPR (Patents, Copyrights, Trademarks, Designs, GIs, Trade Secrets), Role in R&D, WTO TRIPS Agreement (1994), Patent Cooperation ...",
+          "isPractice": false,
+          "files": [
+            {
+              "id": "rmipr-u4-notes",
+              "title": "Unit 4: Interactive Notes",
+              "originalName": "unit-4-notes.html",
+              "path": "notes/rmipr/unit4/unit-4-notes.html",
+              "type": "notes",
+              "sizeBytes": 30801,
+              "size": "30 KB",
+              "tag": "Interactive notes"
+            },
+            {
+              "id": "rmipr-u4-handwritten-pdf",
+              "title": "Handwritten notebook (PDF)",
+              "originalName": "rmipr-unit4-handwritten.pdf",
+              "path": "notes/rmipr/unit4/handwritten/rmipr-unit4-handwritten.pdf",
+              "type": "handwritten",
+              "sizeBytes": 417605,
+              "size": "408 KB",
+              "tag": "Vector Handwritten"
+            }
+          ]
+        },
+        {
+          "unitNumber": 5,
+          "title": "Industrial Designs, Trademarks & Copyrights",
+          "topics": "Industrial Designs (Designs Act, 2000): Definition (eye appeal), 5 essential registrability criteria, Form-1 registration procedure (10+5 yrs), Design vs Patent...",
+          "isPractice": false,
+          "files": [
+            {
+              "id": "rmipr-u5-notes",
+              "title": "Unit 5: Interactive Notes",
+              "originalName": "unit-5-notes.html",
+              "path": "notes/rmipr/unit5/unit-5-notes.html",
+              "type": "notes",
+              "sizeBytes": 30807,
+              "size": "30 KB",
+              "tag": "Interactive notes"
+            },
+            {
+              "id": "rmipr-u5-handwritten-pdf",
+              "title": "Handwritten notebook (PDF)",
+              "originalName": "rmipr-unit5-handwritten.pdf",
+              "path": "notes/rmipr/unit5/handwritten/rmipr-unit5-handwritten.pdf",
+              "type": "handwritten",
+              "sizeBytes": 407427,
+              "size": "398 KB",
+              "tag": "Vector Handwritten"
+            }
+          ]
+        },
+        {
           "unitNumber": "PYQ",
-          "title": "CIE-1 PYQ Bank & Model Answers",
+          "title": "PYQ Bank & Model Answers",
           "isPractice": true,
           "files": [
             {
               "id": "rmipr-pyq-answers",
-              "title": "CIE-1 Solved PYQ Bank (Interactive)",
+              "title": "Solved PYQ Bank (Interactive)",
               "originalName": "pyq-answers.html",
               "path": "notes/rmipr/pyq/pyq-answers.html",
               "type": "pyq",
@@ -3295,7 +3487,8 @@ window.SEM5_DATA = {
       "coordinator": "J R Shruti",
       "prerequisites": "HTML, CSS, and JavaScript",
       "description": "Declarative UI, React philosophy, JSX compilation, functional & class components, props & state management, SyntheticEvents, controlled forms, React DevTools, React Router, Hooks, CSS styling, and Netlify deployment.",
-      "cie1Scope": "Unit 1, Unit 2 (Full)",
+      "scopeLabel": "Syllabus Scope",
+      "cie1Scope": "Units 1–5 (Complete Syllabus)",
       "tags": [
         "Ability Enhancement",
         "AEC-V",
@@ -3305,8 +3498,8 @@ window.SEM5_DATA = {
       "units": [
         {
           "unitNumber": 1,
-          "title": "Introduction to ReactJS & Component Architecture",
-          "topics": "Introduction to React: Background, Features, SPA concept, React vs Vanilla JS/DOM, React ecosystem, Virtual DOM: Reconciliation algorithm, Diffing algorithm, Re...",
+          "title": "Introduction to React, Virtual DOM & JSX",
+          "topics": "Introduction to React: Features, React Philosophy (Declarative UI, Component-Based Architecture, One-Way Data Flow), Virtual DOM O(n) Reconciliation, React vs A...",
           "isPractice": false,
           "files": [
             {
@@ -3315,8 +3508,8 @@ window.SEM5_DATA = {
               "originalName": "unit-1-notes.html",
               "path": "notes/reactjs/unit1/unit-1-notes.html",
               "type": "notes",
-              "sizeBytes": 91593,
-              "size": "89 KB",
+              "sizeBytes": 22656,
+              "size": "22 KB",
               "tag": "Interactive notes"
             },
             {
@@ -3325,8 +3518,8 @@ window.SEM5_DATA = {
               "originalName": "reactjs-unit1-handwritten.pdf",
               "path": "notes/reactjs/unit1/handwritten/reactjs-unit1-handwritten.pdf",
               "type": "handwritten",
-              "sizeBytes": 1049970,
-              "size": "1.0 MB",
+              "sizeBytes": 397105,
+              "size": "388 KB",
               "tag": "Vector Handwritten"
             },
             {
@@ -3345,8 +3538,8 @@ window.SEM5_DATA = {
         },
         {
           "unitNumber": 2,
-          "title": "React Hooks, Events & Forms",
-          "topics": "React Hooks: Rules of Hooks, Built-in hooks, State and Side Effect Hooks: useState in depth, useEffect for lifecycle effects and cleanup, dependency array rules...",
+          "title": "Components, Props, Fragments & State (useState)",
+          "topics": "Components: Functional Components, Overview of Class Components & 3-phase Lifecycle, Creating & Rendering UI, Props & Composition: Passing & Accessing Props, Pr...",
           "isPractice": false,
           "files": [
             {
@@ -3355,8 +3548,8 @@ window.SEM5_DATA = {
               "originalName": "unit-2-notes.html",
               "path": "notes/reactjs/unit2/unit-2-notes.html",
               "type": "notes",
-              "sizeBytes": 84757,
-              "size": "83 KB",
+              "sizeBytes": 26303,
+              "size": "26 KB",
               "tag": "Interactive notes"
             },
             {
@@ -3365,8 +3558,8 @@ window.SEM5_DATA = {
               "originalName": "reactjs-unit2-handwritten.pdf",
               "path": "notes/reactjs/unit2/handwritten/reactjs-unit2-handwritten.pdf",
               "type": "handwritten",
-              "sizeBytes": 1095560,
-              "size": "1.0 MB",
+              "sizeBytes": 439124,
+              "size": "429 KB",
               "tag": "Vector Handwritten"
             },
             {
@@ -3378,6 +3571,90 @@ window.SEM5_DATA = {
               "sizeBytes": 547364,
               "size": "535 KB",
               "tag": "Recent Notes"
+            }
+          ]
+        },
+        {
+          "unitNumber": 3,
+          "title": "Events, Controlled Forms & Lifting State Up",
+          "topics": "Event Handling: SyntheticEvent wrapper, Event Bubbling & stopPropagation, Arrow Functions, bind(), Functional vs Class Handlers, Forms: Controlled vs Uncontroll...",
+          "isPractice": false,
+          "files": [
+            {
+              "id": "reactjs-u3-notes",
+              "title": "Unit 3: Interactive Notes",
+              "originalName": "unit-3-notes.html",
+              "path": "notes/reactjs/unit3/unit-3-notes.html",
+              "type": "notes",
+              "sizeBytes": 26664,
+              "size": "26 KB",
+              "tag": "Interactive notes"
+            },
+            {
+              "id": "reactjs-u3-handwritten-pdf",
+              "title": "Handwritten notebook (PDF)",
+              "originalName": "reactjs-unit3-handwritten.pdf",
+              "path": "notes/reactjs/unit3/handwritten/reactjs-unit3-handwritten.pdf",
+              "type": "handwritten",
+              "sizeBytes": 449024,
+              "size": "438 KB",
+              "tag": "Vector Handwritten"
+            }
+          ]
+        },
+        {
+          "unitNumber": 4,
+          "title": "React DevTools & Client-Side Routing",
+          "topics": "React Developer Tools: Extension installation, Inspecting Component Tree, Props/State live edits & Profiler Flamegraph Optimization (React.memo), React Router (...",
+          "isPractice": false,
+          "files": [
+            {
+              "id": "reactjs-u4-notes",
+              "title": "Unit 4: Interactive Notes",
+              "originalName": "unit-4-notes.html",
+              "path": "notes/reactjs/unit4/unit-4-notes.html",
+              "type": "notes",
+              "sizeBytes": 22099,
+              "size": "22 KB",
+              "tag": "Interactive notes"
+            },
+            {
+              "id": "reactjs-u4-handwritten-pdf",
+              "title": "Handwritten notebook (PDF)",
+              "originalName": "reactjs-unit4-handwritten.pdf",
+              "path": "notes/reactjs/unit4/handwritten/reactjs-unit4-handwritten.pdf",
+              "type": "handwritten",
+              "sizeBytes": 338743,
+              "size": "331 KB",
+              "tag": "Vector Handwritten"
+            }
+          ]
+        },
+        {
+          "unitNumber": 5,
+          "title": "Hooks, Styling, Environment & Deployment",
+          "topics": "React Hooks: Rules of Hooks, useState (immutable object/array updates), useEffect (dependencies & timer cleanup), useRef DOM access, Styling in React: Global CS...",
+          "isPractice": false,
+          "files": [
+            {
+              "id": "reactjs-u5-notes",
+              "title": "Unit 5: Interactive Notes",
+              "originalName": "unit-5-notes.html",
+              "path": "notes/reactjs/unit5/unit-5-notes.html",
+              "type": "notes",
+              "sizeBytes": 23012,
+              "size": "22 KB",
+              "tag": "Interactive notes"
+            },
+            {
+              "id": "reactjs-u5-handwritten-pdf",
+              "title": "Handwritten notebook (PDF)",
+              "originalName": "reactjs-unit5-handwritten.pdf",
+              "path": "notes/reactjs/unit5/handwritten/reactjs-unit5-handwritten.pdf",
+              "type": "handwritten",
+              "sizeBytes": 371019,
+              "size": "362 KB",
+              "tag": "Vector Handwritten"
             }
           ]
         },
@@ -3399,12 +3676,12 @@ window.SEM5_DATA = {
         },
         {
           "unitNumber": "PYQ",
-          "title": "CIE-1 PYQ Bank & Model Answers",
+          "title": "PYQ Bank & Model Answers",
           "isPractice": true,
           "files": [
             {
               "id": "reactjs-pyq-answers",
-              "title": "CIE-1 Solved PYQ Bank (Interactive)",
+              "title": "Solved PYQ Bank (Interactive)",
               "originalName": "pyq-answers.html",
               "path": "notes/reactjs/pyq/pyq-answers.html",
               "type": "pyq",
@@ -3419,7 +3696,7 @@ window.SEM5_DATA = {
               "path": "notes/reactjs/pyq/handwritten/reactjs-pyq-handwritten.pdf",
               "type": "handwritten",
               "sizeBytes": 1238502,
-              "size": "1.2 MB",
+              "size": "1209 KB",
               "tag": "Vector Handwritten"
             }
           ]
@@ -3641,8 +3918,9 @@ window.SEM5_DATA = {
       "contactHours": "1 hr/week (15 Hours)",
       "coordinator": "Dr. H U Raghavendra / Civil Faculty",
       "prerequisites": "NIL",
-      "description": "Non-Credit Mandatory Course (NCMC) covering ecosystems, biodiversity conservation, natural resources (forest, water, mineral, food, land), environmental pollution, social issues, and human population impact. Evaluated for 100 Marks CIE only (No SEE).",
-      "cie1Scope": "Unit 1, Unit 2 (Full)",
+      "description": "Non-Credit Mandatory Course (NCMC) covering ecosystems, biodiversity conservation, natural resources (forest, water, mineral, food, land), clean energy & EIA, environmental pollution, solid waste management, global warming/acid rain/ozone, and Indian environmental acts & CPCB/SPCB.",
+      "scopeLabel": "Syllabus Scope",
+      "cie1Scope": "Units 1–5 (Complete Syllabus)",
       "tags": [
         "Mandatory Course",
         "NCMC",
@@ -3652,8 +3930,8 @@ window.SEM5_DATA = {
       "units": [
         {
           "unitNumber": 1,
-          "title": "Environment, Ecosystems & Biodiversity",
-          "topics": "Introduction to Environment: Definition of environment, Components of environment (Atmosphere, Hydrosphere, Lithosphere, Biosphere), Scope and importance of env...",
+          "title": "Ecosystems, Biodiversity & Sustainable Development",
+          "topics": "Introduction & Ecosystems: Multidisciplinary EVS scope, Biotic/Abiotic structure, Food Chains & Food Webs, Lindeman 10% Unidirectional Energy Flow vs Cyclic Mat...",
           "isPractice": false,
           "files": [
             {
@@ -3662,8 +3940,8 @@ window.SEM5_DATA = {
               "originalName": "unit-1-notes.html",
               "path": "notes/evs/unit1/unit-1-notes.html",
               "type": "notes",
-              "sizeBytes": 75269,
-              "size": "74 KB",
+              "sizeBytes": 22117,
+              "size": "22 KB",
               "tag": "Interactive notes"
             },
             {
@@ -3672,8 +3950,8 @@ window.SEM5_DATA = {
               "originalName": "evs-unit1-handwritten.pdf",
               "path": "notes/evs/unit1/handwritten/evs-unit1-handwritten.pdf",
               "type": "handwritten",
-              "sizeBytes": 789934,
-              "size": "771 KB",
+              "sizeBytes": 312719,
+              "size": "305 KB",
               "tag": "Vector Handwritten"
             },
             {
@@ -3692,8 +3970,8 @@ window.SEM5_DATA = {
         },
         {
           "unitNumber": 2,
-          "title": "Natural Resources & Conservation",
-          "topics": "Natural Resources: Definition, Classification (Renewable vs Non-renewable resources), Resource depletion problems, Forest Resources: Ecological importance of fo...",
+          "title": "Natural Resources: Forest, Water, Mineral, Food & Land",
+          "topics": "Forest & Water Resources: Ecological services, Deforestation causes/effects, Global water distribution (97.2% Saline / 2.8% Fresh), Rainwater harvesting & Dam c...",
           "isPractice": false,
           "files": [
             {
@@ -3702,8 +3980,8 @@ window.SEM5_DATA = {
               "originalName": "unit-2-notes.html",
               "path": "notes/evs/unit2/unit-2-notes.html",
               "type": "notes",
-              "sizeBytes": 66703,
-              "size": "65 KB",
+              "sizeBytes": 21431,
+              "size": "21 KB",
               "tag": "Interactive notes"
             },
             {
@@ -3712,8 +3990,8 @@ window.SEM5_DATA = {
               "originalName": "evs-unit2-handwritten.pdf",
               "path": "notes/evs/unit2/handwritten/evs-unit2-handwritten.pdf",
               "type": "handwritten",
-              "sizeBytes": 746242,
-              "size": "729 KB",
+              "sizeBytes": 312086,
+              "size": "305 KB",
               "tag": "Vector Handwritten"
             },
             {
@@ -3731,13 +4009,97 @@ window.SEM5_DATA = {
           ]
         },
         {
+          "unitNumber": 3,
+          "title": "Energy Sources & Environmental Impact Assessment (EIA)",
+          "topics": "Energy Resources: Global/India demand, Conventional vs Renewable (Solar, Wind v^3 law, Hydro, Geothermal, Tidal), Bio-energy (Biomass, Biogas CH4, Ethanol), Cle...",
+          "isPractice": false,
+          "files": [
+            {
+              "id": "evs-u3-notes",
+              "title": "Unit 3: Interactive Notes",
+              "originalName": "unit-3-notes.html",
+              "path": "notes/evs/unit3/unit-3-notes.html",
+              "type": "notes",
+              "sizeBytes": 22263,
+              "size": "22 KB",
+              "tag": "Interactive notes"
+            },
+            {
+              "id": "evs-u3-handwritten-pdf",
+              "title": "Handwritten notebook (PDF)",
+              "originalName": "evs-unit3-handwritten.pdf",
+              "path": "notes/evs/unit3/handwritten/evs-unit3-handwritten.pdf",
+              "type": "handwritten",
+              "sizeBytes": 319078,
+              "size": "312 KB",
+              "tag": "Vector Handwritten"
+            }
+          ]
+        },
+        {
+          "unitNumber": 4,
+          "title": "Environmental Pollution & Solid Waste Management",
+          "topics": "Water Pollution: Point vs Non-point sources, Minamata (Hg)/Itai-Itai (Cd)/Fluorosis, BOD5 Assay math & 3-Stage Sewage Treatment Plant (STP), Air, Noise & Soil P...",
+          "isPractice": false,
+          "files": [
+            {
+              "id": "evs-u4-notes",
+              "title": "Unit 4: Interactive Notes",
+              "originalName": "unit-4-notes.html",
+              "path": "notes/evs/unit4/unit-4-notes.html",
+              "type": "notes",
+              "sizeBytes": 23177,
+              "size": "23 KB",
+              "tag": "Interactive notes"
+            },
+            {
+              "id": "evs-u4-handwritten-pdf",
+              "title": "Handwritten notebook (PDF)",
+              "originalName": "evs-unit4-handwritten.pdf",
+              "path": "notes/evs/unit4/handwritten/evs-unit4-handwritten.pdf",
+              "type": "handwritten",
+              "sizeBytes": 347921,
+              "size": "340 KB",
+              "tag": "Vector Handwritten"
+            }
+          ]
+        },
+        {
+          "unitNumber": 5,
+          "title": "Global Atmospheric Issues & Environmental Legislation",
+          "topics": "Global Atmospheric Change: Global Warming (IR heat trapping), Acid Rain (SO2/NOx, pH math, Taj Mahal corrosion), Stratospheric Ozone Depletion (CFC Cl* & Montre...",
+          "isPractice": false,
+          "files": [
+            {
+              "id": "evs-u5-notes",
+              "title": "Unit 5: Interactive Notes",
+              "originalName": "unit-5-notes.html",
+              "path": "notes/evs/unit5/unit-5-notes.html",
+              "type": "notes",
+              "sizeBytes": 23629,
+              "size": "23 KB",
+              "tag": "Interactive notes"
+            },
+            {
+              "id": "evs-u5-handwritten-pdf",
+              "title": "Handwritten notebook (PDF)",
+              "originalName": "evs-unit5-handwritten.pdf",
+              "path": "notes/evs/unit5/handwritten/evs-unit5-handwritten.pdf",
+              "type": "handwritten",
+              "sizeBytes": 321533,
+              "size": "314 KB",
+              "tag": "Vector Handwritten"
+            }
+          ]
+        },
+        {
           "unitNumber": "PYQ",
-          "title": "CIE-1 PYQ Bank & Model Answers",
+          "title": "PYQ Bank & Model Answers",
           "isPractice": true,
           "files": [
             {
               "id": "evs-pyq-answers",
-              "title": "CIE-1 Solved PYQ Bank (Interactive)",
+              "title": "Solved PYQ Bank (Interactive)",
               "originalName": "pyq-answers.html",
               "path": "notes/evs/pyq/pyq-answers.html",
               "type": "pyq",
@@ -4120,10 +4482,10 @@ window.SEM5_DATA = {
     ]
   },
   "meta": {
-    "totalFiles": 176,
-    "totalSize": "155.3 MB",
-    "totalSizeBytes": 162843718,
-    "lastUpdated": "2026-12-01",
+    "totalFiles": 202,
+    "totalSize": "152.0 MB",
+    "totalSizeBytes": 159343004,
+    "lastUpdated": "2026-10-10",
     "academicYear": "2026–2027",
     "semester": "Semester V",
     "department": "Department of Information Science & Engineering"
