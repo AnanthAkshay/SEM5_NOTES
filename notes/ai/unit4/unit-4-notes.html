@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unit 4: Uncertainty, Bayes Networks & Generative AI | AI Notes | SEM 5 ISE</title>
+  <meta name="description" content="Syllabus-aligned study notes for Artificial Intelligence (24ISE552) Unit 4: Uncertainty, Probability, Bayes Theorem, Bayesian Networks, Generative vs Discriminative AI, Transformers, LLMs, Foundation & Multimodal AI with solved PYQs.">
+
+  <!-- Prevent Theme Flash -->
+  <script>
+    (function() {
+      var saved = localStorage.getItem('sem5_theme_v1');
+      var theme = saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+
+  <!-- Google Fonts Preconnect & Styles -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Self-Hosted KaTeX Math Styles -->
+  <link rel="stylesheet" href="../../../assets/katex/katex.min.css">
+
+  <!-- Single Shared Notes Stylesheet -->
+  <link rel="stylesheet" href="../../../css/notes.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main notes</a>
+  <div id="reading-progress-bar" role="progressbar" aria-label="Reading progress" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+
+  <header class="notes-topbar">
+    <div class="notes-topbar-inner">
+      <div class="topbar-left">
+        <a href="../../../index.html#subject/ai" class="back-btn" title="Return to Artificial Intelligence Page">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+          <span>AI Overview</span>
+        </a>
+        <nav class="breadcrumb-trail" aria-label="Breadcrumbs">
+          <span class="breadcrumb-sep">/</span>
+          <a href="../../../index.html">Semester V</a>
+          <span class="breadcrumb-sep">/</span>
+          <a href="../../../index.html#subject/ai">Artificial Intelligence</a>
+          <span class="breadcrumb-sep">/</span>
+          <span class="breadcrumb-current">Unit 4</span>
+        </nav>
+      </div>
+
+      <div class="topbar-right">
+        <button id="mark-done-btn" class="pill-action-btn" data-file-id="ai-u4-notes" title="Mark this unit as studied">
+          <svg class="check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span>MARK AS DONE</span>
+        </button>
+
+        <button id="print-btn" class="pill-action-btn" title="Print notes or save as PDF">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+          <span class="btn-label-desktop">PRINT</span>
+        </button>
+
+        <button id="theme-toggle-btn" class="pill-action-btn icon-only" aria-label="Switch Theme" title="Toggle Dark/Light Mode">
+          <span id="theme-icon"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-toc-bar">
+    <button id="mobile-toc-btn" class="mobile-toc-pill" aria-expanded="false" aria-controls="notes-sidebar">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      <span>On this page</span>
+      <span class="toc-badge">Unit 4</span>
+    </button>
+  </div>
+
+  <div class="notes-container">
+    <aside class="notes-sidebar" id="notes-sidebar" aria-label="Table of Contents">
+      <div class="sidebar-header">
+        <span class="sidebar-label">Unit 4 contents</span>
+        <button id="close-toc-btn" class="close-toc-btn" aria-label="Close Table of Contents">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <nav class="toc-nav" id="toc-nav">
+        <ol class="toc-list">
+          <li class="toc-item"><a href="#study-guide" class="toc-link">How to use this guide</a></li>
+          <li class="toc-item"><a href="#overview" class="toc-link">1. Unit IV overview</a></li>
+          <li class="toc-item"><a href="#uncertainty-bayes" class="toc-link">2. Uncertainty, probability & Bayes Theorem numericals</a></li>
+          <li class="toc-item"><a href="#bayesian-networks" class="toc-link">3. Bayesian Networks (DAG factorization & CPT inference)</a></li>
+          <li class="toc-item"><a href="#genai-transformers" class="toc-link">4. Generative AI, LLMs, Transformers & multimodal systems</a></li>
+          <li class="toc-item"><a href="#revision" class="toc-link">5. Unit IV PYQ map & checklist</a></li>
+        </ol>
+      </nav>
+    </aside>
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <main class="notes-main" id="main-content">
+      <header class="notes-header-card" id="hero">
+        <div class="header-mono-label">24ISE552 &middot; UNIT 4 &middot; ~55 min read</div>
+        <h1 class="notes-headline">Uncertainty, Bayesian Networks &amp; Generative AI</h1>
+        <p class="notes-subheadline">Uncertainty &amp; Probability &middot; Bayes Theorem Numericals &middot; Bayesian Networks &middot; Generative vs Discriminative AI, LLMs, Transformers, Foundation &amp; Multimodal Models.</p>
+
+        <div class="syllabus-card">
+          <div class="syllabus-header-row">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+            <span>OFFICIAL SYLLABUS TOPICS COVERED</span>
+          </div>
+          <ul class="syllabus-list">
+            <li><strong>Uncertainty in AI:</strong> Sources of uncertainty, probability basics, conditional probability, Bayes\' theorem, Bayesian reasoning &amp; introduction to Bayesian Networks.</li>
+            <li><strong>Generative AI:</strong> Generative vs discriminative AI, Large Language Models, Transformer architecture (high-level), foundation models, multimodal AI &amp; AI assistants.</li>
+          </ul>
+        </div>
+        <div class="source-links-card">
+          <span class="source-label">Course Hub:</span>
+          <a href="../../../index.html#subject/ai" class="source-link">24ISE552 Syllabus &amp; Overview</a>
+        </div>
+      </header>
+
+      
+      <section class="note-section" id="study-guide">
+<div class="kicker">24ISE552 · Syllabus-aligned edition</div>
+<h2 class="section-title">How to use this guide</h2>
+<p>Unit IV follows the exact <strong>24ISE552 Unit IV syllabus</strong> bridging classical probabilistic AI and modern Foundation Models: <strong>Uncertainty in AI</strong> (sources of uncertainty, axioms of probability, Full Joint Distributions, Marginalization &amp; Conditioning, Bayes' Theorem, Bayesian Networks) &rarr; <strong>Generative AI</strong> (Generative vs Discriminative models, Large Language Models, high-level Transformer Self-Attention architecture, Foundation Models, Multimodal AI &amp; AI Assistants).</p>
+<div class="callout good"><strong>PYQ + 2024 Syllabus Bridge:</strong> All probabilistic SEE numericals — including <em>Toothache / Cavity / Catch Full Joint Tables</em> (May 2023 Q8a, Feb 2024 Q7a, Feb/Mar 2025 Q7a) and the <em>Medical Test Bayes Theorem Question</em> (Feb 2024 Q8a) — are solved to 4 decimal places alongside clean Transformer &amp; Bayesian Network diagrams!</div>
+<span class="tag">Probability &amp; Joint Tables</span><span class="tag">Bayes' Theorem</span><span class="tag">Bayesian Networks</span><span class="tag">Gen vs Discriminative</span><span class="tag">Transformers &amp; LLMs</span>
+</section>
+      <section class="note-section" id="overview">
+<div class="kicker">CO4 · Probabilistic reasoning &amp; Generative AI foundations</div>
+<h2 class="section-title">1. Unit IV overview</h2>
+<div class="table-wrap"><table>
+<tr><th>Syllabus Module</th><th>Topics Covered</th><th>Key Math / Concepts</th></tr>
+<tr><td><strong>Uncertainty &amp; Probability</strong></td><td>Laziness/ignorance, sample space, Kolmogorov axioms, Joint Distribution, Marginalization, Conditional \(P(A \mid B)\)</td><td>\(P(A \mid B) = \frac{P(A \land B)}{P(B)}\), Sum &amp; Product Rules</td></tr>
+<tr><td><strong>Bayes &amp; Bayesian Networks</strong></td><td>Bayes' Rule, Diagnostic vs Causal evidence, Normalization \(\alpha\), DAG factorization &amp; CPTs</td><td>\(P(H \mid E) = \alpha P(E \mid H)P(H)\), \(P(X_1,\dots,X_n)=\prod P(X_i \mid \text{Parents}(X_i))\)</td></tr>
+<tr><td><strong>Generative AI &amp; LLMs</strong></td><td>GenAI vs Discriminative, Autoregressive LLMs, Transformer Self-Attention \((Q,K,V)\), Foundation &amp; Multimodal models, RAG Assistants</td><td>\(\text{Attention}(Q,K,V)=\text{softmax}(QK^T/\sqrt{d_k})V\), Tokens &amp; Pre-training/RLHF</td></tr>
+</table></div>
+</section>
+      <section class="note-section" id="uncertainty-bayes">
+<div class="kicker">Rational action under uncertainty &amp; probabilistic updating</div>
+<h2 class="section-title">2. Uncertainty, probability axioms &amp; Bayes' Theorem</h2>
+<p>First-order logic fails in real domains like medicine due to <strong>three sources of uncertainty</strong>: <em>Laziness</em> (too many edge rules to list), <em>Theoretical Ignorance</em> (domain science incomplete), and <em>Practical Ignorance</em> (not all lab tests can be run). Probability summarizes degrees of belief across rational Kolmogorov axioms: \(0 \le P(\omega) \le 1\), \(\sum_\omega P(\omega)=1\), and inclusion-exclusion \(P(A \lor B) = P(A) + P(B) - P(A \land B)\).</p>
+
+<div class="formula math-equation"><div class="equation-heading">Conditional Probability, Product Rule &amp; Bayes' Theorem (with Normalization)</div><div class="math-render">\[P(A \mid B) = \frac{P(A \land B)}{P(B)},\qquad P(H \mid E) = \frac{P(E \mid H)\,P(H)}{P(E)} = \alpha\, P(E \mid H)\,P(H),\qquad \alpha = \frac{1}{P(E \mid H)P(H) + P(E \mid \neg H)P(\neg H)}\]</div></div>
+
+<div class="deepwalk" id="dw-toothache-virus">
+<h3 class="subsection-title">Step-by-step PYQ solutions: Full Joint Table (Feb 2024/2025 Q7a) &amp; Virus Tests A vs B (Feb 2024 Q8a)</h3>
+<div class="step"><strong>1. Toothache / Cavity / Catch Full Joint Distribution (Feb 2024 Q7a &amp; 2025 Q7a, 8m):</strong>
+Given row <code>Cavity</code>: <code>0.108 (T,C), 0.012 (T,~C), 0.072 (~T,C), 0.008 (~T,~C)</code> and row <code>~Cavity</code>: <code>0.016 (T,C), 0.064 (T,~C), 0.144 (~T,C), 0.576 (~T,~C)</code>:
+<ul>
+<li><strong>(i) \(P(\text{Toothache})\):</strong> Sum left 4 <code>Toothache=T</code> cells: \(0.108 + 0.012 + 0.016 + 0.064 = \mathbf{0.200}\).</li>
+<li><strong>(ii) \(P(\text{Cavity})\):</strong> Sum entire top row: \(0.108 + 0.012 + 0.072 + 0.008 = \mathbf{0.200}\).</li>
+<li><strong>(iii) \(P(\text{Toothache} \mid \text{Cavity})\):</strong> \(\frac{P(\text{Toothache} \land \text{Cavity})}{P(\text{Cavity})} = \frac{0.108 + 0.012}{0.200} = \frac{0.120}{0.200} = \mathbf{0.600}\).</li>
+<li><strong>(iv) \(P(\text{Cavity} \mid \text{Toothache} \lor \text{Catch})\):</strong> Union in top row \(= 0.108+0.012+0.072 = 0.192\). Union in entire table \(= 1 - P(\neg T \land \neg C) = 1 - (0.008+0.576) = 0.416\). Thus posterior \(= \frac{0.192}{0.416} \approx \mathbf{0.4615}\) (\(46.15\%\)).</li>
+</ul></div>
+<div class="step"><strong>2. Virus Medical Tests A vs B (Feb 2024 Q8a, 10m):</strong>
+Prior disease rate \(P(V)=0.01 \implies P(\neg V)=0.99\).
+<ul>
+<li><strong>Test A</strong> (\(P(+_A \mid V)=0.95,\ P(+_A \mid \neg V)=0.10\)):
+\[P(V \mid +_A) = \frac{0.95 \times 0.01}{0.95(0.01) + 0.10(0.99)} = \frac{0.0095}{0.0095 + 0.0990} = \frac{0.0095}{0.1085} \approx \mathbf{0.0876\ (8.76\%)}\]</li>
+<li><strong>Test B</strong> (\(P(+_B \mid V)=0.90,\ P(+_B \mid \neg V)=0.05\)):
+\[P(V \mid +_B) = \frac{0.90 \times 0.01}{0.90(0.01) + 0.05(0.99)} = \frac{0.0090}{0.0090 + 0.0495} = \frac{0.0090}{0.0585} \approx \mathbf{0.1538\ (15.38\%)}\]</li>
+</ul>
+<div class="result"><strong>Verdict:</strong> <strong>Test B is significantly more indicative</strong> (\(15.38\%\) vs \(8.76\%\)) because cutting false positives in half (<code>5%</code> vs <code>10%</code>) dramatically outperforms gaining <code>5%</code> sensitivity on rare \(1\%\) prevalence diseases!</div>
+</div>
+</div>
+
+<div class="pyq"><div class="meta">PYQ · SEE May 2023 Q7a/7b/8a, Feb 2024 Q7a/7c/8a &amp; Feb/Mar 2025 Q7a/7c (8–10m)</div>
+<h4>Define uncertainty, explain how an agent makes rational decisions under uncertainty, and solve Full Joint Distribution &amp; Medical Test Bayes Rule problems.</h4>
+<p>Always list the 3 sources of uncertainty (<code>Laziness</code>, <code>Theoretical ignorance</code>, <code>Practical ignorance</code>), explain Decision Theory (<code>Rational Choice = Probability + Utility</code>), and show both numerator and denominator totals cleanly in Bayes calculations.</p>
+</div>
+</section>
+      <section class="note-section" id="bayesian-networks">
+<div class="kicker">Compact conditional independence &amp; graphical inference</div>
+<h2 class="section-title">3. Bayesian Networks (Belief Networks)</h2>
+<p>Storing a full joint table for \(n\) binary variables takes \(O(2^n)\) entries (<code>1,048,576</code> numbers for 20 variables!). A <strong>Bayesian Network</strong> exploits local <em>conditional independence</em> using a Directed Acyclic Graph (DAG) where each node stores only its local <strong>Conditional Probability Table (CPT)</strong> given its immediate parents, factoring the full joint distribution as:</p>
+
+<div class="formula math-equation"><div class="equation-heading">Bayesian Network Chain Factorization Law</div><div class="math-render">\[P(X_1, X_2, \dots, X_n) = \prod_{i=1}^{n} P\!\left(X_i \mid \mathrm{Parents}(X_i)\right)\]</div></div>
+
+<figure class="visual-figure" role="group" aria-label="Russell & Norvig Burglary-Earthquake-Alarm Bayesian Network DAG"><div class="visual-frame"><svg viewBox="0 0 840 195" role="img" aria-label="Burglary and Earthquake cause Alarm which causes JohnCalls and MaryCalls reducing full joint from 31 parameters to 10">
+<defs><marker id="bnarr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#986b60"/></marker></defs>
+<g fill="#702d3c" stroke="#4b2028" stroke-width="1.4">
+<rect x="65" y="20" width="145" height="44" rx="9"/><rect x="275" y="20" width="155" height="44" rx="9"/>
+<rect x="170" y="92" width="150" height="44" rx="9" fill="#55715e" stroke="#364b3d"/>
+<rect x="65" y="142" width="145" height="40" rx="8"/><rect x="275" y="142" width="155" height="40" rx="8"/>
+</g>
+<g class="vtext" font-size="11.5" font-weight="bold">
+<text x="137" y="46">Burglary (B)</text><text x="352" y="46">Earthquake (E)</text>
+<text x="245" y="118">Alarm (A)</text>
+<text x="137" y="166">JohnCalls (J)</text><text x="352" y="166">MaryCalls (M)</text>
+</g>
+<g class="vedge" marker-end="url(#bnarr)">
+<path d="M165 64 L220 90"/><path d="M325 64 L270 90"/>
+<path d="M210 136 L160 142"/><path d="M280 136 L330 142"/>
+</g>
+<rect x="465" y="22" width="350" height="155" rx="11" fill="#eadbd1" stroke="#b88d78" stroke-width="1.4"/>
+<text x="640" y="47" class="vdark" font-size="12.5" font-weight="bold">Exact CPT Parameters (10 vs 31)</text>
+<text x="640" y="74" class="vdark" font-size="11.2">P(B=T) = 0.001   |   P(E=T) = 0.002</text>
+<text x="640" y="96" class="vdark" font-size="11.2">P(A | B,E): (T,T)=0.95, (T,F)=0.94,</text>
+<text x="640" y="116" class="vdark" font-size="11.2">(F,T)=0.29, (F,F)=0.001</text>
+<text x="640" y="139" class="vdark" font-size="11.2">P(J|A): T-&gt;0.90, F-&gt;0.05 | P(M|A): T-&gt;0.70, F-&gt;0.01</text>
+<text x="640" y="162" class="vdark" font-size="10.8" font-weight="bold">Indep: JohnCalls _|_ MaryCalls | Alarm</text>
+</svg></div><figcaption>Classic 5-node Alarm Bayesian Network demonstrating conditional independence (<code>JohnCalls</code> independent of <code>Burglary</code> and <code>MaryCalls</code> given <code>Alarm</code>) and parameter compression.</figcaption></figure>
+
+<div class="deepwalk" id="dw-bayes-net">
+<h3 class="subsection-title">Step-by-step worked numerical: Joint Event Probability in the Alarm Bayesian Network</h3>
+<p>Compute \(P(J=T, M=T, A=T, B=F, E=F)\) — both neighbors call when the alarm triggers by false alarm (no burglary, no earthquake):</p>
+<div class="step"><strong>Step 1 — Write DAG Product Rule:</strong> \(P(j,m,a,\neg b,\neg e) = P(j \mid a)\, P(m \mid a)\, P(a \mid \neg b,\neg e)\, P(\neg b)\, P(\neg e)\).</div>
+<div class="step"><strong>Step 2 — Substitute CPT values:</strong> \(0.90 \times 0.70 \times 0.001 \times (1 - 0.001) \times (1 - 0.002) = 0.63 \times 0.001 \times 0.999 \times 0.998 \approx \mathbf{0.000628}\).</div>
+<div class="result"><strong>Inference Insight:</strong> Exact Bayesian inference queries like \(P(B \mid j, m)\) marginalize out hidden variables (<code>A, E</code>) via Variable Elimination; large BNs use approximate MCMC / Gibbs Sampling!</div>
+</div>
+
+<div class="pyq"><div class="meta">PYQ · SEE 24ISE552 Model U4 &amp; R&amp;N Ch. 13 Bank (6–8m)</div>
+<h4>Define a Bayesian Network, list its syntactic &amp; semantic components, and compute a factored joint probability using CPTs.</h4>
+<p>State the two BN components (DAG edges encoding causal influence + local CPT per node), highlight parameter reduction from \(2^n-1\) to linear in \(n\) for sparse graphs, and solve a concrete 4-node or 5-node joint probability product.</p>
+</div>
+</section>
+      <section class="note-section" id="genai-transformers">
+<div class="kicker">Discriminative vs Generative, Self-Attention &amp; Foundation Models</div>
+<h2 class="section-title">4. Generative AI, Transformers, LLMs &amp; foundation models</h2>
+<p>While <strong>Discriminative AI</strong> learns decision boundaries modeling posterior probability \(P(Y \mid X)\) (Logistic Regression, ResNet image classifiers), <strong>Generative AI</strong> learns the underlying data distribution \(P(X)\) or joint \(P(X,Y)\) to synthesize realistic text, code, images, and audio.</p>
+
+<div class="formula math-equation"><div class="equation-heading">Autoregressive Next-Token Likelihood &amp; Scaled Dot-Product Self-Attention (Transformers)</div><div class="math-render">\[P(w_1,\dots,w_T) = \prod_{t=1}^{T} P(w_t \mid w_1,\dots,w_{t-1}),\qquad \mathrm{Attention}(Q,K,V) = \mathrm{softmax}\!\left(\frac{Q K^T}{\sqrt{d_k}}\right)V\]</div></div>
+
+<figure class="visual-figure" role="group" aria-label="High-level Decoder-Only Transformer LLM pipeline"><div class="visual-frame"><svg viewBox="0 0 840 190" role="img" aria-label="Tokenize prompt -> Token + Positional Embeddings -> N Transformer Layers (Causal Self-Attention + FFN) -> Softmax Next Token">
+<defs><marker id="trarr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#986b60"/></marker></defs>
+<g fill="#702d3c" stroke="#4b2028" stroke-width="1.4">
+<rect x="20" y="42" width="135" height="82" rx="9"/><rect x="180" y="42" width="150" height="82" rx="9"/>
+<rect x="355" y="34" width="225" height="98" rx="10" fill="#55715e" stroke="#364b3d"/>
+<rect x="605" y="42" width="110" height="82" rx="9"/><rect x="735" y="42" width="85" height="82" rx="9" fill="#eadbd1" stroke="#b88d78"/>
+</g>
+<g class="vtext" font-size="11.2">
+<text x="87" y="72" font-weight="bold">1. Tokenizer</text><text x="87" y="92">BPE subwords</text><text x="87" y="110">(IDs t_1..t_n)</text>
+<text x="255" y="72" font-weight="bold">2. Embeddings</text><text x="255" y="92">Token Vector +</text><text x="255" y="110">Positional Enc.</text>
+<text x="467" y="60" font-weight="bold">3. Nx Transformer Blocks</text>
+<text x="467" y="80">Multi-Head Self-Attention (Q,K,V)</text>
+<text x="467" y="98">+ LayerNorm + Residual + FFN</text>
+<text x="467" y="116">(Parallel across context!)</text>
+<text x="660" y="72" font-weight="bold">4. LM Head</text><text x="660" y="92">Linear + Softmax</text><text x="660" y="110">over vocab V</text>
+</g>
+<text x="777" y="76" class="vdark" font-size="11.5" font-weight="bold">Sampled</text><text x="777" y="96" class="vdark" font-size="11.5" font-weight="bold">Token w_t</text>
+<g class="vedge" marker-end="url(#trarr)"><path d="M155 83 H177"/><path d="M330 83 H352"/><path d="M580 83 H602"/><path d="M715 83 H732"/></g>
+<text x="420" y="164" class="vnote" font-size="11">Lifecycle: Self-Supervised Pre-training (Next-Token Loss) -&gt; Supervised Fine-Tuning (SFT) -&gt; RLHF / Alignment -&gt; RAG Assistant.</text>
+</svg></div><figcaption>High-level Transformer LLM inference loop: parallel Multi-Head Self-Attention weights every context token's relevance via Query-Key dot products.</figcaption></figure>
+
+<div class="table-wrap"><table>
+<tr><th>Concept</th><th>Technical Definition</th><th>Representative Models / Role</th></tr>
+<tr><td><strong>Generative vs Discriminative</strong></td><td>Generative models joint/prior \(P(X,Y)\) to sample new data; Discriminative fits boundary \(P(Y \mid X)\)</td><td>GPT / Diffusion vs SVM / ResNet / Logistic Regression</td></tr>
+<tr><td><strong>Transformer Architecture</strong></td><td>Replaces sequential RNN recurrence with parallel Multi-Head Self-Attention (<code>O(n^2)</code> context) + FFN</td><td>Encoder (BERT), Decoder-only (GPT/Llama/Claude), Enc-Dec (T5)</td></tr>
+<tr><td><strong>Foundation Models</strong></td><td>Billion-parameter models pre-trained on internet-scale unlabeled corpora, adapted to myriad downstream tasks</td><td>GPT-4, Gemini, Claude, Llama 3 via zero/few-shot or LoRA fine-tuning</td></tr>
+<tr><td><strong>Multimodal AI &amp; Assistants</strong></td><td>Projects text, image patches (<code>ViT</code>), audio, and code into shared latent space + integrates external tools/RAG</td><td>Vision-Language models, voice assistants, coding copilots with search</td></tr>
+</table></div>
+
+<div class="deepwalk" id="dw-attention-softmax">
+<h3 class="subsection-title">Step-by-step worked numerical: Scaled Dot-Product Self-Attention &amp; Softmax Temperature</h3>
+<div class="step"><strong>1. Attention Score Calculation (<code>d_k = 4</code>, so \(\sqrt{d_k} = 2\)):</strong>
+Suppose Query vector \(q_{\text{it}} = [2, 0, 1, 0]\) attends to two Keys: \(k_{\text{robot}} = [2, 1, 2, 0]\) and \(k_{\text{pizza}} = [0, 1, 0, 2]\).
+Dot products: \(q \cdot k_{\text{robot}} = 4 + 0 + 2 + 0 = 6 \implies 6/\sqrt{4} = \mathbf{3.0}\); \(q \cdot k_{\text{pizza}} = 0 \implies \mathbf{0.0}\).
+Softmax attention weights: \(w_{\text{robot}} = \frac{e^3}{e^3 + e^0} = \frac{20.09}{21.09} \approx \mathbf{0.953}\), \(w_{\text{pizza}} \approx \mathbf{0.047}\) — strongly resolving <code>"it"</code> to <code>"robot"</code>!</div>
+<div class="step"><strong>2. Decoding Temperature \(T\) Effect:</strong> Next-token logits are divided by \(T\) inside softmax: \(P_i = \frac{e^{z_i/T}}{\sum_j e^{z_j/T}}\). Low temperature (\(T \approx 0.1\)) gives deterministic, factual code/SQL; high temperature (\(T \approx 1.0\)) flattens probabilities for creative brainstorming.</div>
+</div>
+
+<div class="pyq"><div class="meta">PYQ · 24ISE552 Unit IV Core Syllabus &amp; GenAI Assessment Questions (6–10m)</div>
+<h4>Contrast Generative vs Discriminative AI, explain Transformer Self-Attention at a high level, and define Foundation Models, Multimodal AI, and LLM Assistants.</h4>
+<p>Diagram the token-to-attention-to-softmax pipeline, explain why Self-Attention eliminates RNN sequential bottlenecks via \(Q,K,V\) projections + positional encoding, and show how RAG grounds AI Assistants with live documents.</p>
+</div>
+</section>
+      <section class="note-section" id="revision">
+<h2 class="section-title">5. Unit IV PYQ map and final checklist</h2>
+<div class="table-wrap"><table>
+<tr><th>Topic / Exam Paper</th><th>Concept Checked</th><th>Must-Include Equation / Diagram</th></tr>
+<tr><td>May 2023 Q8a; Feb 2024 Q7a; 2025 Q7a</td><td>Full Joint Distribution (<code>Toothache/Cavity/Catch</code>)</td><td>Marginals + Conditional ratios \(P(C \mid T \lor \text{Catch}) = 0.4615\)</td></tr>
+<tr><td>May 2023 Q7a; Feb 2024 Q8a</td><td>Bayes' Theorem (<code>Medical Test A vs B</code> &amp; Prior vs Posterior)</td><td>Normalization \(\alpha\) accounting for false positive base rate</td></tr>
+<tr><td>24ISE552 Syllabus Part 1 &amp; 2</td><td>Bayesian Networks + GenAI, Transformers, Foundation &amp; Multimodal AI</td><td>5-node Alarm BN DAG + Self-Attention \(QK^T/\sqrt{d_k}\) pipeline</td></tr>
+</table></div>
+<h3 class="subsection-title">Final self-check</h3>
+<ol>
+<li>Compute marginal and conditional probabilities from an 8-cell full joint distribution table and solve Bayes updates with false-positive rates.</li>
+<li>Draw the Burglary-Alarm Bayesian Network DAG and write its factored joint product over CPTs.</li>
+<li>Contrast Generative vs Discriminative models and trace tokenization, positional encoding, Self-Attention, Foundation training, and Multimodal assistants.</li>
+</ol>
+</section>
+
+      <footer class="unit-nav-footer">
+        <a href="../unit3/unit-3-notes.html" class="nav-arrow-btn">
+          <span class="nav-arrow-sub">&larr; Previous</span>
+          <span class="nav-arrow-title">Unit 3 Notes</span>
+        </a>
+        <a href="../../../index.html#subject/ai" class="nav-arrow-btn nav-back-center" style="text-align: center;">
+          <span class="nav-arrow-sub">Course Portal</span>
+          <span class="nav-arrow-title">AI Overview</span>
+        </a>
+        <a href="../unit5/unit-5-notes.html" class="nav-arrow-btn" style="text-align: right;">
+          <span class="nav-arrow-sub">Next &rarr;</span>
+          <span class="nav-arrow-title">Unit 5 Notes</span>
+        </a>
+      </footer>
+
+      <p class="reference-disclaimer">
+        24ISE552 &middot; Artificial Intelligence &middot; Unit 4 &middot; Aligned with the official MSRIT 24ISE552 syllabus, prescribed textbooks &amp; past CIE/SEE papers. Verify any faculty-specific conventions before the exam.
+      </p>
+    </main>
+  </div>
+
+  <script src="../../../assets/katex/katex.min.js"></script>
+  <script src="../../../assets/katex/contrib/auto-render.min.js"></script>
+  <script src="../../../js/notes.js"></script>
+</body>
+</html>

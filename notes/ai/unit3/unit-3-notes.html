@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unit 3: Knowledge Representation, Logic & Chaining | AI Notes | SEM 5 ISE</title>
+  <meta name="description" content="Syllabus-aligned study notes for Artificial Intelligence (24ISE552) Unit 3: Knowledge-based agents, Wumpus world, Propositional Logic & Resolution, First-Order Logic & CNF Skolemization, Unification, Forward & Backward Chaining with solved PYQs.">
+
+  <!-- Prevent Theme Flash -->
+  <script>
+    (function() {
+      var saved = localStorage.getItem('sem5_theme_v1');
+      var theme = saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+
+  <!-- Google Fonts Preconnect & Styles -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Self-Hosted KaTeX Math Styles -->
+  <link rel="stylesheet" href="../../../assets/katex/katex.min.css">
+
+  <!-- Single Shared Notes Stylesheet -->
+  <link rel="stylesheet" href="../../../css/notes.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main notes</a>
+  <div id="reading-progress-bar" role="progressbar" aria-label="Reading progress" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+
+  <header class="notes-topbar">
+    <div class="notes-topbar-inner">
+      <div class="topbar-left">
+        <a href="../../../index.html#subject/ai" class="back-btn" title="Return to Artificial Intelligence Page">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+          <span>AI Overview</span>
+        </a>
+        <nav class="breadcrumb-trail" aria-label="Breadcrumbs">
+          <span class="breadcrumb-sep">/</span>
+          <a href="../../../index.html">Semester V</a>
+          <span class="breadcrumb-sep">/</span>
+          <a href="../../../index.html#subject/ai">Artificial Intelligence</a>
+          <span class="breadcrumb-sep">/</span>
+          <span class="breadcrumb-current">Unit 3</span>
+        </nav>
+      </div>
+
+      <div class="topbar-right">
+        <button id="mark-done-btn" class="pill-action-btn" data-file-id="ai-u3-notes" title="Mark this unit as studied">
+          <svg class="check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span>MARK AS DONE</span>
+        </button>
+
+        <button id="print-btn" class="pill-action-btn" title="Print notes or save as PDF">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+          <span class="btn-label-desktop">PRINT</span>
+        </button>
+
+        <button id="theme-toggle-btn" class="pill-action-btn icon-only" aria-label="Switch Theme" title="Toggle Dark/Light Mode">
+          <span id="theme-icon"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-toc-bar">
+    <button id="mobile-toc-btn" class="mobile-toc-pill" aria-expanded="false" aria-controls="notes-sidebar">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      <span>On this page</span>
+      <span class="toc-badge">Unit 3</span>
+    </button>
+  </div>
+
+  <div class="notes-container">
+    <aside class="notes-sidebar" id="notes-sidebar" aria-label="Table of Contents">
+      <div class="sidebar-header">
+        <span class="sidebar-label">Unit 3 contents</span>
+        <button id="close-toc-btn" class="close-toc-btn" aria-label="Close Table of Contents">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <nav class="toc-nav" id="toc-nav">
+        <ol class="toc-list">
+          <li class="toc-item"><a href="#study-guide" class="toc-link">How to use this guide</a></li>
+          <li class="toc-item"><a href="#overview" class="toc-link">1. Unit III overview</a></li>
+          <li class="toc-item"><a href="#kb-wumpus" class="toc-link">2. Knowledge-based agents & Wumpus World</a></li>
+          <li class="toc-item"><a href="#prop-logic" class="toc-link">3. Propositional logic, CNF & resolution refutation</a></li>
+          <li class="toc-item"><a href="#fol-unification" class="toc-link">4. First-Order Logic (FOL), Unification & CNF Skolemization</a></li>
+          <li class="toc-item"><a href="#chaining" class="toc-link">5. Forward & backward chaining in FOL</a></li>
+          <li class="toc-item"><a href="#revision" class="toc-link">6. Unit III PYQ map & checklist</a></li>
+        </ol>
+      </nav>
+    </aside>
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <main class="notes-main" id="main-content">
+      <header class="notes-header-card" id="hero">
+        <div class="header-mono-label">24ISE552 &middot; UNIT 3 &middot; ~55 min read</div>
+        <h1 class="notes-headline">Knowledge Representation, Logic &amp; Reasoning</h1>
+        <p class="notes-subheadline">Knowledge-Based Agents &amp; Wumpus World &middot; Propositional Logic &amp; Resolution &middot; First-Order Logic &amp; CNF Skolemization &middot; Unification, Forward &amp; Backward Chaining.</p>
+
+        <div class="syllabus-card">
+          <div class="syllabus-header-row">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+            <span>OFFICIAL SYLLABUS TOPICS COVERED</span>
+          </div>
+          <ul class="syllabus-list">
+            <li><strong>Knowledge-Based Agents:</strong> Knowledge &amp; intelligence, knowledge representation, KB architecture &amp; logical entailment.</li>
+            <li><strong>Propositional Logic:</strong> Propositions, logical connectives, truth tables, equivalence, inference &amp; Resolution refutation.</li>
+            <li><strong>First-Order Logic &amp; Reasoning:</strong> Predicates, terms/functions, quantifiers, CNF Skolemization, Unification, Forward Chaining, Backward Chaining &amp; rule-based reasoning.</li>
+          </ul>
+        </div>
+        <div class="source-links-card">
+          <span class="source-label">Course Hub:</span>
+          <a href="../../../index.html#subject/ai" class="source-link">24ISE552 Syllabus &amp; Overview</a>
+        </div>
+      </header>
+
+      
+      <section class="note-section" id="study-guide">
+<div class="kicker">24ISE552 · Syllabus-aligned edition</div>
+<h2 class="section-title">How to use this guide</h2>
+<p>Unit III follows the exact <strong>24ISE552 Unit III syllabus</strong>: <strong>Knowledge-Based Agents</strong> (knowledge representation, <code>TELL</code>/<code>ASK</code> inference loop, Wumpus World environment &amp; entailment) &rarr; <strong>Propositional Logic</strong> (connectives, truth tables, equivalence, Modus Ponens, CNF &amp; Resolution Refutation) &rarr; <strong>First-Order Logic (FOL)</strong> (predicates, terms/functions, variables/constants, universal &amp; existential quantifiers, English-to-FOL translation &amp; CNF Skolemization) &rarr; <strong>Rule-Based Reasoning</strong> (Unification/MGU, Generalized Modus Ponens, Forward Chaining vs Backward Chaining).</p>
+<div class="callout good"><strong>PYQ hotspot checklist:</strong> Wumpus World Propositional KB &amp; Entailment (Feb 2024 Q3b/3c, Feb/Mar 2025 Q3a, Jan 2026 Q5a/6b), FOL-to-CNF conversion (Feb 2024 Q6b), Unification &amp; Lifting (May 2023 Q5a, Jan 2026 Q8a), and Forward Chaining proof for <em>Colonel West is a Criminal</em> (May 2023 Q5b) are all worked step by step below!</div>
+<span class="tag">Wumpus &amp; KB Agents</span><span class="tag">Propositional Resolution</span><span class="tag">First-Order Logic &amp; CNF</span><span class="tag">Unification (MGU)</span><span class="tag">Forward &amp; Backward Chaining</span>
+</section>
+      <section class="note-section" id="overview">
+<div class="kicker">CO3 · Logical representation &amp; automated deduction</div>
+<h2 class="section-title">1. Unit III overview</h2>
+<div class="table-wrap"><table>
+<tr><th>Syllabus Module</th><th>Key Constructs &amp; Algorithms</th><th>Exam Deliverables</th></tr>
+<tr><td><strong>Knowledge-Based Agents</strong></td><td>Knowledge Base (KB), Inference Engine, <code>TELL</code> &amp; <code>ASK</code>, Wumpus World PEAS &amp; Safe exploration</td><td>Translate Wumpus percepts (Breeze/Stench/Glitter) &amp; prove safe squares via entailment</td></tr>
+<tr><td><strong>Propositional Logic</strong></td><td>Atomic propositions, connectives (\(\neg,\land,\lor,\Rightarrow,\Leftrightarrow\)), Truth Tables, CNF, Resolution Rule</td><td>Prove entailment \(\text{KB} \models \alpha\) via Resolution by Contradiction (\(\text{KB} \land \neg\alpha \vdash \square\))</td></tr>
+<tr><td><strong>First-Order Logic (FOL)</strong></td><td>Objects, Predicates \(P(x,y)\), Functions \(f(x)\), Quantifiers \(\forall, \exists\), De Morgan laws</td><td>Convert English statements into FOL &amp; run 7-step CNF Skolemization</td></tr>
+<tr><td><strong>FOL Reasoning &amp; Chaining</strong></td><td><code>UNIFY(p, q)</code> (Most General Unifier \(\theta\)), Forward Chaining (data-driven), Backward Chaining (goal-driven)</td><td>Draw Colonel West proof tree &amp; compare Forward vs Backward Chaining</td></tr>
+</table></div>
+</section>
+      <section class="note-section" id="kb-wumpus">
+<div class="kicker">TELL/ASK cycle, entailment &amp; Wumpus deduction</div>
+<h2 class="section-title">2. Knowledge-based agents &amp; Wumpus World</h2>
+<p>A <strong>Knowledge-Based Agent</strong> separates what it knows (<strong>Knowledge Base, KB</strong> — a set of formal sentences in a knowledge representation language) from how it reasons (domain-independent <strong>Inference Engine</strong>). Every perceive-act cycle calls: (1) <code>TELL(KB, MAKE-PERCEPT-SENTENCE(percept, t))</code>, (2) <code>action = ASK(KB, MAKE-ACTION-QUERY(t))</code>, and (3) <code>TELL(KB, MAKE-ACTION-SENTENCE(action, t))</code>.</p>
+
+<figure class="visual-figure" role="group" aria-label="Knowledge-Based Agent architecture and Wumpus World 4x4 grid inference"><div class="visual-frame"><svg viewBox="0 0 840 210" role="img" aria-label="4x4 Wumpus grid deduction showing OK squares (1,1), (2,1), (1,2) and deduced Pit in (3,1) or Wumpus in (1,3)">
+<defs><marker id="kbarr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#986b60"/></marker></defs>
+<rect x="25" y="25" width="320" height="158" rx="10" fill="#eadbd1" stroke="#b88d78" stroke-width="1.4"/>
+<text x="185" y="48" class="vdark" font-size="12.5" font-weight="bold">Wumpus World 2x2 Start Corner Inference</text>
+<rect x="45" y="108" width="90" height="58" fill="#d7e6dc" stroke="#55715e"/><text x="90" y="132" class="vdark" font-size="11.5" font-weight="bold">(1,1) Start</text><text x="90" y="150" class="vdark" font-size="10.5">No B, No S =&gt; OK</text>
+<rect x="135" y="108" width="90" height="58" fill="#f9e6b8" stroke="#8a6d1f"/><text x="180" y="132" class="vdark" font-size="11.5" font-weight="bold">(2,1) B=T</text><text x="180" y="150" class="vdark" font-size="10.5">OK; Pit in (2,2)/(3,1)</text>
+<rect x="45" y="56" width="90" height="52" fill="#f9e6b8" stroke="#8a6d1f"/><text x="90" y="79" class="vdark" font-size="11.5" font-weight="bold">(1,2) S=T</text><text x="90" y="96" class="vdark" font-size="10.5">Wumpus nearby</text>
+<rect x="135" y="56" width="90" height="52" fill="#d7e6dc" stroke="#55715e"/><text x="180" y="79" class="vdark" font-size="11.5" font-weight="bold">(2,2) SAFE!</text><text x="180" y="96" class="vdark" font-size="10.5">No Pit, No W!</text>
+<rect x="235" y="56" width="95" height="52" fill="#f5e3e3" stroke="#b24343"/><text x="282" y="79" class="vdark" font-size="11" font-weight="bold">! Deduced W/P</text><text x="282" y="96" class="vdark" font-size="10">(1,3)=W | (3,1)=P</text>
+<rect x="235" y="108" width="95" height="58" fill="#f5e3e3" stroke="#b24343"/><text x="282" y="133" class="vdark" font-size="11" font-weight="bold">Pit (3,1)?</text><text x="282" y="150" class="vdark" font-size="10">From Breeze(2,1)</text>
+
+<rect x="375" y="25" width="440" height="158" rx="11" fill="#702d3c" stroke="#4b2028" stroke-width="1.4"/>
+<text x="595" y="52" class="vtext" font-size="13" font-weight="bold">Knowledge-Based Agent Architecture</text>
+<rect x="400" y="68" width="175" height="92" rx="8" fill="#55715e" stroke="#364b3d"/>
+<text x="487" y="98" class="vtext" font-size="12" font-weight="bold">Inference Engine</text>
+<text x="487" y="118" class="vtext" font-size="10.8">Domain-independent</text>
+<text x="487" y="136" class="vtext" font-size="10.8">Sound &amp; Complete rules</text>
+<rect x="615" y="68" width="175" height="92" rx="8" fill="#eadbd1" stroke="#b88d78"/>
+<text x="702" y="98" class="vdark" font-size="12" font-weight="bold">Knowledge Base (KB)</text>
+<text x="702" y="118" class="vdark" font-size="10.8">Background Rules +</text>
+<text x="702" y="136" class="vdark" font-size="10.8">Percept Sentences</text>
+<g class="vedge" marker-end="url(#kbarr)"><path d="M575 98 H612"/><path d="M612 132 H575"/></g>
+</svg></div><figcaption>Wumpus World deductive reasoning from Breeze/Stench rules paired with the TELL/ASK Knowledge-Based Agent architecture.</figcaption></figure>
+
+<div class="deepwalk" id="dw-wumpus-infer">
+<h3 class="subsection-title">Step-by-step PYQ solution: Wumpus Knowledge Base &amp; Entailment (Jan 2026 Q5a/6b &amp; 2025 Q3a)</h3>
+<div class="step"><strong>1. Propositional Symbols &amp; Physics Axioms:</strong> \(B_{x,y}\) (Breeze at \((x,y)\)), \(S_{x,y}\) (Stench), \(G_{x,y}\) (Glitter), \(P_{x,y}\) (Pit), \(W_{x,y}\) (Wumpus).
+<ul>
+<li>Breeze axiom at \((1,2)\): \(B_{1,2} \Leftrightarrow (P_{1,1} \lor P_{2,2} \lor P_{1,3})\).</li>
+<li>Stench axiom at \((2,1)\): No stench \(\implies \neg S_{2,1}\).</li>
+<li>Glitter &amp; Stench at \((3,3)\): \(G_{3,3} \land S_{3,3}\) (Gold present in <code>(3,3)</code> and Wumpus in one of <code>{ (2,3), (4,3), (3,2), (3,4) }</code>!).</li>
+</ul></div>
+<div class="step"><strong>2. Jan 2026 Q6b Inference Trace:</strong> Given \(\neg B_{1,1}, \neg S_{1,1}, B_{1,2}, B_{2,1}, \neg S_{1,2}\) and "exactly one Wumpus":
+<ul>
+<li>\(\neg B_{1,1} \land \neg S_{1,1} \models \neg P_{1,2} \land \neg P_{2,1} \land \neg W_{1,2} \land \neg W_{2,1}\) (adjacent squares <code>(1,2)</code> and <code>(2,1)</code> are <strong>100% SAFE</strong>).</li>
+<li>From \(\neg S_{1,2}\) we know \(\neg W_{1,1} \land \neg W_{2,2} \land \neg W_{1,3}\). Combined with \(B_{1,2} \Leftrightarrow (P_{1,1}\lor P_{2,2}\lor P_{1,3})\) and \(B_{2,1} \Leftrightarrow (P_{1,1}\lor P_{2,2}\lor P_{3,1})\), since <code>(1,1)</code> is safe, we entail \((P_{2,2} \lor P_{1,3}) \land (P_{2,2} \lor P_{3,1})\) — either <code>(2,2)</code> has a Pit OR both <code>(1,3)</code> and <code>(3,1)</code> have Pits — while <code>(2,2)</code> is guaranteed free of Wumpus (\(\neg W_{2,2}\))!</li>
+</ul></div>
+</div>
+
+<div class="pyq"><div class="meta">PYQ · SEE Feb 2024 Q3b/4b, Feb/Mar 2025 Q3a/4b &amp; Jan 2026 Q5a/5b/6b (6–10m)</div>
+<h4>Define Entailment (\(\models\)), formulate Wumpus World PEAS, write propositional formulas for given percepts, and deduce safe squares from a Wumpus KB.</h4>
+<p>Always state <strong>PEAS</strong> for Wumpus World (+1000 Gold, -1000 Pit/Wumpus death, -1/step, -10 Arrow; 4&times;4 grid; Forward/Turn/Grab/Shoot/Climb; Stench/Breeze/Glitter/Bump/Scream), write biconditionals (\(\Leftrightarrow\)) relating percepts to hazards, and show each step of elimination.</p>
+</div>
+</section>
+      <section class="note-section" id="prop-logic">
+<div class="kicker">Syntax, semantics, truth tables, CNF &amp; resolution rule</div>
+<h2 class="section-title">3. Propositional logic, equivalence &amp; resolution</h2>
+
+<div class="formula math-equation"><div class="equation-heading">Inference via Refutation &amp; Binary Propositional Resolution Rule</div><div class="math-render">\[\text{KB} \models \alpha \iff (\text{KB} \land \neg\alpha)\ \text{is unsatisfiable } (\vdash \square),\qquad \frac{\ell_1 \lor \dots \lor \ell_k,\quad m_1 \lor \dots \lor m_n}{\ell_1 \lor \dots \lor \ell_{i-1} \lor \ell_{i+1} \lor \dots \lor \ell_k \lor m_1 \lor \dots \lor m_n}\ (\text{where } \ell_i \equiv \neg m_j)\]</div></div>
+
+<p><strong>Syntax</strong> specifies legal formulas built from atomic propositions and five connectives (\(\neg, \land, \lor, \Rightarrow, \Leftrightarrow\)). <strong>Semantics</strong> assigns each atomic proposition a truth value \(\{\text{True}, \text{False}\}\) in a model \(m\); a sentence is <em>valid (tautology)</em> if true in all models, <em>satisfiable</em> if true in some model, and <em>unsatisfiable</em> if false in all models. Note Soundness (all derived theorems are true: \(\text{KB} \vdash_i \alpha \implies \text{KB} \models \alpha\)) and Completeness (every true entailment can be derived).</p>
+
+<div class="table-wrap"><table>
+<tr><th>Equivalence Law</th><th>Identity</th><th>CNF Conversion Role</th></tr>
+<tr><td><strong>Biconditional Elimination</strong></td><td>\((\alpha \Leftrightarrow \beta) \equiv (\alpha \Rightarrow \beta) \land (\beta \Rightarrow \alpha)\)</td><td>Step 1: Remove \(\Leftrightarrow\)</td></tr>
+<tr><td><strong>Implication Elimination</strong></td><td>\((\alpha \Rightarrow \beta) \equiv (\neg\alpha \lor \beta)\)</td><td>Step 2: Remove \(\Rightarrow\)</td></tr>
+<tr><td><strong>De Morgan &amp; Double Neg</strong></td><td>\(\neg(\alpha \land \beta) \equiv \neg\alpha \lor \neg\beta,\quad \neg(\alpha \lor \beta) \equiv \neg\alpha \land \neg\beta,\quad \neg\neg\alpha \equiv \alpha\)</td><td>Step 3: Push \(\neg\) inward to literals</td></tr>
+<tr><td><strong>Distributivity</strong></td><td>\(\alpha \lor (\beta \land \gamma) \equiv (\alpha \lor \beta) \land (\alpha \lor \gamma)\)</td><td>Step 4: Distribute \(\lor\) over \(\land\) &rarr; CNF!</td></tr>
+</table></div>
+
+<div class="deepwalk" id="dw-prop-res">
+<h3 class="subsection-title">Step-by-step worked proof: Propositional CNF &amp; Resolution Refutation on Wumpus Breeze</h3>
+<p>Suppose KB contains: (1) \(\neg P_{1,1}\), (2) \(B_{1,1} \Leftrightarrow (P_{1,2} \lor P_{2,1})\), and (3) \(\neg B_{1,1}\). Prove query \(\alpha = \neg P_{1,2}\) using Resolution!</p>
+<div class="step"><strong>Step 1 — Convert <code>(2)</code> to CNF clauses:</strong> \((\neg B_{1,1} \lor P_{1,2} \lor P_{2,1}) \land (\neg P_{1,2} \lor B_{1,1}) \land (\neg P_{2,1} \lor B_{1,1})\).</div>
+<div class="step"><strong>Step 2 — Add Negated Goal \(\neg\alpha = \neg(\neg P_{1,2}) = P_{1,2}\):</strong> Clause pool includes <code>C1: (~P_12 | B_11)</code>, <code>C2: (~B_11)</code>, <code>C3: (P_12)</code>.</div>
+<div class="step"><strong>Step 3 — Resolve Complementary Literals:</strong>
+Resolve <code>C3 (P_12)</code> with <code>C1 (~P_12 | B_11)</code> \(\implies\) derives <code>(B_11)</code>. Next resolve <code>(B_11)</code> with <code>C2 (~B_11)</code> \(\implies\) derives **empty clause \(\square\) (contradiction)**!</div>
+<div class="result"><strong>Conclusion:</strong> Because \(\text{KB} \land \neg(\neg P_{1,2})\) leads to contradiction \(\square\), Resolution proves \(\text{KB} \models \neg P_{1,2}\) (<code>Square (1,2) has NO Pit</code>) cleanly without needing exponential \(2^n\) truth tables!</div>
+</div>
+
+<div class="pyq"><div class="meta">PYQ · SEE May 2023 Q3a/4b, Feb 2024 Q3c/5a, Feb/Mar 2025 Q3b/6c &amp; Jan 2026 Q6a</div>
+<h4>Explain Syntax &amp; Semantics of Propositional Logic, describe DPLL improvements over truth-table search, and show conversion to CNF + Resolution.</h4>
+<p>List precedence (<code>not &gt; and &gt; or &gt; implies &gt; iff</code>), show the truth table of all 5 connectives, summarize DPLL's 3 upgrades (<em>Early Termination</em>, <em>Pure Symbol Heuristic</em>, <em>Unit Clause Heuristic</em>), and demonstrate the 4-step CNF pipeline with a complete Resolution refutation derivation.</p>
+</div>
+</section>
+      <section class="note-section" id="fol-unification">
+<div class="kicker">Predicates, quantifiers, Skolemization &amp; Most General Unifier</div>
+<h2 class="section-title">4. First-Order Logic (FOL), Unification &amp; CNF</h2>
+<p>Propositional logic treats every atomic sentence independently (<code>Pit_1_1</code>, <code>Pit_1_2</code>...), causing combinatorial explosion (<code>"All kings are greedy"</code> needs infinite rules!). <strong>First-Order Logic (FOL)</strong> assumes the world contains <strong>Objects</strong>, <strong>Relations (Predicates)</strong>, and <strong>Functions</strong>, quantified via <strong>Universal (\(\forall\))</strong> and <strong>Existential (\(\exists\))</strong> quantifiers.</p>
+
+<figure class="visual-figure" role="group" aria-label="First-Order Logic syntax elements and 7-step CNF conversion pipeline"><div class="visual-frame"><svg viewBox="0 0 840 175" role="img" aria-label="FOL building blocks and 7-step FOL-to-CNF pipeline ending in Skolemization and CNF clauses">
+<defs><marker id="folarr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#986b60"/></marker></defs>
+<g fill="#702d3c" stroke="#4b2028" stroke-width="1.3">
+<rect x="20" y="34" width="110" height="62" rx="8"/><rect x="145" y="34" width="110" height="62" rx="8"/>
+<rect x="270" y="34" width="115" height="62" rx="8"/><rect x="400" y="34" width="125" height="62" rx="8"/>
+<rect x="540" y="34" width="135" height="62" rx="8" fill="#55715e" stroke="#364b3d"/>
+<rect x="690" y="34" width="130" height="62" rx="8" fill="#55715e" stroke="#364b3d"/>
+</g>
+<g class="vtext" font-size="11">
+<text x="75" y="58" font-weight="bold">1-2. Elim =&gt;</text><text x="75" y="76">a=&gt;b -&gt; ~a|b</text>
+<text x="200" y="58" font-weight="bold">3. Move ~ In</text><text x="200" y="76">~(Ax P)-&gt;Ex ~P</text>
+<text x="327" y="58" font-weight="bold">4. Standardize</text><text x="327" y="76">Rename x, y, z</text>
+<text x="462" y="58" font-weight="bold">5. Skolemize</text><text x="462" y="76">Ex -&gt; SK(y)</text>
+<text x="607" y="58" font-weight="bold">6. Drop Forall</text><text x="607" y="76">Implicit all var</text>
+<text x="755" y="58" font-weight="bold">7. Distribute</text><text x="755" y="76">| over &amp; =&gt; CNF</text>
+</g>
+<g class="vedge" marker-end="url(#folarr)"><path d="M130 65 H142"/><path d="M255 65 H267"/><path d="M385 65 H397"/><path d="M525 65 H537"/><path d="M675 65 H687"/></g>
+<text x="420" y="138" class="vnote" font-size="11.5">Quantifier Translation Rule: Universal Forall ALWAYS pairs with Implication (=&gt;); Existential Exists pairs with Conjunction (&amp;).</text>
+</svg></div><figcaption>Complete 7-step FOL-to-CNF pipeline including variable standardization and Skolemization of existential quantifiers.</figcaption></figure>
+
+<div class="deepwalk" id="dw-fol-cnf-unify">
+<h3 class="subsection-title">Step-by-step PYQ solutions: FOL Translation, Feb 2024 Q6b CNF &amp; Unification (MGU)</h3>
+<div class="step"><strong>1. English-to-FOL Translation (May 2023 Q3c, 7m):</strong> Given <code>Parent(p,q)</code> and <code>Female(p)</code>:
+<ul>
+<li><em>"Joan has a daughter"</em>: \(\exists d\ \text{Parent}(\text{Joan}, d) \land \text{Female}(d)\).</li>
+<li><em>"Joan has exactly one daughter"</em>: \(\exists d\ \text{Parent}(\text{Joan}, d) \land \text{Female}(d) \land \forall y\ [(\text{Parent}(\text{Joan}, y) \land \text{Female}(y)) \Rightarrow (y = d)]\).</li>
+<li><em>"Joan has a child with Kevin and no one else"</em>: \([\exists c\ \text{Parent}(\text{Joan},c) \land \text{Parent}(\text{Kevin},c)] \land \forall c, z\ [(\text{Parent}(\text{Joan},c) \land \text{Parent}(z,c) \land z \ne \text{Joan}) \Rightarrow (z = \text{Kevin})]\).</li>
+</ul></div>
+<div class="step"><strong>2. Convert to CNF — Exact Feb 2024 Q6b (7m):</strong> \(\forall x\ [\forall y\ \text{Animal}(y) \Rightarrow \text{Loves}(x, y)] \Rightarrow [\exists y\ \text{Loves}(y, x)]\).
+<ol>
+<li>Eliminate implications: \(\forall x\ [\neg(\forall y\ (\neg\text{Animal}(y) \lor \text{Loves}(x,y))) \lor (\exists y\ \text{Loves}(y,x))]\).</li>
+<li>Move \(\neg\) inward (<code>~(forall y P)</code> becomes <code>exists y ~P</code>): \(\forall x\ [\exists y\ (\text{Animal}(y) \land \neg\text{Loves}(x,y))] \lor [\exists y\ \text{Loves}(y,x)]\).</li>
+<li>Standardize apart (<code>y</code> vs <code>z</code>): \(\forall x\ [\exists y\ (\text{Animal}(y) \land \neg\text{Loves}(x,y))] \lor [\exists z\ \text{Loves}(z,x)]\).</li>
+<li>Skolemize (<code>y</code> inside <code>forall x</code> becomes Skolem function \(F(x)\); <code>z</code> becomes \(G(x)\)): \((\text{Animal}(F(x)) \land \neg\text{Loves}(x, F(x))) \lor \text{Loves}(G(x), x)\).</li>
+<li>Drop \(\forall x\) &amp; distribute \(\lor\) over \(\land\) &rArr; <strong>2 CNF clauses:</strong>
+\[\bigl(\text{Animal}(F(x)) \lor \text{Loves}(G(x), x)\bigr)\quad \land\quad \bigl(\neg\text{Loves}(x, F(x)) \lor \text{Loves}(G(x), x)\bigr)\]</li>
+</ol></div>
+<div class="step"><strong>3. Unification (MGU) Examples (May 2023 Q5a, Feb/Mar 2025 Q5a, Jan 2026 Q8a):</strong> <code>UNIFY(Knows(John, x), Knows(y, Bill))</code> \(\implies \theta = \{y/\text{John},\ x/\text{Bill}\}\). Note <code>UNIFY(Knows(John, x), Knows(x, Elizabeth))</code> <em>fails</em> without variable standardization (<code>x</code> cannot simultaneously be <code>John</code> and <code>Elizabeth</code>!); renaming the second to <code>Knows(z, Elizabeth)</code> gives <code>{x/Elizabeth, z/John}</code>.</div>
+</div>
+
+<div class="pyq"><div class="meta">PYQ · SEE May 2023 Q3c/4c/5a, Feb 2024 Q5b/6b, Feb/Mar 2025 Q5a/6c &amp; Jan 2026 Q7a/8a/8b (7–10m)</div>
+<h4>Differentiate Propositional Logic vs FOL, trace Knowledge Engineering (7 steps), compute MGU unifiers, and convert FOL sentences to CNF.</h4>
+<p>Explain why Propositionalization blows up combinatorially on domains with \(n\) objects, contrast it with <em>Lifting</em> via Unification + Generalized Modus Ponens, and summarize the 7 Knowledge Engineering steps (Identify task &rarr; Assemble knowledge &rarr; Decide vocabulary &rarr; Encode general knowledge &rarr; Encode problem instance &rarr; Query &rarr; Debug).</p>
+</div>
+</section>
+      <section class="note-section" id="chaining">
+<div class="kicker">Data-driven vs goal-driven rule-based inference</div>
+<h2 class="section-title">5. Forward chaining, backward chaining &amp; rule-based reasoning</h2>
+
+<div class="formula math-equation"><div class="equation-heading">Generalized Modus Ponens (Lifted Inference Rule)</div><div class="math-render">\[\frac{p_1',\, p_2',\, \dots,\, p_n',\quad (p_1 \land p_2 \land \dots \land p_n \Rightarrow q)}{\mathrm{SUBST}(\theta,\ q)}\qquad \text{where } \forall i,\ \mathrm{SUBST}(\theta, p_i') = \mathrm{SUBST}(\theta, p_i)\]</div></div>
+
+<div class="table-wrap"><table>
+<tr><th>Property</th><th>Forward Chaining (Data-Driven)</th><th>Backward Chaining (Goal-Driven)</th></tr>
+<tr><td><strong>Starting Point</strong></td><td>Starts from known atomic facts in KB and fires matching Definite Clauses</td><td>Starts from query goal \(q\) and finds rules whose consequent unifies with \(q\)</td></tr>
+<tr><td><strong>Direction</strong></td><td>Bottom-up (<code>Facts -&gt; New Inferences -&gt; Goal</code>)</td><td>Top-down DFS AND/OR proof search (<code>Goal -&gt; Subgoals -&gt; Facts</code>)</td></tr>
+<tr><td><strong>Best Suited For</strong></td><td>Monitoring, sensor streams, incremental DB triggers (<code>RETE</code> optimization)</td><td>Prolog logic programming, medical/fault diagnosis, targeted queries</td></tr>
+<tr><td><strong>Drawback</strong></td><td>May derive many irrelevant facts unless filtered incrementally</td><td>Repeats subgoals or infinite loops without visited-goal cycle checks</td></tr>
+</table></div>
+
+<figure class="visual-figure" role="group" aria-label="Forward Chaining proof tree proving Criminal(West)"><div class="visual-frame"><svg viewBox="0 0 840 190" role="img" aria-label="Bottom-up AND/OR deduction proving Criminal(West) in 2 forward-chaining iterations">
+<defs><marker id="fcarr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#986b60"/></marker></defs>
+<g fill="#eadbd1" stroke="#b88d78" stroke-width="1.3">
+<rect x="20" y="128" width="125" height="44" rx="8"/><rect x="160" y="128" width="135" height="44" rx="8"/>
+<rect x="315" y="128" width="145" height="44" rx="8"/><rect x="480" y="128" width="145" height="44" rx="8"/>
+<rect x="645" y="128" width="175" height="44" rx="8"/>
+</g>
+<g class="vdark" font-size="11" font-weight="bold">
+<text x="82" y="155">American(West)</text><text x="227" y="155">Missile(M1)</text>
+<text x="387" y="155">Owns(Nono, M1)</text><text x="552" y="155">Enemy(Nono, America)</text>
+<text x="732" y="147">M(x)^O(Nono,x)=&gt;</text><text x="732" y="164">Sells(West, M1, Nono)</text>
+</g>
+<g fill="#702d3c" stroke="#4b2028" stroke-width="1.4">
+<rect x="235" y="62" width="145" height="42" rx="8"/><rect x="480" y="62" width="145" height="42" rx="8"/>
+<rect x="345" y="12" width="190" height="40" rx="9" fill="#55715e" stroke="#364b3d"/>
+</g>
+<g class="vtext" font-size="11.5" font-weight="bold">
+<text x="307" y="88">Weapon(M1) {x/M1}</text><text x="552" y="88">Hostile(Nono)</text>
+<text x="440" y="36">PROVEN: Criminal(West)!</text>
+</g>
+<g class="vedge" marker-end="url(#fcarr)">
+<path d="M227 128 L295 106"/><path d="M552 128 V106"/>
+<path d="M82 128 L385 54"/><path d="M307 62 L410 54"/><path d="M552 62 L470 54"/><path d="M732 128 L495 54"/>
+</g>
+</svg></div><figcaption>Exact May 2023 Q5b Forward Chaining deduction proof tree proving <code>Criminal(West)</code> in two fixed-point iterations.</figcaption></figure>
+
+<div class="deepwalk" id="dw-colonel-west">
+<h3 class="subsection-title">Step-by-step PYQ solution: Prove "West is a Criminal" (May 2023 Q5b) + Backward Chaining</h3>
+<div class="step"><strong>1. Initial KB Definite Clauses:</strong>
+(R1) \(\text{American}(x) \land \text{Weapon}(y) \land \text{Sells}(x,y,z) \land \text{Hostile}(z) \Rightarrow \text{Criminal}(x)\).
+(R2) \(\text{Missile}(x) \land \text{Owns}(\text{Nono},x) \Rightarrow \text{Sells}(\text{West},x,\text{Nono})\).
+(R3) \(\text{Missile}(x) \Rightarrow \text{Weapon}(x)\).
+(R4) \(\text{Enemy}(x,\text{America}) \Rightarrow \text{Hostile}(x)\).
+Atomic Facts: <code>American(West)</code>, <code>Missile(M1)</code>, <code>Owns(Nono, M1)</code>, <code>Enemy(Nono, America)</code>.</div>
+<div class="step"><strong>2. Forward Chaining Iteration 1 (match rules against atomic facts):</strong>
+<ul>
+<li>R3 with <code>{x/M1}</code> adds <code>Weapon(M1)</code>.</li>
+<li>R2 with <code>{x/M1}</code> adds <code>Sells(West, M1, Nono)</code>.</li>
+<li>R4 with <code>{x/Nono}</code> adds <code>Hostile(Nono)</code>.</li>
+</ul></div>
+<div class="step"><strong>3. Forward Chaining Iteration 2 (and why Incremental Chaining helps):</strong>
+Now all 4 conjuncts of R1 match under \(\theta = \{x/\text{West},\ y/\text{M1},\ z/\text{Nono}\}\), adding <code>Criminal(West)</code>! <strong>Incremental Forward Chaining</strong> tracks only newly added facts at each step (e.g. via RETE networks) so rules aren't needlessly re-checked against old unchanged facts!</div>
+<div class="step"><strong>4. Same Problem via Backward Chaining (<code>FOL-BC-ASK(KB, Criminal(West))</code>):</strong> Query <code>Criminal(West)</code> triggers rule R1 subgoals <code>[American(West), Weapon(y), Sells(West,y,z), Hostile(z)]</code> in DFS left-to-right order: <code>American(West)</code> matches fact directly; <code>Weapon(y)</code> calls R3 &rarr; <code>Missile(M1)</code> (<code>y/M1</code>); <code>Sells(West,M1,z)</code> calls R2 (<code>z/Nono</code>); <code>Hostile(Nono)</code> calls R4 &rarr; <code>Enemy(Nono,America)</code> succeeds &rArr; returns <code>{y/M1, z/Nono}</code>!</div>
+</div>
+
+<div class="pyq"><div class="meta">PYQ · SEE May 2023 Q5b/6a, Feb 2024 Q6a, Feb/Mar 2025 Q5b/6a &amp; Jan 2026 Q7b (6–10m)</div>
+<h4>Differentiate Forward &amp; Backward Chaining, explain Incremental Forward Chaining, and trace the Forward Chaining proof tree for "West is a criminal".</h4>
+<p>Contrast data-driven bottom-up FC vs goal-driven top-down DFS BC in a table, draw the full DAG proof tree for <code>Criminal(West)</code> labeling every variable substitution \(\theta\), and explain RETE/incremental matching.</p>
+</div>
+</section>
+      <section class="note-section" id="revision">
+<h2 class="section-title">6. Unit III PYQ map and final checklist</h2>
+<div class="table-wrap"><table>
+<tr><th>Exam Paper &amp; Question</th><th>Topic Covered</th><th>Key Artifact to Deliver</th></tr>
+<tr><td>Feb 2024 Q3b,4b; 2025 Q3a,4b; Jan 2026 Q5a,5b,6b</td><td>KB Agents, Wumpus PEAS, Safe Deduction via Entailment</td><td>Biconditionals + cell-by-cell proof <code>(1,2)</code> and <code>(2,1)</code></td></tr>
+<tr><td>May 2023 Q3a,4b; Feb 2024 Q3c,5a; 2025 Q3b; Jan 2026 Q6a</td><td>Propositional Logic Syntax/Semantics, DPLL, CNF &amp; Resolution</td><td>4-step CNF conversion + \(\square\) refutation proof</td></tr>
+<tr><td>May 2023 Q3c,5a,5b,6a; Feb 2024 Q5b,6a,6b; Jan 2026 Q7a,b,8a,b</td><td>FOL Syntax, Skolemization CNF, Unification (MGU), FC &amp; BC</td><td><code>Criminal(West)</code> proof tree + exact Feb 2024 Q6b CNF derivation</td></tr>
+</table></div>
+<h3 class="subsection-title">Final self-check</h3>
+<ol>
+<li>Formulate Wumpus World PEAS and deduce safe vs hazardous squares from given Breeze/Stench facts.</li>
+<li>Convert both Propositional and First-Order Logic sentences cleanly into Conjunctive Normal Form (with Skolemization).</li>
+<li>Compute MGU unifiers via <code>UNIFY</code> and trace both Forward Chaining and Backward Chaining rule deduction.</li>
+</ol>
+</section>
+
+      <footer class="unit-nav-footer">
+        <a href="../unit2/unit-2-notes.html" class="nav-arrow-btn">
+          <span class="nav-arrow-sub">&larr; Previous</span>
+          <span class="nav-arrow-title">Unit 2 Notes</span>
+        </a>
+        <a href="../../../index.html#subject/ai" class="nav-arrow-btn nav-back-center" style="text-align: center;">
+          <span class="nav-arrow-sub">Course Portal</span>
+          <span class="nav-arrow-title">AI Overview</span>
+        </a>
+        <a href="../unit4/unit-4-notes.html" class="nav-arrow-btn" style="text-align: right;">
+          <span class="nav-arrow-sub">Next &rarr;</span>
+          <span class="nav-arrow-title">Unit 4 Notes</span>
+        </a>
+      </footer>
+
+      <p class="reference-disclaimer">
+        24ISE552 &middot; Artificial Intelligence &middot; Unit 3 &middot; Aligned with the official MSRIT 24ISE552 syllabus, prescribed textbooks &amp; past CIE/SEE papers. Verify any faculty-specific conventions before the exam.
+      </p>
+    </main>
+  </div>
+
+  <script src="../../../assets/katex/katex.min.js"></script>
+  <script src="../../../assets/katex/contrib/auto-render.min.js"></script>
+  <script src="../../../js/notes.js"></script>
+</body>
+</html>

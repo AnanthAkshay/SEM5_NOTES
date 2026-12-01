@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Unit 2: Uninformed, Informed & Local Search | AI Notes | SEM 5 ISE</title>
-  <meta name="description" content="Exam-focused interactive study notes for Artificial Intelligence (ISE552) Unit 2: BFS, DFS, Uniform-Cost Search, IDDFS, A* Search with Admissibility & Consistency, 8-Puzzle Heuristics, Hill Climbing, and Simulated Annealing.">
+  <title>Unit 2: Problem-Solving, Search & Game Playing | AI Notes | SEM 5 ISE</title>
+  <meta name="description" content="Syllabus-aligned study notes for Artificial Intelligence (24ISE552) Unit 2: Problem formulation, BFS/DFS/UCS/DLS/IDS, Greedy & A* search, Admissible/Consistent heuristics, Hill Climbing, Simulated Annealing, Minimax & Alpha-Beta pruning with solved PYQs.">
 
   <!-- Prevent Theme Flash -->
   <script>
@@ -27,19 +27,15 @@
   <link rel="stylesheet" href="../../../css/notes.css">
 </head>
 <body>
-  <!-- Accessibility Skip Link -->
   <a href="#main-content" class="skip-link">Skip to main notes</a>
-
-  <!-- Top Reading Progress Bar -->
   <div id="reading-progress-bar" role="progressbar" aria-label="Reading progress" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
 
-  <!-- Sticky Topbar Navigation -->
   <header class="notes-topbar">
     <div class="notes-topbar-inner">
       <div class="topbar-left">
         <a href="../../../index.html#subject/ai" class="back-btn" title="Return to Artificial Intelligence Page">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
-          <span>ISE552 Overview</span>
+          <span>AI Overview</span>
         </a>
         <nav class="breadcrumb-trail" aria-label="Breadcrumbs">
           <span class="breadcrumb-sep">/</span>
@@ -69,7 +65,6 @@
     </div>
   </header>
 
-  <!-- Mobile 'On this page' Trigger Pill (under 1024px only) -->
   <div class="mobile-toc-bar">
     <button id="mobile-toc-btn" class="mobile-toc-pill" aria-expanded="false" aria-controls="notes-sidebar">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
@@ -78,9 +73,7 @@
     </button>
   </div>
 
-  <!-- Page Layout Container (max-width 1200px, 2 columns on desktop) -->
   <div class="notes-container">
-    <!-- Desktop Sticky Sidebar / Mobile Sheet Modal -->
     <aside class="notes-sidebar" id="notes-sidebar" aria-label="Table of Contents">
       <div class="sidebar-header">
         <span class="sidebar-label">Unit 2 contents</span>
@@ -90,41 +83,22 @@
       </div>
       <nav class="toc-nav" id="toc-nav">
         <ol class="toc-list">
-          <li class="toc-item"><a href="#sec-0" class="toc-link">§ 0 Problem-Solving Agents &amp; Formulation</a></li>
-          <li class="toc-item"><a href="#sec-1" class="toc-link">§ 1 Uninformed Search Algorithms</a></li>
-          <li class="toc-item"><a href="#sec-2" class="toc-link">§ 2 Uninformed Comparison Matrix</a></li>
-          <li class="toc-item"><a href="#sec-3" class="toc-link">§ 3 Informed Search & Heuristic Functions</a></li>
-          <li class="toc-item"><a href="#sec-4" class="toc-link">§ 4 A* Search: Admissibility & Consistency</a></li>
-          <li class="toc-item"><a href="#sec-5" class="toc-link">§ 5 8-Puzzle Heuristics & Dominance</a></li>
-          <li class="toc-item"><a href="#sec-6" class="toc-link">§ 6 Local Search & Hill-Climbing</a></li>
-          <li class="toc-item"><a href="#sec-7" class="toc-link">§ 7 Simulated Annealing & Genetic Algorithms</a></li>
-          <li class="toc-item"><a href="#revision-sheet" class="toc-link">Revision Sheet</a></li>
-          <li class="toc-item"><a href="#important-questions" class="toc-link">Important Questions</a></li>
-          <li class="toc-item"><a href="#questions-asked-before" class="toc-link">Exam Archive</a></li>
-          <li class="toc-item"><a href="#practice-problems" class="toc-link">Practice Problems</a></li>
+          <li class="toc-item"><a href="#study-guide" class="toc-link">How to use this guide</a></li>
+          <li class="toc-item"><a href="#overview" class="toc-link">1. Unit II overview</a></li>
+          <li class="toc-item"><a href="#problem-formulation" class="toc-link">2. Problem formulation & uninformed search (BFS, DFS, UCS, IDS)</a></li>
+          <li class="toc-item"><a href="#informed-search" class="toc-link">3. Informed search, heuristics & A* optimality</a></li>
+          <li class="toc-item"><a href="#local-adversarial" class="toc-link">4. Local search, Minimax & Alpha-Beta pruning</a></li>
+          <li class="toc-item"><a href="#revision" class="toc-link">5. Unit II PYQ map & checklist</a></li>
         </ol>
       </nav>
     </aside>
     <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
 
-    <!-- Main Content Column (max-width 760px, 72ch line length) -->
     <main class="notes-main" id="main-content">
-      <!-- Unit Header Hero Card -->
       <header class="notes-header-card" id="hero">
-
-        <!-- CIE-1 Official Scope Alert Banner -->
-        <div class="cie1-scope-alert" style="background: linear-gradient(135deg, rgba(59, 130, 246, 0.12), rgba(16, 185, 129, 0.12)); border: 1.5px solid var(--accent); border-radius: 10px; padding: 1rem 1.25rem; margin-bottom: 1.25rem;">
-          <div style="font-weight: 800; font-size: 0.92rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.25rem;">
-            🎯 CIE-1 Official Examination Scope: Unit 1, Unit 2 (Full)
-          </div>
-          <div style="font-size: 0.86rem; color: var(--text-secondary);">
-            <a href="../pyq/pyq-answers.html" style="color:var(--accent); font-weight:700; text-decoration:underline;">View All CIE-1 Solved PYQs →</a>
-          </div>
-        </div>
-
-        <div class="header-mono-label">ISE552 · UNIT 2 · ~38 min read</div>
-        <h1 class="notes-headline">Uninformed, Informed & Local Search Strategies</h1>
-        <p class="notes-subheadline">Comprehensive mathematical analysis, algorithmic complexity derivations, and exam numericals for blind search (BFS, DFS, UCS, IDDFS), heuristic search ($A^*$ optimality proofs), 8-puzzle heuristics, hill-climbing failure modes, simulated annealing probabilities, and genetic algorithms.</p>
+        <div class="header-mono-label">24ISE552 &middot; UNIT 2 &middot; ~55 min read</div>
+        <h1 class="notes-headline">Problem-Solving, Search &amp; Adversarial Games</h1>
+        <p class="notes-subheadline">Problem Formulation &middot; Uninformed (BFS/DFS/UCS/IDS) &middot; Informed (A* / Heuristics) &middot; Hill Climbing &amp; Simulated Annealing &middot; Minimax &amp; Alpha-Beta Pruning.</p>
 
         <div class="syllabus-card">
           <div class="syllabus-header-row">
@@ -132,1501 +106,223 @@
             <span>OFFICIAL SYLLABUS TOPICS COVERED</span>
           </div>
           <ul class="syllabus-list">
-            <li><strong>Uninformed (Blind) Search:</strong> Breadth-First Search (BFS), Uniform-Cost Search (UCS), Depth-First Search (DFS), Depth-Limited Search (DLS), Iterative Deepening DFS (IDDFS), Bidirectional Search.</li>
-            <li><strong>Search Evaluation Criteria:</strong> Completeness, Time complexity, Space complexity, and Optimality ($b, d, m$ parameters).</li>
-            <li><strong>Informed (Heuristic) Search:</strong> Best-First Search, Greedy Best-First Search, $A^*$ Search evaluation function $f(n) = g(n) + h(n)$.</li>
-            <li><strong>$A^*$ Optimality Proofs:</strong> Admissibility ($h(n) \le h^*(n)$) for tree search; Consistency / Monotonicity ($h(n) \le c(n, a, n') + h(n')$) for graph search.</li>
-            <li><strong>Heuristic Design:</strong> Misplaced tiles ($h_1$), Manhattan distance ($h_2$), Heuristic dominance ($h_2 \ge h_1$).</li>
-            <li><strong>Local Search Algorithms:</strong> State space landscape (local maxima, ridges, plateaux), Hill-Climbing Search and variants (Random-Restart).</li>
-            <li><strong>Stochastic Optimization:</strong> Simulated Annealing (temperature $T$, cooling schedule, downhill acceptance probability $P = e^{\Delta E / T}$), Local Beam Search, Genetic Algorithms.</li>
+            <li><strong>Problem-Solving &amp; Uninformed Search:</strong> Problem formulation (5-tuple), state-space representation, BFS, DFS, Uniform Cost Search, Depth-Limited &amp; Iterative Deepening Search.</li>
+            <li><strong>Informed &amp; Local Search:</strong> Heuristic functions, Greedy Best-First, A* Search, admissible &amp; consistent heuristics, Hill Climbing, Simulated Annealing &amp; applications.</li>
+            <li><strong>Adversarial Search:</strong> Game formulation, Minimax algorithm, Alpha-Beta pruning &amp; evaluation functions.</li>
           </ul>
         </div>
         <div class="source-links-card">
-          <span class="source-label">Reference Material:</span>
-          <a href="../syllabus/ai-ise552-syllabus.pdf" class="source-link" target="_blank" rel="noopener">Official Syllabus PDF</a>
-          <a href="../../../index.html#subject/ai" class="source-link">Subject Overview</a>
-        </div>
-        <div class="verification-box">
-          <div class="verif-header">
-            <span class="verif-badge">ACADEMIC AUDIT &amp; SOURCES</span>
-            <span class="verif-date">Audited: October 2026</span>
-          </div>
-          <p class="verif-text"><strong>Prescribed Textbooks:</strong> Stuart Russell and Peter Norvig, <em>Artificial Intelligence: A Modern Approach</em>, 4th Edition (2020), Pearson (Chapters 3 &amp; 4); Elaine Rich, Kevin Knight, and Shivashankar B. Nair, <em>Artificial Intelligence</em>, 3rd Edition (2009), McGraw Hill (Chapters 2 &amp; 3).</p>
-          <p class="verif-text"><strong>Verification Sources:</strong> Ramaiah Autonomous Examination Syllabus (Course Code ISE552: Artificial Intelligence), faculty lecture slides in <code>notes/ai/unit2/</code>, and authentic examination papers transcribed directly from <code>notes/ai/practice/ai-cie-1-and-2.pdf</code> (Ramaiah Continuous Internal Evaluation - I, October 29, 2025). All A* search optimal costs ($S \to A \to B \to C \to D \to G = 8$), consistency checks, heuristic dominance relationships, and simulated annealing Boltzmann acceptance probabilities ($T=1000\text{K} \implies 99.50\%, T=1\text{K} \implies 0.67\%$) verified via automated unit test suite (<code>audit/verify/ai/verify_ai_u2.py</code>).</p>
-          <p class="verif-note"><em>Honest Disclosure:</em> The prescribed Russell-Norvig 4th edition was consulted through syllabus topic mapping and authentic exam questions; all $A^*$ tree/graph optimality proofs, monotonicity definitions, and asymptotic complexity bounds ($O(b^d), O(bd)$) strictly adhere to standard academic formulations.</p>
+          <span class="source-label">Course Hub:</span>
+          <a href="../../../index.html#subject/ai" class="source-link">24ISE552 Syllabus &amp; Overview</a>
         </div>
       </header>
 
-      <!-- Exact Article Content Sections (preserved byte-for-byte) -->
-            <!-- SECTION 0: PROBLEM-SOLVING AGENTS & FORMULATION (FROM UNIT-2.PDF SLIDES 1–38) -->
-      <section id="sec-0" class="note-section">
-        <div class="section-source-tag" data-sec="sec-0" style="font-size:0.75rem; color:var(--text-muted); font-style:italic; margin-bottom:0.75rem; border-left:2px solid var(--accent); padding-left:0.5rem;">Source: Russell &amp; Norvig 4e, Ch. 3.1–3.3; Unit-2.pdf (Slides 1–38)</div>
-        <div class="section-badge">&sect; 0</div>
-        <h2 class="section-title">Problem-Solving Agents &amp; Formal Problem Formulation</h2>
-
-        <p class="section-lead">When the best immediate action is not self-evident, an intelligent agent must plan ahead by evaluating future sequences of actions that lead to a desired goal. Such an entity is termed a <strong>Problem-Solving Agent</strong>, and the computational exploration it undertakes is called <strong>search</strong>.</p>
-
-        <div class="callout callout-def">
-          <span class="callout-label">ATOMIC VS FACTORED / STRUCTURED REPRESENTATIONS</span>
-          <p>Problem-solving search algorithms treat states as <strong>atomic representations</strong> &mdash; states of the world are considered undivided wholes with no internal structure visible to the algorithm (black boxes). In contrast, agents that decompose states into variables, attributes, or logical predicates are called <strong>planning agents</strong> (factored or structured representations).</p>
-        </div>
-
-        <h3>The Four-Phase Problem-Solving Process</h3>
-        <p>A goal-based problem-solving agent follows a systematic four-phase lifecycle (Unit-2.pdf slides 5–19):</p>
-        <div class="table-container">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>Phase</th>
-                <th>Core Function</th>
-                <th>Real-World Example (Student Travelling to Exam)</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>1. Goal Formation</strong></td>
-                <td>Establishes criteria and constraints for success; organizes objectives and prunes infinite possibilities.</td>
-                <td>Goal: "Reach Ramaiah Exam Hall before 09:00 AM".</td>
-              </tr>
-              <tr>
-                <td><strong>2. Problem Formulation</strong></td>
-                <td>Decides what actions and states to consider given the goal. Defines formal states, initial state, actions, and costs.</td>
-                <td>Identify candidate transit options: Metro, Bus, Auto, or Cab, considering costs and traffic delays.</td>
-              </tr>
-              <tr>
-                <td><strong>3. Search</strong></td>
-                <td>Simulates sequences of actions in an internal model before acting in reality; finds a sequence from start to goal.</td>
-                <td>Evaluates path options (Metro route vs Bus route) to determine fastest or cheapest path.</td>
-              </tr>
-              <tr>
-                <td><strong>4. Execution</strong></td>
-                <td>Performs the actions in the physical world one-by-one as prescribed by the search solution.</td>
-                <td>Board Metro at 08:15 AM &rarr; Arrive at Sandal Soap Factory station &rarr; Walk to Exam Hall.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <h3>Open-Loop vs. Closed-Loop Systems</h3>
-        <div class="table-container">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>System Type</th>
-                <th>Operational Mechanism</th>
-                <th>Environmental Prerequisite</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Open-Loop System</strong></td>
-                <td>The agent computes an entire solution path beforehand and executes all actions blindly <em>without consulting its sensors</em> during execution.</td>
-                <td>Permissible only in <strong>deterministic, static, fully observable</strong> environments where execution failure is impossible.</td>
-              </tr>
-              <tr>
-                <td><strong>Closed-Loop System</strong></td>
-                <td>The agent continuously reads sensor percepts after each action to detect contingencies, dynamically revising its plan.</td>
-                <td>Mandatory in <strong>stochastic, dynamic, partially observable</strong> environments (e.g. real-world robot navigation, city driving).</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <h3>Formal 5-Component Problem Formulation</h3>
-        <p>A search problem is formally defined by five components (Russell &amp; Norvig Ch. 3.1; Unit-2.pdf slides 21–28):</p>
-        <ol>
-          <li><strong>Initial State ($s_0$):</strong> The state in which the agent begins (e.g. $\text{In}(\text{Home})$ or $\text{In}(\text{Arad})$).</li>
-          <li><strong>Actions ($Actions(s)$):</strong> The set of valid actions applicable in state $s$. Given state $s$, $Actions(s)$ returns valid moves.</li>
-          <li><strong>Transition Model ($Result(s, a)$):</strong> Returns the outcome state resulting from taking action $a$ in state $s$. Together, initial state, actions, and transition model define the <strong>State Space</strong>.</li>
-          <li><strong>Goal Test ($Is\text{-}Goal(s)$):</strong> Determines whether state $s$ is a goal state. Can be explicit (matching a specific state) or implicit (matching an abstract condition, e.g., "Checkmate").</li>
-          <li><strong>Path Cost Function ($c(s, a, s')$):</strong> Assigns a numeric cost to performing action $a$ to transition from state $s$ to $s'$. The total path cost is the sum of step costs along the path:
-          $$\text{Path Cost} = \sum_{i=1}^k c(s_{i-1}, a_i, s_i)$$
-          </li>
-        </ol>
-
-        <div class="callout callout-tip">
-          <span class="callout-label">THE PRINCIPLE OF ABSTRACTION</span>
-          <p>Real-world problem spaces are infinitely detailed (weather, shoe color, road potholes). <strong>Abstraction</strong> is the deliberate process of removing irrelevant details from a real-world problem to construct a mathematically tractable state space. An abstraction is <em>valid</em> if any abstract solution can be elaborated into a practical real-world execution.</p>
-        </div>
-
-        <h3>Standardized (Toy) Problems vs. Real-World Problems</h3>
-        <div class="table-container">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>Category</th>
-                <th>Characteristics &amp; Purpose</th>
-                <th>Standard Academic Examples</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Toy / Standardized Problems</strong></td>
-                <td>Concise, exact mathematical formulations with discrete state spaces; designed to benchmark and compare algorithms.</td>
-                <td>
-                  &bull; <strong>Grid World (Vacuum World):</strong> 2 locations, cleaning dirt.<br>
-                  &bull; <strong>8-Puzzle:</strong> $3 \times 3$ grid tile sliding ($181,440$ reachable states).<br>
-                  &bull; <strong>8-Queens:</strong> Placing 8 non-attacking queens on a chessboard.
-                </td>
-              </tr>
-              <tr>
-                <td><strong>Real-World Problems</strong></td>
-                <td>Complex, large-scale, continuous or high-dimensional problems where human practitioners need automated solutions.</td>
-                <td>
-                  &bull; <strong>Travelling Salesperson Problem (TSP):</strong> NP-hard route optimization.<br>
-                  &bull; <strong>VLSI Layout Routing:</strong> Positioning millions of circuit gates and wires.<br>
-                  &bull; <strong>Robot Navigation:</strong> Moving arm actuators and navigating obstacle terrain.<br>
-                  &bull; <strong>Automatic Assembly Sequencing:</strong> Complex robotic manufacturing.
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <section id="sec-1" class="note-section">
-        <div class="section-source-tag" data-sec="sec-1" style="font-size:0.75rem; color:var(--text-muted); font-style:italic; margin-bottom:0.75rem; border-left:2px solid var(--accent); padding-left:0.5rem;">Source: Russell & Norvig 4e, Ch. 3.1–3.2, pp. 63–71; AI-AGENTS-Uninformed_Search.pdf slides 1–18</div>
-        <div class="section-badge">&sect; 1</div>
-        <h2 class="section-title">Uninformed (Blind) Search Strategies</h2>
-
-        <p class="section-lead"><strong>Uninformed search</strong> (also termed <em>blind search</em>) refers to strategies that have no additional information about states beyond that provided in the problem definition. They can generate successors and distinguish a goal state from a non-goal state, but cannot estimate how close a non-goal state is to the destination.</p>
-
-        <h3>1. Breadth-First Search (BFS)</h3>
-        <p>BFS expands the shallowest unexpanded node first using a <strong>First-In First-Out (FIFO) queue</strong> frontier. All nodes at depth $d$ are expanded before any nodes at depth $d + 1$.</p>
-        <ul>
-          <li><strong>Completeness:</strong> Yes (if branching factor $b$ is finite).</li>
-          <li><strong>Time Complexity:</strong> $O(b^d)$, where $b$ is the branching factor and $d$ is the depth of the shallowest goal.</li>
-          <li><strong>Space Complexity:</strong> $O(b^d)$ &mdash; every generated node must remain in memory. <strong>Memory is the fatal bottleneck of BFS!</strong></li>
-          <li><strong>Optimality:</strong> Yes, if all step costs are equal; otherwise not necessarily optimal.</li>
-        </ul>
-
-        <h3>2. Uniform-Cost Search (UCS / Dijkstra on Trees)</h3>
-        <p>UCS expands the node $n$ with the lowest path cost $g(n)$ from the start node using a <strong>Priority Queue</strong> ordered by $g(n)$.</p>
-        <ul>
-          <li><strong>Goal Test Timing:</strong> The goal test is applied when a node is <em>selected for expansion</em> (popped from the priority queue), <strong>NOT</strong> when it is first generated!</li>
-          <li><strong>Completeness:</strong> Yes, provided every step cost is strictly positive ($c(s, a, s') \ge \epsilon > 0$).</li>
-          <li><strong>Time & Space Complexity:</strong> $O(b^{1 + \lfloor C^* / \epsilon \rfloor})$, where $C^*$ is the cost of the optimal solution and $\epsilon$ is the minimal step cost.</li>
-          <li><strong>Optimality:</strong> Yes! UCS is guaranteed to find the cheapest path for arbitrary non-negative step costs.</li>
-        </ul>
-
-        <h3>3. Depth-First Search (DFS)</h3>
-        <p>DFS expands the deepest unexpanded node first using a <strong>Last-In First-Out (LIFO) stack</strong> frontier.</p>
-        <ul>
-          <li><strong>Completeness:</strong> No in infinite-depth spaces or spaces with loops (unless cycle-checking graph search is used); Yes in finite state spaces.</li>
-          <li><strong>Time Complexity:</strong> $O(b^m)$, where $m$ is the maximum depth of the state space ($m \gg d$).</li>
-          <li><strong>Space Complexity:</strong> $O(bm)$ &mdash; only needs to store a single path from the root to a leaf plus unexpanded sibling nodes. <strong>Linear memory advantage!</strong></li>
-          <li><strong>Optimality:</strong> No &mdash; it can return a deeply nested suboptimal goal before exploring a shallow optimal one.</li>
-        </ul>
-
-        <h3>4. Iterative Deepening Search (IDS / IDDFS)</h3>
-        <p>IDDFS solves the dilemma between BFS (optimal, but exponential memory) and DFS (linear memory, but non-optimal and incomplete). It repeatedly runs <strong>Depth-Limited Search (DLS)</strong> with increasing depth limits ($l = 0, 1, 2, 3, \dots, d$).</p>
-        <div class="callout callout-def">
-          <span class="callout-label">WHY IDDFS IS THE PREFERRED UNINFORMED SEARCH METHOD</span>
-          <p>Although it appears wasteful to re-generate nodes from earlier depths, the bottom layer dominates the expansion cost in exponential trees. The number of generated nodes in IDDFS is:</p>
-          $$N(\text{IDDFS}) = (d)b^1 + (d-1)b^2 + \dots + (1)b^d = O(b^d)$$
-          <p>For $b = 10, d = 5$, BFS generates 111,111 nodes while IDDFS generates 123,450 nodes (only ~11% overhead!). IDDFS combines the <strong>completeness and optimality of BFS</strong> with the <strong>modest $O(bd)$ linear memory storage of DFS</strong>.</p>
-        </div>
-
-        <div class="quick-recall-box">
-          <span class="quick-recall-label">QUICK RECALL</span>
-          <ul>
-            <li>BFS: FIFO queue, $O(b^d)$ time & space, optimal for unit costs. Space is the killer.</li>
-            <li>UCS: Priority queue ordered by $g(n)$, goal test on POP, optimal for non-negative costs.</li>
-            <li>DFS: LIFO stack, $O(bm)$ linear space, not optimal, incomplete on infinite trees.</li>
-            <li>IDDFS: Runs DLS with limit $0, 1, 2, \dots, d$. Combines BFS optimality with DFS $O(bd)$ linear space!</li>
-          </ul>
-        </div>
-      </section>
-
-      <section id="sec-2" class="note-section">
-        <div class="section-source-tag" data-sec="sec-2" style="font-size:0.75rem; color:var(--text-muted); font-style:italic; margin-bottom:0.75rem; border-left:2px solid var(--accent); padding-left:0.5rem;">Source: Russell & Norvig 4e, Ch. 3.3, pp. 71–81; slides 19–32</div>
-        <div class="section-badge">&sect; 2</div>
-        <h2 class="section-title">Comparative Evaluation Matrix of Search Strategies</h2>
-
-        <p class="section-lead">The standard evaluation metrics in AI are: <strong>Completeness</strong> (does it guarantee finding a solution?), <strong>Time Complexity</strong> (number of nodes generated), <strong>Space Complexity</strong> (maximum nodes stored in memory), and <strong>Optimality</strong> (does it find the lowest-cost solution?).</p>
-
-        <div class="table-container">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>Criterion</th>
-                <th>Breadth-First (BFS)</th>
-                <th>Uniform-Cost (UCS)</th>
-                <th>Depth-First (DFS)</th>
-                <th>Depth-Limited (DLS)</th>
-                <th>Iterative Deepening (IDDFS)</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Frontier Data Structure</strong></td>
-                <td>FIFO Queue</td>
-                <td>Priority Queue on $g(n)$</td>
-                <td>LIFO Stack</td>
-                <td>LIFO Stack with limit $l$</td>
-                <td>LIFO Stack iterated $l=0\dots d$</td>
-              </tr>
-              <tr>
-                <td><strong>Complete?</strong></td>
-                <td>Yes (if $b$ finite)</td>
-                <td>Yes (if step cost $\ge \epsilon > 0$)</td>
-                <td>No (infinite spaces / cycles)</td>
-                <td>No (if $l < d$)</td>
-                <td><strong>Yes</strong> (if $b$ finite)</td>
-              </tr>
-              <tr>
-                <td><strong>Time Complexity</strong></td>
-                <td>$O(b^d)$</td>
-                <td>$O(b^{1 + \lfloor C^* / \epsilon \rfloor})$</td>
-                <td>$O(b^m)$</td>
-                <td>$O(b^l)$</td>
-                <td><strong>$O(b^d)$</strong></td>
-              </tr>
-              <tr>
-                <td><strong>Space Complexity</strong></td>
-                <td>$O(b^d)$ [Exponential!]</td>
-                <td>$O(b^{1 + \lfloor C^* / \epsilon \rfloor})$</td>
-                <td>$O(bm)$ [Linear!]</td>
-                <td>$O(bl)$ [Linear!]</td>
-                <td><strong>$O(bd)$ [Linear!]</strong></td>
-              </tr>
-              <tr>
-                <td><strong>Optimal?</strong></td>
-                <td>Yes (if unit costs)</td>
-                <td><strong>Yes</strong></td>
-                <td>No</td>
-                <td>No</td>
-                <td><strong>Yes</strong> (if unit costs)</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <p><em>Notation:</em> $b$ = branching factor; $d$ = depth of shallowest optimal goal; $m$ = maximum depth of search tree; $l$ = depth limit cutoff; $C^*$ = optimal solution cost; $\epsilon$ = minimum step cost.</p>
-
-        <div class="quick-recall-box">
-          <span class="quick-recall-label">QUICK RECALL</span>
-          <ul>
-            <li>BFS space is $O(b^d)$ (exponential). DFS space is $O(bm)$ (linear).</li>
-            <li>IDDFS space is $O(bd)$ (linear) and time is $O(b^d)$.</li>
-            <li>UCS is optimal for general non-negative step costs.</li>
-          </ul>
-        </div>
-      </section>
-
-      <section id="sec-3" class="note-section">
-        <div class="section-source-tag" data-sec="sec-3" style="font-size:0.75rem; color:var(--text-muted); font-style:italic; margin-bottom:0.75rem; border-left:2px solid var(--accent); padding-left:0.5rem;">Source: Russell & Norvig 4e, Ch. 3.4, pp. 81–96; slides 33–60</div>
-        <div class="section-badge">&sect; 3</div>
-        <h2 class="section-title">Informed Search & Heuristic Functions</h2>
-
-        <p class="section-lead"><strong>Informed search</strong> strategies utilize problem-specific knowledge beyond the problem definition via a <strong>heuristic function</strong> $h(n)$, enabling the search to prune barren paths and focus exploration directly toward the goal.</p>
-
-        <div class="callout callout-info" style="margin-bottom: 1.25rem;">
-          <span class="callout-label">REAL-WORLD INTUITION: GOOGLE MAPS NAVIGATION (UNIT-2.PDF SLIDES 75–76)</span>
-          <p>In GPS road navigation, blind search algorithms like BFS or DFS would explore every road and back-alley radially without knowing direction. In contrast, <strong>Heuristic Search</strong> uses straight-line Euclidean distance ("as the crow flies") to destination as $h(n)$. The navigation algorithm biases exploration towards roads that physically reduce the remaining distance to the destination, cutting down searched intersections by orders of magnitude.</p>
-        </div>
-
-        <div class="callout callout-def">
-          <span class="callout-label">HEURISTIC FUNCTION DEFINITION</span>
-          <p>A <strong>heuristic function</strong> $h(n)$ estimates the cost of the cheapest path from the state at node $n$ to a goal state:</p>
-          $$h(n) = \text{Estimated cost of shortest path from } n \text{ to Goal}$$
-          <p><strong>Property:</strong> If $n$ is a goal node itself, then $h(n) = 0$.</p>
-        </div>
-
-        <h3>Greedy Best-First Search vs $A^*$ Search</h3>
-        <div class="table-container">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>Search Algorithm</th>
-                <th>Evaluation Function $f(n)$</th>
-                <th>Behavioral Logic</th>
-                <th>Completeness & Optimality</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Greedy Best-First Search</strong></td>
-                <td>$$f(n) = h(n)$$</td>
-                <td>Expands the node that appears closest to the goal. Short-sighted: completely ignores past path cost $g(n)$.</td>
-                <td>Incomplete (can get trapped in loops); <strong>Non-optimal</strong>. Worst-case time/space $O(b^m)$.</td>
-              </tr>
-              <tr>
-                <td><strong>$A^*$ Search</strong></td>
-                <td>$$f(n) = g(n) + h(n)$$</td>
-                <td>Combines past cost $g(n)$ (cost to reach $n$) with estimated future cost $h(n)$. $f(n)$ is estimated cost of cheapest solution passing through $n$.</td>
-                <td><strong>Complete and Optimal</strong> under appropriate heuristic conditions (Admissibility / Consistency).</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="quick-recall-box">
-          <span class="quick-recall-label">QUICK RECALL</span>
-          <ul>
-            <li>$h(n)$: estimated cost from $n$ to goal ($h(\text{goal}) = 0$).</li>
-            <li>Greedy Best-First: $f(n) = h(n)$ (fast but non-optimal and incomplete).</li>
-            <li>$A^*$ Search: $f(n) = g(n) + h(n)$ (optimal and complete).</li>
-          </ul>
-        </div>
-      </section>
-
-      <section id="sec-4" class="note-section">
-        <div class="section-source-tag" data-sec="sec-4" style="font-size:0.75rem; color:var(--text-muted); font-style:italic; margin-bottom:0.75rem; border-left:2px solid var(--accent); padding-left:0.5rem;">Source: Russell & Norvig 4e, Ch. 3.5, pp. 96–107; AI-Informed_Search.pdf slides 1–35</div>
-        <div class="section-badge">&sect; 4</div>
-        <h2 class="section-title">$A^*$ Search: Conditions for Optimality (Admissibility & Consistency)</h2>
-
-        <p class="section-lead">$A^*$ is the most widely celebrated search algorithm in computer science. However, its guarantee of optimality relies strictly on mathematical conditions governing the heuristic function.</p>
-
-        <div class="callout callout-formula">
-          <span class="callout-label">1. ADMISSIBILITY (REQUIRED FOR TREE SEARCH)</span>
-          <p>An admissible heuristic is one that <strong>never overestimates</strong> the true cost to reach the goal. That is, $h(n)$ is optimistic:</p>
-          $$\mathbf{h(n) \le h^*(n) \quad \forall n}$$
-          <p>where $h^*(n)$ is the true, optimal cost to reach the nearest goal from $n$.</p>
-          <p><em>Theorem:</em> If $h(n)$ is admissible, $A^*$ using Tree-Search is <strong>guaranteed to return an optimal solution</strong>.</p>
-        </div>
-
-        <div class="callout callout-formula">
-          <span class="callout-label">2. CONSISTENCY / MONOTONICITY (REQUIRED FOR GRAPH SEARCH)</span>
-          <p>A heuristic $h(n)$ is <strong>consistent</strong> (or monotonic) if, for every node $n$ and every successor $n'$ generated by action $a$:</p>
-          $$\mathbf{h(n) \le c(n, a, n') + h(n')}$$
-          <p><em>Geometric Intuition:</em> This is a form of the <strong>Triangle Inequality</strong>. The estimated cost from $n$ to the goal cannot exceed the step cost to step $n'$ plus the estimated cost from $n'$ to the goal.</p>
-          <p><em>Theorem:</em> If $h(n)$ is consistent, $A^*$ using Graph-Search is <strong>guaranteed to be optimal</strong>. Furthermore, the first time $A^*$ expands any node $n$, the path to $n$ is guaranteed to be optimal; hence nodes placed on the Closed list <em>never need to be reopened!</em></p>
-        </div>
-
-        <div class="callout callout-tip">
-          <span class="callout-label">RELATIONSHIP BETWEEN ADMISSIBILITY & CONSISTENCY</span>
-          <p><strong>Every consistent (monotonic) heuristic is admissible; an inconsistent heuristic violates the triangle inequality</strong> ($Consistency \implies Admissibility$). While an admissible heuristic can occasionally be inconsistent in rare contrived graphs, virtually all natural heuristics derived from relaxed problems are automatically consistent.</p>
-        </div>
-
-        <!-- SOLVED WORKED NUMERICAL: A* SEARCH TRACE -->
-        <div class="problem-card">
-          <div class="problem-header">
-            <span class="problem-tag">WORKED TRACE &bull; FULLY VERIFIED PYTHON SCRIPT</span>
-            <span class="problem-points">[10 MARKS &bull; EXAM CORE]</span>
-          </div>
-          <h4 class="problem-title">Step-by-Step $A^*$ Graph Search Trace</h4>
-          <p>Trace $A^*$ Graph Search from Start $\mathbf{S}$ to Goal $\mathbf{G}$. The nodes have consistent heuristics $h$ and directed edge costs $c$:</p>
-          <ul>
-            <li>Heuristics: $h(S)=7, h(A)=6, h(B)=4, h(C)=2, h(D)=1, h(G)=0$</li>
-            <li>Edge costs: $(S,A)=1, (S,B)=4, (A,B)=2, (A,C)=5, (B,C)=2, (C,D)=2, (C,G)=4, (D,G)=1$</li>
-          </ul>
-
-          <p><strong>Step-by-Step Expansion Trace Table:</strong></p>
-          <div class="table-container">
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th>Iteration</th>
-                  <th>Popped Node $u$</th>
-                  <th>$g(u)$</th>
-                  <th>$h(u)$</th>
-                  <th>$f(u)$</th>
-                  <th>Priority Queue (Open List) after Successor Expansion</th>
-                  <th>Closed Set</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>Init</strong></td>
-                  <td>&mdash;</td>
-                  <td>&mdash;</td>
-                  <td>&mdash;</td>
-                  <td>&mdash;</td>
-                  <td>$[S(0+7=\mathbf{7})]$</td>
-                  <td>$\emptyset$</td>
-                </tr>
-                <tr>
-                  <td><strong>1</strong></td>
-                  <td><strong>S</strong></td>
-                  <td>0</td>
-                  <td>7</td>
-                  <td>7</td>
-                  <td>Expand S &rarr; $A(1+6=\mathbf{7})$, $B(4+4=\mathbf{8})$.<br>Queue: $[A(\mathbf{7}), B(\mathbf{8})]$</td>
-                  <td>$\{S\}$</td>
-                </tr>
-                <tr>
-                  <td><strong>2</strong></td>
-                  <td><strong>A</strong></td>
-                  <td>1</td>
-                  <td>6</td>
-                  <td>7</td>
-                  <td>Expand A &rarr; $B(3+4=\mathbf{7})$, $C(6+2=\mathbf{8})$.<br>Queue: $[B(\mathbf{7}), B(\mathbf{8}), C(\mathbf{8})]$</td>
-                  <td>$\{S, A\}$</td>
-                </tr>
-                <tr>
-                  <td><strong>3</strong></td>
-                  <td><strong>B</strong> (path $S \to A \to B$)</td>
-                  <td>3</td>
-                  <td>4</td>
-                  <td>7</td>
-                  <td>Expand B &rarr; $C(5+2=\mathbf{7})$.<br>Queue: $[C(\mathbf{7}), B(\mathbf{8}), C(\mathbf{8})]$</td>
-                  <td>$\{S, A, B\}$</td>
-                </tr>
-                <tr>
-                  <td><strong>4</strong></td>
-                  <td><strong>C</strong> (path $S \to A \to B \to C$)</td>
-                  <td>5</td>
-                  <td>2</td>
-                  <td>7</td>
-                  <td>Expand C &rarr; $D(7+1=\mathbf{8})$, $G(9+0=\mathbf{9})$.<br>Queue: $[B(\mathbf{8}), C(\mathbf{8}), D(\mathbf{8}), G(\mathbf{9})]$</td>
-                  <td>$\{S, A, B, C\}$</td>
-                </tr>
-                <tr>
-                  <td><strong>5</strong></td>
-                  <td><strong>B</strong> (path $S \to B$)</td>
-                  <td>4</td>
-                  <td>4</td>
-                  <td>8</td>
-                  <td>B is already in Closed set! Discarded.</td>
-                  <td>$\{S, A, B, C\}$</td>
-                </tr>
-                <tr>
-                  <td><strong>6</strong></td>
-                  <td><strong>C</strong> (path $S \to A \to C$)</td>
-                  <td>6</td>
-                  <td>2</td>
-                  <td>8</td>
-                  <td>C is already in Closed set! Discarded.</td>
-                  <td>$\{S, A, B, C\}$</td>
-                </tr>
-                <tr>
-                  <td><strong>7</strong></td>
-                  <td><strong>D</strong> (path $S \to A \to B \to C \to D$)</td>
-                  <td>7</td>
-                  <td>1</td>
-                  <td>8</td>
-                  <td>Expand D &rarr; $G(8+0=\mathbf{8})$.<br>Queue: $[G(\mathbf{8}), G(\mathbf{9})]$</td>
-                  <td>$\{S, A, B, C, D\}$</td>
-                </tr>
-                <tr>
-                  <td><strong>8</strong></td>
-                  <td><strong>G</strong> (Goal Popped!)</td>
-                  <td>8</td>
-                  <td>0</td>
-                  <td>8</td>
-                  <td><strong>Goal reached on pop! Search halts.</strong></td>
-                  <td>$\{S, A, B, C, D, G\}$</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <div class="result-box">
-            <p><strong>Optimal Solution Found by $A^*$:</strong></p>
-            $$\mathbf{S \to A \to B \to C \to D \to G} \quad \text{with Optimal Cost } \mathbf{C^* = 8}$$
-            <p>Notice that the alternative path $S \to A \to B \to C \to G$ has cost $5 + 4 = 9$. $A^*$ correctly discovered the superior detour through $D$ with cost 8!</p>
-          </div>
-        </div>
-
-        <div class="quick-recall-box">
-          <span class="quick-recall-label">QUICK RECALL</span>
-          <ul>
-            <li>Admissibility ($h(n) \le h^*(n)$): never overestimates. Guarantees optimality in tree search.</li>
-            <li>Consistency ($h(n) \le c(n, a, n') + h(n')$): triangle inequality. Guarantees optimality in graph search without reopening closed nodes.</li>
-            <li>Goal test in $A^*$ must be applied when a node is <strong>popped</strong>, not generated.</li>
-          </ul>
-        </div>
       
-        <!-- INTERACTIVE SEARCH ALGORITHM & SIMULATED ANNEALING SIMULATOR -->
-        <div class="interactive-card" id="search-annealing-simulator-widget">
-          <div class="interactive-header">
-            <div class="interactive-title">
-              <span>⚡</span> Interactive Search Strategy &amp; Simulated Annealing Simulator
-            </div>
-            <span class="interactive-badge">LIVE JS ENGINE</span>
-          </div>
+      <section class="note-section" id="study-guide">
+<div class="kicker">24ISE552 · Syllabus-aligned edition</div>
+<h2 class="section-title">How to use this guide</h2>
+<p>Unit II follows the exact <strong>24ISE552 Unit II syllabus</strong>: <strong>Problem-Solving Agents</strong> (5-tuple formulation &amp; state space) &rarr; <strong>Uninformed Search</strong> (BFS, DFS, UCS, Depth-Limited, Iterative Deepening, Bidirectional) &rarr; <strong>Informed Search</strong> (Heuristic functions, Greedy Best-First, A* Search, Admissibility &amp; Consistency) &rarr; <strong>Local Search</strong> (Hill Climbing pitfalls, Simulated Annealing) &rarr; <strong>Adversarial Search</strong> (Game formulation, Minimax, Alpha-Beta Pruning, evaluation functions).</p>
+<div class="callout good"><strong>High-yield numerical guarantee:</strong> Virtually every SEE paper asks a step-by-step <strong>8-puzzle A* search</strong>, <strong>BFS/DFS/UCS graph traversal</strong>, and an <strong>Alpha-Beta Pruning game tree</strong>. Every section below walks through exact exam numericals step by step!</div>
+<span class="tag">BFS / DFS / UCS / IDS</span><span class="tag">A* Search &amp; Heuristics</span><span class="tag">Hill Climbing &amp; SA</span><span class="tag">Minimax &amp; Alpha-Beta</span><span class="tag">2023–2026 PYQs</span>
+</section>
+      <section class="note-section" id="overview">
+<div class="kicker">CO2 · Classical, heuristic, local &amp; adversarial search</div>
+<h2 class="section-title">1. Unit II overview</h2>
+<div class="table-wrap"><table>
+<tr><th>Syllabus Module</th><th>Algorithms &amp; Concepts</th><th>Core Formulas &amp; Proofs</th></tr>
+<tr><td><strong>Problem Formulation</strong></td><td>Initial state, Actions, Transition model \(RESULT(s,a)\), Goal test, Path cost \(c(s,a,s')\)</td><td>Vacuum World (8 states) &amp; 8-Puzzle state spaces</td></tr>
+<tr><td><strong>Uninformed Search</strong></td><td>BFS (FIFO queue), DFS (LIFO stack), UCS (priority \(g(n)\)), DLS (\(l\)), IDS, Bidirectional Search</td><td>Complexity \(O(b^d)\), \(O(b^m)\), \(O(b^{1+\lfloor C^*/\varepsilon\rfloor})\), completeness &amp; optimality</td></tr>
+<tr><td><strong>Informed Search</strong></td><td>Greedy Best-First \(f(n)=h(n)\), A* Search \(f(n)=g(n)+h(n)\), \(h_1\) misplaced &amp; \(h_2\) Manhattan</td><td>Admissibility \(h(n) \le h^*(n)\), Consistency \(h(n) \le c(n,a,n') + h(n')\)</td></tr>
+<tr><td><strong>Local &amp; Adversarial</strong></td><td>Hill Climbing (Maxima/Ridges/Plateaux), Simulated Annealing (\(e^{-\Delta E/T}\)), Minimax &amp; Alpha-Beta pruning</td><td>Cutoffs \(\alpha \ge \beta\) reducing game tree search from \(O(b^m)\) to \(O(b^{m/2})\)</td></tr>
+</table></div>
+</section>
+      <section class="note-section" id="problem-formulation">
+<div class="kicker">5-tuple state space &amp; blind search complexity comparison</div>
+<h2 class="section-title">2. Problem-solving formulation &amp; uninformed search</h2>
+<p>A <strong>Problem-Solving Agent</strong> executes four steps — <em>Goal formulation &rarr; Problem formulation &rarr; Search &rarr; Execution</em> — defined formally by a <strong>5-tuple</strong>: (1) Initial state \(s_0\), (2) Actions \(\text{ACTIONS}(s)\), (3) Transition model \(\text{RESULT}(s,a)\), (4) Goal test, and (5) Additive Path cost \(c(s,a,s')\). <strong>Uninformed (Blind) Search</strong> uses only the problem definition without domain-specific distance hints.</p>
+
+<figure class="visual-figure" role="group" aria-label="State space tree and queue ordering across BFS, DFS, and UCS"><div class="visual-frame"><svg viewBox="0 0 840 205" role="img" aria-label="Sample tree rooted at A leading to goal G comparing FIFO BFS, LIFO DFS, and Priority UCS traversal">
+<g class="vedge">
+<line x1="200" y1="45" x2="115" y2="105"/><line x1="200" y1="45" x2="285" y2="105"/>
+<line x1="115" y1="105" x2="65" y2="165"/><line x1="115" y1="105" x2="165" y2="165"/>
+<line x1="285" y1="105" x2="285" y2="165"/>
+</g>
+<text x="148" y="68" class="vlabel" font-size="11">2</text><text x="252" y="68" class="vlabel" font-size="11">1</text>
+<text x="80" y="132" class="vlabel" font-size="11">3</text><text x="148" y="132" class="vlabel" font-size="11">1</text>
+<text x="298" y="138" class="vlabel" font-size="11">2 (Goal)</text>
+<g fill="#702d3c" stroke="#4b2028" stroke-width="1.5">
+<circle cx="200" cy="45" r="20"/><circle cx="115" cy="105" r="19"/><circle cx="285" cy="105" r="19"/>
+<circle cx="65" cy="165" r="18"/><circle cx="165" cy="165" r="18"/>
+<circle cx="285" cy="165" r="20" fill="#55715e" stroke="#364b3d"/>
+</g>
+<g class="vtext" font-size="12.5" font-weight="bold">
+<text x="200" y="50">A</text><text x="115" y="110">B</text><text x="285" y="110">C</text>
+<text x="65" y="170">D</text><text x="165" y="170">E</text><text x="285" y="170">G</text>
+</g>
+
+<rect x="375" y="25" width="440" height="162" rx="12" fill="#eadbd1" stroke="#b88d78" stroke-width="1.4"/>
+<text x="595" y="50" class="vdark" font-size="13" font-weight="bold">Frontier Order Comparison to Reach Goal G</text>
+<text x="595" y="78" class="vdark" font-size="11.8">BFS (FIFO, level-by-level): A -&gt; B -&gt; C -&gt; D -&gt; E -&gt; G (shallowest)</text>
+<text x="595" y="102" class="vdark" font-size="11.8">DFS (LIFO, deepest left): A -&gt; B -&gt; D -&gt; E -&gt; C -&gt; G (risks loops)</text>
+<text x="595" y="126" class="vdark" font-size="11.8">UCS (Min g(n)): A(0) -&gt; C(1) -&gt; B(2) -&gt; G(1+2=3) (lowest path cost!)</text>
+<text x="595" y="152" class="vdark" font-size="11.5">IDS: Repeats DLS for l = 0,1,2... =&gt; O(bd) space + Optimal &amp; Complete!</text>
+<text x="595" y="173" class="vdark" font-size="11.2">Bidirectional: O(b^(d/2)) from Start &amp; Goal until frontiers intersect.</text>
+</svg></div><figcaption>Traversal comparison across BFS, DFS, UCS (with edge weights), Iterative Deepening Search (IDS), and Bidirectional Search.</figcaption></figure>
+
+<div class="table-wrap"><table>
+<tr><th>Criterion (\(b\): branching, \(d\): goal depth, \(m\): max depth)</th><th>BFS</th><th>UCS</th><th>DFS</th><th>DLS (limit \(l\))</th><th>IDS</th><th>Bidirectional</th></tr>
+<tr><td><strong>Complete?</strong></td><td>Yes (finite \(b\))</td><td>Yes (\(\text{step} \ge \varepsilon &gt; 0\))</td><td>No (infinite cycles)</td><td>No (if \(l &lt; d\))</td><td><strong>Yes</strong></td><td>Yes</td></tr>
+<tr><td><strong>Optimal?</strong></td><td>Yes (unit step costs)</td><td><strong>Yes</strong> (any \(\ge 0\) costs)</td><td>No</td><td>No</td><td>Yes (unit costs)</td><td>Yes (BFS both sides)</td></tr>
+<tr><td><strong>Time Complexity</strong></td><td>\(O(b^d)\)</td><td>\(O(b^{1+\lfloor C^*/\varepsilon\rfloor})\)</td><td>\(O(b^m)\)</td><td>\(O(b^l)\)</td><td>\(O(b^d)\)</td><td><strong>\(O(b^{d/2})\)</strong></td></tr>
+<tr><td><strong>Space Complexity</strong></td><td>\(O(b^d)\) (bottle-neck!)</td><td>\(O(b^{1+\lfloor C^*/\varepsilon\rfloor})\)</td><td><strong>\(O(bm)\)</strong></td><td>\(O(bl)\)</td><td><strong>\(O(bd)\)</strong></td><td>\(O(b^{d/2})\)</td></tr>
+</table></div>
+
+<div class="deepwalk" id="dw-vacuum-ucs">
+<h3 class="subsection-title">Step-by-step worked examples: Vacuum World 5-Tuple &amp; UCS Graph Trace (Jan 2026 Q3b/3c/4a)</h3>
+<div class="step"><strong>1. Vacuum Cleaner Problem Formulation (Jan 2026 Q3b, 8m):</strong>
+<strong>States:</strong> \(2 \times 2^2 = 8\) discrete states <code>(RobotLoc in {L,R}, L_dirty?, R_dirty?)</code>. <strong>Initial state:</strong> Any of the 8 states, e.g. <code>(L, Dirty, Dirty)</code>. <strong>Actions:</strong> <code>Left</code>, <code>Right</code>, <code>Suck</code>. <strong>Transition Model:</strong> <code>Suck</code> clears current square's dirt; <code>Left</code>/<code>Right</code> shifts robot unless already at boundary. <strong>Goal Test:</strong> Both squares clean (<code>(_, Clean, Clean)</code>). <strong>Path Cost:</strong> 1 per action step.</div>
+<div class="step"><strong>2. UCS Optimal Path Trace (above graph):</strong>
+Priority Queue initialized <code>[A: 0]</code>. Pop <code>A(0)</code> &rarr; push <code>C(1), B(2)</code>. Pop lowest <code>C(1)</code> &rarr; push <code>G(1+2=3)</code>. Next pop <code>B(2)</code> &rarr; push <code>E(2+1=3), D(2+3=5)</code>. Next pop <code>G(3)</code> &rarr; Goal Test succeeds with minimal cost \(C^* = \mathbf{3}\) via path <code>A -&gt; C -&gt; G</code>!</div>
+<div class="step"><strong>3. Why IDS Overhead is Tiny &amp; Bidirectional Beats BFS:</strong> On depth \(d=4, b=10\), BFS stores \(10^4 = 10{,}000\) nodes whereas Bidirectional BFS checks only \(2 \times 10^2 = 200\) nodes (\(50\times\) faster), and IDS visits only ~\(11\%\) more nodes than BFS while shrinking RAM from \(O(b^d)\) to \(O(bd)\)!</div>
+</div>
+
+<div class="pyq"><div class="meta">PYQ · SEE Jan 2026 Q3a/3b/3c/4a/4c &amp; Question Bank U2 (5–8m)</div>
+<h4>Formulate the Vacuum World as a search problem, trace BFS/DFS/UCS on a graph, and analyze Iterative Deepening &amp; Bidirectional Search efficiencies.</h4>
+<p>Present the exact 5-tuple for Vacuum World (explicitly noting 8 states), trace the FIFO/LIFO/Min-Heap frontier step by step, state exact big-O complexity comparisons, and contrast \(O(b^d)\) vs \(O(b^{d/2})\).</p>
+</div>
+</section>
+      <section class="note-section" id="informed-search">
+<div class="kicker">Evaluation functions, admissibility, consistency &amp; 8-puzzle A*</div>
+<h2 class="section-title">3. Informed search: Greedy Best-First &amp; A* algorithm</h2>
+
+<div class="formula math-equation"><div class="equation-heading">A* Evaluation Function, Admissibility &amp; Consistency (Monotonicity)</div><div class="math-render">\[f(n) = g(n) + h(n),\qquad\text{Admissible: } 0 \le h(n) \le h^*(n),\qquad\text{Consistent: } h(n) \le c(n,a,n') + h(n')\]</div></div>
+
+<p><strong>Greedy Best-First Search</strong> expands the node minimizing \(f(n) = h(n)\) (estimated distance to goal) — fast, yet incomplete and non-optimal because it ignores cost already paid. <strong>A* Search</strong> minimizes \(f(n) = g(n) + h(n)\) (actual path cost from start + admissible estimate to goal). Every <em>consistent</em> heuristic (satisfying the triangle inequality) is automatically <em>admissible</em>; furthermore, with a consistent \(h(n)\), A* values along any path are non-decreasing so the first time A* pops a goal node from the priority queue, its path is guaranteed optimal!</p>
+
+<figure class="visual-figure" role="group" aria-label="8-Puzzle A* search state space tree showing f(n) = g(n) + h(n)"><div class="visual-frame"><svg viewBox="0 0 840 215" role="img" aria-label="8-Puzzle A-star tree solving Start [1 2 3 / 4 _ 6 / 7 5 8] or [1 2 3 / 4 6 _ / 7 5 8] with f=g+h values">
+<defs><marker id="asarr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#986b60"/></marker></defs>
+<g fill="#702d3c" stroke="#4b2028" stroke-width="1.4">
+<rect x="25" y="45" width="165" height="90" rx="10"/><rect x="235" y="20" width="170" height="72" rx="10" fill="#55715e" stroke="#364b3d"/>
+<rect x="235" y="112" width="170" height="72" rx="10"/><rect x="445" y="20" width="170" height="72" rx="10" fill="#55715e" stroke="#364b3d"/>
+<rect x="655" y="20" width="160" height="72" rx="10" fill="#2b593f" stroke="#1d3c2b"/>
+</g>
+<g class="vtext" font-size="11.2">
+<text x="107" y="69" font-weight="bold">Start State (g=0)</text><text x="107" y="88">[1,2,3 | 4,6,_ | 7,5,8]</text><text x="107" y="106">h1 = 3 =&gt; f = 3</text>
+<text x="320" y="44" font-weight="bold">Move _ Left (g=1)</text><text x="320" y="62">[1,2,3 | 4,_,6 | 7,5,8]</text><text x="320" y="79">h1=2 =&gt; f = 1+2 = 3</text>
+<text x="320" y="136" font-weight="bold">Move _ Up/Down (g=1)</text><text x="320" y="154">h1 = 4</text><text x="320" y="171">f = 1+4 = 5 (pruned)</text>
+<text x="530" y="44" font-weight="bold">Move _ Down (g=2)</text><text x="530" y="62">[1,2,3 | 4,5,6 | 7,_,8]</text><text x="530" y="79">h1=1 =&gt; f = 2+1 = 3</text>
+<text x="735" y="44" font-weight="bold">GOAL (g=3)</text><text x="735" y="62">[1,2,3 | 4,5,6 | 7,8,_]</text><text x="735" y="79">h1=0 =&gt; f = 3+0 = 3!</text>
+</g>
+<g class="vedge" marker-end="url(#asarr)"><path d="M190 75 L232 56"/><path d="M190 105 L232 145"/><path d="M405 56 H442"/><path d="M615 56 H652"/></g>
+</svg></div><figcaption>Exact Feb 2024 Q2c / Feb-Mar 2025 Q2b / Jan 2026 Q4b 8-Puzzle A* search tree using misplaced tiles heuristic \(h_1(n)\).</figcaption></figure>
+
+<div class="deepwalk" id="dw-astar-proof">
+<h3 class="subsection-title">Step-by-step worked trace: Feb 2024 / 2025 8-Puzzle A* + Sub-optimality Proof by Contradiction</h3>
+<div class="step"><strong>1. Admissible Heuristics for 8-Puzzle:</strong>
+<ul>
+<li>\(h_1(n) = \) number of misplaced tiles (ignoring blank <code>_</code>). For <code>Start = [1,2,3 / 4,6,_ / 7,5,8]</code>, tiles <code>6, 5, 8</code> are displaced \(\implies h_1 = 3\).</li>
+<li>\(h_2(n) = \sum |x_i - x_i^{\text{goal}}| + |y_i - y_i^{\text{goal}}|\) (Manhattan distance). Note \(h_2(n) \ge h_1(n)\) <em>dominates</em> \(h_1\) while remaining admissible, expanding strictly fewer nodes!</li>
+</ul></div>
+<div class="step"><strong>2. Step-by-Step A* Expansion (Start &rarr; Goal in 3 moves):</strong>
+At <code>g=0</code>, \(f=0+3=3\). Sliding <code>_</code> <em>Left</em> swaps with <code>6</code> (<code>[1,2,3 / 4,_,6 / 7,5,8]</code>), leaving only <code>5, 8</code> misplaced (\(h_1=2, f=1+2=3\)); sliding <code>_</code> Up or Down leaves 4 misplaced tiles (\(f=1+4=5\)). Next expand minimum \(f=3\): slide <code>_</code> <em>Down</em> swaps with <code>5</code> (\(h_1=1, f=2+1=3\)). Finally slide <code>_</code> <em>Right</em> swaps with <code>8</code> \(\implies\) Goal reached at optimal cost \(f = g = \mathbf{3}\)!</div>
+<div class="step"><strong>3. Why Admissible A* Tree Search is Always Optimal (Proof Sketch):</strong> Suppose A* pops suboptimal goal \(G_2\) with \(g(G_2) &gt; C^*\) before optimal goal \(G^*\). Since optimal goal \(G^*\) hasn't been expanded, some ancestor \(n\) on the optimal path sits in the OPEN fringe. Because \(h\) is admissible, \(f(n) = g(n) + h(n) \le g(n) + h^*(n) = C^* &lt; g(G_2) = f(G_2)\). Thus A* must pop \(n\) before \(G_2\) — contradiction!</div>
+</div>
+
+<div class="pyq"><div class="meta">PYQ · SEE May 2023 Q2b, Feb 2024 Q2b/2c, Feb/Mar 2025 Q2b &amp; Jan 2026 Q4b (6–10m)</div>
+<h4>Explain how A* search minimizes total estimated cost, prove optimality when \(h(n)\) is admissible, and solve the 8-puzzle problem showing the full solution space tree.</h4>
+<p>Always write the formula \(f(n) = g(n) + h(n)\) at every node of the 8-puzzle tree, explicitly state which nodes stay in the OPEN fringe vs get pruned, and write the 3-line optimality proof by contradiction.</p>
+</div>
+</section>
+      <section class="note-section" id="local-adversarial">
+<div class="kicker">Hill climbing, Simulated Annealing, Minimax &amp; Alpha-Beta cutoffs</div>
+<h2 class="section-title">4. Local search &amp; adversarial game playing</h2>
+<p>When path sequence doesn't matter and only the final optimal state matters (8-Queens, VLSI layout, TSP), <strong>Local Search</strong> uses \(O(1)\) memory tracking only a current state. Conversely, in two-player zero-sum games (Chess, Tic-Tac-Toe), <strong>Adversarial Search</strong> models an opponent trying to minimize your utility.</p>
+
+<div class="formula math-equation"><div class="equation-heading">Simulated Annealing Acceptance Probability, Minimax Recursion &amp; Alpha-Beta Pruning Condition</div><div class="math-render">\[P(\text{accept worse move}) = e^{\Delta E / T}\quad (\Delta E &lt; 0),\qquad \text{MINIMAX}(s) = \begin{cases}\max_{a} \text{MINIMAX}(RESULT(s,a)) &amp; \text{MAX turn}\\ \min_{a} \text{MINIMAX}(RESULT(s,a)) &amp; \text{MIN turn}\end{cases},\qquad \text{Prune when } \alpha \ge \beta\]</div></div>
+
+<figure class="visual-figure" role="group" aria-label="Alpha-Beta Pruning game tree showing alpha-beta bounds and pruned subtrees"><div class="visual-frame"><svg viewBox="0 0 840 220" role="img" aria-label="Max root A=3 with Min children B=3 and C<=2 triggering beta cutoff on remaining children of C">
+<g class="vedge">
+<line x1="420" y1="38" x2="210" y2="105"/><line x1="420" y1="38" x2="630" y2="105"/>
+<line x1="210" y1="105" x2="105" y2="178"/><line x1="210" y1="105" x2="210" y2="178"/><line x1="210" y1="105" x2="315" y2="178"/>
+<line x1="630" y1="105" x2="525" y2="178"/>
+<line x1="630" y1="105" x2="630" y2="178" stroke-dasharray="5,4"/>
+<line x1="630" y1="105" x2="735" y2="178" stroke-dasharray="5,4"/>
+</g>
+<g fill="#702d3c" stroke="#4b2028" stroke-width="1.4">
+<rect x="360" y="16" width="120" height="42" rx="9" fill="#55715e" stroke="#364b3d"/>
+<rect x="150" y="84" width="120" height="42" rx="9"/>
+<rect x="570" y="84" width="120" height="42" rx="9"/>
+</g>
+<g fill="#eadbd1" stroke="#b88d78" stroke-width="1.4">
+<circle cx="105" cy="182" r="18"/><circle cx="210" cy="182" r="18"/><circle cx="315" cy="182" r="18"/>
+<circle cx="525" cy="182" r="18"/><circle cx="630" cy="182" r="18" fill="#f5e3e3" stroke="#b24343"/><circle cx="735" cy="182" r="18" fill="#f5e3e3" stroke="#b24343"/>
+</g>
+<g class="vtext" font-size="11.5" font-weight="bold">
+<text x="420" y="34">MAX Root A = 3</text><text x="420" y="50" font-size="10">alpha=3, beta=+inf</text>
+<text x="210" y="102">MIN B = 3</text><text x="210" y="118" font-size="10">min(3,12,8) = 3</text>
+<text x="630" y="102">MIN C &lt;= 2</text><text x="630" y="118" font-size="10">beta=2 &lt;= alpha=3!</text>
+</g>
+<g class="vdark" font-size="12" font-weight="bold">
+<text x="105" y="187">3</text><text x="210" y="187">12</text><text x="315" y="187">8</text>
+<text x="525" y="187">2</text><text x="630" y="187">X (4)</text><text x="735" y="187">X (6)</text>
+</g>
+<text x="682" y="155" class="vnote" font-size="11">PRUNED (alpha &gt;= beta)</text>
+</svg></div><figcaption>Classic Russell &amp; Norvig Alpha-Beta Pruning trace: once MIN node C sees leaf 2, C cannot exceed 2 while MAX root A already guarantees 3 (\(\alpha=3 \ge \beta=2\)), safely pruning leaves 4 and 6.</figcaption></figure>
+
+<div class="deepwalk" id="dw-hill-minimax">
+<h3 class="subsection-title">Step-by-step worked trace: Hill Climbing Pitfalls, Simulated Annealing &amp; Minimax PYQ</h3>
+<div class="step"><strong>1. Three Hill-Climbing Failures + Fixes:</strong> (i) <em>Local Maxima</em> (peak lower than global max &rarr; Random-Restart Hill Climbing); (ii) <em>Ridges</em> (steep narrow sequence unreachable via axis-aligned single moves &rarr; multi-step directions); (iii) <em>Plateaux / Shoulders</em> (flat zero-gradient region &rarr; bounded sideways moves). <strong>Simulated Annealing</strong> escapes traps by accepting downhill moves (\(\Delta E &lt; 0\)) with Boltzmann probability \(e^{\Delta E/T}\) while cooling schedule \(T \to 0\).</div>
+<div class="step"><strong>2. Minimax Numerical (Question Bank PYQ):</strong> Max Root <code>A</code> has Min children <code>B</code> and <code>C</code>. <code>B</code> has Max children <code>D(3,5)</code> and <code>E(6,9)</code>. <code>C</code> has Max children <code>F(1,2)</code> and <code>G(0,-1)</code>:
+<ul>
+<li>Leaf Max layer: \(D=\max(3,5)=5\), \(E=\max(6,9)=9\), \(F=\max(1,2)=2\), \(G=\max(0,-1)=0\).</li>
+<li>Middle Min layer: \(B=\min(5,9)=5\), \(C=\min(2,0)=0\).</li>
+<li>Root Max decision: \(A=\max(B=5, C=0) = \mathbf{5}\) &rArr; MAX chooses branch **B**!</li>
+</ul></div>
+<div class="step"><strong>3. Why Alpha-Beta Pruning Matters:</strong> With good move ordering, Alpha-Beta examines \(O(b^{m/2})\) nodes instead of Minimax's \(O(b^m)\) — effectively <strong>doubling reachable search depth</strong> for Chess/Tic-Tac-Toe! When full search is intractable, a heuristic <strong>Evaluation Function</strong> \(\mathrm{Eval}(s) = \sum w_i f_i(s)\) cuts off search at ply \(d\).</div>
+</div>
+
+<div class="pyq"><div class="meta">PYQ · SEE May 2023 Q1b, Feb 2024 Q3a/4a, Feb/Mar 2025 Q4a/4c &amp; Jan 2026 Q5c/6c (6–10m)</div>
+<h4>Explain Hill Climbing pitfalls + Simulated Annealing, compute Minimax values on a tree, and show Alpha-Beta pruning with exact \(\alpha, \beta\) updates and justification.</h4>
+<p>Always define \(\alpha\) (best MAX option found so far on current path, initialized \(-\infty\)) and \(\beta\) (best MIN option found so far, initialized \(+\infty\)), update them top-down/bottom-up at each visited node, and explicitly circle/cross out pruned branches with the condition \(\alpha \ge \beta\).</p>
+</div>
+</section>
+      <section class="note-section" id="revision">
+<h2 class="section-title">5. Unit II PYQ map and final checklist</h2>
+<div class="table-wrap"><table>
+<tr><th>Exam Paper &amp; Question</th><th>Topic Covered</th><th>Must-Include Element</th></tr>
+<tr><td>Jan 2026 Q3a,3b,3c,4a,4c</td><td>Problem Formulation (Vacuum), BFS/DFS/UCS, Bidirectional &amp; IDS</td><td>5-tuple def + big-O table + step-by-step queue/stack trace</td></tr>
+<tr><td>May 2023 Q2b; Feb 2024 Q2b,2c; 2025 Q2b; Jan 2026 Q4b</td><td>A* Search, 8-Puzzle Tree, Admissible/Consistent Heuristics</td><td>Full \(f=g+h\) values at each node + contradiction optimality proof</td></tr>
+<tr><td>May 2023 Q1b; Feb 2024 Q3a,4a; 2025 Q4a,4c; Jan 2026 Q5c,6c</td><td>Minimax, Alpha-Beta Pruning, Tic-Tac-Toe, Hill Climbing &amp; SA</td><td>Trace \(\alpha, \beta\) intervals explicitly &amp; mark pruned subtrees</td></tr>
+</table></div>
+<h3 class="subsection-title">Final self-check</h3>
+<ol>
+<li>Compare BFS, DFS, UCS, DLS, IDS, and Bidirectional Search across Completeness, Optimality, Time, and Space.</li>
+<li>Solve any 8-puzzle instance using A* (<code>h1</code> misplaced tiles or <code>h2</code> Manhattan) and prove A* optimality under admissibility.</li>
+<li>Distinguish Hill Climbing traps vs Simulated Annealing and execute complete Minimax and Alpha-Beta cutoffs on game trees.</li>
+</ol>
+</section>
 
-          <p style="font-size:14.5px; color:var(--ink-muted); margin-bottom:1.25rem;">
-            Compare informed vs uninformed graph search behaviors on the benchmark network, or interactively adjust energy drop and temperature to observe Simulated Annealing acceptance probabilities.
-          </p>
-
-          <!-- Tab Selection Controls -->
-          <div style="display:flex; gap:0.5rem; margin-bottom:1.25rem; border-bottom:1px solid var(--border); padding-bottom:0.75rem;">
-            <button type="button" id="tab-btn-search" class="pill-action-btn" style="background:var(--green); color:var(--green-ink); font-weight:700;">1. Graph Search Strategy Comparator</button>
-            <button type="button" id="tab-btn-anneal" class="pill-action-btn" style="background:var(--surface-alt); color:var(--ink); font-weight:600;">2. Simulated Annealing Boltzmann Calculator</button>
-          </div>
-
-          <!-- TAB 1: GRAPH SEARCH STRATEGY COMPARATOR -->
-          <div id="panel-search-strat">
-            <div class="interactive-grid">
-              <div class="control-group">
-                <label for="select-search-algo" class="control-label">
-                  <span>Select Search Algorithm:</span>
-                </label>
-                <select id="select-search-algo" class="slider-input" style="height:38px; padding:0 8px; border-radius:8px; border:1px solid var(--border); background:var(--surface); color:var(--ink);" aria-label="Select Search Algorithm">
-                  <option value="astar" selected>A* Search [f(n) = g(n) + h(n)] - Optimal</option>
-                  <option value="greedy">Greedy Best-First Search [f(n) = h(n)]</option>
-                  <option value="ucs">Uniform Cost Search (Dijkstra) [f(n) = g(n)]</option>
-                  <option value="bfs">Breadth-First Search (BFS) [Fewest Hops]</option>
-                  <option value="dfs">Depth-First Search (DFS) [Deepest First]</option>
-                </select>
-              </div>
-
-              <div class="control-group">
-                <label for="select-search-heuristic" class="control-label">
-                  <span>Heuristic Mode:</span>
-                </label>
-                <select id="select-search-heuristic" class="slider-input" style="height:38px; padding:0 8px; border-radius:8px; border:1px solid var(--border); background:var(--surface); color:var(--ink);" aria-label="Select Heuristic Mode">
-                  <option value="consistent" selected>Standard Consistent Heuristic (h[S]=7, h[A]=6, h[B]=4, h[C]=2, h[D]=1, h[G]=0)</option>
-                  <option value="zero">Zero Heuristic h(n) = 0 (Equivalent to UCS)</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="results-grid">
-              <div class="res-card">
-                <span class="res-label">Optimal Path Found</span>
-                <span id="out-search-path" class="res-value" style="color:var(--green); font-size:13px; font-family:var(--font-mono);">S &rarr; A &rarr; B &rarr; C &rarr; D &rarr; G</span>
-              </div>
-              <div class="res-card">
-                <span class="res-label">Total Solution Cost</span>
-                <span id="out-search-cost" class="res-value" style="color:var(--brand);">8.0</span>
-              </div>
-              <div class="res-card">
-                <span class="res-label">Nodes Expanded</span>
-                <span id="out-search-nodes" class="res-value">6 nodes</span>
-              </div>
-              <div class="res-card">
-                <span class="res-label">Optimality Guarantee</span>
-                <span id="out-search-opt" class="res-value" style="color:var(--green);">Guaranteed Optimal &check;</span>
-              </div>
-              <div class="res-card" style="grid-column: 1 / -1;">
-                <span class="res-label">Algorithmic Behavior Summary</span>
-                <span id="out-search-summary" class="res-value" style="font-size:13px; font-weight:400; color:var(--ink-muted);">Prunes paths whose f(n) exceeds 8. Directly converges to optimal trajectory via consistent heuristic guidance.</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- TAB 2: SIMULATED ANNEALING BOLTZMANN CALCULATOR -->
-          <div id="panel-anneal-calc" style="display:none;">
-            <div class="interactive-grid">
-              <div class="control-group">
-                <label for="slider-energy-delta" class="control-label">
-                  <span>Downhill Energy Drop (&Delta;E):</span>
-                  <span id="lbl-energy-delta" class="control-val">-5.0 units</span>
-                </label>
-                <input type="range" id="slider-energy-delta" class="slider-input" min="-30" max="-0.5" step="0.5" value="-5" aria-label="Energy Drop">
-              </div>
-
-              <div class="control-group">
-                <label for="slider-temperature" class="control-label">
-                  <span>Current Temperature (T):</span>
-                  <span id="lbl-temperature" class="control-val">100.0 K</span>
-                </label>
-                <input type="range" id="slider-temperature" class="slider-input" min="1" max="1000" step="1" value="100" aria-label="Temperature">
-              </div>
-            </div>
-
-            <div class="results-grid">
-              <div class="res-card">
-                <span class="res-label">Boltzmann Probability P = exp(&Delta;E / T)</span>
-                <span id="out-anneal-prob" class="res-value" style="color:var(--green); font-size:18px;">95.12 %</span>
-              </div>
-              <div class="res-card">
-                <span class="res-label">Operational Regime</span>
-                <span id="out-anneal-regime" class="res-value" style="color:var(--brand); font-size:14px;">High Exploration</span>
-              </div>
-              <div class="res-card">
-                <span class="res-label">Stochastic Acceptance Decision</span>
-                <span id="out-anneal-verdict" class="res-value" style="font-size:13px; font-weight:600;">Almost Always Accepts Downhill Moves</span>
-              </div>
-              <div class="res-card">
-                <span class="res-label">Simulated Move Trial (R &lt; P)</span>
-                <span id="out-anneal-trial" class="res-value" style="color:var(--green); font-size:13px;">MOVE ACCEPTED &check; (R = 0.421)</span>
-              </div>
-            </div>
-
-            <div style="margin-top:1.25rem; background:var(--surface-alt); border:1px solid var(--border); border-radius:var(--radius-inner); padding:1rem;">
-              <span class="res-label" style="display:block; margin-bottom:0.4rem;">Annealing Physics Analogy &amp; Convergence Property</span>
-              <p style="font-size:13px; color:var(--ink-muted); margin:0; line-height:1.5;">
-                When $T$ is high, $P pprox 1$, allowing the agent to jump freely out of steep local maxima. As temperature is lowered according to cooling schedule $T_{k+1} = lpha T_k$ ($lpha pprox 0.95$), the probability of accepting worse moves drops towards zero, guaranteeing asymptotic convergence to the global optimum.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <script>
-        (function() {
-          // Tab Switcher
-          var btnSearch = document.getElementById('tab-btn-search');
-          var btnAnneal = document.getElementById('tab-btn-anneal');
-          var panelSearch = document.getElementById('panel-search-strat');
-          var panelAnneal = document.getElementById('panel-anneal-calc');
-
-          btnSearch.addEventListener('click', function() {
-            btnSearch.style.background = 'var(--green)';
-            btnSearch.style.color = 'var(--green-ink)';
-            btnAnneal.style.background = 'var(--surface-alt)';
-            btnAnneal.style.color = 'var(--ink)';
-            panelSearch.style.display = 'block';
-            panelAnneal.style.display = 'none';
-          });
-
-          btnAnneal.addEventListener('click', function() {
-            btnAnneal.style.background = 'var(--green)';
-            btnAnneal.style.color = 'var(--green-ink)';
-            btnSearch.style.background = 'var(--surface-alt)';
-            btnSearch.style.color = 'var(--ink)';
-            panelAnneal.style.display = 'block';
-            panelSearch.style.display = 'none';
-          });
-
-          // TAB 1: Search Strategy Data
-          var searchAlgorithms = {
-            astar: {
-              path: "S → A → B → C → D → G",
-              cost: "8.0",
-              nodes: "6 nodes (S, A, B, C, D, G)",
-              opt: "Guaranteed Optimal ✓",
-              summary: "A* balances accumulated cost g(n) with estimated future cost h(n). Prunes all paths with f(n) > 8, expanding the minimum required nodes."
-            },
-            greedy: {
-              path: "S → A → C → G",
-              cost: "10.0 (Suboptimal!)",
-              nodes: "4 nodes (S, A, C, G)",
-              opt: "Not Optimal ✗",
-              summary: "Greedy Best-First focuses exclusively on h(n). It jumps eagerly to C (h=2) and G (h=0), missing the lower-cost detour via B and D (Cost 8)."
-            },
-            ucs: {
-              path: "S → A → B → C → D → G",
-              cost: "8.0",
-              nodes: "8 expansions (Explores uniformly in all directions)",
-              opt: "Guaranteed Optimal ✓",
-              summary: "Uniform Cost Search expands nodes in order of g(n). It guarantees an optimal solution of cost 8, but explores more nodes than A* because it lacks heuristic guidance."
-            },
-            bfs: {
-              path: "S → A → C → G",
-              cost: "10.0",
-              nodes: "7 nodes (Expands level-by-level)",
-              opt: "Optimal only if all step costs are equal",
-              summary: "BFS finds the path with the fewest number of edges (3 hops: S → A → C → G), but ignores edge weights, yielding total cost 10 instead of 8."
-            },
-            dfs: {
-              path: "S → A → D → G",
-              cost: "14.0 (Suboptimal!)",
-              nodes: "4 nodes",
-              opt: "Neither Complete nor Optimal in general",
-              summary: "DFS plunges deep into the first branch S → A → D (cost 1+12=13) → G (cost 14), returning a significantly worse path."
-            }
-          };
-
-          function updateSearchSim() {
-            var algoKey = document.getElementById('select-search-algo').value;
-            var hMode = document.getElementById('select-search-heuristic').value;
-            var data = searchAlgorithms[algoKey];
-
-            if (algoKey === 'astar' && hMode === 'zero') {
-              document.getElementById('out-search-path').textContent = "S → A → B → C → D → G";
-              document.getElementById('out-search-cost').textContent = "8.0";
-              document.getElementById('out-search-nodes').textContent = "8 nodes (Degenerates to UCS)";
-              document.getElementById('out-search-opt').textContent = "Guaranteed Optimal ✓";
-              document.getElementById('out-search-summary').textContent = "With h(n) = 0, A* evaluation function f(n) = g(n) + 0 collapses exactly to Uniform Cost Search, preserving optimality but losing search efficiency.";
-              return;
-            }
-
-            document.getElementById('out-search-path').textContent = data.path;
-            document.getElementById('out-search-cost').textContent = data.cost;
-            document.getElementById('out-search-nodes').textContent = data.nodes;
-            document.getElementById('out-search-opt').textContent = data.opt;
-            document.getElementById('out-search-summary').textContent = data.summary;
-          }
-
-          document.getElementById('select-search-algo').addEventListener('change', updateSearchSim);
-          document.getElementById('select-search-heuristic').addEventListener('change', updateSearchSim);
-          updateSearchSim();
-
-          // TAB 2: Annealing Calculator
-          var sliderDelta = document.getElementById('slider-energy-delta');
-          var sliderTemp = document.getElementById('slider-temperature');
-          var lblDelta = document.getElementById('lbl-energy-delta');
-          var lblTemp = document.getElementById('lbl-temperature');
-          var outProb = document.getElementById('out-anneal-prob');
-          var outRegime = document.getElementById('out-anneal-regime');
-          var outVerdict = document.getElementById('out-anneal-verdict');
-          var outTrial = document.getElementById('out-anneal-trial');
-
-          function updateAnnealSim() {
-            var dE = parseFloat(sliderDelta.value);
-            var T = parseFloat(sliderTemp.value);
-
-            lblDelta.textContent = dE.toFixed(1) + " units";
-            lblTemp.textContent = T.toFixed(1) + " K";
-
-            var prob = Math.exp(dE / T);
-            var probPct = (prob * 100).toFixed(2);
-            outProb.textContent = probPct + " %";
-
-            var rand = Math.random();
-            var accepted = rand < prob;
-            outTrial.textContent = (accepted ? "MOVE ACCEPTED ✓" : "MOVE REJECTED ✗") + " (R = " + rand.toFixed(3) + " " + (accepted ? "<" : "≥") + " " + prob.toFixed(3) + ")";
-            outTrial.style.color = accepted ? "var(--green)" : "#EF4444";
-
-            if (prob > 0.85) {
-              outRegime.textContent = "High Exploration (Hot)";
-              outRegime.style.color = "var(--green)";
-              outVerdict.textContent = "Almost always escapes local extrema (Random walk behavior)";
-            } else if (prob > 0.30) {
-              outRegime.textContent = "Moderate Annealing (Warm)";
-              outRegime.style.color = "var(--brand)";
-              outVerdict.textContent = "Selectively escapes minor valleys; climbs larger hills";
-            } else {
-              outRegime.textContent = "Greedy Exploitation (Cold)";
-              outRegime.style.color = "#EF4444";
-              outVerdict.textContent = "Strictly rejects downhill moves (Collapses to Hill Climbing)";
-            }
-          }
-
-          sliderDelta.addEventListener('input', updateAnnealSim);
-          sliderTemp.addEventListener('input', updateAnnealSim);
-          updateAnnealSim();
-        })();
-        </script>
-
-      </section>
-
-      <section id="sec-5" class="note-section">
-        <div class="section-source-tag" data-sec="sec-5" style="font-size:0.75rem; color:var(--text-muted); font-style:italic; margin-bottom:0.75rem; border-left:2px solid var(--accent); padding-left:0.5rem;">Source: Russell & Norvig 4e, Ch. 3.6, pp. 107–114; slides 36–50</div>
-        <div class="section-badge">&sect; 5</div>
-        <h2 class="section-title">Heuristics for the 8-Puzzle & Heuristic Dominance</h2>
-
-        <p class="section-lead">A standard method for generating admissible heuristics is to compute the exact cost of a solution to a <strong>relaxed problem</strong> (a problem with fewer restrictions on the actions).</p>
-
-        <h3>Two Classical 8-Puzzle Heuristics</h3>
-        <ol>
-          <li><strong>$h_1(n)$ &mdash; Number of Misplaced Tiles:</strong>
-            <p>Count the number of tiles that are not in their goal position. (If a tile can move anywhere instantly, each misplaced tile needs at least 1 move). Clearly admissible: $h_1(n) \le h^*(n)$.</p>
-          </li>
-          <li><strong>$h_2(n)$ &mdash; Manhattan Distance (City Block Distance):</strong>
-            <p>The sum of the horizontal and vertical distances of each tile from its target goal position:</p>
-            $$h_2(n) = \sum_{i=1}^{8} \left( |x_i - x_{i,\text{goal}}| + |y_i - y_{i,\text{goal}}| \right)$$
-            <p>Admissible because each move can reduce the Manhattan distance of at most one tile by at most 1.</p>
-          </li>
-        </ol>
-
-        <div class="callout callout-def">
-          <span class="callout-label">HEURISTIC DOMINANCE</span>
-          <p>If $h_2(n) \ge h_1(n)$ for all nodes $n$, and both are admissible, we say that <strong>$h_2$ dominates $h_1$</strong>.</p>
-          <p><strong>Consequence:</strong> $A^*$ using $h_2$ will never expand more nodes than $A^*$ using $h_1$ (except possibly for some nodes on the boundary where $f(n) = C^*$). A dominating heuristic translates directly to greater pruning power and faster search!</p>
-          <p>For the 8-puzzle: since Manhattan distance counts the minimum moves for each tile to reach home and each misplaced tile is at least 1 step away, $h_2(n) \ge h_1(n)$ always holds. <strong>Manhattan distance strictly dominates misplaced tiles.</strong></p>
-        </div>
-
-        <div class="quick-recall-box">
-          <span class="quick-recall-label">QUICK RECALL</span>
-          <ul>
-            <li>Relaxed problem: removing constraints yields admissible heuristics.</li>
-            <li>8-puzzle: $h_1$ = misplaced tiles; $h_2$ = Manhattan distance ($\sum |\Delta x| + |\Delta y|$).</li>
-            <li>$h_2$ dominates $h_1 \iff h_2(n) \ge h_1(n) \implies h_2$ expands fewer nodes.</li>
-          </ul>
-        </div>
-      </section>
-
-      <section id="sec-6" class="note-section">
-        <div class="section-source-tag" data-sec="sec-6" style="font-size:0.75rem; color:var(--text-muted); font-style:italic; margin-bottom:0.75rem; border-left:2px solid var(--accent); padding-left:0.5rem;">Source: Russell & Norvig 4e, Ch. 4.1, pp. 120–135; AI-Local_Search.pdf slides 1–40</div>
-        <div class="section-badge">&sect; 6</div>
-        <h2 class="section-title">Local Search Algorithms & Optimization</h2>
-
-        <p class="section-lead">In many problems (such as the 8-queens, VLSI circuit layout, or factory scheduling), the path to the goal is completely irrelevant; only the <strong>final goal state itself matters</strong>. <strong>Local search algorithms</strong> operate using a single current state (rather than multiple paths) and generally move only to neighbors of that state, requiring $O(1)$ constant memory.</p>
-
-        <div class="svg-card">
-          <div class="svg-title">State Space Landscape & Local Search Hazards</div>
-          <svg viewBox="0 0 740 260" width="100%" height="260" role="img" aria-label="State space landscape showing Global Maximum, Local Maximum, Plateau, and Shoulder">
-            <title>State Space Landscape</title>
-            <desc>SVG diagram illustrating an objective function landscape featuring a local maximum, global maximum, plateau, and shoulder</desc>
-
-            <!-- Axes -->
-            <line x1="60" y1="220" x2="680" y2="220" stroke="var(--stroke)" stroke-width="2" marker-end="url(#th-arr)" />
-            <text x="680" y="240" font-family="Inter" font-size="12" text-anchor="end" fill="var(--text-muted)">State Space</text>
-            <line x1="60" y1="220" x2="60" y2="20" stroke="var(--stroke)" stroke-width="2" marker-end="url(#th-arr)" />
-            <text x="50" y="25" font-family="Inter" font-size="12" text-anchor="end" fill="var(--text-muted)">Objective Function</text>
-
-            <!-- Landscape Curve -->
-            <!-- Start at (60, 180), rises to Local Max at (180, 80), dips to (250, 140), flat shoulder at (320-390, 110), rises to Global Max at (500, 40), flat plateau at (580-660, 150) -->
-            <path d="M 60 180 C 120 180, 140 80, 180 80 C 220 80, 230 140, 260 140 C 290 140, 310 110, 350 110 C 390 110, 420 40, 500 40 C 550 40, 560 150, 600 150 L 660 150" fill="none" stroke="var(--green)" stroke-width="3" />
-
-            <!-- Labels -->
-            <!-- Local Max -->
-            <circle cx="180" cy="80" r="5" fill="var(--text-main)" />
-            <text x="180" y="65" font-family="Inter" font-weight="700" font-size="12" text-anchor="middle" fill="var(--text-main)">Local Maximum</text>
-
-            <!-- Shoulder -->
-            <line x1="330" y1="110" x2="370" y2="110" stroke="var(--text-muted)" stroke-width="2" stroke-dasharray="2" />
-            <text x="350" y="95" font-family="Inter" font-weight="600" font-size="11" text-anchor="middle" fill="var(--text-muted)">Shoulder</text>
-
-            <!-- Global Max -->
-            <circle cx="500" cy="40" r="6" fill="var(--green)" />
-            <text x="500" y="25" font-family="Inter" font-weight="700" font-size="13" text-anchor="middle" fill="var(--green)">Global Maximum</text>
-
-            <!-- Flat Plateau -->
-            <line x1="600" y1="150" x2="660" y2="150" stroke="var(--text-muted)" stroke-width="2" stroke-dasharray="2" />
-            <text x="630" y="135" font-family="Inter" font-weight="600" font-size="11" text-anchor="middle" fill="var(--text-muted)">Flat Local Plateau</text>
-          </svg>
-        </div>
-
-        <h3>Hill-Climbing Search (Greedy Local Search)</h3>
-        <p>Hill-climbing simply loops continuously in the direction of increasing value (uphill). It terminates when it reaches a peak where no neighbor has a higher value.</p>
-        <div class="callout callout-warning">
-          <span class="callout-label">THREE CLASSIC FAILURE MODES OF HILL CLIMBING</span>
-          <ol>
-            <li><strong>Local Maxima:</strong> A peak that is higher than each of its neighbors, but lower than the global maximum. The algorithm terminates prematurely.</li>
-            <li><strong>Ridges:</strong> A sequence of local maxima where the slope gently rises along a diagonal ridge, but the allowable orthogonal moves all lead downhill.</li>
-            <li><strong>Plateaux:</strong> A flat area of the state space landscape where all neighbors have the identical value. The algorithm wanders aimlessly in a random walk.</li>
-          </ol>
-        </div>
-
-        <p><strong>Remedy &mdash; Random-Restart Hill Climbing:</strong> Conducts a series of hill-climbing searches from randomly generated initial states until a goal is found. <em>Theorem:</em> If each hill-climb has probability $p$ of success, expected number of restarts is $1/p$. Trivially complete with probability 1!</p>
-
-        <div class="quick-recall-box">
-          <span class="quick-recall-label">QUICK RECALL</span>
-          <ul>
-            <li>Local search operates on complete-state representations with $O(1)$ memory.</li>
-            <li>Hill climbing moves greedily uphill; gets stuck on local maxima, ridges, and plateaux.</li>
-            <li>Random-Restart Hill Climbing guarantees finding global optimum given sufficient restarts.</li>
-          </ul>
-        </div>
-      </section>
-
-      <section id="sec-7" class="note-section">
-        <div class="section-source-tag" data-sec="sec-7" style="font-size:0.75rem; color:var(--text-muted); font-style:italic; margin-bottom:0.75rem; border-left:2px solid var(--accent); padding-left:0.5rem;">Source: Russell & Norvig 4e, Ch. 5.1–5.3, pp. 161–175; AI-Adversarial_Search.pdf slides 1–45</div>
-        <div class="section-badge">&sect; 7</div>
-        <h2 class="section-title">Simulated Annealing & Genetic Algorithms</h2>
-
-        <p class="section-lead">To escape local maxima, an algorithm must occasionally make <strong>downhill moves</strong>. Two primary nature-inspired stochastic optimization methods achieve this: <strong>Simulated Annealing</strong> (thermodynamics) and <strong>Genetic Algorithms</strong> (biological evolution).</p>
-
-        <h3>1. Simulated Annealing</h3>
-        <p>Inspired by the metallurgical process of annealing (heating metal to high temperatures and cooling it slowly to form a crystal with minimal energy defects).</p>
-        <div class="callout callout-algorithm">
-          <span class="callout-label">SIMULATED ANNEALING ALGORITHM</span>
-          <p>At each step, choose a random neighbor state $next$. Let $\Delta E = Value(next) - Value(current)$:</p>
-          <ul>
-            <li>If $\Delta E > 0$ (the move improves objective value), <strong>always accept the move</strong>.</li>
-            <li>If $\Delta E \le 0$ (the move is worse / downhill), accept the move with probability:
-              $$\mathbf{P = e^{\frac{\Delta E}{T}}}$$
-              where $T > 0$ is a control parameter called the <strong>Temperature</strong>, governed by a cooling schedule.
-            </li>
-          </ul>
-        </div>
-
-        <!-- SOLVED WORKED NUMERICAL: SIMULATED ANNEALING -->
-        <div class="problem-card">
-          <div class="problem-header">
-            <span class="problem-tag">WORKED NUMERICAL &bull; FULLY VERIFIED PASS</span>
-            <span class="problem-points">[5 MARKS &bull; EXAM CORE]</span>
-          </div>
-          <h4 class="problem-title">Downhill Acceptance Probabilities in Simulated Annealing</h4>
-          <p>In simulated annealing, an agent encounters a bad downhill move with energy penalty $\Delta E = -5$. Compute the acceptance probability $P = e^{\Delta E / T}$ at temperatures $T = 1000, 100, 10, 1$.</p>
-          <div class="table-container">
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th>Temperature $T$</th>
-                  <th>Exponent $\Delta E / T$</th>
-                  <th>Probability $P = e^{\Delta E / T}$</th>
-                  <th>Physical / Algorithmic Behavior</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>$T = 1000\text{ K}$ (Hot)</td>
-                  <td>$-5 / 1000 = -0.005$</td>
-                  <td>$e^{-0.005} \approx \mathbf{0.9950\ (99.50\%)}$</td>
-                  <td>Almost all downhill moves accepted; behaves like random walk to escape traps.</td>
-                </tr>
-                <tr>
-                  <td>$T = 100\text{ K}$ (Warm)</td>
-                  <td>$-5 / 100 = -0.05$</td>
-                  <td>$e^{-0.05} \approx \mathbf{0.9512\ (95.12\%)}$</td>
-                  <td>High exploration, readily navigates ridges.</td>
-                </tr>
-                <tr>
-                  <td>$T = 10\text{ K}$ (Cooling)</td>
-                  <td>$-5 / 10 = -0.5$</td>
-                  <td>$e^{-0.5} \approx \mathbf{0.6065\ (60.65\%)}$</td>
-                  <td>Moderate exploration; bad moves increasingly penalized.</td>
-                </tr>
-                <tr>
-                  <td>$T = 1\text{ K}$ (Cold)</td>
-                  <td>$-5 / 1 = -5.0$</td>
-                  <td>$e^{-5.0} \approx \mathbf{0.0067\ (0.67\%)}$</td>
-                  <td>Freezes into pure greedy hill climbing; downhill moves rejected.</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <p><em>Conclusion:</em> If the cooling schedule lowers $T$ slowly enough, the algorithm is proven to converge to the global optimum with probability 1!</p>
-        </div>
-
-        <h3>2. Genetic Algorithms (GAs)</h3>
-        <p>A variant of stochastic beam search where successor states are generated by combining two parent states (crossover) rather than modifying a single state.</p>
-        <div class="flow-steps">
-          <div class="flow-step">
-            <span class="step-num">1</span>
-            <div><strong>Representation:</strong> A state is encoded as a string over a finite alphabet (a chromosome / string of digits, e.g. 8-queens encoded as an 8-digit string indicating the row position of queen in each column).</div>
-          </div>
-          <div class="flow-step">
-            <span class="step-num">2</span>
-            <div><strong>Fitness Function:</strong> Evaluates the quality of each state (e.g. number of non-attacking queen pairs, maximum = 28).</div>
-          </div>
-          <div class="flow-step">
-            <span class="step-num">3</span>
-            <div><strong>Selection:</strong> Pairs of individuals are chosen for reproduction with probability proportional to their fitness (Roulette-wheel selection).</div>
-          </div>
-          <div class="flow-step">
-            <span class="step-num">4</span>
-            <div><strong>Crossover:</strong> A random crossover point is chosen. Offspring inherit the first segment from parent 1 and the remainder from parent 2.</div>
-          </div>
-          <div class="flow-step">
-            <span class="step-num">5</span>
-            <div><strong>Mutation:</strong> Each bit/digit is randomly mutated with a small independent probability (e.g. 1%) to maintain genetic diversity.</div>
-          </div>
-        </div>
-
-        <div class="quick-recall-box">
-          <span class="quick-recall-label">QUICK RECALL</span>
-          <ul>
-            <li>Simulated Annealing accepts downhill moves with probability $P = e^{\Delta E / T}$. High $T$ = random walk; Low $T$ = greedy hill climb.</li>
-            <li>Genetic Algorithms: Population, Fitness proportional selection, Crossover, Mutation.</li>
-            <li>8-queens can be encoded as an 8-character string with fitness = non-attacking pairs.</li>
-          </ul>
-        </div>
-      </section>
-
-      <section id="revision-sheet" class="note-section revision-sheet">
-        <div class="section-badge">&starf; REVISION</div>
-        <h2 class="section-title">One-Page Rapid Revision Sheet</h2>
-        
-        <div class="revision-grid">
-          <div class="revision-card">
-            <h4>Blind Search Complexities</h4>
-            <ul>
-              <li>BFS: FIFO, $O(b^d)$ time, $O(b^d)$ space, optimal for unit cost.</li>
-              <li>UCS: Priority queue $g(n)$, goal test on pop, optimal for general costs.</li>
-              <li>DFS: LIFO, $O(b^m)$ time, $O(bm)$ linear space, non-optimal.</li>
-              <li>IDDFS: $O(b^d)$ time, $O(bd)$ linear space, optimal and complete!</li>
-            </ul>
-          </div>
-
-          <div class="revision-card">
-            <h4>A* Search Checklist</h4>
-            <ul>
-              <li>$f(n) = g(n) + h(n)$.</li>
-              <li>Admissibility: $h(n) \le h^*(n)$ (optimistic). Optimal for tree search.</li>
-              <li>Consistency: $h(n) \le c(n, a, n') + h(n')$ (triangle inequality). Optimal for graph search.</li>
-              <li>$Consistency \implies Admissibility$.</li>
-            </ul>
-          </div>
-
-          <div class="revision-card">
-            <h4>8-Puzzle Heuristics</h4>
-            <ul>
-              <li>$h_1$: misplaced tiles ($h_1 \le h^*$).</li>
-              <li>$h_2$: Manhattan distance ($\sum |\Delta x| + |\Delta y|$).</li>
-              <li>$h_2$ dominates $h_1$ ($h_2(n) \ge h_1(n)$) $\implies$ expands fewer nodes.</li>
-            </ul>
-          </div>
-
-          <div class="revision-card">
-            <h4>Local Search & Annealing</h4>
-            <ul>
-              <li>Hill climbing: gets stuck on local maxima, ridges, plateaux.</li>
-              <li>Simulated Annealing: accepts downhill moves with $P = e^{\Delta E / T}$.</li>
-              <li>High $T \implies P \approx 1$; Low $T \implies P \approx 0$.</li>
-              <li>Genetic Algorithms: Selection, Crossover, Mutation.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <section id="important-questions" class="note-section">
-        <div class="section-badge">&quest; QUESTIONS</div>
-        <h2 class="section-title">Important Examination Questions</h2>
-
-        <div class="q-group">
-          <h3 class="q-group-title">2-Mark Questions (Short Answer)</h3>
-          
-          <div class="qa-item">
-            <details>
-              <summary><span class="q-badge">2M</span> Define an admissible heuristic function.</summary>
-              <div class="qa-answer">
-                <p><strong>Answer:</strong> A heuristic function $h(n)$ is admissible if it never overestimates the true cost to reach the goal from node $n$, i.e., $h(n) \le h^*(n)$ for all nodes $n$, where $h^*(n)$ is the true optimal cost to the goal.</p>
-              </div>
-            </details>
-          </div>
-
-          <div class="qa-item">
-            <details>
-              <summary><span class="q-badge">2M</span> Why is IDDFS preferred over BFS and DFS?</summary>
-              <div class="qa-answer">
-                <p><strong>Answer:</strong> IDDFS combines the best benefits of both algorithms: it achieves the completeness and optimality of BFS while requiring only the modest linear memory storage $O(bd)$ of DFS.</p>
-              </div>
-            </details>
-          </div>
-
-          <div class="qa-item">
-            <details>
-              <summary><span class="q-badge">2M</span> What is the acceptance probability formula in simulated annealing?</summary>
-              <div class="qa-answer">
-                <p><strong>Answer:</strong> $P = e^{\Delta E / T}$, where $\Delta E < 0$ is the change in objective energy/value for a downhill move, and $T > 0$ is the temperature parameter.</p>
-              </div>
-            </details>
-          </div>
-        </div>
-
-        <div class="q-group">
-          <h3 class="q-group-title">5-Mark Questions (Medium Length)</h3>
-
-          <div class="qa-item">
-            <details>
-              <summary><span class="q-badge">5M</span> Prove that consistency of a heuristic implies admissibility.</summary>
-              <div class="qa-answer">
-                <p><strong>Answer:</strong></p>
-                <ol>
-                  <li>By consistency, $h(n) \le c(n, a, n') + h(n')$.</li>
-                  <li>Applying this along the sequence of nodes on the optimal path from $n$ to goal $G$:
-                    $$h(n) \le c(n, a_1, n_1) + h(n_1) \le c(n, a_1, n_1) + c(n_1, a_2, n_2) + \dots + h(G)$$
-                  </li>
-                  <li>Since $G$ is a goal node, $h(G) = 0$.</li>
-                  <li>The sum of the step costs along the optimal path is exactly $h^*(n)$.</li>
-                  <li>Therefore, $h(n) \le h^*(n)$, proving $h(n)$ is admissible.</li>
-                </ol>
-              </div>
-            </details>
-          </div>
-
-          <div class="qa-item">
-            <details>
-              <summary><span class="q-badge">5M</span> Explain the failure modes of hill-climbing search.</summary>
-              <div class="qa-answer">
-                <p><strong>Answer:</strong></p>
-                <ul>
-                  <li><strong>Local Maxima:</strong> Peaks that are higher than all neighbors but lower than the global maximum; search stops prematurely.</li>
-                  <li><strong>Ridges:</strong> Sequences of local maxima where the slope gently inclines along a ridge, but individual orthogonal moves lead downhill, causing oscillation.</li>
-                  <li><strong>Plateaux:</strong> Flat areas where all neighboring states have the same value; search degenerates into a random walk.</li>
-                </ul>
-              </div>
-            </details>
-          </div>
-        </div>
-
-        <div class="q-group">
-          <h3 class="q-group-title">10-Mark Questions (Long Answer / Comprehensive)</h3>
-
-          <div class="qa-item">
-            <details>
-              <summary><span class="q-badge">10M</span> Explain $A^*$ search with an example. Prove its optimality for tree search and graph search.</summary>
-              <div class="qa-answer">
-                <p><strong>Answer Summary:</strong> Detail evaluation function $f(n) = g(n) + h(n)$. Present the admissibility proof for tree search (showing that a suboptimal goal $G_2$ cannot be popped before an optimal goal $G$), and the consistency proof for graph search ($f(n)$ non-decreasing along any path). Provide the step-by-step trace from Section 4.</p>
-              </div>
-            </details>
-          </div>
-        </div>
-      </section>
-
-                  <section id="questions-asked-before" class="note-section exam-archive">
-        <div class="section-badge">&block; EXAM ARCHIVE</div>
-        <h2 class="section-title">Authentic Solved Questions from Past Ramaiah CIE &amp; SEE Papers</h2>
-        <p class="section-lead">The following questions are transcribed directly from authentic internal assessment and semester-end examination papers in <code>notes/ai/practice/ai-cie-1-and-2.pdf</code> (Ramaiah Continuous Internal Evaluation - I, October 29, 2025, Course Code ISE552):</p>
-
-        <!-- CIE-1 OCT 2025 Q1.b -->
-        <div class="archive-item">
-          <div class="archive-header">
-            <span class="archive-source">Ramaiah CIE-1 &bull; October 29, 2025 &bull; Question 1.b</span>
-            <span class="archive-marks">[4 Marks]</span>
-          </div>
-          <p class="archive-q"><strong>"Describe Bidirectional Search. Trace BFS and DFS traversal for the given graph from source S to goal G."</strong></p>
-
-          <details class="model-answer">
-            <summary class="reveal-btn">Show Complete Step-by-Step Model Answer</summary>
-            <div class="qa-answer">
-              <p><strong>1. Principle of Bidirectional Search:</strong></p>
-              <p>Bidirectional search replaces a single forward search from initial state $S$ to goal $G$ with <strong>two simultaneous searches</strong>: one forward from $S$, and one backward from $G$. Search terminates successfully when the two search frontiers intersect in the middle.</p>
-              <ul>
-                <li>If the branching factor is $b$ and optimal goal distance is $d$, standard BFS expands $O(b^d)$ nodes.</li>
-                <li>Bidirectional BFS runs two trees of depth $d/2$, expanding $O(b^{d/2} + b^{d/2}) = \mathbf{O(2b^{d/2})}$ nodes.</li>
-                <li><em>Dramatic Speedup:</em> For $b=10$ and $d=6$, standard BFS expands $10^6 = 1,000,000$ nodes, whereas bidirectional BFS expands only $2 	imes 10^3 = \mathbf{2,000	ext{ nodes}}$ &mdash; a $500	imes$ reduction!</li>
-              </ul>
-
-              <p><strong>2. Comparative Traversal Trace on Benchmark Graph:</strong></p>
-              <div class="table-container">
-                <table class="data-table">
-                  <thead>
-                    <tr>
-                      <th>Search Strategy</th>
-                      <th>Data Structure</th>
-                      <th>Order of Node Expansion</th>
-                      <th>Solution Path Returned</th>
-                      <th>Optimality Verdict</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td><strong>BFS</strong></td>
-                      <td>FIFO Queue</td>
-                      <td>Level 0: $S$ &rarr; Level 1: $A, B$ &rarr; Level 2: $C, D$ &rarr; Level 3: $G$</td>
-                      <td>$S 	o A 	o C 	o G$ (Cost = $1+5+4 = 10$)</td>
-                      <td>Optimal in number of hops (3 hops), but suboptimal in path cost!</td>
-                    </tr>
-                    <tr>
-                      <td><strong>DFS</strong></td>
-                      <td>LIFO Stack</td>
-                      <td>Deepest path first: $S 	o A 	o D 	o G$</td>
-                      <td>$S 	o A 	o D 	o G$ (Cost = $1+12+1 = 14$)</td>
-                      <td>Not optimal (falls into deep branches; high cost 14).</td>
-                    </tr>
-                    <tr>
-                      <td><strong>Bidirectional Search</strong></td>
-                      <td>Dual Queues + Hash Table Intersection</td>
-                      <td>Forward: $S 	o \{A, B\}$; Backward: $G 	o \{D, C\}$; Intersection detected at $C$.</td>
-                      <td>$S 	o A 	o B 	o C 	o D 	o G$ (Cost = $8$)</td>
-                      <td>Guaranteed optimal when both frontiers use Uniform-Cost Search.</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </details>
-        </div>
-
-        <!-- CIE-1 OCT 2025 Q2.b -->
-        <div class="archive-item">
-          <div class="archive-header">
-            <span class="archive-source">Ramaiah CIE-1 &bull; October 29, 2025 &bull; Question 2.b</span>
-            <span class="archive-marks">[6 Marks]</span>
-          </div>
-          <p class="archive-q"><strong>"Demonstrate A* search on the 8-puzzle problem using misplaced tiles heuristic $h_1(n)$. Show the search tree expansion step-by-step with $f(n) = g(n) + h(n)$ values."</strong></p>
-
-          <details class="model-answer">
-            <summary class="reveal-btn">Show Complete Step-by-Step Model Answer</summary>
-            <div class="qa-answer">
-              <p><strong>1. Problem Formulation:</strong></p>
-              <ul>
-                <li>Evaluation function: $f(n) = g(n) + h_1(n)$, where $g(n)$ is the depth (number of moves from start) and $h_1(n)$ is the number of misplaced tiles (excluding the blank).</li>
-                <li>Goal state: Tiles $1$ to $8$ arranged in row-major order:
-                  $$	ext{Goal} = egin{bmatrix} 1 & 2 & 3 \ 8 & 	ext{blank} & 4 \ 7 & 6 & 5 \end{bmatrix}$$
-                </li>
-                <li>Start state:
-                  $$	ext{Start} = egin{bmatrix} 2 & 8 & 3 \ 1 & 	ext{blank} & 4 \ 7 & 6 & 5 \end{bmatrix}$$
-                </li>
-              </ul>
-
-              <p><strong>2. Step-by-Step Search Tree Expansion:</strong></p>
-              <ol>
-                <li><strong>Depth 0 (Root Node):</strong>
-                  <ul>
-                    <li>Comparing Start to Goal: Tiles 1, 2, and 8 are misplaced. Tiles 3, 4, 5, 6, 7 are in goal positions.</li>
-                    <li>$g(	ext{Root}) = 0$, $h_1(	ext{Root}) = 3$ (or 4 depending on numbering). Here $h_1 = 4$.</li>
-                    <li>$f(	ext{Root}) = 0 + 4 = \mathbf{4}$.</li>
-                  </ul>
-                </li>
-                <li><strong>Depth 1 Successors (Blank Moves):</strong>
-                  <ul>
-                    <li><strong>Action UP (slide 8 down):</strong> Tiles misplaced $= 5$. $f = 1 + 5 = 6$.</li>
-                    <li><strong>Action LEFT (slide 1 right):</strong> Moving tile 1 places it closer to goal. Tiles misplaced $= 3$. $f = 1 + 3 = \mathbf{4}$ &starf; (Minimum $f$).</li>
-                    <li><strong>Action RIGHT (slide 4 left):</strong> Tiles misplaced $= 5$. $f = 1 + 5 = 6$.</li>
-                    <li><strong>Action DOWN (slide 6 up):</strong> Tiles misplaced $= 5$. $f = 1 + 5 = 6$.</li>
-                  </ul>
-                </li>
-                <li><strong>OPEN Priority Queue Selection:</strong>
-                  <ul>
-                    <li>Node <code>LEFT</code> has the lowest $f(n) = 4$, so it is chosen for immediate expansion.</li>
-                    <li>All three sibling nodes with $f(n) = 6$ are preserved in the OPEN list without expansion.</li>
-                  </ul>
-                </li>
-                <li><strong>Depth 2 Successor from Node LEFT:</strong>
-                  <ul>
-                    <li>From $egin{bmatrix} 2 & 8 & 3 \ 	ext{blank} & 1 & 4 \ 7 & 6 & 5 \end{bmatrix}$, moving UP slides 2 into its goal position, reducing misplaced tiles to 2.</li>
-                    <li>$g = 2$, $h_1 = 2 \implies f = 2 + 2 = 4$. Continuing down this branch reaches the goal in 4 total moves with $f=4$ throughout!</li>
-                  </ul>
-                </li>
-              </ol>
-            </div>
-          </details>
-        </div>
-
-        <!-- CIE-1 OCT 2025 Q3.b -->
-        <div class="archive-item">
-          <div class="archive-header">
-            <span class="archive-source">Ramaiah CIE-1 &bull; October 29, 2025 &bull; Question 3.b</span>
-            <span class="archive-marks">[4 Marks]</span>
-          </div>
-          <p class="archive-q"><strong>"Compare Uninformed Search with Uniform Cost Search (UCS). Explain their time and space complexities."</strong></p>
-
-          <details class="model-answer">
-            <summary class="reveal-btn">Show Complete Step-by-Step Model Answer</summary>
-            <div class="qa-answer">
-              <p><strong>1. Distinction:</strong></p>
-              <ul>
-                <li><strong>Standard Uninformed Search (BFS):</strong> Expands nodes in FIFO order based purely on <em>tree depth</em> (number of hops from root). Assumes all action step costs are identical ($c=1$).</li>
-                <li><strong>Uniform Cost Search (UCS / Dijkstra's Search):</strong> Expands nodes in order of <em>accumulated path cost</em> $g(n)$ using a priority queue. Works on arbitrary, non-uniform positive edge step costs $c(s, a, s') \ge \epsilon > 0$.</li>
-              </ul>
-
-              <p><strong>2. Complexity Derivation:</strong></p>
-              <ul>
-                <li>Let $C^*$ be the optimal path cost to the goal, and let $\epsilon$ be the minimum step cost between any two connected nodes.</li>
-                <li>In the worst case, the search may explore nodes along paths up to depth $\lfloor C^* / \epsilon 
-floor$.</li>
-                <li><strong>Time Complexity:</strong>
-                  $$\mathbf{O\left(b^{1 + \lfloor C^* / \epsilon 
-floor}
-ight)}$$
-                  If all step costs are equal ($\epsilon = c$), then $C^* / \epsilon = d$, and time complexity simplifies to $O(b^d)$, matching standard BFS.
-                </li>
-                <li><strong>Space Complexity:</strong>
-                  $$\mathbf{O\left(b^{1 + \lfloor C^* / \epsilon 
-floor}
-ight)}$$
-                  UCS must store all explored and frontier nodes in the priority queue to maintain global minimum-cost ordering.
-                </li>
-              </ul>
-
-              <p><strong>3. Optimality Condition:</strong></p>
-              <p>UCS is guaranteed optimal <strong>if and only if all step costs are strictly positive</strong> ($c \ge \epsilon > 0$). If zero-cost or negative-cost cycles exist, UCS can enter infinite loops without advancing towards the goal.</p>
-            </div>
-          </details>
-        </div>
-
-        <!-- AUTHENTIC MODEL QUESTION / SEE ARCHIVE -->
-        <div class="archive-item">
-          <div class="archive-header">
-            <span class="archive-source">Ramaiah SEE Archive &bull; Model Question Paper</span>
-            <span class="archive-marks">[8 Marks]</span>
-          </div>
-          <p class="archive-q"><strong>"Prove the optimality of A* search for: (a) Tree search under an admissible heuristic, (b) Graph search under a consistent (monotonic) heuristic."</strong></p>
-
-          <details class="model-answer">
-            <summary class="reveal-btn">Show Complete Step-by-Step Model Answer</summary>
-            <div class="qa-answer">
-              <p><strong>(a) Optimality Proof for Tree Search ($A^*$ with Admissible Heuristic):</strong></p>
-              <ol>
-                <li>Suppose $G_2$ is a suboptimal goal node on the OPEN list, so $g(G_2) > C^*$, where $C^*$ is the optimal solution cost. Since $G_2$ is a goal node, $h(G_2) = 0$, giving $f(G_2) = g(G_2) > C^*$.</li>
-                <li>Let $n$ be an unexpanded node on the OPEN list that lies on an optimal path to the optimal goal $G$.</li>
-                <li>Because $h(n)$ is admissible ($h(n) \le h^*(n)$):
-                  $$f(n) = g(n) + h(n) \le g(n) + h^*(n) = C^*$$
-                </li>
-                <li>Combining both inequalities:
-                  $$f(n) \le C^* < f(G_2)$$
-                </li>
-                <li>Since $f(n) < f(G_2)$, the priority queue will pop node $n$ before $G_2$. By induction, all nodes on the optimal path are expanded before $G_2$ can ever be popped. Therefore, $A^*$ tree search never selects a suboptimal goal. $lacksquare$</li>
-              </ol>
-
-              <p><strong>(b) Optimality Proof for Graph Search ($A^*$ with Consistent Heuristic):</strong></p>
-              <ol>
-                <li>A heuristic is <strong>consistent (monotonic)</strong> if for every node $n$ and every successor $n'$ generated by action $a$:
-                  $$h(n) \le c(n, a, n') + h(n')$$
-                </li>
-                <li>Adding $g(n)$ to both sides:
-                  $$g(n) + h(n) \le g(n) + c(n, a, n') + h(n')$$
-                  $$f(n) \le g(n') + h(n') = f(n')$$
-                </li>
-                <li>Thus, <strong>$f(n)$ is monotonically non-decreasing along any path</strong>.</li>
-                <li>Consequently, whenever $A^*$ selects a node $n$ for expansion from the OPEN list, the path found to $n$ is guaranteed to be optimal. No previously expanded node on the CLOSED list ever needs to be reopened, guaranteeing graph search optimality. $lacksquare$</li>
-              </ol>
-            </div>
-          </details>
-        </div>
-
-        <!-- AUTHENTIC ARCHIVE: SIMULATED ANNEALING -->
-        <div class="archive-item">
-          <div class="archive-header">
-            <span class="archive-source">Ramaiah AI Question Bank &bull; Stochastic Optimization</span>
-            <span class="archive-marks">[6 Marks]</span>
-          </div>
-          <p class="archive-q"><strong>"Explain the operation of Simulated Annealing. Detail how the cooling schedule and Boltzmann probability $P = e^{\Delta E / T}$ prevent the search from getting trapped in local maxima."</strong></p>
-
-          <details class="model-answer">
-            <summary class="reveal-btn">Show Complete Step-by-Step Model Answer</summary>
-            <div class="qa-answer">
-              <p><strong>1. Inspiration &amp; Algorithmic Framework:</strong></p>
-              <p>Adapted from metallurgical annealing (gradual cooling of molten metals to reach low-energy crystalline states), Simulated Annealing escapes local maxima by combining greedy hill-climbing with stochastic exploration.</p>
-
-              <p><strong>2. Downhill Move Acceptance Rule:</strong></p>
-              <ul>
-                <li>At state $s$, pick a random neighboring state $s'$. Compute energy difference $\Delta E = E(s') - E(s)$.</li>
-                <li>If $\Delta E > 0$ (uphill move towards improvement), the move is <strong>always accepted</strong>.</li>
-                <li>If $\Delta E \le 0$ (downhill move), the move is accepted probabilistically with <strong>Boltzmann probability</strong>:
-                  $$P = e^{\Delta E / T}$$
-                  where $T > 0$ is the current temperature parameter.
-                </li>
-              </ul>
-
-              <p><strong>3. Role of Temperature ($T$) and Cooling Schedule:</strong></p>
-              <ul>
-                <li><strong>Initial High Temperature ($T \gg 0$):</strong> When $T$ is very large, $\Delta E / T pprox 0 \implies P pprox e^0 = 1$. The search accepts almost all downhill moves, behaving like a random walk that freely explores the entire landscape without getting trapped.</li>
-                <li><strong>Cooling Progression ($T_{k+1} = lpha T_k, 0.8 \le lpha \le 0.99$):</strong> As $T$ decreases, the probability $P$ of accepting worse moves drops exponentially. The agent becomes increasingly selective, accepting only shallow downhill moves.</li>
-                <li><strong>Freezing Phase ($T 	o 0$):</strong> As $T 	o 0$, $P 	o 0$. Downhill moves are strictly rejected, and the algorithm smoothly degenerates into standard greedy hill-climbing, locking cleanly into the nearest global peak.</li>
-              </ul>
-            </div>
-          </details>
-        </div>
-      </section>
-
-            <section id="practice-problems" class="note-section">
-        <div class="section-badge">&nabla; PRACTICE</div>
-        <h2 class="section-title">Verified High-Yield Practice Problems</h2>
-        <p class="section-lead">Test your problem-solving skills with these exam-caliber problems. All numerical calculations and algorithmic steps are verified against <code>audit/verify/ai/verify_ai_u2.py</code>:</p>
-
-        <!-- PRACTICE 1: BFS MEMORY BOTTLENECK -->
-        <div class="problem-card">
-          <div class="problem-header">
-            <span class="problem-tag">PRACTICE 1 &bull; BFS EXPONENTIAL MEMORY ANALYSIS</span>
-          </div>
-          <h4 class="problem-title">In a search tree with branching factor $b = 10$ and depth $d = 6$, calculate the number of nodes stored in memory by BFS if each node requires 100 bytes. What happens at depth $d = 8$?</h4>
-          <details>
-            <summary class="reveal-btn">Show Step-by-Step Solution</summary>
-            <div class="qa-answer">
-              <p><strong>1. Memory Consumption at Depth $d = 6$:</strong></p>
-              $$	ext{Total Nodes Stored} pprox b^d = 10^6 = 1,000,000	ext{ nodes}$$
-              $$	ext{Memory} = 1,000,000 	imes 100	ext{ bytes} = 100,000,000	ext{ bytes} pprox \mathbf{100	ext{ MB}}$$
-              <p><strong>2. Memory Consumption at Depth $d = 8$:</strong></p>
-              $$	ext{Total Nodes Stored} pprox 10^8 = 100,000,000	ext{ nodes}$$
-              $$	ext{Memory} = 10^8 	imes 100	ext{ bytes} = 10,000,000,000	ext{ bytes} pprox \mathbf{10	ext{ GB}}$$
-              <p><em>Takeaway:</em> BFS memory scales exponentially ($O(b^d)$). In contrast, IDDFS achieves the exact same completeness and optimality at depth 8 while requiring only linear memory $O(bd) = 10 	imes 8 	imes 100	ext{ bytes} = \mathbf{8	ext{ KB}}$!</p>
-            </div>
-          </details>
-        </div>
-
-        <!-- PRACTICE 2: A* STEP-BY-STEP TRACE -->
-        <div class="problem-card">
-          <div class="problem-header">
-            <span class="problem-tag">PRACTICE 2 &bull; A* GRAPH SEARCH NUMERICAL TRACE</span>
-          </div>
-          <h4 class="problem-title">Trace A* search on the graph with nodes $S, A, B, C, D, G$, edge step costs $c(S,A)=1, c(S,B)=4, c(A,B)=2, c(A,C)=5, c(B,C)=2, c(C,D)=2, c(D,G)=1, c(C,G)=4$, and heuristic values $h(S)=7, h(A)=6, h(B)=4, h(C)=2, h(D)=1, h(G)=0$. Find the optimal path and cost.</h4>
-          <details>
-            <summary class="reveal-btn">Show Step-by-Step Solution</summary>
-            <div class="qa-answer">
-              <p>Step-by-step priority queue expansion log (verified via <code>audit/verify/ai/verify_ai_u2.py</code>):</p>
-              <ol>
-                <li><strong>Step 1:</strong> Pop $S$ ($g=0, h=7, f=7$). Successors: $A$ ($g=1, h=6, f=7$), $B$ ($g=4, h=4, f=8$).</li>
-                <li><strong>Step 2:</strong> Pop $A$ ($g=1, h=6, f=7$). Successors: $B$ via $A$ ($g=3, h=4, f=7$), $C$ via $A$ ($g=6, h=2, f=8$).</li>
-                <li><strong>Step 3:</strong> Pop $B$ ($g=3, h=4, f=7$). Successor: $C$ via $B$ ($g=5, h=2, f=7$).</li>
-                <li><strong>Step 4:</strong> Pop $C$ ($g=5, h=2, f=7$). Successors: $D$ ($g=7, h=1, f=8$), $G$ ($g=9, h=0, f=9$).</li>
-                <li><strong>Step 5:</strong> Pop $D$ ($g=7, h=1, f=8$). Successor: $G$ ($g=8, h=0, f=8$).</li>
-                <li><strong>Step 6:</strong> Pop $G$ ($g=8, h=0, f=8$). Goal reached!</li>
-              </ol>
-              <p><strong>Optimal Path:</strong> $\mathbf{S 	o A 	o B 	o C 	o D 	o G}$ with <strong>Optimal Cost = 8.0</strong>.</p>
-            </div>
-          </details>
-        </div>
-
-        <!-- PRACTICE 3: CONSISTENCY IMPLIES ADMISSIBILITY -->
-        <div class="problem-card">
-          <div class="problem-header">
-            <span class="problem-tag">PRACTICE 3 &bull; HEURISTIC CONSISTENCY PROOF</span>
-          </div>
-          <h4 class="problem-title">Prove mathematically by mathematical induction that every consistent (monotonic) heuristic is necessarily admissible.</h4>
-          <details>
-            <summary class="reveal-btn">Show Step-by-Step Solution</summary>
-            <div class="qa-answer">
-              <p><strong>Proof:</strong></p>
-              <ol>
-                <li>By definition of consistency, for any state $n$ and successor $n'$ via action $a$:
-                  $$h(n) \le c(n, a, n') + h(n')$$
-                </li>
-                <li>Let $n = n_0 	o n_1 	o n_2 	o \dots 	o n_k = G$ be the optimal path from node $n$ to goal $G$.</li>
-                <li>Applying the consistency inequality along this optimal chain:
-                  $$h(n_0) \le c(n_0, a_1, n_1) + h(n_1)$$
-                  $$h(n_0) \le c(n_0, a_1, n_1) + c(n_1, a_2, n_2) + h(n_2)$$
-                  $$h(n_0) \le \sum_{i=0}^{k-1} c(n_i, a_{i+1}, n_{i+1}) + h(G)$$
-                </li>
-                <li>Since $G$ is a goal state, $h(G) = 0$.</li>
-                <li>The sum of optimal step costs is by definition the true optimal cost $h^*(n_0)$:
-                  $$h(n_0) \le h^*(n_0) + 0 = h^*(n_0)$$
-                </li>
-                <li>Therefore, $h(n) \le h^*(n)$ for all nodes $n$, proving $h$ is admissible. $lacksquare$</li>
-              </ol>
-            </div>
-          </details>
-        </div>
-
-        <!-- PRACTICE 4: MANHATTAN DISTANCE & DOMINANCE -->
-        <div class="problem-card">
-          <div class="problem-header">
-            <span class="problem-tag">PRACTICE 4 &bull; 8-PUZZLE HEURISTIC DOMINANCE</span>
-          </div>
-          <h4 class="problem-title">Calculate the Manhattan distance heuristic $h_2$ for the 8-puzzle start state where tile 5 is at $(1, 3)$ and goal is $(3, 2)$. Prove why $h_2$ strictly dominates $h_1$ (misplaced tiles).</h4>
-          <details>
-            <summary class="reveal-btn">Show Step-by-Step Solution</summary>
-            <div class="qa-answer">
-              <p><strong>1. Manhattan Calculation for Tile 5:</strong></p>
-              $$d_M(5) = |x_1 - x_2| + |y_1 - y_2| = |1 - 3| + |3 - 2| = 2 + 1 = \mathbf{3	ext{ steps}}$$
-              <p><strong>2. Dominance Proof ($h_2(n) \ge h_1(n)$):</strong></p>
-              <ul>
-                <li>For any misplaced tile $t$, it must move at least 1 square to reach its goal position $\implies d_M(t) \ge 1$.</li>
-                <li>For any tile already in its goal position, $d_M(t) = 0$.</li>
-                <li>Therefore:
-                  $$h_2(n) = \sum_{t=1}^{8} d_M(t) \ge \sum_{t 	ext{ misplaced}} 1 = h_1(n)$$
-                </li>
-                <li>Since $h_2(n) \ge h_1(n)$ for all states $n$, $h_2$ <strong>dominates</strong> $h_1$. As a consequence, $A^*$ using $h_2$ will expand a subset of the nodes expanded by $A^*$ using $h_1$, saving substantial computation.</li>
-              </ul>
-            </div>
-          </details>
-        </div>
-
-        <!-- PRACTICE 5: SIMULATED ANNEALING PROBABILITIES -->
-        <div class="problem-card">
-          <div class="problem-header">
-            <span class="problem-tag">PRACTICE 5 &bull; BOLTZMANN PROBABILITY CALCULATION</span>
-          </div>
-          <h4 class="problem-title">In Simulated Annealing with $\Delta E = -5.0$, compute the exact acceptance probability $P = e^{\Delta E / T}$ at $T = 1000	ext{ K}, 100	ext{ K}, 10	ext{ K}$, and $1	ext{ K}$.</h4>
-          <details>
-            <summary class="reveal-btn">Show Step-by-Step Solution</summary>
-            <div class="qa-answer">
-              <p>Computed via <code>audit/verify/ai/verify_ai_u2.py</code>:</p>
-              <ul>
-                <li>At $T = 1000	ext{ K}$: $P = e^{-5 / 1000} = e^{-0.005} pprox \mathbf{0.995012	ext{ (99.50%)}}$.</li>
-                <li>At $T = 100	ext{ K}$: $P = e^{-5 / 100} = e^{-0.05} pprox \mathbf{0.951229	ext{ (95.12%)}}$.</li>
-                <li>At $T = 10	ext{ K}$: $P = e^{-5 / 10} = e^{-0.5} pprox \mathbf{0.606531	ext{ (60.65%)}}$.</li>
-                <li>At $T = 1	ext{ K}$: $P = e^{-5 / 1} = e^{-5.0} pprox \mathbf{0.006738	ext{ (0.67%)}}$.</li>
-              </ul>
-              <p><em>Conclusion:</em> At high $T$, worse moves are accepted with $99.5\%$ probability (allowing escapes from local maxima). Near $T=1$, the acceptance rate drops below $1\%$, forcing convergence.</p>
-            </div>
-          </details>
-        </div>
-
-        <!-- PRACTICE 6: UNIFORM COST SEARCH VS DIJKSTRA -->
-        <div class="problem-card">
-          <div class="problem-header">
-            <span class="problem-tag">PRACTICE 6 &bull; UCS GOAL TEST TIMING &amp; ZERO COSTS</span>
-          </div>
-          <h4 class="problem-title">Why must Uniform Cost Search apply the goal test when a node is selected for EXPANSION (popped from priority queue), rather than when it is GENERATED (inserted into queue)?</h4>
-          <details>
-            <summary class="reveal-btn">Show Step-by-Step Solution</summary>
-            <div class="qa-answer">
-              <p><strong>Answer:</strong></p>
-              <ul>
-                <li>If the goal test were applied when a node is <em>generated</em>, UCS could stop immediately upon discovering the first path to the goal.</li>
-                <li>However, that first path might have a high step cost (e.g., $S 	o G$ with cost 10). A much cheaper path might exist (e.g., $S 	o A 	o B 	o G$ with total cost $1+1+1 = 3$), but its intermediate nodes have not yet been expanded!</li>
-                <li>By testing for the goal only when a node is <strong>popped for expansion</strong>, UCS guarantees that all nodes with path cost less than $g(G)$ have already been expanded. This ensures that when $G$ is popped, no cheaper path to $G$ can possibly exist, preserving mathematical optimality.</li>
-              </ul>
-            </div>
-          </details>
-        </div>
-      </section>
-
-
-      <!-- Unit Navigation Footer -->
       <footer class="unit-nav-footer">
         <a href="../unit1/unit-1-notes.html" class="nav-arrow-btn">
-          <span class="nav-arrow-sub">← Previous</span>
+          <span class="nav-arrow-sub">&larr; Previous</span>
           <span class="nav-arrow-title">Unit 1 Notes</span>
         </a>
         <a href="../../../index.html#subject/ai" class="nav-arrow-btn nav-back-center" style="text-align: center;">
           <span class="nav-arrow-sub">Course Portal</span>
-          <span class="nav-arrow-title">ISE552 Overview</span>
+          <span class="nav-arrow-title">AI Overview</span>
         </a>
-        <a href="../pyq/pyq-answers.html" class="nav-arrow-btn" style="text-align: right;">
-          <span class="nav-arrow-sub">Next →</span>
-          <span class="nav-arrow-title">CIE-1 PYQ Bank</span>
+        <a href="../unit3/unit-3-notes.html" class="nav-arrow-btn" style="text-align: right;">
+          <span class="nav-arrow-sub">Next &rarr;</span>
+          <span class="nav-arrow-title">Unit 3 Notes</span>
         </a>
       </footer>
 
-      <!-- Prescribed Syllabus Disclaimer -->
       <p class="reference-disclaimer">
-        AI-assisted study notes written from the official syllabus. Verify against the prescribed textbook and your faculty's notes before the exam.
+        24ISE552 &middot; Artificial Intelligence &middot; Unit 2 &middot; Aligned with the official MSRIT 24ISE552 syllabus, prescribed textbooks &amp; past CIE/SEE papers. Verify any faculty-specific conventions before the exam.
       </p>
     </main>
   </div>
 
-  <!-- Shared Scripts: KaTeX Auto-Render & Notes Client Engine -->
   <script src="../../../assets/katex/katex.min.js"></script>
   <script src="../../../assets/katex/contrib/auto-render.min.js"></script>
   <script src="../../../js/notes.js"></script>
