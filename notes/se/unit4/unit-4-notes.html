@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Unit 4: Software Testing, Evolution & Maintenance | SE Notes | SEM 5 ISE</title>
-  <meta name="description" content="Complete illustrated study notes for Software Engineering (24IS52) Unit 4: development testing, TDD, equivalence partitioning, boundary value testing (NextDate & Triangle problems), verification & validation, release/user testing, software evolution, legacy systems & maintenance.">
+  <title>Unit 4: Software Testing & Evolution | SE Notes | SEM 5 ISE</title>
+  <meta name="description" content="Syllabus-aligned study notes for Software Engineering (24IS52) Unit 4: Development testing, TDD, Equivalence Partitioning, BVT, Release & User testing, Software Evolution, Legacy Systems & Maintenance with 2023-2026 solved PYQs.">
 
   <!-- Prevent Theme Flash -->
   <script>
@@ -27,13 +27,9 @@
   <link rel="stylesheet" href="../../../css/notes.css">
 </head>
 <body>
-  <!-- Accessibility Skip Link -->
   <a href="#main-content" class="skip-link">Skip to main notes</a>
-
-  <!-- Top Reading Progress Bar -->
   <div id="reading-progress-bar" role="progressbar" aria-label="Reading progress" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
 
-  <!-- Sticky Topbar Navigation -->
   <header class="notes-topbar">
     <div class="notes-topbar-inner">
       <div class="topbar-left">
@@ -69,7 +65,6 @@
     </div>
   </header>
 
-  <!-- Mobile 'On this page' Trigger Pill (under 1024px only) -->
   <div class="mobile-toc-bar">
     <button id="mobile-toc-btn" class="mobile-toc-pill" aria-expanded="false" aria-controls="notes-sidebar">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
@@ -78,9 +73,7 @@
     </button>
   </div>
 
-  <!-- Page Layout Container (max-width 1200px, 2 columns on desktop) -->
   <div class="notes-container">
-    <!-- Desktop Sticky Sidebar / Mobile Sheet Modal -->
     <aside class="notes-sidebar" id="notes-sidebar" aria-label="Table of Contents">
       <div class="sidebar-header">
         <span class="sidebar-label">Unit 4 contents</span>
@@ -91,25 +84,23 @@
       <nav class="toc-nav" id="toc-nav">
         <ol class="toc-list">
           <li class="toc-item"><a href="#study-guide" class="toc-link">How to use this guide</a></li>
-          <li class="toc-item"><a href="#testing-foundations" class="toc-link">1. Software testing foundations and development testing</a></li>
-          <li class="toc-item"><a href="#equivalence" class="toc-link">2a. Equivalence partitioning</a></li>
-          <li class="toc-item"><a href="#bvt" class="toc-link">2b. Boundary Value Testing (BVT)</a></li>
-          <li class="toc-item"><a href="#nextdate-triangle" class="toc-link">3. PYQs: NextDate, triangle equivalence classes and Venn testing</a></li>
-          <li class="toc-item"><a href="#testing-levels-evolution" class="toc-link">4. Testing levels, V&amp;V, release and user testing</a></li>
-          <li class="toc-item"><a href="#evolution-legacy" class="toc-link">5. Software evolution, legacy systems and maintenance</a></li>
-          <li class="toc-item"><a href="#lab" class="toc-link">9. Lab guide: JUnit/PyTest, CI and test-case writing</a></li>
+          <li class="toc-item"><a href="#overview" class="toc-link">1. Unit IV overview</a></li>
+          <li class="toc-item"><a href="#testing-foundations" class="toc-link">2. Development testing, TDD & cyclomatic complexity</a></li>
+          <li class="toc-item"><a href="#bvt" class="toc-link">3. Boundary Value Testing (BVT) & formulas</a></li>
+          <li class="toc-item"><a href="#equivalence" class="toc-link">4. Equivalence Partitioning & NextDate/Triangle cases</a></li>
+          <li class="toc-item"><a href="#testing-levels-evolution" class="toc-link">5. Verification, validation, release & user testing</a></li>
+          <li class="toc-item"><a href="#evolution-legacy" class="toc-link">6. Software evolution, legacy systems & maintenance</a></li>
+          <li class="toc-item"><a href="#revision" class="toc-link">7. Unit IV PYQ map & checklist</a></li>
         </ol>
       </nav>
     </aside>
     <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
 
-    <!-- Main Content Column (max-width 760px, 72ch line length) -->
     <main class="notes-main" id="main-content">
-      <!-- Unit Header Hero Card -->
       <header class="notes-header-card" id="hero">
-        <div class="header-mono-label">24IS52 · UNIT 4 · ~50 min read</div>
-        <h1 class="notes-headline">Software Testing, Evolution and Maintenance</h1>
-        <p class="notes-subheadline">Unit/component/system testing · TDD · equivalence partitioning & boundary value analysis · V&amp;V, release &amp; user acceptance testing · Lehman laws, legacy systems &amp; reengineering.</p>
+        <div class="header-mono-label">24IS52 &middot; UNIT 4 &middot; ~55 min read</div>
+        <h1 class="notes-headline">Software Testing, Evolution &amp; Maintenance</h1>
+        <p class="notes-subheadline">Development Testing &amp; TDD &middot; Equivalence Partitioning &amp; BVT (`NextDate`, `Triangle`) &middot; Release &amp; User Testing &middot; Software Evolution, Legacy Systems &amp; Reengineering.</p>
 
         <div class="syllabus-card">
           <div class="syllabus-header-row">
@@ -117,10 +108,8 @@
             <span>OFFICIAL SYLLABUS TOPICS COVERED</span>
           </div>
           <ul class="syllabus-list">
-            <li><strong>Development Testing & TDD:</strong> Test pyramid (unit, component, system testing), interface & object class testing, Test-Driven Development (Red-Green-Refactor cycle) & automated testing.</li>
-            <li><strong>Black-Box Test Design:</strong> Normal/robust equivalence partitioning, normal/worst-case Boundary Value Testing (NextDate and Triangle classification worked PYQs).</li>
-            <li><strong>Release & User Testing:</strong> Verification vs Validation, requirements-based/scenario/performance testing, Alpha, Beta & Acceptance testing.</li>
-            <li><strong>Software Evolution & Maintenance:</strong> Evolution processes, Lehman laws, legacy system socio-technical assessment matrix, corrective/adaptive/perfective maintenance & reengineering.</li>
+            <li><strong>Software Testing:</strong> Development testing, Test-driven development (TDD), Release testing &amp; User/Acceptance testing (plus BVT &amp; Equivalence Partitioning).</li>
+            <li><strong>Software Evolution:</strong> Evolution processes, Lehman\'s laws, Legacy system assessment, Refactoring, Reengineering &amp; Software maintenance.</li>
           </ul>
         </div>
         <div class="source-links-card">
@@ -129,18 +118,27 @@
         </div>
       </header>
 
-      <!-- Unit Content Sections -->
-      <section class="note-section" id="study-guide"><div class="kicker">Autumn / Winter academic edition</div>
+      
+      <section class="note-section" id="study-guide">
+<div class="kicker">Autumn / Winter academic edition</div>
 <h2 class="section-title">How to use this guide</h2>
 <p>For a 5-mark answer, write a precise definition, 4–5 key points and a small example/diagram. For an 8–10 mark answer, add structure, process steps, a labelled diagram/table, advantages and limitations, and a short conclusion. For design questions, state actors, responsibilities, relationships and assumptions clearly.</p>
 <div class="callout warn"><strong>Source and scope note:</strong> Source basis: supplied syllabus screenshot (Unit IV) and uploaded SEE PYQs 2023, February 2024, February/March 2025 (IS51), February/March 2025 (IS53/OOO) and January 2026. PYQs are grouped by CO4. For test-case examples where the paper omits an input range, the assumed range is stated explicitly.</div>
 <div><span class="tag">Syllabus mapped</span><span class="tag">Detailed PYQs</span><span class="tag">UML diagrams</span><span class="tag">Solved examples</span><span class="tag">Revision checklists</span></div>
 </section>
-
-      <section class="note-section" id="testing-foundations"><div class="kicker">1. Software testing foundations and development testing</div>
+      <section class="note-section" id="overview">
+<div class="kicker">CO4 · Software verification, testing &amp; evolution</div><h2 class="section-title">1. Unit IV overview</h2>
+<div class="table-wrap"><table>
+<tr><th>Syllabus Module</th><th>Topics Covered</th><th>Key Exam Skills</th></tr>
+<tr><td><strong>Software Testing</strong></td><td>Unit/Component/System testing, V&amp;V, Inspections, TDD (Red-Green-Refactor), Equivalence &amp; BVT, Release &amp; User testing</td><td>Compute \(4n+1, 6n+1, 5^n, 7^n\) test counts; build NextDate/Triangle tables; compare White vs Black-box</td></tr>
+<tr><td><strong>Software Evolution</strong></td><td>Change evolution dynamics, Lehman's Laws, Legacy socio-technical evaluation matrix, Refactoring, Reengineering, Maintenance types</td><td>Classify Corrective/Adaptive/Perfective maintenance &amp; draw Reengineering flow</td></tr>
+</table></div>
+</section>
+      <section class="note-section" id="testing-foundations">
+<div class="kicker">1. Software testing foundations and development testing</div>
 <h2 class="section-title">Software testing</h2>
 <p>Software testing is the dynamic execution of software using selected inputs to reveal failures and provide evidence about quality. A <strong>fault/defect</strong> is a flaw in an artefact; an <strong>error</strong> is an incorrect internal state; a <strong>failure</strong> is externally observable behaviour that does not meet requirements; an <strong>incident</strong> is a recorded event that may require investigation.</p>
-<div class="table-wrap"><table><tr><th>Term</th><th>Meaning</th><th>Example</th></tr><tr><td>Fault / defect</td><td>Incorrect code, design, requirement or data.</td><td>Login code checks password length using the wrong operator.</td></tr><tr><td>Error</td><td>Incorrect internal state produced when a fault executes.</td><td>Failed-attempt counter is not incremented.</td></tr><tr><td>Failure</td><td>Observed service deviates from expected result.</td><td>Unlimited password attempts are accepted.</td></tr><tr><td>Test</td><td>Execution and evaluation with chosen data and expected result.</td><td>Submit an incorrect password repeatedly.</td></tr><tr><td>Test case</td><td>Preconditions, input, execution steps and expected result.</td><td>Valid username + invalid password → reject login.</td></tr></table></div>
+<div class="table-wrap"><table><tr><th>Term</th><th>Meaning</th><th>Example</th></tr><tr><td>Fault / defect</td><td>Incorrect code, design, requirement or data.</td><td>Login code checks password length using the wrong operator.</td></tr><tr><td>Error</td><td>Incorrect internal state produced when a fault executes.</td><td>Failed-attempt counter is not incremented.</td></tr><tr><td>Failure</td><td>Observed service deviates from expected result.</td><td>Unlimited password attempts are accepted.</td></tr><tr><td>Test</td><td>Execution and evaluation with chosen data and expected result.</td><td>Submit an incorrect password repeatedly.</td></tr><tr><td>Test case</td><td>Preconditions, input, execution steps and expected result.</td><td>Valid username + invalid password &rarr; reject login.</td></tr></table></div>
 <h3 class="subsection-title">Testing versus inspection</h3>
 <div class="table-wrap"><table><tr><th>Testing</th><th>Inspection / review</th></tr><tr><td>Executes software.</td><td>Examines an artefact without executing it.</td></tr><tr><td>Can reveal failures caused by runtime conditions.</td><td>Can identify defects directly in requirements, design or code.</td></tr><tr><td>Needs test data and expected results.</td><td>Uses checklists, review roles and defect discussions.</td></tr><tr><td>Cannot prove absence of defects.</td><td>May find problems early, before executable software exists.</td></tr></table></div>
 <h3 class="subsection-title">Development testing levels</h3>
@@ -155,11 +153,11 @@
 <div class="visual-figure"><div class="visual-frame"><svg aria-label="TDD red green refactor" preserveAspectRatio="xMidYMid meet" role="img" style="overflow:visible" viewBox="0 0 820 180"><defs><marker id="tddArrow" markerHeight="10" markerUnits="strokeWidth" markerWidth="10" orient="auto" refx="8" refy="5"><path d="M0 0 L10 5 L0 10 Z" fill="#986b60"></path></marker></defs><g class="vedge"><path d="M240 88 H300" marker-end="url(#tddArrow)"></path><path d="M515 88 H575" marker-end="url(#tddArrow)"></path><path d="M685 130 V155 H135 V130" marker-end="url(#tddArrow)"></path></g>
 <g fill="#702d3c" stroke="#4b2028" stroke-width="1.4"><rect height="80" rx="12" width="210" x="30" y="48"></rect><rect height="80" rx="12" width="210" x="305" y="48"></rect><rect height="80" rx="12" width="210" x="580" y="48"></rect></g>
 <g class="vtext"><text x="135" y="78">RED</text><text x="135" y="102">write failing test</text><text x="410" y="78">GREEN</text><text x="410" y="102">minimum code to pass</text><text x="685" y="78">REFACTOR</text><text x="685" y="102">improve design safely</text></g>
-</svg></div><figcaption>Red → Green → Refactor: write a failing test, implement the smallest change that passes, then improve the code while keeping tests green.</figcaption></div>
+</svg></div><figcaption>Red &rarr; Green &rarr; Refactor: write a failing test, implement the smallest change that passes, then improve the code while keeping tests green.</figcaption></div>
 <p>TDD encourages executable specifications, rapid feedback, modular design and regression protection. It does not replace system, performance, usability or acceptance testing. Poorly designed tests can over-couple to implementation details.</p>
 <div class="topic-pyq-group"><h3 class="subsection-title">Previous-year questions with detailed answers</h3><div class="pyq"><div class="meta">2023 · Unit IV · Q7(a) · 6 marks</div><h4>Differentiate software testing and inspections with a neat diagram.</h4>
 <p>Testing executes software with selected test cases to expose failures; inspection is a static review of requirements, design or code to find defects without running the program. Inspections can be performed early; tests require an executable item or testable component. Both complement one another.</p>
-<div class="answer"><strong>Sketch:</strong> Requirements/design/code → (Inspection/review) → defects corrected; executable build → (Test cases + expected results) → observed pass/fail and defect report.</div><div class="visual-figure"><div class="visual-frame"><svg aria-label="Testing and inspection comparison" preserveAspectRatio="xMidYMid meet" role="img" style="overflow:visible" viewBox="0 0 820 220"><g class="vedge"><path d="M195 60 H315 M195 160 H315 M510 60 L625 95 M510 160 L625 125"></path></g>
+<div class="answer"><strong>Sketch:</strong> Requirements/design/code &rarr; (Inspection/review) &rarr; defects corrected; executable build &rarr; (Test cases + expected results) &rarr; observed pass/fail and defect report.</div><div class="visual-figure"><div class="visual-frame"><svg aria-label="Testing and inspection comparison" preserveAspectRatio="xMidYMid meet" role="img" style="overflow:visible" viewBox="0 0 820 220"><g class="vedge"><path d="M195 60 H315 M195 160 H315 M510 60 L625 95 M510 160 L625 125"></path></g>
 <g fill="#702d3c" stroke="#4b2028" stroke-width="1.4"><rect height="60" rx="9" width="170" x="25" y="30"></rect><rect height="60" rx="9" width="170" x="25" y="130"></rect><rect height="60" rx="9" width="190" x="320" y="30"></rect><rect height="60" rx="9" width="190" x="320" y="130"></rect><rect height="60" rx="9" width="170" x="625" y="80"></rect></g>
 <g class="vtext" font-size="14"><text x="110" y="55">Requirements /</text><text x="110" y="73">design / code</text><text x="110" y="155">Executable</text><text x="110" y="173">software</text><text x="415" y="55">Inspection / review</text><text x="415" y="73">Static examination</text><text x="415" y="155">Test cases +</text><text x="415" y="173">expected results</text><text x="710" y="105">Defect report</text><text x="710" y="123">and correction</text></g>
 </svg></div><figcaption>Inspection examines artefacts without execution; testing executes software with controlled inputs and expected outcomes. Both can reveal defects and feed correction.</figcaption></div></div><div class="pyq"><div class="meta">2024 · Unit IV · Q7(a) · 8 marks</div><h4>Distinguish verification and validation processes in software testing.</h4>
@@ -184,7 +182,7 @@
 <p><strong>Example: login form.</strong> Black-box tests submit a valid username/password, wrong password, blank values and locked account; expected outcomes come from the specification. White-box tests inspect code branches for password match/mismatch, lockout threshold, null handling and error logging, then design inputs to execute each branch.</p>
 <div class="answer"><strong>Conclusion:</strong> black-box and white-box are complementary. A good test strategy uses both to cover external behaviour and internal implementation structure.</div>
 </div><div class="pyq"><div class="meta">2023 · Unit IV · Q7(c) · 8 marks</div><h4>Explain the benefits of Test-Driven Development (TDD) with a diagram.</h4>
-<p>TDD is an iterative development practice in which a developer writes a small automated test before implementing the behaviour. The cycle is Red → Green → Refactor.</p>
+<p>TDD is an iterative development practice in which a developer writes a small automated test before implementing the behaviour. The cycle is Red &rarr; Green &rarr; Refactor.</p>
 <ol><li><strong>Red:</strong> write a test for the next behaviour and run it; it should fail because the behaviour is not implemented.</li><li><strong>Green:</strong> write the minimum implementation needed to pass the test.</li><li><strong>Refactor:</strong> improve names, structure and duplication while running the tests to preserve behaviour.</li></ol>
 <p><strong>Benefits:</strong> clarifies expected behaviour, provides immediate feedback, builds a regression suite, encourages small modular units and can reveal interface/design problems early. <strong>Limitations:</strong> tests may be brittle, developers may test implementation details, and TDD does not replace integration, system, usability, performance or acceptance testing.</p>
 </div><div class="pyq"><div class="meta">2024 · Unit IV · Q8(a) · 10 marks</div><h4>Illustrate five differences between a software test engineer and a hardware test engineer.</h4>
@@ -197,15 +195,15 @@
 <tr><td>Correction</td><td>Patch code/configuration and redeploy.</td><td>May require component replacement, board redesign or manufacturing rework.</td></tr>
 <tr><td>Coverage</td><td>Statement/branch/path, requirements and input-domain coverage.</td><td>Operating range, tolerance, stress, durability and environmental coverage.</td></tr></table></div>
 <p>Both roles need test planning, traceability, controlled environments, accurate defect reports and regression/retest after correction.</p>
-</div></div></section>
-
-      <section class="note-section" id="equivalence"><div class="kicker">2. Equivalence partitioning and boundary value testing</div>
-<h2 class="section-title">Equivalence partitioning</h2>
-<p>Equivalence partitioning divides the input domain into classes expected to behave similarly. Instead of testing every value, choose representative values from each valid and invalid class. The technique reduces test count while retaining meaningful coverage.</p>
-<h3 class="subsection-title">Example: age field accepts integer ages 18 through 60 inclusive</h3>
-<div class="table-wrap"><table><tr><th>Partition</th><th>Range</th><th>Representative test</th><th>Expected</th></tr><tr><td>Invalid low</td><td>age &lt; 18</td><td>17</td><td>Reject</td></tr><tr><td>Valid</td><td>18 ≤ age ≤ 60</td><td>35</td><td>Accept</td></tr><tr><td>Invalid high</td><td>age &gt; 60</td><td>61</td><td>Reject</td></tr><tr><td>Invalid type</td><td>non-integer / text</td><td>"abc"</td><td>Validation error</td></tr><tr><td>Missing</td><td>null / blank</td><td>blank</td><td>Required-field error</td></tr></table></div>
+</div></div><div class="formula math-equation"><div class="equation-heading">Boundary Value Testing (BVT) test counts for \(n\) variables &amp; McCabe Cyclomatic Complexity</div><div class="math-render">\[\text{Normal BVT} = 4n+1,\quad \text{Robust BVT} = 6n+1,\quad \text{Worst-Case} = 5^n,\quad \text{Robust Worst-Case} = 7^n,\qquad V(G) = E - N + 2P\]</div></div>
+<div class="deepwalk" id="dw-se4-bvt-triangle">
+<h3 class="subsection-title">Detailed PYQ solution: Robust &amp; Worst-Case Test Count Formula + Triangle BVT (Feb/Mar 2025 Q7b/8a/8b, 10m)</h3>
+<div class="step"><strong>1. Why \(5^n\) and \(7^n\):</strong> Normal BVT holds \(n-1\) variables at nominal while varying 1 variable across \(\{\min, \min^+, \max^-, \max\} \implies 4n+1\). <strong>Worst-Case BVT</strong> takes Cartesian product of all 5 points \(\implies \mathbf{5^n}\) cases! <strong>Robust Worst-Case BVT</strong> adds invalid below-min (\(\min^-\)) and above-max (\(\max^+\)) per axis, giving \(7\) values per variable &rArr; \(\mathbf{7^n}\) test cases (<code>343</code> for 3-variable Triangle!).</div>
+<div class="step"><strong>2. Triangle Normal BVT (`1 <= a, b, c <= 200`, nominal = 100):</strong>
+Hold <code>(b=100, c=100)</code>: test <code>a in {1, 2, 100, 199, 200}</code> giving <code>(1,100,100)</code> Isosceles, <code>(2,100,100)</code> Isosceles, <code>(100,100,100)</code> Equilateral, <code>(199,100,100)</code> Isosceles, <code>(200,100,100)</code> Not-a-Triangle (`200 >= 100+100<code>)! Repeating across </code>b<code> and </code>c` gives \(4(3)+1 = \mathbf{13\text{ test cases}}\).</div>
+<div class="step"><strong>3. White-Box McCabe Complexity Example:</strong> A login validator flowgraph with <code>E = 11</code> edges, <code>N = 9</code> nodes (<code>P = 1</code> connected component) has Cyclomatic Complexity \(V(G) = 11 - 9 + 2(1) = \mathbf{4}\), requiring <strong>4 independent basis execution paths</strong> for 100% branch coverage!</div>
+</div>
 </section>
-
       <section class="note-section" id="bvt">
 <h2 class="section-title">Boundary Value Testing (BVT)</h2>
 <p>Defects frequently occur at the edges of ranges: off-by-one errors, incorrect inclusive/exclusive comparisons and array-index mistakes. Normal BVT tests valid boundary values. Robust BVT adds values just outside the valid range.</p>
@@ -231,10 +229,10 @@
 <tr><td>1</td><td>30</td><td>Basic</td><td>6</td><td>Valid class baseline</td></tr><tr><td>2</td><td>17</td><td>Basic</td><td>6</td><td>Only age-low invalid</td></tr>
 <tr><td>3</td><td>61</td><td>Basic</td><td>6</td><td>Only age-high invalid</td></tr><tr><td>4</td><td>30</td><td>Gold</td><td>6</td><td>Only membership invalid</td></tr>
 <tr><td>5</td><td>30</td><td>Basic</td><td>0</td><td>Only duration-low invalid</td></tr><tr><td>6</td><td>30</td><td>Basic</td><td>13</td><td>Only duration-high invalid</td></tr></table></div>
-<p>Then add tests for valid boundary representatives (18,60; duration 1,12) and any cross-field rules (e.g. premium only for age ≥21). One invalid class is isolated per test, so the source of rejection is unambiguous.</p>
+<p>Then add tests for valid boundary representatives (18,60; duration 1,12) and any cross-field rules (e.g. premium only for age \(\ge\)21). One invalid class is isolated per test, so the source of rejection is unambiguous.</p>
 <div class="answer"><strong>Key point:</strong> cover every valid and invalid equivalence class; isolate invalid conditions; include interaction constraints and boundary representatives.</div></div><div class="pyq"><div class="meta">2025 · Unit IV · Q8(a), Q8(b) · 10 marks each; 2025(O) · Unit IV · Q7(b) · 8 marks</div><h4>Explain robust and worst-case boundary value testing for two variables; derive the robust worst-case formula for n variables.</h4>
 <p><strong>Boundary Value Testing (BVT)</strong> selects test values at and immediately around the boundaries of each input range because faults commonly occur at minimum/maximum values and at transitions between valid and invalid input.</p>
-<p>Assume two independent variables have ranges <span aria-label="x belongs to the interval 1 through 10" class="math-inline"><i>x</i> ∈ [1, 10]</span>, <span aria-label="y belongs to the interval 1 through 10" class="math-inline"><i>y</i> ∈ [1, 10]</span>, with nominal values 5 and 5.</p>
+<p>Assume two independent variables have ranges <span aria-label="x belongs to the interval 1 through 10" class="math-inline"><i>x</i> \(\in\) [1, 10]</span>, <span aria-label="y belongs to the interval 1 through 10" class="math-inline"><i>y</i> \(\in\) [1, 10]</span>, with nominal values 5 and 5.</p>
 <h5>1. Normal boundary value analysis</h5>
 <p>For each variable choose five values: minimum, minimum+1, nominal, maximum−1, maximum. Keep all other variables at nominal values.</p>
 <div class="table-wrap"><table><tr><th>Variable varied</th><th>Five test values</th><th>Test cases</th></tr>
@@ -262,14 +260,19 @@
 <tr><td>Normal worst-case</td><td>All 5 values for every variable</td><td><span aria-label="five squared equals twenty-five" class="math-inline">5<sup>2</sup> = 25</span></td><td><span aria-label="five to the power n" class="math-inline">5<sup><i>n</i></sup></span></td></tr>
 <tr><td>Robust worst-case</td><td>All 7 values for every variable</td><td><span aria-label="seven squared equals forty-nine" class="math-inline">7<sup>2</sup> = 49</span></td><td><span aria-label="seven to the power n" class="math-inline">7<sup><i>n</i></sup></span></td></tr></table></div>
 <p>In normal testing, choose minimum, just above minimum, nominal, just below maximum and maximum. Robust adds just-outside values. Worst-case tests every combination; robust worst-case uses the Cartesian product of all seven values per variable.</p>
-<div class="answer"><strong>Exam formulas:</strong> Normal <span aria-label="four n plus one" class="math-inline">4<i>n</i> + 1</span>; Robust <span aria-label="six n plus one" class="math-inline">6<i>n</i> + 1</span>; Normal worst-case <span aria-label="five to the power n" class="math-inline">5<sup><i>n</i></sup></span>; Robust worst-case <span aria-label="seven to the power n" class="math-inline">7<sup><i>n</i></sup></span>.</div></div></div></section>
-
-      <section class="note-section" id="nextdate-triangle"><div class="kicker">3. PYQs: NextDate, triangle equivalence classes and Venn testing</div>
-<h2 class="section-title">Detailed equivalence-class test cases</h2>
+<div class="answer"><strong>Exam formulas:</strong> Normal <span aria-label="four n plus one" class="math-inline">4<i>n</i> + 1</span>; Robust <span aria-label="six n plus one" class="math-inline">6<i>n</i> + 1</span>; Normal worst-case <span aria-label="five to the power n" class="math-inline">5<sup><i>n</i></sup></span>; Robust worst-case <span aria-label="seven to the power n" class="math-inline">7<sup><i>n</i></sup></span>.</div></div></div>
+</section>
+      <section class="note-section" id="equivalence">
+<div class="kicker">2. Equivalence partitioning and boundary value testing</div>
+<h2 class="section-title">Equivalence partitioning</h2>
+<p>Equivalence partitioning divides the input domain into classes expected to behave similarly. Instead of testing every value, choose representative values from each valid and invalid class. The technique reduces test count while retaining meaningful coverage.</p>
+<h3 class="subsection-title">Example: age field accepts integer ages 18 through 60 inclusive</h3>
+<div class="table-wrap"><table><tr><th>Partition</th><th>Range</th><th>Representative test</th><th>Expected</th></tr><tr><td>Invalid low</td><td>age &lt; 18</td><td>17</td><td>Reject</td></tr><tr><td>Valid</td><td>18 \(\le\) age \(\le\) 60</td><td>35</td><td>Accept</td></tr><tr><td>Invalid high</td><td>age &gt; 60</td><td>61</td><td>Reject</td></tr><tr><td>Invalid type</td><td>non-integer / text</td><td>"abc"</td><td>Validation error</td></tr><tr><td>Missing</td><td>null / blank</td><td>blank</td><td>Required-field error</td></tr></table></div><hr><div class="kicker">3. PYQs: NextDate, triangle equivalence classes and Venn testing</div>
+<h3 class="subsection-title">Detailed equivalence-class test cases</h3>
 <div class="pyq"><div class="meta">2025(O) · Unit IV · Q7(c) · 6 marks; January 2026 · Unit IV · Q7(a) · 8 marks</div><h4>Equivalence class testing for NextDate function.</h4>
 <p><strong>Input:</strong> day, month, year. <strong>Output:</strong> the next calendar date. Classes must account for month length, leap years, valid day range and invalid dates.</p>
 <div class="table-wrap"><table><tr><th>Class</th><th>Input condition</th><th>Example</th><th>Expected behaviour</th></tr>
-<tr><td>Valid middle day</td><td>1 ≤ day &lt; last day of month</td><td>15/04/2025</td><td>16/04/2025</td></tr>
+<tr><td>Valid middle day</td><td>1 \(\le\) day &lt; last day of month</td><td>15/04/2025</td><td>16/04/2025</td></tr>
 <tr><td>Valid 30-day month end</td><td>Day=30 in Apr/Jun/Sep/Nov</td><td>30/04/2025</td><td>01/05/2025</td></tr>
 <tr><td>Valid 31-day month end</td><td>Day=31 in Jan/Mar/May/Jul/Aug/Oct/Dec</td><td>31/01/2025</td><td>01/02/2025</td></tr>
 <tr><td>February non-leap end</td><td>28 Feb in non-leap year</td><td>28/02/2025</td><td>01/03/2025</td></tr>
@@ -287,8 +290,8 @@
 <div class="pyq"><div class="meta">2025(O) · Unit IV · Q8(a) · 6 marks; 2025 · Q7(a) · 10 marks; January 2026 · Q8(a) · 8 marks</div><h4>Equivalence classes for triangle problem.</h4>
 <p>Inputs are three integer side lengths a,b,c. First test validity; only then classify a valid triangle.</p>
 <div class="table-wrap"><table><tr><th>Class</th><th>Condition</th><th>Example</th><th>Expected</th></tr>
-<tr><td>Invalid non-positive</td><td>At least one side ≤ 0</td><td>(0,4,5), (−1,2,2)</td><td>Invalid</td></tr>
-<tr><td>Invalid triangle inequality</td><td><span aria-label="triangle inequality conditions" class="math-inline"><i>a</i> + <i>b</i> ≤ <i>c</i>  or  <i>a</i> + <i>c</i> ≤ <i>b</i>  or  <i>b</i> + <i>c</i> ≤ <i>a</i></span></td><td>(2,3,5), (1,2,4)</td><td>Invalid</td></tr>
+<tr><td>Invalid non-positive</td><td>At least one side \(\le\) 0</td><td>(0,4,5), (−1,2,2)</td><td>Invalid</td></tr>
+<tr><td>Invalid triangle inequality</td><td><span aria-label="triangle inequality conditions" class="math-inline"><i>a</i> + <i>b</i> \(\le\) <i>c</i>  or  <i>a</i> + <i>c</i> \(\le\) <i>b</i>  or  <i>b</i> + <i>c</i> \(\le\) <i>a</i></span></td><td>(2,3,5), (1,2,4)</td><td>Invalid</td></tr>
 <tr><td>Equilateral</td><td><span aria-label="a equals b equals c" class="math-inline"><i>a</i> = <i>b</i> = <i>c</i></span> and positive</td><td>(5,5,5)</td><td>Equilateral</td></tr>
 <tr><td>Isosceles</td><td>Exactly two equal, valid inequality</td><td>(5,5,7)</td><td>Isosceles</td></tr>
 <tr><td>Scalene</td><td>All different and valid inequality</td><td>(4,5,6)</td><td>Scalene</td></tr></table></div>
@@ -300,14 +303,14 @@
 <div class="callout warn">These are boundary-value inputs within the stated numeric domain, but the triangle classification oracle should also apply triangle inequality. In an exam, state the input range assumption if the question does not specify it.</div><p class="small"><strong>Source note:</strong> the question does not state a numeric side range. The worked set assumes the common classroom range 1–200; state this assumption if the range is not supplied in the exam.</p></div>
 <div class="pyq"><div class="meta">2025(O) · Unit IV · Q8(a) · 6 marks</div><h4>Venn diagram for “left undone what ought to have been done; done what ought not to have been done”.</h4>
 <p>Let set A represent actions that ought to be done, and set B represent actions actually done.</p>
-<ul><li><strong>A minus B:</strong> ought to be done but was left undone.</li><li><strong>B minus A:</strong> actually done but ought not to have been done.</li><li><strong>A ∩ B:</strong> actions correctly done because they were ought to be done.</li><li><strong>Outside A ∪ B:</strong> neither required nor performed.</li></ul>
+<ul><li><strong>A minus B:</strong> ought to be done but was left undone.</li><li><strong>B minus A:</strong> actually done but ought not to have been done.</li><li><strong>A \(\cap\) B:</strong> actions correctly done because they were ought to be done.</li><li><strong>Outside A \(\cup\) B:</strong> neither required nor performed.</li></ul>
 <div class="visual-figure"><div class="visual-frame"><svg aria-label="Venn diagram ought to be done versus done" preserveAspectRatio="xMidYMid meet" role="img" style="overflow:visible" viewBox="0 0 820 245">
 <circle cx="345" cy="125" fill="#d9c5b9" fill-opacity=".9" r="90" stroke="#702d3c" stroke-width="2"></circle><circle cx="475" cy="125" fill="#b8cdb8" fill-opacity=".85" r="90" stroke="#55715e" stroke-width="2"></circle>
 <g class="vlabel"><text text-anchor="middle" x="290" y="30">A: ought to be done</text><text text-anchor="middle" x="535" y="30">B: actually done</text><text text-anchor="middle" x="275" y="128">Ought, not done</text><text font-size="11" text-anchor="middle" x="410" y="128">Done correctly</text><text text-anchor="middle" x="550" y="128">Done wrongly</text></g>
-</svg></div><figcaption>Two sets: the left-only region is A \ B; the right-only region is B \ A; the intersection is A∩B.</figcaption></div></div>
+</svg></div><figcaption>Two sets: the left-only region is A \ B; the right-only region is B \ A; the intersection is A\(\cap\)B.</figcaption></div></div>
 </section>
-
-      <section class="note-section" id="testing-levels-evolution"><div class="kicker">4. Testing levels, V&amp;V, release and user testing</div>
+      <section class="note-section" id="testing-levels-evolution">
+<div class="kicker">4. Testing levels, V&amp;V, release and user testing</div>
 <h2 class="section-title">Verification and validation</h2>
 <div class="table-wrap"><table><tr><th>Verification</th><th>Validation</th></tr><tr><td>“Are we building the product right?”</td><td>“Are we building the right product?”</td></tr><tr><td>Checks conformance to specification/design.</td><td>Checks whether the product meets user needs and intended use.</td></tr><tr><td>Reviews, inspections, static analysis and some tests.</td><td>System tests, acceptance tests and user evaluation.</td></tr><tr><td>Can be performed on intermediate artefacts.</td><td>Requires evaluating the evolving/complete product in its intended context.</td></tr></table></div>
 <h3 class="subsection-title">Levels of testing in the lifecycle</h3>
@@ -336,9 +339,10 @@
 <li><strong>Correct and retest:</strong> developers fix agreed issues; users rerun affected and regression scenarios.</li>
 <li><strong>Make acceptance decision:</strong> accept, conditionally accept with agreed exceptions, or reject the release.</li></ol>
 <p><strong>Example:</strong> for payroll software, the customer verifies employee setup, attendance import, salary calculation, statutory deductions, payslip generation and audit reports using representative cases.</p>
-</div></div></section>
-
-      <section class="note-section" id="evolution-legacy"><div class="kicker">5. Software evolution, legacy systems and maintenance</div>
+</div></div>
+</section>
+      <section class="note-section" id="evolution-legacy">
+<div class="kicker">5. Software evolution, legacy systems and maintenance</div>
 <h2 class="section-title">Software evolution</h2>
 <p>Software evolution is the process of changing a system after delivery so that it continues to satisfy changing business, technology, legal and operational needs. Change is normal because organisations, platforms, users and external interfaces change.</p>
 <h3 class="subsection-title">Evolution process</h3>
@@ -357,7 +361,7 @@
 <div class="visual-figure"><div class="visual-frame"><svg aria-label="Software reengineering process" preserveAspectRatio="xMidYMid meet" role="img" style="overflow:visible" viewBox="0 0 900 220"><defs><marker id="reengArrow" markerHeight="10" markerUnits="strokeWidth" markerWidth="10" orient="auto" refx="8" refy="5"><path d="M0 0 L10 5 L0 10 Z" fill="#986b60"></path></marker></defs><g class="vedge"><path d="M165 106 H190" marker-end="url(#reengArrow)"></path><path d="M350 106 H375" marker-end="url(#reengArrow)"></path><path d="M535 106 H560" marker-end="url(#reengArrow)"></path><path d="M720 106 H745" marker-end="url(#reengArrow)"></path></g>
 <g fill="#702d3c" stroke="#4b2028" stroke-width="1.3"><rect height="82" rx="9" width="155" x="10" y="65"></rect><rect height="82" rx="9" width="155" x="195" y="65"></rect><rect height="82" rx="9" width="155" x="380" y="65"></rect><rect height="82" rx="9" width="155" x="565" y="65"></rect><rect height="82" rx="9" width="140" x="750" y="65"></rect></g>
 <g class="vtext" font-size="14"><text x="87" y="93">Source</text><text x="87" y="114">system</text><text x="272" y="93">Inventory</text><text x="272" y="114">analysis</text><text x="457" y="93">Document</text><text x="457" y="114">restructuring</text><text x="642" y="93">Code / data</text><text x="642" y="114">reengineering</text><text x="820" y="93">Modernised</text><text x="820" y="114">system</text></g>
-<text class="vnote" x="450" y="190">Reengineering improves internal structure while preserving required external functionality.</text></svg></div><figcaption>One general process: inventory analysis → document restructuring → reverse engineering → code/data restructuring → forward engineering and regression tests.</figcaption></div>
+<text class="vnote" x="450" y="190">Reengineering improves internal structure while preserving required external functionality.</text></svg></div><figcaption>One general process: inventory analysis &rarr; document restructuring &rarr; reverse engineering &rarr; code/data restructuring &rarr; forward engineering and regression tests.</figcaption></div>
 <p>Typical activities include source-code translation, reverse engineering to recover design/requirements, program restructuring, data restructuring and forward engineering to rebuild the system. Regression testing checks that the transformed system preserves expected behaviour.</p>
 <div class="topic-pyq-group"><h3 class="subsection-title">Previous-year questions with detailed answers</h3><div class="pyq"><div class="meta">2023 · Unit IV · Q8(b) · 8 marks</div><h4>Legacy system management with a suitable example.</h4>
 <p>A legacy payroll system may still contain trusted salary and tax rules but run on an unsupported platform. Assess business value, technical quality, operational risk and maintenance cost. If value is high and replacement risk is high, retain and maintain short term; wrap it with APIs to isolate users; incrementally migrate data and functions; retire it after reconciliation and user acceptance. Mention the cost/risk of each option.</p></div><div class="pyq"><div class="meta">2024 · Unit IV · Q8(b) · 10 marks</div><h4>Defects encountered at different phases of software lifecycle.</h4>
@@ -365,11 +369,8 @@
 <ol><li><strong>Inventory analysis:</strong> identify candidate systems/modules and rank them by business value, maintenance cost and technical condition.</li><li><strong>Document restructuring:</strong> update or recreate missing/obsolete documentation.</li><li><strong>Reverse engineering:</strong> analyse code/data to recover design, architecture and business rules.</li><li><strong>Code restructuring:</strong> simplify control flow, remove duplication and improve modularity without changing required behaviour.</li><li><strong>Data restructuring:</strong> clean and transform files/database structures, preserving data meaning and integrity.</li><li><strong>Forward engineering:</strong> rebuild, migrate or wrap the system using recovered knowledge.</li><li><strong>Regression testing:</strong> verify that existing required behaviours still work after transformation.</li></ol>
 <p>Example: modernising a legacy payroll system. Recover salary/tax rules, restructure the code and data, create APIs or migrate to a new platform, then reconcile payroll outputs against the old system and acceptance cases.</p></div></div>
 <h3 class="subsection-title">How to answer legacy management and reengineering</h3>
-<p>For a legacy-system question, explain why the system remains valuable (business rules, data and user dependence), assess business value and technical quality, compare options (continue, replace, reengineer, transform/wrap), and justify the chosen approach. For reengineering, draw inventory analysis → document restructuring → reverse engineering → code/data restructuring → forward engineering and regression testing. State that required external behaviour should be preserved unless a change is authorised.</p>
-</section>
-
-      <section class="note-section" id="lab"><div class="kicker">9. Lab guide: JUnit/PyTest, CI and test-case writing</div>
-<h2 class="section-title">Lab exercises from the syllabus</h2>
+<p>For a legacy-system question, explain why the system remains valuable (business rules, data and user dependence), assess business value and technical quality, compare options (continue, replace, reengineer, transform/wrap), and justify the chosen approach. For reengineering, draw inventory analysis &rarr; document restructuring &rarr; reverse engineering &rarr; code/data restructuring &rarr; forward engineering and regression testing. State that required external behaviour should be preserved unless a change is authorised.</p><hr><div class="kicker">9. Lab guide: JUnit/PyTest, CI and test-case writing</div>
+<h3 class="subsection-title">Lab exercises from the syllabus</h3>
 <h3 class="subsection-title">Writing strong test cases</h3>
 <p>Each test case should include ID, requirement reference, preconditions, input data, steps, expected result, actual result, status and evidence. A test should be repeatable and independent of execution order.</p>
 <h3 class="subsection-title">JUnit example</h3>
@@ -421,8 +422,17 @@ jobs:
 </pre>
 <p>A CI pipeline checks out the code, installs dependencies, runs automated tests and reports failures on every push/pull request. A production pipeline may add linting, static analysis, security scanning, build, packaging and deployment approval.</p>
 </section>
+      <section class="note-section" id="revision">
+<h2 class="section-title">7. Unit IV PYQ map and final checklist</h2>
+<div class="table-wrap"><table>
+<tr><th>Exam Paper &amp; Question</th><th>Topic Covered</th><th>Key Requirement</th></tr>
+<tr><td>Jan 2023 Q7a,b,c,8a; Feb 2024 Q7a,b,8a,b; 2025 Q7a,b,c,8a,b,c; Jan 2026 Q7a,b,c,8a,b,c</td><td>V&amp;V, TDD, Equivalence (Triangle/NextDate), BVT (<code>4n+1</code>, <code>7^n</code>), Fault Taxonomy</td><td>Derive BVT formulas explicitly; list both Valid &amp; Invalid partitions</td></tr>
+<tr><td>Jan 2023 Q8b,8c; Feb 2024 Q7c</td><td>Legacy System Management &amp; Reengineering Model</td><td>Draw 4-quadrant legacy assessment (business value vs technical quality)</td></tr>
+</table></div>
+<h3 class="subsection-title">Final self-check</h3>
+<ol><li>Contrast Verification vs Validation and White-Box vs Black-Box testing.</li><li>Construct full Equivalence &amp; Boundary Value test cases for Triangle and NextDate.</li><li>Explain TDD's Red-Green-Refactor cycle and Lehman's Laws + Legacy Reengineering.</li></ol>
+</section>
 
-      <!-- Unit Navigation Footer -->
       <footer class="unit-nav-footer">
         <a href="../unit3/unit-3-notes.html" class="nav-arrow-btn">
           <span class="nav-arrow-sub">&larr; Previous</span>
@@ -438,14 +448,12 @@ jobs:
         </a>
       </footer>
 
-      <!-- Prescribed Syllabus Disclaimer -->
       <p class="reference-disclaimer">
-        24IS52 · Software Engineering · Unit IV · Complete illustrated study edition with worked PYQs. Verify conventions against Ian Sommerville and your faculty notes before the exam.
+        24IS52 &middot; Software Engineering &middot; Unit 4 &middot; Aligned with the official MSRIT 24IS52 syllabus, prescribed textbooks &amp; past CIE/SEE papers. Verify any faculty-specific conventions before the exam.
       </p>
     </main>
   </div>
 
-  <!-- Shared Scripts: KaTeX Auto-Render & Notes Client Engine -->
   <script src="../../../assets/katex/katex.min.js"></script>
   <script src="../../../assets/katex/contrib/auto-render.min.js"></script>
   <script src="../../../js/notes.js"></script>

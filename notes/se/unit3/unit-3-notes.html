@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Unit 3: Architectural Design, UML, Patterns & Implementation | SE Notes | SEM 5 ISE</title>
-  <meta name="description" content="Complete illustrated study notes for Software Engineering (24IS52) Unit 3: architectural design decisions & views (4+1), layered/repository/MVC/pipe-and-filter/client-server patterns, OOD with UML, GoF design patterns (Observer), application architectures, open-source & implementation issues with solved 2023-2026 PYQs.">
+  <title>Unit 3: Architectural Design, UML & Patterns | SE Notes | SEM 5 ISE</title>
+  <meta name="description" content="Syllabus-aligned study notes for Software Engineering (24IS52) Unit 3: Architectural decisions, 4+1 views, MVC/Layered/Repository/Client-Server patterns, OOD with UML, Observer pattern & open-source licensing with 2023-2026 solved PYQs.">
 
   <!-- Prevent Theme Flash -->
   <script>
@@ -27,13 +27,9 @@
   <link rel="stylesheet" href="../../../css/notes.css">
 </head>
 <body>
-  <!-- Accessibility Skip Link -->
   <a href="#main-content" class="skip-link">Skip to main notes</a>
-
-  <!-- Top Reading Progress Bar -->
   <div id="reading-progress-bar" role="progressbar" aria-label="Reading progress" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
 
-  <!-- Sticky Topbar Navigation -->
   <header class="notes-topbar">
     <div class="notes-topbar-inner">
       <div class="topbar-left">
@@ -69,7 +65,6 @@
     </div>
   </header>
 
-  <!-- Mobile 'On this page' Trigger Pill (under 1024px only) -->
   <div class="mobile-toc-bar">
     <button id="mobile-toc-btn" class="mobile-toc-pill" aria-expanded="false" aria-controls="notes-sidebar">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
@@ -78,9 +73,7 @@
     </button>
   </div>
 
-  <!-- Page Layout Container (max-width 1200px, 2 columns on desktop) -->
   <div class="notes-container">
-    <!-- Desktop Sticky Sidebar / Mobile Sheet Modal -->
     <aside class="notes-sidebar" id="notes-sidebar" aria-label="Table of Contents">
       <div class="sidebar-header">
         <span class="sidebar-label">Unit 3 contents</span>
@@ -91,25 +84,25 @@
       <nav class="toc-nav" id="toc-nav">
         <ol class="toc-list">
           <li class="toc-item"><a href="#study-guide" class="toc-link">How to use this guide</a></li>
-          <li class="toc-item"><a href="#arch-decisions" class="toc-link">1. Architectural design decisions</a></li>
-          <li class="toc-item"><a href="#views" class="toc-link">2. Architectural views and documentation</a></li>
-          <li class="toc-item"><a href="#patterns" class="toc-link">3. Architectural patterns and application architectures</a></li>
-          <li class="toc-item"><a href="#uml" class="toc-link">4. Object-oriented design using UML</a></li>
-          <li class="toc-item"><a href="#design-patterns" class="toc-link">5. Design patterns and Observer</a></li>
-          <li class="toc-item"><a href="#application-arch" class="toc-link">6. Application architecture patterns</a></li>
-          <li class="toc-item"><a href="#implementation" class="toc-link">7. Implementation issues and open-source development</a></li>
+          <li class="toc-item"><a href="#overview" class="toc-link">1. Unit III overview</a></li>
+          <li class="toc-item"><a href="#arch-decisions" class="toc-link">2. Architectural design & decisions</a></li>
+          <li class="toc-item"><a href="#views" class="toc-link">3. Architectural views (4+1) & documentation</a></li>
+          <li class="toc-item"><a href="#patterns" class="toc-link">4. Architectural & application patterns</a></li>
+          <li class="toc-item"><a href="#application-arch" class="toc-link">5. Application architecture families</a></li>
+          <li class="toc-item"><a href="#uml" class="toc-link">6. Object-oriented design (OOD) with UML</a></li>
+          <li class="toc-item"><a href="#design-patterns" class="toc-link">7. Design patterns & Observer</a></li>
+          <li class="toc-item"><a href="#implementation" class="toc-link">8. Implementation issues & open-source</a></li>
+          <li class="toc-item"><a href="#revision" class="toc-link">9. Unit III PYQ map & checklist</a></li>
         </ol>
       </nav>
     </aside>
     <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
 
-    <!-- Main Content Column (max-width 760px, 72ch line length) -->
     <main class="notes-main" id="main-content">
-      <!-- Unit Header Hero Card -->
       <header class="notes-header-card" id="hero">
-        <div class="header-mono-label">24IS52 · UNIT 3 · ~60 min read</div>
-        <h1 class="notes-headline">Architectural Design, UML, Patterns & Implementation</h1>
-        <p class="notes-subheadline">Architectural decisions & 4+1 views · MVC, layered, repository, client-server & pipe-and-filter patterns · OOD with UML · Observer & design patterns · implementation & open-source development — with 2023–2026 solved PYQs.</p>
+        <div class="header-mono-label">24IS52 &middot; UNIT 3 &middot; ~60 min read</div>
+        <h1 class="notes-headline">Architectural Design, UML &amp; Implementation</h1>
+        <p class="notes-subheadline">Architectural Decisions &amp; 4+1 Views &middot; MVC, Layered, Repository, Client–Server &amp; Pipe-Filter Patterns &middot; OOD with UML &amp; Observer &middot; Open Source — with 2023–2026 solved PYQs.</p>
 
         <div class="syllabus-card">
           <div class="syllabus-header-row">
@@ -117,10 +110,8 @@
             <span>OFFICIAL SYLLABUS TOPICS COVERED</span>
           </div>
           <ul class="syllabus-list">
-            <li><strong>Architectural Design & Views:</strong> Architectural design decisions, quality attribute trade-offs, Kruchten 4+1 views (logical, process, development, physical, scenarios) and architecture documentation.</li>
-            <li><strong>Architectural & Application Patterns:</strong> MVC, Layered, Repository, Client–Server, and Pipe-and-Filter patterns; Transaction processing and Language processing systems.</li>
-            <li><strong>Object-Oriented Design & Patterns:</strong> OOD process, generalization/aggregation/composition, UML class & sequence modeling, GoF design patterns (Observer pattern worked example).</li>
-            <li><strong>Implementation Issues & Open Source:</strong> Software reuse tiers, configuration management, host–target development, and open-source licensing models (GPL, LGPL, BSD/MIT).</li>
+            <li><strong>Architectural Design:</strong> Architectural design decisions, 4+1 architectural views, architectural patterns &amp; application architectures.</li>
+            <li><strong>Design &amp; Implementation:</strong> Object-oriented design using UML (Class/Sequence/State), design patterns (Observer), implementation &amp; open-source development.</li>
           </ul>
         </div>
         <div class="source-links-card">
@@ -129,15 +120,24 @@
         </div>
       </header>
 
-      <!-- Unit Content Sections -->
-      <section class="note-section" id="study-guide"><div class="kicker">Autumn / Winter academic edition</div>
+      
+      <section class="note-section" id="study-guide">
+<div class="kicker">Autumn / Winter academic edition</div>
 <h2 class="section-title">How to use this guide</h2>
 <p>For a 5-mark answer, write a precise definition, 4–5 key points and a small example/diagram. For an 8–10 mark answer, add structure, process steps, a labelled diagram/table, advantages and limitations, and a short conclusion. For design questions, state actors, responsibilities, relationships and assumptions clearly.</p>
 <div class="callout warn"><strong>Source and scope note:</strong> Source basis: supplied syllabus screenshot (Unit III) and uploaded SEE PYQs 2023, February 2024, February/March 2025 (IS51), February/March 2025 (IS53/OOO) and January 2026. PYQs are grouped by CO3. The examples and diagrams are explanatory study material; where a paper leaves design assumptions open, the assumption is stated.</div>
 <div><span class="tag">Syllabus mapped</span><span class="tag">Detailed PYQs</span><span class="tag">UML diagrams</span><span class="tag">Solved examples</span><span class="tag">Revision checklists</span></div>
 </section>
-
-      <section class="note-section" id="arch-decisions"><div class="kicker">1. Architectural design decisions</div>
+      <section class="note-section" id="overview">
+<div class="kicker">CO3 · Architecture, UML &amp; patterns</div><h2 class="section-title">1. Unit III overview</h2>
+<div class="table-wrap"><table>
+<tr><th>Syllabus Module</th><th>Topics Covered</th><th>Key Exam Deliverables</th></tr>
+<tr><td><strong>Architectural Design</strong></td><td>Decisions, quality trade-offs, Kruchten 4+1 views, Layered, Repository, Client–Server, Pipe-Filter, MVC</td><td>Sketch 4+1 views, MVC/Repository/Client–Server diagrams &amp; CollabSoft/ATM architectures</td></tr>
+<tr><td><strong>Design &amp; Implementation</strong></td><td>OOD with UML (Class, Sequence, State), Design Patterns (Observer), Coupling/Cohesion, Open Source Licenses</td><td>Draw Car Rental / Library UML diagrams &amp; contrast GPL/LGPL/MIT/BSD models</td></tr>
+</table></div>
+</section>
+      <section class="note-section" id="arch-decisions">
+<div class="kicker">1. Architectural design decisions</div>
 <h2 class="section-title">Architectural design: purpose and decisions</h2>
 <p>Software architecture is the high-level organisation of a software system. It identifies the major subsystems/components, their responsibilities, the interfaces through which they interact, and the constraints that guide construction and evolution. Architecture is not source code; it is the structural blueprint that connects requirements to implementation.</p>
 <h3 class="subsection-title">Why architecture matters</h3>
@@ -153,10 +153,22 @@
 <tr><td>Quality trade-offs</td><td>Which qualities are prioritised?</td><td>Extra caching may improve performance but increase complexity and stale-data risk.</td></tr></table></div>
 <div class="callout good"><strong>Exam-ready method:</strong> identify the requirement or quality attribute first, list the possible design choices, compare trade-offs, select a suitable option, and document the reason. No architectural pattern is universally best.</div>
 <h3 class="subsection-title">Quality attributes that influence architecture</h3>
-<p>Performance, security, availability, reliability, safety, scalability, modifiability, testability, usability and deployability should be made concrete. For example, “fast” is vague; “95% of account enquiries return within 2 seconds under 500 concurrent users” is testable.</p>
+<p>Performance, security, availability, reliability, safety, scalability, modifiability, testability, usability and deployability should be made concrete. For example, “fast” is vague; “95% of account enquiries return within 2 seconds under 500 concurrent users” is testable.</p><div class="formula math-equation"><div class="equation-heading">Architectural utility &amp; coupling/cohesion heuristic</div><div class="math-render">\[U(A) = \sum_{i} w_i \cdot S_i(A),\qquad \text{Goal: } \uparrow \text{Intra-Module Cohesion},\quad \downarrow \text{Inter-Module Coupling}\]</div></div>
+<div class="deepwalk" id="dw-se3-arch-select">
+<h3 class="subsection-title">Step-by-step worked decision: Choosing architecture for CollabSoft / Google Docs (Jan 2026 Q5b)</h3>
+<div class="step"><strong>Step 1 — Weighted Quality Weights:</strong> Real-time multi-user sync demands Latency (\(w_1=0.35\)), Concurrency Consistency (\(w_2=0.35\)), Security (\(w_3=0.15\)), and Evolvability (\(w_4=0.15\)).</div>
+<div class="step"><strong>Step 2 — Evaluate Patterns:</strong> Pure Peer-to-Peer struggles with NAT/central authorization; pure Batch Pipe-Filter adds high sync lag; <strong>Client–Server + Central Repository + Event/MVC WebSockets</strong> with Operational Transformation (OT) or CRDT state sync yields highest score!</div>
+<div class="result"><strong>Recommended Architecture:</strong> Hybrid Client–Server (browser MVC editor) backed by a central shared Repository synchronizing deltas via WebSocket CRDT/OT engines.</div>
+</div><div class="formula math-equation"><div class="equation-heading">Architectural utility &amp; coupling/cohesion heuristic</div><div class="math-render">\[U(A) = \sum_{i} w_i \cdot S_i(A),\qquad \text{Goal: } \uparrow \text{Intra-Module Cohesion},\quad \downarrow \text{Inter-Module Coupling}\]</div></div>
+<div class="deepwalk" id="dw-se3-arch-select">
+<h3 class="subsection-title">Step-by-step worked decision: Choosing architecture for CollabSoft / Google Docs (Jan 2026 Q5b)</h3>
+<div class="step"><strong>Step 1 — Weighted Quality Weights:</strong> Real-time multi-user sync demands Latency (\(w_1=0.35\)), Concurrency Consistency (\(w_2=0.35\)), Security (\(w_3=0.15\)), and Evolvability (\(w_4=0.15\)).</div>
+<div class="step"><strong>Step 2 — Evaluate Patterns:</strong> Pure Peer-to-Peer struggles with NAT/central authorization; pure Batch Pipe-Filter adds high sync lag; <strong>Client–Server + Central Repository + Event/MVC WebSockets</strong> with Operational Transformation (OT) or CRDT state sync yields highest score!</div>
+<div class="result"><strong>Recommended Architecture:</strong> Hybrid Client–Server (browser MVC editor) backed by a central shared Repository synchronizing deltas via WebSocket CRDT/OT engines.</div>
+</div>
 </section>
-
-      <section class="note-section" id="views"><div class="kicker">2. Architectural views and documentation</div>
+      <section class="note-section" id="views">
+<div class="kicker">2. Architectural views and documentation</div>
 <h2 class="section-title">Architectural views</h2>
 <p>A single architecture diagram cannot communicate every concern. An architectural view presents the system from a particular stakeholder perspective. A view is a representation; a viewpoint specifies the conventions and concerns used to create that view.</p>
 <div class="visual-figure"><div class="visual-frame"><svg aria-label="Four plus one architectural views" role="img" viewBox="0 0 1000 390">
@@ -207,8 +219,8 @@
 <p>A useful architecture document explains system context, stakeholders and concerns; architectural decisions and rationale; views/models; component responsibilities; interfaces and data flow; deployment constraints; quality attributes; assumptions; risks; and traceability to requirements. Use consistent names across diagrams and explain every arrow, boundary and multiplicity.</p>
 <p>For the 2025 IS51 paper, the expected answer should explain how architecture is documented, why multiple views are needed, and why documentation must be maintained when decisions change.</p>
 </section>
-
-      <section class="note-section" id="patterns"><div class="kicker">3. Architectural patterns and application architectures</div>
+      <section class="note-section" id="patterns">
+<div class="kicker">3. Architectural patterns and application architectures</div>
 <h2 class="section-title">Architectural patterns</h2>
 <p>An architectural pattern is a reusable high-level solution to a recurring system-organisation problem in a known context. It describes components/subsystems, responsibilities, connectors and constraints. A pattern is more abstract than a detailed design pattern.</p>
 <h3 class="subsection-title">Layered architecture</h3>
@@ -311,7 +323,7 @@
 <div class="topic-pyq-group"><h3 class="subsection-title">Previous-year questions with detailed answers</h3><div class="pyq"><div class="meta">2024 · Unit III · Q5(a) · 10 marks; 2025 · Q5(b) · 10 marks</div><h4>Explain repository and layered architectural styles with neat sketches, advantages and disadvantages.</h4>
 <p><strong>Repository:</strong> independent components exchange information through a central shared data store. Advantages: consistent shared data, central backup and easy integration. Disadvantages: bottleneck/single point of failure, schema changes affect clients and distribution can be difficult.</p>
 <p><strong>Layered:</strong> system arranged as ordered layers, each offering services to the layer above. Advantages: separation of concerns, replaceability, testability and reuse. Disadvantages: extra overhead, strict layer boundaries can be awkward and some functions do not fit neatly into one layer.</p>
-<div class="answer"><strong>Sketch marks:</strong> draw a central data store with connected subsystems for repository; draw stacked Presentation → Application → Domain → Data layers for layered architecture. Label the arrows and describe the direction of service use.</div></div><div class="pyq"><div class="meta">January 2026 · Unit III · Q5(b) and Q5(c)</div><h4>CollabSoft real-time collaborative editor: select a pattern and compare Repository with Client-Server.</h4>
+<div class="answer"><strong>Sketch marks:</strong> draw a central data store with connected subsystems for repository; draw stacked Presentation &rarr; Application &rarr; Domain &rarr; Data layers for layered architecture. Label the arrows and describe the direction of service use.</div></div><div class="pyq"><div class="meta">January 2026 · Unit III · Q5(b) and Q5(c)</div><h4>CollabSoft real-time collaborative editor: select a pattern and compare Repository with Client-Server.</h4>
 <p><strong>Recommended pattern:</strong> Client-Server for the core real-time functionality, normally combined with event-driven communication. Each browser/editor is a client. A collaboration server authenticates users, receives edits, orders or reconciles concurrent operations, broadcasts updates and persists document versions. A persistent channel such as WebSocket supports low-latency two-way updates.</p>
 <p>Concurrent edits require a conflict-resolution strategy such as Operational Transformation (OT) or Conflict-free Replicated Data Types (CRDTs). MVC can organise each client application's UI/model/controller, but MVC alone does not coordinate changes across users. Peer-to-peer is possible but makes central authorisation, persistence, conflict resolution and consistency more difficult.</p>
 <div class="table-wrap"><table><tr><th>Repository</th><th>Client-server</th></tr><tr><td>Components communicate through a shared central data store.</td><td>Clients request services from server processes.</td></tr><tr><td>Emphasis is on shared information and schema.</td><td>Emphasis is on service interfaces and network communication.</td></tr><tr><td>Useful in data-centric tools and shared engineering repositories.</td><td>Useful for web/mobile applications and central business services.</td></tr><tr><td>Risks include repository bottleneck, schema coupling and single point of failure.</td><td>Risks include network latency, server availability and server overload.</td></tr></table></div>
@@ -326,9 +338,39 @@
 <tr><td>Layered</td><td>Each layer provides services to the layer above.</td><td>Presentation, business and data-access layers.</td><td>Separation and testability; possible call overhead.</td></tr>
 <tr><td>Object-oriented</td><td>Interacting objects encapsulate state and behaviour.</td><td>Library or rental domain model.</td><td>Encapsulation/reuse; responsibilities need careful design.</td></tr>
 <tr><td>Client-server</td><td>Clients request services from networked servers.</td><td>Online banking.</td><td>Central service management; network/server dependence.</td></tr></table></div>
-<p>Pattern choice depends on data sharing, control, distribution, performance, security and maintainability. Systems often combine styles.</p></div></div></section>
-
-      <section class="note-section" id="uml"><div class="kicker">4. Object-oriented design using UML</div>
+<p>Pattern choice depends on data sharing, control, distribution, performance, security and maintainability. Systems often combine styles.</p></div></div>
+</section>
+      <section class="note-section" id="application-arch">
+<div class="kicker">6. Application architecture patterns</div>
+<h2 class="section-title">Application architecture families</h2>
+<p>Application architectures describe common ways to organise applications that share a domain or processing style. A system may combine several of these structures.</p>
+<div class="table-wrap"><table><tr><th>Family</th><th>Typical decomposition</th><th>Example / concern</th></tr>
+<tr><td>Data-processing / batch</td><td>Input &rarr; validate &rarr; transform &rarr; output/report.</td><td>Payroll or statement generation; throughput and recovery matter.</td></tr>
+<tr><td>Transaction-processing</td><td>Request handler &rarr; business transaction &rarr; database commit/response.</td><td>Banking, reservations, order processing; atomicity and concurrency matter.</td></tr>
+<tr><td>Event-processing</td><td>Event producer &rarr; broker/queue &rarr; subscribers/handlers.</td><td>Sensor monitoring, alerts and activity feeds; ordering/retry/idempotency matter.</td></tr>
+<tr><td>Language-processing</td><td>Parser &rarr; syntax tree &rarr; semantic analysis &rarr; interpreter/compiler.</td><td>Compiler or query processor; correctness of translation matters.</td></tr>
+<tr><td>Information-system</td><td>Presentation &rarr; application/business services &rarr; data management.</td><td>Library, student, HR or inventory system.</td></tr></table></div>
+<div class="callout good"><strong>ATM example:</strong> a transaction-processing architecture fits an ATM because each withdrawal/deposit is a request with validation, business rules, account updates and a response. The user interface is often layered or MVC; the bank host is a remote server.</div>
+<div class="topic-pyq-group"><h3 class="subsection-title">Previous-year questions with detailed answers</h3><div class="pyq"><div class="meta">2024 · Unit III · Q6(b); 2025(O) · Q6(a); January 2026 · Q6(a)</div><h4>ATM software architecture: input, process and output components.</h4>
+<p><strong>Input:</strong> card reader, keypad/touchscreen, cash deposit slot and user selections. <strong>Process:</strong> session manager, authentication/PIN validation, transaction controller, account service, bank host communication, transaction logging and error handling. <strong>Output:</strong> display prompts/receipts, cash dispenser, card return and confirmation messages.</p>
+<div class="visual-figure"><div class="visual-frame"><svg aria-label="ATM input process output architecture" role="img" viewBox="0 0 850 230">
+<defs><marker id="atmArrow" markerHeight="10" markerWidth="10" orient="auto" refx="8" refy="5"><path d="M0 0 L10 5 L0 10 Z" fill="#986b60"></path></marker></defs>
+<g fill="#702d3c" stroke="#4b2028" stroke-width="1.3">
+<rect height="125" rx="10" width="210" x="20" y="50"></rect><rect height="125" rx="10" width="210" x="320" y="50"></rect><rect height="125" rx="10" width="210" x="620" y="50"></rect>
+</g>
+<g class="vtext">
+<text x="125" y="78">INPUT</text><text x="125" y="108">Card / PIN</text><text x="125" y="132">Menu / amount</text>
+<text x="425" y="78">PROCESS</text><text x="425" y="108">Authenticate</text><text x="425" y="132">Authorise / transact</text>
+<text x="725" y="78">OUTPUT</text><text x="725" y="108">Cash / receipt</text><text x="725" y="132">Message / card</text>
+</g>
+<g class="vedge" fill="none" marker-end="url(#atmArrow)"><path d="M230 110 H310" marker-end="url(#atmArrow)"></path><path d="M530 110 H610" marker-end="url(#atmArrow)"></path></g>
+<g fill="#fbf7f1" stroke="#dfcbbd"><rect height="22" rx="7" width="54" x="244" y="78"></rect><rect height="22" rx="7" width="50" x="546" y="78"></rect></g>
+<g class="vlabel" text-anchor="middle"><text x="271" y="89">Input</text><text x="571" y="89">Result</text></g>
+</svg></div><figcaption>ATM input-process-output architecture. Process communicates with the bank host and hardware controllers; output is released only after authorisation.</figcaption></div>
+<p><strong>Withdrawal flow:</strong> read card &rarr; obtain PIN &rarr; authenticate &rarr; choose withdrawal and amount &rarr; verify balance/limits &rarr; reserve/debit funds using a transaction &rarr; command dispenser &rarr; record result &rarr; print receipt &rarr; eject card. If dispensing fails after debit, compensation/reversal is needed.</p></div></div>
+</section>
+      <section class="note-section" id="uml">
+<div class="kicker">4. Object-oriented design using UML</div>
 <h2 class="section-title">Object-oriented design (OOD)</h2>
 <p>Object-oriented design transforms requirements and analysis models into classes, objects, interfaces and interactions that can be implemented. Each object combines state (attributes) and behaviour (operations). The design should have high cohesion and low coupling.</p>
 <h3 class="subsection-title">Activities from concept to detail</h3>
@@ -413,10 +455,10 @@
 </g>
 </svg></div><figcaption>One valid five-state-plus-start model: Idle, Sampling, Processing, Transmit and Fault. A solution may use different states if transitions are logically defined.</figcaption></div>
 <div class="table-wrap"><table><tr><th>State</th><th>Behaviour</th><th>Transition</th></tr>
-<tr><td>Idle</td><td>Waits for sampling timer or operator request.</td><td>Timer expires → Sampling.</td></tr><tr><td>Sampling</td><td>Reads temperature, pressure, wind and humidity sensors.</td><td>Read complete → Processing; sensor failure → Fault.</td></tr>
-<tr><td>Processing</td><td>Checks ranges, filters noise and calculates derived values.</td><td>Valid → Transmit; invalid sensor data → Fault or retry.</td></tr>
-<tr><td>Transmit</td><td>Sends observation to central server/display and records timestamp.</td><td>Transmission complete → Idle; network failure → retry/Fault.</td></tr>
-<tr><td>Fault</td><td>Logs diagnostic information and may alert an operator.</td><td>Repair/reset → Idle or Sampling.</td></tr></table></div>
+<tr><td>Idle</td><td>Waits for sampling timer or operator request.</td><td>Timer expires &rarr; Sampling.</td></tr><tr><td>Sampling</td><td>Reads temperature, pressure, wind and humidity sensors.</td><td>Read complete &rarr; Processing; sensor failure &rarr; Fault.</td></tr>
+<tr><td>Processing</td><td>Checks ranges, filters noise and calculates derived values.</td><td>Valid &rarr; Transmit; invalid sensor data &rarr; Fault or retry.</td></tr>
+<tr><td>Transmit</td><td>Sends observation to central server/display and records timestamp.</td><td>Transmission complete &rarr; Idle; network failure &rarr; retry/Fault.</td></tr>
+<tr><td>Fault</td><td>Logs diagnostic information and may alert an operator.</td><td>Repair/reset &rarr; Idle or Sampling.</td></tr></table></div>
 <div class="answer"><strong>Exam tip:</strong> every state should have a meaningful activity; every transition should be labelled with an event/condition. Include an initial state and a recovery path.</div></div><div class="pyq"><div class="meta">2023 · Unit III · Q6(b) · 8 marks</div><h4>Activities in object-oriented design and how objects are identified.</h4>
 <p>Explain context/interaction modelling, architecture design, object/class identification, model design, interface design and detailed design. Object identification is iterative and may use:</p>
 <ul><li>nouns in requirements/use cases (Member, Book, Loan);</li><li>tangible domain entities and external systems;</li><li>roles, events and transactions (Librarian, Reservation, Payment);</li><li>responsibility analysis: what information does an object own and what behaviour should it perform;</li><li>existing domain models/classes and reuse opportunities.</li></ul>
@@ -646,10 +688,20 @@ BookingService --&gt; Customer: bookingConfirmation</pre>
 <ol><li><strong>Understand system context and interactions:</strong> identify external actors, services and system boundary.</li><li><strong>Architecture design:</strong> decompose the system into subsystems and allocate high-level responsibilities.</li><li><strong>Object/class identification:</strong> analyse use cases, domain nouns, events and responsibilities to identify candidate classes.</li><li><strong>Model design:</strong> specify attributes, operations, associations, inheritance, aggregation/composition and constraints.</li><li><strong>Interface design:</strong> define public operations, parameters, return types, exceptions and contracts.</li><li><strong>Interaction design:</strong> describe how objects collaborate using sequence/communication diagrams.</li><li><strong>State/behaviour design:</strong> define state-dependent behaviour and event-triggered transitions.</li><li><strong>Refinement:</strong> review coupling, cohesion, reuse, testability, security and implementation constraints.</li></ol>
 <p><strong>Are they sequential?</strong> No. For example, a sequence diagram may reveal a missing class; class responsibilities may change after interface design; implementation feedback may force architecture revision. OOD proceeds iteratively until the design is consistent and detailed enough to implement.</p></div></div>
 <h3 class="subsection-title">UML diagram quality checklist</h3>
-<ul><li>Use case: actors outside the system boundary; use cases inside as ovals; association lines connect actors to their use cases.</li><li>Class: class name, attributes, operations, relationships and multiplicities; hollow triangle for inheritance; diamonds for whole-part relationships.</li><li>Sequence: lifelines, time from top to bottom, labelled messages and a clearly identified scenario.</li><li>Keep names consistent across all diagrams and state assumptions if the question leaves details open.</li></ul>
+<ul><li>Use case: actors outside the system boundary; use cases inside as ovals; association lines connect actors to their use cases.</li><li>Class: class name, attributes, operations, relationships and multiplicities; hollow triangle for inheritance; diamonds for whole-part relationships.</li><li>Sequence: lifelines, time from top to bottom, labelled messages and a clearly identified scenario.</li><li>Keep names consistent across all diagrams and state assumptions if the question leaves details open.</li></ul><div class="deepwalk" id="dw-se3-car-rental">
+<h3 class="subsection-title">Step-by-step worked OOD trace: Car Rental System (Feb/Mar 2025 Q6c, 10m)</h3>
+<div class="step"><strong>Step 1 — Actors &amp; Use Cases:</strong> <code>Customer</code> (<code>SearchCars</code>, <code>BookRental</code>, <code>MakePayment</code> <code>&lt;&lt;include&gt;&gt;</code> <code>VerifyLicense</code>); <code>Administrator</code> (<code>ManageInventory</code>, <code>ViewRentalReports</code>).</div>
+<div class="step"><strong>Step 2 — Class &amp; Multiplicity Design:</strong> <code>Customer (1) --places--&gt; (0..*) Reservation</code>; <code>Reservation (1) --reserves--&gt; (1) Vehicle</code>; <code>Reservation (1) *-- (1) Payment</code> (Composition!); <code>Vehicle</code> generalized into <code>Sedan</code>, <code>SUV</code>, <code>EV</code>.</div>
+<div class="step"><strong>Step 3 — Cohesion &amp; Loose Coupling Check:</strong> <code>PaymentProcessor</code> runs behind an abstract interface so Stripe vs UPI gateways swap without editing <code>Reservation</code> logic!</div>
+</div><div class="deepwalk" id="dw-se3-car-rental">
+<h3 class="subsection-title">Step-by-step worked OOD trace: Car Rental System (Feb/Mar 2025 Q6c, 10m)</h3>
+<div class="step"><strong>Step 1 — Actors &amp; Use Cases:</strong> <code>Customer</code> (<code>SearchCars</code>, <code>BookRental</code>, <code>MakePayment</code> <code>&lt;&lt;include&gt;&gt;</code> <code>VerifyLicense</code>); <code>Administrator</code> (<code>ManageInventory</code>, <code>ViewRentalReports</code>).</div>
+<div class="step"><strong>Step 2 — Class &amp; Multiplicity Design:</strong> <code>Customer (1) --places--&gt; (0..*) Reservation</code>; <code>Reservation (1) --reserves--&gt; (1) Vehicle</code>; <code>Reservation (1) *-- (1) Payment</code> (Composition!); <code>Vehicle</code> generalized into <code>Sedan</code>, <code>SUV</code>, <code>EV</code>.</div>
+<div class="step"><strong>Step 3 — Cohesion &amp; Loose Coupling Check:</strong> <code>PaymentProcessor</code> runs behind an abstract interface so Stripe vs UPI gateways swap without editing <code>Reservation</code> logic!</div>
+</div>
 </section>
-
-      <section class="note-section" id="design-patterns"><div class="kicker">5. Design patterns and Observer</div>
+      <section class="note-section" id="design-patterns">
+<div class="kicker">5. Design patterns and Observer</div>
 <h2 class="section-title">Design patterns</h2>
 <p>A design pattern is a proven, reusable solution template for a recurring design problem in a particular context. It is not a ready-made program; it describes the roles, collaborations and consequences that a designer adapts to the problem.</p>
 <h3 class="subsection-title">Essential elements of a design pattern</h3>
@@ -672,37 +724,10 @@ BookingService --&gt; Customer: bookingConfirmation</pre>
 <p><strong>Observer</strong> is a behavioural pattern defining a one-to-many dependency: when a Subject changes state, registered Observers are notified and updated.</p>
 <div class="table-wrap"><table><tr><th>Participant</th><th>Responsibility</th></tr><tr><td>Subject</td><td>Maintains observers; attach(), detach(), notify().</td></tr><tr><td>ConcreteSubject</td><td>Stores state and calls notify() when it changes.</td></tr><tr><td>Observer</td><td>Declares update() interface.</td></tr><tr><td>ConcreteObserver</td><td>Implements update() to refresh its display/action.</td></tr></table></div>
 <p>Example: a WeatherStation notifies a phone display, dashboard and wall display when temperature changes. The subject does not need concrete knowledge of each display.</p>
-<p><strong>Advantages:</strong> loose coupling and dynamic subscription. <strong>Limitations:</strong> notification order may be unpredictable; many observers add overhead; careless subscriptions may leak memory or cause loops.</p></div></div></section>
-
-      <section class="note-section" id="application-arch"><div class="kicker">6. Application architecture patterns</div>
-<h2 class="section-title">Application architecture families</h2>
-<p>Application architectures describe common ways to organise applications that share a domain or processing style. A system may combine several of these structures.</p>
-<div class="table-wrap"><table><tr><th>Family</th><th>Typical decomposition</th><th>Example / concern</th></tr>
-<tr><td>Data-processing / batch</td><td>Input → validate → transform → output/report.</td><td>Payroll or statement generation; throughput and recovery matter.</td></tr>
-<tr><td>Transaction-processing</td><td>Request handler → business transaction → database commit/response.</td><td>Banking, reservations, order processing; atomicity and concurrency matter.</td></tr>
-<tr><td>Event-processing</td><td>Event producer → broker/queue → subscribers/handlers.</td><td>Sensor monitoring, alerts and activity feeds; ordering/retry/idempotency matter.</td></tr>
-<tr><td>Language-processing</td><td>Parser → syntax tree → semantic analysis → interpreter/compiler.</td><td>Compiler or query processor; correctness of translation matters.</td></tr>
-<tr><td>Information-system</td><td>Presentation → application/business services → data management.</td><td>Library, student, HR or inventory system.</td></tr></table></div>
-<div class="callout good"><strong>ATM example:</strong> a transaction-processing architecture fits an ATM because each withdrawal/deposit is a request with validation, business rules, account updates and a response. The user interface is often layered or MVC; the bank host is a remote server.</div>
-<div class="topic-pyq-group"><h3 class="subsection-title">Previous-year questions with detailed answers</h3><div class="pyq"><div class="meta">2024 · Unit III · Q6(b); 2025(O) · Q6(a); January 2026 · Q6(a)</div><h4>ATM software architecture: input, process and output components.</h4>
-<p><strong>Input:</strong> card reader, keypad/touchscreen, cash deposit slot and user selections. <strong>Process:</strong> session manager, authentication/PIN validation, transaction controller, account service, bank host communication, transaction logging and error handling. <strong>Output:</strong> display prompts/receipts, cash dispenser, card return and confirmation messages.</p>
-<div class="visual-figure"><div class="visual-frame"><svg aria-label="ATM input process output architecture" role="img" viewBox="0 0 850 230">
-<defs><marker id="atmArrow" markerHeight="10" markerWidth="10" orient="auto" refx="8" refy="5"><path d="M0 0 L10 5 L0 10 Z" fill="#986b60"></path></marker></defs>
-<g fill="#702d3c" stroke="#4b2028" stroke-width="1.3">
-<rect height="125" rx="10" width="210" x="20" y="50"></rect><rect height="125" rx="10" width="210" x="320" y="50"></rect><rect height="125" rx="10" width="210" x="620" y="50"></rect>
-</g>
-<g class="vtext">
-<text x="125" y="78">INPUT</text><text x="125" y="108">Card / PIN</text><text x="125" y="132">Menu / amount</text>
-<text x="425" y="78">PROCESS</text><text x="425" y="108">Authenticate</text><text x="425" y="132">Authorise / transact</text>
-<text x="725" y="78">OUTPUT</text><text x="725" y="108">Cash / receipt</text><text x="725" y="132">Message / card</text>
-</g>
-<g class="vedge" fill="none" marker-end="url(#atmArrow)"><path d="M230 110 H310" marker-end="url(#atmArrow)"></path><path d="M530 110 H610" marker-end="url(#atmArrow)"></path></g>
-<g fill="#fbf7f1" stroke="#dfcbbd"><rect height="22" rx="7" width="54" x="244" y="78"></rect><rect height="22" rx="7" width="50" x="546" y="78"></rect></g>
-<g class="vlabel" text-anchor="middle"><text x="271" y="89">Input</text><text x="571" y="89">Result</text></g>
-</svg></div><figcaption>ATM input-process-output architecture. Process communicates with the bank host and hardware controllers; output is released only after authorisation.</figcaption></div>
-<p><strong>Withdrawal flow:</strong> read card → obtain PIN → authenticate → choose withdrawal and amount → verify balance/limits → reserve/debit funds using a transaction → command dispenser → record result → print receipt → eject card. If dispensing fails after debit, compensation/reversal is needed.</p></div></div></section>
-
-      <section class="note-section" id="implementation"><div class="kicker">7. Implementation issues and open-source development</div>
+<p><strong>Advantages:</strong> loose coupling and dynamic subscription. <strong>Limitations:</strong> notification order may be unpredictable; many observers add overhead; careless subscriptions may leak memory or cause loops.</p></div></div>
+</section>
+      <section class="note-section" id="implementation">
+<div class="kicker">7. Implementation issues and open-source development</div>
 <h2 class="section-title">Design and implementation issues</h2>
 <p>Implementation converts detailed design into executable software. Important issues include:</p>
 <ul><li><strong>Reuse:</strong> decide whether to build, buy, configure or integrate existing components. Reuse saves time but creates dependency, licensing and compatibility considerations.</li><li><strong>Configuration management:</strong> control versions of source, libraries, configuration, database scripts and build artefacts.</li><li><strong>Host-target development:</strong> development and target environments may differ (for example, coding on a PC but deploying to an embedded device/server).</li><li><strong>Integration:</strong> define stable interfaces, API contracts and test stubs; integrate continuously rather than postponing all integration.</li><li><strong>Security and reliability:</strong> validate inputs, protect secrets, handle exceptions and log safely.</li><li><strong>Build and deployment:</strong> use repeatable automated builds and environment-specific configuration.</li></ul>
@@ -720,9 +745,19 @@ BookingService --&gt; Customer: bookingConfirmation</pre>
 <div class="topic-pyq-group"><h3 class="subsection-title">Previous-year questions with detailed answers</h3><div class="pyq"><div class="meta">January 2026 · Unit III · Q6(c) · 5 marks; 2023 · Q6(c) · 7 marks</div><h4>Discuss open-source development and give an example; explain general open-source licensing models.</h4>
 <p>Open-source development is collaborative development around source code that can be inspected and modified under the terms of its licence. The process often includes public issue tracking, contribution guidelines, forks, pull requests, review, automated tests and maintainer-approved releases.</p>
 <p><strong>Example:</strong> an operating-system or database project accepts community patches through a public repository, runs automated tests and publishes versioned releases.</p>
-<p>Licensing: permissive licences (MIT/BSD/Apache) allow broad redistribution with notices and licence conditions; strong copyleft (GPL) requires covered derivative distributions to remain under compatible copyleft terms; weak copyleft (LGPL/MPL) applies source-sharing obligations more narrowly. Licence obligations must be checked before combining or redistributing code.</p></div></div></section>
+<p>Licensing: permissive licences (MIT/BSD/Apache) allow broad redistribution with notices and licence conditions; strong copyleft (GPL) requires covered derivative distributions to remain under compatible copyleft terms; weak copyleft (LGPL/MPL) applies source-sharing obligations more narrowly. Licence obligations must be checked before combining or redistributing code.</p></div></div>
+</section>
+      <section class="note-section" id="revision">
+<h2 class="section-title">9. Unit III PYQ map and final checklist</h2>
+<div class="table-wrap"><table>
+<tr><th>Exam Paper &amp; Question</th><th>Topic Covered</th><th>Key Diagram / Rule</th></tr>
+<tr><td>Jan 2023 Q5a; Feb 2024 Q5a,6b; 2025 Q5a,b,c,6a; Jan 2026 Q5b,c,6a</td><td>4+1 Views, MVC, Layered, Repository, Client–Server, ATM &amp; CollabSoft</td><td>Draw clear arrows/data ownership &amp; state quality trade-offs</td></tr>
+<tr><td>Jan 2023 Q5b,6a,6b,6c; Feb 2024 Q5b,6a; 2025 Q6b,c; Jan 2026 Q5a,6b,6c</td><td>OOD Process, Coupling/Cohesion, Library/Car Rental UML, Observer &amp; Open Source</td><td>Label multiplicities, generalizations, &amp; GPL vs MIT copyleft</td></tr>
+</table></div>
+<h3 class="subsection-title">Final self-check</h3>
+<ol><li>Draw the 4+1 Architectural Views and justify MVC vs Repository vs Client–Server.</li><li>Sketch Complete Class, Use-Case, and Sequence diagrams for Library/Car Rental and ATM components.</li><li>Diagram the Observer pattern and distinguish permissive (MIT/BSD) vs copyleft (GPL/LGPL) open-source licenses.</li></ol>
+</section>
 
-      <!-- Unit Navigation Footer -->
       <footer class="unit-nav-footer">
         <a href="../unit2/unit-2-notes.html" class="nav-arrow-btn">
           <span class="nav-arrow-sub">&larr; Previous</span>
@@ -738,14 +773,12 @@ BookingService --&gt; Customer: bookingConfirmation</pre>
         </a>
       </footer>
 
-      <!-- Prescribed Syllabus Disclaimer -->
       <p class="reference-disclaimer">
-        24IS52 · Software Engineering · Unit III · Complete illustrated study edition with 2023–2026 solved PYQs. Verify conventions against Ian Sommerville and your faculty notes before the exam.
+        24IS52 &middot; Software Engineering &middot; Unit 3 &middot; Aligned with the official MSRIT 24IS52 syllabus, prescribed textbooks &amp; past CIE/SEE papers. Verify any faculty-specific conventions before the exam.
       </p>
     </main>
   </div>
 
-  <!-- Shared Scripts: KaTeX Auto-Render & Notes Client Engine -->
   <script src="../../../assets/katex/katex.min.js"></script>
   <script src="../../../assets/katex/contrib/auto-render.min.js"></script>
   <script src="../../../js/notes.js"></script>
