@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unit 4: React DevTools & React Router | ReactJS | SEM 5 ISE</title>
+  <meta name="description" content="Syllabus-aligned study notes for ReactJS (24ISAEC594) Unit 4: React DevTools Components/Profiler optimization, BrowserRouter, Routes/Route, Link/NavLink active styling, useParams & useLocation with JAN 2026 solved PYQs.">
+
+  <!-- Prevent Theme Flash -->
+  <script>
+    (function() {
+      var saved = localStorage.getItem('sem5_theme_v1');
+      var theme = saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+
+  <!-- Google Fonts Preconnect & Styles -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Self-Hosted KaTeX Math Styles -->
+  <link rel="stylesheet" href="../../../assets/katex/katex.min.css">
+
+  <!-- Single Shared Notes Stylesheet -->
+  <link rel="stylesheet" href="../../../css/notes.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main notes</a>
+  <div id="reading-progress-bar" role="progressbar" aria-label="Reading progress" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+
+  <header class="notes-topbar">
+    <div class="notes-topbar-inner">
+      <div class="topbar-left">
+        <a href="../../../index.html#subject/reactjs" class="back-btn" title="Return to Frontend Dev with ReactJS Page">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+          <span>ReactJS Overview</span>
+        </a>
+        <nav class="breadcrumb-trail" aria-label="Breadcrumbs">
+          <span class="breadcrumb-sep">/</span>
+          <a href="../../../index.html">Semester V</a>
+          <span class="breadcrumb-sep">/</span>
+          <a href="../../../index.html#subject/reactjs">Frontend Dev with ReactJS</a>
+          <span class="breadcrumb-sep">/</span>
+          <span class="breadcrumb-current">Unit 4</span>
+        </nav>
+      </div>
+
+      <div class="topbar-right">
+        <button id="mark-done-btn" class="pill-action-btn" data-file-id="reactjs-u4-notes" title="Mark this unit as studied">
+          <svg class="check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span>MARK AS DONE</span>
+        </button>
+
+        <button id="print-btn" class="pill-action-btn" title="Print notes or save as PDF">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+          <span class="btn-label-desktop">PRINT</span>
+        </button>
+
+        <button id="theme-toggle-btn" class="pill-action-btn icon-only" aria-label="Switch Theme" title="Toggle Dark/Light Mode">
+          <span id="theme-icon"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-toc-bar">
+    <button id="mobile-toc-btn" class="mobile-toc-pill" aria-expanded="false" aria-controls="notes-sidebar">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      <span>On this page</span>
+      <span class="toc-badge">Unit 4</span>
+    </button>
+  </div>
+
+  <div class="notes-container">
+    <aside class="notes-sidebar" id="notes-sidebar" aria-label="Table of Contents">
+      <div class="sidebar-header">
+        <span class="sidebar-label">Unit 4 contents</span>
+        <button id="close-toc-btn" class="close-toc-btn" aria-label="Close Table of Contents">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <nav class="toc-nav" id="toc-nav">
+        <ol class="toc-list">
+          <li class="toc-item"><a href="#study-guide" class="toc-link">How to use this guide</a></li>
+          <li class="toc-item"><a href="#overview" class="toc-link">1. Unit IV overview</a></li>
+          <li class="toc-item"><a href="#devtools-profiler" class="toc-link">2. React DevTools: Components inspector & Profiler optimization</a></li>
+          <li class="toc-item"><a href="#react-router" class="toc-link">3. React Router: BrowserRouter, Link, NavLink, useParams & useLocation</a></li>
+          <li class="toc-item"><a href="#revision" class="toc-link">4. Unit IV PYQ map & checklist</a></li>
+        </ol>
+      </nav>
+    </aside>
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <main class="notes-main" id="main-content">
+      <header class="notes-header-card" id="hero">
+        <div class="header-mono-label">24ISAEC594 &middot; UNIT 4 &middot; ~45 min read</div>
+        <h1 class="notes-headline">React DevTools &amp; Client-Side Routing</h1>
+        <p class="notes-subheadline">React DevTools Inspect &amp; Profiler &middot; `BrowserRouter`, `Routes` &amp; `Route` &middot; `Link` vs Active `NavLink` &middot; `useParams` (:id) &amp; `useLocation`.</p>
+
+        <div class="syllabus-card">
+          <div class="syllabus-header-row">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+            <span>OFFICIAL SYLLABUS TOPICS COVERED</span>
+          </div>
+          <ul class="syllabus-list">
+            <li><strong>React Developer Tools:</strong> Installing &amp; inspecting components, props and state, Profiler performance optimization.</li>
+            <li><strong>React Router:</strong> `BrowserRouter`, `Routes` and `Route`, setting up routes, navigating with `Link` &amp; `NavLink`, using `useParams` &amp; `useLocation`.</li>
+          </ul>
+        </div>
+        <div class="source-links-card">
+          <span class="source-label">Course Hub:</span>
+          <a href="../../../index.html#subject/reactjs" class="source-link">24ISAEC594 Syllabus &amp; Overview</a>
+        </div>
+      </header>
+
+      
+      <section class="note-section" id="study-guide">
+<div class="kicker">24ISAEC594 · Syllabus-aligned edition</div>
+<h2 class="section-title">How to use this guide</h2>
+<p>Unit IV follows the exact <strong>24ISAEC594 Unit IV syllabus</strong>: <strong>React Developer Tools</strong> (Installing extension, Inspecting Component Hierarchy, Live-editing Props &amp; State, Performance optimization via <strong>Profiler</strong> flamegraphs) &rarr; <strong>Introduction to React Router</strong> (Client-side SPA Routing via <code>BrowserRouter</code>, Configuring <code>Routes</code> &amp; <code>Route</code>, Navigating without full page reloads using <code>Link</code> &amp; active styling <code>NavLink</code>, Dynamic URL parameters with <code>useParams()</code> &amp; path metadata with <code>useLocation()</code>).</p>
+<div class="callout good"><strong>JAN 2026 Exam Coverage:</strong> Directly solves Part-A <strong>Q7 &amp; Q8</strong> (<code>useParams</code> returns URL parameters, <code>Link</code> prevents full page reload) and Part-B <strong>Q7a</strong> (<code>React DevTools Profiler optimization</code>), <strong>Q7b</strong> (<code>Home/Services/Contact multi-page Routes</code>), <strong>Q8a</strong> (<code>NavLink active Navbar</code>), and <strong>Q8b</strong> (<code>Dynamic routing with :id params</code>)!</div>
+<span class="tag">React DevTools Profiler</span><span class="tag">BrowserRouter &amp; Routes</span><span class="tag">Link vs NavLink</span><span class="tag">useParams (:id)</span><span class="tag">useLocation</span>
+</section>
+      <section class="note-section" id="overview">
+<div class="kicker">CO4 · Debugging render trees &amp; SPA client-side navigation</div>
+<h2 class="section-title">1. Unit IV overview</h2>
+<div class="table-wrap"><table>
+<tr><th>Syllabus Module</th><th>Tools / Router APIs</th><th>Key Exam Deliverables</th></tr>
+<tr><td><strong>1. React DevTools</strong></td><td><strong>Components Tab</strong> (Tree, Props/State live tweak, Re-render highlight) &amp; <strong>Profiler Tab</strong> (Flamegraph, Ranked bars, "Why did this render?")</td><td>Show DevTools install &amp; step-by-step Profiler bottleneck elimination (Q7a)</td></tr>
+<tr><td><strong>2. React Router v6 Setup</strong></td><td><code>npm i react-router-dom</code>, <code>&lt;BrowserRouter&gt;</code>, <code>&lt;Routes&gt;</code>, <code>&lt;Route path element /&gt;</code>, <code>*</code> 404 fallback</td><td>Write full multi-page Home/Services/Contact router app (Q7b)</td></tr>
+<tr><td><strong>3. Navigation &amp; Route Hooks</strong></td><td><code>&lt;Link to&gt;</code>, <code>&lt;NavLink className={({isActive})=&gt;...}&gt;</code>, <code>useParams()</code>, <code>useLocation()</code>, <code>useNavigate()</code></td><td>Build active highlight navbar (Q8a) &amp; dynamic <code>/users/:id</code> viewer (Q8b)</td></tr>
+</table></div>
+</section>
+      <section class="note-section" id="devtools-profiler">
+<div class="kicker">Live tree inspection, state editing &amp; flamegraph optimization</div>
+<h2 class="section-title">2. React DevTools: Components &amp; Profiler performance debugging</h2>
+<p><strong>React Developer Tools</strong> is an official browser extension for Chrome/Edge/Firefox that adds two developer tabs directly into DevTools whenever a React app runs:</p>
+<ul>
+<li><strong>Components Tab:</strong> Displays the live Virtual Component hierarchy (<code>&lt;App&gt; -&gt; &lt;Navbar&gt; -&gt; &lt;ProductCard&gt;</code>) instead of raw HTML <code>&lt;div&gt;</code> clutter. Developers can click any component to inspect its live <code>props</code>, <code>useState</code> hook values, and rendered parents — and toggle *"Highlight updates when components render"* to visually spot flashing unnecessary re-renders!</li>
+<li><strong>Profiler Tab (JAN 2026 Q7a):</strong> Records real interaction frames as color-coded <strong>Flamegraphs</strong> (<code>width = render time in ms</code>, <code>gray = skipped / memoized</code>, <code>yellow/red = slow component</code>), showing <em>"Why did this render?"</em> for every commit!</li>
+</ul>
+
+<div class="deepwalk" id="dw-profiler-opt">
+<h3 class="subsection-title">Step-by-step PYQ solution: Optimizing Slow UI with React DevTools Profiler (<code>JAN 2026 Q7a</code>)</h3>
+<div class="step"><strong>Step 1 — Record Interaction in Profiler:</strong> Open DevTools &rarr; <em>Profiler</em> &rarr; Click <strong>Record</strong> &rarr; Type 1 keystroke into a Search input &rarr; Click <strong>Stop</strong>.</div>
+<div class="step"><strong>Step 2 — Diagnose Flamegraph Bottleneck:</strong> Suppose typing into <code>&lt;HeaderSearch /&gt;</code> turns <code>&lt;HeavyDataChart /&gt;</code> (<code>42 ms</code>) solid orange across every commit even though its props didn't change — because Parent <code>&lt;Dashboard /&gt;</code> re-rendered and cascaded downward (<code>"Parent component rendered"</code>)!</div>
+<div class="step"><strong>Step 3 — Apply Optimization &amp; Verify Gray Bar:</strong> Wrap <code>export default React.memo(HeavyDataChart)</code> (plus <code>useMemo</code> on chart series data and <code>useCallback</code> on click handlers), re-record in Profiler, and verify <code>&lt;HeavyDataChart /&gt;</code> turns <strong>gray ("Did not render")</strong> reducing frame latency from <code>44 ms</code> to <code>&lt; 2 ms</code>!</div>
+</div>
+
+<div class="pyq"><div class="meta">PYQ · SEE JAN 2026 Part-B Q7a (4m)</div>
+<h4>Explain how to install React DevTools, inspect props/state, and optimize React performance using React DevTools Profiler.</h4>
+<p>Contrast the <strong>Components</strong> tab (inspecting/mutating props &amp; state) vs <strong>Profiler</strong> tab (<code>Flamegraph</code> + *"Record why each component rendered"* + *"Highlight updates"*), and list exact fixes (<code>React.memo</code>, <code>useMemo</code>, <code>useCallback</code>, code splitting).</p>
+</div>
+</section>
+      <section class="note-section" id="react-router">
+<div class="kicker">Single-Page Application navigation without server reloads</div>
+<h2 class="section-title">3. React Router (<code>BrowserRouter</code>, <code>Link</code>, <code>NavLink</code>, <code>useParams</code>, <code>useLocation</code>)</h2>
+<p>Traditional multi-page HTML uses <code>&lt;a href="/services"&gt;</code>, which asks the server for a blank document and <strong>wipes all JS memory &amp; state</strong>. <strong>React Router (<code>react-router-dom</code>)</strong> intercepts URL changes via the HTML5 History API (<code>&lt;BrowserRouter&gt;</code>), keeping the SPA alive without page reloads (<code>JAN 2026 MCQ Q8: Link prevents Page reload</code>) and swapping only the matched <code>&lt;Route /&gt;</code> view inside <code>&lt;Routes&gt;</code>.</p>
+
+<figure class="visual-figure" role="group" aria-label="React Router SPA routing architecture mapping URL paths via BrowserRouter and useParams"><div class="visual-frame"><svg viewBox="0 0 840 165" role="img" aria-label="NavLink click updates History URL without reload -&gt; Routes matches /users/:id -&gt; Renders UserProfile reading useParams().id">
+<defs><marker id="rtarr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#986b60"/></marker></defs>
+<g fill="#702d3c" stroke="#4b2028" stroke-width="1.3">
+<rect x="20" y="34" width="175" height="72" rx="9"/><rect x="225" y="34" width="190" height="72" rx="9"/>
+<rect x="445" y="34" width="185" height="72" rx="9" fill="#55715e" stroke="#364b3d"/>
+<rect x="660" y="34" width="160" height="72" rx="9" fill="#eadbd1" stroke="#b88d78"/>
+</g>
+<g class="vtext" font-size="11">
+<text x="107" y="60" font-weight="bold">1. Link / NavLink Click</text><text x="107" y="80">Prevents page reload</text><text x="107" y="96">Updates URL: /users/42</text>
+<text x="320" y="60" font-weight="bold">2. &lt;Routes&gt; Matcher</text><text x="320" y="80">Best specific &lt;Route&gt;</text><text x="320" y="96">path="/users/:id"</text>
+<text x="537" y="60" font-weight="bold">3. Render View</text><text x="537" y="80">&lt;UserProfile /&gt;</text><text x="537" y="96">swapped inside layout</text>
+</g>
+<text x="740" y="60" class="vdark" font-size="11" font-weight="bold">4. Route Hooks</text>
+<text x="740" y="80" class="vdark" font-size="10.8">useParams() -&gt; {id:'42'}</text>
+<text x="740" y="96" class="vdark" font-size="10.8">useLocation().pathname</text>
+<g class="vedge" marker-end="url(#rtarr)"><path d="M195 70 H222"/><path d="M415 70 H442"/><path d="M630 70 H657"/></g>
+<text x="420" y="138" class="vnote" font-size="11">Comparison: &lt;Link&gt; navigates cleanly without reload; &lt;NavLink&gt; adds automatic { isActive } callback styling for active menu items!</text>
+</svg></div><figcaption>Client-side SPA routing pipeline under <code>react-router-dom</code> v6 showing <code>NavLink</code>, <code>Routes</code>, <code>useParams</code>, and <code>useLocation</code>.</figcaption></figure>
+
+<div class="deepwalk" id="dw-router-pyq">
+<h3 class="subsection-title">Step-by-step PYQ solutions: Multi-Page App (<code>Q7b</code>), Active <code>NavLink</code> (<code>Q8a</code>) &amp; Dynamic <code>:id</code> (<code>Q8b</code>)</h3>
+<div class="step"><strong>1. Multi-Page App + Active <code>NavLink</code> Navbar (JAN 2026 Q7b &amp; Q8a, 4+4m):</strong>
+<pre><code>import { BrowserRouter, Routes, Route, NavLink } from 'react-router-dom';
+
+function Navbar() {
+  const linkClass = ({ isActive }) =&gt; isActive ? 'nav-item active-tab' : 'nav-item';
+  return (
+    &lt;nav&gt;
+      &lt;NavLink to="/" end className={linkClass}&gt;Home&lt;/NavLink&gt;
+      &lt;NavLink to="/services" className={linkClass}&gt;Services&lt;/NavLink&gt;
+      &lt;NavLink to="/contact" className={linkClass}&gt;Contact&lt;/NavLink&gt;
+    &lt;/nav&gt;
+  );
+}
+
+export default function App() {
+  return (
+    &lt;BrowserRouter&gt;
+      &lt;Navbar /&gt;
+      &lt;Routes&gt;
+        &lt;Route path="/" element={&lt;Home /&gt;} /&gt;
+        &lt;Route path="/services" element={&lt;Services /&gt;} /&gt;
+        &lt;Route path="/contact" element={&lt;Contact /&gt;} /&gt;
+        &lt;Route path="*" element={&lt;NotFound /&gt;} /&gt;
+      &lt;/Routes&gt;
+    &lt;/BrowserRouter&gt;
+  );
+}</code></pre></div>
+<div class="step"><strong>2. Dynamic Routing with <code>:id</code> (<code>useParams</code> + <code>useLocation</code> — JAN 2026 Q8b &amp; MCQ Q7):</strong>
+<pre><code>import { useParams, useLocation } from 'react-router-dom';
+
+// Route definition: &lt;Route path="/students/:id" element={&lt;StudentDetail /&gt;} /&gt;
+function StudentDetail() {
+  const { id } = useParams();          // e.g. '1MS24IS042' from /students/1MS24IS042
+  const location = useLocation();      // { pathname, search, hash, state }
+  return (
+    &lt;div&gt;
+      &lt;h2&gt;Profile ID: {id}&lt;/h2&gt;
+      &lt;p&gt;Current Path: {location.pathname} {location.search}&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}</code></pre></div>
+</div>
+
+<div class="pyq"><div class="meta">PYQ · SEE JAN 2026 Part-A Q7/Q8 &amp; Part-B Q7b/8a/8b (1+1+4+4+4m)</div>
+<h4>Create a multi-page app (<code>Home, Services, Contact</code>) with <code>Routes</code>, build an active highlight navbar using <code>NavLink</code>, and explain dynamic routing with <code>useParams()</code> &amp; <code>useLocation()</code>.</h4>
+<p>Emphasize why <code>Link</code>/<code>NavLink</code> replace <code>&lt;a href&gt;</code> (<code>prevents page reload</code>), pass <code>end</code> prop on <code>/</code> NavLink so Home isn't always highlighted, extract <code>:id</code> via <code>useParams()</code>, and inspect <code>location.pathname</code> + query <code>location.search</code> via <code>useLocation()</code>.</p>
+</div>
+</section>
+      <section class="note-section" id="revision">
+<h2 class="section-title">4. Unit IV PYQ map and final checklist</h2>
+<div class="table-wrap"><table>
+<tr><th>Exam Paper &amp; Question</th><th>Topic Covered</th><th>Key Requirement</th></tr>
+<tr><td>JAN 2026 Q7a</td><td>React DevTools Install, Inspect Props/State, Profiler Optimization</td><td>Flamegraph diagnosis + <code>React.memo</code>/<code>useMemo</code> verification</td></tr>
+<tr><td>JAN 2026 Q7b, Q8a, MCQ Q8</td><td><code>BrowserRouter</code>, <code>Routes</code>, <code>Route</code>, <code>Link</code> vs Active <code>NavLink</code></td><td>Multi-page <code>Home/Services/Contact</code> + <code>({ isActive }) =&gt; ...</code></td></tr>
+<tr><td>JAN 2026 Q8b, MCQ Q7</td><td>Dynamic <code>:id</code> Routes, <code>useParams()</code>, <code>useLocation()</code></td><td>Route <code>/items/:id</code> + reading URL parameters &amp; pathname</td></tr>
+</table></div>
+<h3 class="subsection-title">Final self-check</h3>
+<ol>
+<li>Inspect component props/state in React DevTools and trace how Profiler flamegraphs expose wasted child re-renders.</li>
+<li>Configure <code>BrowserRouter</code>, <code>Routes</code>, <code>Route</code>, and <code>Link</code> / <code>NavLink</code> (<code>{ isActive }</code>) without causing full browser refreshes.</li>
+<li>Read dynamic <code>:id</code> path segments with <code>useParams()</code> and query/location metadata with <code>useLocation()</code>.</li>
+</ol>
+</section>
+
+      <footer class="unit-nav-footer">
+        <a href="../unit3/unit-3-notes.html" class="nav-arrow-btn">
+          <span class="nav-arrow-sub">&larr; Previous</span>
+          <span class="nav-arrow-title">Unit 3 Notes</span>
+        </a>
+        <a href="../../../index.html#subject/reactjs" class="nav-arrow-btn nav-back-center" style="text-align: center;">
+          <span class="nav-arrow-sub">Course Portal</span>
+          <span class="nav-arrow-title">ReactJS Overview</span>
+        </a>
+        <a href="../unit5/unit-5-notes.html" class="nav-arrow-btn" style="text-align: right;">
+          <span class="nav-arrow-sub">Next &rarr;</span>
+          <span class="nav-arrow-title">Unit 5 Notes</span>
+        </a>
+      </footer>
+
+      <p class="reference-disclaimer">
+        24ISAEC594 &middot; Frontend Dev with ReactJS &middot; Unit 4 &middot; Aligned with the official MSRIT 24ISAEC594 syllabus, prescribed textbooks &amp; past CIE/SEE papers. Verify any faculty-specific conventions before the exam.
+      </p>
+    </main>
+  </div>
+
+  <script src="../../../assets/katex/katex.min.js"></script>
+  <script src="../../../assets/katex/contrib/auto-render.min.js"></script>
+  <script src="../../../js/notes.js"></script>
+</body>
+</html>
