@@ -122,8 +122,7 @@ RECENT_NOTES_REGISTRY = {
             'unit': 1,
             'title': "Theory of Computation Complete Course Notebook",
             'tag': "Recent Notes",
-            'coverageTag': "Covers Units 1-2",
-            'scopeTag': "Partly beyond CIE-1 scope"
+            'coverageTag': "Covers Units 1–5"
         }
     },
     'ai': {
@@ -294,7 +293,8 @@ def sync_subjects():
             'contactHours': s_existing.get('contactHours', '45L'),
             'coordinator': s_scope.get('coordinator', s_existing.get('coordinator', '')),
             'prerequisites': s_existing.get('prerequisites', 'NIL'),
-            'description': s_existing.get('description', ''),
+            'description': s_scope.get('description', s_existing.get('description', '')),
+            'scopeLabel': 'Syllabus Scope',
             'cie1Scope': s_scope.get('cie1_scope_description', s_existing.get('cie1Scope', '')),
             'tags': s_existing.get('tags', ['Core ISE']),
             'status': 'cie1_ready',
@@ -502,7 +502,7 @@ def sync_subjects():
                 sz = os.path.getsize(os.path.join(REPO_ROOT, pyq_html))
                 pyq_files.append({
                     'id': f"{sid}-pyq-answers",
-                    'title': "CIE-1 Solved PYQ Bank (Interactive)",
+                    'title': "Solved PYQ Bank (Interactive)",
                     'originalName': "pyq-answers.html",
                     'path': pyq_html,
                     'type': 'pyq',
@@ -526,7 +526,7 @@ def sync_subjects():
             if pyq_files:
                 units_list.append({
                     'unitNumber': 'PYQ',
-                    'title': 'CIE-1 PYQ Bank & Model Answers',
+                    'title': 'PYQ Bank & Model Answers',
                     'isPractice': True,
                     'files': pyq_files
                 })

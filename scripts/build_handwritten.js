@@ -926,13 +926,13 @@ async function main() {
     if (targetSub && targetUnit) {
       await buildHandwrittenNotebook(browser, targetSub, targetUnit);
     } else if (targetSub) {
-      for (const u of [1, 2, 3]) {
+      for (const u of [1, 2, 3, 4, 5]) {
         await buildHandwrittenNotebook(browser, targetSub, u);
       }
       await buildHandwrittenNotebook(browser, targetSub, 'pyq');
     } else if (doAll) {
       for (const s of Object.keys(SUBJECT_CONFIGS)) {
-        for (const u of [1, 2, 3]) {
+        for (const u of [1, 2, 3, 4, 5]) {
           await buildHandwrittenNotebook(browser, s, u);
         }
         await buildHandwrittenNotebook(browser, s, 'pyq');

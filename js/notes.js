@@ -338,6 +338,7 @@
         try {
           renderMathInElement(root || document.body, {
             delimiters: mathDelimiters,
+            ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code', 'svg', 'option'],
             throwOnError: false
           });
         } catch (err) {
