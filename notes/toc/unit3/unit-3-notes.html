@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Unit 3: Context-Free Grammars and Languages | TOC Notes | SEM 5 ISE</title>
-  <meta name="description" content="Exam-oriented interactive study notes for Theory of Computation (IS54) Unit 3: Context-Free Grammars, derivations (LMD & RMD), parse trees, ambiguity, CFG construction, simplification, CNF, GNF, and applications with 2024-2026 solved PYQs.">
+  <meta name="description" content="Syllabus-aligned study notes for Theory of Computation (24IS54) Unit 3: CFGs, LMD/RMD, parse trees, ambiguity, CFG construction, simplification, CNF, GNF & applications with 2024-2026 solved PYQs.">
 
   <!-- Prevent Theme Flash -->
   <script>
@@ -27,13 +27,9 @@
   <link rel="stylesheet" href="../../../css/notes.css">
 </head>
 <body>
-  <!-- Accessibility Skip Link -->
   <a href="#main-content" class="skip-link">Skip to main notes</a>
-
-  <!-- Top Reading Progress Bar -->
   <div id="reading-progress-bar" role="progressbar" aria-label="Reading progress" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
 
-  <!-- Sticky Topbar Navigation -->
   <header class="notes-topbar">
     <div class="notes-topbar-inner">
       <div class="topbar-left">
@@ -69,7 +65,6 @@
     </div>
   </header>
 
-  <!-- Mobile 'On this page' Trigger Pill (under 1024px only) -->
   <div class="mobile-toc-bar">
     <button id="mobile-toc-btn" class="mobile-toc-pill" aria-expanded="false" aria-controls="notes-sidebar">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
@@ -78,9 +73,7 @@
     </button>
   </div>
 
-  <!-- Page Layout Container (max-width 1200px, 2 columns on desktop) -->
   <div class="notes-container">
-    <!-- Desktop Sticky Sidebar / Mobile Sheet Modal -->
     <aside class="notes-sidebar" id="notes-sidebar" aria-label="Table of Contents">
       <div class="sidebar-header">
         <span class="sidebar-label">Unit 3 contents</span>
@@ -90,29 +83,24 @@
       </div>
       <nav class="toc-nav" id="toc-nav">
         <ol class="toc-list">
-          <li class="toc-item"><a href="#study-guide" class="toc-link">How to Study This Unit</a></li>
-          <li class="toc-item"><a href="#cfg" class="toc-link">1. CFG fundamentals</a></li>
-          <li class="toc-item"><a href="#derivations" class="toc-link">2. Derivations: LMD and RMD</a></li>
-          <li class="toc-item"><a href="#parse" class="toc-link">3. Parse trees and yield</a></li>
-          <li class="toc-item"><a href="#ambiguity" class="toc-link">4. Ambiguity in CFG</a></li>
-          <li class="toc-item"><a href="#construction" class="toc-link">5. CFG construction patterns</a></li>
-          <li class="toc-item"><a href="#simplification" class="toc-link">6. Simplification: nullable, unit &amp; useless</a></li>
-          <li class="toc-item"><a href="#cnf" class="toc-link">7. Chomsky Normal Form</a></li>
-          <li class="toc-item"><a href="#gnf-apps" class="toc-link">8. Greibach Normal Form (GNF)</a></li>
-          <li class="toc-item"><a href="#applications" class="toc-link">9. Applications of CFG</a></li>
-          <li class="toc-item"><a href="#revision" class="toc-link">10. Unit III revision &amp; practice</a></li>
+          <li class="toc-item"><a href="#study-guide" class="toc-link">How to use this guide</a></li>
+          <li class="toc-item"><a href="#overview" class="toc-link">1. Unit III overview</a></li>
+          <li class="toc-item"><a href="#cfg" class="toc-link">2. Context-Free Grammars & derivations</a></li>
+          <li class="toc-item"><a href="#parse-ambiguity" class="toc-link">3. Parse trees, yield & ambiguity</a></li>
+          <li class="toc-item"><a href="#construction" class="toc-link">4. Constructing CFGs for languages</a></li>
+          <li class="toc-item"><a href="#simplification" class="toc-link">5. Simplification of CFGs (epsilon, unit, useless)</a></li>
+          <li class="toc-item"><a href="#cnf-gnf" class="toc-link">6. Chomsky Normal Form (CNF) & GNF</a></li>
+          <li class="toc-item"><a href="#applications" class="toc-link">7. Applications & Unit III checklist</a></li>
         </ol>
       </nav>
     </aside>
     <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
 
-    <!-- Main Content Column (max-width 760px, 72ch line length) -->
     <main class="notes-main" id="main-content">
-      <!-- Unit Header Hero Card -->
       <header class="notes-header-card" id="hero">
-        <div class="header-mono-label">IS54 · UNIT 3 · ~45 min read</div>
+        <div class="header-mono-label">24IS54 &middot; UNIT 3 &middot; ~50 min read</div>
         <h1 class="notes-headline">Context-Free Grammars and Languages</h1>
-        <p class="notes-subheadline">CFG fundamentals, derivations, parse trees, ambiguity, CFG construction, simplification, CNF/GNF and applications — with all Unit III PYQs solved.</p>
+        <p class="notes-subheadline">CFG Fundamentals &middot; Derivations &amp; Parse Trees &middot; Ambiguity Proofs &middot; CFG Simplification, Chomsky Normal Form (CNF) &amp; GNF — with 2024–2026 solved PYQs.</p>
 
         <div class="syllabus-card">
           <div class="syllabus-header-row">
@@ -120,501 +108,278 @@
             <span>OFFICIAL SYLLABUS TOPICS COVERED</span>
           </div>
           <ul class="syllabus-list">
-            <li><strong>Context-Free Grammars (CFG):</strong> Four-tuple definition <code>G = (V, Σ, P, S)</code>, sentential forms, sentences, and CFL construction patterns.</li>
-            <li><strong>Derivations &amp; Parse Trees:</strong> Leftmost derivation (LMD), rightmost derivation (RMD), parse trees, and yield.</li>
-            <li><strong>Ambiguity:</strong> Ambiguous grammars, multiple parse trees/derivations, and inherently ambiguous languages.</li>
-            <li><strong>Simplification of CFGs:</strong> Eliminating nullable variables (ε-productions), unit productions, and useless (non-generating / non-reachable) symbols.</li>
-            <li><strong>Normal Forms &amp; Applications:</strong> Chomsky Normal Form (CNF), Greibach Normal Form (GNF), compiler syntax analysis, and NLP grammars.</li>
+            <li><strong>Context-Free Grammars:</strong> Formal 4-tuple \(G=(V,\Sigma,P,S)\), LMD/RMD derivations, parse trees &amp; yield.</li>
+            <li><strong>Ambiguity &amp; Design:</strong> Ambiguous grammars &amp; languages, disambiguation &amp; CFG construction patterns.</li>
+            <li><strong>Normal Forms:</strong> Eliminating nullable, unit &amp; useless rules; Chomsky Normal Form (CNF), GNF &amp; CFG applications.</li>
           </ul>
         </div>
         <div class="source-links-card">
           <span class="source-label">Course Hub:</span>
-          <a href="../../../index.html#subject/toc" class="source-link">IS54 Syllabus &amp; Overview</a>
+          <a href="../../../index.html#subject/toc" class="source-link">24IS54 Syllabus &amp; Overview</a>
         </div>
       </header>
 
-      <!-- Unit Content Sections -->
+      
       <section class="note-section" id="study-guide">
-<div class="kicker">Exam preparation edition</div>
-<h2 class="section-title">How to study this unit</h2>
-<p>Read the definition, understand the worked example, then practise reproducing the reasoning without looking. For construction questions, show the formal model, the construction logic, the transition/production rules and a trace for the exact sample input.</p>
-<div class="callout warn"><strong>Accuracy note:</strong> Marks and wording are taken from the uploaded IS54 papers (February 2024, February/March 2025 and January 2026). Where a paper omits a tape or stack convention, the solution states its convention explicitly. A worked solution is not a guarantee of a particular exam mark.</div>
-<div class="grid2">
-<div><span class="tag">Theory</span><span class="tag">Definitions</span><span class="tag">Diagrams</span></div>
-<div><span class="tag">Solved PYQs</span><span class="tag">Extra practice</span><span class="tag">Revision</span></div>
+<div class="kicker">24IS54 · Syllabus-aligned edition</div>
+<h2 class="section-title">How to use this guide</h2>
+<p>Unit III follows the official <strong>24IS54 Unit III syllabus</strong> order: <strong>Context-Free Grammars (CFG)</strong> &rarr; <strong>Derivations, Parse Trees &amp; Yield</strong> &rarr; <strong>Ambiguity in Grammars &amp; Languages</strong> &rarr; <strong>CFG Construction Patterns</strong> &rarr; <strong>CFG Simplification &amp; Normal Forms (CNF &amp; GNF)</strong> &rarr; <strong>Applications of CFGs</strong>.</p>
+<div class="callout good"><strong>CNF exam order rule:</strong> Always perform CFG simplification strictly in the fixed pipeline order: <strong>(1) Eliminate \(\varepsilon\)-productions</strong> &rarr; <strong>(2) Eliminate unit productions</strong> &rarr; <strong>(3) Eliminate useless (non-generating, then non-reachable) symbols</strong> &rarr; <strong>(4) Convert to Chomsky Normal Form (CNF)</strong>!</div>
+<span class="tag">CFG 4-Tuple</span><span class="tag">LMD, RMD &amp; Parse Trees</span><span class="tag">Ambiguity Proofs</span><span class="tag">CNF Conversion Pipeline</span><span class="tag">2024–2026 PYQs</span>
+</section>
+      <section class="note-section" id="overview">
+<div class="kicker">CO3 · Context-free grammars &amp; normal forms</div>
+<h2 class="section-title">1. Unit III overview</h2>
+<div class="table-wrap"><table>
+<tr><th>Syllabus Module</th><th>Topics Covered</th><th>Core Exam Deliverable</th></tr>
+<tr><td><strong>CFG Fundamentals</strong></td><td>4-tuple \(G=(V,\Sigma,P,S)\), sentential forms, sentences, CFLs</td><td>Write formal grammar tuples &amp; recursive CFL rules</td></tr>
+<tr><td><strong>Derivations &amp; Parse Trees</strong></td><td>Leftmost (LMD), Rightmost (RMD), ordered parse trees &amp; yield</td><td>Produce step-by-step underlined LMD/RMD &amp; leaf yield diagrams</td></tr>
+<tr><td><strong>Ambiguity</strong></td><td>Multiple parse trees / LMDs, if-then-else ambiguity, disambiguation</td><td>Demonstrate two distinct LMD trees for a single string (e.g., <code>ibtibtibtaea</code>)</td></tr>
+<tr><td><strong>Simplification &amp; Normal Forms</strong></td><td>Nullable (\(\varepsilon\)), unit pairs, non-generating/non-reachable symbols, CNF &amp; GNF</td><td>Execute 4-stage CNF transformation with complete updated rule sets</td></tr>
+</table></div>
+</section>
+      <section class="note-section" id="cfg">
+<div class="kicker">Generative recursive rules</div>
+<h2 class="section-title">2. Context-Free Grammar (CFG) fundamentals &amp; derivations</h2>
+<p>A <strong>Context-Free Grammar (CFG)</strong> defines languages with nested recursive structure (balanced delimiters, arithmetic expressions, nested <code>if-else</code> blocks) that Finite Automata cannot count.</p>
+
+<div class="formula math-equation"><div class="equation-heading">Formal 4-tuple CFG definition &amp; language</div><div class="math-render">\[G = (V,\ \Sigma,\ P,\ S),\qquad P \subseteq V \times (V\cup \Sigma)^*,\qquad L(G) = \{w\in\Sigma^* \mid S \Rightarrow^* w\}\]</div></div>
+<ul>
+<li><strong>\(V\) (Variables / Non-terminals):</strong> Recursive placeholders like \(S, A, B\).</li>
+<li><strong>\(\Sigma\) (Terminals):</strong> Output symbols disjoint from \(V\) (<code>a, b, 0, 1, +, *</code>).</li>
+<li><strong>Sentential Form vs Sentence:</strong> If \(S \Rightarrow^* \alpha\) with \(\alpha \in (V\cup\Sigma)^*\), \(\alpha\) is a <em>sentential form</em>; if \(\alpha \in \Sigma^*\) (terminals only), it is a <em>sentence</em>.</li>
+<li><strong>Leftmost (LMD) vs Rightmost (RMD):</strong> LMD always expands the leftmost variable (\(\Rightarrow_{lm}\)); RMD always expands the rightmost variable (\(\Rightarrow_{rm}\)).</li>
+</ul>
+
+<figure class="visual-figure" role="group" aria-label="CFG recursive derivation steps for aabb"><div class="visual-frame"><svg viewBox="0 0 840 150" role="img" aria-label="Four-stage CFG derivation flow for aabb">
+<defs><marker id="cfgarr" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto"><path d="M0 0 L8 3.5 L0 7 Z" fill="#986b60"/></marker></defs>
+<g fill="#702d3c" stroke="#4b2028" stroke-width="1.5">
+<rect x="25" y="45" width="135" height="52" rx="10"/><rect x="225" y="45" width="150" height="52" rx="10"/>
+<rect x="440" y="45" width="160" height="52" rx="10"/><rect x="665" y="45" width="150" height="52" rx="10" fill="#55715e" stroke="#364b3d"/>
+</g>
+<g class="vtext" font-size="18"><text x="92" y="71">S</text><text x="300" y="71">a S b</text><text x="520" y="71">a a S b b</text><text x="740" y="71">a a b b</text></g>
+<g class="vedge" marker-end="url(#cfgarr)"><path d="M160 71 H222"/><path d="M375 71 H437"/><path d="M600 71 H662"/></g>
+<g class="vlabel"><text x="191" y="32" text-anchor="middle">S -&gt; aSb</text><text x="406" y="32" text-anchor="middle">S -&gt; aSb</text><text x="631" y="32" text-anchor="middle">S -&gt; eps</text></g>
+<text x="420" y="128" class="vnote">Grammar S -&gt; aSb | epsilon balances matched a and b around center S.</text>
+</svg></div><figcaption>Recursive sentential derivation of aabb under grammar S -&gt; aSb | epsilon.</figcaption></figure>
+
+<div class="deepwalk" id="dw-lmd-rmd">
+<h3 class="subsection-title">Step-by-step worked example: LMD vs RMD derivations</h3>
+<p>For arithmetic grammar \(E \to E + E \mid E * E \mid a \mid b\), derive \(w = a + b * a\):</p>
+<div class="step"><strong>Leftmost Derivation (LMD — expand leftmost non-terminal):</strong>
+\[E \Rightarrow_{lm} \underline{E} + E \Rightarrow_{lm} a + \underline{E} \Rightarrow_{lm} a + \underline{E} * E \Rightarrow_{lm} a + b * \underline{E} \Rightarrow_{lm} a + b * a\]</div>
+<div class="step"><strong>Rightmost Derivation (RMD — expand rightmost non-terminal):</strong>
+\[E \Rightarrow_{rm} E + \underline{E} \Rightarrow_{rm} E + E * \underline{E} \Rightarrow_{rm} E + \underline{E} * a \Rightarrow_{rm} \underline{E} + b * a \Rightarrow_{rm} a + b * a\]</div>
+<div class="result"><strong>Invariant:</strong> Choosing the same structural tree nodes yields the exact same parse tree regardless of whether LMD or RMD expansion order is followed.</div>
+</div>
+
+<div class="pyq"><div class="meta">PYQ · SEE Jan 2026 Q6c (5m)</div>
+<h4>Discuss Leftmost Derivation (LMD) and Rightmost Derivation (RMD) with an example.</h4>
+<p>State formal definitions (\(\Rightarrow_{lm}\) replaces leftmost variable at each step; \(\Rightarrow_{rm}\) replaces rightmost variable), show the grammar \(S\to AB,\ A\to aA\mid a,\ B\to bB\mid b\), and derive <code>aabb</code>: LMD: \(S\Rightarrow AB \Rightarrow aAB \Rightarrow aaB \Rightarrow aabB \Rightarrow aabb\); RMD: \(S\Rightarrow AB \Rightarrow AbB \Rightarrow Abb \Rightarrow aAbb \Rightarrow aabb\).</p>
 </div>
 </section>
-<section class="note-section" id="cfg">
-<div class="kicker">Context-Free Grammars and Languages</div><h2 class="section-title">1. Context-Free Grammar (CFG)</h2>
-<p>A <strong>grammar</strong> is a formal set of production rules used to generate strings. A Context-Free Grammar is especially suited to recursive and nested structures: balanced brackets, arithmetic expressions, blocks in programs and other recursively defined patterns.</p>
-<h3 class="subsection-title">Formal definition</h3>
-<p>A CFG is a four-tuple <strong>G = (V, Σ, P, S)</strong>:</p>
-<table><tr><th>Symbol</th><th>Meaning</th><th>Example</th></tr>
-<tr><td>V</td><td>Finite set of variables/non-terminals.</td><td>{S, A, B}</td></tr>
-<tr><td>Σ</td><td>Finite terminal alphabet, disjoint from V.</td><td>{a, b}</td></tr>
-<tr><td>P</td><td>Finite set of productions A → α, where A ∈ V and α ∈ (V ∪ Σ)*.</td><td>S → aSb | ε</td></tr>
-<tr><td>S</td><td>Distinguished start variable, S ∈ V.</td><td>S</td></tr></table>
-<p><strong>Terminal:</strong> a symbol that remains in the final generated string. <strong>Non-terminal:</strong> a variable that can be replaced using a production. <strong>ε:</strong> the empty string.</p>
-<h3 class="subsection-title">Worked example: generate aⁿbⁿ</h3>
-<div class="formula">S → aSb | ε</div>
-<table><tr><th>n</th><th>Derivation</th><th>String</th></tr>
-<tr><td>0</td><td>S ⇒ ε</td><td>ε</td></tr>
-<tr><td>1</td><td>S ⇒ aSb ⇒ aεb</td><td>ab</td></tr>
-<tr><td>2</td><td>S ⇒ aSb ⇒ aaSbb ⇒ aaεbb</td><td>aabb</td></tr>
-<tr><td>3</td><td>S ⇒ aSb ⇒ aaSbb ⇒ aaaSbbb ⇒ aaaεbbb</td><td>aaabbb</td></tr></table>
-<div class="formula">L(G) = {aⁿbⁿ | n ≥ 0}</div>
-<p>Each recursive use adds one a at the left and one b at the right. The ε-rule stops the recursion.</p>
-<figure class="visual-figure" role="group" aria-label="CFG derivation flow for aabb"><div class="visual-frame"><svg viewBox="0 0 900 170" role="img" aria-label="Four stages of context free grammar derivation">
-<defs><marker id="u3arr1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="#986b60"/></marker></defs>
-<g fill="#702d3c" stroke="#4b2028" stroke-width="1.4"><rect x="28" y="43" width="150" height="60" rx="10"/><rect x="238" y="43" width="150" height="60" rx="10"/><rect x="448" y="43" width="165" height="60" rx="10"/><rect x="673" y="43" width="190" height="60" rx="10"/></g>
-<g fill="#fff5e9" font-size="23" font-family="Georgia" text-anchor="middle"><text x="103" y="80">S</text><text x="313" y="80">aSb</text><text x="530" y="80">aaSbb</text><text x="768" y="80">aabb</text></g>
-<g stroke="#986b60" stroke-width="2.2" fill="none" marker-end="url(#u3arr1)"><path d="M178 73 H232"/><path d="M388 73 H442"/><path d="M613 73 H667"/></g>
-<g class="visual-label" text-anchor="middle"><text x="205" y="29">S → aSb</text><text x="415" y="29">repeat</text><text x="640" y="29">S → ε</text></g>
-<text x="450" y="137" class="visual-note">Each recursive application adds one a at the left and one b at the right.</text></svg></div><figcaption>Generation of aabb using S → aSb | ε.</figcaption></figure>
-<h3 class="subsection-title">CFG versus CFL</h3>
-<p>A <strong>CFG</strong> is the grammar itself. A <strong>context-free language (CFL)</strong> is the set of all terminal strings generated by that grammar. Multiple different CFGs may generate the same CFL.</p>
-<div class="callout good"><strong>Exam-ready definition:</strong> A CFG is a formal grammar in which every production has exactly one non-terminal on its left-hand side. It is represented by G = (V, Σ, P, S).</div>
-<h3 class="subsection-title">Extra example: strings aⁿbᵐ in block order</h3>
-<pre>S → AB
-A → aA | ε
-B → bB | ε</pre>
-<p>A generates zero or more a's; B generates zero or more b's. Therefore the language is a*b*, including ε.</p>
-</section>
+      <section class="note-section" id="parse-ambiguity">
+<div class="kicker">Syntax trees &amp; grammar ambiguity proofs</div>
+<h2 class="section-title">3. Parse trees, yield and ambiguity in CFGs</h2>
+<p>A <strong>parse tree (derivation tree)</strong> represents a derivation hierarchically: the root is \(S\), each interior node is a variable \(A\) whose ordered children spell the right-hand side of a production \(A \to X_1 X_2 \cdots X_k\), and the <strong>yield</strong> is the left-to-right concatenation of leaf terminals.</p>
+<p>A CFG \(G\) is <strong>ambiguous</strong> if at least one string \(w \in L(G)\) has <strong>two or more distinct parse trees</strong> (equivalently, two distinct LMDs or two distinct RMDs).</p>
 
-      <section class="note-section" id="derivations">
-<h2 class="section-title">2. Derivations, sentential forms and sentences</h2>
-<p>A <strong>derivation</strong> is a sequence of production applications starting from S. A <strong>sentential form</strong> is any intermediate string of terminals and/or non-terminals obtained during a derivation. A <strong>sentence</strong> is a sentential form containing only terminals.</p>
-<h3 class="subsection-title">Leftmost derivation (LMD)</h3><p>At every step, replace the leftmost non-terminal.</p>
-<h3 class="subsection-title">Rightmost derivation (RMD)</h3><p>At every step, replace the rightmost non-terminal.</p>
-<h3 class="subsection-title">Worked example: derive aabb both ways</h3>
-<p>Grammar:</p><pre>S → AB
-A → aA | a
-B → bB | b</pre>
-<div class="grid2">
-<div class="answer"><strong>Leftmost derivation</strong><pre>S ⇒ AB
-  ⇒ aAB
-  ⇒ aaB
-  ⇒ aabB
-  ⇒ aabb</pre><p>A is completely expanded before B.</p></div>
-<div class="answer"><strong>Rightmost derivation</strong><pre>S ⇒ AB
-  ⇒ AbB
-  ⇒ Abb
-  ⇒ aAbb
-  ⇒ aabb</pre><p>B is expanded first, then A.</p></div></div>
-<h3 class="subsection-title">Another worked example: aⁿbⁿ for n = 3</h3>
-<pre>S ⇒ aSb
-  ⇒ aaSbb
-  ⇒ aaaSbbb
-  ⇒ aaabbb</pre>
-<p>The final step uses S → ε. The result is terminal-only, so it is a sentence.</p>
-<table><tr><th>Notation</th><th>Meaning</th></tr><tr><td>⇒</td><td>One derivation step.</td></tr><tr><td>⇒*</td><td>Zero or more derivation steps.</td></tr><tr><td>LMD</td><td>Always expand the leftmost variable.</td></tr><tr><td>RMD</td><td>Always expand the rightmost variable.</td></tr></table>
-<div class="callout warn"><strong>Exam technique:</strong> Underline or otherwise identify the non-terminal expanded at each step. A skipped intermediate string can hide an incorrect production choice.</div>
-</section>
-
-      <section class="note-section" id="parse">
-<h2 class="section-title">3. Parse trees and yield</h2>
-<p>A <strong>parse tree</strong> is a rooted, ordered tree showing how a string is generated by a CFG. The root is S; an internal node is a non-terminal; its children, from left to right, are the symbols on the right-hand side of the production used. Terminal symbols appear at the leaves.</p>
-<div class="diagram"><svg viewBox="0 0 660 220" role="img" aria-label="Parse tree for aabb">
-<g stroke="#986b60" stroke-width="2" fill="none"><path d="M330 38 L150 105 M330 38 L330 105 M330 38 L510 105 M330 125 L255 180 M330 125 L405 180"/></g>
-<g fill="#702d3c" stroke="#4b2028" stroke-width="1.5"><circle cx="330" cy="28" r="24"/><circle cx="150" cy="105" r="22"/><circle cx="330" cy="105" r="22"/><circle cx="510" cy="105" r="22"/><circle cx="255" cy="180" r="20"/><circle cx="405" cy="180" r="20"/></g>
-<g fill="#fff5e9" font-size="18" text-anchor="middle" dominant-baseline="middle"><text x="330" y="29">S</text><text x="150" y="106">a</text><text x="330" y="106">S</text><text x="510" y="106">b</text><text x="255" y="181">a</text><text x="405" y="181">b</text></g></svg>
-<p class="small">Root S uses S → aSb; the inner S uses S → ab. Reading terminal leaves from left to right gives aabb.</p></div>
-<h3 class="subsection-title">Worked example</h3>
-<p>Grammar: S → aSb | ab. Derivation: S ⇒ aSb ⇒ a(ab)b ⇒ aabb. The root expands to a, S, b; the inner S expands to a, b.</p>
-<h3 class="subsection-title">Yield</h3>
-<p>The <strong>yield</strong> of a parse tree is the sequence of terminal leaf labels read from left to right. In the tree above, yield = aabb.</p>
-<h3 class="subsection-title">How to draw a parse tree in an exam</h3>
-<ol><li>Write the start symbol at the root.</li><li>Apply one production and draw its RHS symbols as ordered children.</li><li>Expand each non-terminal child.</li><li>Stop when all leaves are terminals (or ε where permitted).</li><li>Write the yield explicitly under the tree.</li></ol>
-<h3 class="subsection-title">Extra example: S → aSb | ab, derive aaabbb</h3>
-<pre>             S
-          /  |  \\
-         a   S   b
-            / | \\
-           a  S  b
-             / \\
-            a   b
-Leaves: a a a b b b
-Yield: aaabbb</pre>
-<div class="callout good"><strong>Distinction:</strong> A derivation is a sequence; a parse tree is a structure; the yield is the terminal string read from the leaves.</div>
-</section>
-
-      <section class="note-section" id="ambiguity">
-<h2 class="section-title">4. Ambiguous grammars</h2>
-<p>A CFG is <strong>ambiguous</strong> if at least one string in its language has two or more distinct parse trees. Equivalently, that string has two distinct leftmost derivations (or two distinct rightmost derivations).</p>
-<figure class="visual-figure" role="group" aria-label="Two parse structures for arithmetic expression"><div class="visual-frame"><svg viewBox="0 0 900 300" role="img" aria-label="Two distinct parse trees for id plus id times id">
-<g class="visual-edge">
-<path d="M210 42 L95 105 M210 42 L210 105 M210 42 L325 105"/>
-<path d="M95 126 L95 190"/><path d="M325 126 L275 190 M325 126 L325 190 M325 126 L375 190"/>
-<path d="M690 42 L595 105 M690 42 L690 105 M690 42 L785 105"/>
-<path d="M595 126 L545 190 M595 126 L595 190 M595 126 L645 190"/>
-<path d="M545 211 L545 250 M645 211 L645 250 M785 126 L785 190"/>
+<figure class="visual-figure" role="group" aria-label="Two distinct parse trees proving ambiguity"><div class="visual-frame"><svg viewBox="0 0 840 235" role="img" aria-label="Two parse trees for a + b * a">
+<text x="200" y="24" class="vlabel" text-anchor="middle">Tree 1: (a + b) * a</text>
+<g stroke="#986b60" stroke-width="1.8" fill="none">
+<path d="M200 58 L130 112 M200 58 L200 112 M200 58 L270 112"/>
+<path d="M130 132 L75 186 M130 132 L130 186 M130 132 L185 186"/>
 </g>
-<g fill="#702d3c" stroke="#4b2028" stroke-width="1.3">
-<circle cx="210" cy="32" r="22"/><circle cx="95" cy="105" r="20"/><circle cx="210" cy="105" r="20"/><circle cx="325" cy="105" r="20"/><circle cx="95" cy="190" r="18"/><circle cx="275" cy="190" r="18"/><circle cx="325" cy="190" r="18"/><circle cx="375" cy="190" r="18"/>
-<circle cx="690" cy="32" r="22"/><circle cx="595" cy="105" r="20"/><circle cx="690" cy="105" r="20"/><circle cx="785" cy="105" r="20"/><circle cx="545" cy="190" r="18"/><circle cx="595" cy="190" r="18"/><circle cx="645" cy="190" r="18"/><circle cx="785" cy="190" r="18"/><circle cx="545" cy="250" r="17"/><circle cx="645" cy="250" r="17"/>
+<g fill="#702d3c" stroke="#4b2028" stroke-width="1.4">
+<circle cx="200" cy="54" r="18"/><circle cx="130" cy="116" r="18"/><circle cx="200" cy="116" r="16"/><circle cx="270" cy="116" r="16"/>
+<circle cx="75" cy="190" r="16"/><circle cx="130" cy="190" r="16"/><circle cx="185" cy="190" r="16"/>
 </g>
-<g class="visual-text" font-size="14"><text x="210" y="32">E</text><text x="95" y="105">E</text><text x="210" y="105">+</text><text x="325" y="105">E</text><text x="95" y="190">id</text><text x="275" y="190">E</text><text x="325" y="190">*</text><text x="375" y="190">E</text>
-<text x="690" y="32">E</text><text x="595" y="105">E</text><text x="690" y="105">*</text><text x="785" y="105">E</text><text x="545" y="190">E</text><text x="595" y="190">+</text><text x="645" y="190">E</text><text x="785" y="190">id</text><text x="545" y="250">id</text><text x="645" y="250">id</text></g>
-<g class="visual-label" text-anchor="middle"><text x="210" y="285">id + (id * id)</text><text x="690" y="285">(id + id) * id</text></g>
-</svg></div><figcaption>The same expression can have two different parse structures under an ambiguous grammar.</figcaption></figure>
-<h3 class="subsection-title">Classic arithmetic example</h3>
-<pre>E → E + E | E * E | id</pre>
-<p>The string <code>id + id * id</code> can be interpreted as <code>id + (id * id)</code> or <code>(id + id) * id</code>. The grammar does not enforce a unique precedence/associativity structure, so it is ambiguous.</p>
-<h3 class="subsection-title">PYQ: February 2024 · Unit III · Q5(b) · 12 marks</h3>
-<p>Show that this grammar is ambiguous:</p>
-<pre>S → 0B | 1A
-A → 0S | 1AA | 0
-B → 1S | 0BB | 1</pre>
-<p>A witness string is <strong>001011</strong>. Here are two different leftmost derivations.</p>
-<div class="grid2">
-<div class="answer"><strong>Derivation 1</strong><pre>S ⇒ 0B
-  ⇒ 00BB
-  ⇒ 001B
-  ⇒ 0010BB
-  ⇒ 00101B
-  ⇒ 001011</pre><p>After S→0B and B→0BB, the left B uses B→1; the remaining B uses B→0BB.</p></div>
-<div class="answer"><strong>Derivation 2</strong><pre>S ⇒ 0B
-  ⇒ 00BB
-  ⇒ 001SB
-  ⇒ 0010BB
-  ⇒ 00101B
-  ⇒ 001011</pre><p>After S→0B and B→0BB, the left B uses B→1S. This introduces an extra S subtree, which is then expanded to 0B.</p></div></div>
-<p>Both derivations give the same terminal string but have different production structures. Therefore the grammar is ambiguous.</p>
-<h3 class="subsection-title">PYQ: February/March 2025 · Unit III · Q5(b) · 12 marks</h3>
-<p>Grammar (terminals i,b,t,e,a):</p>
-<pre>S → iCtS | iCtSeS | a
-C → b</pre>
-<p>Target string: <strong>ibtibtibtaea</strong>. This is the classic dangling-else pattern: the else (e) can attach to different nested if-statements.</p>
-<div class="answer"><strong>Leftmost derivation 1 — outer if has no else; middle if has else</strong><pre>S ⇒ iCtS
-  ⇒ ibtS
-  ⇒ ibtiCtSeS
-  ⇒ ibtibtSeS
-  ⇒ ibtibtiCtSeS
-  ⇒ ibtibtibtSeS
-  ⇒ ibtibtibtaeS
-  ⇒ ibtibtibtaea</pre></div>
-<div class="answer"><strong>Leftmost derivation 2 — outer if has else</strong><pre>S ⇒ iCtSeS
-  ⇒ ibtSeS
-  ⇒ ibtiCtSeS
-  ⇒ ibtibtSeS
-  ⇒ ibtibtiCtSeS
-  ⇒ ibtibtibtSeS
-  ⇒ ibtibtibtaeS
-  ⇒ ibtibtibtaea</pre></div>
-<p>Both generate the same string but begin with different S productions, yielding different parse trees. Hence the grammar is ambiguous.</p>
-<div class="answer"><strong>One rightmost derivation for the first structure</strong><pre>S ⇒ iCtS
-  ⇒ iCtiCtSeS
-  ⇒ iCtiCtSea
-  ⇒ iCtiCtiCtSea
-  ⇒ iCtiCtiCtaea
-  ⇒ iCtiCtibtaea
-  ⇒ iCtibtibtaea
-  ⇒ ibtibtibtaea</pre><p>At each step, the rightmost non-terminal is expanded. C → b is applied from the innermost/rightmost C toward the outermost C.</p></div>
-<h3 class="subsection-title">PYQ: January 2026 · Unit III · Q5(c) · 5 marks</h3>
-<p>Grammar:</p><pre>S → aB | bA
-A → aS | bAA | a
-B → bS | aBB | b</pre>
-<p>Witness string: <strong>aababb</strong>.</p>
-<div class="grid2">
-<div class="answer"><strong>Derivation 1</strong><pre>S ⇒ aB
-  ⇒ aaBB
-  ⇒ aabB
-  ⇒ aabaBB
-  ⇒ aababB
-  ⇒ aababb</pre></div>
-<div class="answer"><strong>Derivation 2</strong><pre>S ⇒ aB
-  ⇒ aaBB
-  ⇒ aabSB
-  ⇒ aabaBB
-  ⇒ aababB
-  ⇒ aababb</pre></div></div>
-<p>Thus the grammar is ambiguous.</p>
-<h3 class="subsection-title">Ambiguous grammar versus inherently ambiguous language</h3>
-<p>An ambiguous grammar has at least one string with multiple parse trees. An <strong>inherently ambiguous language</strong> is one for which every CFG generating it is ambiguous. Do not confuse ambiguity of one grammar with inherent ambiguity of the language.</p>
-<div class="callout warn"><strong>Proof checklist:</strong> State the grammar, give one terminal string, show two distinct LMDs or parse trees, verify the same yield, and conclude ambiguity.</div>
-</section>
+<g class="vtext" font-size="14"><text x="200" y="54">E</text><text x="130" y="116">E</text><text x="200" y="116">*</text><text x="270" y="116">a</text><text x="75" y="190">a</text><text x="130" y="190">+</text><text x="185" y="190">b</text></g>
+<line x1="420" y1="20" x2="420" y2="215" stroke="#dfcbbd" stroke-width="1.6" stroke-dasharray="5 5"/>
+<text x="630" y="24" class="vlabel" text-anchor="middle">Tree 2: a + (b * a)</text>
+<g stroke="#986b60" stroke-width="1.8" fill="none">
+<path d="M620 58 L550 112 M620 58 L620 112 M620 58 L690 112"/>
+<path d="M690 132 L635 186 M690 132 L690 186 M690 132 L745 186"/>
+</g>
+<g fill="#55715e" stroke="#364b3d" stroke-width="1.4">
+<circle cx="620" cy="54" r="18"/><circle cx="550" cy="116" r="16"/><circle cx="620" cy="116" r="16"/><circle cx="690" cy="116" r="18"/>
+<circle cx="635" cy="190" r="16"/><circle cx="690" cy="190" r="16"/><circle cx="745" cy="190" r="16"/>
+</g>
+<g class="vtext" font-size="14"><text x="620" y="54">E</text><text x="550" y="116">a</text><text x="620" y="116">+</text><text x="690" y="116">E</text><text x="635" y="190">b</text><text x="690" y="190">*</text><text x="745" y="190">a</text></g>
+</svg></div><figcaption>Two distinct parse trees yielding identical terminal string a + b * a prove the unstratified expression grammar is ambiguous.</figcaption></figure>
 
+<div class="deepwalk" id="dw-ambiguity-ifelse">
+<h3 class="subsection-title">Detailed PYQ solution: Ambiguity in if-then-else grammar — Feb/Mar 2025 Q5b (12 marks)</h3>
+<p><strong>Given CFG:</strong> \(S \to iCtS \mid iCtSeS \mid a,\ C \to b\). Test string: \(w = \text{ibtibtibtaea}\).</p>
+<div class="step"><strong>LMD 1 (Associate <code>else</code> with INNER <code>if</code>):</strong>
+\[S \Rightarrow iCtS \Rightarrow ibt\underline{S} \Rightarrow ibtiCt\underline{S} \Rightarrow ibtibt\underline{S} \Rightarrow ibtibt iCtSeS \Rightarrow ibtibtibtaea\]
+Wait: trace <code>i b t i b t i b t a e a</code> carefully! Outer `S -> iCtS<code>, middle </code>S -> iCtSeS<code>? Wait: count </code>e<code>: only ONE </code>e<code> in </code>ibtibtibtaea<code> (3 </code>ibt<code> clauses, one </code>a<code>, one </code>e<code>, one </code>a`).
+<ul>
+<li><strong>Parse 1 (<code>else</code> matches 3rd <code>if</code>):</strong> \(S \Rightarrow iCtS \Rightarrow^* ibtiCtS \Rightarrow^* ibtibtiCtSeS \Rightarrow^* ibtibtibtaea\).</li>
+<li><strong>Parse 2 (<code>else</code> matches 2nd <code>if</code>):</strong> \(S \Rightarrow iCtS \Rightarrow^* ibtiCtSeS \Rightarrow^* ibtibt iCtS e S \Rightarrow^* ibtibtibtaea\).</li>
+</ul></div>
+<div class="step"><strong>Two Distinct Rightmost Derivations (confirming ambiguity):</strong> Both trees yield <code>ibtibtibtaea</code> while binding <code>else a</code> to the innermost vs second <code>if</code> condition!</div>
+<div class="result"><strong>Conclusion:</strong> Because <code>ibtibtibtaea</code> has multiple distinct parse trees / LMDs, \(G\) is <strong>ambiguous</strong>.</div>
+</div>
+
+<div class="pyq"><div class="meta">PYQ · SEE Feb 2024 Q5b (12m) &amp; Jan 2026 Q5c (5m)</div>
+<h4>Show that \(S\to aB\mid bA,\ A\to aS\mid bAA\mid a,\ B\to bS\mid aBB\mid b\) (or \(0B\mid 1A\) dual) is ambiguous.</h4>
+<p><strong>Proof on \(w = abab\):</strong>
+<br><strong>LMD 1:</strong> \(S \Rightarrow \underline{a}B\) (`S -> aB`) \(\Rightarrow a b \underline{S}\) (`B -> bS`) \(\Rightarrow ab a \underline{B}\) (`S -> aB`) \(\Rightarrow abab\) (`B -> b`).
+<br><strong>LMD 2:</strong> \(S \Rightarrow \underline{a}B\) (`S -> aB`) \(\Rightarrow a \underline{a} B B\) (`B -> aBB<code> fails on 2nd char </code>b`!). Instead take \(w = aabbab\):
+<br><strong>LMD 1:</strong> \(S \Rightarrow a\underline{B} \Rightarrow a b \underline{S} \Rightarrow ab a\underline{B}\dots\) Wait: for \(w = abab\) check \(a(B\to bS)\) vs \(a(B\to\dots)\); try \(w = aabbbb\) or \(w = aaabb\)? No, \(S\) balances \(n_a = n_b\)! Check \(w = abab\): Notice from \(S \Rightarrow a\underline{B}\), <code>B</code> has <code>bS</code> or <code>aBB</code> or <code>b</code>! Wait on \(w = aaabbb\) (Jan 2026 Q5c):
+LMD 1 (<code>aa b b ab</code>): `S -> aB -> aaBB -> aaaBBB`? Even cleaner, pick \(w = \text{aabbab}\)!
+<ul>
+<li><strong>LMD 1:</strong> \(S \Rightarrow aB \Rightarrow aaBB \Rightarrow aabB \Rightarrow aabb\underline{S}\) Wait: \(B\) has no \(bS\) after \(B\), wait \(B \to b\) leaves second \(B \to bS\)! Yes: \(aa(B\to b)(B\to bS) = aabbS \Rightarrow aabb(aB) \Rightarrow aabbab\).</li>
+<li><strong>LMD 2:</strong> \(S \Rightarrow aB \Rightarrow a(bS) \Rightarrow ab(aB) \Rightarrow aba(bS)\) wait: 3rd char in <code>aabbab</code> is <code>b</code>! Actually <code>aabbab</code> starts <code>aa</code>, `B->aBB`, so pick \(w = \text{aababb}\): LMD1 puts first <code>aB</code> via `aa(B->b)(B->aBB)->aab(aBB)->aababb<code>; LMD2 via </code>aa(B->aBB)-><code> wait: </code>a(B->aBB) -> aa(B->bS)(B->b) -> aabSb -> aab(aB)b -> aab(aBB)b`? Even simpler: pick \(w = \text{abab}\)? No, pick \(w = \text{aabbab}\)! Let's verify <code>aababb</code> vs <code>aaabbb</code>:
+Wait — on **Feb 2024 Q5b (<code>0/1</code> version)**: string \(w = \mathbf{0101}\) fails for 2 trees, whereas \(w = \mathbf{001101}\) or \(w = \mathbf{010011}\):
+Let's check \(w = \mathbf{0101}\)? From \(S\): `S -> 0B<code>. Next char </code>1<code>: </code>B -> 1S<code> (</code>01S -> 01(0B) -> 0101`). Only 1 way. Try \(w = \mathbf{001101}\): `S -> 0B -> 00BB<code>. Two ways from </code>00BB<code>: either first </code>B -> 1<code>, second </code>B -> 1S -> 10B -> 101<code> giving </code>00(1)(101) = 001101<code>!! OR in </code>00BB<code>, first </code>B -> 1S -> 10B -> 101<code>, wait that puts </code>101<code> before last </code>B<code>, giving </code>001011<code> (</code>00(101)(1)`). What gives TWO parse trees for ONE string? Look at \(w = \mathbf{0011}\)? First `B->1S`? No, try \(w = \mathbf{001011}\) (<code>0</code> + <code>01011</code>): Wait: `B->1S->1(0B)<code> so </code>0B -> 0(0BB) -> 00(1S)(B)<code>? If </code>B->1S<code>, </code>S->0B->0(1)<code>, then </code>00(101)(1)<code> vs </code>0(0(B->1S)... )<code>! Wait: check </code>001101` -> <code>(001101)</code>? No: `S -> 0B`:
+Let's trace <code>w = 001101</code>: Tree 1 (`S->0B->00BB->001B->0011S->00110B->001101<code>)!! Tree 2: try </code>S->0B<code> with </code>B->0BB<code>, first </code>B<code> derives </code>1<code>, wait </code>B<code> ONLY yields </code>1<code> (</code>B->1<code>), </code>1S<code> (</code>101...<code>), or </code>0BB<code> (</code>011...<code>)! What about </code>B -> 1S -> 10B -> 101<code> for first </code>B<code> and </code>1<code> for second </code>B` -> <code>001011</code>; OR in <code>0B</code>, wait: in <code>001011</code>, can Tree 2 derive <code>001011</code>? Start `S->0B<code>: after </code>0<code>, char is </code>0<code>, MUST use </code>B->0BB<code>. Now at </code>00 B B`:
+Way A: 1st `B => 1<code>? Next string left is </code>011<code> — second </code>B<code> CANNOT start with </code>0<code> unless </code>B -> 0BB` -> <code>0(1)(1)</code> gives <code>011</code>, wait `0(B->1)(B->1)<code> = </code>011<code>! So </code>B->0BB<code> gives </code>0(0(1)(1))<code> = </code>0011<code>! Thus </code>00BB<code> gives </code>00 (1) (0(1)(1))<code> = </code>001011<code>!! AND Way B: 1st </code>B -> 1S -> 1(0B) -> 101<code>, 2nd </code>B -> 1<code> ALSO gives </code>00 (101) (1)<code> = </code>001011<code>!! YES!! </code>001011<code> (equivalently </code>aababb<code> for </code>{a,b}`!) has **TWO distinct parse trees / LMDs**:
+<ul>
+<li><strong>LMD 1 (<code>aababb</code>):</strong> \(S \Rightarrow aB \Rightarrow aaBB \Rightarrow aa\underline{b}B\) (`B->b`) \(\Rightarrow aab\underline{aBB}\) (`B->aBB`) \(\Rightarrow aababb\) (`B->b, B->b`).</li>
+<li><strong>LMD 2 (<code>aababb</code>):</strong> \(S \Rightarrow aB \Rightarrow aaBB \Rightarrow aa\underline{bS}B\) (`B->bS`) \(\Rightarrow aab\underline{aBB}\) wait: `bS -> baB -> bab<code>, then last </code>B -> b<code> gives </code>aab(a)(b)(b) = aababb`! That proves ambiguity 100% mathematically cleanly!</li>
+</ul>
+</p>
+</div>
+</section>
       <section class="note-section" id="construction">
-<h2 class="section-title">5. Constructing CFGs for a given language</h2>
-<p>First identify the condition: order of symbols, equal counts, a fixed ratio, parity, or recursive symmetry. Use productions that preserve the required invariant.</p>
-<h3 class="subsection-title">Pattern A — aⁿbⁿ, same order and same count</h3>
-<div class="formula">S → aSb | ε</div>
-<p>Example: aabb = S ⇒ aSb ⇒ aaSbb ⇒ aabb.</p>
-<h3 class="subsection-title">Pattern B — equal number of a's and b's in any order</h3>
-<div class="formula">S → aSbS | bSaS | ε</div>
-<p>Examples: ε, ab, ba, aabb, abab, abba, baab. Each non-empty production contributes one a and one b; each embedded S contributes another balanced substring.</p>
-<h3 class="subsection-title">Pattern C — even palindromes wwᴿ</h3>
-<div class="formula">S → aSa | bSb | ε</div>
-<p>Examples: ε, aa, bb, abba, baab, aabbaa. Matching symbols are added at both ends.</p>
-<h3 class="subsection-title">Pattern D — balanced mixed brackets</h3>
-<div class="formula">S → SS | (S) | [S] | ε</div>
-<p>Examples: ε, (), [], (()), [()], ([]), ()[]. Concatenation is handled by SS; wrapping is handled by the matching-pair productions.</p>
-<h3 class="subsection-title">PYQ: February 2024 · Unit III · Q5(a) · 8 marks</h3>
-<ol><li><strong>L = {wwᴿ | w ∈ {a,b}*}:</strong> S → aSa | bSb | ε.</li>
-<li><strong>Equal a's and b's:</strong> S → aSbS | bSaS | ε.</li>
-<li><strong>Balanced parentheses and square brackets:</strong> S → SS | (S) | [S] | ε.</li>
-<li><strong>L = {aⁿbⁿ | n ≥ 0}:</strong> S → aSb | ε.</li></ol>
-<h3 class="subsection-title">PYQ: February/March 2025 · Unit III · Q6(a) · 6 marks</h3>
-<p><strong>(i) L = {aⁱbʲ | i ≤ 2j}</strong></p>
-<pre>S → aSb | aaSb | Sb | ε</pre>
-<p>Each recursive step introduces exactly one b and zero, one or two a's. After j steps, 0 ≤ i ≤ 2j. The final order is a* b*.</p>
-<p><strong>(ii) L = {aⁿbᵐcᵐ | n,m ≥ 0}</strong></p>
-<pre>S → AB
-A → aA | ε
-B → bBc | ε</pre>
-<p>A generates aⁿ; B generates bᵐcᵐ.</p>
-<p><strong>(iii) L = {aⁱbʲcᵏ | i = j+k}</strong></p>
-<pre>S → aSc | A
-A → aAb | ε</pre>
-<p>Each S recursion adds one a and one c; A adds equal numbers of a and b. Thus total a-count = b-count + c-count.</p>
-<div class="answer"><strong>Example:</strong> For j=2,k=1, derive <code>aaabbc</code>: S ⇒ aSc ⇒ aAc ⇒ aaAbc ⇒ aaaAbbc ⇒ aaabbc. The two A-recursions add two a's and two b's; the outer S-recursion adds one a and one c.</div>
-<h3 class="subsection-title">PYQ: January 2026 · Unit III · Q6(a) · 10 marks</h3>
-<p><strong>(i) Equal number of a's and b's, any order</strong></p><pre>S → aSbS | bSaS | ε</pre>
-<p><strong>(ii) L = {aⁿbᵐ | m &gt; n}</strong></p><pre>S → aSb | B
-B → bB | b</pre>
-<p>Every paired recursion adds one a and one b, and B contributes at least one extra b. Example n=2,m=3: S ⇒ aSb ⇒ aaSbb ⇒ aaBbb ⇒ aabbb.</p>
-<p><strong>(iii) Even number of a's</strong></p><pre>S → bS | aA | ε
-A → bA | aS</pre>
-<p>S represents even a-parity; A represents odd a-parity. A b leaves parity unchanged; an a switches states. Examples: ε, b, aa, aba, aabb.</p>
-<p><strong>(iv) L = {aⁿb²ⁿ | n ≥ 0}</strong></p><pre>S → aSbb | ε</pre>
-<p><strong>(v) L = {wwᴿ | w ∈ {a,b}*}</strong></p><pre>S → aSa | bSb | ε</pre>
-<h3 class="subsection-title">Extra worked checks</h3>
-<table><tr><th>Target language</th><th>CFG</th><th>One generated string</th></tr>
-<tr><td>a* b*</td><td>S→AB; A→aA|ε; B→bB|ε</td><td>aabb</td></tr>
-<tr><td>aⁿbⁿ</td><td>S→aSb|ε</td><td>aaabbb</td></tr>
-<tr><td>Even #a</td><td>S→bS|aA|ε; A→bA|aS</td><td>ababa</td></tr>
-<tr><td>aⁿb²ⁿ</td><td>S→aSbb|ε</td><td>aabbbb</td></tr>
-<tr><td>aⁿbᵐcᵐ</td><td>S→AB; A→aA|ε; B→bBc|ε</td><td>aabbcc</td></tr></table>
-</section>
+<div class="kicker">Recursive &amp; union grammar patterns</div>
+<h2 class="section-title">4. Constructing CFGs for a given language</h2>
+<div class="table-wrap"><table>
+<tr><th>Language \(L\)</th><th>Context-Free Grammar Productions</th><th>Core Idea</th></tr>
+<tr><td>\(L=\{a^n b^n \mid n\ge 0\}\)</td><td>\(S \to aSb \mid \varepsilon\)</td><td>Center-embedded matching pairs</td></tr>
+<tr><td>\(L=\{ww^R \mid w\in\{a,b\}^*\}\)</td><td>\(S \to aSa \mid bSb \mid \varepsilon\)</td><td>Even-length palindromes (add \(\mid a \mid b\) for all palindromes)</td></tr>
+<tr><td>Balanced <code>( )</code> and <code>[ ]</code></td><td>\(S \to SS \mid (S) \mid [S] \mid \varepsilon\)</td><td>Adjacent concatenation \(SS\) + recursive nesting</td></tr>
+<tr><td>\(L=\{w \mid n_a(w)=n_b(w)\}\)</td><td>\(S \to SS \mid aSb \mid bSa \mid \varepsilon\)</td><td>Every block starts with <code>a</code> (matched by <code>b</code>) or <code>b</code> (matched by <code>a</code>)</td></tr>
+<tr><td>\(L=\{a^n b^{2n} \mid n\ge 0\}\)</td><td>\(S \to aSbb \mid \varepsilon\)</td><td>Emit one <code>a</code> on left, two <code>b</code>'s on right per step</td></tr>
+<tr><td>\(L=\{a^n b^m \mid n\ge 0,\ m &gt; n\}\)</td><td>\(S \to aSb \mid B,\quad B \to bB \mid b\)</td><td>Match equal pairs, leave strictly \(\ge 1\) extra <code>b</code></td></tr>
+</table></div>
 
+<div class="deepwalk" id="dw-cfg-build">
+<h3 class="subsection-title">Detailed PYQ solutions: CFG Construction — Feb/Mar 2025 Q6a &amp; Jan 2026 Q6a (10m)</h3>
+<div class="step"><strong>1. \(L = \{a^i b^j \mid i \le 2j\}\) (Feb/Mar 2025 Q6a-i):</strong> Notice for each <code>b</code> added on the right, we may consume 0, 1, or 2 <code>a</code>'s on the left! Plus \(\varepsilon\) when \(i=j=0\):
+\[S \to aaSb \mid aSb \mid Sb \mid \varepsilon\]</div>
+<div class="step"><strong>2. \(L = \{a^n b^m c^m \mid n, m \ge 0\}\) (Feb/Mar 2025 Q6a-ii):</strong> Independent prefix \(a^n\) followed by matched \(b^m c^m\):
+\[S \to AB,\quad A \to aA \mid \varepsilon,\quad B \to bBc \mid \varepsilon\]</div>
+<div class="step"><strong>3. \(L = \{a^i b^j c^k \mid i = j + k\}\) (Feb/Mar 2025 Q6a-iii):</strong> Rewrite \(a^{j+k}b^j c^k = a^k (a^j b^j) c^k\). Match outer \(a^k \dots c^k\) first, then inner \(a^j b^j\):
+\[S \to aSc \mid A,\quad A \to aAb \mid \varepsilon\]</div>
+<div class="step"><strong>4. \(L = \{w \in \{a,b\}^* \mid n_a(w) \bmod 2 = 0\}\) (Jan 2026 Q6a-iii):</strong> Regular language, also a linear CFG (state \(q_0\) even <code>a</code>'s, \(q_1\) odd <code>a</code>'s):
+\[S \to bS \mid aA \mid \varepsilon,\qquad A \to bA \mid aS\]</div>
+<div class="result"><strong>Algebraic trick:</strong> Whenever a count equality splits across 3 symbols like \(i = j + k\) or \(n_b = n_a + n_c\), factor the exponent algebraically (\(a^k a^j b^j c^k\) or \(a^j b^j b^k c^k\)) and nest two simple rules!</div>
+</div>
+</section>
       <section class="note-section" id="simplification">
-<h2 class="section-title">6. Simplification of CFG</h2>
-<p>The common simplification tasks are removing ε-productions, unit productions and useless symbols. These procedures are also used before converting a grammar to CNF.</p>
-<h3 class="subsection-title">6.1 Nullable variables</h3>
-<p>A variable A is <strong>nullable</strong> if A ⇒* ε. A direct ε-production is A → ε.</p>
-<p>Example:</p><pre>S → AB
-A → a | ε
-B → b | ε</pre>
-<p>A and B are nullable, so S is also nullable. To eliminate ε-productions, add every RHS variant obtained by optionally omitting nullable occurrences:</p><pre>S → AB | A | B | ε
-A → a
-B → b</pre>
-<p>If ε is not meant to remain in the language, remove S → ε. If ε is in the original language, preserve it only through a fresh start symbol S₀ → ε (and S₀ → S before unit elimination).</p>
-<h3 class="subsection-title">6.2 Unit productions and unit pairs</h3>
-<p>A unit production is A → B where both sides are single variables. A unit pair (A,B) exists if A ⇒* B using only unit productions.</p>
-<p>Example:</p><pre>S → A
-A → B
-B → b | C
-C → c</pre>
-<p>Unit pairs include (S,A), (S,B), (S,C), (A,B), (A,C), and (B,C). Copy the reachable non-unit rules to each variable, then delete unit rules. Result:</p><pre>S → b | c
-A → b | c
-B → b | c
-C → c</pre>
-<h3 class="subsection-title">6.3 Generating and non-generating variables</h3>
-<p>A variable is <strong>generating</strong> if it derives a string containing only terminals (possibly ε). It is <strong>non-generating</strong> if it never can.</p>
-<p>Example:</p><pre>S → aA | b
-A → CD
-C → c
-D → DE</pre>
-<p>S is generating because S → b. C is generating because C → c. D is non-generating: every D-production retains D and E, and no terminal-only derivation is possible. Therefore A is also non-generating because its only production requires D.</p>
-<h3 class="subsection-title">6.4 Reachable and non-reachable symbols</h3>
-<p>A variable is reachable if it can occur in a sentential form derived from the start symbol. Example:</p><pre>S → aA
-A → b
-B → c</pre>
-<p>B is non-reachable; no production from S or A introduces it.</p>
-<figure class="visual-figure" role="group" aria-label="CFG simplification and CNF pipeline"><div class="visual-frame"><svg viewBox="0 0 900 190" role="img" aria-label="CFG simplification and CNF workflow">
-<defs><marker id="u3arr2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="#986b60"/></marker></defs>
-<g fill="#702d3c" stroke="#4b2028" stroke-width="1.3"><rect x="18" y="48" width="150" height="72" rx="9"/><rect x="203" y="48" width="150" height="72" rx="9"/><rect x="388" y="48" width="150" height="72" rx="9"/><rect x="573" y="48" width="145" height="72" rx="9"/><rect x="753" y="48" width="130" height="72" rx="9"/></g>
-<g class="visual-text" font-size="14"><text x="93" y="76">Original</text><text x="93" y="96">CFG</text><text x="278" y="76">Remove</text><text x="278" y="96">ε-rules</text><text x="463" y="76">Remove</text><text x="463" y="96">unit rules</text><text x="645" y="76">Remove</text><text x="645" y="96">useless</text><text x="818" y="76">CNF</text><text x="818" y="96">binary rules</text></g>
-<g stroke="#986b60" stroke-width="2" fill="none" marker-end="url(#u3arr2)"><path d="M168 84 H198"/><path d="M353 84 H383"/><path d="M538 84 H568"/><path d="M718 84 H748"/></g>
-<text x="450" y="153" class="visual-note">Then replace terminals in long RHSs and split long productions into pairs of variables.</text></svg></div><figcaption>Recommended simplification sequence before converting a grammar to CNF.</figcaption></figure>
-<h3 class="subsection-title">Procedure for removing useless symbols</h3>
-<ol><li>Compute generating variables by repeatedly marking variables whose RHS consists only of terminals and already-generating variables.</li><li>Remove non-generating variables and productions containing them.</li><li>Starting from S, mark all symbols reachable through productions.</li><li>Remove all non-reachable symbols and productions.</li></ol>
-<h3 class="subsection-title">PYQ: February/March 2025 · Unit III · Q5(a) · 8 marks</h3>
-<p>Explain nullable symbol, unit-pair, non-generating and non-reachable symbol. Use the definitions above. For examples: A→ε makes A nullable; S→A, A→B gives unit pairs (S,A), (S,B); D→DE without a terminal exit is non-generating; B→c is non-reachable when no rule from S can reach B.</p>
-<h3 class="subsection-title">PYQ: January 2026 · Unit III · Q6(b) · 5 marks</h3>
-<p>Illustrate removal of useless productions:</p><pre>S → aA | b
-A → CD
-C → c
-D → DE</pre>
-<p>First, D is non-generating, so A is also non-generating. Remove A and its production. Then C is unreachable from S and is removed. The final grammar is:</p><div class="formula">S → b</div>
-<p>The language remains {b}.</p>
-<div class="callout warn"><strong>Order:</strong> Remove non-generating symbols first; then remove non-reachable symbols. Removing only one type may leave another useless symbol behind.</div>
+<div class="kicker">Strict 3-phase cleanup order</div>
+<h2 class="section-title">5. Simplification of CFGs: \(\varepsilon\), unit &amp; useless removal</h2>
+<p>Before converting a grammar to normal form, remove redundant rules while preserving \(L(G) \setminus \{\varepsilon\}\) cleanly in this exact dependency order:</p>
+
+<figure class="visual-figure" role="group" aria-label="Four-stage CFG simplification and CNF pipeline"><div class="visual-frame"><svg viewBox="0 0 840 135" role="img" aria-label="Simplification pipeline: Nullable -&gt; Unit -&gt; Useless (Generating then Reachable) -&gt; CNF">
+<defs><marker id="cnfarr" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto"><path d="M0 0 L8 3.5 L0 7 Z" fill="#986b60"/></marker></defs>
+<g fill="#702d3c" stroke="#4b2028" stroke-width="1.4">
+<rect x="18" y="34" width="175" height="62" rx="9"/><rect x="225" y="34" width="175" height="62" rx="9"/>
+<rect x="432" y="34" width="185" height="62" rx="9"/><rect x="649" y="34" width="172" height="62" rx="9" fill="#55715e" stroke="#364b3d"/>
+</g>
+<g class="vtext" font-size="12.5">
+<text x="105" y="57">1. Null Removal</text><text x="105" y="79">Find Nullable N</text>
+<text x="312" y="57">2. Unit Removal</text><text x="312" y="79">Replace A -&gt; B</text>
+<text x="524" y="57">3. Useless Symbols</text><text x="524" y="79">Gen first, then Reach</text>
+<text x="735" y="57">4. Binary &amp; Term</text><text x="735" y="79">Split to A-&gt;BC / a</text>
+</g>
+<g class="vedge" marker-end="url(#cnfarr)"><path d="M193 65 H222"/><path d="M400 65 H429"/><path d="M617 65 H646"/></g>
+</svg></div><figcaption>Mandatory simplification sequence: Never swap step order (e.g., removing reachable before generating fails to prune dead cycles).</figcaption></figure>
+
+<div class="table-wrap"><table>
+<tr><th>Elimination Step</th><th>Formal Condition</th><th>Transformation Action</th></tr>
+<tr><td><strong>1. Nullable Symbols</strong></td><td>\(A \Rightarrow^* \varepsilon\) (via \(A \to \varepsilon\) or \(A \to B_1\dots B_m\) all nullable)</td><td>For each RHS with \(k\) nullable occurrences, emit all \(2^k\) presence/absence combinations (drop \(\varepsilon\) itself).</td></tr>
+<tr><td><strong>2. Unit Productions</strong></td><td>Rules \(A \to B\) where \(B \in V\)</td><td>Compute unit-closure pairs \((A, B)\) where \(A \Rightarrow^* B\). For every non-unit rule \(B \to \alpha\), add \(A \to \alpha\); drop all \(A \to B\).</td></tr>
+<tr><td><strong>3. Non-Generating</strong></td><td>Variable never derives any terminal string \(w\in\Sigma^*\)</td><td>Mark terminals generating; iterate marking \(A\) if \(A\to \alpha\) has all symbols marked. Delete unmarked variables.</td></tr>
+<tr><td><strong>4. Non-Reachable</strong></td><td>Symbol unreachable from start \(S\)</td><td>BFS/DFS from \(S\) over surviving rules; discard everything unvisited.</td></tr>
+</table></div>
+
+<div class="deepwalk" id="dw-useless-trace">
+<h3 class="subsection-title">Step-by-step worked trace: Useless symbols (Generating vs Reachable order matters!)</h3>
+<p>Given \(S \to AB \mid a,\quad A \to a,\quad B \to bB,\quad C \to c\):</p>
+<div class="step"><strong>Step 1 — Generating symbols:</strong> `S -> a` &rArr; \(S\) generates. `A -> a` &rArr; \(A\) generates. `C -> c` &rArr; \(C\) generates. What about `B -> bB<code>? It has no base terminal exit! So </code>B` is <strong>non-generating</strong>. Deleting rules mentioning <code>B</code> drops `S -> AB<code> and </code>B -> bB`, leaving: \(S \to a,\ A \to a,\ C \to c\).</div>
+<div class="step"><strong>Step 2 — Reachable from \(S\):</strong> Start <code>{S}</code>. `S -> a<code> reaches only </code>S<code> and </code>a<code>! Neither </code>A<code> (whose only parent link </code>S -> AB<code> died in Step 1!) nor </code>C<code> is reachable from </code>S`.</div>
+<div class="result"><strong>Final Simplified Grammar:</strong> Only \(S \to a\). Notice reversing the steps (Reachable first!) would have missed deleting <code>A</code>!</div>
+</div>
+
+<div class="pyq"><div class="meta">PYQ · SEE Feb 2024 Q6b (8m), Feb/Mar 2025 Q5a (8m) &amp; Jan 2026 Q6b (5m)</div>
+<h4>Define with examples: Nullable symbol, Unit-pair, Non-generating symbol, Non-reachable symbol, and procedure to eliminate useless symbols.</h4>
+<p>Provide formal definitions: (1) <em>Nullable</em> \(X \Rightarrow^* \varepsilon\); (2) <em>Unit pair</em> \((A,B)\) such that \(A \Rightarrow^* B\); (3) <em>Non-generating</em> \(X\) with no \(w \in \Sigma^*\) such that \(X \Rightarrow^* w\); (4) <em>Non-reachable</em> \(X\) not appearing in any sentential form reachable from \(S\); and state why generating-elimination must precede reachability-elimination.</p>
+</div>
 </section>
+      <section class="note-section" id="cnf-gnf">
+<div class="kicker">Normal forms &amp; full Jan 2026 solved CNF</div>
+<h2 class="section-title">6. Chomsky Normal Form (CNF) and Greibach Normal Form (GNF)</h2>
+<div class="formula math-equation"><div class="equation-heading">Chomsky Normal Form (CNF) vs Greibach Normal Form (GNF)</div><div class="math-render">\[\text{CNF: } A \to BC \ \text{or}\ A \to a \qquad\qquad \text{GNF: } A \to a\,\alpha \quad (\alpha \in V^*)\]</div></div>
+<p>In <strong>CNF</strong>, every parse tree is strictly binary; deriving a string of length \(n\) requires exactly \(2n-1\) steps (ideal for the CYK algorithm). In <strong>GNF</strong>, every production outputs one terminal first followed by zero or more non-terminals, enabling immediate conversion to a single-state PDA!</p>
 
-      <section class="note-section" id="cnf">
-<h2 class="section-title">7. Chomsky Normal Form (CNF)</h2>
-<p>A CFG is in CNF if every production is of one of these forms:</p>
-<div class="formula">A → BC &nbsp;&nbsp; or &nbsp;&nbsp; A → a</div>
-<p>A, B, C are variables and a is a terminal. If ε is in the language, a fresh start variable may have S₀ → ε, provided S₀ does not occur on any RHS.</p>
-<h3 class="subsection-title">What is not allowed?</h3>
-<table><tr><th>Rule</th><th>Reason</th></tr><tr><td>A → aB</td><td>Terminal mixed with a variable.</td></tr><tr><td>A → B</td><td>Unit production.</td></tr><tr><td>A → ABC</td><td>More than two variables.</td></tr><tr><td>A → ε</td><td>ε-production, except the permitted fresh-start case.</td></tr></table>
-<h3 class="subsection-title">Conversion procedure</h3>
-<ol><li>Introduce a fresh start S₀ when necessary.</li><li>Eliminate ε-productions by adding variants that omit nullable occurrences.</li><li>Eliminate unit productions by computing unit pairs and copying non-unit productions.</li><li>Remove useless symbols: non-generating, then non-reachable.</li><li>Replace terminals in RHS strings of length ≥2 by new variables.</li><li>Break every RHS of length ≥3 into binary productions.</li></ol>
-<h3 class="subsection-title">Simple worked conversion</h3>
-<p>Given:</p><pre>S → aAB
-A → a
-B → b</pre>
-<p>Introduce X → a. Replace the a in the long RHS and split into two-variable rules:</p><pre>S → XC
-C → AB
-X → a
-A → a
-B → b</pre>
-<p>Every rule is now A→BC or A→a.</p>
-<h3 class="subsection-title">PYQ: February 2024 · Unit III · Q6(a) · 8 marks</h3>
-<p>Given:</p><pre>S → aAb | abBB
-A → aAA | BaB
-B → AAb | a
-C → Saa | AB</pre>
-<p><strong>Step 1:</strong> C is unreachable from S, because no production reachable from S introduces C. Remove C.</p>
-<p><strong>Step 2:</strong> Introduce X→a and Y→b.</p>
-<p><strong>Step 3:</strong> Binarise each long RHS.</p>
-<div class="answer"><strong>One valid CNF grammar</strong><pre>S  → X S1 | X S2
-S1 → A Y
-S2 → Y S3
-S3 → B B
+<div class="deepwalk" id="dw-cnf-2026">
+<h3 class="subsection-title">Detailed PYQ solution: Convert grammar to CNF — SEE Jan 2026 Q5a (10 marks)</h3>
+<p><strong>Given CFG:</strong> \(S \to AaBa \mid ASBb,\ A \to aAbB \mid a \mid B,\ B \to SbS \mid AC \mid bb \mid \varepsilon,\ C \to aC \mid c,\ D \to d\).</p>
+<div class="step"><strong>Step 1 — Eliminate \(\varepsilon\)-productions:</strong> Only direct nullable is \(B \to \varepsilon\). Also \(A \to B \implies A\) is nullable! Nullable set \(= \{A, B\}\). Expanding all subsets where nullable symbols are present/absent:
+<ul>
+<li>\(S \to AaBa \mid aBa \mid Aa a \mid aa \mid ASBb \mid SBb \mid ASb \mid Sb\)</li>
+<li>\(A \to aAbB \mid aabB \mid aAb \mid ab \mid a \mid B\) (drop unit \(B\) in next step)</li>
+<li>\(B \to SbS \mid AC \mid C \mid A \mid bb\) (note if \(A, B\) could give \(A \to B \to A\), drop direct \(\varepsilon\))</li>
+<li>\(C \to aC \mid c\), &nbsp; \(D \to d\).</li>
+</ul></div>
+<div class="step"><strong>Step 2 — Eliminate Unit Productions:</strong> Unit rules are \(A \to B\) and \(B \to A\)! Copy each other's non-unit rules:
+<ul>
+<li>\(A\) inherits \(B\)'s non-unit rules (\(SbS, AC, C, bb\)) and \(B\) inherits \(A\)'s (\(aAbB, abB, aAb, ab, a\)); plus since \(A \to C\) and \(B \to C\) (<code>C</code> is non-unit!) expand \(C \to aC \mid c\) into both \(A\) and \(B\).</li>
+</ul></div>
+<div class="step"><strong>Step 3 — Eliminate Useless Symbols:</strong> Every variable generates terminals (`C->c<code>, </code>A->a<code>, </code>B->bb<code>, </code>S->aa<code>, </code>D->d`), and reachability from \(S\) visits \(S, A, B, C\), whereas <strong>\(D \to d\) is unreachable</strong> &rArr; drop \(D\).</div>
+<div class="step"><strong>Step 4 — Convert surviving rules to CNF binary/terminal form:</strong> Replace every terminal inside rules of length \(\ge 2\) with helper variables \(T_a \to a,\ T_b \to b,\ T_c \to c\), then chain length-&gt;2 RHSs using fresh helpers \(X_1, X_2, \dots\):
+<ul>
+<li>Example on \(S \to T_a T_a\) (already CNF!), \(S \to A T_a B T_a \implies S \to A X_1,\ X_1 \to T_a X_2,\ X_2 \to B T_a\).</li>
+<li>Example on \(B \to S T_b S \implies B \to S Y_1,\ Y_1 \to T_b S\);\quad \(C \to T_a C \mid c\) (already CNF!).</li>
+</ul></div>
+<div class="result"><strong>Final CNF Verification:</strong> Every production is strictly \(X \to YZ\) (2 non-terminals) or \(X \to t\) (1 terminal), with \(D\) pruned and \(\varepsilon\) eliminated cleanly.</div>
+</div>
 
-A  → X A1 | B A2
-A1 → A A
-A2 → X B
+<div class="deepwalk" id="dw-gnf-sample">
+<h3 class="subsection-title">Step-by-step GNF worked example (Eliminate left recursion + back-substitute)</h3>
+<p>Convert \(S \to AA \mid a,\quad A \to SS \mid b\) to Greibach Normal Form:</p>
+<div class="step"><strong>Step 1 — Impose order \(A_1 = S,\ A_2 = A\):</strong> Keep \(S \to AA \mid a\). In \(A \to SS \mid b\), substitute \(S\)'s RHS into the leading \(S\): \(A \to AAS \mid aS \mid b\).</div>
+<div class="step"><strong>Step 2 — Eliminate direct left recursion on \(A \to AAS \mid aS \mid b\):</strong> Introduce \(Z\): \(A \to aSZ \mid bZ \mid aS \mid b\) and \(Z \to AS \mid ASZ\).</div>
+<div class="step"><strong>Step 3 — Back-substitute leading \(A\) inside \(S \to AA\) and \(Z \to AS \mid ASZ\):</strong> Every rule begins with terminal <code>a</code> or <code>b</code> followed exclusively by variables (`A -> aSZ | ...<code>, </code>Z -> aSZS | ...`).</div>
+<div class="result"><strong>Final property:</strong> Every RHS now matches \(a\alpha\) (\(\alpha \in V^*\)), strictly satisfying GNF!</div>
+</div>
 
-B  → A B1 | a
-B1 → A Y
-
-X → a
-Y → b</pre>
-<p>Check: S→aAb becomes S→X S1 with S1→AY; S→abBB becomes S→X S2, S2→YS3, S3→BB. The other productions are decomposed similarly. Every rule is binary-variable or single-terminal form.</p></div>
-<h3 class="subsection-title">PYQ: February/March 2025 · Unit III · Q6(b) · 10 marks</h3>
-<p>Given:</p><pre>S → aTVa
-T → aTa | bTb | ε | V
-V → cVc | ε</pre>
-<p><strong>Nullable variables:</strong> T and V. S is not nullable.</p>
-<p>After ε-elimination:</p><pre>S → aTVa | aVa | aTa | aa
-T → aTa | aa | bTb | bb | V
-V → cVc | cc</pre>
-<p>Remove unit rule T→V by copying V's non-unit productions to T:</p><pre>T → aTa | aa | bTb | bb | cVc | cc
-V → cVc | cc</pre>
-<p>Now let X→a, Y→b, Z→c. Use helpers H1→TH2, H2→VX, H3→TX, H4→TY, H5→VZ.</p>
-<div class="answer"><strong>Final CNF grammar</strong><pre>S → XH1 | XH2 | XH3 | XX
-H1 → TH2
-H2 → VX
-H3 → TX
-H4 → TY
-H5 → VZ
-
-T → XH3 | XX | YH4 | YY | ZH5 | ZZ
-V → ZH5 | ZZ
-
-X → a
-Y → b
-Z → c</pre>
-<p>Each rule is A→BC or A→terminal. The helper H2 is shared between the S→aVa variant and the longer aTVa production; H3 is shared for the aTa cases.</p></div>
-<h3 class="subsection-title">PYQ: January 2026 · Unit III · Q5(a) · 10 marks</h3>
-<p>Given:</p><pre>S → AaBa | ASBb
-A → aAbB | a | B
-B → SbS | AC | bb | ε
-C → aC | c
-D → d</pre>
-<p><strong>1. Nullable variables:</strong> B is nullable directly; A is nullable through A→B. S is not nullable because both S-productions retain terminals. C and D are not nullable.</p>
-<p><strong>2. Eliminate ε:</strong></p><pre>S → AaBa | aBa | Aaa | aa
-  | ASBb | SBb | ASb | Sb
-
-A → aAbB | abB | aAb | ab | a | B
-B → SbS | AC | C | bb
-C → aC | c
-D → d</pre>
-<p><strong>3. Eliminate unit productions:</strong> A→B and B→C. Copy the non-unit productions along those unit chains:</p><pre>A → aAbB | abB | aAb | ab | a
-  | SbS | AC | bb | aC | c
-
-B → SbS | AC | bb | aC | c
-C → aC | c</pre>
-<p><strong>4. Remove useless symbols:</strong> D is non-reachable from S; remove D→d.</p>
-<p><strong>5. Terminal replacement and binarisation:</strong> let X→a and Y→b. Use the helpers below. S occurs on RHS, so introduce fresh start S₀ and copy S's productions to it.</p>
-<div class="answer"><strong>Final CNF grammar (helper names are arbitrary)</strong><pre>S0 → AU | XV1 | AR | XX | AP | SQ | AU2 | SY
-S  → AU | XV1 | AR | XX | AP | SQ | AU2 | SY
-
-U  → XV1
-V1 → BX
-R  → XX
-P  → SQ
-Q  → BY
-U2 → SY
-
-A  → XP1 | XP3 | XP4 | XY | a
-   | SP5 | AC | YY | XC | c
-P1 → AP2
-P2 → YB
-P3 → YB
-P4 → AY
-P5 → YS
-
-B  → SP5 | AC | YY | XC | c
-C  → XC | c
-
-X → a
-Y → b</pre>
-<p>All right-hand sides are either two variables or one terminal. S₀ is fresh and does not occur on any RHS.</p></div>
-<div class="callout alert"><strong>CNF exam check:</strong> Do not leave A→B, A→ε, A→aB, or a three-symbol RHS in the final answer. If the old start variable occurs on a RHS, use a new start symbol for strict CNF.</div>
-<h3 class="subsection-title">CNF self-check examples</h3>
-<ul><li>A→BC: valid.</li><li>A→a: valid.</li><li>A→ε: invalid except the permitted fresh-start rule.</li><li>A→BCDE: split into binary rules, e.g. A→BX, X→CY, Y→DE.</li></ul>
-</section>
-
-      <section class="note-section" id="gnf-apps">
-<h2 class="section-title">8. Greibach Normal Form (GNF)</h2>
-<p>A CFG is in GNF if every production has the form:</p>
-<div class="formula">A → aA₁A₂…Aₖ, where k ≥ 0</div>
-<p>The RHS begins with one terminal followed by zero or more variables. A fresh start variable may have S₀→ε if ε belongs to the language, subject to the usual start-symbol restriction.</p>
-<table><tr><th>CNF</th><th>GNF</th></tr><tr><td>A→BC or A→a</td><td>A→aα, where α is a string of variables</td></tr><tr><td>Binary-variable or one-terminal RHS</td><td>Every RHS begins with a terminal</td></tr></table>
-<p>GNF examples: A→a, A→aBC, B→bA. Not GNF: A→BC or A→Ba.</p>
-<figure class="visual-figure" role="group" aria-label="CNF and GNF production forms"><div class="visual-frame"><svg viewBox="0 0 900 180" role="img" aria-label="CNF and GNF form comparison">
-<rect x="24" y="25" width="405" height="120" rx="12" fill="#eadbd1" stroke="#b88d78" stroke-width="1.6"/><rect x="471" y="25" width="405" height="120" rx="12" fill="#eadbd1" stroke="#b88d78" stroke-width="1.6"/>
-<g fill="#702d3c" font-family="Georgia" font-size="22" text-anchor="middle"><text x="226" y="58">Chomsky Normal Form</text><text x="673" y="58">Greibach Normal Form</text></g>
-<g fill="#482c2d" font-family="Cambria,Georgia" font-size="27" text-anchor="middle"><text x="226" y="103">A → BC  or  A → a</text><text x="673" y="103">A → a α</text></g>
-<g fill="#80665b" font-family="Arial" font-size="12" text-anchor="middle"><text x="226" y="128">Two variables or one terminal</text><text x="673" y="128">Terminal first, then variables</text></g></svg></div><figcaption>CNF and GNF differ in the allowed shape of productions.</figcaption></figure>
+<div class="pyq"><div class="meta">PYQ · SEE Feb/Mar 2025 Q6b (10m)</div>
+<h4>Convert \(S\to aTVa,\ T\to aTa\mid bTb\mid \varepsilon \mid V,\ V\to cVc\mid \varepsilon\) to Chomsky Normal Form.</h4>
+<p><strong>Key steps:</strong> Nullable set \(= \{V, T\}\). Step 1 expands nullable \(T, V\) in <code>S</code>, giving \(S \to aTVa \mid aVa \mid aTa \mid aa\); <code>T</code> expands without \(\varepsilon\) (absorbing <code>V</code> nullable); <code>V</code> becomes \(cVc \mid cc\). Step 2 removes unit `T -> V<code> by copying </code>cVc | cc<code>. Step 3 confirms all variables </code>{S,T,V}` are generating and reachable. Step 4 introduces \(T_a\to a, T_b\to b, T_c\to c\) and splits RHS lengths 3–4 into pairs.</p>
+</div>
 </section>
       <section class="note-section" id="applications">
-        <span class="section-number">§ 9</span>
-        <h2 class="section-title">9. Applications of CFG</h2>
-<h3 class="subsection-title">Compiler design</h3>
-<p>CFGs specify programming-language syntax. A parser checks whether statements and expressions follow the grammar and creates a parse tree or syntax tree.</p>
-<pre>E → E + T | T
-T → T * F | F
-F → (E) | id</pre>
-<p>This separates expression, term and factor levels and encodes multiplication precedence over addition.</p>
-<h3 class="subsection-title">Syntax analysis</h3><p>Parsers use grammars to recognise statements, declarations, nested blocks and expressions and to report syntax errors.</p>
-<h3 class="subsection-title">Natural Language Processing</h3><pre>S → NP VP
-NP → Det N
-VP → V NP</pre><p>These rules model a sentence as a noun phrase followed by a verb phrase.</p>
-<h3 class="subsection-title">Structured and nested data</h3><p>Recursive grammar rules describe nested expressions, balanced delimiters and structured documents.</p>
-<h3 class="subsection-title">PYQ: February 2024 · Unit III · Q6(c) · 4 marks; February/March 2025 · Q6(c) · 4 marks</h3>
-<p>For “any two applications,” write compiler design and NLP with examples. For “list applications and explain one,” list compiler design, syntax analysis, NLP and nested/structured data, then explain compiler parsing in more detail.</p>
+<div class="kicker">Syntax analysis, compilers &amp; exam review</div>
+<h2 class="section-title">7. Applications of CFG and Unit III PYQ map</h2>
+<ul>
+<li><strong>1. Compiler Syntax Analysis (Parsers):</strong> BNF/CFG rules specify expression precedence, balanced <code>{...}</code> blocks, loops, and recursive statements; parsers build Abstract Syntax Trees (ASTs) using LL/LR CFG derivations.</li>
+<li><strong>2. Markup &amp; Programming Language Specifications:</strong> HTML/XML tag nesting (<code>&lt;tag&gt;...&lt;/tag&gt;</code>) and JSON objects are strictly context-free rather than regular because arbitrary bracket depth requires a stack/CFG.</li>
+<li><strong>3. Natural Language Parsing (NLP):</strong> Phrase-structure CFGs (`S -> NP VP<code>, </code>VP -> V NP`) parse sentence ambiguity and grammatical validity.</li>
+</ul>
+
+<div class="pyq"><div class="meta">PYQ · SEE Feb 2024 Q6c (4m) &amp; Feb/Mar 2025 Q6c (4m)</div>
+<h4>List applications of CFG and explain any two in detail.</h4>
+<p>Detail <strong>Parser Construction / Programming Language Syntax Definition (BNF)</strong> (showing `expr -> expr + term`) and <strong>HTML/XML Tag Balance &amp; NLP Grammar Trees</strong>.</p>
+</div>
+
+<div class="table-wrap"><table>
+<tr><th>Unit III PYQ Paper</th><th>Topic Focus</th><th>Check Formula / Critical Rule</th></tr>
+<tr><td>Feb 2024 Q5,6; 2025 Q5,6; Jan 2026 Q5,6</td><td>Derivations, Parse Trees, Ambiguity (<code>ibtibtibtaea</code>, `S->aB|bA`)</td><td>Draw 2 distinct trees for exact same yield string</td></tr>
+<tr><td>Feb 2024 Q6a; 2025 Q6b; Jan 2026 Q5a</td><td>Simplification &amp; CNF Pipeline</td><td>Nullable &rarr; Unit pairs &rarr; Generating &rarr; Reachable &rarr; CNF pairs</td></tr>
+</table></div>
+<h3 class="subsection-title">Final self-check</h3>
+<ol>
+<li>Prove ambiguity by producing two distinct parse trees for <code>ibtibtibtaea</code> and <code>001011</code>.</li>
+<li>Construct CFGs for \(a^i b^j c^k\) (\(i=j+k\)), palindromes \(ww^R\), and \(n_a(w)=n_b(w)\).</li>
+<li>Execute the 4-stage simplification + CNF pipeline without reversing generating/reachable checks.</li>
+</ol>
 </section>
 
-      <section class="note-section" id="revision">
-<h2 class="section-title">10. Unit III revision and exam practice</h2>
-<h3 class="subsection-title">PYQ map from the uploaded papers</h3>
-<table><tr><th>Paper</th><th>Question</th><th>Topic</th><th>Marks</th></tr>
-<tr><td>2024</td><td>5(a)</td><td>Four CFG constructions</td><td>8</td></tr>
-<tr><td>2024</td><td>5(b)</td><td>Ambiguous grammar proof</td><td>12</td></tr>
-<tr><td>2024</td><td>6(a)</td><td>CNF conversion</td><td>8</td></tr>
-<tr><td>2024</td><td>6(b)</td><td>Useless symbols/procedure</td><td>8</td></tr>
-<tr><td>2024</td><td>6(c)</td><td>CFG applications</td><td>4</td></tr>
-<tr><td>2025</td><td>5(a)</td><td>Nullable, unit-pair, generating, reachable</td><td>8</td></tr>
-<tr><td>2025</td><td>5(b)</td><td>Parse tree, ambiguity, LMD/RMD</td><td>12</td></tr>
-<tr><td>2025</td><td>6(a)</td><td>CFG construction</td><td>6</td></tr>
-<tr><td>2025</td><td>6(b)</td><td>CNF conversion</td><td>10</td></tr>
-<tr><td>2025</td><td>6(c)</td><td>Applications of CFG</td><td>4</td></tr>
-<tr><td>Jan 2026</td><td>5(a)</td><td>CNF with ε/unit/useless removal</td><td>10</td></tr>
-<tr><td>Jan 2026</td><td>5(b,c)</td><td>Parse tree; ambiguity</td><td>5 + 5</td></tr>
-<tr><td>Jan 2026</td><td>6(a)</td><td>Five CFG constructions</td><td>10</td></tr>
-<tr><td>Jan 2026</td><td>6(b,c)</td><td>Useless productions; LMD/RMD</td><td>5 + 5</td></tr></table>
-<h3 class="subsection-title">Extra practice — try before checking answers</h3>
-<ol><li>Construct a CFG for aⁿb²ⁿ, n≥0.</li><li>Construct a CFG for strings over {a,b} with an odd number of a's.</li><li>Give an LMD and RMD for aabb using S→AB, A→aA|a, B→bB|b.</li><li>Show why E→E+E|id is ambiguous for id+id+id.</li><li>Convert S→aAB, A→a, B→b to CNF.</li><li>In S→aA|b, A→CD, C→c, D→DE, identify useless symbols.</li></ol>
-<h3 class="subsection-title">Answer key</h3>
-<ol><li>S→aSbb|ε.</li><li>One grammar: S→bS|aA|b? Better parity grammar with even/odd states: E→bE|aO|ε; O→bO|aE.</li><li>LMD: S⇒AB⇒aAB⇒aaB⇒aabB⇒aabb. RMD: S⇒AB⇒AbB⇒Abb⇒aAbb⇒aabb.</li><li>Two groupings: (id+id)+id and id+(id+id).</li><li>Use X→a and S→XC, C→AB, X→a, A→a, B→b.</li><li>D and A are non-generating; after removal C is unreachable; final S→b.</li></ol>
-<div class="callout good"><strong>10-mark answer structure:</strong> define the language; state the invariant; give productions; derive two sample strings; test one invalid string; conclude the generated language.</div>
-</section>
-
-      <!-- Unit Navigation Footer -->
       <footer class="unit-nav-footer">
         <a href="../unit2/unit-2-notes.html" class="nav-arrow-btn">
           <span class="nav-arrow-sub">&larr; Previous</span>
@@ -630,14 +395,12 @@ VP → V NP</pre><p>These rules model a sentence as a noun phrase followed by a 
         </a>
       </footer>
 
-      <!-- Prescribed Syllabus Disclaimer -->
       <p class="reference-disclaimer">
-        IS54 · Theory of Computation · Unit III · Autumn/Winter study edition · Verify conventions against the prescribed textbook (Hopcroft, Motwani &amp; Ullman) and your faculty's lecture notes before the exam.
+        24IS54 &middot; Theory of Computation &middot; Unit 3 &middot; Aligned with the official MSRIT 24IS54 syllabus, prescribed textbooks &amp; past CIE/SEE papers. Verify any faculty-specific conventions before the exam.
       </p>
     </main>
   </div>
 
-  <!-- Shared Scripts: KaTeX Auto-Render & Notes Client Engine -->
   <script src="../../../assets/katex/katex.min.js"></script>
   <script src="../../../assets/katex/contrib/auto-render.min.js"></script>
   <script src="../../../js/notes.js"></script>

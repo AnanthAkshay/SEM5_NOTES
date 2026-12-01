@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Unit 4: Pushdown Automata | TOC Notes | SEM 5 ISE</title>
-  <meta name="description" content="Exam-oriented interactive study notes for Theory of Computation (IS54) Unit 4: Pushdown Automata 7-tuple, transition diagrams, IDs, acceptance by final state vs empty stack, DPDA vs NPDA, CFG-PDA equivalence, and 2024-2026 solved PYQs.">
+  <title>Unit 4: Pushdown Automata (PDA) | TOC Notes | SEM 5 ISE</title>
+  <meta name="description" content="Syllabus-aligned study notes for Theory of Computation (24IS54) Unit 4: Pushdown Automata model, IDs, Final State vs Empty Stack, DPDA vs NPDA, and CFG-to-PDA equivalence with 2024-2026 solved PYQs.">
 
   <!-- Prevent Theme Flash -->
   <script>
@@ -27,13 +27,9 @@
   <link rel="stylesheet" href="../../../css/notes.css">
 </head>
 <body>
-  <!-- Accessibility Skip Link -->
   <a href="#main-content" class="skip-link">Skip to main notes</a>
-
-  <!-- Top Reading Progress Bar -->
   <div id="reading-progress-bar" role="progressbar" aria-label="Reading progress" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
 
-  <!-- Sticky Topbar Navigation -->
   <header class="notes-topbar">
     <div class="notes-topbar-inner">
       <div class="topbar-left">
@@ -69,7 +65,6 @@
     </div>
   </header>
 
-  <!-- Mobile 'On this page' Trigger Pill (under 1024px only) -->
   <div class="mobile-toc-bar">
     <button id="mobile-toc-btn" class="mobile-toc-pill" aria-expanded="false" aria-controls="notes-sidebar">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
@@ -78,9 +73,7 @@
     </button>
   </div>
 
-  <!-- Page Layout Container (max-width 1200px, 2 columns on desktop) -->
   <div class="notes-container">
-    <!-- Desktop Sticky Sidebar / Mobile Sheet Modal -->
     <aside class="notes-sidebar" id="notes-sidebar" aria-label="Table of Contents">
       <div class="sidebar-header">
         <span class="sidebar-label">Unit 4 contents</span>
@@ -90,27 +83,23 @@
       </div>
       <nav class="toc-nav" id="toc-nav">
         <ol class="toc-list">
-          <li class="toc-item"><a href="#study-guide" class="toc-link">How to Study This Unit</a></li>
-          <li class="toc-item"><a href="#pda-definition" class="toc-link">1. PDA definition &amp; components</a></li>
-          <li class="toc-item"><a href="#model" class="toc-link">2. Working model &amp; notation</a></li>
-          <li class="toc-item"><a href="#ids" class="toc-link">3. Instantaneous descriptions</a></li>
-          <li class="toc-item"><a href="#acceptance" class="toc-link">4. Final state vs empty stack</a></li>
-          <li class="toc-item"><a href="#determinism" class="toc-link">5. DPDA versus NPDA</a></li>
-          <li class="toc-item"><a href="#equivalence" class="toc-link">6. Equivalence of CFG and PDA</a></li>
-          <li class="toc-item"><a href="#designs" class="toc-link">7. PDA constructions &amp; PYQs</a></li>
-          <li class="toc-item"><a href="#practice" class="toc-link">8. Unit IV practice &amp; checklist</a></li>
+          <li class="toc-item"><a href="#study-guide" class="toc-link">How to use this guide</a></li>
+          <li class="toc-item"><a href="#overview" class="toc-link">1. Unit IV overview</a></li>
+          <li class="toc-item"><a href="#pda-model" class="toc-link">2. Pushdown Automaton: 7-tuple, model & IDs</a></li>
+          <li class="toc-item"><a href="#acceptance" class="toc-link">3. Acceptance modes: Final state vs Empty stack</a></li>
+          <li class="toc-item"><a href="#dpda-npda" class="toc-link">4. Deterministic PDA vs Non-Deterministic PDA</a></li>
+          <li class="toc-item"><a href="#cfg-to-pda" class="toc-link">5. Equivalence of CFG and PDA</a></li>
+          <li class="toc-item"><a href="#revision" class="toc-link">6. Unit IV PYQ map & checklist</a></li>
         </ol>
       </nav>
     </aside>
     <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
 
-    <!-- Main Content Column (max-width 760px, 72ch line length) -->
     <main class="notes-main" id="main-content">
-      <!-- Unit Header Hero Card -->
       <header class="notes-header-card" id="hero">
-        <div class="header-mono-label">IS54 · UNIT 4 · ~40 min read</div>
-        <h1 class="notes-headline">Pushdown Automata</h1>
-        <p class="notes-subheadline">PDA definitions, stack operations, transition diagrams, IDs, acceptance methods, DPDA/NPDA, CFG–PDA equivalence and fully worked PDA PYQs.</p>
+        <div class="header-mono-label">24IS54 &middot; UNIT 4 &middot; ~45 min read</div>
+        <h1 class="notes-headline">Pushdown Automata (PDA)</h1>
+        <p class="notes-subheadline">PDA Working Model &amp; IDs &middot; Acceptance by Final State vs Empty Stack &middot; DPDA vs NPDA &middot; Equivalence of PDA and CFG — with 2024–2026 solved PYQs.</p>
 
         <div class="syllabus-card">
           <div class="syllabus-header-row">
@@ -118,315 +107,211 @@
             <span>OFFICIAL SYLLABUS TOPICS COVERED</span>
           </div>
           <ul class="syllabus-list">
-            <li><strong>Pushdown Automata (PDA):</strong> Seven-tuple definition <code>M = (Q, Σ, Γ, δ, q₀, Z₀, F)</code>, stack operations, and transition-label notation.</li>
-            <li><strong>Instantaneous Descriptions (IDs):</strong> Configuration snapshots <code>(q, w, α)</code>, move relation <code>⊢</code>, and computation traces.</li>
-            <li><strong>Languages of a PDA:</strong> Acceptance by final state <code>L_F(M)</code> vs acceptance by empty stack <code>L_ε(M)</code> and their equivalence for NPDAs.</li>
-            <li><strong>Deterministic vs Nondeterministic PDA:</strong> DPDA constraints, branching in NPDAs, and deterministic construction patterns.</li>
-            <li><strong>Equivalence of CFG and PDA:</strong> Converting CFGs to empty-stack PDAs and PDA-to-CFG construction overview.</li>
+            <li><strong>The Pushdown Automata:</strong> 7-tuple model, graphical notation, Instantaneous Descriptions \((q,w,\gamma)\), languages accepted by Final State \(L(P)\) &amp; Empty Stack \(N(P)\).</li>
+            <li><strong>Equivalence of PDA &amp; CFG:</strong> Direct top-down simulation converting any CFG to an empty-stack PDA &amp; triple construction overview.</li>
+            <li><strong>Deterministic Pushdown Automata:</strong> Formal DPDA rules, DPDA vs NPDA power gap, and balanced/counting PDA traces.</li>
           </ul>
         </div>
         <div class="source-links-card">
           <span class="source-label">Course Hub:</span>
-          <a href="../../../index.html#subject/toc" class="source-link">IS54 Syllabus &amp; Overview</a>
+          <a href="../../../index.html#subject/toc" class="source-link">24IS54 Syllabus &amp; Overview</a>
         </div>
       </header>
 
-      <!-- Unit Content Sections -->
+      
       <section class="note-section" id="study-guide">
-<div class="kicker">Exam preparation edition</div>
-<h2 class="section-title">How to study this unit</h2>
-<p>Read the definition, understand the worked example, then practise reproducing the reasoning without looking. For construction questions, show the formal model, the construction logic, the transition/production rules and a trace for the exact sample input.</p>
-<div class="callout warn"><strong>Accuracy note:</strong> Marks and wording are taken from the uploaded IS54 papers (February 2024, February/March 2025 and January 2026). Where a paper omits a tape or stack convention, the solution states its convention explicitly. A worked solution is not a guarantee of a particular exam mark.</div>
-<div class="grid2">
-<div><span class="tag">Theory</span><span class="tag">Definitions</span><span class="tag">Diagrams</span></div>
-<div><span class="tag">Solved PYQs</span><span class="tag">Extra practice</span><span class="tag">Revision</span></div>
+<div class="kicker">24IS54 · Syllabus-aligned edition</div>
+<h2 class="section-title">How to use this guide</h2>
+<p>Unit IV strictly follows the <strong>24IS54 Unit IV syllabus</strong>: <strong>Pushdown Automata Model &amp; Graphical Notation</strong> &rarr; <strong>Instantaneous Descriptions (ID)</strong> &rarr; <strong>Languages of a PDA (Final State vs Empty Stack)</strong> &rarr; <strong>Deterministic vs Non-Deterministic PDA</strong> &rarr; <strong>Equivalence of PDA &amp; CFG (Direct CFG-to-PDA Construction)</strong>.</p>
+<div class="callout good"><strong>Top exam convention rule:</strong> Every PDA design must state (1) the 7-tuple \(M=(Q,\Sigma,\Gamma,\delta,q_0,Z_0,F)\), (2) whether acceptance is by <strong>Final State \(L(P)\)</strong> or <strong>Empty Stack \(N(P)\)</strong>, and (3) a step-by-step \(\vdash\) ID trace for the exam's sample string!</div>
+<span class="tag">PDA 7-Tuple &amp; IDs</span><span class="tag">L(P) vs N(P)</span><span class="tag">DPDA vs NPDA</span><span class="tag">CFG to PDA</span><span class="tag">2024–2026 PYQs</span>
+</section>
+      <section class="note-section" id="overview">
+<div class="kicker">CO4 · Stack memory &amp; context-free recognition</div>
+<h2 class="section-title">1. Unit IV overview</h2>
+<div class="table-wrap"><table>
+<tr><th>Syllabus Module</th><th>Topics Covered</th><th>Key Exam Deliverables</th></tr>
+<tr><td><strong>PDA Working &amp; IDs</strong></td><td>Finite control + LIFO stack, 7-tuple, transition notation, \((q, w, \gamma) \vdash^* (q', w', \gamma')\)</td><td>Draw PDA block schematic &amp; trace exact ID sequence for strings</td></tr>
+<tr><td><strong>Languages &amp; Acceptance</strong></td><td>Final state acceptance \(L(P)\) vs Empty stack \(N(P)\) &amp; equivalence</td><td>Write formal set definitions &amp; explain empty-stack conversion</td></tr>
+<tr><td><strong>DPDA vs NPDA</strong></td><td>Determinism constraints, expressive gap (<code>ww^R</code> vs <code>wCw^R</code>)</td><td>Diagnose whether given transition set is DPDA or NPDA</td></tr>
+<tr><td><strong>PDA &amp; CFG Equivalence</strong></td><td>Single-state empty-stack PDA from any CFG, PDA-to-CFG overview</td><td>Convert CFGs directly into stack-simulation transitions \(\delta(q,\varepsilon,A)\)</td></tr>
+</table></div>
+</section>
+      <section class="note-section" id="pda-model">
+<div class="kicker">Finite control augmented with LIFO stack</div>
+<h2 class="section-title">2. Pushdown Automaton working model, graphical notation &amp; IDs</h2>
+<p>A <strong>Pushdown Automaton (PDA)</strong> augments an \(\varepsilon\)-NFA with an infinite <strong>LIFO Stack</strong> so it can remember unbounded nesting counts (like \(a^n b^n\) or matched parentheses) that finite states alone cannot store.</p>
+
+<div class="formula math-equation"><div class="equation-heading">PDA 7-tuple &amp; Instantaneous Description (ID) relation</div><div class="math-render">\[P = (Q,\ \Sigma,\ \Gamma,\ \delta,\ q_0,\ Z_0,\ F),\qquad (q,\ a w,\ X\beta) \vdash (p,\ w,\ \alpha\beta)\ \text{ if }(p,\alpha)\in\delta(q,a,X)\]</div></div>
+
+<figure class="visual-figure" role="group" aria-label="PDA hardware schematic: Input Tape, Finite Control, LIFO Stack"><div class="visual-frame"><svg viewBox="0 0 820 205" role="img" aria-label="PDA components: Read-only input tape, finite control unit, and unbounded stack">
+<defs><marker id="pdarr" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto"><path d="M0 0 L8 3.5 L0 7 Z" fill="#986b60"/></marker></defs>
+<g fill="#f8efe7" stroke="#b88d78" stroke-width="1.5">
+<rect x="65" y="25" width="60" height="42"/><rect x="125" y="25" width="60" height="42"/><rect x="185" y="25" width="60" height="42" fill="#e6cfc0"/><rect x="245" y="25" width="60" height="42"/><rect x="305" y="25" width="60" height="42"/>
+</g>
+<g class="vdark" font-size="16"><text x="95" y="46">a</text><text x="155" y="46">a</text><text x="215" y="46">b</text><text x="275" y="46">b</text><text x="335" y="46">...</text></g>
+<text x="215" y="13" class="vlabel" text-anchor="middle">Read-Only Input Tape (left to right)</text>
+<rect x="130" y="110" width="175" height="65" rx="10" fill="#702d3c" stroke="#4b2028" stroke-width="1.5"/>
+<text x="217" y="135" class="vtext" font-size="15">Finite Control</text><text x="217" y="156" class="vtext" font-size="12">State q in Q</text>
+<g fill="#eadbd1" stroke="#b88d78" stroke-width="1.4">
+<rect x="520" y="55" width="120" height="36"/><rect x="520" y="91" width="120" height="36"/><rect x="520" y="127" width="120" height="36"/>
+</g>
+<g class="vdark" font-size="14"><text x="580" y="73">Top: a</text><text x="580" y="109">a</text><text x="580" y="145">Bottom: Z0</text></g>
+<text x="580" y="34" class="vlabel" text-anchor="middle">Unbounded LIFO Stack (Gamma)</text>
+<g class="vedge" marker-end="url(#pdarr)"><path d="M215 68 V106"/><path d="M308 142 H514"/></g>
+<text x="412" y="130" class="vlabel" text-anchor="middle">Push / Pop / Replace Top</text>
+</svg></div><figcaption>Operational architecture of a PDA: Finite Control reads input symbol a and top-of-stack symbol X, updates state, and replaces X with string gamma.</figcaption></figure>
+
+<ul>
+<li><strong>Graphical Arc Label Convention:</strong> An edge labeled \(a,\ X / \alpha\) from \(q\) to \(p\) means: in state \(q\), read input \(a\) (or \(\varepsilon\) without advancing tape), pop top stack symbol \(X\), transition to \(p\), and push string \(\alpha\) (leftmost symbol becomes new top of stack; \(\alpha=\varepsilon\) purely pops \(X\)).</li>
+<li><strong>Instantaneous Description (ID):</strong> Triple \((q, w, \gamma)\) recording current state \(q\), remaining unread input \(w\), and complete stack contents \(\gamma\) (top at left).</li>
+</ul>
+
+<div class="deepwalk" id="dw-pda-wcr">
+<h3 class="subsection-title">Detailed PYQ solution: Design PDA for \(wCw^R\) &amp; trace <code>abCba</code> — Feb/Mar 2025 Q7c (10 marks)</h3>
+<p><strong>Design Strategy:</strong> Push <code>a</code> and <code>b</code> before <code>C</code>; on <code>C</code>, stay stack unchanged and jump to matching phase; after <code>C</code>, pop matching top for each symbol; on end of input accept in \(q_f\).</p>
+<div class="step"><strong>Transitions:</strong>
+<br>\(\delta(q_0, a, Z_0)=\{(q_0, aZ_0)\},\ \delta(q_0, b, Z_0)=\{(q_0, bZ_0)\}\), &nbsp; \(\delta(q_0, a, a)=\{(q_0, aa)\},\ \delta(q_0, a, b)=\{(q_0, ab)\}\) (and symmetric pushes in \(q_0\)).
+<br>\(\delta(q_0, C, X)=\{(q_1, X)\}\) for \(X \in \{a, b, Z_0\}\) (switch phase on center marker).
+<br>\(\delta(q_1, a, a)=\{(q_1, \varepsilon)\},\ \delta(q_1, b, b)=\{(q_1, \varepsilon)\}\);\quad \(\delta(q_1, \varepsilon, Z_0)=\{(q_f, Z_0)\}\).</div>
+<div class="step"><strong>Step-by-step ID trace for <code>abCba</code>:</strong>
+\[(q_0, abCba, Z_0) \vdash (q_0, bCba, aZ_0) \vdash (q_0, Cba, baZ_0) \vdash (q_1, ba, baZ_0) \vdash (q_1, a, aZ_0) \vdash (q_1, \varepsilon, Z_0) \vdash (q_f, \varepsilon, Z_0)\]</div>
+<div class="result"><strong>Acceptance:</strong> Input is empty and state \(q_f \in F\) is reached &rArr; <code>abCba</code> is <strong>Accepted</strong>!</div>
+</div>
+
+<div class="pyq"><div class="meta">PYQ · SEE Feb 2024 Q7b/c (6m+4m) &amp; Feb/Mar 2025 Q7a/8a (4m+10m)</div>
+<h4>Describe the working model, graphical notation, and information conveyed by an Instantaneous Description (ID) of a PDA.</h4>
+<p>Explain the 3 hardware components (Input tape, Finite control, LIFO Stack), arc format <code>input, stack_top / replacement</code> (<code>a, X / aX</code> for push, <code>b, a / epsilon</code> for pop), and note an ID \((q, w, \gamma)\) captures the complete snapshot needed to continue execution deterministically or nondeterministically.</p>
 </div>
 </section>
-<section class="note-section" id="pda-definition">
-<div class="kicker">Pushdown Automata</div><h2 class="section-title">1. Pushdown Automaton (PDA)</h2>
-<p>A Pushdown Automaton is a finite automaton equipped with an auxiliary memory called a <strong>stack</strong>. It reads input, consults the stack top, changes state and can push or pop symbols. The stack gives it the ability to handle nested and matching patterns.</p>
-<h3 class="subsection-title">Why PDA is needed</h3>
-<p>Consider L={aⁿbⁿ | n≥0}. A DFA has only finitely many states and cannot remember an arbitrary count of a's to compare with the following b's. A PDA pushes one marker for each a and pops one marker for each b.</p>
-<h3 class="subsection-title">Seven-tuple definition</h3>
-<div class="formula">M = (Q, Σ, Γ, δ, q₀, Z₀, F)</div>
-<table><tr><th>Component</th><th>Meaning</th><th>Example</th></tr>
-<tr><td>Q</td><td>Finite set of states</td><td>{q₀,q₁,qf}</td></tr>
-<tr><td>Σ</td><td>Input alphabet</td><td>{a,b}</td></tr>
-<tr><td>Γ</td><td>Stack alphabet</td><td>{A,Z₀}</td></tr>
-<tr><td>δ</td><td>Transition function</td><td>δ(q,a,Z₀)=(q,AZ₀)</td></tr>
-<tr><td>q₀</td><td>Initial state</td><td>q₀</td></tr>
-<tr><td>Z₀</td><td>Initial stack symbol/bottom marker</td><td>Z₀</td></tr>
-<tr><td>F</td><td>Set of final states</td><td>{qf}</td></tr></table>
-<p>For an NPDA:</p><div class="formula">δ : Q × (Σ ∪ {ε}) × Γ → P(Q × Γ*)</div>
-<p>For a DPDA, the move is deterministic: at most one move is permitted for a state/input/stack-top combination, and an ε-choice cannot conflict with a consuming move on the same state and stack top.</p>
-<h3 class="subsection-title">Stack operations</h3>
-<ul><li><strong>Push:</strong> place a symbol on the top.</li><li><strong>Pop:</strong> remove the top symbol.</li><li><strong>Replace:</strong> replace the old top by a string of stack symbols.</li></ul>
-<div class="callout warn"><strong>Convention in these notes:</strong> The leftmost symbol in a stack string is the top. A transition replacing A by BA places B on top. Other books may use the rightmost symbol as top; never mix conventions.</div>
-</section>
-
-      <section class="note-section" id="model">
-<h2 class="section-title">2. Working model and graphical notation</h2>
-<p>A PDA has three components: input tape, finite control and stack.</p>
-<div class="diagram"><svg viewBox="0 0 720 220" role="img" aria-label="PDA working model">
-<g fill="#702d3c" stroke="#4b2028" stroke-width="2"><rect x="38" y="30" width="175" height="55" rx="10"/><rect x="275" y="30" width="175" height="55" rx="10"/><rect x="512" y="30" width="175" height="55" rx="10"/></g>
-<g fill="#fff6ec" font-size="18" text-anchor="middle"><text x="125" y="63">Input tape</text><text x="362" y="63">Finite control</text><text x="600" y="63">Stack</text></g>
-<g stroke="#9a6a55" stroke-width="2.5" fill="none"><path d="M213 57 H275 M450 57 H512 M264 50 L275 57 L264 64 M501 50 L512 57 L501 64"/></g>
-<g fill="#5a3c38" font-size="14" text-anchor="middle"><text x="125" y="112">reads a, b, …</text><text x="362" y="112">selects δ transition</text><text x="600" y="112">push / pop / replace</text></g>
-<rect x="545" y="137" width="110" height="59" rx="6" fill="#eadbd1" stroke="#b88d78"/>
-<path d="M555 156 H645 M555 173 H645 M555 190 H645" stroke="#8b5b54" stroke-width="2"/>
-<text x="600" y="132" fill="#6a443d" font-size="12" text-anchor="middle">Stack memory</text>
-</svg></div>
-<figure class="visual-figure" role="group" aria-label="PDA stack push pop sequence"><div class="visual-frame"><svg viewBox="0 0 900 260" role="img" aria-label="PDA stack push and pop">
-<g class="visual-label" text-anchor="middle"><text x="150" y="25">AFTER FIRST a</text><text x="450" y="25">AFTER SECOND a</text><text x="750" y="25">AFTER ONE b</text></g>
-<g fill="#eadbd1" stroke="#b88d78" stroke-width="1.5"><rect x="90" y="55" width="120" height="45" rx="7"/><rect x="90" y="104" width="120" height="45" rx="7"/><rect x="390" y="55" width="120" height="45" rx="7"/><rect x="390" y="104" width="120" height="45" rx="7"/><rect x="390" y="153" width="120" height="45" rx="7"/><rect x="690" y="55" width="120" height="45" rx="7"/><rect x="690" y="104" width="120" height="45" rx="7"/></g>
-<g class="visual-dark" font-size="18"><text x="150" y="77">A</text><text x="150" y="126">Z₀</text><text x="450" y="77">A</text><text x="450" y="126">A</text><text x="450" y="175">Z₀</text><text x="750" y="77">A</text><text x="750" y="126">Z₀</text></g>
-<g class="visual-edge"><path d="M235 126 H350 M340 118 L350 126 L340 134"/><path d="M535 126 H650 M640 118 L650 126 L640 134"/></g>
-<text x="450" y="228" class="visual-note">Each a pushes A. Each b pops the most recently pushed A. Stack follows LIFO.</text></svg></div><figcaption>Each a pushes an A marker; each b removes the top A marker.</figcaption></figure>
-<h3 class="subsection-title">Transition-label notation</h3>
-<div class="formula">input symbol, stack-top / replacement string</div>
-<p><code>a, Z₀/AZ₀</code>: consume a; if Z₀ is at the top, replace it by AZ₀ (push A).</p>
-<p><code>b, A/ε</code>: consume b and pop A.</p>
-<p><code>ε, A/BA</code>: consume no input; replace A by BA, placing B above A.</p>
-<figure class="visual-figure" role="group" aria-label="PDA state diagram for a n b n"><div class="visual-frame"><svg viewBox="0 0 900 225" role="img" aria-label="PDA transition diagram for a n b n">
-<defs><marker id="u4arr1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="#986b60"/></marker></defs>
-<g stroke="#986b60" stroke-width="2.1" fill="none" marker-end="url(#u4arr1)"><path d="M42 100 H132"/><path d="M165 68 C125 18 235 18 195 68"/><path d="M210 100 H450"/><path d="M485 68 C445 18 555 18 515 68"/><path d="M530 100 H770"/></g>
-<g fill="#702d3c" stroke="#4b2028" stroke-width="1.6"><circle cx="175" cy="100" r="34"/><circle cx="490" cy="100" r="34"/><circle cx="810" cy="100" r="34"/><circle cx="810" cy="100" r="28" fill="none" stroke="#fff5e9"/></g>
-<g class="visual-text"><text x="175" y="100">q₀</text><text x="490" y="100">q₁</text><text x="810" y="100">qf</text></g>
-<g class="visual-dark" font-size="13"><text x="86" y="82">start</text><text x="175" y="13">a, Z₀/AZ₀; a, A/AA</text><text x="335" y="80">b, A/ε</text><text x="490" y="13">b, A/ε</text><text x="670" y="81">ε, Z₀/Z₀</text></g>
-<text x="450" y="190" class="visual-note">q₀ pushes one A for each a; q₁ pops one A for each b; accept when input ends and only Z₀ remains.</text></svg></div><figcaption>Conceptual PDA state diagram for L={aⁿbⁿ | n≥1}.</figcaption></figure>
-<h3 class="subsection-title">Worked example: push for a, pop for b</h3>
-<p>For aⁿbⁿ with n≥1:</p><pre>δ(q0, a, Z0) = (q0, AZ0)
-δ(q0, a, A)  = (q0, AA)
-δ(q0, b, A)  = (q1, ε)
-δ(q1, b, A)  = (q1, ε)
-δ(q1, ε, Z0) = (qf, Z0)</pre>
-<p>The first b changes the machine to q₁, so no a is permitted after the b-phase starts. When all a-markers are popped and input is exhausted, the machine enters qf.</p>
-</section>
-
-      <section class="note-section" id="ids">
-<h2 class="section-title">3. Instantaneous Description (ID)</h2>
-<p>An ID is a snapshot of a PDA computation. It is written:</p><div class="formula">(q, w, α)</div>
-<table><tr><th>Element</th><th>Meaning</th></tr><tr><td>q</td><td>Current state</td></tr><tr><td>w</td><td>Unread input remaining</td></tr><tr><td>α</td><td>Stack contents, with leftmost symbol top in these notes</td></tr></table>
-<p><strong>⊢</strong> means one move; <strong>⊢*</strong> means zero or more moves.</p>
-<h3 class="subsection-title">Complete ID trace for aabb</h3>
-<p>Using the PDA in the previous section:</p><pre>(q0, aabb, Z0)
-⊢ (q0, abb, AZ0)       read a, push A
-⊢ (q0, bb, AAZ0)       read a, push A
-⊢ (q1, b, AZ0)         read b, pop A
-⊢ (q1, ε, Z0)          read b, pop A
-⊢ (qf, ε, Z0)          ε-move to final state</pre>
-<p>The input has been consumed and qf is final. Hence aabb is accepted.</p>
-<h3 class="subsection-title">How to write an ID in an exam</h3>
-<ol><li>Start with (q₀, full input, Z₀).</li><li>For each move, update the state, remove consumed input and update the stack.</li><li>Write one new ID per transition.</li><li>At the end, explicitly state why acceptance holds.</li></ol>
-<h3 class="subsection-title">Interpreting set notation</h3>
-<div class="formula">L = {w | (q₀,w,Z₀) ⊢* (q, ε, ε)}</div>
-<p>This is acceptance by empty stack: the input is fully consumed and the stack is empty; q can be any state.</p>
-</section>
-
       <section class="note-section" id="acceptance">
-<h2 class="section-title">4. Languages accepted by a PDA</h2>
-<h3 class="subsection-title">Acceptance by final state</h3>
-<p>A string is accepted if the entire input has been read and the PDA is in a final state. The stack may still contain symbols.</p>
-<div class="formula">L<sub>F</sub>(M) = {w | (q₀,w,Z₀) ⊢* (qf, ε, α), qf ∈ F}</div>
-<h3 class="subsection-title">Acceptance by empty stack</h3>
-<p>A string is accepted if the entire input has been read and the stack has become empty. The PDA need not be in a final state.</p>
-<div class="formula">L<sub>ε</sub>(M) = {w | (q₀,w,Z₀) ⊢* (q, ε, ε), q ∈ Q}</div>
-<table><tr><th>Final-state acceptance</th><th>Empty-stack acceptance</th></tr><tr><td>Must reach a state in F.</td><td>Must empty the stack.</td></tr><tr><td>Stack can be non-empty.</td><td>Stack is empty.</td></tr><tr><td>Input must be consumed.</td><td>Input must be consumed.</td></tr></table>
-<p>For NPDAs, acceptance by final state and empty stack are equivalent in language-recognition power; both characterise CFLs.</p>
-<figure class="visual-figure" role="group" aria-label="PDA final-state and empty-stack comparison"><div class="visual-frame"><svg viewBox="0 0 900 205" role="img" aria-label="Final-state and empty-stack PDA acceptance comparison">
-<rect x="20" y="20" width="410" height="150" rx="12" fill="#eadbd1" stroke="#b88d78"/><rect x="470" y="20" width="410" height="150" rx="12" fill="#eadbd1" stroke="#b88d78"/>
-<g fill="#702d3c" font-size="21" text-anchor="middle" font-family="Georgia"><text x="225" y="55">Final-state acceptance</text><text x="675" y="55">Empty-stack acceptance</text></g>
-<g fill="#482c2d" font-size="16" text-anchor="middle"><text x="225" y="92">Input fully consumed</text><text x="225" y="119">State belongs to F</text><text x="225" y="146">Stack may remain</text><text x="675" y="92">Input fully consumed</text><text x="675" y="119">Stack is empty</text><text x="675" y="146">Any current state</text></g></svg></div><figcaption>Both methods require the input to be consumed; their final conditions differ.</figcaption></figure>
-<h3 class="subsection-title">Example: final state</h3>
-<p>For the aⁿbⁿ PDA, after processing aabb it reaches (qf,ε,Z₀). The stack still has Z₀, but the final state is reached, so it accepts by final state.</p>
-<h3 class="subsection-title">Example: empty stack</h3>
-<p>A CFG-simulation PDA pushes S, expands variables using ε-moves and matches terminals by popping them. Once the input and stack are both empty, it accepts by empty stack.</p>
-<div class="callout warn"><strong>Careful:</strong> The equivalence stated above is for nondeterministic PDAs. Deterministic acceptance conventions require extra care, especially whether an explicit right-endmarker is available.</div>
+<div class="kicker">Two equivalent acceptance definitions</div>
+<h2 class="section-title">3. Languages accepted by a PDA: Final state vs Empty stack</h2>
+<div class="formula math-equation"><div class="equation-heading">Final state acceptance \(L(P)\) vs Empty stack acceptance \(N(P)\)</div><div class="math-render">\[L(P) = \{w \mid (q_0, w, Z_0) \vdash^* (q, \varepsilon, \gamma),\ q \in F\},\qquad N(P) = \{w \mid (q_0, w, Z_0) \vdash^* (q, \varepsilon, \varepsilon)\}\]</div></div>
+
+<ul>
+<li><strong>Equivalence Theorem:</strong> For any PDA \(P_F\) accepting by final state, there exists a PDA \(P_N\) accepting by empty stack such that \(L(P_F)=N(P_N)\), and conversely.</li>
+<li><strong>\(L(P) \to N(P)\):</strong> Add a new bottom sentinel \(X_0\) under \(Z_0\); whenever \(P_F\) enters any final state \(q \in F\), branch via \(\varepsilon\) to a drain state \(q_{\text{drain}}\) that pops every stack symbol until \(\varepsilon\).</li>
+<li><strong>\(N(P) \to L(P)\):</strong> Place a fresh sentinel \(X_0\) under \(Z_0\); whenever \(P_N\) exposes \(X_0\) (meaning its original stack just emptied!), jump via \(\delta(q, \varepsilon, X_0) = \{(q_f, \varepsilon)\}\) into a single accepting state \(q_f\).</li>
+</ul>
+
+<div class="deepwalk" id="dw-equal-ab">
+<h3 class="subsection-title">Detailed PYQ solution: PDA for equal a's &amp; b's + trace <code>abbaba</code> — Feb 2024 Q7a (10m)</h3>
+<p>Design a single-state / 2-state PDA recognizing \(L=\{w\in\{a,b\}^*\mid n_a(w)=n_b(w)\}\) via empty stack (or final state \(q_f\)): stack stores net excess of whichever letter currently leads!</p>
+<div class="step"><strong>Transition Rules in \(q_0\):</strong>
+<ul>
+<li>If bottom \(Z_0\) is on top: \(\delta(q_0, a, Z_0)=(q_0, aZ_0),\ \delta(q_0, b, Z_0)=(q_0, bZ_0)\).</li>
+<li>Same symbol extends lead (push): \(\delta(q_0, a, a)=(q_0, aa),\ \delta(q_0, b, b)=(q_0, bb)\).</li>
+<li>Opposite symbol cancels lead (pop): \(\delta(q_0, a, b)=(q_0, \varepsilon),\ \delta(q_0, b, a)=(q_0, \varepsilon)\).</li>
+<li>Acceptance rule: \(\delta(q_0, \varepsilon, Z_0)=(q_f, Z_0)\) (final state) or \((q_0, \varepsilon)\) (empty stack).</li>
+</ul></div>
+<div class="step"><strong>ID Trace for <code>abbaba</code>:</strong>
+\[(q_0, abbaba, Z_0) \vdash (q_0, bbaba, aZ_0) \vdash (q_0, baba, Z_0) \vdash (q_0, aba, bZ_0) \vdash (q_0, ba, Z_0) \vdash (q_0, a, bZ_0) \vdash (q_0, \varepsilon, Z_0) \vdash (q_f, \varepsilon, Z_0)\]</div>
+<div class="result"><strong>Result:</strong> Net imbalance drops cleanly back to \(Z_0\) after 3 <code>a</code>'s and 3 <code>b</code>'s &rArr; Accepted! Notice this PDA is strictly deterministic (DPDA)!</div>
+</div>
+
+<div class="pyq"><div class="meta">PYQ · SEE Feb 2024 Q8a (5m) &amp; Jan 2026 Q7b (5m)</div>
+<h4>Explain \(L=\{w \mid (q_0, w, Z_0)\vdash^*(q, \varepsilon, \varepsilon)\}\) and compare Final State vs Empty Stack acceptance.</h4>
+<p>Note \(N(P)=\{w\mid (q_0,w,Z_0)\vdash^*(q,\varepsilon,\varepsilon)\}\) defines acceptance by <strong>empty stack</strong> (<code>q</code> can be ANY state once both input and stack are simultaneously \(\varepsilon\)). Contrast with final state \(L(P)\) where final stack \(\gamma \in \Gamma^*\) may remain non-empty as long as \(q \in F\).</p>
+</div>
 </section>
+      <section class="note-section" id="dpda-npda">
+<div class="kicker">Determinism &amp; strict expressive gap</div>
+<h2 class="section-title">4. Deterministic PDA (DPDA) vs Non-Deterministic PDA (NPDA)</h2>
+<p>Unlike Finite Automata (where DFA = NFA in language power), <strong>NPDA is strictly more powerful than DPDA</strong>!</p>
 
-      <section class="note-section" id="determinism">
-<h2 class="section-title">5. Deterministic and Non-deterministic PDA</h2>
-<p>A <strong>DPDA</strong> has at most one valid move from a configuration. An <strong>NPDA</strong> may have several possible next moves and accepts if at least one branch accepts.</p>
-<table><tr><th>DPDA</th><th>NPDA</th></tr><tr><td>At most one move for a configuration.</td><td>Multiple moves may be possible.</td></tr><tr><td>One computation path.</td><td>May branch into many paths.</td></tr><tr><td>Recognises deterministic CFLs.</td><td>Recognises all CFLs.</td></tr><tr><td>Less expressive.</td><td>More expressive.</td></tr></table>
-<p>Every DPDA can be viewed as an NPDA with no branching. Not every NPDA has an equivalent DPDA.</p>
-<h3 class="subsection-title">What makes a PDA deterministic?</h3>
-<p>For the same state and stack-top symbol, the machine cannot have both an ε-move and an input-consuming move available. It also cannot have two different moves for the same input symbol and stack top.</p>
-<figure class="visual-figure" role="group" aria-label="DPDA and NPDA computation paths"><div class="visual-frame"><svg viewBox="0 0 900 205" role="img" aria-label="DPDA single path and NPDA branching paths">
-<g fill="#702d3c" stroke="#4b2028" stroke-width="1.4"><circle cx="95" cy="100" r="27"/><circle cx="335" cy="100" r="27"/><circle cx="575" cy="48" r="25"/><circle cx="575" cy="150" r="25"/><circle cx="805" cy="48" r="25"/><circle cx="805" cy="150" r="25"/></g>
-<g class="visual-text"><text x="95" y="100">q</text><text x="335" y="100">q′</text><text x="575" y="48">q₁</text><text x="575" y="150">q₂</text><text x="805" y="48">✓</text><text x="805" y="150">×</text></g>
-<g class="visual-edge"><path d="M122 100 H305"/><path d="M362 95 L545 55"/><path d="M362 105 L545 145"/><path d="M600 48 H775"/><path d="M600 150 H775"/></g>
-<g class="visual-dark"><text x="210" y="78">one forced move</text><text x="455" y="34">branch 1</text><text x="455" y="177">branch 2</text></g>
-<text x="450" y="195" class="visual-note">DPDA has one path. NPDA can branch; one accepting branch is enough.</text></svg></div><figcaption>DPDA follows a unique path; NPDA may explore multiple alternatives.</figcaption></figure>
-<h3 class="subsection-title">Example of nondeterministic choice</h3>
-<p>For a language where the midpoint is not marked, an NPDA may guess when the first half ends. A DPDA cannot always make that guess without a visible delimiter or other deterministic signal.</p>
-<h3 class="subsection-title">PYQ: January 2026 · Unit IV · Q8(b) · 8 marks — is equal-count PDA deterministic?</h3>
-<p>The language is L={w ∈ {a,b}* | nₐ(w)=nᵦ(w)}. Use one stack symbol to represent the current unmatched excess. Let A mean unmatched a, B mean unmatched b, and Z₀ be the bottom marker.</p>
-<p>For input symbols:</p><pre>δ(q,a,Z0) = (q, AZ0)
-δ(q,a,A)  = (q, AA)
-δ(q,a,B)  = (q, ε)
+<div class="formula math-equation"><div class="equation-heading">Two formal conditions required for Determinism (DPDA)</div><div class="math-render">\[\text{1. } |\delta(q,a,X)| \le 1 \quad \forall a\in\Sigma\cup\{\varepsilon\} \qquad \text{2. If }\delta(q,\varepsilon,X)\neq\emptyset \implies \delta(q,a,X)=\emptyset \ \forall a\in\Sigma\]</div></div>
 
-δ(q,b,Z0) = (q, BZ0)
-δ(q,b,B)  = (q, BB)
-δ(q,b,A)  = (q, ε)</pre>
-<p>Use an explicit right-endmarker `$` and:</p><pre>δ(q, $, Z0) = (qf, Z0)</pre>
-<p>There is no `$` transition on A or B. The stack has only one kind of unmatched marker at a time: A if a's are in excess, B if b's are in excess, and Z₀ if counts are equal. The right-endmarker lets the DPDA test the completed input deterministically.</p>
-<div class="answer"><strong>Trace for abbaba$</strong><pre>(q, abbaba$, Z0)
-⊢ (q, bbaba$, AZ0)
-⊢ (q, baba$, Z0)
-⊢ (q, aba$, BZ0)
-⊢ (q, ba$, Z0)
-⊢ (q, a$, BZ0)
-⊢ (q, $, Z0)
-⊢ (qf, ε, Z0)</pre>
-<p>Thus abbaba is accepted. With the explicit right-endmarker, each move is uniquely determined, so this construction is a DPDA. If the course's DPDA definition omits endmarkers, state the acceptance convention used rather than silently adding an ε-move that conflicts with input-consuming moves.</p></div>
+<div class="table-wrap"><table>
+<tr><th>Property</th><th>DPDA</th><th>NPDA</th></tr>
+<tr><td>Choices per \((q, a, X)\)</td><td>At most 1 transition</td><td>0, 1, or many transitions</td></tr>
+<tr><td>\(\varepsilon\) + input conflict</td><td>Forbidden: cannot have both \(\delta(q,\varepsilon,X)\) and \(\delta(q,a,X)\)</td><td>Permitted freely</td></tr>
+<tr><td>Language class recognized</td><td>Deterministic CFLs (proper subset of CFLs)</td><td>ALL Context-Free Languages (CFLs)</td></tr>
+<tr><td>Representative example</td><td>\(wCw^R,\ n_a(w)=n_b(w),\ a^n b^{3n}\)</td><td>\(ww^R\) (unmarked palindromes), \(a^n b^n \cup a^n b^{2n}\)</td></tr>
+<tr><td>Complement closure</td><td>Closed under complement</td><td>NOT closed under complement</td></tr>
+</table></div>
+
+<div class="deepwalk" id="dw-bracket-dpda">
+<h3 class="subsection-title">Detailed PYQ solution: Check Determinism &amp; Analyze PDA — Jan 2026 Q7c (5m) &amp; Q8a (6m)</h3>
+<div class="step"><strong>Jan 2026 Q7c — Balanced <code>( )</code> and <code>[ ]</code> rules:</strong> Notice rules (i)-(viii) on input <code>(</code>, <code>[</code>, <code>)</code>, <code>]</code> cover unique <code>(state, symbol, stack_top)</code> combinations (<code>(q0,(,Z0)</code>, <code>(q0,[,Z0)</code>, <code>(q1,(,()</code>, ..., <code>(q1,], [)</code>), while rule (ix) uses \(\delta(q_1, \varepsilon, Z_0)=(q_0, Z_0)\). Wait: does <code>q1</code> have ANY non-\(\varepsilon\) transition when top of stack is \(Z_0\)? Check rules (iii)-(viii): ALL read top <code>(</code> or <code>[</code>, NEVER <code>Z0</code>! Therefore \(\delta(q_1, a, Z_0) = \emptyset\) for all terminals \(a\), so both DPDA conditions hold — it is a <strong>DPDA (NOT an NPDA needing guessing)</strong>!</div>
+<div class="step"><strong>Jan 2026 Q8a — Identify language of given PDA:</strong>
+\(\delta(q_0,a,Z_0)=(q_0,aZ_0),\ \delta(q_0,a,a)=(q_0,aa),\ \delta(q_0,b,a)=(q_1,\varepsilon),\ \delta(q_1,b,a)=(q_1,\varepsilon),\ \delta(q_1,\varepsilon,Z_0)=(q_f,Z_0)\).
+<br>In \(q_0\), at least one <code>a</code> must push <code>a</code> onto <code>Z0</code>; subsequent <code>a</code>'s push on <code>a</code>; first <code>b</code> pops an <code>a</code> and moves to \(q_1\); \(q_1\) pops remaining <code>a</code>'s on <code>b</code>; exposing \(Z_0\) moves via \(\varepsilon\) to \(q_f\). Total <code>a</code>'s pushed equals total <code>b</code>'s popped with \(n \ge 1\).</div>
+<div class="result"><strong>Language Recognized:</strong> \(L = \{a^n b^n \mid n \ge 1\}\), and because \(\delta(q_0,\varepsilon,Z_0)=\emptyset\) and \(\delta(q_1, a/b, Z_0)=\emptyset\), this machine is a clean <strong>DPDA</strong>!</div>
+</div>
+
+<div class="pyq"><div class="meta">PYQ · SEE Jan 2026 Q7a (10m)</div>
+<h4>Design a PDA for \(L = \{a^n b^{3n} \mid n \ge 1\}\), draw its transition diagram, and show IDs for <code>aabbbbbb</code>.</h4>
+<p><strong>Design rule (Push 3 matching tokens per <code>a</code>, pop 1 per <code>b</code>):</strong>
+<br>\(\delta(q_0, a, Z_0)=(q_0, aaa Z_0)\);\quad \(\delta(q_0, a, a)=(q_0, aaaa)\);
+<br>\(\delta(q_0, b, a)=(q_1, \varepsilon)\);\quad \(\delta(q_1, b, a)=(q_1, \varepsilon)\);\quad \(\delta(q_1, \varepsilon, Z_0)=(q_f, Z_0)\).
+<br><strong>ID Trace for <code>aabbbbbb</code> (\(n=2\), 2 <code>a</code>'s push 6 <code>a</code>'s popped by 6 <code>b</code>'s):</strong>
+\[(q_0, aabbbbbb, Z_0) \vdash (q_0, abbbbbb, aaaZ_0) \vdash (q_0, bbbbbb, aaaaaaZ_0) \vdash^6 (q_1, \varepsilon, Z_0) \vdash (q_f, \varepsilon, Z_0)\]
+Accepted cleanly in \(q_f\)!</p>
+</div>
 </section>
+      <section class="note-section" id="cfg-to-pda">
+<div class="kicker">Direct leftmost derivation on stack</div>
+<h2 class="section-title">5. Equivalence of CFG and PDA</h2>
+<p>A language is Context-Free <strong>if and only if</strong> it is recognized by some Pushdown Automaton. Converting any CFG \(G=(V, \Sigma, P, S)\) to a <strong>single-state empty-stack PDA</strong> simulates a Leftmost Derivation top-down directly on the stack!</p>
 
-      <section class="note-section" id="equivalence">
-<h2 class="section-title">6. Equivalence of CFG and PDA</h2>
-<div class="formula">A language is context-free if and only if some NPDA accepts it.</div>
-<p>A CFG <strong>generates</strong> strings in a CFL. An NPDA <strong>recognises</strong> the same class of languages using a stack.</p>
-<figure class="visual-figure" role="group" aria-label="CFG NPDA equivalence flow"><div class="visual-frame"><svg viewBox="0 0 900 180" role="img" aria-label="CFG and NPDA equivalence">
-<defs><marker id="u4arr2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="#986b60"/></marker></defs>
-<rect x="70" y="35" width="240" height="88" rx="12" fill="#702d3c" stroke="#4b2028"/><rect x="590" y="35" width="240" height="88" rx="12" fill="#702d3c" stroke="#4b2028"/>
-<g class="visual-text" font-size="21"><text x="190" y="68">CFG</text><text x="190" y="94">generates CFL</text><text x="710" y="68">NPDA</text><text x="710" y="94">recognises CFL</text></g>
-<g stroke="#986b60" stroke-width="2.2" fill="none" marker-end="url(#u4arr2)"><path d="M310 57 H585"/><path d="M590 105 H315"/></g>
-<g class="visual-dark" font-size="14"><text x="450" y="47">CFG → PDA</text><text x="450" y="145">PDA → CFG</text></g>
-<text x="450" y="170" class="visual-note">The two models describe exactly the class of context-free languages.</text></svg></div><figcaption>CFGs generate CFLs; NPDAs recognise the same class.</figcaption></figure>
-<h3 class="subsection-title">CFG to PDA — standard construction by empty stack</h3>
-<ol><li>Push the start variable S onto the stack.</li><li>If a variable A is on top, use an ε-move to replace A with the RHS of one of its productions.</li><li>If terminal a is on top and next input is a, consume a and pop a.</li><li>Accept when all input is consumed and the stack is empty.</li></ol>
-<p>With the leftmost-is-top convention, place the RHS so its leftmost symbol is processed first.</p>
-<h3 class="subsection-title">Worked example: S → aSb | ε</h3>
-<p>Variable expansion moves:</p><pre>δ(q, ε, S) = {(q, aSb), (q, ε)}
-δ(q, a, a) = (q, ε)
-δ(q, b, b) = (q, ε)</pre>
-<p>For aabb, choose S→aSb, then replace the inner S by aSb, then ε. Match terminals in order and empty the stack.</p>
-<h3 class="subsection-title">PDA to CFG — meaning of variables [pAq]</h3>
-<p>In the standard reverse construction, [pAq] denotes strings that take the PDA from state p with A at the top of the stack to state q after A has been removed, without disturbing the stack below A. Productions are created according to the machine transitions. The full construction is mechanical but lengthy; for an exam, state the theorem and describe what [pAq] represents if a proof is requested.</p>
-<div class="callout good"><strong>Main result:</strong> CFG ⇔ NPDA ⇔ CFL. The equivalence is between CFGs and nondeterministic PDAs, not arbitrary deterministic PDAs.</div>
-<h3 class="subsection-title">PYQ: February 2024 · Unit IV · Q8(a) · 10 marks</h3>
-<p>Convert:</p><pre>S → 0S1 | A
-A → 1A0 | S | ε</pre>
-<p>Construct a one-state empty-stack PDA by expanding variables and matching terminals:</p><pre>δ(q, ε, S) = {(q, 0S1), (q, A)}
-δ(q, ε, A) = {(q, 1A0), (q, S), (q, ε)}
-δ(q, 0, 0) = (q, ε)
-δ(q, 1, 1) = (q, ε)</pre>
-<p>Initial stack symbol S. Each variable is expanded with an ε-move; each terminal is consumed only when it matches the stack top. Acceptance is by empty stack.</p>
-<h3 class="subsection-title">PYQ: February/March 2025 · Unit IV · Q8(c) · 4 marks</h3>
-<p>Given S→0AA, A→0S | 1S | 0:</p><pre>δ(q, ε, S) = (q, 0AA)
-δ(q, ε, A) = {(q, 0S), (q, 1S), (q, 0)}
-δ(q, 0, 0) = (q, ε)
-δ(q, 1, 1) = (q, ε)</pre>
-<p>Accept by empty stack after the input is consumed.</p>
-<h3 class="subsection-title">PYQ: January 2026 · Unit IV · Q8(c) · 6 marks</h3>
-<p>Given S→aABC, A→aB | a, B→bA | b, C→a:</p><pre>δ(q, ε, S) = (q, aABC)
-δ(q, ε, A) = {(q, aB), (q, a)}
-δ(q, ε, B) = {(q, bA), (q, b)}
-δ(q, ε, C) = (q, a)
-δ(q, a, a) = (q, ε)
-δ(q, b, b) = (q, ε)</pre>
-<p>This simulates grammar derivations and accepts by empty stack.</p>
+<div class="formula math-equation"><div class="equation-heading">Two canonical CFG-to-PDA transition rules (single state q)</div><div class="math-render">\[\text{1. Expand variable } A\to\alpha:\quad (q, \alpha) \in \delta(q,\ \varepsilon,\ A) \qquad\qquad \text{2. Match terminal } a:\quad \delta(q,\ a,\ a) = \{(q, \varepsilon)\}\]</div></div>
+<p>Here \(Q=\{q\},\ \Gamma = V \cup \Sigma,\ Z_0 = S,\ F=\emptyset\) (accepting by empty stack). Every time a variable sits at the top of the stack, nondeterministically expand one of its productions onto the stack; every time a terminal sits at the top, match and pop it against the input tape!</p>
+
+<figure class="visual-figure" role="group" aria-label="Single-state CFG-to-PDA leftmost derivation stack simulation"><div class="visual-frame"><svg viewBox="0 0 820 155" role="img" aria-label="Single state q expanding variables and matching input terminals on stack">
+<defs><marker id="cparr" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto"><path d="M0 0 L8 3.5 L0 7 Z" fill="#986b60"/></marker></defs>
+<rect x="335" y="45" width="150" height="65" rx="14" fill="#702d3c" stroke="#4b2028" stroke-width="1.5"/>
+<text x="410" y="72" class="vtext" font-size="16">State q</text>
+<text x="410" y="94" class="vtext" font-size="12">(Single-state NPDA)</text>
+<path d="M260 77 H332" class="vedge" marker-end="url(#cparr)"/><text x="275" y="64" class="vlabel">Start: S</text>
+<path d="M335 60 C235 8, 235 148, 335 96" stroke="#986b60" stroke-width="2" fill="none" marker-end="url(#cparr)"/>
+<path d="M485 60 C585 8, 585 148, 485 96" stroke="#55715e" stroke-width="2" fill="none" marker-end="url(#cparr)"/>
+<g class="vlabel" font-size="12">
+<text x="135" y="55" text-anchor="middle">Expand Variables (eps-move):</text>
+<text x="135" y="78" text-anchor="middle">delta(q, eps, A) -&gt; alpha</text>
+<text x="135" y="100" text-anchor="middle">for each production A -&gt; alpha</text>
+<text x="685" y="55" text-anchor="middle">Match Terminals (consume):</text>
+<text x="685" y="78" text-anchor="middle">delta(q, a, a) -&gt; epsilon</text>
+<text x="685" y="100" text-anchor="middle">for every terminal a in Sigma</text>
+</g>
+</svg></div><figcaption>Canonical single-state CFG-to-PDA construction: left self-loop expands grammar rules via epsilon, right self-loop cancels matching terminals.</figcaption></figure>
+
+<div class="deepwalk" id="dw-cfg-pda">
+<h3 class="subsection-title">Detailed PYQ solutions: CFG to PDA — Feb 2024 Q8c (10m), 2025 Q8c (4m) &amp; Jan 2026 Q8c (6m)</h3>
+<div class="step"><strong>1. Feb 2024 Q8c: \(S \to 0S1 \mid A,\quad A \to 1A0 \mid S \mid \varepsilon\):</strong>
+Single-state PDA \(P=(\{q\}, \{0,1\}, \{S,A,0,1\}, \delta, q, S, \emptyset)\) with:
+<ul>
+<li>\(\delta(q, \varepsilon, S) = \{(q, 0S1),\ (q, A)\}\)</li>
+<li>\(\delta(q, \varepsilon, A) = \{(q, 1A0),\ (q, S),\ (q, \varepsilon)\}\)</li>
+<li>\(\delta(q, 0, 0) = \{(q, \varepsilon)\},\quad \delta(q, 1, 1) = \{(q, \varepsilon)\}\).</li>
+</ul>
+Test string <code>0101</code>: \((q, 0101, S) \vdash (q, 0101, 0S1) \vdash (q, 101, S1) \vdash (q, 101, A1) \vdash (q, 101, 1A01) \vdash (q, 01, A01) \vdash (q, 01, 01) \vdash (q, 1, 1) \vdash (q, \varepsilon, \varepsilon)\) (Empty stack &rArr; Accepted!).</div>
+<div class="step"><strong>2. Jan 2026 Q8c: \(S \to aABC,\ A \to aB \mid a,\ B \to bA \mid b,\ C \to a\):</strong>
+Stack start \(=S\): \(\delta(q,\varepsilon,S)=\{(q,aABC)\}\), \(\delta(q,\varepsilon,A)=\{(q,aB),(q,a)\}\), \(\delta(q,\varepsilon,B)=\{(q,bA),(q,b)\}\), \(\delta(q,\varepsilon,C)=\{(q,a)\}\), plus terminal pops \(\delta(q,a,a)=\{(q,\varepsilon)\},\ \delta(q,b,b)=\{(q,\varepsilon)\}\).</div>
+<div class="result"><strong>Grading shortcut:</strong> Always list all \(\delta(q,\varepsilon,A)\) expansion transitions AND remember the terminal pop transitions \(\delta(q,t,t)=(q,\varepsilon)\) for every terminal \(t\in\Sigma\)!</div>
+</div>
+
+<div class="pyq"><div class="meta">PYQ · SEE Feb/Mar 2025 Q8c (4m)</div>
+<h4>Convert grammar \(S \to 0AA,\ A \to 0S \mid 1S \mid 0\) to an empty-stack PDA.</h4>
+<p>PDA \(P=(\{q\},\{0,1\},\{S,A,0,1\},\delta,q,S,\emptyset)\): \(\delta(q,\varepsilon,S)=\{(q,0AA)\}\); \(\delta(q,\varepsilon,A)=\{(q,0S),(q,1S),(q,0)\}\); \(\delta(q,0,0)=\{(q,\varepsilon)\}\); \(\delta(q,1,1)=\{(q,\varepsilon)\}\).</p>
+</div>
 </section>
-
-      <section class="note-section" id="designs">
-<h2 class="section-title">7. PDA construction patterns and PYQ solutions</h2>
-<h3 class="subsection-title">Pattern A: aⁿbⁿ, n ≥ 1</h3>
-<p>Push one A for each a. On first b, switch to a matching state and pop one A per b. No a is allowed after switching. Accept after input is exhausted and only Z₀ remains.</p>
-<h3 class="subsection-title">PYQ: February 2024 · Unit IV · Q7(a) · 10 marks — equal number of a's and b's; trace abbaba</h3>
-<p>Use unmatched cancellation. Stack has A's if a's are in excess, B's if b's are in excess. A new opposite symbol pops the current marker; a same-kind symbol pushes another. Use explicit endmarker $ for the deterministic final check.</p><pre>δ(q,a,Z0) = (q,AZ0)
-δ(q,a,A)  = (q,AA)
-δ(q,a,B)  = (q,ε)
-δ(q,b,Z0) = (q,BZ0)
-δ(q,b,B)  = (q,BB)
-δ(q,b,A)  = (q,ε)
-δ(q,$,Z0) = (qf,Z0)</pre>
-<div class="answer"><strong>Trace:</strong><pre>(q,abbaba$,Z0)
-⊢ (q,bbaba$,AZ0)
-⊢ (q,baba$,Z0)
-⊢ (q,aba$,BZ0)
-⊢ (q,ba$,Z0)
-⊢ (q,a$,BZ0)
-⊢ (q,$,Z0)
-⊢ (qf,ε,Z0)</pre>
-<p>All six symbols are consumed and the stack returns to its bottom marker. Accepted.</p></div>
-<h3 class="subsection-title">PYQ: February/March 2025 · Unit IV · Q7(c) · 10 marks — L={wCwᴿ}</h3>
-<p>Before C, push symbols. At C, switch to match mode. After C, consume matching symbols and pop.</p><pre>For X ∈ {a,b,Z0}:
-δ(q0,a,X) = (q0,aX)
-δ(q0,b,X) = (q0,bX)
-δ(q0,C,X) = (q1,X)
-δ(q1,a,a) = (q1,ε)
-δ(q1,b,b) = (q1,ε)
-δ(q1,ε,Z0) = (qf,Z0)</pre>
-<div class="answer"><strong>ID/stack trace for abCba</strong>
-<table><tr><th>Read</th><th>Stack</th><th>Action</th></tr><tr><td>Start</td><td>Z₀</td><td>Initial</td></tr><tr><td>a</td><td>aZ₀</td><td>Push a</td></tr><tr><td>b</td><td>baZ₀</td><td>Push b</td></tr><tr><td>C</td><td>baZ₀</td><td>Switch phase</td></tr><tr><td>b</td><td>aZ₀</td><td>Match/pop b</td></tr><tr><td>a</td><td>Z₀</td><td>Match/pop a</td></tr><tr><td>End</td><td>Z₀</td><td>Accept</td></tr></table></div>
-<h3 class="subsection-title">PYQ: January 2026 · Unit IV · Q7(a) · 10 marks — L={aⁿb³ⁿ | n≥1}</h3>
-<p>Push three A markers for each a. One b pops one A. A transition replacing A by AAAA adds three net markers, because the old top A is replaced by four A symbols.</p><pre>δ(q0,a,Z0) = (q0,AAAZ0)
-δ(q0,a,A)  = (q0,AAAA)
-δ(q0,b,A)  = (q1,ε)
-δ(q1,b,A)  = (q1,ε)
-δ(q1,ε,Z0) = (qf,Z0)</pre>
-<div class="answer"><strong>Full ID trace for aabbbbbb</strong><pre>(q0, aabbbbbb, Z0)
-⊢ (q0, abbbbbb, AAAZ0)
-⊢ (q0, bbbbbb, AAAAAAZ0)
-⊢ (q1, bbbbb, AAAAAZ0)
-⊢ (q1, bbbb, AAAAZ0)
-⊢ (q1, bbb, AAAZ0)
-⊢ (q1, bb, AAZ0)
-⊢ (q1, b, AZ0)
-⊢ (q1, ε, Z0)
-⊢ (qf, ε, Z0)</pre>
-<p>Two a's create six markers; six b's remove all six. Accepted.</p></div>
-<h3 class="subsection-title">PYQ: January 2026 · Unit IV · Q8(a) · 6 marks — interpret given transitions</h3>
-<pre>δ(q0,a,Z0) = (q0,aZ0)
-δ(q0,a,a)  = (q0,aa)
-δ(q0,b,a)  = (q1,ε)
-δ(q1,b,a)  = (q1,ε)
-δ(q1,ε,Z0) = (qf,Z0)</pre>
-<p>In q₀, every a pushes a marker. The first b changes to q₁ and pops one marker; every later b pops another. No a-transition exists in q₁. Therefore the language is <strong>{aⁿbⁿ | n≥1}</strong>.</p>
-<h3 class="subsection-title">PYQ: January 2026 · Unit IV · Q7(c) · 5 marks — mixed bracket transitions</h3>
-<p>The transitions printed in the paper can be written clearly as follows (the RHS is the stack replacement string; leftmost symbol is top):</p>
-<pre>δ(q0, (, Z0) = (q1, (Z0)
-δ(q0, [, Z0) = (q1, [Z0)
-
-δ(q1, (, () = (q1, (()
-δ(q1, (, [) = (q1, ([)
-δ(q1, [, () = (q1, [()
-δ(q1, [, [) = (q1, [[)
-
-δ(q1, ), () = (q1, ε)
-δ(q1, ], [) = (q1, ε)
-
-δ(q1, ε, Z0) = (q0, Z0)</pre>
-<p>They are well-formed PDA transitions: each has a state, an input symbol (or ε), a stack-top symbol, a next state and a replacement string. The first two start bracket processing and push the opening bracket. The next four push a new opening bracket above the current top, preserving nesting order. The ')' transition pops only '('; the ']' transition pops only '['. The final ε-move returns to q₀ when only Z₀ is exposed. A mismatched close has no applicable move and is rejected.</p>
-<div class="answer"><strong>Check examples:</strong> <code>()</code>, <code>[]</code>, <code>([])</code> and <code>[()]</code> are balanced. <code>([)]</code> is rejected because ')' appears while '[' is on top.</div>
-<h3 class="subsection-title">PYQ: January 2026 · Unit IV · Q7(b) · 5 marks — interpret language by ID</h3>
-<div class="formula">L={w | (q₀,w,Z₀) ⊢* (q,ε,ε)}</div>
-<p>All input is consumed and the stack is empty. The final state is unrestricted. This is acceptance by empty stack.</p>
-</section>
-
-      <section class="note-section" id="practice">
-<h2 class="section-title">8. Unit IV practice and exam checklist</h2>
-<h3 class="subsection-title">Additional practice with answers</h3>
+      <section class="note-section" id="revision">
+<h2 class="section-title">6. Unit IV PYQ map and final checklist</h2>
+<div class="table-wrap"><table>
+<tr><th>Exam Paper &amp; Question</th><th>Topic Covered</th><th>Key Requirement</th></tr>
+<tr><td>Feb 2024 Q7b,c; 2025 Q7a,8a; Jan 2026 Q7b</td><td>PDA Block Model, Notation, ID &amp; \(L(P)\) vs \(N(P)\)</td><td>Write 7-tuple, draw Input-Control-Stack diagram, explain \((q,w,\gamma)\vdash\)</td></tr>
+<tr><td>Feb 2024 Q7a,8b; 2025 Q7c,8b; Jan 2026 Q7a,7c,8a,8b</td><td>PDA Designs (<code>wCw^R</code>, <code>a^n b^3n</code>, <code>n_a=n_b</code>) &amp; DPDA vs NPDA</td><td>Give full ID trace on exam string; verify empty \(\delta(q,\varepsilon,X)\) vs \(\delta(q,a,X)\)</td></tr>
+<tr><td>Feb 2024 Q8c; 2025 Q8c; Jan 2026 Q8c</td><td>CFG to Empty-Stack PDA Conversion</td><td>Include BOTH \(\varepsilon\)-expansion rules AND terminal pop rules \(\delta(q,t,t)=(q,\varepsilon)\)</td></tr>
+</table></div>
+<h3 class="subsection-title">Final self-check</h3>
 <ol>
-<li><strong>For aⁿbⁿ, n≥1, is aab accepted?</strong> No. Two A markers are pushed, but only one is popped; one marker remains.</li>
-<li><strong>Is abab accepted by the aⁿbⁿ PDA?</strong> No. After the first b, the machine enters the b-phase. The next a has no transition.</li>
-<li><strong>For aⁿb³ⁿ, does abbb pass?</strong> Yes: one a creates three markers; three b's pop them.</li>
-<li><strong>For wCwᴿ, does abCba pass?</strong> Yes; the second half is the reverse of ab.</li>
-<li><strong>For balanced brackets, does ([ ]) pass?</strong> Yes if the matching order is correctly nested; `([)]` is rejected.</li>
+<li>Trace <code>abCba</code> on the \(wCw^R\) DPDA and <code>abbaba</code> on the equal-\(a/b\) PDA.</li>
+<li>Explain why NPDA recognizes \(ww^R\) while DPDA cannot.</li>
+<li>Convert any CFG into a single-state empty-stack PDA and trace a valid word to \((q,\varepsilon,\varepsilon)\).</li>
 </ol>
-<h3 class="subsection-title">PYQ map</h3>
-<table><tr><th>Paper</th><th>Question</th><th>Topic</th><th>Marks</th></tr>
-<tr><td>2024</td><td>7(a)</td><td>Equal a/b count; trace abbaba</td><td>10</td></tr>
-<tr><td>2024</td><td>7(b,c)</td><td>Working model; ID</td><td>6 + 4</td></tr>
-<tr><td>2024</td><td>8(a,b,c)</td><td>Acceptance; DPDA/NPDA; CFG→PDA</td><td>5 + 5 + 10</td></tr>
-<tr><td>2025</td><td>7(a,b,c)</td><td>Graphical notation; acceptance; wcwᴿ</td><td>4 + 6 + 10</td></tr>
-<tr><td>2025</td><td>8(a,b,c)</td><td>Working model; DPDA/NPDA; CFG→PDA</td><td>10 + 6 + 4</td></tr>
-<tr><td>Jan 2026</td><td>7(a,b,c)</td><td>aⁿb³ⁿ; ID set notation; bracket transitions</td><td>10 + 5 + 5</td></tr>
-<tr><td>Jan 2026</td><td>8(a,b,c)</td><td>Interpret PDA; equal counts; CFG→PDA</td><td>6 + 8 + 6</td></tr></table>
-<h3 class="subsection-title">How to write a 10-mark PDA construction</h3>
-<ol><li>Write the formal language.</li><li>State the purpose of each state.</li><li>Explain what is pushed, popped or matched.</li><li>Give transition function or labelled diagram.</li><li>State the acceptance method.</li><li>Trace the exact test string with IDs or a stack table.</li><li>Conclude accepted or rejected.</li></ol>
 </section>
 
-      <!-- Unit Navigation Footer -->
       <footer class="unit-nav-footer">
         <a href="../unit3/unit-3-notes.html" class="nav-arrow-btn">
           <span class="nav-arrow-sub">&larr; Previous</span>
@@ -442,14 +327,12 @@ A → 1A0 | S | ε</pre>
         </a>
       </footer>
 
-      <!-- Prescribed Syllabus Disclaimer -->
       <p class="reference-disclaimer">
-        IS54 · Theory of Computation · Unit IV · Autumn/Winter study edition · Verify conventions against the prescribed textbook (Hopcroft, Motwani &amp; Ullman) and your faculty's lecture notes before the exam.
+        24IS54 &middot; Theory of Computation &middot; Unit 4 &middot; Aligned with the official MSRIT 24IS54 syllabus, prescribed textbooks &amp; past CIE/SEE papers. Verify any faculty-specific conventions before the exam.
       </p>
     </main>
   </div>
 
-  <!-- Shared Scripts: KaTeX Auto-Render & Notes Client Engine -->
   <script src="../../../assets/katex/katex.min.js"></script>
   <script src="../../../assets/katex/contrib/auto-render.min.js"></script>
   <script src="../../../js/notes.js"></script>

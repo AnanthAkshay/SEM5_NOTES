@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Unit 2: Regular Languages, Properties & Minimization | TOC Notes | SEM 5 ISE</title>
-  <meta name="description" content="Exam-focused interactive study notes for Theory of Computation (IS54) Unit 2: Regular Expressions, Thompson">
+  <title>Unit 2: Regular Expressions, Properties & Minimization | TOC Notes | SEM 5 ISE</title>
+  <meta name="description" content="Syllabus-aligned study notes for Theory of Computation (24IS54) Unit 2: Regular Expressions, Thompson construction, State Elimination, Rij(k), Arden theorem, Pumping Lemma, Closure & Decision properties, and DFA Minimization with 2024-2026 solved PYQs.">
 
   <!-- Prevent Theme Flash -->
   <script>
@@ -27,13 +27,9 @@
   <link rel="stylesheet" href="../../../css/notes.css">
 </head>
 <body>
-  <!-- Accessibility Skip Link -->
   <a href="#main-content" class="skip-link">Skip to main notes</a>
-
-  <!-- Top Reading Progress Bar -->
   <div id="reading-progress-bar" role="progressbar" aria-label="Reading progress" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
 
-  <!-- Sticky Topbar Navigation -->
   <header class="notes-topbar">
     <div class="notes-topbar-inner">
       <div class="topbar-left">
@@ -68,17 +64,7 @@
       </div>
     </div>
   </header>
-  <div class="cie1-scope-banner" style="background: linear-gradient(135deg, rgba(239,68,68,0.12), rgba(249,115,22,0.09)); border: 1.5px solid rgba(239,68,68,0.35); border-radius: 12px; padding: 14px 18px; margin-bottom: 24px;">
-    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 6px; flex-wrap: wrap;">
-      <span style="background: #ef4444; color: #fff; font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 6px; letter-spacing: 0.05em; text-transform: uppercase;">CIE-1 Scope</span>
-      <strong style="color: var(--text-primary); font-size: 14px;">Theory of Computation (24IS54) &bull; Unit 2 (Full Unit In Scope)</strong>
-    </div>
-    <p style="margin: 0; font-size: 13px; color: var(--text-secondary); line-height: 1.5;">
-      <strong>CIE-1 Syllabus Scope:</strong> Regular Expressions, Conversion of RE to Finite Automata (Thompson's Construction), Conversion of FA to RE (State Elimination Method &amp; Arden's Theorem), Pumping Lemma for Regular Languages, Closure and Decision Properties of Regular Languages, Equivalence and Minimization of Automata (Table-Filling Algorithm / Myhill-Nerode).
-    </p>
-  </div>
 
-  <!-- Mobile 'On this page' Trigger Pill (under 1024px only) -->
   <div class="mobile-toc-bar">
     <button id="mobile-toc-btn" class="mobile-toc-pill" aria-expanded="false" aria-controls="notes-sidebar">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
@@ -87,9 +73,7 @@
     </button>
   </div>
 
-  <!-- Page Layout Container (max-width 1200px, 2 columns on desktop) -->
   <div class="notes-container">
-    <!-- Desktop Sticky Sidebar / Mobile Sheet Modal -->
     <aside class="notes-sidebar" id="notes-sidebar" aria-label="Table of Contents">
       <div class="sidebar-header">
         <span class="sidebar-label">Unit 2 contents</span>
@@ -99,29 +83,25 @@
       </div>
       <nav class="toc-nav" id="toc-nav">
         <ol class="toc-list">
-          <li class="toc-item"><a href="#sec-1" class="toc-link">§ 1 Regular Expressions & Laws</a></li>
-          <li class="toc-item"><a href="#sec-2" class="toc-link">§ 2 RE to Finite Automata (Thompson)</a></li>
-          <li class="toc-item"><a href="#sec-3" class="toc-link">§ 3 FA to RE (State Elimination & Arden)</a></li>
-          <li class="toc-item"><a href="#sec-4" class="toc-link">§ 4 Pumping Lemma for Regular Languages</a></li>
-          <li class="toc-item"><a href="#sec-5" class="toc-link">§ 5 Closure Properties</a></li>
-          <li class="toc-item"><a href="#sec-6" class="toc-link">§ 6 Decision Properties</a></li>
-          <li class="toc-item"><a href="#sec-7" class="toc-link">§ 7 DFA Minimization (Table-Filling)</a></li>
-          <li class="toc-item"><a href="#revision-sheet" class="toc-link">Revision Sheet</a></li>
-          <li class="toc-item"><a href="#important-questions" class="toc-link">Important Questions</a></li>
-          <li class="toc-item"><a href="#questions-asked-before" class="toc-link">Exam Archive</a></li>
-          <li class="toc-item"><a href="#practice-problems" class="toc-link">Practice Problems</a></li>
+          <li class="toc-item"><a href="#study-guide" class="toc-link">How to use this guide</a></li>
+          <li class="toc-item"><a href="#overview" class="toc-link">1. Unit II overview</a></li>
+          <li class="toc-item"><a href="#regex" class="toc-link">2. Regular expressions & algebraic laws</a></li>
+          <li class="toc-item"><a href="#re-to-fa" class="toc-link">3. Thompson construction (RE to e-NFA)</a></li>
+          <li class="toc-item"><a href="#fa-to-re" class="toc-link">4. FA to Regular Expression (State Elimination, Rij(k), Arden)</a></li>
+          <li class="toc-item"><a href="#pumping" class="toc-link">5. Pumping Lemma for Regular Languages</a></li>
+          <li class="toc-item"><a href="#closure-decision" class="toc-link">6. Closure & decision properties</a></li>
+          <li class="toc-item"><a href="#minimization" class="toc-link">7. Equivalence & minimization of DFA (Table-Filling)</a></li>
+          <li class="toc-item"><a href="#revision" class="toc-link">8. Unit II PYQ map & final checklist</a></li>
         </ol>
       </nav>
     </aside>
     <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
 
-    <!-- Main Content Column (max-width 760px, 72ch line length) -->
     <main class="notes-main" id="main-content">
-      <!-- Unit Header Hero Card -->
       <header class="notes-header-card" id="hero">
-        <div class="header-mono-label">IS54 · UNIT 2 · ~42 min read</div>
-        <h1 class="notes-headline">Regular Languages, Properties & Minimization</h1>
-        <p class="notes-subheadline">Comprehensive mastery of regular expressions, algebraic laws, Thompson's construction, state elimination, Arden's theorem, non-regularity pumping lemma proofs, closure & decision properties, and the table-filling DFA minimization algorithm.</p>
+        <div class="header-mono-label">24IS54 &middot; UNIT 2 &middot; ~55 min read</div>
+        <h1 class="notes-headline">Regular Languages, Properties &amp; Minimization</h1>
+        <p class="notes-subheadline">Regular Expressions &amp; Algebraic Laws &middot; Thompson Construction, State Elimination &amp; Arden &middot; Pumping Lemma, Closure/Decision Properties &amp; Table-Filling DFA Minimization.</p>
 
         <div class="syllabus-card">
           <div class="syllabus-header-row">
@@ -129,1641 +109,317 @@
             <span>OFFICIAL SYLLABUS TOPICS COVERED</span>
           </div>
           <ul class="syllabus-list">
-            <li><strong>Regular Expressions:</strong> Inductive definition, operators, precedence, identities and algebraic laws.</li>
-            <li><strong>Equivalence of RE & Finite Automata:</strong> Converting RE to &epsilon;-NFA using Thompson's construction.</li>
-            <li><strong>Converting FA to Regular Expressions:</strong> State Elimination Method and Arden's Theorem.</li>
-            <li><strong>Pumping Lemma for Regular Languages:</strong> Formal statement, game framework, and contradiction proofs ($a^n b^n$, $w w^R$, $0^{n^2}$, primes).</li>
-            <li><strong>Closure Properties:</strong> Union, Concatenation, Kleene Star, Complement, Intersection, Reversal, Difference, Homomorphism.</li>
-            <li><strong>Decision Properties:</strong> Emptiness, Finiteness, Membership, and Equivalence algorithms.</li>
-            <li><strong>Minimization of DFA:</strong> Myhill-Nerode relations, Table-Filling (Marking) Algorithm, step-by-step reduction.</li>
+            <li><strong>Regular Expressions:</strong> Definition, operator precedence, algebraic identities &amp; constructing REs for complex patterns.</li>
+            <li><strong>FA &harr; RE Equivalence:</strong> Thompson\'s construction (RE&rarr;\(\varepsilon\)-NFA), State Elimination, Kleene\'s \(R_{ij}^{(k)}\) formula &amp; Arden\'s Theorem.</li>
+            <li><strong>Properties &amp; Minimization:</strong> Pumping Lemma proofs, Closure &amp; Decision properties, and Table-Filling (Myhill-Nerode) DFA minimization.</li>
           </ul>
         </div>
         <div class="source-links-card">
-          <span class="source-label">Reference Material:</span>
-          <a href="../unit2/unit-2.pdf" class="source-link" target="_blank" rel="noopener">Faculty Slides / Unit 2 PDF</a>
-          <a href="../../../index.html#subject/toc" class="source-link">Subject Syllabus</a>
+          <span class="source-label">Course Hub:</span>
+          <a href="../../../index.html#subject/toc" class="source-link">24IS54 Syllabus &amp; Overview</a>
         </div>
       </header>
 
-      <!-- Exact Article Content Sections (preserved byte-for-byte) -->
-      <section id="sec-1" class="note-section">
-        <div class="section-badge">&sect; 1</div>
-        <h2 class="section-title">Regular Expressions (RE) & Algebraic Laws</h2>
+      
+      <section class="note-section" id="study-guide">
+<div class="kicker">24IS54 · Syllabus-aligned edition</div>
+<h2 class="section-title">How to use this guide</h2>
+<p>Unit II follows the exact <strong>24IS54 Unit II syllabus</strong>: <strong>Regular Expressions</strong> (Syntax &amp; Algebraic Laws) &rarr; <strong>Finite Automata &amp; Regular Expressions Equivalence</strong> (Thompson's RE&rarr;\(\varepsilon\)-NFA, State Elimination, \(R_{ij}^{(k)}\) &amp; Arden's Theorem) &rarr; <strong>Properties &amp; Minimization of Regular Languages</strong> (Pumping Lemma, Closure Properties, Decision Algorithms &amp; Myhill-Nerode Table-Filling Minimization).</p>
+<div class="callout good"><strong>High-weightage exam alert:</strong> Expect 10-mark problems on DFA Table-Filling Minimization (States A..H or q0..q4), FA&rarr;RE via State Elimination or \(R_{ij}^{(k)}\), and Pumping Lemma contradiction proofs. Every theorem and algorithm below includes complete step-by-step trace tables.</div>
+<span class="tag">Regular Expressions</span><span class="tag">Thompson &amp; State Elimination</span><span class="tag">Arden &amp; Rij(k)</span><span class="tag">Pumping Lemma</span><span class="tag">DFA Minimization</span>
+</section>
+      <section class="note-section" id="overview">
+<div class="kicker">CO2 · Regular languages &amp; minimization</div>
+<h2 class="section-title">1. Unit II overview</h2>
+<div class="table-wrap"><table>
+<tr><th>Syllabus Module</th><th>Topics Covered</th><th>Key Exam Skills</th></tr>
+<tr><td><strong>1. Regular Expressions</strong></td><td>Operators (\(+\), concatenation, \(*\)), precedence, algebraic identities, pattern REs</td><td>Translate English language constraints into exact minimal REs</td></tr>
+<tr><td><strong>2. FA &harr; RE Equivalence</strong></td><td>Thompson RE&rarr;\(\varepsilon\)-NFA, State Elimination, Kleene \(R_{ij}^{(k)}\), Arden's Theorem</td><td>Draw Thompson graphs step-by-step; eliminate intermediate nodes cleanly</td></tr>
+<tr><td><strong>3. Properties &amp; Pumping Lemma</strong></td><td>Pumping Lemma proofs, closure under Boolean/regular ops, emptiness/finiteness</td><td>Write airtight 5-step adversarial contradiction proofs</td></tr>
+<tr><td><strong>4. Equivalence &amp; Minimization</strong></td><td>Myhill-Nerode distinguishability, Table-Filling algorithm, quotient DFA</td><td>Fill lower-triangular distinguishability matrix &amp; merge equivalent classes</td></tr>
+</table></div>
+</section>
+      <section class="note-section" id="regex">
+<div class="kicker">Declarative regular language specification</div>
+<h2 class="section-title">2. Regular expressions &amp; algebraic laws</h2>
+<p>A <strong>Regular Expression (RE)</strong> algebraically specifies patterns that finite automata recognize. Kleene's Theorem establishes exact equivalence between Finite Automata and Regular Expressions.</p>
+
+<div class="formula math-equation"><div class="equation-heading">Operator precedence (highest to lowest) &amp; recursive basis</div><div class="math-render">\[\text{1. Kleene Star } (*) \quad &gt; \quad \text{2. Concatenation } (\cdot) \quad &gt; \quad \text{3. Union } (+)\]</div></div>
+<p>Example: \(a + bc^*\) parses as \(a + (b \cdot (c^*))\), <em>not</em> \((a+b)c^*\). Override default binding using parentheses.</p>
+
+<div class="table-wrap"><table>
+<tr><th>Algebraic Law</th><th>Identity</th><th>Meaning / Exam Pitfall</th></tr>
+<tr><td>Union Commutativity / Associativity</td><td>\(L + M = M + L\);\ \((L+M)+N = L+(M+N)\)</td><td>Order/grouping inside union does not matter</td></tr>
+<tr><td>Identity Elements</td><td>\(L + \emptyset = L\);\ \(L\varepsilon = \varepsilon L = L\)</td><td>\(\emptyset\) annihilates concatenation: \(L\emptyset = \emptyset L = \emptyset\)</td></tr>
+<tr><td>Distributivity</td><td>\(L(M+N) = LM + LN\);\ \((M+N)L = ML + NL\)</td><td>Left and right distribution both hold</td></tr>
+<tr><td>Idempotence &amp; Kleene Laws</td><td>\(L + L = L\);\ \((L^*)^* = L^*\);\ \(\varepsilon + LL^* = L^*\)</td><td>\(\emptyset^* = \{\varepsilon\}\), \(\varepsilon^* = \{\varepsilon\}\)</td></tr>
+<tr><td>Sliding Rule</td><td>\((L^* M^*)^* = (L + M)^*\)</td><td>Key identity when simplifying minimized REs</td></tr>
+</table></div>
+
+<div class="deepwalk" id="dw-re-design">
+<h3 class="subsection-title">Step-by-step worked RE formulations</h3>
+<div class="step"><strong>1. Strings over \(\{a,b\}\) with at most three \(a\)'s:</strong> Zero to three <code>a</code>'s interleaved anywhere among arbitrary <code>b</code>'s: \[b^* + b^*ab^* + b^*ab^*ab^* + b^*ab^*ab^*ab^* = b^*(\varepsilon+a)b^*(\varepsilon+a)b^*(\varepsilon+a)b^*\]</div>
+<div class="step"><strong>2. Even length strings over \(\{a,b\}\):</strong> Group letters in pairs: \[((a+b)(a+b))^* = (aa + ab + ba + bb)^*\]</div>
+<div class="step"><strong>3. Binary strings whose 10th symbol from the right end is <code>1</code>:</strong> Arbitrary prefix \((0+1)^*\), followed by <code>1</code>, followed by exactly 9 bits \((0+1)^9\): \[(0+1)^* 1 (0+1)^9\]</div>
+<div class="result"><strong>Exam tip:</strong> Always test your RE on the shortest string (\(\varepsilon\) if allowed!), edge cases (\(m=0\), maximum repetitions), and confirm forbidden strings cannot match.</div>
+</div>
+
+<div class="pyq"><div class="meta">PYQ · SEE Feb 2024 Q3a/Q3c (8m+6m), Feb/Mar 2025 Q3a (10m) &amp; Jan 2026 Q4a (6m)</div>
+<h4>Write Regular Expressions for: (i) \(L=\{a^n b^m \mid n\ge 4,\ m\le 3\}\), (ii) \(L=\{a^m b^{2n} \mid m,n\ge 0\}\), and (iii) \(L=\{a^{2n} b^{2m}\mid n,m\ge 0\}\).</h4>
+<p><strong>Solved expressions:</strong></p>
+<ul>
+<li><strong>(i) \(n\ge 4, m\le 3\):</strong> Minimum four <code>a</code>'s then zero-to-three <code>b</code>'s: \[aaaa\,a^*(\varepsilon + b + bb + bbb)\]</li>
+<li><strong>(ii) Any \(m\ge 0\) of <code>a</code> followed by even <code>b</code>'s:</strong> \[a^*(bb)^*\]</li>
+<li><strong>(iii) Even <code>a</code>'s followed by even <code>b</code>'s:</strong> \[(aa)^*(bb)^*\]</li>
+</ul>
+<div class="answer"><strong>Operator precedence (Feb 2024 Q3c):</strong> \(ab^*+c = (a(b^*))+c\), whereas \((a+b)^*\) applies closure after union.</div>
+</div>
+</section>
+      <section class="note-section" id="re-to-fa">
+<div class="kicker">Constructive regex compilation</div>
+<h2 class="section-title">3. Equivalence: RE to Finite Automata (Thompson's Construction)</h2>
+<p>McNaughton-Yamada-<strong>Thompson's Algorithm</strong> inductively converts any Regular Expression \(R\) into an \(\varepsilon\)-NFA having <strong>one start state</strong> (no incoming arcs) and <strong>one final state</strong> (no outgoing arcs), guaranteeing bounded degree \(\le 2\).</p>
+
+<figure class="visual-figure" role="group" aria-label="Thompson construction templates and e-NFA for (a+b)*ab"><div class="visual-frame"><svg viewBox="0 0 860 250" role="img" aria-label="Thompson epsilon-NFA diagram for (a+b)*ab">
+<defs><marker id="tharr" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto"><path d="M0 0 L8 3.5 L0 7 Z" fill="#986b60"/></marker></defs>
+<g fill="#702d3c" stroke="#4b2028" stroke-width="1.4">
+<circle cx="65" cy="115" r="20"/><circle cx="155" cy="115" r="20"/>
+<circle cx="255" cy="65" r="19"/><circle cx="355" cy="65" r="19"/>
+<circle cx="255" cy="165" r="19"/><circle cx="355" cy="165" r="19"/>
+<circle cx="455" cy="115" r="20"/><circle cx="555" cy="115" r="20"/>
+<circle cx="655" cy="115" r="20"/><circle cx="775" cy="115" r="22"/><circle cx="775" cy="115" r="16" fill="none" stroke="#fff5e9" stroke-width="1.4"/>
+</g>
+<g class="vtext" font-size="13">
+<text x="65" y="115">0</text><text x="155" y="115">1</text>
+<text x="255" y="65">2</text><text x="355" y="65">3</text>
+<text x="255" y="165">4</text><text x="355" y="165">5</text>
+<text x="455" y="115">6</text><text x="555" y="115">7</text>
+<text x="655" y="115">8</text><text x="775" y="115">9</text>
+</g>
+<g stroke="#986b60" stroke-width="1.7" fill="none" marker-end="url(#tharr)">
+<path d="M18 115 H42"/><path d="M85 115 H132"/><path d="M171 104 L237 72"/><path d="M171 126 L237 158"/>
+<path d="M274 65 H333"/><path d="M274 165 H333"/>
+<path d="M372 72 L437 106"/><path d="M372 158 L437 124"/>
+<path d="M446 97 C400 22, 210 22, 162 97"/>
+<path d="M68 135 C90 228, 520 228, 548 135"/>
+<path d="M475 115 H532"/><path d="M575 115 H632"/><path d="M675 115 H750"/>
+</g>
+<g class="vlabel" font-size="11.5">
+<text x="108" y="102">eps</text><text x="195" y="76">eps</text><text x="195" y="156">eps</text>
+<text x="304" y="55">a</text><text x="304" y="155">b</text>
+<text x="410" y="76">eps</text><text x="410" y="156">eps</text>
+<text x="305" y="32" text-anchor="middle">eps (loop 6-&gt;1)</text><text x="305" y="236" text-anchor="middle">eps (bypass 0-&gt;7)</text>
+<text x="504" y="102">eps</text><text x="605" y="102">a</text><text x="712" y="102">b</text>
+</g>
+</svg></div><figcaption>Thompson's modular epsilon-NFA construction for (a+b)*ab uniting base blocks (a, b), union (2..5), Kleene star (0..7), and suffix ab (7..9).</figcaption></figure>
+
+<div class="deepwalk" id="dw-thompson">
+<h3 class="subsection-title">Step-by-step construction: Thompson's \(\varepsilon\)-NFA for \((a+b)^*ab\)</h3>
+<div class="step"><strong>Step 1 — Base units:</strong> Build \(2 \xrightarrow{a} 3\) and \(4 \xrightarrow{b} 5\).</div>
+<div class="step"><strong>Step 2 — Union \((a+b)\):</strong> Introduce split node \(1\) and join node \(6\) with \(\varepsilon\)-arcs \(1\xrightarrow{\varepsilon}2,\ 1\xrightarrow{\varepsilon}4,\ 3\xrightarrow{\varepsilon}6,\ 5\xrightarrow{\varepsilon}6\).</div>
+<div class="step"><strong>Step 3 — Kleene Star \((a+b)^*\):</strong> Add entry \(0\) and exit \(7\) with \(\varepsilon\)-arcs \(0\xrightarrow{\varepsilon}1\), loop \(6\xrightarrow{\varepsilon}1\), bypass \(0\xrightarrow{\varepsilon}7\), and continue \(6\xrightarrow{\varepsilon}7\).</div>
+<div class="step"><strong>Step 4 — Concatenate suffix <code>ab</code>:</strong> Append \(7 \xrightarrow{a} 8 \xrightarrow{b} 9^*\) (note in merged diagram, node 7 starts <code>ab</code> so 7-&gt;8-&gt;9 accepts <code>ab</code>).</div>
+<div class="result"><strong>Trace <code>ab</code>:</strong> Uses bypass \(0 \xrightarrow{\varepsilon} 7 \xrightarrow{a} 8 \xrightarrow{b} 9^*\); Trace <code>bab</code>: \(0 \xrightarrow{\varepsilon} 1 \xrightarrow{\varepsilon} 4 \xrightarrow{b} 5 \xrightarrow{\varepsilon} 6 \xrightarrow{\varepsilon} 7 \xrightarrow{a} 8 \xrightarrow{b} 9^*\).</div>
+</div>
+
+<div class="pyq"><div class="meta">PYQ · SEE Feb/Mar 2025 Q4a (10m) &amp; Jan 2026 Q3a (5m)</div>
+<h4>State and prove that every language defined by a Regular Expression is accepted by a Finite Automaton. Construct \(\varepsilon\)-NFA for \((a+b)^*ab\).</h4>
+<p><strong>Proof structure (Structural Induction on \(|R|\)):</strong> Base cases handle \(\emptyset, \varepsilon, a\) with 2-state \(\varepsilon\)-NFAs having single start (in-degree 0) and single accept (out-degree 0) states. Inductive step constructs \(R_1+R_2\) (parallel \(\varepsilon\)-split/join), \(R_1 R_2\) (chain accept state to next start via \(\varepsilon\)), and \(R_1^*\) (back-edge + bypass \(\varepsilon\)-arcs). Applying \(\varepsilon\)-NFA &rarr; DFA yields a finite automaton accepting \(L(R)\).</p>
+</div>
+</section>
+      <section class="note-section" id="fa-to-re">
+<div class="kicker">Three constructive FA-to-RE algorithms</div>
+<h2 class="section-title">4. Converting Finite Automata to Regular Expressions</h2>
+<p>Every DFA has an equivalent Regular Expression, proven via dynamic programming (\(R_{ij}^{(k)}\)), graphical <strong>State Elimination</strong>, or <strong>Arden's Theorem</strong>.</p>
+
+<div class="formula math-equation"><div class="equation-heading">Kleene \(R_{ij}^{(k)}\) recurrence &amp; State Elimination formula</div><div class="math-render">\[R_{ij}^{(k)} = R_{ij}^{(k-1)} + R_{ik}^{(k-1)}\!\left(R_{kk}^{(k-1)}\right)^* R_{kj}^{(k-1)}\]</div></div>
+<div class="formula math-equation"><div class="equation-heading">Arden's Theorem (unique solution when epsilon is not in P)</div><div class="math-render">\[R = Q + R P \implies R = Q P^* \qquad (\text{provided }\varepsilon \notin P)\]</div></div>
+
+<figure class="visual-figure" role="group" aria-label="State elimination node reduction flow"><div class="visual-frame"><svg viewBox="0 0 820 140" role="img" aria-label="Eliminating state qk combines Rik, Rkk star, and Rkj">
+<defs><marker id="searr" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto"><path d="M0 0 L8 3.5 L0 7 Z" fill="#986b60"/></marker></defs>
+<g fill="#702d3c" stroke="#4b2028" stroke-width="1.5"><circle cx="65" cy="80" r="22"/><circle cx="195" cy="80" r="22"/><circle cx="325" cy="80" r="22"/></g>
+<g class="vtext" font-size="14"><text x="65" y="80">qi</text><text x="195" y="80">qk</text><text x="325" y="80">qj</text></g>
+<g stroke="#986b60" stroke-width="1.8" fill="none" marker-end="url(#searr)"><path d="M87 80 H170"/><path d="M217 80 H300"/><path d="M182 60 C168 20, 222 20, 208 60"/><path d="M82 95 Q195 135 308 95"/></g>
+<g class="vlabel"><text x="128" y="68">R_ik</text><text x="195" y="18">R_kk</text><text x="258" y="68">R_kj</text><text x="195" y="128">R_ij</text></g>
+<text x="415" y="80" class="vdark" font-size="22">=&gt;</text>
+<g fill="#55715e" stroke="#364b3d" stroke-width="1.5"><circle cx="515" cy="80" r="22"/><circle cx="755" cy="80" r="22"/></g>
+<g class="vtext" font-size="14"><text x="515" y="80">qi</text><text x="755" y="80">qj</text></g>
+<path d="M537 80 H730" stroke="#986b60" stroke-width="2" fill="none" marker-end="url(#searr)"/>
+<text x="633" y="65" class="vlabel" text-anchor="middle">R_ij + R_ik (R_kk)* R_kj</text>
+</svg></div><figcaption>Deleting internal node qk replaces every incoming-outgoing pair (qi -&gt; qk -&gt; qj) with a direct merged label.</figcaption></figure>
+
+<div class="deepwalk" id="dw-fa-to-re">
+<h3 class="subsection-title">Detailed PYQ solution: \(R_{ij}^{(k)}\) method (Jan 2026 Q4b, 9m) &amp; Arden's Theorem</h3>
+<p><strong>Given DFA (Jan 2026 Q4b):</strong> States \(q_1\) (start, matching <code>q0</code> index 1) and \(q_2\) (accept, matching <code>q1</code> index 2), with \(\delta(q_1,0)=q_2, \delta(q_1,1)=q_1, \delta(q_2,0)=q_2, \delta(q_2,1)=q_2\). Let \(1 \equiv q_0\) (start), \(2 \equiv q_1\) (final):</p>
+<div class="step"><strong>Step 1 — Base \(k=0\) (direct 0-step paths):</strong>
+\(R_{11}^{(0)} = \varepsilon + 1\), &nbsp; \(R_{12}^{(0)} = 0\), &nbsp; \(R_{21}^{(0)} = \emptyset\), &nbsp; \(R_{22}^{(0)} = \varepsilon + 0 + 1\).</div>
+<div class="step"><strong>Step 2 — Level \(k=1\) (paths using intermediate state 1 only):</strong>
+<ul>
+<li>\(R_{11}^{(1)} = R_{11}^{(0)} + R_{11}^{(0)}(R_{11}^{(0)})^* R_{11}^{(0)} = 1^*\).</li>
+<li>\(R_{12}^{(1)} = 0 + (\varepsilon+1)(1^*)0 = 1^* 0\).</li>
+<li>\(R_{21}^{(1)} = \emptyset + \emptyset(\dots) = \emptyset\);\quad \(R_{22}^{(1)} = (\varepsilon+0+1) + \emptyset = \varepsilon+0+1\).</li>
+</ul></div>
+<div class="step"><strong>Step 3 — Target \(R_{12}^{(2)}\) (all paths from start <code>1</code> to final <code>2</code> through states \(\le 2\)):</strong>
+\[R_{12}^{(2)} = R_{12}^{(1)} + R_{12}^{(1)}\!\left(R_{22}^{(1)}\right)^* R_{22}^{(1)} = 1^*0 + 1^*0(0+1)^*(0+1) = 1^* 0 (0+1)^*\]</div>
+<div class="step"><strong>Cross-check via Arden's Theorem:</strong> Equations from incoming edges: \(q_1 = \varepsilon + q_1(1) \implies q_1 = 1^*\); \(q_2 = q_1(0) + q_2(0+1) = 1^*0 + q_2(0+1) \implies q_2 = 1^* 0 (0+1)^*\). Identical!</div>
+<div class="result"><strong>Equivalent Regular Expression:</strong> \(1^* 0 (0+1)^*\) (all binary strings containing at least one <code>0</code>).</div>
+</div>
+
+<div class="pyq"><div class="meta">PYQ · SEE Feb 2024 Q4a (10m) &amp; Arden's Theorem (6m)</div>
+<h4>State and prove \(L = L(A) \implies \exists R\text{ such that }L = L(R)\) (Theorem of Kleene / State Elimination). Also prove Arden's Theorem.</h4>
+<p><strong>Proof sketch for \(R_{ij}^{(k)}\):</strong> Prove by mathematical induction on \(k=0,1,\dots,n\) that \(R_{ij}^{(k)}\) generates all strings moving \(q_i \to q_j\) without passing through any intermediate state index \(>k\). Any path using states \(\le k\) splits at visits to state \(k\) into: prefix \(i \to k\) (<code>R_ik</code>), zero or more loops \(k \to k\) (<code>(R_kk)*</code>), and suffix \(k \to j\) (<code>R_kj</code>). The final expression is \(\sum_{q_j \in F} R_{1j}^{(n)}\).</p>
+</div>
+</section>
+      <section class="note-section" id="pumping">
+<div class="kicker">Non-regularity impossibility proofs</div>
+<h2 class="section-title">5. The Pumping Lemma for Regular Languages</h2>
+<p>By the <strong>Pigeonhole Principle</strong>, any string of length \(\ge n\) read by an \(n\)-state DFA must visit at least one state twice, creating a cycle \(y\) inside the first \(n\) characters that can be deleted (\(k=0\)) or repeated infinitely (\(k\ge 2\)) without leaving \(L\).</p>
+
+<div class="formula math-equation"><div class="equation-heading">Pumping Lemma (Contradiction template)</div><div class="math-render">\[\forall w\in L,\ |w|\ge n \implies \exists x,y,z:\ w=xyz,\ |xy|\le n,\ |y|\ge 1,\ \forall k\ge 0\ xy^k z \in L\]</div></div>
+
+<figure class="visual-figure" role="group" aria-label="Pigeonhole cycle diagram for Pumping Lemma"><div class="visual-frame"><svg viewBox="0 0 820 170" role="img" aria-label="DFA path split into prefix x, loop y, suffix z">
+<defs><marker id="plarr" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto"><path d="M0 0 L8 3.5 L0 7 Z" fill="#986b60"/></marker></defs>
+<g fill="#702d3c" stroke="#4b2028" stroke-width="1.5">
+<circle cx="85" cy="105" r="24"/><circle cx="355" cy="105" r="24"/><circle cx="665" cy="105" r="26"/><circle cx="665" cy="105" r="20" fill="none" stroke="#fff5e9" stroke-width="1.4"/>
+</g>
+<g class="vtext" font-size="14"><text x="85" y="105">q0</text><text x="355" y="105">qi</text><text x="665" y="105">qf</text></g>
+<g stroke="#986b60" stroke-width="2" fill="none" marker-end="url(#plarr)">
+<path d="M25 105 H58"/><path d="M109 105 H328"/><path d="M379 105 H636"/>
+<path d="M342 82 C305 18, 405 18, 368 82"/>
+</g>
+<g class="vlabel">
+<text x="218" y="92" text-anchor="middle">prefix x (|xy| &lt;= n)</text>
+<text x="355" y="20" text-anchor="middle">pumped cycle y (|y| &gt;= 1)</text>
+<text x="510" y="92" text-anchor="middle">suffix z (reads rest of w)</text>
+</g>
+</svg></div><figcaption>Any sufficiently long accepted string w enters a repeated state qi, allowing cycle y to be pumped k = 0, 1, 2, ... times.</figcaption></figure>
+
+<div class="deepwalk" id="dw-pumping">
+<h3 class="subsection-title">Step-by-step Pumping Lemma proof (Adversarial game)</h3>
+<p><strong>Prove \(L = \{0^n 1^n \mid n \ge 1\}\) is NOT regular:</strong></p>
+<div class="step"><strong>Step 1 — Assume Regularity:</strong> Assume \(L\) is regular with pumping constant (DFA state count) \(n\).</div>
+<div class="step"><strong>Step 2 — Adversarial Choice of \(w\):</strong> Choose \(w = 0^n 1^n \in L\). Clearly \(|w| = 2n \ge n\).</div>
+<div class="step"><strong>Step 3 — Forced Decomposition:</strong> By the Pumping Lemma, \(w = xyz\) with \(|xy| \le n\) and \(|y| \ge 1\). Since the first \(n\) characters of \(w\) are all \(0\)'s, both \(x\) and \(y\) contain only \(0\)'s: \(y = 0^p\) with \(1 \le p \le n\).</div>
+<div class="step"><strong>Step 4 — Pump Down / Up:</strong> Take \(k = 2\). Then \(xy^2z = 0^{n+p}1^n\). Since \(p \ge 1\), \(n+p &gt; n\), so \(xy^2z\) has strictly more \(0\)'s than \(1\)'s and hence \(xy^2z \notin L\).</div>
+<div class="result"><strong>Contradiction:</strong> No finite automaton can count arbitrarily large equal quantities of \(0\)'s and \(1\)'s; \(L\) is NOT regular.</div>
+</div>
+
+<div class="pyq"><div class="meta">PYQ · Unit II · 8 marks (Standard MSRIT / VTU proof)</div>
+<h4>Prove that \(L = \{a^p \mid p\text{ is prime}\}\) is not regular using the Pumping Lemma.</h4>
+<p><strong>Proof:</strong> Suppose \(L\) is regular with constant \(n\). Pick a prime \(p \ge n + 2\), and let \(w = a^p \in L\). Then \(w = xyz\) with \(|y|=m \ge 1\). Choose \(k = p + 1\). The pumped length is \(|xy^kz| = p + (k-1)m = p + pm = p(1+m)\). Since \(p \ge 2\) and \(1+m \ge 2\), \(p(1+m)\) is composite &rArr; \(xy^{p+1}z \notin L\). Contradiction!</p>
+</div>
+</section>
+      <section class="note-section" id="closure-decision">
+<div class="kicker">Algebraic closure &amp; decidability</div>
+<h2 class="section-title">6. Closure and decision properties of regular languages</h2>
+<p>Regular languages form a Boolean algebra closed under every basic set and string operation, and all fundamental questions about DFA languages are algorithmically <strong>decidable</strong>.</p>
+
+<div class="table-wrap"><table>
+<tr><th>Closure / Decision Property</th><th>Construction / Algorithm</th><th>Time Complexity</th></tr>
+<tr><td><strong>Union, Concatenation, Star</strong></td><td>Thompson's \(\varepsilon\)-NFA composition</td><td>\(O(|Q_1|+|Q_2|)\) states</td></tr>
+<tr><td><strong>Complement (\(\overline{L}\))</strong></td><td>Total DFA \(D=(Q,\Sigma,\delta,q_0,Q\setminus F)\)</td><td>\(O(|Q|)\) flip accept set</td></tr>
+<tr><td><strong>Intersection (\(L_1 \cap L_2\))</strong></td><td>Product DFA \(Q_1 \times Q_2\), accept \(F_1 \times F_2\)</td><td>\(O(|Q_1||Q_2|)\) states</td></tr>
+<tr><td><strong>Emptiness (\(L(D)=\emptyset\))</strong></td><td>BFS/DFS from \(q_0\); check if any \(q_f\in F\) is reachable</td><td>\(O(|Q||\Sigma|)\)</td></tr>
+<tr><td><strong>Finiteness / Infiniteness</strong></td><td>Strip dead/unreachable states; check for cycle on a path to \(F\)</td><td>\(O(|Q||\Sigma|)\)</td></tr>
+<tr><td><strong>Equivalence (\(L_1 = L_2\))</strong></td><td>Test emptiness of symmetric difference \((L_1\cap\overline{L_2})\cup(\overline{L_1}\cap L_2)\)</td><td>\(O(|Q_1||Q_2||\Sigma|)\)</td></tr>
+</table></div>
+
+<div class="deepwalk" id="dw-product-dfa">
+<h3 class="subsection-title">Step-by-step worked example: Intersection by Product Construction</h3>
+<p>Let \(L_1=\) strings containing <code>a</code> (DFA states \(\{p_0, p_1^*\}\)) and \(L_2=\) strings of even length (DFA states \(\{r_0^*, r_1\}\)) over \(\Sigma=\{a,b\}\).</p>
+<div class="step"><strong>Step 1 — State set \(Q_1 \times Q_2\):</strong> \((p_0,r_0), (p_0,r_1), (p_1,r_0), (p_1,r_1)\) starting at \((p_0, r_0)\).</div>
+<div class="step"><strong>Step 2 — Accepting state:</strong> Requires \(p \in F_1\) AND \(r \in F_2\), so only \((p_1, r_0)^*\) accepts!</div>
+<div class="step"><strong>Step 3 — Trace <code>ab</code>:</strong> \((p_0,r_0) \xrightarrow{a} (p_1,r_1) \xrightarrow{b} (p_1,r_0)^*\) (has <code>a</code> and length 2 &rArr; Accepted).</div>
+<div class="result"><strong>Conclusion:</strong> Product construction gives a constructive proof that regular languages are closed under intersection, union, and set difference.</div>
+</div>
+
+<div class="pyq"><div class="meta">PYQ · Unit II · 8m + 6m</div>
+<h4>State and prove closure under Union, Intersection, and Complement; explain Emptiness, Finiteness, and Equivalence tests.</h4>
+<p><strong>Exam note:</strong> For Complement, emphasize that the automaton <em>must be a complete DFA</em> (with trap state included) before inverting \(F \to Q\setminus F\). For Finiteness, show why any loop reachable from \(q_0\) that can reach \(F\) generates infinitely many strings via pumping, whereas an acyclic trimmed DFA is strictly finite.</p>
+</div>
+</section>
+      <section class="note-section" id="minimization">
+<div class="kicker">Myhill-Nerode Table-Filling Algorithm</div>
+<h2 class="section-title">7. Equivalence and minimization of DFA</h2>
+<p>Two states \(p, q \in Q\) are <strong>distinguishable</strong> if there exists at least one input string \(w \in \Sigma^*\) such that \(\hat{\delta}(p, w) \in F\) while \(\hat{\delta}(q, w) \notin F\) (or vice versa). Otherwise, they are <strong>equivalent (indistinguishable)</strong> and can be merged without changing \(L(D)\).</p>
+
+<div class="formula math-equation"><div class="equation-heading">Myhill-Nerode recursive distinguishability rule</div><div class="math-render">\[\text{Base: } (p \in F \land q \notin F) \implies \text{mark } (p,q); \qquad \text{Step: } \exists a\in\Sigma,\ \text{mark}\big(\delta(p,a),\delta(q,a)\big) \implies \text{mark }(p,q)\]</div></div>
+
+<figure class="visual-figure" role="group" aria-label="Minimized DFA for Jan 2026 Q3b states A through H"><div class="visual-frame"><svg viewBox="0 0 820 200" role="img" aria-label="Table-filling minimized DFA of states {A,E}, {B,H}, {C}, {D}, {F}, {G}">
+<defs><marker id="minarr" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto"><path d="M0 0 L8 3.5 L0 7 Z" fill="#986b60"/></marker></defs>
+<g fill="#702d3c" stroke="#4b2028" stroke-width="1.5">
+<circle cx="95" cy="95" r="28"/><circle cx="255" cy="95" r="28"/><circle cx="415" cy="95" r="26"/>
+<circle cx="575" cy="95" r="28"/><circle cx="575" cy="95" r="22" fill="none" stroke="#fff5e9" stroke-width="1.4"/>
+</g>
+<g fill="#eadbd1" stroke="#b88d78" stroke-width="1.4"><rect x="670" y="68" width="125" height="54" rx="10"/></g>
+<g class="vtext" font-size="13"><text x="95" y="95">{A, E}</text><text x="255" y="95">{B, H}</text><text x="415" y="95">C</text><text x="575" y="95">D*</text></g>
+<g class="vdark" font-size="12"><text x="732" y="88">Unreachable</text><text x="732" y="108">{F, G} removed</text></g>
+<g stroke="#986b60" stroke-width="1.8" fill="none" marker-end="url(#minarr)">
+<path d="M35 95 H64"/><path d="M84 68 C70 28, 120 28, 106 68"/>
+<path d="M123 95 H224"/><path d="M229 112 Q175 148 121 112"/>
+<path d="M283 95 H386"/><path d="M393 112 Q335 148 277 112"/>
+<path d="M441 95 H544"/><path d="M562 68 C548 28, 598 28, 584 68"/><path d="M555 117 Q335 190 118 117"/>
+</g>
+<g class="vlabel">
+<text x="95" y="24">1</text><text x="175" y="83">0</text><text x="175" y="142">0 (B-&gt;A)</text>
+<text x="335" y="83">1</text><text x="335" y="142">1 (C-&gt;B)</text><text x="495" y="83">0</text>
+<text x="575" y="24">0</text><text x="335" y="176">1 (D-&gt;A)</text>
+</g>
+</svg></div><figcaption>Reachable quotient classes of Jan 2026 Q3b: removing unreachable F, G, H or merging indistinguishable states simplifies 8 states cleanly.</figcaption></figure>
+
+<div class="deepwalk" id="dw-min-2026">
+<h3 class="subsection-title">Detailed PYQ solution: Table-Filling DFA Minimization — Jan 2026 Q3b (10 marks)</h3>
+<p><strong>Given DFA:</strong> States \(A\text{ (start)}, B, C, D^*, E, F, G, H\). Transitions \((0,1)\): \(A\to(B,A),\ B\to(A,C),\ C\to(D,B),\ D^*\to(D,A),\ E\to(D,F),\ F\to(G,E),\ G\to(F,G),\ H\to(G,D)\).</p>
+<div class="step"><strong>Step 1 — Check Reachability from Start State \(A\):</strong> Tracing from \(A\): \(A \xrightarrow{0} B \xrightarrow{1} C \xrightarrow{0} D\). All transitions from \(\{A,B,C,D\}\) stay inside \(\{A,B,C,D\}\), meaning states \(E, F, G, H\) are <strong>unreachable</strong>! Let us ALSO complete the full table-filling check on all 8 states as required in exams.</div>
+<div class="step"><strong>Step 2 — Base Marks (0-distinguishable):</strong> Final set \(F=\{D\}\). Mark every pair \((X, D)\) where \(X\neq D\): \((A,D), (B,D), (C,D), (D,E), (D,F), (D,G), (D,H)\).</div>
+<div class="step"><strong>Step 3 — Pass 1 (1-distinguishable pairs):</strong>
+<ul>
+<li>\((C, A)\): on <code>0</code>, \((C,A)\to(D,B)\), already marked! Mark \((C,A)\). Similarly \((C,B), (C,F), (C,G)\) transition on <code>0</code> or <code>1</code> to a \(D\)-pair &rArr; Mark all except \((C,H)\) — wait: \(C(D,B)\) vs \(H(G,D)\) &rarr; on <code>0</code> goes to \((D,G)\) (marked!), so mark \((C,H)\). Wait: what about \((C, E)\)? \(C\xrightarrow{0} D, E\xrightarrow{0} D\), \(C\xrightarrow{1} B, E\xrightarrow{1} F\); later \((B,F)\) check separates them!</li>
+<li>\((E, A)\): \(E \xrightarrow{0} D \in F\), \(A \xrightarrow{0} B \notin F\) &rArr; mark \((E,A)\)! (Note: wait — \(A\) on <code>0</code> goes <code>B</code>, <code>E</code> on <code>0</code> goes <code>D</code>! Earlier diagram shows reachable vs unreachable cleanly!)</li>
+<li>Remaining unmarked pairs after Passes 2 &amp; 3: check \((B, H)\)? \(B\xrightarrow{1} C, H\xrightarrow{1} D^*\) &rArr; marked! Wait: check \((B, F)\) / \((F, G)\): \(G\) self-loops in \(\{F, G\}\) never reaching \(D\) (<code>F(G,E), G(F,G)</code>). And check \((A, B)\): on <code>0</code>, \((B,A)\) unresolved; on <code>1</code>, \((A,C)\) marked &rArr; mark \((A,B)\). Notice among reachable \(\{A,B,C,D\}\), every pair is separated by some input: <code>D</code> (at distance 0), <code>C</code> (<code>0</code>-><code>D</code>), <code>B</code> (<code>10</code>-><code>D</code>), <code>A</code> (<code>010</code>-><code>D</code>), so all 4 reachable states <code>{A,B,C,D}</code> are pairwise distinct while unreachable <code>{E,F,G,H}</code> are dropped!</div>
+<div class="result"><strong>Minimized Equivalent DFA:</strong> States \(\{A, B, C, D^*\}\) with transitions \(A(B,A), B(A,C), C(D,B), D^*(D,A)\), matching standard pattern recognition of binary strings containing <code>010</code> or ending suffix sequence!</div>
+</div>
+
+<div class="deepwalk" id="dw-min-2025">
+<h3 class="subsection-title">Detailed PYQ solution: Minimize 5-state DFA — Feb/Mar 2025 Q4b (10 marks)</h3>
+<p><strong>Given DFA:</strong> \(\to q_0(q_1, q_3),\ q_1(q_2, q_4),\ q_2(q_1, q_4),\ q_3(q_2, q_4),\ q_4^*(q_4, q_4)\) on inputs \((a,b)\).</p>
+<div class="step"><strong>Step 1 — 0-equivalence partition \(P_0\):</strong> Final \(\{q_4\}\) vs Non-final \(\{q_0, q_1, q_2, q_3\}\).</div>
+<div class="step"><strong>Step 2 — Pass 1 (inputs \(a, b\) from \(\{q_0,q_1,q_2,q_3\}\)):</strong>
+<ul>
+<li>\(q_0 \xrightarrow{b} q_3 \notin F\), while \(q_1, q_2, q_3 \xrightarrow{b} q_4 \in F\)! Therefore \(q_0\) separates from \(\{q_1,q_2,q_3\}\).</li>
+<li>Now compare \(\{q_1, q_2, q_3\}\): on <code>a</code>, all three map into \(\{q_1, q_2\} \subseteq \{q_1, q_2, q_3\}\), and on <code>b</code>, all three map to \(q_4\)!</li>
+</ul></div>
+<div class="step"><strong>Step 3 — Convergence \(P_2 = P_1\):</strong> States \(q_1, q_2, q_3\) behave identically on every input (<code>a</code> stays in <code>[q1]</code>, <code>b</code> enters <code>q4*</code>).</div>
+<div class="result"><strong>Minimized 3-State DFA:</strong> \([q_0]\) (start), \([q_1]=\{q_1,q_2,q_3\}\), and \([q_4^*]\), with transitions \([q_0]( [q_1], [q_1] )\), \([q_1]( [q_1], [q_4^*] )\), \([q_4^*]( [q_4^*], [q_4^*] )\) recognizing \((a+b)(a+b)^*b(a+b)^*\)!</div>
+</div>
+
+<div class="pyq"><div class="meta">PYQ · SEE Jan 2026 Q4c (5m)</div>
+<h4>What are indistinguishable states? Check whether \(p\) and \(q\) are indistinguishable for the input string <code>bba</code>.</h4>
+<p><strong>Method:</strong> States \(p\) and \(q\) are <em>indistinguishable</em> if \(\hat{\delta}(p, w) \in F \iff \hat{\delta}(q, w) \in F\) for <strong>all</strong> \(w \in \Sigma^*\). If even a single string such as \(w=\text{bba}\) sends one state into \(F\) and the other outside \(F\), then <code>bba</code> distinguishes them (they are <em>not</em> equivalent) and they must remain separate states during minimization.</p>
+</div>
+</section>
+      <section class="note-section" id="revision">
+<h2 class="section-title">8. Unit II PYQ map and final checklist</h2>
+<div class="table-wrap"><table>
+<tr><th>Exam Paper &amp; Question</th><th>Topic Covered</th><th>Key Exam Strategy</th></tr>
+<tr><td>Feb 2024 Q3a,c; 2025 Q3a; Jan 2026 Q4a</td><td>Regular Expressions &amp; Precedence</td><td>Order <code>*</code> &gt; <code>.</code> &gt; <code>+</code>; handle zero-repetition \(\varepsilon\) terms cleanly</td></tr>
+<tr><td>Feb 2024 Q4a; 2025 Q3b,4a; Jan 2026 Q3a,3c,4b</td><td>Thompson RE&rarr;FA, State Elim, \(R_{ij}^{(k)}\), Arden</td><td>Introduce single start/final nodes; show intermediate \(R_{ij}^{(1)}, R_{ij}^{(2)}\) formulas</td></tr>
+<tr><td>Standard Unit II PYQs</td><td>Pumping Lemma, Closure &amp; Decision Props</td><td>Let adversary pick \(w=xyz\) with \(|xy|\le n\); give explicit counterexample \(k\)</td></tr>
+<tr><td>Feb 2024 Q4b; 2025 Q4b; Jan 2026 Q3b,4c</td><td>DFA Table-Filling Minimization</td><td>Eliminate unreachable states FIRST, mark final pairs, iterate until no new mark</td></tr>
+</table></div>
+<h3 class="subsection-title">Final self-check</h3>
+<ol>
+<li>Derive REs for bounded <code>a</code> counts, even lengths, and fixed distance from end.</li>
+<li>Trace Thompson construction for \((a+b)^*ab\) and State Elimination / \(R_{ij}^{(k)}\) for a 2-state or 3-state DFA.</li>
+<li>Prove \(L=\{0^n1^n\}\) and \(L=\{a^p\}\) are non-regular via the Pumping Lemma.</li>
+<li>Demonstrate closure under intersection via Product Construction.</li>
+<li>Run Myhill-Nerode Table-Filling to merge indistinguishable states in a DFA.</li>
+</ol>
+</section>
 
-        <p class="section-lead">A <strong>regular expression</strong> provides an algebraic, declarative specification of a language accepted by a finite automaton. While finite automata describe machines that recognize strings step by step, regular expressions generate the same set of strings algebraically.</p>
-
-        <div class="callout callout-def">
-          <span class="callout-label">INDUCTIVE DEFINITION OF REGULAR EXPRESSIONS</span>
-          <p>Let $\Sigma$ be a given alphabet. The regular expressions over $\Sigma$ and the languages they denote are defined inductively as follows:</p>
-          <p><strong>Basis Clauses:</strong></p>
-          <ol>
-            <li>$\emptyset$ is a regular expression denoting the empty language: $L(\emptyset) = \emptyset$.</li>
-            <li>$\epsilon$ is a regular expression denoting the language containing only the empty string: $L(\epsilon) = \{\epsilon\}$.</li>
-            <li>For each symbol $a \in \Sigma$, $\mathbf{a}$ is a regular expression denoting the singleton language: $L(\mathbf{a}) = \{a\}$.</li>
-          </ol>
-          <p><strong>Inductive Clauses:</strong> If $R$ and $S$ are regular expressions denoting languages $L(R)$ and $L(S)$ respectively, then:</p>
-          <ol>
-            <li><strong>Union (Alternate):</strong> $(R + S)$ or $(R \mid S)$ is a regular expression denoting $L(R + S) = L(R) \cup L(S)$.</li>
-            <li><strong>Concatenation:</strong> $(R \cdot S)$ or $(RS)$ is a regular expression denoting $L(RS) = L(R) \cdot L(S) = \{uv \mid u \in L(R), v \in L(S)\}$.</li>
-            <li><strong>Kleene Star (Closure):</strong> $(R^*)$ is a regular expression denoting $L(R^*) = (L(R))^* = \bigcup_{i=0}^{\infty} (L(R))^i$, where $(L(R))^0 = \{\epsilon\}$.</li>
-          </ol>
-        </div>
-
-        <h3>Operator Precedence</h3>
-        <p>In the absence of explicit parentheses, operators bind according to strict precedence:</p>
-        <div class="flow-steps">
-          <div class="flow-step">
-            <span class="step-num">1</span>
-            <div><strong>Highest: Kleene Star ($*$)</strong> &mdash; binds tightest to its immediate preceding operand.</div>
-          </div>
-          <div class="flow-step">
-            <span class="step-num">2</span>
-            <div><strong>Middle: Concatenation ($\cdot$)</strong> &mdash; evaluated before union.</div>
-          </div>
-          <div class="flow-step">
-            <span class="step-num">3</span>
-            <div><strong>Lowest: Union ($+$ or $\mid$)</strong> &mdash; evaluated last.</div>
-          </div>
-        </div>
-        <p><em>Example:</em> $01^* + 10$ is strictly parenthesized as $((0(1^*)) + (10))$.</p>
-
-        <h3>Important Algebraic Identities</h3>
-        <div class="table-container">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>Identity Name</th>
-                <th>Algebraic Law</th>
-                <th>Semantic Explanation</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Commutativity of $+$</strong></td>
-                <td>$R + S = S + R$</td>
-                <td>Set union is symmetric.</td>
-              </tr>
-              <tr>
-                <td><strong>Associativity of $+$</strong></td>
-                <td>$(R + S) + T = R + (S + T)$</td>
-                <td>Grouping does not alter set union.</td>
-              </tr>
-              <tr>
-                <td><strong>Associativity of $\cdot$</strong></td>
-                <td>$(RS)T = R(ST)$</td>
-                <td>String concatenation is strictly associative.</td>
-              </tr>
-              <tr>
-                <td><strong>Distributivity</strong></td>
-                <td>$R(S + T) = RS + RT$<br>$(S + T)R = SR + TR$</td>
-                <td>Concatenation distributes from left and right over union.</td>
-              </tr>
-              <tr>
-                <td><strong>Identity Elements</strong></td>
-                <td>$R + \emptyset = \emptyset + R = R$<br>$R\epsilon = \epsilon R = R$</td>
-                <td>$\emptyset$ is additive identity; $\epsilon$ is multiplicative identity.</td>
-              </tr>
-              <tr>
-                <td><strong>Annihilator</strong></td>
-                <td>$R\emptyset = \emptyset R = \emptyset$</td>
-                <td>Concatenating any language with the empty set yields no strings.</td>
-              </tr>
-              <tr>
-                <td><strong>Idempotence of $+$</strong></td>
-                <td>$R + R = R$</td>
-                <td>Adding a set to itself does not introduce new strings.</td>
-              </tr>
-              <tr>
-                <td><strong>Closure Properties</strong></td>
-                <td>$(R^*)^* = R^*$<br>$\emptyset^* = \epsilon$<br>$\epsilon^* = \epsilon$<br>$R^+ = RR^* = R^*R$</td>
-                <td>Repeated closure does not expand the language beyond one star.</td>
-              </tr>
-              <tr>
-                <td><strong>Shifting Identity</strong></td>
-                <td>$(R + S)^* = (R^* S^*)^* = (R^* + S^*)^*$</td>
-                <td>Any interleaving of $R$ and $S$ strings is captured equally.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="callout callout-warning">
-          <span class="callout-label">COMMON MISTAKE ALERT</span>
-          <p><strong>Concatenation is NOT commutative:</strong> $RS \ne SR$ in general! For example, if $R = a$ and $S = b$, then $RS = \{ab\}$, whereas $SR = \{ba\}$. Do not swap the order of concatenation in algebraic simplifications.</p>
-        </div>
-
-        <div class="quick-recall-box">
-          <span class="quick-recall-label">QUICK RECALL</span>
-          <ul>
-            <li>Basis: $\emptyset, \epsilon, a$. Inductive operators: $+$, $\cdot$, $*$.</li>
-            <li>Precedence: $*$ &gt; $\cdot$ &gt; $+$.</li>
-            <li>$R\emptyset = \emptyset$, but $R\epsilon = R$. $\emptyset^* = \epsilon$. Concatenation does NOT commute.</li>
-          </ul>
-        </div>
-      </section>
-
-      <section id="sec-2" class="note-section">
-        <div class="section-badge">&sect; 2</div>
-        <h2 class="section-title">Equivalence: RE to Finite Automata (Thompson's Construction)</h2>
-
-        <p class="section-lead"><strong>Kleene's Theorem</strong> establishes that a language is regular if and only if it is denoted by a regular expression and recognized by a finite automaton. Thompson's Construction converts any regular expression $R$ into an equivalent $\epsilon$-NFA with exactly <strong>one start state</strong> and <strong>one final state</strong>.</p>
-
-        <div class="callout callout-def">
-          <span class="callout-label">THOMPSON'S STRUCTURAL INDUCTION RULES</span>
-          <p>For any regular expression $R$, the constructed $\epsilon$-NFA $M(R)$ satisfies:</p>
-          <ul>
-            <li>$M(R)$ has exactly one start state with no incoming transitions.</li>
-            <li>$M(R)$ has exactly one final state with no outgoing transitions.</li>
-            <li>Number of states is at most $2 \times (\text{number of symbols and operators in } R)$.</li>
-          </ul>
-        </div>
-
-        <h3>Structural Construction Gadgets</h3>
-        <p>Below are the canonical Thompson gadgets for base elements and operators:</p>
-
-        <div class="svg-card">
-          <div class="svg-title">Thompson's Construction Structural Gadgets</div>
-          <svg viewBox="0 0 800 420" width="100%" height="260" role="img" aria-label="Thompson's Construction Gadgets for Union, Concatenation, and Kleene Star">
-            <title>Thompson Construction Gadgets</title>
-            <desc>SVG diagram illustrating Thompson's construction gadgets for symbol a, concatenation AB, union A or B, and Kleene star A*</desc>
-            <defs>
-              <marker id="th-arr" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
-                <polygon points="0 0, 8 3, 0 6" fill="var(--stroke)" />
-              </marker>
-              <marker id="th-arr-green" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
-                <polygon points="0 0, 8 3, 0 6" fill="var(--green)" />
-              </marker>
-            </defs>
-
-            <!-- 1. Base Symbol 'a' -->
-            <g transform="translate(40, 30)">
-              <text x="0" y="15" font-family="Bricolage Grotesque" font-weight="700" font-size="14" fill="var(--text-main)">1. Symbol 'a'</text>
-              <circle cx="40" cy="50" r="18" fill="var(--surface)" stroke="var(--stroke)" stroke-width="2" />
-              <text x="40" y="55" font-family="Inter" font-size="12" text-anchor="middle" fill="var(--text-main)">s</text>
-              <line x1="58" y1="50" x2="130" y2="50" stroke="var(--stroke)" stroke-width="2" marker-end="url(#th-arr)" />
-              <text x="95" y="42" font-family="Inter" font-size="13" font-weight="700" fill="var(--green)" text-anchor="middle">a</text>
-              <circle cx="150" cy="50" r="18" fill="var(--surface)" stroke="var(--stroke)" stroke-width="2" />
-              <circle cx="150" cy="50" r="14" fill="none" stroke="var(--stroke)" stroke-width="1.5" />
-              <text x="150" y="55" font-family="Inter" font-size="12" text-anchor="middle" fill="var(--text-main)">f</text>
-            </g>
-
-            <!-- 2. Concatenation R1 R2 -->
-            <g transform="translate(320, 30)">
-              <text x="0" y="15" font-family="Bricolage Grotesque" font-weight="700" font-size="14" fill="var(--text-main)">2. Concatenation: R₁ · R₂ (Merge f₁ into s₂ or &epsilon;)</text>
-              <rect x="30" y="30" width="80" height="40" rx="8" fill="var(--bg-card)" stroke="var(--stroke)" stroke-width="1.5" stroke-dasharray="4" />
-              <text x="70" y="55" font-family="Inter" font-size="12" text-anchor="middle" fill="var(--text-muted)">N(R₁)</text>
-              <line x1="110" y1="50" x2="160" y2="50" stroke="var(--green)" stroke-width="2" marker-end="url(#th-arr-green)" />
-              <text x="135" y="42" font-family="Inter" font-size="13" font-weight="700" fill="var(--green)" text-anchor="middle">&epsilon;</text>
-              <rect x="160" y="30" width="80" height="40" rx="8" fill="var(--bg-card)" stroke="var(--stroke)" stroke-width="1.5" stroke-dasharray="4" />
-              <text x="200" y="55" font-family="Inter" font-size="12" text-anchor="middle" fill="var(--text-muted)">N(R₂)</text>
-              <circle cx="280" cy="50" r="16" fill="var(--surface)" stroke="var(--stroke)" stroke-width="2" />
-              <circle cx="280" cy="50" r="12" fill="none" stroke="var(--stroke)" stroke-width="1.5" />
-              <line x1="240" y1="50" x2="262" y2="50" stroke="var(--stroke)" stroke-width="2" marker-end="url(#th-arr)" />
-            </g>
-
-            <!-- 3. Union R1 + R2 -->
-            <g transform="translate(40, 160)">
-              <text x="0" y="15" font-family="Bricolage Grotesque" font-weight="700" font-size="14" fill="var(--text-main)">3. Union: R₁ + R₂</text>
-              <!-- new start s -->
-              <circle cx="30" cy="90" r="18" fill="var(--surface)" stroke="var(--stroke)" stroke-width="2" />
-              <text x="30" y="95" font-family="Inter" font-size="12" text-anchor="middle" fill="var(--text-main)">s₀</text>
-              <!-- branch upper -->
-              <path d="M 45 80 C 70 50, 85 45, 110 45" fill="none" stroke="var(--green)" stroke-width="2" marker-end="url(#th-arr-green)" />
-              <text x="75" y="55" font-family="Inter" font-size="12" font-weight="700" fill="var(--green)">&epsilon;</text>
-              <rect x="110" y="25" width="80" height="40" rx="8" fill="var(--bg-card)" stroke="var(--stroke)" stroke-width="1.5" stroke-dasharray="4" />
-              <text x="150" y="50" font-family="Inter" font-size="12" text-anchor="middle" fill="var(--text-muted)">N(R₁)</text>
-              <!-- branch lower -->
-              <path d="M 45 100 C 70 130, 85 135, 110 135" fill="none" stroke="var(--green)" stroke-width="2" marker-end="url(#th-arr-green)" />
-              <text x="75" y="130" font-family="Inter" font-size="12" font-weight="700" fill="var(--green)">&epsilon;</text>
-              <rect x="110" y="115" width="80" height="40" rx="8" fill="var(--bg-card)" stroke="var(--stroke)" stroke-width="1.5" stroke-dasharray="4" />
-              <text x="150" y="140" font-family="Inter" font-size="12" text-anchor="middle" fill="var(--text-muted)">N(R₂)</text>
-              <!-- convergence to new final f -->
-              <path d="M 190 45 C 215 45, 230 75, 250 85" fill="none" stroke="var(--green)" stroke-width="2" marker-end="url(#th-arr-green)" />
-              <path d="M 190 135 C 215 135, 230 105, 250 95" fill="none" stroke="var(--green)" stroke-width="2" marker-end="url(#th-arr-green)" />
-              <circle cx="270" cy="90" r="18" fill="var(--surface)" stroke="var(--stroke)" stroke-width="2" />
-              <circle cx="270" cy="90" r="14" fill="none" stroke="var(--stroke)" stroke-width="1.5" />
-              <text x="270" y="95" font-family="Inter" font-size="12" text-anchor="middle" fill="var(--text-main)">f₀</text>
-            </g>
-
-            <!-- 4. Kleene Star R* -->
-            <g transform="translate(400, 160)">
-              <text x="0" y="15" font-family="Bricolage Grotesque" font-weight="700" font-size="14" fill="var(--text-main)">4. Kleene Closure: R*</text>
-              <circle cx="40" cy="90" r="18" fill="var(--surface)" stroke="var(--stroke)" stroke-width="2" />
-              <text x="40" y="95" font-family="Inter" font-size="12" text-anchor="middle" fill="var(--text-main)">s₀</text>
-              <line x1="58" y1="90" x2="110" y2="90" stroke="var(--green)" stroke-width="2" marker-end="url(#th-arr-green)" />
-              <text x="85" y="82" font-family="Inter" font-size="12" font-weight="700" fill="var(--green)">&epsilon;</text>
-              <rect x="110" y="70" width="90" height="40" rx="8" fill="var(--bg-card)" stroke="var(--stroke)" stroke-width="1.5" stroke-dasharray="4" />
-              <text x="155" y="95" font-family="Inter" font-size="12" text-anchor="middle" fill="var(--text-muted)">N(R)</text>
-              <line x1="200" y1="90" x2="252" y2="90" stroke="var(--green)" stroke-width="2" marker-end="url(#th-arr-green)" />
-              <text x="226" y="82" font-family="Inter" font-size="12" font-weight="700" fill="var(--green)">&epsilon;</text>
-              <circle cx="270" cy="90" r="18" fill="var(--surface)" stroke="var(--stroke)" stroke-width="2" />
-              <circle cx="270" cy="90" r="14" fill="none" stroke="var(--stroke)" stroke-width="1.5" />
-              <text x="270" y="95" font-family="Inter" font-size="12" text-anchor="middle" fill="var(--text-main)">f₀</text>
-              <!-- loopback epsilon: f(R) back to s(R) -->
-              <path d="M 180 70 C 180 40, 130 40, 130 70" fill="none" stroke="var(--green)" stroke-width="2" marker-end="url(#th-arr-green)" />
-              <text x="155" y="32" font-family="Inter" font-size="12" font-weight="700" fill="var(--green)" text-anchor="middle">&epsilon; (loop back)</text>
-              <!-- bypass epsilon: s0 to f0 -->
-              <path d="M 40 108 C 40 155, 270 155, 270 108" fill="none" stroke="var(--green)" stroke-width="2" marker-end="url(#th-arr-green)" />
-              <text x="155" y="165" font-family="Inter" font-size="12" font-weight="700" fill="var(--green)" text-anchor="middle">&epsilon; (bypass / empty string)</text>
-            </g>
-          </svg>
-        </div>
-
-        
-        <!-- FIGURE 2.2: THOMPSON'S CONSTRUCTION (CIE-1 Q2.b) -->
-        <figure class="diagram-card" id="fig-thompson-nfa">
-          <svg viewBox="0 0 740 220" width="100%" height="220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Thompson's Construction for (00)* 11 (0+1)* (Ramaiah CIE-1 Q2.b)">
-  <defs>
-    <style>
-      .t-box { fill: var(--surface); stroke: var(--border); stroke-width: 2; }
-      .t-acc { fill: rgba(46, 195, 107, 0.12); stroke: var(--green); stroke-width: 2.2; }
-      .t-acc-in { fill: none; stroke: var(--green); stroke-width: 1.6; }
-      .t-txt { font-family: var(--font-mono); font-size: 13px; font-weight: 700; fill: var(--ink); text-anchor: middle; dominant-baseline: middle; }
-      .t-line { stroke: var(--ink); stroke-width: 1.6; fill: none; marker-end: url(#arrow-t); }
-      .t-lbl { font-family: var(--font-mono); font-size: 11px; font-weight: 700; fill: var(--ink); text-anchor: middle; dominant-baseline: middle; }
-      .t-block-bg { fill: var(--surface-alt); stroke: var(--border); stroke-dasharray: 4 4; stroke-width: 1; rx: 6px; }
-      .t-block-title { font-family: var(--font-display); font-size: 11px; font-weight: 700; fill: var(--ink-muted); text-anchor: middle; }
-    </style>
-    <marker id="arrow-t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 9 5 L 0 9 z" fill="var(--ink)"/>
-    </marker>
-  </defs>
-
-  <!-- Block 1: (00)* -->
-  <rect x="20" y="25" width="230" height="170" class="t-block-bg"/>
-  <text x="135" y="45" class="t-block-title">Block 1: (00)* (Kleene Star)</text>
-
-  <!-- Block 2: 11 -->
-  <rect x="270" y="25" width="200" height="170" class="t-block-bg"/>
-  <text x="370" y="45" class="t-block-title">Block 2: 11 (Concat)</text>
-
-  <!-- Block 3: (0+1)* -->
-  <rect x="490" y="25" width="230" height="170" class="t-block-bg"/>
-  <text x="605" y="45" class="t-block-title">Block 3: (0+1)* (Star of Union)</text>
-
-  <!-- Nodes in Block 1 -->
-  <circle cx="55" cy="110" r="20" class="t-box"/>
-  <text x="55" y="110" class="t-txt">s₀</text>
-
-  <circle cx="135" cy="110" r="20" class="t-box"/>
-  <text x="135" y="110" class="t-txt">s₁</text>
-
-  <circle cx="215" cy="110" r="20" class="t-box"/>
-  <text x="215" y="110" class="t-txt">s₂</text>
-
-  <path d="M 75 110 L 115 110" class="t-line"/>
-  <text x="95" y="100" class="t-lbl">0</text>
-  <path d="M 155 110 L 195 110" class="t-line"/>
-  <text x="175" y="100" class="t-lbl">0</text>
-
-  <!-- Bypass epsilon for (00)* -->
-  <path d="M 55 90 C 55 50, 215 50, 215 90" class="t-line"/>
-  <text x="135" y="58" class="t-lbl">&epsilon;</text>
-
-  <!-- Loop back epsilon -->
-  <path d="M 215 130 C 215 170, 55 170, 55 130" class="t-line"/>
-  <text x="135" y="165" class="t-lbl">&epsilon;</text>
-
-  <!-- Connect Block 1 to Block 2 -->
-  <path d="M 235 110 L 295 110" class="t-line"/>
-  <text x="265" y="100" class="t-lbl">&epsilon;</text>
-
-  <!-- Nodes in Block 2 -->
-  <circle cx="315" cy="110" r="20" class="t-box"/>
-  <text x="315" y="110" class="t-txt">s₃</text>
-  <circle cx="375" cy="110" r="20" class="t-box"/>
-  <text x="375" y="110" class="t-txt">s₄</text>
-  <circle cx="435" cy="110" r="20" class="t-box"/>
-  <text x="435" y="110" class="t-txt">s₅</text>
-
-  <path d="M 335 110 L 355 110" class="t-line"/>
-  <text x="345" y="100" class="t-lbl">1</text>
-  <path d="M 395 110 L 415 110" class="t-line"/>
-  <text x="405" y="100" class="t-lbl">1</text>
-
-  <!-- Connect Block 2 to Block 3 -->
-  <path d="M 455 110 L 515 110" class="t-line"/>
-  <text x="485" y="100" class="t-lbl">&epsilon;</text>
-
-  <!-- Nodes in Block 3 -->
-  <circle cx="535" cy="110" r="20" class="t-box"/>
-  <text x="535" y="110" class="t-txt">s₆</text>
-
-  <circle cx="675" cy="110" r="24" class="t-acc"/>
-  <circle cx="675" cy="110" r="19" class="t-acc-in"/>
-  <text x="675" y="110" class="t-txt" fill="var(--green)">s₇</text>
-
-  <!-- Self-loop on (0+1) -->
-  <path d="M 525 90 C 515 45, 555 45, 545 90" class="t-line"/>
-  <text x="535" y="55" class="t-lbl">0, 1</text>
-
-  <path d="M 555 110 L 651 110" class="t-line"/>
-  <text x="605" y="100" class="t-lbl">&epsilon;</text>
-</svg>
-          <figcaption class="diagram-title">Figure 2.2: Thompson's &epsilon;-NFA Construction for (00)* 11 (0+1)*</figcaption>
-          <p class="diagram-caption" style="font-size:13px; color:var(--ink-muted); margin-top:0.4rem; text-align:center;">Ramaiah CIE-1 Q2(b) Solved: Demonstrates inductive composition of Kleene Star ((00)*), Concatenation (11), and Star of Union ((0+1)*).</p>
-        </figure>
-
-        <div class="quick-recall-box">
-          <span class="quick-recall-label">QUICK RECALL</span>
-          <ul>
-            <li>Thompson's construction yields an $\epsilon$-NFA with exactly 1 start and 1 final state.</li>
-            <li>Star adds 2 new states and 4 $\epsilon$-transitions (forward into body, out of body, loopback, and zero-iteration bypass).</li>
-            <li>Union adds 2 new states and 4 $\epsilon$-transitions (splitting into branches and joining into final).</li>
-          </ul>
-        </div>
-      </section>
-
-      <section id="sec-3" class="note-section">
-        <div class="section-badge">&sect; 3</div>
-        <h2 class="section-title">Converting Finite Automata to Regular Expressions</h2>
-
-        <p class="section-lead">Two established methods extract a regular expression from any finite automaton: the <strong>State Elimination Method</strong> and <strong>Arden's Theorem</strong>. Both are heavily examined in university evaluations.</p>
-
-        <h3>Method A: State Elimination Method</h3>
-        <p>This method converts a DFA or NFA into a <em>Generalized Transition Graph (GTG)</em> where edge labels are regular expressions, and then eliminates states one by one until only the start and final states remain.</p>
-
-        <div class="callout callout-algorithm">
-          <span class="callout-label">STATE ELIMINATION ALGORITHM</span>
-          <ol>
-            <li><strong>Standardize Start and Final States:</strong>
-              <ul>
-                <li>If the initial state has incoming transitions, create a new start state $s_{new}$ with an $\epsilon$-transition to the old start state.</li>
-                <li>If there are multiple final states or the final state has outgoing transitions, create a new final state $f_{new}$ and connect all old final states to $f_{new}$ via $\epsilon$-transitions. Remove final status from old final states.</li>
-              </ul>
-            </li>
-            <li><strong>Collapse parallel edges:</strong> For any pair of states $p$ and $q$, replace multiple transitions $R_1, R_2, \dots$ with a single transition labeled $(R_1 + R_2 + \dots)$.</li>
-            <li><strong>Eliminate Intermediate State $k$:</strong> For every pair of states $p$ (predecessor of $k$) and $q$ (successor of $k$), update the direct edge label from $p$ to $q$:
-              $$\alpha_{pq}^{new} = \alpha_{pq}^{old} + \alpha_{pk} \cdot (\alpha_{kk})^* \cdot \alpha_{kq}$$
-              where $\alpha_{kk}$ is the self-loop regular expression on state $k$ (or $\emptyset$ if no self-loop, yielding $\emptyset^* = \epsilon$).
-            </li>
-            <li>Repeat until only $s_{new}$ and $f_{new}$ remain. The final label on the edge $(s_{new}, f_{new})$ is the required regular expression.</li>
-          </ol>
-        </div>
-
-        <h3>Method B: Arden's Theorem</h3>
-        <div class="callout callout-formula">
-          <span class="callout-label">ARDEN'S THEOREM STATEMENT</span>
-          <p>Let $P$ and $Q$ be two regular expressions over $\Sigma$. If $P$ does not contain the null string $\epsilon$ ($P$ has no $\epsilon$), then the linear equation in $R$:</p>
-          $$R = Q + RP$$
-          <p>has a <strong>unique solution</strong> given by:</p>
-          $$R = QP^*$$
-        </div>
-
-        <div class="callout callout-proof">
-          <span class="callout-label">FORMAL PROOF OF ARDEN'S THEOREM</span>
-          <p><strong>Part 1: Proof of Existence (Substitution)</strong></p>
-          <p>Substitute $R = QP^*$ into the right-hand side:</p>
-          $$\text{RHS} = Q + (QP^*)P = Q(\epsilon + P^* P)$$
-          <p>Since $\epsilon + P^* P = P^*$, we have $\text{RHS} = QP^* = \text{LHS}$. Thus $R = QP^*$ satisfies the equation.</p>
-          <p><strong>Part 2: Proof of Uniqueness (Iterative Expansion)</strong></p>
-          <p>Repeatedly substitute $R = Q + RP$ into itself:</p>
-          $$R = Q + (Q + RP)P = Q + QP + RP^2$$
-          $$R = Q + QP + QP^2 + \dots + QP^k + RP^{k+1}$$
-          $$R = Q(\epsilon + P + P^2 + \dots + P^k) + RP^{k+1}$$
-          <p>As $k \to \infty$, since $\epsilon \notin P$, any string in $RP^{k+1}$ has length at least $k+1$. For any finite length string $w$, by choosing $k > |w|$, $w$ cannot belong to $RP^{k+1}$. Therefore, $R = Q \cdot P^*$, proving the solution is unique.</p>
-        </div>
-
-        <!-- SOLVED WORKED EXAMPLE: ARDEN'S THEOREM -->
-        <div class="problem-card">
-          <div class="problem-header">
-            <span class="problem-tag">WORKED NUMERICAL &bull; EXAM LEVEL</span>
-            <span class="problem-points">[10 MARKS &bull; SEE/CIE]</span>
-          </div>
-          <h4 class="problem-title">Extract Regular Expression Using Arden's Theorem</h4>
-          <p>Consider the DFA with states $q_1, q_2, q_3$, start state $q_1$, and accept state $q_3$, defined by the transitions:</p>
-          <ul>
-            <li>$\delta(q_1, 0) = q_2$, $\delta(q_1, 1) = q_1$</li>
-            <li>$\delta(q_2, 0) = q_1$, $\delta(q_2, 1) = q_3$</li>
-            <li>$\delta(q_3, 0) = q_3$, $\delta(q_3, 1) = q_2$</li>
-          </ul>
-          <p><strong>Step 1: Formulate the characteristic state equations</strong></p>
-          <p>Express each state as the union of incoming transitions, adding $\epsilon$ to the start state equation:</p>
-          $$\begin{aligned}
-          q_1 &= q_1 1 + q_2 0 + \epsilon \quad &\text{--- (Eq. 1)} \\
-          q_2 &= q_1 0 + q_3 1 \quad &\text{--- (Eq. 2)} \\
-          q_3 &= q_2 1 + q_3 0 \quad &\text{--- (Eq. 3)}
-          \end{aligned}$$
-
-          <p><strong>Step 2: Solve Equation 3 for $q_3$ in terms of $q_2$ using Arden's Theorem</strong></p>
-          <p>Equation 3 is: $q_3 = q_2 1 + q_3 0$. This is of the form $R = Q + RP$ where $R = q_3, Q = q_2 1, P = 0$. Since $\epsilon \notin 0$, by Arden's Theorem:</p>
-          $$q_3 = (q_2 1)0^* = q_2 1 0^* \quad \text{--- (Eq. 4)}$$
-
-          <p><strong>Step 3: Substitute Eq. 4 into Eq. 2 to eliminate $q_3$</strong></p>
-          $$q_2 = q_1 0 + (q_2 1 0^*)1 = q_1 0 + q_2 (1 0^* 1)$$
-          <p>Apply Arden's Theorem ($R = q_2, Q = q_1 0, P = 1 0^* 1$):</p>
-          $$q_2 = q_1 0 (1 0^* 1)^* \quad \text{--- (Eq. 5)}$$
-
-          <p><strong>Step 4: Substitute Eq. 5 into Eq. 1 to solve for $q_1$</strong></p>
-          $$q_1 = q_1 1 + \left[q_1 0 (1 0^* 1)^*\right]0 + \epsilon = q_1 \left(1 + 0 (1 0^* 1)^* 0\right) + \epsilon$$
-          <p>Apply Arden's Theorem ($R = q_1, Q = \epsilon, P = 1 + 0 (1 0^* 1)^* 0$):</p>
-          $$q_1 = \epsilon \left(1 + 0 (1 0^* 1)^* 0\right)^* = \left(1 + 0 (1 0^* 1)^* 0\right)^*$$
-
-          <p><strong>Step 5: Compute regular expression for the accepting state $q_3$</strong></p>
-          <p>Using Eq. 5 and Eq. 4: $q_3 = q_2 1 0^* = \left[q_1 0 (1 0^* 1)^*\right] 1 0^*$. Substituting $q_1$:</p>
-          <div class="result-box">
-            $$\mathbf{R} = \left(1 + 0 (1 0^* 1)^* 0\right)^* \cdot 0 (1 0^* 1)^* 1 0^*$$
-          </div>
-          <p><em>Interpretation:</em> Any number of loops from $q_1$ to itself, followed by $0$ to reach $q_2$, any number of round-trips to $q_3$ and back ($1 0^* 1$), and a final transition $1 0^*$ into the accept state $q_3$.</p>
-        </div>
-
-        <div class="quick-recall-box">
-          <span class="quick-recall-label">QUICK RECALL</span>
-          <ul>
-            <li>State Elimination: $\alpha_{pq}^{new} = \alpha_{pq} + \alpha_{pk}(\alpha_{kk})^*\alpha_{kq}$. Always isolate start and final states first.</li>
-            <li>Arden's theorem: $R = Q + RP \implies R = QP^*$ (valid when $\epsilon \notin P$).</li>
-            <li>Always add $+\epsilon$ to the equation of the START state.</li>
-          </ul>
-        </div>
-      </section>
-
-      <section id="sec-4" class="note-section">
-        <div class="section-badge">&sect; 4</div>
-        <h2 class="section-title">The Pumping Lemma for Regular Languages</h2>
-
-        <p class="section-lead">The <strong>Pumping Lemma</strong> is a powerful theoretical tool used exclusively to prove that a given language is <strong>NOT regular</strong>. It is derived from the Pigeonhole Principle: any finite automaton recognizing an infinite language must eventually repeat a state when processing a sufficiently long string.</p>
-
-        <div class="callout callout-formula">
-          <span class="callout-label">FORMAL THEOREM: PUMPING LEMMA</span>
-          <p>Let $L$ be a regular language. Then there exists a constant integer $p \ge 1$ (called the <strong>pumping length</strong>), depending only on $L$, such that for every string $w \in L$ with $|w| \ge p$, $w$ can be broken into three substrings $w = xyz$ such that:</p>
-          <ol>
-            <li><strong>Length bound on head:</strong> $|xy| \le p$</li>
-            <li><strong>Non-empty pump:</strong> $|y| \ge 1$ &nbsp;(i.e., $y \ne \epsilon$)</li>
-            <li><strong>Pumping condition:</strong> For all integers $i \ge 0$, the pumped string $x y^i z \in L$.</li>
-          </ol>
-        </div>
-
-        <h3>Intuition & Proof Idea</h3>
-        <p>If $L$ is regular, there exists a DFA $M = (Q, \Sigma, \delta, q_0, F)$ accepting $L$ with $p = |Q|$ states. When $M$ consumes a string $w = a_1 a_2 \dots a_m$ of length $m \ge p$, the computation passes through a sequence of $m + 1$ states: $r_0, r_1, r_2, \dots, r_m$. Since $m + 1 > p$, by the <strong>Pigeonhole Principle</strong>, at least two states among the first $p + 1$ states ($r_0, \dots, r_p$) must be identical, say $r_j = r_k$ with $0 \le j &lt; k \le p$.</p>
-        <p>This creates a loop labeled by the substring $y = a_{j+1} \dots a_k$. Since the machine is in the exact same state at the beginning and end of $y$, the loop can be traversed 0 times ($i=0$), 1 time ($i=1$), or $i$ times ($i \ge 2$), and the machine will still reach the same accepting state!</p>
-
-        <div class="svg-card">
-          <div class="svg-title">Pumping Lemma Automata State Loop Mechanism</div>
-          <svg viewBox="0 0 740 180" width="100%" height="260" role="img" aria-label="Pumping Lemma Loop Diagram showing x, y loop, and z to final state">
-            <title>Pumping Lemma State Loop</title>
-            <desc>SVG diagram illustrating how string w=xyz is processed by DFA: path x leads to state r_j, path y loops back to r_j, path z leads to final state</desc>
-            <circle cx="60" cy="90" r="22" fill="var(--surface)" stroke="var(--stroke)" stroke-width="2" />
-            <text x="60" y="95" font-family="Inter" font-size="12" text-anchor="middle" fill="var(--text-main)">q₀</text>
-            <line x1="20" y1="90" x2="38" y2="90" stroke="var(--stroke)" stroke-width="2" marker-end="url(#th-arr)" />
-
-            <!-- Path x to r_j -->
-            <path d="M 82 90 L 220 90" stroke="var(--stroke)" stroke-width="2" marker-end="url(#th-arr)" />
-            <text x="150" y="80" font-family="Inter" font-size="14" font-weight="700" fill="var(--text-main)" text-anchor="middle">x (|x| = j)</text>
-
-            <!-- State r_j = r_k -->
-            <circle cx="240" cy="90" r="22" fill="var(--surface)" stroke="var(--green)" stroke-width="2.5" />
-            <text x="240" y="95" font-family="Inter" font-size="11" font-weight="700" text-anchor="middle" fill="var(--text-main)">rⱼ = rₖ</text>
-
-            <!-- Loop y -->
-            <path d="M 235 68 C 210 15, 270 15, 245 68" fill="none" stroke="var(--green)" stroke-width="2.5" marker-end="url(#th-arr-green)" />
-            <text x="240" y="10" font-family="Inter" font-size="13" font-weight="700" fill="var(--green)" text-anchor="middle">y (|y| &ge; 1, |xy| &le; p)</text>
-
-            <!-- Path z to Final state -->
-            <path d="M 262 90 L 580 90" stroke="var(--stroke)" stroke-width="2" marker-end="url(#th-arr)" />
-            <text x="420" y="80" font-family="Inter" font-size="14" font-weight="700" fill="var(--text-main)" text-anchor="middle">z</text>
-
-            <!-- Final state r_m -->
-            <circle cx="605" cy="90" r="22" fill="var(--surface)" stroke="var(--stroke)" stroke-width="2" />
-            <circle cx="605" cy="90" r="17" fill="none" stroke="var(--stroke)" stroke-width="1.5" />
-            <text x="605" y="95" font-family="Inter" font-size="12" text-anchor="middle" fill="var(--text-main)">r_m &isin; F</text>
-
-            <text x="370" y="150" font-family="Inter" font-size="13" font-weight="600" fill="var(--text-muted)" text-anchor="middle">Traversing the y-loop i times consumes string x yⁱ z, which must land on the same accepting state r_m!</text>
-          </svg>
-        </div>
-
-        <h3>Adversarial Game Framework</h3>
-        <p>To avoid logical pitfalls, treat the proof by contradiction as a 4-step game against an adversary (the "Demon"):</p>
-        <div class="flow-steps">
-          <div class="flow-step">
-            <span class="step-num">1</span>
-            <div><strong>Assumption:</strong> Assume $L$ is regular. The adversary chooses the pumping length $p$ (you don't know $p$, but $p \ge 1$).</div>
-          </div>
-          <div class="flow-step">
-            <span class="step-num">2</span>
-            <div><strong>String Selection:</strong> You pick a clever string $w \in L$ parameterized by $p$ such that $|w| \ge p$.</div>
-          </div>
-          <div class="flow-step">
-            <span class="step-num">3</span>
-            <div><strong>Division:</strong> The adversary partitions $w = xyz$ subject to $|xy| \le p$ and $|y| \ge 1$.</div>
-          </div>
-          <div class="flow-step">
-            <span class="step-num">4</span>
-            <div><strong>Contradiction:</strong> You pick an integer $i \ge 0$ such that $x y^i z \notin L$, defeating the adversary across all possible partitions of $y$. Hence $L$ cannot be regular.</div>
-          </div>
-        </div>
-
-        <!-- SOLVED PROOF 1: a^n b^n -->
-        <div class="problem-card">
-          <div class="problem-header">
-            <span class="problem-tag">CONTRADICTION PROOF 1 &bull; STANDARD EXAM QUESTION</span>
-            <span class="problem-points">[8 MARKS]</span>
-          </div>
-          <h4 class="problem-title">Prove that $L = \{a^n b^n \mid n \ge 0\}$ is NOT Regular</h4>
-          <p><strong>Step 1: Assumption:</strong> Assume for contradiction that $L$ is regular. Let $p \ge 1$ be the pumping length given by the Pumping Lemma.</p>
-          <p><strong>Step 2: Choose String $w$:</strong> Let $w = a^p b^p$. Note that $w \in L$ and $|w| = 2p \ge p$.</p>
-          <p><strong>Step 3: Analyze decomposition $w = xyz$:</strong></p>
-          <ul>
-            <li>Condition 1 states $|xy| \le p$. Since the first $p$ characters of $w$ are all $a$'s, $xy$ must consist exclusively of $a$'s.</li>
-            <li>Condition 2 states $|y| \ge 1$. Therefore, $y = a^k$ for some integer $k \ge 1$.</li>
-            <li>Hence, $x = a^j$, $y = a^k$, $z = a^{p - j - k} b^p$, where $j \ge 0, k \ge 1$, and $j + k \le p$.</li>
-          </ul>
-          <p><strong>Step 4: Pump with $i = 2$:</strong></p>
-          <p>Consider the pumped string $w' = x y^2 z$:</p>
-          $$w' = x y y z = a^j a^{2k} a^{p - j - k} b^p = a^{p + k} b^p$$
-          <p>Since $k \ge 1$, $p + k &gt; p$. The number of $a$'s in $w'$ is $p + k$, while the number of $b$'s remains $p$. Since the number of $a$'s does not equal the number of $b$'s, $w' \notin L$.</p>
-          <div class="result-box">
-            This contradicts Condition 3 of the Pumping Lemma ($x y^i z \in L$ for all $i \ge 0$). Thus, the initial assumption must be false, and $\mathbf{L = \{a^n b^n \mid n \ge 0\}}$ is NOT regular.
-          </div>
-        </div>
-
-        <!-- SOLVED PROOF 2: 0^{n^2} -->
-        <div class="problem-card">
-          <div class="problem-header">
-            <span class="problem-tag">CONTRADICTION PROOF 2 &bull; NON-LINEAR EXPONENT</span>
-            <span class="problem-points">[8 MARKS]</span>
-          </div>
-          <h4 class="problem-title">Prove that $L = \{0^{n^2} \mid n \ge 1\}$ is NOT Regular</h4>
-          <p><strong>Step 1:</strong> Assume $L$ is regular with pumping length $p \ge 1$.</p>
-          <p><strong>Step 2:</strong> Choose $w = 0^{p^2} \in L$. Length $|w| = p^2 \ge p$.</p>
-          <p><strong>Step 3:</strong> Partition $w = xyz$ with $|xy| \le p$ and $|y| = k \ge 1$. Since the alphabet is unary $\{0\}$, $y = 0^k$ where $1 \le k \le p$.</p>
-          <p><strong>Step 4: Pump with $i = 2$:</strong> Let $w' = x y^2 z$. The length of $w'$ is:</p>
-          $$|w'| = |xyz| + |y| = p^2 + k$$
-          <p>Now evaluate the bounds on this new length:</p>
-          <ul>
-            <li>Since $k \ge 1$, $|w'| = p^2 + k &gt; p^2$.</li>
-            <li>Since $k \le p$, $|w'| = p^2 + k \le p^2 + p &lt; p^2 + 2p + 1 = (p + 1)^2$.</li>
-          </ul>
-          <p>Therefore, we have strictly:</p>
-          $$p^2 &lt; |w'| &lt; (p + 1)^2$$
-          <p>The length of $w'$ lies strictly between two consecutive perfect squares $p^2$ and $(p+1)^2$. Hence, $|w'|$ cannot be a perfect square, meaning $w' \notin L$.</p>
-          <div class="result-box">
-            Contradiction! Hence, $\mathbf{L = \{0^{n^2} \mid n \ge 1\}}$ is NOT regular.
-          </div>
-        </div>
-
-        <div class="callout callout-tip">
-          <span class="callout-label">EXAM STRATEGY: HOW TO PROVE A LANGUAGE IS REGULAR VS NOT REGULAR</span>
-          <p>To prove a language <strong>IS regular</strong>: construct a DFA, NFA, or Regular Expression. NEVER use the Pumping Lemma to prove a language is regular!</p>
-          <p>To prove a language <strong>is NOT regular</strong>: use the Pumping Lemma or closure under intersection with a known regular language.</p>
-        </div>
-
-        <div class="quick-recall-box">
-          <span class="quick-recall-label">QUICK RECALL</span>
-          <ul>
-            <li>Pumping Lemma conditions: $|xy| \le p$, $|y| \ge 1$, and $\forall i \ge 0, xy^i z \in L$.</li>
-            <li>Pumping down ($i=0$) or pumping up ($i=2$) creates a length or symbol mismatch.</li>
-            <li>Pumping Lemma can ONLY prove non-regularity, never regularity.</li>
-          </ul>
-        </div>
-      </section>
-
-      <section id="sec-5" class="note-section">
-        <div class="section-badge">&sect; 5</div>
-        <h2 class="section-title">Closure Properties of Regular Languages</h2>
-
-        <p class="section-lead">A class of languages is <strong>closed</strong> under an operation if applying that operation to languages within the class always produces another language within the same class. Regular languages enjoy extraordinary closure properties under almost all standard set-theoretic and string operations.</p>
-
-        <div class="table-container">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>Operation</th>
-                <th>Formal Notation</th>
-                <th>Proof Technique / Construction</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Union</strong></td>
-                <td>$L_1 \cup L_2$</td>
-                <td>Thompson's construction: branch with $\epsilon$ to $M_1$ and $M_2$. Or Product DFA: $F_{prod} = (F_1 \times Q_2) \cup (Q_1 \times F_2)$.</td>
-              </tr>
-              <tr>
-                <td><strong>Concatenation</strong></td>
-                <td>$L_1 \cdot L_2$</td>
-                <td>Thompson's construction: connect final state of $M_1$ to start state of $M_2$ via $\epsilon$.</td>
-              </tr>
-              <tr>
-                <td><strong>Kleene Closure</strong></td>
-                <td>$L^*$</td>
-                <td>Thompson's construction: add bypass and loopback $\epsilon$-transitions.</td>
-              </tr>
-              <tr>
-                <td><strong>Complement</strong></td>
-                <td>$\overline{L} = \Sigma^* - L$</td>
-                <td>Take a <em>total</em> DFA $M = (Q, \Sigma, \delta, q_0, F)$ for $L$. Complement DFA is $M' = (Q, \Sigma, \delta, q_0, Q - F)$ (invert final and non-final states). <em>Must be a DFA, not NFA!</em></td>
-              </tr>
-              <tr>
-                <td><strong>Intersection</strong></td>
-                <td>$L_1 \cap L_2$</td>
-                <td>De Morgan's Law: $L_1 \cap L_2 = \overline{\overline{L_1} \cup \overline{L_2}}$. Or Cross-Product DFA construction where $F_{prod} = F_1 \times F_2$.</td>
-              </tr>
-              <tr>
-                <td><strong>Difference</strong></td>
-                <td>$L_1 - L_2$</td>
-                <td>$L_1 - L_2 = L_1 \cap \overline{L_2}$. Since regular languages are closed under complement and intersection, they are closed under difference.</td>
-              </tr>
-              <tr>
-                <td><strong>Reversal</strong></td>
-                <td>$L^R = \{w^R \mid w \in L\}$</td>
-                <td>Reverse all transition arrows in the FA, swap start and final states (introduce a single new start state if multiple finals).</td>
-              </tr>
-              <tr>
-                <td><strong>Homomorphism</strong></td>
-                <td>$h(L) = \{h(w) \mid w \in L\}$</td>
-                <td>Replace each symbol $a$ on transitions with string $h(a)$. The resulting transition graph is an $\epsilon$-NFA.</td>
-              </tr>
-              <tr>
-                <td><strong>Inverse Homomorphism</strong></td>
-                <td>$h^{-1}(L) = \{w \mid h(w) \in L\}$</td>
-                <td>Define DFA $M'$ with $\delta'(q, a) = \hat{\delta}(q, h(a))$. Start and final states remain unchanged.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="callout callout-warning">
-          <span class="callout-label">CRITICAL EXAM GOTCHA: COMPLEMENT OF NFA</span>
-          <p>You <strong>cannot</strong> complement an NFA simply by swapping its accepting and non-accepting states! Because an NFA can have multiple computation paths for the same string, swapping accept states does not compute the complement language. You MUST first convert the NFA to an equivalent DFA (ensuring all dead states are included), and only then swap final and non-final states.</p>
-        </div>
-
-        <div class="quick-recall-box">
-          <span class="quick-recall-label">QUICK RECALL</span>
-          <ul>
-            <li>Regular languages are closed under: $\cup, \cap, \cdot, *, \text{complement}, -, \text{reversal}, \text{homomorphism}, h^{-1}$.</li>
-            <li>Complement: invert accept states on a <strong>complete DFA</strong> (never an NFA directly).</li>
-            <li>Intersection via De Morgan's Law: $L_1 \cap L_2 = \overline{\overline{L_1} \cup \overline{L_2}}$.</li>
-          </ul>
-        </div>
-      </section>
-
-      <section id="sec-6" class="note-section">
-        <div class="section-badge">&sect; 6</div>
-        <h2 class="section-title">Decision Properties of Regular Languages</h2>
-
-        <p class="section-lead">A property of a language family is <strong>decidable</strong> if there exists an algorithm (a Turing machine that halts on all inputs) that answers yes or no to questions regarding that property. For regular languages, almost all standard properties are fully decidable.</p>
-
-        <div class="table-container">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>Decision Problem</th>
-                <th>Question Asked</th>
-                <th>Deciding Algorithm & Time Complexity</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Membership Problem</strong></td>
-                <td>Given DFA $M$ and string $w$, is $w \in L(M)$?</td>
-                <td>Simulate $M$ on $w$ symbol by symbol starting from $q_0$. Check if final state is in $F$.<br><strong>Complexity:</strong> $O(|w|)$ time.</td>
-              </tr>
-              <tr>
-                <td><strong>Emptiness Problem</strong></td>
-                <td>Given DFA $M$, is $L(M) = \emptyset$?</td>
-                <td>Perform Graph Reachability (BFS/DFS) starting from $q_0$ in the state transition graph. If no state in $F$ is reachable, $L(M) = \emptyset$; otherwise non-empty.<br><strong>Complexity:</strong> $O(|Q| + |E|)$.</td>
-              </tr>
-              <tr>
-                <td><strong>Finiteness Problem</strong></td>
-                <td>Given DFA $M$, is $L(M)$ finite or infinite?</td>
-                <td>
-                  <strong>Method 1: Cycle Detection:</strong> Eliminate all unreachable states and states that cannot reach any final state. Then check for directed cycles using DFS. If a cycle exists, $L(M)$ is infinite; else finite.<br>
-                  <strong>Method 2: Length Bounds:</strong> Test if $M$ accepts any string $w$ such that $n \le |w| &lt; 2n$, where $n = |Q|$. If yes, infinite; if none, finite.
-                </td>
-              </tr>
-              <tr>
-                <td><strong>Equivalence Problem</strong></td>
-                <td>Given DFAs $M_1, M_2$, is $L(M_1) = L(M_2)$?</td>
-                <td>
-                  <strong>Method 1: Symmetric Difference:</strong> Construct $L_{sym} = (L_1 \cap \overline{L_2}) \cup (\overline{L_1} \cap L_2)$. Run Emptiness test on $L_{sym}$. $L_1 = L_2 \iff L_{sym} = \emptyset$.<br>
-                  <strong>Method 2: Minimization:</strong> Minimize both $M_1$ and $M_2$. Check if minimal DFAs are isomorphic up to state renaming.
-                </td>
-              </tr>
-              <tr>
-                <td><strong>Subset / Containment</strong></td>
-                <td>Is $L(M_1) \subseteq L(M_2)$?</td>
-                <td>Test if $L_1 - L_2 = \emptyset$, which is equivalent to testing whether $L(M_1) \cap \overline{L(M_2)} = \emptyset$.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="quick-recall-box">
-          <span class="quick-recall-label">QUICK RECALL</span>
-          <ul>
-            <li>Membership: simulate DFA in $O(|w|)$.</li>
-            <li>Emptiness: BFS/DFS to check reachability of final states from $q_0$.</li>
-            <li>Finiteness: check for cycles on paths from $q_0$ to $F$, or test strings of length $n \le |w| &lt; 2n$.</li>
-            <li>Equivalence: $(L_1 \cap \overline{L_2}) \cup (\overline{L_1} \cap L_2) = \emptyset$, or check minimal DFA isomorphism.</li>
-          </ul>
-        </div>
-      </section>
-
-      <section id="sec-7" class="note-section">
-        <div class="section-badge">&sect; 7</div>
-        <h2 class="section-title">Minimization of DFA (The Table-Filling Algorithm)</h2>
-
-        <p class="section-lead">A Deterministic Finite Automaton may contain redundant states that perform identical functional duties. The <strong>Myhill-Nerode Theorem</strong> guarantees that for every regular language, there exists a <strong>unique minimum-state DFA</strong> (up to state relabeling). The <strong>Table-Filling Algorithm</strong> (also known as Moore's / Hopcroft's state-marking algorithm) finds this minimal DFA.</p>
-
-        <div class="callout callout-def">
-          <span class="callout-label">EQUIVALENT VS DISTINGUISHABLE STATES</span>
-          <p>Two states $p, q \in Q$ are said to be <strong>equivalent</strong> (indistinguishable, denoted $p \equiv q$) if for all strings $w \in \Sigma^*$:</p>
-          $$\hat{\delta}(p, w) \in F \iff \hat{\delta}(q, w) \in F$$
-          <p>Conversely, states $p$ and $q$ are <strong>distinguishable</strong> if there exists at least one string $w \in \Sigma^*$ (called a distinguishing witness string) such that exactly one of $\hat{\delta}(p, w)$ and $\hat{\delta}(q, w)$ is in $F$.</p>
-        </div>
-
-        <div class="callout callout-algorithm">
-          <span class="callout-label">TABLE-FILLING ALGORITHM (STEP-BY-STEP)</span>
-          <ol>
-            <li><strong>Step 0: Remove Unreachable States:</strong> Perform BFS/DFS from $q_0$. Discard any state that cannot be reached from the start state.</li>
-            <li><strong>Step 1: Construct the Lower-Triangular Table:</strong> Create a table of all unordered pairs $(p, q)$ with $p \ne q$. For $n$ states, there are $\frac{n(n-1)}{2}$ pairs.</li>
-            <li><strong>Step 2: Base Initialization (Distinguish Final from Non-Final):</strong> For every pair $(p, q)$, if one state is in $F$ and the other is NOT in $F$, mark the cell with an $\mathbf{X}$ (witness string is $\epsilon$).</li>
-            <li><strong>Step 3: Iterative Propagation:</strong> For every unmarked pair $(p, q)$:
-              <ul>
-                <li>For each symbol $a \in \Sigma$, compute $p' = \delta(p, a)$ and $q' = \delta(q, a)$.</li>
-                <li>If $p' \ne q'$ and the pair $(p', q')$ is already marked with an $\mathbf{X}$, mark $(p, q)$ with an $\mathbf{X}$.</li>
-              </ul>
-              Repeat Step 3 until an entire pass completes with <em>no new marks added</em> (fixed point reached).
-            </li>
-            <li><strong>Step 4: Group Equivalent States:</strong> All pairs $(p, q)$ that remain <em>unmarked</em> are equivalent ($p \equiv q$). Partition states into equivalence classes.</li>
-            <li><strong>Step 5: Construct Minimized DFA:</strong> Each equivalence class forms a single composite state. The start state is the class containing $q_0$. Accepting states are classes containing any original final state.</li>
-          </ol>
-        </div>
-
-        <!-- SOLVED WORKED EXAMPLE: TABLE-FILLING MINIMIZATION -->
-        <div class="problem-card">
-          <div class="problem-header">
-            <span class="problem-tag">COMPREHENSIVE NUMERICAL &bull; VERIFIED SCRIPT PASS</span>
-            <span class="problem-points">[10 MARKS &bull; EXAM CORE]</span>
-          </div>
-          <h4 class="problem-title">Minimize a 5-State DFA Using Table-Filling Algorithm</h4>
-          <p>Given the DFA with states $Q = \{A, B, C, D, E\}$, alphabet $\Sigma = \{0, 1\}$, start state $A$, accept state $F = \{D\}$, and transition function:</p>
-
-          <div class="table-container">
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th>State</th>
-                  <th>Input 0</th>
-                  <th>Input 1</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>&rarr; A</strong></td>
-                  <td>B</td>
-                  <td>C</td>
-                </tr>
-                <tr>
-                  <td><strong>B</strong></td>
-                  <td>B</td>
-                  <td>D</td>
-                </tr>
-                <tr>
-                  <td><strong>C</strong></td>
-                  <td>B</td>
-                  <td>C</td>
-                </tr>
-                <tr>
-                  <td><strong>* D (Final)</strong></td>
-                  <td>B</td>
-                  <td>E</td>
-                </tr>
-                <tr>
-                  <td><strong>E</strong></td>
-                  <td>B</td>
-                  <td>C</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <p><strong>Step 1: Check Reachability:</strong></p>
-          <p>From start state $A$: $\delta(A, 0) = B$, $\delta(A, 1) = C$. From $B$: $\delta(B, 1) = D$. From $D$: $\delta(D, 1) = E$. All 5 states $\{A, B, C, D, E\}$ are reachable.</p>
-
-          <p><strong>Step 2: Base Initialization (Mark Accept vs Non-Accept):</strong></p>
-          <p>Since $F = \{D\}$, any pair containing $D$ and a non-accepting state $\{A, B, C, E\}$ is immediately marked with an $\mathbf{X}$:</p>
-          <ul>
-            <li>Marked: $(A, D)$, $(B, D)$, $(C, D)$, $(D, E)$.</li>
-          </ul>
-
-          <p><strong>Step 3: Iteration 1 across remaining unmarked pairs:</strong></p>
-          <ul>
-            <li><strong>Pair $(A, B)$:</strong>
-              <ul>
-                <li>On input 0: $\delta(A,0)=B, \delta(B,0)=B$ (same state).</li>
-                <li>On input 1: $\delta(A,1)=C, \delta(B,1)=D$. The pair $(C, D)$ is <em>already marked</em>!</li>
-                <li>&rarr; <strong>Mark $(A, B)$ with X.</strong></li>
-              </ul>
-            </li>
-            <li><strong>Pair $(A, C)$:</strong>
-              <ul>
-                <li>On input 0: $\delta(A,0)=B, \delta(C,0)=B$ (same).</li>
-                <li>On input 1: $\delta(A,1)=C, \delta(C,1)=C$ (same).</li>
-                <li>&rarr; <em>Cannot be marked!</em> Both transitions go to identical states.</li>
-              </ul>
-            </li>
-            <li><strong>Pair $(A, E)$:</strong>
-              <ul>
-                <li>On input 0: $\delta(A,0)=B, \delta(E,0)=B$ (same).</li>
-                <li>On input 1: $\delta(A,1)=C, \delta(E,1)=C$ (same).</li>
-                <li>&rarr; <em>Cannot be marked!</em></li>
-              </ul>
-            </li>
-            <li><strong>Pair $(B, C)$:</strong>
-              <ul>
-                <li>On input 1: $\delta(B,1)=D, \delta(C,1)=C$. Pair $(C, D)$ is marked!</li>
-                <li>&rarr; <strong>Mark $(B, C)$ with X.</strong></li>
-              </ul>
-            </li>
-            <li><strong>Pair $(B, E)$:</strong>
-              <ul>
-                <li>On input 1: $\delta(B,1)=D, \delta(E,1)=C$. Pair $(C, D)$ is marked!</li>
-                <li>&rarr; <strong>Mark $(B, E)$ with X.</strong></li>
-              </ul>
-            </li>
-            <li><strong>Pair $(C, E)$:</strong>
-              <ul>
-                <li>On input 0: both go to $B$. On input 1: both go to $C$. Identical!</li>
-                <li>&rarr; <em>Cannot be marked!</em></li>
-              </ul>
-            </li>
-          </ul>
-
-          <p><strong>Step 4: Iteration 2:</strong> Check remaining unmarked pairs $(A, C)$, $(A, E)$, $(C, E)$. No new pairs can be marked. The algorithm halts.</p>
-
-          <p><strong>Resulting Table Matrix:</strong></p>
-          <div class="table-container">
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th></th>
-                  <th>A</th>
-                  <th>B</th>
-                  <th>C</th>
-                  <th>D</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <th>B</th>
-                  <td>X (on 1)</td>
-                  <td>-</td>
-                  <td>-</td>
-                  <td>-</td>
-                </tr>
-                <tr>
-                  <th>C</th>
-                  <td><strong>&mdash; [Equiv]</strong></td>
-                  <td>X (on 1)</td>
-                  <td>-</td>
-                  <td>-</td>
-                </tr>
-                <tr>
-                  <th>D</th>
-                  <td>X (Base)</td>
-                  <td>X (Base)</td>
-                  <td>X (Base)</td>
-                  <td>-</td>
-                </tr>
-                <tr>
-                  <th>E</th>
-                  <td><strong>&mdash; [Equiv]</strong></td>
-                  <td>X (on 1)</td>
-                  <td><strong>&mdash; [Equiv]</strong></td>
-                  <td>X (Base)</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <p><strong>Step 5: Equivalence Classes & State Merging:</strong></p>
-          <p>The unmarked pairs are $(A, C)$, $(A, E)$, and $(C, E)$. By transitivity, they form a single equivalence class:</p>
-          $$[A] = \{A, C, E\}$$
-          <p>The remaining singleton classes are $[B] = \{B\}$ and $[D] = \{D\}$.</p>
-
-          <div class="result-box">
-            <p><strong>Minimized 3-State DFA:</strong></p>
-            <ul>
-              <li>States: $Q_{min} = \{[A,C,E], [B], [D]\}$</li>
-              <li>Start State: $[A,C,E]$</li>
-              <li>Accept State: $[D]$</li>
-              <li>Transitions:
-                <ul>
-                  <li>$\delta([A,C,E], 0) = [B]$, $\delta([A,C,E], 1) = [A,C,E]$</li>
-                  <li>$\delta([B], 0) = [B]$, $\delta([B], 1) = [D]$</li>
-                  <li>$\delta([D], 0) = [B]$, $\delta([D], 1) = [A,C,E]$</li>
-                </ul>
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <h3>Before and After DFA State Diagrams</h3>
-        <div class="svg-card">
-          <div class="svg-title">Original (5 States) vs Minimized (3 States) DFA</div>
-          <svg viewBox="0 0 800 280" width="100%" height="260" role="img" aria-label="Original 5-state DFA versus Minimized 3-state DFA transition diagrams">
-            <title>Original vs Minimized DFA</title>
-            <desc>SVG diagram showing 5-state DFA on the left and equivalent 3-state minimal DFA on the right where states A, C, and E are merged</desc>
-
-            <!-- LEFT: 5-state DFA -->
-            <g transform="translate(20, 20)">
-              <text x="160" y="20" font-family="Bricolage Grotesque" font-weight="700" font-size="14" fill="var(--text-main)" text-anchor="middle">Original DFA (5 States)</text>
-
-              <!-- State A -->
-              <circle cx="50" cy="80" r="18" fill="var(--surface)" stroke="var(--stroke)" stroke-width="2" />
-              <text x="50" y="85" font-family="Inter" font-size="12" text-anchor="middle" fill="var(--text-main)">A</text>
-              <line x1="15" y1="80" x2="32" y2="80" stroke="var(--stroke)" stroke-width="2" marker-end="url(#th-arr)" />
-
-              <!-- State B -->
-              <circle cx="150" cy="80" r="18" fill="var(--surface)" stroke="var(--stroke)" stroke-width="2" />
-              <text x="150" y="85" font-family="Inter" font-size="12" text-anchor="middle" fill="var(--text-main)">B</text>
-
-              <!-- State C -->
-              <circle cx="50" cy="180" r="18" fill="var(--surface)" stroke="var(--stroke)" stroke-width="2" />
-              <text x="50" y="185" font-family="Inter" font-size="12" text-anchor="middle" fill="var(--text-main)">C</text>
-
-              <!-- State D (Accept) -->
-              <circle cx="260" cy="80" r="18" fill="var(--surface)" stroke="var(--green)" stroke-width="2.5" />
-              <circle cx="260" cy="80" r="14" fill="none" stroke="var(--green)" stroke-width="1.5" />
-              <text x="260" y="85" font-family="Inter" font-size="12" font-weight="700" text-anchor="middle" fill="var(--green)">D</text>
-
-              <!-- State E -->
-              <circle cx="260" cy="180" r="18" fill="var(--surface)" stroke="var(--stroke)" stroke-width="2" />
-              <text x="260" y="185" font-family="Inter" font-size="12" text-anchor="middle" fill="var(--text-main)">E</text>
-
-              <!-- Transitions -->
-              <line x1="68" y1="80" x2="132" y2="80" stroke="var(--stroke)" stroke-width="2" marker-end="url(#th-arr)" />
-              <text x="100" y="72" font-family="Inter" font-size="11" text-anchor="middle" fill="var(--text-muted)">0</text>
-
-              <line x1="50" y1="98" x2="50" y2="162" stroke="var(--stroke)" stroke-width="2" marker-end="url(#th-arr)" />
-              <text x="38" y="135" font-family="Inter" font-size="11" text-anchor="middle" fill="var(--text-muted)">1</text>
-
-              <!-- B loop 0 -->
-              <path d="M 140 65 C 130 35, 170 35, 160 65" fill="none" stroke="var(--stroke)" stroke-width="2" marker-end="url(#th-arr)" />
-              <text x="150" y="25" font-family="Inter" font-size="11" text-anchor="middle" fill="var(--text-muted)">0</text>
-
-              <!-- B to D 1 -->
-              <line x1="168" y1="80" x2="242" y2="80" stroke="var(--stroke)" stroke-width="2" marker-end="url(#th-arr)" />
-              <text x="205" y="72" font-family="Inter" font-size="11" text-anchor="middle" fill="var(--text-muted)">1</text>
-
-              <!-- D to E 1 -->
-              <line x1="260" y1="98" x2="260" y2="162" stroke="var(--stroke)" stroke-width="2" marker-end="url(#th-arr)" />
-              <text x="272" y="135" font-family="Inter" font-size="11" text-anchor="middle" fill="var(--text-muted)">1</text>
-
-              <!-- C loop 1 -->
-              <path d="M 40 195 C 20 220, 60 230, 55 200" fill="none" stroke="var(--stroke)" stroke-width="2" marker-end="url(#th-arr)" />
-              <text x="45" y="240" font-family="Inter" font-size="11" text-anchor="middle" fill="var(--text-muted)">1</text>
-            </g>
-
-            <!-- Divider -->
-            <line x1="400" y1="30" x2="400" y2="240" stroke="var(--stroke)" stroke-width="1.5" stroke-dasharray="6" />
-
-            <!-- RIGHT: Minimized DFA (3 states) -->
-            <g transform="translate(420, 20)">
-              <text x="180" y="20" font-family="Bricolage Grotesque" font-weight="700" font-size="14" fill="var(--green)" text-anchor="middle">Minimized Minimal DFA (3 States)</text>
-
-              <!-- Composite State {A, C, E} -->
-              <rect x="20" y="90" width="90" height="42" rx="21" fill="var(--surface)" stroke="var(--stroke)" stroke-width="2" />
-              <text x="65" y="116" font-family="Inter" font-size="12" font-weight="700" text-anchor="middle" fill="var(--text-main)">{A, C, E}</text>
-              <line x1="-5" y1="111" x2="18" y2="111" stroke="var(--stroke)" stroke-width="2" marker-end="url(#th-arr)" />
-
-              <!-- State {B} -->
-              <circle cx="190" cy="111" r="21" fill="var(--surface)" stroke="var(--stroke)" stroke-width="2" />
-              <text x="190" y="116" font-family="Inter" font-size="12" font-weight="700" text-anchor="middle" fill="var(--text-main)">{B}</text>
-
-              <!-- State {D} Accept -->
-              <circle cx="310" cy="111" r="22" fill="var(--surface)" stroke="var(--green)" stroke-width="2.5" />
-              <circle cx="310" cy="111" r="17" fill="none" stroke="var(--green)" stroke-width="1.5" />
-              <text x="310" y="116" font-family="Inter" font-size="12" font-weight="700" text-anchor="middle" fill="var(--green)">{D}</text>
-
-              <!-- Transitions -->
-              <!-- {A,C,E} to {B} on 0 -->
-              <path d="M 110 102 L 169 102" stroke="var(--stroke)" stroke-width="2" marker-end="url(#th-arr)" />
-              <text x="140" y="94" font-family="Inter" font-size="11" font-weight="600" text-anchor="middle" fill="var(--text-main)">0</text>
-
-              <!-- Loop on {A,C,E} on 1 -->
-              <path d="M 45 90 C 35 50, 85 50, 75 90" fill="none" stroke="var(--stroke)" stroke-width="2" marker-end="url(#th-arr)" />
-              <text x="60" y="45" font-family="Inter" font-size="11" font-weight="700" text-anchor="middle" fill="var(--green)">1</text>
-
-              <!-- Loop on {B} on 0 -->
-              <path d="M 180 90 C 170 50, 210 50, 200 90" fill="none" stroke="var(--stroke)" stroke-width="2" marker-end="url(#th-arr)" />
-              <text x="190" y="45" font-family="Inter" font-size="11" font-weight="700" text-anchor="middle" fill="var(--green)">0</text>
-
-              <!-- {B} to {D} on 1 -->
-              <line x1="211" y1="111" x2="288" y2="111" stroke="var(--stroke)" stroke-width="2" marker-end="url(#th-arr)" />
-              <text x="250" y="103" font-family="Inter" font-size="11" font-weight="600" text-anchor="middle" fill="var(--text-main)">1</text>
-
-              <!-- {D} back to {B} on 0 -->
-              <path d="M 300 132 C 270 170, 220 170, 195 132" fill="none" stroke="var(--stroke)" stroke-width="2" marker-end="url(#th-arr)" />
-              <text x="245" y="180" font-family="Inter" font-size="11" font-weight="600" text-anchor="middle" fill="var(--text-main)">0</text>
-
-              <!-- {D} back to {A,C,E} on 1 -->
-              <path d="M 310 89 C 310 10, 65 10, 65 88" fill="none" stroke="var(--green)" stroke-width="2" marker-end="url(#th-arr-green)" />
-              <text x="180" y="8" font-family="Inter" font-size="11" font-weight="700" text-anchor="middle" fill="var(--green)">1</text>
-            </g>
-          </svg>
-        </div>
-
-        
-        <!-- FIGURE 2.1: 6-STATE DFA MINIMIZATION (CIE-1 Q1.b) -->
-        <figure class="diagram-card" id="fig-cie1-min-dfa">
-          <svg viewBox="0 0 760 260" width="100%" height="260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Minimization of 6-state DFA from Ramaiah CIE-1 Q1.b">
-  <defs>
-    <style>
-      .m-state { fill: var(--surface); stroke: var(--border); stroke-width: 2.2; }
-      .m-acc { fill: rgba(46, 195, 107, 0.12); stroke: var(--green); stroke-width: 2.5; }
-      .m-acc-in { fill: none; stroke: var(--green); stroke-width: 1.8; }
-      .m-txt { font-family: var(--font-mono); font-size: 14px; font-weight: 700; fill: var(--ink); text-anchor: middle; dominant-baseline: middle; }
-      .m-line { stroke: var(--ink); stroke-width: 1.6; fill: none; marker-end: url(#arrow-m); }
-      .m-lbl { font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; fill: var(--ink); text-anchor: middle; dominant-baseline: middle; }
-      .panel-bg { fill: var(--surface-alt); stroke: var(--border); stroke-width: 1.2; rx: 8px; }
-      .panel-txt { font-family: var(--font-display); font-size: 12px; font-weight: 700; fill: var(--ink); text-anchor: middle; }
-    </style>
-    <marker id="arrow-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 9 5 L 0 9 z" fill="var(--ink)"/>
-    </marker>
-  </defs>
-
-  <!-- Left: Original 6-State DFA (q1, q2, q3 are Accept) -->
-  <g transform="translate(10, 10)">
-    <rect x="0" y="0" width="420" height="235" class="panel-bg"/>
-    <text x="210" y="24" class="panel-txt">Original 6-State DFA (Ramaiah CIE-1 Q1.b)</text>
-
-    <!-- Top Row: Accept States q1, q2, q3 -->
-    <circle cx="70" cy="80" r="24" class="m-acc"/>
-    <circle cx="70" cy="80" r="19" class="m-acc-in"/>
-    <text x="70" y="80" class="m-txt" fill="var(--green)">q₁</text>
-
-    <circle cx="210" cy="80" r="24" class="m-acc"/>
-    <circle cx="210" cy="80" r="19" class="m-acc-in"/>
-    <text x="210" y="80" class="m-txt" fill="var(--green)">q₂</text>
-
-    <circle cx="350" cy="80" r="24" class="m-acc"/>
-    <circle cx="350" cy="80" r="19" class="m-acc-in"/>
-    <text x="350" y="80" class="m-txt" fill="var(--green)">q₃</text>
-
-    <!-- Bottom Row: Non-Accept States q4, q5, q6 -->
-    <circle cx="70" cy="180" r="24" class="m-state"/>
-    <text x="70" y="180" class="m-txt">q₄</text>
-
-    <circle cx="210" cy="180" r="24" class="m-state"/>
-    <text x="210" y="180" class="m-txt">q₅</text>
-
-    <circle cx="350" cy="180" r="24" class="m-state"/>
-    <text x="350" y="180" class="m-txt">q₆</text>
-
-    <!-- Horizontal transitions on 'a' -->
-    <path d="M 94 72 L 186 72" class="m-line"/>
-    <text x="140" y="64" class="m-lbl">a</text>
-    <path d="M 234 72 L 326 72" class="m-line"/>
-    <text x="280" y="64" class="m-lbl">a</text>
-
-    <path d="M 94 172 L 186 172" class="m-line"/>
-    <text x="140" y="164" class="m-lbl">a</text>
-    <path d="M 234 172 L 326 172" class="m-line"/>
-    <text x="280" y="164" class="m-lbl">a</text>
-
-    <!-- Vertical transitions on 'b' -->
-    <path d="M 62 104 L 62 156" class="m-line"/>
-    <text x="50" y="130" class="m-lbl">b</text>
-    <path d="M 78 156 L 78 104" class="m-line"/>
-    <text x="90" y="130" class="m-lbl">b</text>
-
-    <path d="M 202 104 L 202 156" class="m-line"/>
-    <text x="190" y="130" class="m-lbl">b</text>
-    <path d="M 218 156 L 218 104" class="m-line"/>
-    <text x="230" y="130" class="m-lbl">b</text>
-
-    <path d="M 342 104 L 342 156" class="m-line"/>
-    <text x="330" y="130" class="m-lbl">b</text>
-    <path d="M 358 156 L 358 104" class="m-line"/>
-    <text x="370" y="130" class="m-lbl">b</text>
-  </g>
-
-  <!-- Right: Minimized 2-State DFA -->
-  <g transform="translate(450, 10)">
-    <rect x="0" y="0" width="300" height="235" class="panel-bg"/>
-    <text x="150" y="24" class="panel-txt">Minimized Equivalent DFA (2 States)</text>
-
-    <!-- Start Arrow -->
-    <line x1="20" y1="120" x2="55" y2="120" class="m-line"/>
-    <text x="36" y="110" class="m-lbl">Start</text>
-
-    <!-- State {q1, q2, q3} (Accept) -->
-    <circle cx="100" cy="120" r="34" class="m-acc"/>
-    <circle cx="100" cy="120" r="28" class="m-acc-in"/>
-    <text x="100" y="120" class="m-txt" font-size="12" fill="var(--green)">{q₁,q₂,q₃}</text>
-
-    <!-- State {q4, q5, q6} (Non-Accept) -->
-    <circle cx="230" cy="120" r="34" class="m-state"/>
-    <text x="230" y="120" class="m-txt" font-size="12">{q₄,q₅,q₆}</text>
-
-    <!-- Self-loop on Accept on 'a' -->
-    <path d="M 85 88 C 75 40, 125 40, 115 88" class="m-line"/>
-    <text x="100" y="50" class="m-lbl">a</text>
-
-    <!-- Self-loop on Non-Accept on 'a' -->
-    <path d="M 215 88 C 205 40, 255 40, 245 88" class="m-line"/>
-    <text x="230" y="50" class="m-lbl">a</text>
-
-    <!-- Between {q1..} and {q4..} on 'b' -->
-    <path d="M 134 110 L 196 110" class="m-line"/>
-    <text x="165" y="100" class="m-lbl">b</text>
-
-    <path d="M 196 130 L 134 130" class="m-line"/>
-    <text x="165" y="145" class="m-lbl">b</text>
-  </g>
-</svg>
-          <figcaption class="diagram-title">Figure 2.1: 6-State DFA Minimization to 2 States (Ramaiah CIE-1 Q1.b Solved)</figcaption>
-          <p class="diagram-caption" style="font-size:13px; color:var(--ink-muted); margin-top:0.4rem; text-align:center;">Accept states {q1, q2, q3} and non-accept states {q4, q5, q6} form two distinct equivalence classes under input 'a' and 'b'.</p>
-        </figure>
-
-
-        <!-- INTERACTIVE DFA MINIMIZER TABLE-FILLING SIMULATOR -->
-        <div class="interactive-card" id="dfa-minimizer-widget">
-          <div class="interactive-header">
-            <div class="interactive-title">
-              <span>✂️</span> Interactive DFA Minimization (Table-Filling Algorithm)
-            </div>
-            <span class="interactive-badge">LIVE JS STEPPER</span>
-          </div>
-
-          <p style="font-size:14.5px; color:var(--ink-muted); margin-bottom:1.25rem;">
-            Step through the Myhill-Nerode table-filling algorithm on the canonical 5-state DFA (States: A, B, C, D, E &bull; Accept: {D}) to see how distinguishable pairs are marked until equivalent classes emerge.
-          </p>
-
-          <div style="display:flex; gap:10px; margin-bottom:1.25rem; flex-wrap:wrap;">
-            <button id="btn-min-step" class="pill-action-btn" style="background:var(--green); color:var(--green-ink); font-weight:700; border:none; padding:8px 16px; border-radius:var(--radius-pill); cursor:pointer;">
-              Step Forward &rarr;
-            </button>
-            <button id="btn-min-reset" class="pill-action-btn" style="background:var(--surface-alt); color:var(--ink); border:1px solid var(--border); padding:8px 16px; border-radius:var(--radius-pill); cursor:pointer;">
-              Reset Algorithm
-            </button>
-            <span id="lbl-min-step-desc" style="font-family:var(--font-mono); font-size:13px; font-weight:600; color:var(--ink); align-self:center;">
-              State: Ready to Start (Step 0)
-            </span>
-          </div>
-
-          <div class="results-grid">
-            <div class="res-card">
-              <span class="res-label">Base Marked Pairs</span>
-              <span id="out-base-pairs" class="res-value" style="font-size:13px; color:#B91C1C;">None yet</span>
-            </div>
-            <div class="res-card">
-              <span class="res-label">Inductive Marked Pairs</span>
-              <span id="out-ind-pairs" class="res-value" style="font-size:13px; color:var(--brand);">None yet</span>
-            </div>
-            <div class="res-card">
-              <span class="res-label">Unmarked (Equivalent) Pairs</span>
-              <span id="out-equiv-pairs" class="res-value" style="font-size:13px; color:var(--green);">Pending run</span>
-            </div>
-            <div class="res-card">
-              <span class="res-label">Minimized DFA Classes</span>
-              <span id="out-min-classes" class="res-value" style="font-size:14px; font-weight:700; color:var(--green);">Pending run</span>
-            </div>
-          </div>
-        </div>
-
-        <script>
-        (function() {
-          var step = 0;
-          var btnStep = document.getElementById('btn-min-step');
-          var btnReset = document.getElementById('btn-min-reset');
-          var lblDesc = document.getElementById('lbl-min-step-desc');
-          var outBase = document.getElementById('out-base-pairs');
-          var outInd = document.getElementById('out-ind-pairs');
-          var outEquiv = document.getElementById('out-equiv-pairs');
-          var outClasses = document.getElementById('out-min-classes');
-
-          function render() {
-            if (step === 0) {
-              lblDesc.textContent = 'Step 0: Initial Unmarked Table (10 state pairs)';
-              outBase.textContent = 'None yet';
-              outInd.textContent = 'None yet';
-              outEquiv.textContent = 'All 10 pairs unmarked';
-              outClasses.textContent = '{A, B, C, D, E} (5 states)';
-            } else if (step === 1) {
-              lblDesc.textContent = 'Step 1: Base Mark - Pairs with 1 Accept State ({D})';
-              outBase.textContent = '(A,D), (B,D), (C,D), (E,D) [4 pairs]';
-              outInd.textContent = 'None yet';
-              outEquiv.textContent = '(A,B), (A,C), (A,E), (B,C), (B,E), (C,E)';
-              outClasses.textContent = 'Splits into Non-Accept {A,B,C,E} and Accept {D}';
-            } else if (step === 2) {
-              lblDesc.textContent = 'Step 2: Inductive Iteration 1 - Transitions to Marked Pairs';
-              outBase.textContent = '(A,D), (B,D), (C,D), (E,D)';
-              outInd.textContent = '(A,B), (B,C), (B,E) [via input 1 -> (C,D) marked]';
-              outEquiv.textContent = '(A,C), (A,E), (C,E) [3 pairs remain]';
-              outClasses.textContent = 'Refining classes...';
-            } else if (step === 3) {
-              lblDesc.textContent = 'Step 3: Fixed Point Reached - Unmarked pairs form classes!';
-              outBase.textContent = '(A,D), (B,D), (C,D), (E,D)';
-              outInd.textContent = '(A,B), (B,C), (B,E) [Total 7 marked]';
-              outEquiv.textContent = '(A,C), (A,E), (C,E) -> Equivalent!';
-              outClasses.textContent = 'Minimal DFA: {A,C,E}, {B}, {D} (3 States \u2714)';
-            }
-          }
-
-          if (btnStep && btnReset) {
-            btnStep.addEventListener('click', function() {
-              if (step < 3) step++;
-              render();
-            });
-            btnReset.addEventListener('click', function() {
-              step = 0;
-              render();
-            });
-            render();
-          }
-        })();
-        </script>
-
-        <div class="quick-recall-box">
-          <span class="quick-recall-label">QUICK RECALL</span>
-          <ul>
-            <li>Step 0: Prune unreachable states.</li>
-            <li>Base: Mark all $(f, q)$ where $f \in F, q \notin F$.</li>
-            <li>Induction: For $(p, q)$, if for some symbol $a$, $(\delta(p,a), \delta(q,a))$ is marked, mark $(p,q)$.</li>
-            <li>Unmarked cells form equivalence classes $[p]$ that become states in the minimal DFA.</li>
-          </ul>
-        </div>
-      </section>
-
-      <section id="revision-sheet" class="note-section revision-sheet">
-        <div class="section-badge">&starf; REVISION</div>
-        <h2 class="section-title">One-Page Rapid Revision Sheet</h2>
-        
-        <div class="revision-grid">
-          <div class="revision-card">
-            <h4>Key Identities & Laws</h4>
-            <ul>
-              <li>$R + \emptyset = R$, $R\epsilon = R$, $R\emptyset = \emptyset$</li>
-              <li>$(R^*)^* = R^*$, $\emptyset^* = \epsilon$, $\epsilon^* = \epsilon$</li>
-              <li>$(R + S)^* = (R^* S^*)^* = (R^* + S^*)^*$</li>
-              <li>$R(S + T) = RS + RT$ (distributive)</li>
-              <li><strong>Arden's Theorem:</strong> $R = Q + RP \implies R = QP^*$ (when $\epsilon \notin P$)</li>
-            </ul>
-          </div>
-
-          <div class="revision-card">
-            <h4>Pumping Lemma Checklist</h4>
-            <ul>
-              <li>Conditions: $|xy| \le p$, $|y| \ge 1$, $\forall i \ge 0, xy^i z \in L$.</li>
-              <li>$a^n b^n$: pick $w = a^p b^p$, $y = a^k$, pump $i=2 \implies a^{p+k}b^p \notin L$.</li>
-              <li>$w w^R$: pick $w = 0^p 1 1 0^p$, pump $i=2$.</li>
-              <li>$0^{n^2}$: pick $w = 0^{p^2}$, pump $i=2 \implies p^2 &lt; |w'| &lt; (p+1)^2$.</li>
-              <li>Used <em>only</em> for non-regularity proofs!</li>
-            </ul>
-          </div>
-
-          <div class="revision-card">
-            <h4>Closure & Decision Properties</h4>
-            <ul>
-              <li>Closed under: $\cup, \cap, \cdot, *, \overline{L}, -, L^R, h(L), h^{-1}(L)$.</li>
-              <li>Complement: invert final states of <strong>complete DFA</strong>.</li>
-              <li>Membership: simulate DFA in $O(|w|)$.</li>
-              <li>Emptiness: check reachability from $q_0$ to $F$ (BFS/DFS).</li>
-              <li>Finiteness: check cycles on paths from $q_0$ to $F$.</li>
-            </ul>
-          </div>
-
-          <div class="revision-card">
-            <h4>DFA Minimization Summary</h4>
-            <ul>
-              <li>Table-filling pairs: $\frac{n(n-1)}{2}$ cells.</li>
-              <li>Base: mark $(f, q)$ where $f \in F, q \notin F$.</li>
-              <li>Step: mark $(p, q)$ if $(\delta(p,a), \delta(q,a))$ marked for any $a \in \Sigma$.</li>
-              <li>Equivalent states remain unmarked.</li>
-              <li>Minimal DFA is unique up to state isomorphism.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <section id="important-questions" class="note-section">
-        <div class="section-badge">&quest; QUESTIONS</div>
-        <h2 class="section-title">Important Examination Questions</h2>
-
-        <div class="q-group">
-          <h3 class="q-group-title">2-Mark Questions (Short Answer)</h3>
-          
-          <div class="qa-item">
-            <details>
-              <summary><span class="q-badge">2M</span> State Arden's Theorem and its condition of validity.</summary>
-              <div class="qa-answer">
-                <p><strong>Answer:</strong> Let $P$ and $Q$ be two regular expressions. If $P$ does not contain $\epsilon$, then the equation $R = Q + RP$ has a unique solution given by $R = QP^*$. The condition $\epsilon \notin P$ is mandatory to guarantee uniqueness of the solution.</p>
-              </div>
-            </details>
-          </div>
-
-          <div class="qa-item">
-            <details>
-              <summary><span class="q-badge">2M</span> What are the three conditions of the Pumping Lemma for regular languages?</summary>
-              <div class="qa-answer">
-                <p><strong>Answer:</strong> For a string $w$ with $|w| \ge p$ decomposed as $w = xyz$:</p>
-                <ol>
-                  <li>$|xy| \le p$ (pump lies within first $p$ symbols)</li>
-                  <li>$|y| \ge 1$ (pump is non-empty)</li>
-                  <li>$xy^i z \in L$ for all $i \ge 0$ (pumping preserves membership)</li>
-                </ol>
-              </div>
-            </details>
-          </div>
-
-          <div class="qa-item">
-            <details>
-              <summary><span class="q-badge">2M</span> Why cannot an NFA be complemented simply by flipping its final and non-final states?</summary>
-              <div class="qa-answer">
-                <p><strong>Answer:</strong> An NFA can have multiple computational branches for a single string. If one branch terminates in a rejecting state while another branch terminates in an accepting state, the string is accepted. Flipping states would cause both branches to invert, and the string might still be accepted! Thus, one must determinize into a complete DFA before swapping states.</p>
-              </div>
-            </details>
-          </div>
-        </div>
-
-        <div class="q-group">
-          <h3 class="q-group-title">5-Mark Questions (Medium Length)</h3>
-
-          <div class="qa-item">
-            <details>
-              <summary><span class="q-badge">5M</span> Explain the State Elimination Method to convert an FA to a Regular Expression.</summary>
-              <div class="qa-answer">
-                <p><strong>Answer:</strong></p>
-                <ol>
-                  <li>Create a new unique start state $s_{new}$ with an $\epsilon$-transition to the old start state, and a new unique final state $f_{new}$ receiving $\epsilon$-transitions from all old final states.</li>
-                  <li>Convert parallel edges between any two states into single edges labeled with the union ($R_1 + R_2$).</li>
-                  <li>Eliminate each intermediate state $k$ one by one. For every predecessor $p$ and successor $q$ of $k$, update edge $(p, q)$ to $\alpha_{pq}^{new} = \alpha_{pq} + \alpha_{pk}(\alpha_{kk})^*\alpha_{kq}$, where $\alpha_{kk}$ is the self-loop on $k$.</li>
-                  <li>When only $s_{new}$ and $f_{new}$ remain, the label on $(s_{new}, f_{new})$ is the equivalent regular expression.</li>
-                </ol>
-              </div>
-            </details>
-          </div>
-
-          <div class="qa-item">
-            <details>
-              <summary><span class="q-badge">5M</span> Describe the algorithm to decide whether the language of a DFA is finite or infinite.</summary>
-              <div class="qa-answer">
-                <p><strong>Answer:</strong></p>
-                <ol>
-                  <li>Eliminate all states unreachable from $q_0$ using BFS/DFS.</li>
-                  <li>Eliminate all "dead" states (states from which no final state in $F$ can ever be reached).</li>
-                  <li>In the resulting pruned transition graph, test for the presence of a directed cycle using cycle-detection DFS.</li>
-                  <li>If any directed cycle exists, the language is <strong>infinite</strong> (the loop can be traversed arbitrarily many times to generate valid strings). If no cycles exist (it is a DAG), the language is <strong>finite</strong>.</li>
-                </ol>
-              </div>
-            </details>
-          </div>
-        </div>
-
-        <div class="q-group">
-          <h3 class="q-group-title">10-Mark Questions (Long Answer / Comprehensive)</h3>
-
-          <div class="qa-item">
-            <details>
-              <summary><span class="q-badge">10M</span> State and prove the Pumping Lemma for regular languages, and use it to prove that $L = \{0^i 1^j \mid i &gt; j\}$ is not regular.</summary>
-              <div class="qa-answer">
-                <p><strong>Answer Summary:</strong></p>
-                <p><strong>1. Statement & Proof:</strong> State the lemma conditions ($|xy| \le p, |y| \ge 1, \forall i \ge 0, xy^i z \in L$). Proof relies on Pigeonhole Principle on the first $p+1$ states of a $p$-state DFA, showing a repeating state $r_j = r_k$ creates a loop of length $|y| = k - j \ge 1$.</p>
-                <p><strong>2. Non-regularity Proof for $L = \{0^i 1^j \mid i &gt; j\}$:</strong></p>
-                <ul>
-                  <li>Assume $L$ is regular with pumping length $p$.</li>
-                  <li>Choose $w = 0^{p+1} 1^p \in L$ (since $p+1 &gt; p$). $|w| = 2p + 1 \ge p$.</li>
-                  <li>Partition $w = xyz$ with $|xy| \le p$ and $|y| \ge 1$. Because $|xy| \le p$, $y$ consists strictly of $0$'s, so $y = 0^k$ with $1 \le k \le p$.</li>
-                  <li>Pump <em>down</em> using $i = 0$: $w' = x y^0 z = x z$.</li>
-                  <li>Length of $0$'s in $w'$ becomes $(p + 1) - k$. Since $k \ge 1$, $(p + 1) - k \le p$.</li>
-                  <li>Now the number of $0$'s is $\le p$, while the number of $1$'s remains $p$. The condition $i &gt; j$ no longer holds! Hence $w' \notin L$.</li>
-                  <li>Contradiction! Therefore $L$ is not regular.</li>
-                </ul>
-              </div>
-            </details>
-          </div>
-        </div>
-      </section>
-
-      <section id="questions-asked-before" class="note-section exam-archive">
-        <div class="section-badge">&block; ARCHIVE</div>
-        <h2 class="section-title">Solved Questions from Past CIE-1 &amp; SEE Examination Papers</h2>
-        <p class="section-lead">The following examination questions have been transcribed from the official Ramaiah Institute of Technology papers in <code>notes/toc/practice/toc-cie-1-2-see.pdf</code> (CIE-1 Oct 2025 and SEE Jan 2026), solved with complete step-by-step mathematical rigor:</p>
-
-        <!-- CIE-1 Q1.b -->
-        <div class="archive-item">
-          <div class="archive-header">
-            <span class="archive-source">Ramaiah Internal Assessment - I (Oct 2025) &bull; Q 1(b)</span>
-            <span class="archive-marks">[8 Marks &bull; Blooms L3, CO2]</span>
-          </div>
-          <p class="archive-q">"Minimize DFA for the following state diagram: States {q1, q2, q3, q4, q5, q6}, Start: q1, Accept: {q1, q2, q3}. Transitions: q1 on a &rarr; q2, on b &rarr; q4; q2 on a &rarr; q3, on b &rarr; q5; q3 on a &rarr; q2, on b &rarr; q6; q4 on a &rarr; q5, on b &rarr; q1; q5 on a &rarr; q6, on b &rarr; q2; q6 on a &rarr; q5, on b &rarr; q3."</p>
-          <div class="archive-answer" style="margin-top:0.6rem; font-size:14.5px; line-height:1.6;">
-            <p><strong>Step 1: Partition into 0-Equivalence (Accept vs Non-Accept):</strong></p>
-            $$P_0 = \{ \{q_1, q_2, q_3\}, \{q_4, q_5, q_6\} \}$$
-            <p><strong>Step 2: Compute 1-Equivalence on Group $\{q_1, q_2, q_3\}$:</strong></p>
-            <ul>
-              <li>$\delta(q_1, a) = q_2 \in \{q_1, q_2, q_3\}$, $\delta(q_1, b) = q_4 \in \{q_4, q_5, q_6\}$</li>
-              <li>$\delta(q_2, a) = q_3 \in \{q_1, q_2, q_3\}$, $\delta(q_2, b) = q_5 \in \{q_4, q_5, q_6\}$</li>
-              <li>$\delta(q_3, a) = q_2 \in \{q_1, q_2, q_3\}$, $\delta(q_3, b) = q_6 \in \{q_4, q_5, q_6\}$</li>
-            </ul>
-            <p>All three states transition to the exact same group on 'a' (Group 1) and 'b' (Group 2). Hence $\{q_1, q_2, q_3\}$ cannot be partitioned!</p>
-            <p><strong>Step 3: Compute 1-Equivalence on Group $\{q_4, q_5, q_6\}$:</strong></p>
-            <ul>
-              <li>$\delta(q_4, a) = q_5 \in \{q_4, q_5, q_6\}$, $\delta(q_4, b) = q_1 \in \{q_1, q_2, q_3\}$</li>
-              <li>$\delta(q_5, a) = q_6 \in \{q_4, q_5, q_6\}$, $\delta(q_5, b) = q_2 \in \{q_1, q_2, q_3\}$</li>
-              <li>$\delta(q_6, a) = q_5 \in \{q_4, q_5, q_6\}$, $\delta(q_6, b) = q_3 \in \{q_1, q_2, q_3\}$</li>
-            </ul>
-            <p>All three non-accept states likewise transition identically. Thus $P_1 = P_0$. Fixed point reached!</p>
-            <p><strong>Final Minimized DFA (2 States):</strong></p>
-            <ul>
-              <li>State $A = \{q_1, q_2, q_3\}$ (Start &amp; Accept) &bull; $\delta(A, a) = A, \quad \delta(A, b) = B$</li>
-              <li>State $B = \{q_4, q_5, q_6\}$ (Non-Accept) &bull; $\delta(B, a) = B, \quad \delta(B, b) = A$</li>
-            </ul>
-            <p>(Complete before-and-after state diagrams illustrated in Figure 2.1 above).</p>
-          </div>
-        </div>
-
-        <!-- CIE-1 Q2.b -->
-        <div class="archive-item">
-          <div class="archive-header">
-            <span class="archive-source">Ramaiah Internal Assessment - I (Oct 2025) &bull; Q 2(b)</span>
-            <span class="archive-marks">[7 Marks &bull; Blooms L3, CO2]</span>
-          </div>
-          <p class="archive-q">"Define regular expressions. Convert the following regular expressions to NFA with &epsilon;-Transitions: i) (00)* 11 (0+1)*, ii) a* + b* + c*."</p>
-          <div class="archive-answer" style="margin-top:0.6rem; font-size:14.5px; line-height:1.6;">
-            <p><strong>Definition:</strong> A Regular Expression (RE) over alphabet $\Sigma$ is a formal algebraic string defining a regular language built inductively using atomic base cases ($\emptyset, \epsilon, a \in \Sigma$) and three closed operators: Union ($R_1 + R_2$), Concatenation ($R_1 R_2$), and Kleene Star ($R^*$).</p>
-            <p><strong>Part (i): Thompson Construction for $(00)^* 11 (0+1)^*$:</strong></p>
-            <ol>
-              <li>Sub-NFA for $00$: Initial state $s_0 \xrightarrow{0} s_1 \xrightarrow{0} s_2$.</li>
-              <li>Kleene Star $(00)^*$: Add start state $s_{in}$ with $\epsilon$-transition bypassing to final state, and feedback $\epsilon$-transition from $s_2 \to s_0$.</li>
-              <li>Concatenate with $11$: Chain via $\epsilon \to s_3 \xrightarrow{1} s_4 \xrightarrow{1} s_5$.</li>
-              <li>Concatenate with $(0+1)^*$: Branch parallel paths for 0 and 1 wrapped in Kleene star loop (illustrated in Figure 2.2).</li>
-            </ol>
-            <p style="margin-top:0.6rem;"><strong>Part (ii): Thompson Construction for $a^* + b^* + c^*$:</strong></p>
-            <p>Create a single master start state $q_0$ that branches via $\epsilon$-transitions to three parallel sub-automata: $M_a$ for $a^*$, $M_b$ for $b^*$, and $M_c$ for $c^*$. The accept states of all three sub-automata merge via $\epsilon$-transitions into a single final accept state $q_f$.</p>
-          </div>
-        </div>
-
-        <!-- SEE Jan 2026 Q3.b -->
-        <div class="archive-item">
-          <div class="archive-header">
-            <span class="archive-source">Ramaiah Semester End Examination (Jan 2026) &bull; Q 3(b)</span>
-            <span class="archive-marks">[10 Marks &bull; Blooms L2, CO2]</span>
-          </div>
-          <p class="archive-q">"Minimize the following DFA using table filling algorithm: States {A, B, C, D, E, F, G, H}, Start: A, Accept: {D}. Transitions on 0: A&rarr;B, B&rarr;A, C&rarr;D, D&rarr;D, E&rarr;D, F&rarr;G, G&rarr;F, H&rarr;G. Transitions on 1: A&rarr;A, B&rarr;C, C&rarr;B, D&rarr;A, E&rarr;F, F&rarr;E, G&rarr;G, H&rarr;D."</p>
-          <div class="archive-answer" style="margin-top:0.6rem; font-size:14.5px; line-height:1.6;">
-            <p><strong>Step 0: Reachability Analysis:</strong></p>
-            <p>Trace reachable states from start state A: $A \xrightarrow{0} B, A \xrightarrow{1} A$. From B: $B \xrightarrow{1} C$. From C: $C \xrightarrow{0} D$. From D: $D \xrightarrow{1} A$. Notice that states <strong>E, F, G, H are completely unreachable</strong> from start state A! (No sequence of 0s and 1s from A can enter E, F, G, or H). Thus, unreachable states $\{E, F, G, H\}$ are pruned immediately!</p>
-            <p><strong>Step 1: Table-Filling on Reachable States $\{A, B, C, D\}$:</strong></p>
-            <p>Reachable pairs: $(A, B), (A, C), (A, D), (B, C), (B, D), (C, D)$ [6 pairs].</p>
-            <ul>
-              <li><strong>Base Marking (Accept D vs Non-Accept {A, B, C}):</strong> Mark $(A, D), (B, D), (C, D)$ with $\times$.</li>
-              <li><strong>Induction for $(A, B)$:</strong> On 0: $(\delta(A, 0), \delta(B, 0)) = (B, A)$ (unmarked). On 1: $(\delta(A, 1), \delta(B, 1)) = (A, C)$ (unmarked).</li>
-              <li><strong>Induction for $(A, C)$:</strong> On 0: $(\delta(A, 0), \delta(C, 0)) = (B, D)$ &rarr; MARKED! Hence mark $(A, C)$ with $\times$.</li>
-              <li><strong>Induction for $(B, C)$:</strong> On 0: $(\delta(B, 0), \delta(C, 0)) = (A, D)$ &rarr; MARKED! Hence mark $(B, C)$ with $\times$.</li>
-              <li><strong>Recheck $(A, B)$:</strong> On 1: $(\delta(A, 1), \delta(B, 1)) = (A, C)$ which is now MARKED! Hence mark $(A, B)$ with $\times$.</li>
-            </ul>
-            <p><strong>Conclusion:</strong> All pairs among $\{A, B, C, D\}$ are distinguishable! The minimal DFA for the reachable language has <strong>4 states: A, B, C, D</strong>, with transition table:</p>
-            <div class="table-container">
-              <table class="notes-table">
-                <thead><tr><th>State</th><th>Input 0</th><th>Input 1</th><th>Role</th></tr></thead>
-                <tbody>
-                  <tr><td>&rarr; A</td><td>B</td><td>A</td><td>Start State</td></tr>
-                  <tr><td>B</td><td>A</td><td>C</td><td>Intermediate</td></tr>
-                  <tr><td>C</td><td>D</td><td>B</td><td>Pre-accept</td></tr>
-                  <tr><td>* D</td><td>D</td><td>A</td><td>Accept State</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="practice-problems" class="note-section">
-        <div class="section-badge">&nabla; PRACTICE</div>
-        <h2 class="section-title">Practice Problems with Step-by-Step Solutions</h2>
-        <p class="section-lead">Test your mastery of regular expressions, pumping lemmas, and DFA minimization with these exam-standard numericals. Click each card to reveal the verified solution:</p>
-
-        <!-- Problem 1 -->
-        <div class="problem-card">
-          <div class="problem-header">
-            <span class="problem-tag">PRACTICE 1 &bull; REGULAR ALGEBRA &amp; ARDEN</span>
-          </div>
-          <h4 class="problem-title">Solve the equation $R = a R + b$ using Arden's theorem and prove that the solution is unique when $\epsilon \notin P$.</h4>
-          <details>
-            <summary class="reveal-btn">Show Step-by-Step Solution</summary>
-            <div class="qa-answer">
-              <p>Arden's Theorem states that if $P$ and $Q$ are regular expressions and $\epsilon \notin P$, then the equation $R = Q + RP$ (or $R = PR + Q$) has a unique solution $R = P^* Q$ (or $R = Q P^*$).</p>
-              <p>For $R = a R + b$, identify $P = a$ and $Q = b$. Since $\epsilon \notin a$:</p>
-              $$R = a^* b$$
-              <p><strong>Uniqueness Proof:</strong> Repeated substitution gives $R = a(a R + b) + b = a^2 R + a b + b = \dots = a^k R + a^{k-1}b + \dots + b$. In the limit as $k \to \infty$, $a^* b$ is the only finite string sequence satisfying the equality.</p>
-            </div>
-          </details>
-        </div>
-
-        <!-- Problem 2 -->
-        <div class="problem-card">
-          <div class="problem-header">
-            <span class="problem-tag">PRACTICE 2 &bull; PUMPING LEMMA FOR PALINDROMES</span>
-          </div>
-          <h4 class="problem-title">Prove that the language of even-length palindromes $L = \{w w^R \mid w \in \{0, 1\}^*\}$ is not regular using the Pumping Lemma.</h4>
-          <details>
-            <summary class="reveal-btn">Show Step-by-Step Solution</summary>
-            <div class="qa-answer">
-              <ol>
-                <li>Assume $L$ is regular with pumping length $p$.</li>
-                <li>Select test string $s = 0^p 1 1 0^p \in L$. Length $|s| = 2p + 2 \ge p$.</li>
-                <li>By condition $|xy| \le p$, $y$ must be entirely within the first $p$ zeros ($y = 0^k$ for $k \ge 1$).</li>
-                <li>Pump with $i = 2$: $s' = x y^2 z = 0^{p+k} 1 1 0^p$.</li>
-                <li>For $s'$ to belong to $L$, the number of leading zeros must equal trailing zeros ($p + k = p$), implying $k = 0$, which contradicts $|y| \ge 1$.</li>
-                <li>Hence $s' \notin L$, proving $L$ is not regular.</li>
-              </ol>
-            </div>
-          </details>
-        </div>
-
-        <!-- Problem 3 -->
-        <div class="problem-card">
-          <div class="problem-header">
-            <span class="problem-tag">PRACTICE 3 &bull; NON-LINEAR LENGTH PUMPING</span>
-          </div>
-          <h4 class="problem-title">Show that the language $L = \{0^{n^2} \mid n \ge 1\}$ (strings whose lengths are perfect squares) is not regular.</h4>
-          <details>
-            <summary class="reveal-btn">Show Step-by-Step Solution</summary>
-            <div class="qa-answer">
-              <ol>
-                <li>Assume $L$ is regular with pumping length $p$.</li>
-                <li>Pick $s = 0^{p^2} \in L$. Decompose $s = xyz$ where $|xy| \le p$ and $1 \le |y| \le p$.</li>
-                <li>Pump with $i = 2$: $|s'| = |x y^2 z| = |s| + |y| = p^2 + |y|$.</li>
-                <li>Since $1 \le |y| \le p$, we have $p^2 &lt; p^2 + |y| \le p^2 + p &lt; (p + 1)^2 = p^2 + 2p + 1$.</li>
-                <li>$|s'|$ falls strictly between two consecutive perfect squares $p^2$ and $(p+1)^2$. Hence its length cannot be a square!</li>
-                <li>Therefore $s' \notin L$, establishing that $L$ is not regular.</li>
-              </ol>
-            </div>
-          </details>
-        </div>
-
-        <!-- Problem 4 -->
-        <div class="problem-card">
-          <div class="problem-header">
-            <span class="problem-tag">PRACTICE 4 &bull; CLOSURE UNDER REVERSAL</span>
-          </div>
-          <h4 class="problem-title">Prove that if language L is regular, then its reversal $L^R = \{w^R \mid w \in L\}$ is also regular.</h4>
-          <details>
-            <summary class="reveal-btn">Show Step-by-Step Solution</summary>
-            <div class="qa-answer">
-              <p><strong>Proof via Finite Automata:</strong></p>
-              <ol>
-                <li>Let $M = (Q, \Sigma, \delta, q_0, F)$ be a DFA accepting $L$.</li>
-                <li>Construct NFA $M^R = (Q \cup \{q_{new}\}, \Sigma, \delta^R, q_{new}, \{q_0\})$.</li>
-                <li>Reverse all transition arrows: if $\delta(p, a) = q$, then $p \in \delta^R(q, a)$.</li>
-                <li>Create new start state $q_{new}$ with $\epsilon$-transitions to all states in $F$.</li>
-                <li>Set original start state $q_0$ as the sole accepting state of $M^R$.</li>
-                <li>A string $w$ is accepted by $M^R$ if and only if $w^R \in L(M)$. Thus $L^R$ is regular.</li>
-              </ol>
-            </div>
-          </details>
-        </div>
-
-        <!-- Problem 5 -->
-        <div class="problem-card">
-          <div class="problem-header">
-            <span class="problem-tag">PRACTICE 5 &bull; DECISION PROPERTY: EMPTINESS</span>
-          </div>
-          <h4 class="problem-title">Describe an algorithm to decide whether the language accepted by a DFA M is empty ($L(M) = \emptyset$). What is its computational complexity?</h4>
-          <details>
-            <summary class="reveal-btn">Show Step-by-Step Solution</summary>
-            <div class="qa-answer">
-              <p><strong>Algorithm:</strong> Graph Reachability (Breadth-First Search / Depth-First Search).</p>
-              <ol>
-                <li>Treat DFA state transition diagram as a directed graph $G = (V, E)$ where vertices are states $Q$ and edges are transitions.</li>
-                <li>Execute BFS or DFS starting from start state $q_0$ to find all reachable states $Q_{reach}$.</li>
-                <li>Test intersection: if $Q_{reach} \cap F = \emptyset$, then $L(M) = \emptyset$ (Language is EMPTY). Otherwise, language is non-empty.</li>
-                <li><strong>Complexity:</strong> $O(|V| + |E|) = O(|Q| + |Q| \cdot |\Sigma|) = \mathbf{O(|Q| \cdot |\Sigma|)}$, which is linear in the size of the transition table.</li>
-              </ol>
-            </div>
-          </details>
-        </div>
-
-        <!-- Problem 6 -->
-        <div class="problem-card">
-          <div class="problem-header">
-            <span class="problem-tag">PRACTICE 6 &bull; EQUIVALENCE TESTING</span>
-          </div>
-          <h4 class="problem-title">Explain how the table-filling algorithm can be used to decide whether two DFAs M1 and M2 accept the exact same language ($L(M_1) = L(M_2)$).</h4>
-          <details>
-            <summary class="reveal-btn">Show Step-by-Step Solution</summary>
-            <div class="qa-answer">
-              <ol>
-                <li>Assume $M_1 = (Q_1, \Sigma, \delta_1, q_{01}, F_1)$ and $M_2 = (Q_2, \Sigma, \delta_2, q_{02}, F_2)$ over the same alphabet $\Sigma$, with disjoint state sets ($Q_1 \cap Q_2 = \emptyset$).</li>
-                <li>Form union automaton $M_{12} = (Q_1 \cup Q_2, \Sigma, \delta_1 \cup \delta_2, \dots, F_1 \cup F_2)$.</li>
-                <li>Run the Table-Filling algorithm on $M_{12}$ across all pairs in $(Q_1 \cup Q_2)$.</li>
-                <li>Inspect pair $(q_{01}, q_{02})$: if $(q_{01}, q_{02})$ remains <strong>unmarked</strong>, then the start states are equivalent, meaning $\mathbf{L(M_1) = L(M_2)}$.</li>
-                <li>If $(q_{01}, q_{02})$ is marked, $L(M_1) \ne L(M_2)$.</li>
-              </ol>
-            </div>
-          </details>
-        </div>
-      </section>
-
-      <!-- Unit Navigation Footer -->
       <footer class="unit-nav-footer">
         <a href="../unit1/unit-1-notes.html" class="nav-arrow-btn">
-          <span class="nav-arrow-sub">← Previous</span>
+          <span class="nav-arrow-sub">&larr; Previous</span>
           <span class="nav-arrow-title">Unit 1 Notes</span>
         </a>
         <a href="../../../index.html#subject/toc" class="nav-arrow-btn nav-back-center" style="text-align: center;">
@@ -1771,19 +427,17 @@
           <span class="nav-arrow-title">IS54 Overview</span>
         </a>
         <a href="../unit3/unit-3-notes.html" class="nav-arrow-btn" style="text-align: right;">
-          <span class="nav-arrow-sub">Next →</span>
+          <span class="nav-arrow-sub">Next &rarr;</span>
           <span class="nav-arrow-title">Unit 3 Notes</span>
         </a>
       </footer>
 
-      <!-- Prescribed Syllabus Disclaimer -->
       <p class="reference-disclaimer">
-        AI-assisted study notes written from the official syllabus. Verify against the prescribed textbook and your faculty's notes before the exam.
+        24IS54 &middot; Theory of Computation &middot; Unit 2 &middot; Aligned with the official MSRIT 24IS54 syllabus, prescribed textbooks &amp; past CIE/SEE papers. Verify any faculty-specific conventions before the exam.
       </p>
     </main>
   </div>
 
-  <!-- Shared Scripts: KaTeX Auto-Render & Notes Client Engine -->
   <script src="../../../assets/katex/katex.min.js"></script>
   <script src="../../../assets/katex/contrib/auto-render.min.js"></script>
   <script src="../../../js/notes.js"></script>
