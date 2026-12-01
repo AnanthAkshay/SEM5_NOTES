@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Unit 3: Similarity, Regression, Trees, Bayes & SVM | ML Notes | SEM 5 ISE</title>
-  <meta name="description" content="Complete illustrated exam study notes for Machine Learning (24IS51) Unit 3: similarity-based learning & KNN, weighted KNN & LWR, linear/multiple regression & evaluation metrics, decision trees & ID3, Bayesian learning & Naive Bayes, SVM, and solved 2023-2026 PYQs.">
+  <title>Unit 3: Similarity, Regression &amp; Decision Tree Learning | ML Notes | SEM 5 ISE</title>
+  <meta name="description" content="Complete syllabus-aligned study notes for Machine Learning (24IS51) Unit 3: Similarity-based learning (KNN, Weighted KNN, Nearest Centroid, LWR), Regression Analysis (Simple Linear, Multiple Linear, Polynomial, Logistic &amp; evaluation metrics), and Decision Tree Learning (ID3, C4.5, CART &amp; Gini) with solved 2023-2026 PYQs.">
 
   <!-- Prevent Theme Flash -->
   <script>
@@ -92,15 +92,13 @@
         <ol class="toc-list">
           <li class="toc-item"><a href="#study-guide" class="toc-link">How to use this guide</a></li>
           <li class="toc-item"><a href="#overview" class="toc-link">1. Unit III overview</a></li>
-          <li class="toc-item"><a href="#knn" class="toc-link">2. Similarity-based learning and KNN</a></li>
-          <li class="toc-item"><a href="#weighted" class="toc-link">3. Weighted KNN, centroid and LWR</a></li>
-          <li class="toc-item"><a href="#regression" class="toc-link">4. Regression analysis and least squares</a></li>
-          <li class="toc-item"><a href="#metrics" class="toc-link">5. Regression evaluation metrics</a></li>
-          <li class="toc-item"><a href="#trees" class="toc-link">6. Decision-tree learning: concepts and splitting measures</a></li>
-          <li class="toc-item"><a href="#id3" class="toc-link">7. ID3: solved entropy and information gain</a></li>
-          <li class="toc-item"><a href="#bayes" class="toc-link">8. Bayesian learning and Naïve Bayes</a></li>
-          <li class="toc-item"><a href="#svm" class="toc-link">9. Support Vector Machines</a></li>
-          <li class="toc-item"><a href="#revision" class="toc-link">10. Unit III PYQ map and final checklist</a></li>
+          <li class="toc-item"><a href="#knn" class="toc-link">2. Similarity-based learning &amp; KNN</a></li>
+          <li class="toc-item"><a href="#weighted" class="toc-link">3. Weighted KNN, nearest centroid &amp; LWR</a></li>
+          <li class="toc-item"><a href="#regression" class="toc-link">4. Regression analysis: linear &amp; multiple</a></li>
+          <li class="toc-item"><a href="#poly-logistic" class="toc-link">5. Polynomial, logistic regression &amp; metrics</a></li>
+          <li class="toc-item"><a href="#trees" class="toc-link">6. Decision tree learning model</a></li>
+          <li class="toc-item"><a href="#id3" class="toc-link">7. Decision tree induction algorithms (ID3 &amp; CART)</a></li>
+          <li class="toc-item"><a href="#revision" class="toc-link">8. Unit III PYQ map &amp; checklist</a></li>
         </ol>
       </nav>
     </aside>
@@ -110,9 +108,9 @@
     <main class="notes-main" id="main-content">
       <!-- Unit Header Hero Card -->
       <header class="notes-header-card" id="hero">
-        <div class="header-mono-label">24IS51 · UNIT 3 · ~60 min read</div>
-        <h1 class="notes-headline">Supervised Learning: Similarity, Regression, Trees, Bayes & SVM</h1>
-        <p class="notes-subheadline">KNN & weighted KNN · LWR · least-squares regression & evaluation · ID3 & CART · Naïve Bayes · maximum-margin SVM — with worked 2023–2026 PYQ solutions.</p>
+        <div class="header-mono-label">24IS51 · UNIT 3 · ~55 min read</div>
+        <h1 class="notes-headline">Similarity-Based Learning, Regression Analysis &amp; Decision Trees</h1>
+        <p class="notes-subheadline">KNN, Weighted KNN, Nearest Centroid &amp; LWR · Simple, Multiple, Polynomial &amp; Logistic Regression · Decision Tree Model, ID3, C4.5 &amp; CART — ordered per the 24IS51 syllabus with solved 2023–2026 PYQs.</p>
 
         <div class="syllabus-card">
           <div class="syllabus-header-row">
@@ -120,10 +118,9 @@
             <span>OFFICIAL SYLLABUS TOPICS COVERED</span>
           </div>
           <ul class="syllabus-list">
-            <li><strong>Similarity-Based Learning:</strong> Lazy vs eager learners, KNN classification & regression, Euclidean/Manhattan/Minkowski/Chebyshev metrics, weighted KNN, Nearest Centroid, Locally Weighted Regression (LWR).</li>
-            <li><strong>Regression Analysis & Metrics:</strong> Simple & multiple linear regression, OLS closed form, MSE/RMSE/MAE/R²/Adjusted R², regularization & model comparison.</li>
-            <li><strong>Decision Tree Learning:</strong> Tree structure, Entropy & Information Gain, Gini index, ID3 step-by-step induction, CART, and overfitting/pruning.</li>
-            <li><strong>Bayesian Learning & SVM:</strong> Bayes theorem, MAP/ML hypotheses, Naïve Bayes discrete & Gaussian likelihoods, Support Vector Machines, margin maximization & kernels.</li>
+            <li><strong>Similarity-Based Learning:</strong> Nearest-Neighbor Learning (KNN), Weighted K-Nearest-Neighbor Algorithm, Nearest Centroid Classifier, Locally Weighted Regression (LWR).</li>
+            <li><strong>Regression Analysis:</strong> Introduction to Regression, Linear Regression (OLS), Multiple Linear Regression, Polynomial Regression, Logistic Regression &amp; Evaluation Metrics.</li>
+            <li><strong>Decision Tree Learning:</strong> Introduction to Decision Tree Learning Model, Decision Tree Induction Algorithms (ID3 Entropy/IG, C4.5 Gain Ratio, CART Gini Index).</li>
           </ul>
         </div>
         <div class="source-links-card">
@@ -133,18 +130,20 @@
       </header>
 
       <!-- Unit Content Sections -->
-      <section class="note-section" id="study-guide"><div class="kicker">Autumn / Winter academic edition</div><h2 class="section-title">How to use this guide</h2><p>Study in this order: concept → formula → worked numerical → PYQ solution → self-check. For algorithm questions, show the steps and stopping condition. For numerical questions, show the formula, substitution, intermediate calculations and final interpretation.</p><div class="callout warn"><strong>Source and scope note:</strong> Based on the supplied IS61/IS62 question papers (2023–July 2026). The 120-page textbook extract contributes Chapter 4 Similarity-based Learning, Chapter 5 Regression Analysis, Chapter 6 Decision Tree Learning and Chapter 8 Bayesian Learning. SVM sections are expanded from PYQs and standard ML formulations. Confirm current unit boundaries against your course's latest syllabus.</div><span class="tag">Syllabus topic map</span><span class="tag">Worked numericals</span><span class="tag">PYQ solutions</span><span class="tag">Flowcharts</span><span class="tag">Revision checklist</span></section>
+      <section class="note-section" id="study-guide"><div class="kicker">24IS51 · Syllabus-aligned edition</div><h2 class="section-title">How to use this guide</h2><p>Unit III follows the exact <strong>24IS51 Machine Learning syllabus</strong> order: <strong>Similarity-Based Learning</strong> (KNN, Weighted KNN, Nearest Centroid, LWR) → <strong>Regression Analysis</strong> (Simple Linear, Multiple Linear, Polynomial, Logistic &amp; Evaluation) → <strong>Decision Tree Learning</strong> (Tree Model, ID3, C4.5 &amp; CART). Study each topic in order: concept → formula → worked numerical → PYQ solution.</p><div class="callout good"><strong>Textbook &amp; PYQ alignment:</strong> Aligned with S. Sridhar &amp; M. Vijayalakshmi (<em>Machine Learning</em>, Oxford University Press — Chapters 4, 5 &amp; 6), Tom Mitchell, and MSRIT / VTU examination questions (2023–2026). Note: Bayesian Learning and Neural Networks are placed in Unit IV per the 24IS51 syllabus.</div><span class="tag">Similarity-Based Learning</span><span class="tag">Linear &amp; Multiple Regression</span><span class="tag">Polynomial &amp; Logistic</span><span class="tag">Decision Trees (ID3 / CART)</span><span class="tag">2023–2026 PYQs</span></section>
 
       <section class="note-section" id="overview">
 <div class="kicker">CO3 · Supervised learning</div><h2 class="section-title">1. Unit III overview</h2>
-<p>The supplied IS61/IS62 papers place similarity-based learning, KNN, regression, decision trees (ID3/CART), Naïve Bayes and Support Vector Machines in Unit III / CO3.</p>
-<div class="table-wrap"><table><tr><th>Topic</th><th>Expected exam skills</th></tr><tr><td>KNN and similarity methods</td><td>Calculate distances, select neighbours, classify or regress, use weighted KNN.</td></tr><tr><td>Regression</td><td>Fit least-squares line, predict a value, interpret multiple regression and evaluate errors.</td></tr><tr><td>Decision trees</td><td>Calculate entropy, information gain, Gini and construct ID3/CART trees.</td></tr><tr><td>Naïve Bayes</td><td>Calculate priors, likelihoods, posterior class scores and classify a query.</td></tr><tr><td>SVM</td><td>Explain maximum margin, support vectors, hard/soft margin and kernels.</td></tr></table></div>
-
-<div class="callout good"><strong>Textbook coverage:</strong> the supplied 120-page PDF contains Chapter 4 Similarity-based Learning, Chapter 5 Regression Analysis, Chapter 6 Decision Tree Learning and Chapter 8 Bayesian Learning. SVM is included from the question papers and standard SVM formulations; the uploaded extract does not contain a full SVM chapter.</div>
+<p>According to the prescribed <strong>24IS51 syllabus</strong>, Unit III builds core supervised prediction models across three sequential modules: instance-based similarity methods, parametric regression models (continuous and binary logistic), and hierarchical decision tree induction.</p>
+<div class="table-wrap"><table><tr><th>Syllabus Module</th><th>Topics Covered</th><th>Key Exam Skills</th></tr>
+<tr><td><strong>1. Similarity-based Learning</strong></td><td>Nearest-Neighbor (KNN), Weighted KNN, Nearest Centroid Classifier, Locally Weighted Regression (LWR)</td><td>Compute Euclidean/Manhattan/Minkowski distances, sort k neighbours, majority vote / mean, inverse-distance weights, local regression</td></tr>
+<tr><td><strong>2. Regression Analysis</strong></td><td>Intro to Regression, Simple Linear, Multiple Linear, Polynomial Regression, Logistic Regression &amp; Metrics</td><td>Derive &amp; compute OLS slope/intercept, Normal Equation, polynomial bias-variance, Sigmoid odds/logit &amp; log-loss, MSE/RMSE/R²</td></tr>
+<tr><td><strong>3. Decision Tree Learning</strong></td><td>Decision Tree Model, Entropy, Information Gain (ID3), Gain Ratio (C4.5), Gini Index (CART)</td><td>Compute parent/child entropies, information gain, Gini reduction, pick root/internal splits &amp; draw complete trees</td></tr>
+</table></div>
 </section>
 
       <section class="note-section" id="knn">
-<h2 class="section-title">2. Similarity-based (instance-based) learning</h2>
+<h2 class="section-title">2. Similarity-based learning &amp; KNN</h2>
 <p>Similarity-based learning predicts a new instance by comparing it with stored training instances. It is also called <strong>instance-based</strong>, <strong>memory-based</strong> or <strong>lazy learning</strong>: the system stores examples and performs much of the work when a query arrives.</p>
 <h3 class="subsection-title">Instance-based versus model-based learning</h3>
 <div class="table-wrap"><table><tr><th>Instance-based / lazy</th><th>Model-based / eager</th></tr><tr><td>Retains training examples.</td><td>Builds a general model during training.</td></tr><tr><td>More computation at prediction time.</td><td>More computation at training time; often faster prediction.</td></tr><tr><td>Can make local predictions.</td><td>Usually uses a global fitted model.</td></tr><tr><td>KNN, weighted KNN, LWR.</td><td>Linear regression, decision tree, Naïve Bayes.</td></tr></table></div>
@@ -215,7 +214,7 @@
 </section>
 
       <section class="note-section" id="weighted">
-<h2 class="section-title">3. Weighted KNN, nearest centroid and LWR</h2>
+<h2 class="section-title">3. Weighted KNN, nearest centroid &amp; LWR</h2>
 <h3 class="subsection-title">Weighted KNN</h3><p>Weighted KNN gives closer neighbours more influence than farther neighbours. A common inverse-distance weight is:</p><div class="formula math-equation"><div class="math-render">\[w_i=\frac{1}{d_i^p}\qquad (p=1\text{ or }2)\]</div></div><div class="formula math-equation"><div class="math-render">\[\widehat{y}=\frac{\sum_{i=1}^{k}w_i y_i}{\sum_{i=1}^{k}w_i}\]</div></div>
 <h4>Worked example</h4><p>Three neighbours have distances 1, 2, 4 and regression targets 10, 20, 30. With p=1:</p><div class="formula math-equation"><div class="math-render">\[\widehat{y}=\frac{\frac{10}{1}+\frac{20}{2}+\frac{30}{4}}{1+\frac12+\frac14}=\frac{27.5}{1.75}\approx 15.71\]</div></div><p>The ordinary average would be 20; weighting moves the prediction closer to the nearest target.</p>
 <h3 class="subsection-title">PYQ · 2023 · Unit III · Q5(a) · KNN regression</h3><p>Predict Weight for a query Height=5.5, Age=38, k=3, using the table in the paper:</p>
@@ -230,7 +229,7 @@
 </section>
 
       <section class="note-section" id="regression">
-<h2 class="section-title">4. Regression analysis</h2><p>Regression is supervised learning for predicting a continuous numerical response. In simple regression, x is the predictor and y is the response.</p>
+<h2 class="section-title">4. Regression analysis: linear &amp; multiple</h2><p>Regression is supervised learning for predicting a continuous numerical response. In simple regression, x is the predictor and y is the response.</p>
 <h3 class="subsection-title">Correlation, causation and linearity</h3><ul><li>Correlation measures association, not necessarily causation.</li><li>Regression predicts a response from input features.</li><li>A linear model fits a straight line; non-linear relationships may require transformations or other models.</li></ul>
 <h3 class="subsection-title">Simple linear regression</h3><div class="formula math-equation"><div class="math-render">\[\widehat{y}=a+bx\]</div></div><div class="formula math-equation"><div class="math-render">\[b=\frac{\sum_i(x_i-\bar{x})(y_i-\bar{y})}{\sum_i(x_i-\bar{x})^2},\qquad a=\bar{y}-b\bar{x}\]</div></div><div class="formula math-equation"><div class="math-render">\[\mathrm{SSE}=\sum_i\left[y_i-(a+bx_i)\right]^2\]</div></div>
 <figure class="visual-figure" role="group" aria-label="Linear regression scatter plot and fitted line"><div class="visual-frame"><svg viewBox="0 0 820 300" role="img" aria-label="Simple linear regression scatter and fitted line"><path d="M75 30 V245 H760" stroke="#482c2d" stroke-width="2" fill="none"/><g fill="#b88d78"><circle cx="145" cy="202" r="6"/><circle cx="235" cy="180" r="6"/><circle cx="330" cy="163" r="6"/><circle cx="420" cy="118" r="6"/><circle cx="510" cy="105" r="6"/><circle cx="600" cy="66" r="6"/><circle cx="690" cy="52" r="6"/></g><path d="M115 222 L720 34" stroke="#702d3c" stroke-width="3"/><g stroke="#9a6a35" stroke-width="1.5" stroke-dasharray="5 5"><path d="M420 118 V126"/><path d="M600 66 V68"/></g><g class="vlabel"><text x="410" y="280" text-anchor="middle">Predictor x</text><text x="35" y="35">Response y</text><text x="630" y="145">Fitted line ŷ=a+bx</text><text x="210" y="80">Residual = actual − predicted</text></g></svg></div><figcaption>Least-squares regression fits a line by minimising squared residuals.</figcaption></figure>
@@ -315,8 +314,59 @@
 
 </section>
 
-      <section class="note-section" id="metrics">
-<h2 class="section-title">5. Regression evaluation</h2><p>Let yᵢ be actual, ŷᵢ predicted, and n the number of observations.</p>
+      <section class="note-section" id="poly-logistic">
+<div class="kicker">Non-linear &amp; classification regression</div><h2 class="section-title">5. Polynomial regression, logistic regression &amp; evaluation</h2>
+
+<h3 class="subsection-title">Polynomial regression &amp; bias-variance tradeoff</h3>
+<p>When the relationship between an input feature \(x\) and continuous target \(y\) is curved (parabolic, exponential or cyclical), a straight line underfits the data (high bias). <strong>Polynomial regression</strong> transforms \(x\) into polynomial basis features \(1, x, x^2, \dots, x^d\):</p>
+<div class="formula math-equation"><div class="equation-heading">Degree-d polynomial regression model</div><div class="math-render">\[\widehat{y}=w_0+w_1x+w_2x^2+\cdots+w_dx^d\]</div></div>
+<p>Although polynomial regression fits a <em>non-linear curve</em> in input space \(x\), it remains a <strong>linear model in parameters</strong> \(\mathbf{w}\) and is trained with the closed-form OLS Normal Equation \(\widehat{\boldsymbol{\beta}}=(\Phi^T\Phi)^{-1}\Phi^T\mathbf{y}\) over transformed feature matrix \(\Phi(X)\).</p>
+<div class="table-wrap"><table><tr><th>Polynomial Degree (d)</th><th>Model Behavior</th><th>Bias vs Variance</th><th>Remedy / Selection</th></tr>
+<tr><td><strong>d = 1 (Linear)</strong></td><td>Straight line fails to capture curvature (underfitting)</td><td>High Bias, Low Variance</td><td>Increase degree d</td></tr>
+<tr><td><strong>d = 2–3 (Balanced)</strong></td><td>Captures true trend smoothly without fitting noise</td><td>Balanced Bias &amp; Variance</td><td>Select via k-fold cross-validation</td></tr>
+<tr><td><strong>d ≥ 10 (Excessive)</strong></td><td>Oscillates sharply between points (Runge / overfitting)</td><td>Low Bias, High Variance</td><td>Lower degree or apply L2 (Ridge) / L1 (Lasso)</td></tr></table></div>
+<div class="callout good"><strong>Regularization link:</strong> When polynomial degree is high, <strong>Ridge regression</strong> adds \(\lambda\sum w_j^2\) to shrink large weights and <strong>Lasso regression</strong> adds \(\lambda\sum|w_j|\) to drive irrelevant higher-order coefficients to zero.</div>
+
+<h3 class="subsection-title">Logistic regression</h3>
+<p>Despite its name, <strong>logistic regression</strong> is a supervised <strong>classification algorithm</strong> that estimates the probability that an input belongs to a binary class \(Y \in \{0, 1\}\). Linear output \(z = \mathbf{w}^T\mathbf{x} + b\) is unbounded in \((-\infty, +\infty)\), so it is passed through the <strong>Sigmoid (Logistic) function</strong> to squash predictions into \((0, 1)\):</p>
+<div class="formula math-equation"><div class="equation-heading">Sigmoid probability, odds ratio &amp; logit link</div><div class="math-render">\[P(Y=1\mid\mathbf{x})=\sigma(z)=\frac{1}{1+e^{-z}},\qquad \text{Odds}=\frac{p}{1-p}=e^z,\qquad \ln\left(\frac{p}{1-p}\right)=z\]</div></div>
+<p>Properties: \(\sigma(0)=0.5\); \(\sigma(z)\to 1\) as \(z\to +\infty\); \(\sigma(z)\to 0\) as \(z\to -\infty\); derivative \(\sigma'(z)=\sigma(z)(1-\sigma(z))\). Thus logistic regression is linear in log-odds space!</p>
+
+<figure class="visual-figure" role="group" aria-label="Sigmoid curve for logistic regression"><div class="visual-frame"><svg viewBox="0 0 760 220" role="img" aria-label="Sigmoid activation curve mapping logit z to probability 0 to 1">
+<line x1="70" y1="175" x2="690" y2="175" stroke="#482c2d" stroke-width="2"/>
+<line x1="380" y1="190" x2="380" y2="22" stroke="#482c2d" stroke-width="1.8"/>
+<line x1="70" y1="45" x2="690" y2="45" stroke="#b88d78" stroke-dasharray="5 5" stroke-width="1.4"/>
+<line x1="70" y1="110" x2="690" y2="110" stroke="#55715e" stroke-dasharray="5 5" stroke-width="1.6"/>
+<path d="M 90 171 C 230 171, 305 148, 380 110 C 455 72, 530 49, 670 49" fill="none" stroke="#702d3c" stroke-width="3.5"/>
+<circle cx="380" cy="110" r="6" fill="#55715e" stroke="#fff5e9" stroke-width="1.5"/>
+<line x1="386" y1="115" x2="430" y2="134" stroke="#55715e" stroke-width="1.5"/>
+<g class="vlabel">
+<text x="42" y="49">1.0</text>
+<text x="42" y="114">0.5</text>
+<text x="42" y="179">0.0</text>
+<text x="394" y="28">σ(z)</text>
+<text x="698" y="179">z</text>
+<text x="435" y="141" text-anchor="start">Threshold: z = 0 → P(Y=1) = 0.5</text>
+</g>
+<text x="580" y="72" class="vnote">Predict Class 1 (p ≥ 0.5)</text>
+<text x="195" y="152" class="vnote">Predict Class 0 (p &lt; 0.5)</text>
+</svg></div><figcaption>The logistic sigmoid squashes linear log-odds z = wᵀx + b into calibrated class probabilities in (0, 1).</figcaption></figure>
+
+<h3 class="subsection-title">Binary cross-entropy (Log Loss)</h3>
+<p>Using Mean Squared Error with a sigmoid produces a non-convex loss surface with local minima. Maximising the Bernoulli likelihood yields the convex <strong>Binary Cross-Entropy (Log Loss)</strong>:</p>
+<div class="formula math-equation"><div class="equation-heading">Binary cross-entropy objective</div><div class="math-render">\[J(\mathbf{w})=-\frac{1}{n}\sum_{i=1}^{n}\Big[y_i\ln(\hat{p}_i)+(1-y_i)\ln(1-\hat{p}_i)\Big]\]</div></div>
+
+<div class="deepwalk" id="worked-logistic">
+<h3 class="subsection-title">Worked numerical: Logistic regression probability, odds &amp; classification</h3>
+<p><strong>Problem:</strong> A trained binary logistic regression classifier has logit \(z=-3.0+0.5x_1+0.2x_2\). For an instance with \(x_1=4\) and \(x_2=10\), compute: (i) logit \(z\), (ii) odds, (iii) predicted probability \(P(Y=1\mid\mathbf{x})\), and (iv) predicted class at threshold 0.5.</p>
+<div class="step"><strong>Step 1 — Compute logit z:</strong> \(z=-3.0+0.5(4)+0.2(10)=-3.0+2.0+2.0=+1.0\).</div>
+<div class="step"><strong>Step 2 — Compute Odds:</strong> \(\text{Odds}=e^{z}=e^{1.0}\approx 2.7183\) (positive class is ~2.72 times more likely than negative).</div>
+<div class="step"><strong>Step 3 — Compute Sigmoid Probability:</strong> \[P(Y=1\mid\mathbf{x})=\frac{1}{1+e^{-1.0}}=\frac{1}{1+0.3679}\approx 0.7311\ (73.11\%)\]</div>
+<div class="result"><strong>Final Decision:</strong> Since \(0.7311\ge 0.5\), predict <strong>Class 1 (Positive)</strong>.</div>
+</div>
+
+<h3 class="subsection-title">Regression evaluation metrics</h3>
+<p>Let yᵢ be actual, ŷᵢ predicted, and n the number of observations.</p>
 <div class="table-wrap"><table><tr><th>Metric</th><th>Formula</th><th>Meaning</th></tr><tr><td>MAE</td><td>(1/n)Σ|yᵢ−ŷᵢ|</td><td>Mean absolute error, same units as target.</td></tr><tr><td>MSE</td><td>(1/n)Σ(yᵢ−ŷᵢ)²</td><td>Mean squared error; penalises large errors more.</td></tr><tr><td>RMSE</td><td>√MSE</td><td>Same units as target.</td></tr><tr><td>Relative MSE</td><td>SSE/SST</td><td>Error relative to predicting the mean.</td></tr><tr><td>R²</td><td>1−SSE/SST</td><td>Fraction of variation explained by the model.</td></tr><tr><td>Residual standard error</td><td>√[SSE/(n−p−1)]</td><td>Typical residual size with p predictors.</td></tr></table></div>
 
 <h3 class="subsection-title">Worked example</h3><p>Actual y=[3,5,7], predicted ŷ=[2,5,9]. Residuals=[1,0,−2]. MAE=(1+0+2)/3=1. MSE=(1+0+4)/3=1.667. RMSE=√1.667≈1.291.</p>
@@ -324,16 +374,23 @@
 </section>
 
       <section class="note-section" id="trees">
-<h2 class="section-title">6. Decision-tree learning</h2><p>A decision tree is a supervised model with a root test, internal decision nodes, branches and leaf predictions. Classification trees predict categories; regression trees predict numerical values.</p>
+<h2 class="section-title">6. Decision tree learning model</h2><p>A decision tree is a supervised model with a root test, internal decision nodes, branches and leaf predictions. Classification trees predict categories; regression trees predict numerical values.</p>
 <figure class="visual-figure" role="group" aria-label="Decision tree root, decision nodes, branches and leaves"><div class="visual-frame"><svg viewBox="0 0 800 260" role="img" aria-label="Decision tree example"><g class="vedge"><path d="M400 48 L210 112 M400 48 L590 112 M210 145 L105 210 M210 145 L315 210 M590 145 L500 210 M590 145 L685 210"/></g><g fill="#702d3c" stroke="#4b2028" stroke-width="1.5"><circle cx="400" cy="40" r="35"/><polygon points="210,110 245,145 210,180 175,145"/><polygon points="590,110 625,145 590,180 555,145"/><rect x="65" y="205" width="80" height="38" rx="6"/><rect x="275" y="205" width="80" height="38" rx="6"/><rect x="460" y="205" width="80" height="38" rx="6"/><rect x="645" y="205" width="80" height="38" rx="6"/></g><g class="vtext"><text x="400" y="40">Outlook</text><text x="210" y="145">Sunny</text><text x="590" y="145">Rain</text><text x="105" y="225">No</text><text x="315" y="225">Yes</text><text x="500" y="225">Yes</text><text x="685" y="225">No</text></g><text x="130" y="190" class="vlabel">Hot</text><text x="270" y="190" class="vlabel">Cool</text><text x="470" y="190" class="vlabel">Weak</text><text x="660" y="190" class="vlabel">Strong</text></svg></div><figcaption>Illustrative decision tree: each root-to-leaf path is a classification rule.</figcaption></figure>
 <h3 class="subsection-title">Entropy and information gain (ID3)</h3><div class="formula math-equation"><div class="math-render">\[H(S)=-\sum_{i=1}^{c}p_i\log_2 p_i\]</div></div><div class="formula math-equation"><div class="math-render">\[\operatorname{Gain}(S,A)=H(S)-\sum_{v\in\operatorname{Values}(A)}\frac{|S_v|}{|S|}H(S_v)\]</div></div><p>ID3 chooses the attribute with maximum information gain. Entropy is zero for a pure node and is largest when classes are evenly mixed.</p>
 <h3 class="subsection-title">Gain Ratio (C4.5)</h3><div class="formula math-equation"><div class="math-render">\[\operatorname{GainRatio}(A)=\frac{\operatorname{Gain}(S,A)}{\operatorname{SplitInfo}(A)}\]</div></div><p>Split information penalises attributes with many branches.</p>
 <h3 class="subsection-title">Gini Index (CART)</h3><div class="formula math-equation"><div class="math-render">\[\operatorname{Gini}(S)=1-\sum_{i=1}^{c}p_i^2\]</div></div><div class="formula math-equation"><div class="math-render">\[\operatorname{GiniSplit}=\frac{n_L}{n}\operatorname{Gini}(L)+\frac{n_R}{n}\operatorname{Gini}(R)\]</div></div><p>CART commonly uses binary splits and chooses the split with the lowest weighted child Gini (equivalently, highest impurity reduction).</p>
+<h3 class="subsection-title">Worked Gini split example</h3>
+<p>Suppose a parent node has 6 Yes and 4 No. Its Gini impurity is:</p>
+<div class="formula math-equation"><div class="math-render">\[\operatorname{Gini}(\text{parent})=1-\left(\frac6{10}\right)^2-\left(\frac4{10}\right)^2=0.48\]</div></div>
+<p>A candidate split creates Left=(4 Yes,0 No) and Right=(2 Yes,4 No):</p>
+<div class="formula math-equation"><div class="math-render">\[\operatorname{Gini}(L)=0,\qquad \operatorname{Gini}(R)=1-\left(\frac26\right)^2-\left(\frac46\right)^2=\frac49\approx0.4444\]</div></div>
+<div class="formula math-equation"><div class="math-render">\[\operatorname{WeightedGini}=\frac4{10}(0)+\frac6{10}(0.4444)\approx0.2667\]</div></div>
+<div class="answer"><strong>Gini reduction=.48−.2667=.2133.</strong> Compare this value with other candidate splits; choose the split with the largest reduction (equivalently, the lowest weighted child Gini).</div>
 <h3 class="subsection-title">PYQ · July 2024 · Unit III · Q6(a) · Gini / CART</h3><p>Explain the algorithm: calculate the parent Gini; enumerate candidate binary splits; calculate the weighted Gini of each split; choose the minimum; recursively split child nodes; stop at purity or a stopping criterion; prune if needed to reduce overfitting.</p>
 </section>
 
       <section class="note-section" id="id3">
-<h2 class="section-title">7. ID3: solved entropy and information gain</h2><h3 class="subsection-title">PYQ · July 2026 · Unit III · Q5(b) · 12 marks</h3><p>Ten-row Play? dataset: 6 Yes and 4 No. Thus:</p><div class="formula math-equation"><div class="math-render">\[H(S)=-\frac{6}{10}\log_2\frac{6}{10}-\frac{4}{10}\log_2\frac{4}{10}=0.97095\]</div></div><table><tr><th>Attribute</th><th>Weighted entropy</th><th>Information gain</th></tr><tr><td>Outlook</td><td>0.64902</td><td><strong>0.32193</strong></td></tr><tr><td>Temperature</td><td>0.87549</td><td>0.09546</td></tr><tr><td>Humidity</td><td>0.84644</td><td>0.12451</td></tr><tr><td>Wind</td><td>0.87967</td><td>0.09128</td></tr></table><p>Outlook has the largest information gain, so Outlook is the root. Overcast is pure Yes; Sunny splits by Temperature; Rain splits by Wind.</p>
+<h2 class="section-title">7. Decision tree induction algorithms (ID3 &amp; CART)</h2><h3 class="subsection-title">PYQ · July 2026 · Unit III · Q5(b) · 12 marks</h3><p>Ten-row Play? dataset: 6 Yes and 4 No. Thus:</p><div class="formula math-equation"><div class="math-render">\[H(S)=-\frac{6}{10}\log_2\frac{6}{10}-\frac{4}{10}\log_2\frac{4}{10}=0.97095\]</div></div><table><tr><th>Attribute</th><th>Weighted entropy</th><th>Information gain</th></tr><tr><td>Outlook</td><td>0.64902</td><td><strong>0.32193</strong></td></tr><tr><td>Temperature</td><td>0.87549</td><td>0.09546</td></tr><tr><td>Humidity</td><td>0.84644</td><td>0.12451</td></tr><tr><td>Wind</td><td>0.87967</td><td>0.09128</td></tr></table><p>Outlook has the largest information gain, so Outlook is the root. Overcast is pure Yes; Sunny splits by Temperature; Rain splits by Wind.</p>
 <figure class="visual-figure" role="group" aria-label="ID3 decision tree for Play dataset"><div class="visual-frame"><svg viewBox="0 0 900 300" role="img" aria-label="ID3 tree for Play Tennis dataset"><g class="vedge"><path d="M450 45 L160 115 M450 45 L450 115 M450 45 L740 115 M160 150 L75 225 M160 150 L245 225 M740 150 L660 225 M740 150 L820 225"/></g><g fill="#702d3c" stroke="#4b2028" stroke-width="1.4"><rect x="380" y="12" width="140" height="48" rx="8"/><rect x="85" y="115" width="150" height="42" rx="8"/><rect x="375" y="115" width="150" height="42" rx="8"/><rect x="665" y="115" width="150" height="42" rx="8"/><rect x="25" y="225" width="100" height="42" rx="7"/><rect x="195" y="225" width="100" height="42" rx="7"/><rect x="610" y="225" width="100" height="42" rx="7"/><rect x="770" y="225" width="100" height="42" rx="7"/></g><g class="vtext"><text x="450" y="36">Outlook</text><text x="160" y="136">Sunny</text><text x="450" y="136">Overcast</text><text x="740" y="136">Rain</text><text x="75" y="246">Hot: No</text><text x="245" y="246">Cool: Yes</text><text x="660" y="246">Weak: Yes</text><text x="820" y="246">Strong: No</text></g><text x="450" y="289" class="vnote">Simplified final branches; Sunny also includes Mild→No in the source dataset.</text></svg></div><figcaption>ID3 root is Outlook. Overcast→Yes; Sunny is refined by Temperature; Rain is refined by Wind.</figcaption></figure>
 <h3 class="subsection-title">PYQ · July 2024 · Unit III · Q5(b) · 6 marks</h3><p>Hiring dataset: Major, Experience, Tie → Hired. There are 4 Yes and 4 No, so parent entropy is 1.00. Information gains: Major=0, Experience=0, Tie=0.3113. Tie is the first split. The Ugly branch is pure Yes; the Pretty branch has 2 Yes and 4 No, and the remaining attributes have zero gain on that subset, so assign the majority class No.</p><div class="answer"><strong>First splitting attribute: Tie.</strong> Ugly→Yes; Pretty→No (majority class at the unsplittable subset).</div>
 <h3 class="subsection-title">PYQ · July/August 2025 · Unit III · Q5(b) · CART</h3><p>For the 14-row Play Tennis table: Gini(S)=1−(9/14)²−(5/14)²=0.45918. One minimum-Gini root split is Outlook {Rain,Sunny} vs Overcast, weighted Gini 0.35714. Overcast→Yes. Split {Rain,Sunny} by Humidity: High vs Normal (weighted Gini 0.32); continue the binary splits on Outlook/Wind as appropriate. A different tie-breaking convention can produce a different but valid binary tree; show the Gini at each selected split.</p>
@@ -423,189 +480,17 @@
 
 </section>
 
-      <section class="note-section" id="bayes">
-<h2 class="section-title">8. Bayesian learning and Naïve Bayes</h2><p>Bayes' theorem updates the probability of a class after observing features:</p><div class="formula math-equation"><div class="math-render">\[P(C\mid X)=\frac{P(X\mid C)P(C)}{P(X)}\]</div></div><ul><li>Prior P(C): class probability before the query.</li><li>Likelihood P(X|C): probability of features given the class.</li><li>Posterior P(C|X): updated class probability after observing the query.</li></ul><p>Naïve Bayes assumes conditional independence of features given the class:</p><div class="formula math-equation"><div class="math-render">\[P(X\mid C)=\prod_{j=1}^{d}P(x_j\mid C),\qquad \operatorname{Score}(C)=P(C)\prod_{j=1}^{d}P(x_j\mid C)\]</div></div>
-<figure class="visual-figure" role="group" aria-label="Naive Bayes classification flowchart"><div class="visual-frame"><svg viewBox="0 0 840 220" role="img" aria-label="Naive Bayes posterior flow"><defs><marker id="nbarr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="#986b60"/></marker></defs><g fill="#702d3c" stroke="#4b2028" stroke-width="1.4"><rect x="20" y="58" width="150" height="82" rx="10"/><rect x="230" y="58" width="170" height="82" rx="10"/><rect x="460" y="58" width="160" height="82" rx="10"/><rect x="680" y="58" width="140" height="82" rx="10"/></g><g class="vtext" font-size="15"><text x="95" y="86">Observed</text><text x="95" y="109">features X</text><text x="315" y="86">Priors +</text><text x="315" y="109">likelihoods</text><text x="540" y="86">Posterior</text><text x="540" y="109">class scores</text><text x="750" y="86">Choose</text><text x="750" y="109">largest</text></g><g stroke="#986b60" stroke-width="2.2" fill="none" marker-end="url(#nbarr)"><path d="M170 99 H225"/><path d="M400 99 H455"/><path d="M620 99 H675"/></g><text x="420" y="185" class="vnote">Score(C) = P(C) × Πⱼ P(xⱼ | C); choose the class with the largest score.</text></svg></div><figcaption>Naïve Bayes combines class priors and conditional feature likelihoods, then compares posterior scores.</figcaption></figure>
-<h3 class="subsection-title">PYQ · 2024 / Supplementary 2025 · Stolen-car data</h3><p>There are 5 Stolen=Yes and 5 Stolen=No. Query: Red, Domestic, SUV.</p>
-<div class="table-wrap"><table><tr><th>Likelihood</th><th>Yes</th><th>No</th></tr><tr><td>Prior</td><td>0.5</td><td>0.5</td></tr><tr><td>Red</td><td>3/5=.6</td><td>2/5=.4</td></tr><tr><td>Domestic</td><td>2/5=.4</td><td>3/5=.6</td></tr><tr><td>SUV</td><td>1/5=.2</td><td>3/5=.6</td></tr></table></div>
-<div class="formula math-equation"><div class="math-render">\[\operatorname{Score}(\mathrm{Yes})=0.5(0.6)(0.4)(0.2)=0.024\]</div></div><div class="formula math-equation"><div class="math-render">\[\operatorname{Score}(\mathrm{No})=0.5(0.4)(0.6)(0.6)=0.072\]</div></div><div class="answer"><strong>Predict Not Stolen (No).</strong></div>
-<h3 class="subsection-title">PYQ · Supplementary Sep 2025 · Query Yellow, Sports, Imported</h3><div class="formula math-equation"><div class="math-render">\[\operatorname{Score}(\mathrm{Yes})=0.5\left(\frac25\right)\left(\frac45\right)\left(\frac25\right)=0.064\]</div></div><div class="formula math-equation"><div class="math-render">\[\operatorname{Score}(\mathrm{No})=0.5\left(\frac35\right)\left(\frac25\right)\left(\frac25\right)=0.048\]</div></div><div class="answer"><strong>Predict Stolen (Yes).</strong></div>
-<h3 class="subsection-title">PYQ · July 2025 · Species table</h3><p>Query Green, Legs=2, Tall, Smelly=No. Classes M/H each have four examples.</p><div class="formula math-equation"><div class="math-render">\[\operatorname{Score}(M)=0.5\left(\frac24\right)\left(\frac14\right)\left(\frac14\right)\left(\frac14\right)=0.00390625\]</div></div><div class="formula math-equation"><div class="math-render">\[\operatorname{Score}(H)=0.5\left(\frac14\right)(1)\left(\frac24\right)\left(\frac34\right)=0.046875\]</div></div><div class="answer">P(H|X)=.046875/(.046875+.00390625)≈.9231. <strong>Predict H.</strong></div>
-<h3 class="subsection-title">PYQ · January 2026 · Flu dataset</h3><p>There are 3 Flu=Yes and 2 Flu=No. Query: Fever=Yes, Cough=No. For Yes: Fever likelihood 1, cough-no likelihood 1/3. For No: Fever-yes likelihood 0, cough-no likelihood 1/2.</p><div class="formula math-equation"><div class="math-render">\[\operatorname{Score}(\mathrm{Yes})=\frac35(1)\frac13=0.2,\qquad \operatorname{Score}(\mathrm{No})=\frac25(0)\frac12=0\]</div></div><div class="answer"><strong>Predict Flu=Yes.</strong> Laplace smoothing handles zero-frequency likelihoods and still gives Yes here.</div>
-<h3 class="subsection-title">Worked Gaussian Naïve Bayes example (mixed continuous + categorical)</h3>
-<p><strong>Illustrative training summary:</strong> Pass prior=.6, CGPA mean=8.2 and variance=.16; among Pass rows, P(Interactiveness=Yes|Pass)=.7. Fail prior=.4, CGPA mean=7.2 and variance=.25; P(Interactiveness=Yes|Fail)=.2. Query: CGPA=7.8, Interactiveness=Yes.</p>
-<p>First calculate the Gaussian density for CGPA:</p>
-<div class="formula math-equation"><div class="math-render">\[p(7.8\mid\mathrm{Pass})=\frac{1}{\sqrt{2\pi(0.16)}}\exp\left[-\frac{(7.8-8.2)^2}{2(0.16)}\right]\approx0.604927\]</div></div>
-<div class="formula math-equation"><div class="math-render">\[p(7.8\mid\mathrm{Fail})=\frac{1}{\sqrt{2\pi(0.25)}}\exp\left[-\frac{(7.8-7.2)^2}{2(0.25)}\right]\approx0.388372\]</div></div>
-<p>Now multiply by the prior and the categorical likelihood:</p>
-<div class="formula math-equation"><div class="math-render">\[\operatorname{Score}(\mathrm{Pass})=0.6(0.604927)(0.7)\approx0.254069\]</div></div>
-<div class="formula math-equation"><div class="math-render">\[\operatorname{Score}(\mathrm{Fail})=0.4(0.388372)(0.2)\approx0.031070\]</div></div>
-<div class="answer">Normalised P(Pass|X)=.254069/(.254069+.031070)≈<strong>.8910</strong>. Predict <strong>Pass</strong>.</div>
-<div class="callout warn"><strong>Exam tip:</strong> If the question explicitly says Gaussian Naïve Bayes, do not convert CGPA into categories such as “less than 8” unless the question itself discretises it. Use the Gaussian density for continuous CGPA and ordinary conditional frequency for categorical features such as Interactiveness=Yes.</div>
-
-<h3 class="subsection-title">Worked Gini split example</h3>
-<p>Suppose a parent node has 6 Yes and 4 No. Its Gini impurity is:</p>
-<div class="formula math-equation"><div class="math-render">\[\operatorname{Gini}(\text{parent})=1-\left(\frac6{10}\right)^2-\left(\frac4{10}\right)^2=0.48\]</div></div>
-<p>A candidate split creates Left=(4 Yes,0 No) and Right=(2 Yes,4 No):</p>
-<div class="formula math-equation"><div class="math-render">\[\operatorname{Gini}(L)=0,\qquad \operatorname{Gini}(R)=1-\left(\frac26\right)^2-\left(\frac46\right)^2=\frac49\approx0.4444\]</div></div>
-<div class="formula math-equation"><div class="math-render">\[\operatorname{WeightedGini}=\frac4{10}(0)+\frac6{10}(0.4444)\approx0.2667\]</div></div>
-<div class="answer"><strong>Gini reduction=.48−.2667=.2133.</strong> Compare this value with other candidate splits; choose the split with the largest reduction (equivalently, the lowest weighted child Gini).</div>
-<h3 class="subsection-title">Gaussian Naïve Bayes for continuous data</h3><p>For continuous x, model the feature within each class using its Gaussian density:</p><div class="formula math-equation"><div class="math-render">\[p(x\mid C)=\frac{1}{\sqrt{2\pi\sigma_C^2}}\exp\left(-\frac{(x-\mu_C)^2}{2\sigma_C^2}\right)\]</div></div><p>Estimate class-specific mean μ and variance σ². Use Gaussian NB for continuous values such as CGPA, salary or age instead of arbitrarily discretising them.</p>
-<div class="callout warn"><strong>Source discrepancy:</strong> One PYQ text mentions “excellent attendance” but the printed table has only GPA, Effort and Hirable. Attendance frequencies are not supplied, so do not invent them. State the mismatch and calculate using the available table features.</div>
-
-<div class="deepwalk" id="detailed-bayes">
-<h3 class="subsection-title">Detailed PYQ solution: Naïve Bayes stolen vehicle — July 2024, Unit III, Q6(b) (6 marks)</h3>
-<p>There are 10 records: 5 Stolen=Yes and 5 Stolen=No. Query: Color=Red, Type=Sports? The question asks Red, Domestic, SUV; use exactly those three attributes.</p>
-<div class="table-wrap"><table><tr><th>Likelihood</th><th>Stolen=Yes</th><th>Stolen=No</th></tr>
-<tr><td>Prior</td><td>5/10=0.5</td><td>5/10=0.5</td></tr>
-<tr><td>Color=Red</td><td>3/5=0.6</td><td>2/5=0.4</td></tr>
-<tr><td>Origin=Domestic</td><td>2/5=0.4</td><td>3/5=0.6</td></tr>
-<tr><td>Type=SUV</td><td>1/5=0.2</td><td>3/5=0.6</td></tr></table></div>
-<p>Using conditional independence:</p>
-<div class="formula">\[Score(Yes)=0.5(0.6)(0.4)(0.2)=0.024\]</div>
-<div class="formula">\[Score(No)=0.5(0.4)(0.6)(0.6)=0.072\]</div>
-<p>Normalise if a posterior probability is required:</p>
-<div class="formula">\[P(Yes\mid X)=\frac{0.024}{0.024+0.072}=0.25,\quad P(No\mid X)=0.75\]</div>
-<div class="result"><strong>Prediction = Not Stolen (No).</strong></div>
-
-<h3 class="subsection-title">Correction and detailed solution: Naïve Bayes — Supplementary September 2025, Unit III, Q5(c) (8 marks)</h3>
-<p>Query is {Yellow, Sports, Imported}. Count the likelihoods directly from the 10-row table in the paper.</p>
-<div class="table-wrap"><table><tr><th>Likelihood</th><th>Stolen=Yes (5 rows)</th><th>Stolen=No (5 rows)</th></tr>
-<tr><td>Prior</td><td>5/10=0.5</td><td>5/10=0.5</td></tr>
-<tr><td>Yellow</td><td>2/5</td><td>3/5</td></tr>
-<tr><td>Sports</td><td>4/5</td><td>2/5</td></tr>
-<tr><td>Imported</td><td><strong>3/5</strong></td><td>2/5</td></tr></table></div>
-<p>The Yes-class Imported count is 3: rows 5, 7 and 10. This is the count that was previously understated.</p>
-<div class="formula">\[Score(Yes)=0.5\left(\frac25\right)\left(\frac45\right)\left(\frac35\right)=0.096\]</div>
-<div class="formula">\[Score(No)=0.5\left(\frac35\right)\left(\frac25\right)\left(\frac25\right)=0.048\]</div>
-<div class="formula">\[P(Yes\mid X)=\frac{0.096}{0.096+0.048}=\frac23\approx0.6667\]</div>
-<div class="result"><strong>Prediction = Stolen (Yes).</strong> The imported likelihood for Yes is 3/5, not 2/5.</div>
-
-<h3 class="subsection-title">Detailed PYQ solution: Gaussian Naïve Bayes — continuous CGPA example</h3>
-<p>This is an illustrative Gaussian NB example, not a table copied from a question paper. Suppose Pass has prior 0.6, CGPA mean 8.2, variance 0.16 and \(P(Interactive=Yes\mid Pass)=0.7\). Fail has prior 0.4, mean 7.2, variance 0.25 and \(P(Interactive=Yes\mid Fail)=0.2\). Query: CGPA=7.8 and Interactive=Yes.</p>
-<p>For each class use the Gaussian density, not a discrete frequency:</p>
-<div class="formula">\[p(x\mid C)=\frac{1}{\sqrt{2\pi\sigma_C^2}}\exp\left(-\frac{(x-\mu_C)^2}{2\sigma_C^2}\right)\]</div>
-<p>Pass: \(\mu=8.2,\sigma^2=0.16\). The squared deviation is \((7.8-8.2)^2=0.16\), and \(2\sigma^2=0.32\).</p>
-<div class="formula">\[p(7.8\mid Pass)=\frac{1}{\sqrt{2\pi(0.16)}}e^{-0.16/0.32}\approx0.60493\]</div>
-<p>Fail: \(\mu=7.2,\sigma^2=0.25\). The squared deviation is \((7.8-7.2)^2=0.36\), and \(2\sigma^2=0.50\).</p>
-<div class="formula">\[p(7.8\mid Fail)=\frac{1}{\sqrt{2\pi(0.25)}}e^{-0.36/0.50}\approx0.38837\]</div>
-<p>Multiply each density by the prior and the categorical likelihood:</p>
-<div class="formula">\[Score(Pass)=0.6(0.60493)(0.7)=0.25407\]</div>
-<div class="formula">\[Score(Fail)=0.4(0.38837)(0.2)=0.03107\]</div>
-<div class="formula">\[P(Pass\mid X)=\frac{0.25407}{0.25407+0.03107}\approx0.8910\]</div>
-<div class="result"><strong>Prediction = Pass.</strong> For a continuous feature such as CGPA, use the class-specific Gaussian density. Do not replace the exact value with “CGPA below 8” unless the question explicitly discretises it.</div>
-</div>
-
-
-
-
-<div class="deepwalk" id="detailed-2023-student-bayes">
-<h3 class="subsection-title">Detailed PYQ: Student hiring with Naïve Bayes — 2023, Q6(b) (8 marks)</h3>
-<p><strong>Question wording:</strong> Predict whether a student should be hired when the question describes excellent attendance, excellent GPA and some effort.</p>
-<p><strong>Important source issue:</strong> the printed training table contains only GPA, Effort and Hirable. There is no Attendance column and no attendance counts. It is therefore not mathematically valid to invent \(P(\text{excellent attendance}\mid C)\). The calculation below uses the two attributes actually supplied in the table and explicitly flags the missing attribute.</p>
-<div class="table-wrap"><table><tr><th>Student</th><th>GPA</th><th>Effort</th><th>Hirable</th></tr>
-<tr><td>Sarah</td><td>Poor</td><td>Lots</td><td>Yes</td></tr>
-<tr><td>Dana</td><td>Average</td><td>Some</td><td>No</td></tr>
-<tr><td>Alex</td><td>Average</td><td>Some</td><td>No</td></tr>
-<tr><td>Annie</td><td>Average</td><td>Lots</td><td>Yes</td></tr>
-<tr><td>Emily</td><td>Excellent</td><td>Lots</td><td>Yes</td></tr>
-<tr><td>Pete</td><td>Excellent</td><td>Lots</td><td>No</td></tr>
-<tr><td>John</td><td>Excellent</td><td>Lots</td><td>No</td></tr>
-<tr><td>Kathy</td><td>Poor</td><td>Some</td><td>No</td></tr></table></div>
-<h4>Step 1 — Calculate class priors</h4>
-<p>There are 3 Yes rows and 5 No rows among 8 students.</p>
-<div class="formula">\[P(Yes)=\frac38,\qquad P(No)=\frac58\]</div>
-<h4>Step 2 — Calculate feature likelihoods from counts</h4>
-<div class="table-wrap"><table><tr><th>Likelihood</th><th>Count within class</th><th>Probability</th></tr>
-<tr><td>\(P(GPA=Excellent\mid Yes)\)</td><td>1 of 3 Yes students</td><td>\(1/3\)</td></tr>
-<tr><td>\(P(Effort=Some\mid Yes)\)</td><td>0 of 3 Yes students</td><td>\(0/3=0\)</td></tr>
-<tr><td>\(P(GPA=Excellent\mid No)\)</td><td>2 of 5 No students</td><td>\(2/5\)</td></tr>
-<tr><td>\(P(Effort=Some\mid No)\)</td><td>3 of 5 No students</td><td>\(3/5\)</td></tr></table></div>
-<h4>Step 3 — Calculate unnormalised posterior scores</h4>
-<div class="formula">\[Score(Yes)=\frac38\times\frac13\times0=0\]</div>
-<div class="formula">\[Score(No)=\frac58\times\frac25\times\frac35=\frac{3}{20}=0.15\]</div>
-<h4>Step 4 — Compare</h4>
-<p>The No score is greater than the Yes score. Normalising the two available scores gives \(P(No\mid GPA,Effort)=1\) and \(P(Yes\mid GPA,Effort)=0\) under the unsmoothed calculation.</p>
-<div class="result"><strong>Prediction using the supplied attributes: No — the student should not be hired.</strong></div>
-<div class="warning"><strong>How to write this in the exam:</strong> mention that Attendance is present in the query sentence but missing from the data table. State that the probability for attendance cannot be estimated from the supplied data. Then show the GPA/Effort calculation. If the examiner intended an attendance column, the table must be corrected before a three-feature Naïve Bayes result can be calculated.</div>
-</div>
-
-
-
-<div class="deepwalk" id="detailed-makeup-activity-bayes">
-<h3 class="subsection-title">Detailed PYQ: Multi-class Naïve Bayes activity prediction — Make-up August 2024, Unit III, Q6(b) (8 marks)</h3>
-<p>Query: Deadline=Urgent, Party=No, Lazy=Yes. Target Activity has four classes: Party, Study, Pub and TV.</p>
-<div class="table-wrap"><table><tr><th>Deadline</th><th>Is there a party?</th><th>Lazy?</th><th>Activity</th></tr>
-<tr><td>Urgent</td><td>Yes</td><td>Yes</td><td>Party</td></tr><tr><td>Urgent</td><td>No</td><td>Yes</td><td>Study</td></tr>
-<tr><td>Near</td><td>Yes</td><td>Yes</td><td>Party</td></tr><tr><td>None</td><td>Yes</td><td>No</td><td>Party</td></tr>
-<tr><td>None</td><td>No</td><td>Yes</td><td>Pub</td></tr><tr><td>None</td><td>Yes</td><td>No</td><td>Party</td></tr>
-<tr><td>Near</td><td>No</td><td>No</td><td>Study</td></tr><tr><td>Near</td><td>No</td><td>Yes</td><td>TV</td></tr>
-<tr><td>Near</td><td>Yes</td><td>Yes</td><td>Party</td></tr><tr><td>Urgent</td><td>No</td><td>No</td><td>Study</td></tr></table></div>
-<h4>Step 1 — Class priors</h4>
-<p>Party occurs 5 times; Study 3 times; Pub once; TV once.</p>
-<div class="formula">\[P(Party)=\frac5{10},\quad P(Study)=\frac3{10},\quad P(Pub)=\frac1{10},\quad P(TV)=\frac1{10}\]</div>
-<h4>Step 2 — Query likelihoods for each class</h4>
-<div class="table-wrap"><table><tr><th>Conditional probability</th><th>Party (5)</th><th>Study (3)</th><th>Pub (1)</th><th>TV (1)</th></tr>
-<tr><td>\(P(Deadline=Urgent\mid C)\)</td><td>1/5</td><td>2/3</td><td>0/1</td><td>0/1</td></tr>
-<tr><td>\(P(Party=No\mid C)\)</td><td>0/5</td><td>3/3</td><td>1/1</td><td>1/1</td></tr>
-<tr><td>\(P(Lazy=Yes\mid C)\)</td><td>3/5</td><td>1/3</td><td>1/1</td><td>1/1</td></tr></table></div>
-<h4>Step 3 — Multiply prior by likelihoods</h4>
-<div class="formula">\[Score(Party)=\frac5{10}\times\frac15\times0\times\frac35=0\]</div>
-<div class="formula">\[Score(Study)=\frac3{10}\times\frac23\times1\times\frac13=\frac1{15}\approx0.06667\]</div>
-<div class="formula">\[Score(Pub)=\frac1{10}\times0\times1\times1=0\]</div>
-<div class="formula">\[Score(TV)=\frac1{10}\times0\times1\times1=0\]</div>
-<div class="result"><strong>Prediction = Study.</strong> Only Study has a non-zero class score for the specified query.</div>
-<div class="warning">This is an unsmoothed Naïve Bayes calculation, as is standard for the basic exam numerical. Add-one/Laplace smoothing would change zero likelihoods, but use it only if the question or lecturer asks for smoothing.</div>
-</div>
-
-</section>
-
-      <section class="note-section" id="svm">
-<h2 class="section-title">9. Support Vector Machines (SVM)</h2><p>SVM finds a separating hyperplane with the largest margin between classes. The training points closest to the boundary are the <strong>support vectors</strong>; these determine the maximum-margin solution.</p>
-<figure class="visual-figure" role="group" aria-label="SVM separating hyperplane and support vectors"><div class="visual-frame"><svg viewBox="0 0 800 280" role="img" aria-label="SVM maximum margin"><path d="M110 230 L680 45" stroke="#702d3c" stroke-width="3" fill="none"/><path d="M80 185 L650 0 M140 280 L710 95" stroke="#9a6a35" stroke-width="2" stroke-dasharray="8 6" fill="none"/><g fill="#55715e"><circle cx="195" cy="62" r="9"/><circle cx="255" cy="92" r="9"/><circle cx="320" cy="40" r="9"/><circle cx="390" cy="118" r="9"/></g><g fill="#702d3c"><circle cx="430" cy="205" r="9"/><circle cx="510" cy="220" r="9"/><circle cx="580" cy="165" r="9"/><circle cx="650" cy="200" r="9"/></g><circle cx="390" cy="118" r="15" fill="none" stroke="#9a6a35" stroke-width="2"/><circle cx="430" cy="205" r="15" fill="none" stroke="#9a6a35" stroke-width="2"/><text x="650" y="20" class="vlabel">Margin boundary</text><text x="480" y="110" class="vlabel">Separating hyperplane</text><text x="410" y="252" class="vlabel">Circled: support vectors</text></svg></div><figcaption>A maximum-margin classifier chooses the widest separating gap; circled points are support vectors.</figcaption></figure>
-<h3 class="subsection-title">Hyperplane and margin</h3><div class="formula math-equation"><div class="math-render">\[\mathbf{w}^{T}\mathbf{x}+b=0\]</div></div><p>For yᵢ∈{−1,+1}, canonical constraints are yᵢ(wᵀxᵢ+b)≥1. Margin width is:</p><div class="formula math-equation"><div class="math-render">\[\text{Margin width}=\frac{2}{\|\mathbf{w}\|}\]</div></div>
-<h3 class="subsection-title">Hard-margin SVM</h3><div class="formula math-equation"><div class="math-render">\[\begin{aligned}\text{Minimise}\quad &\frac12\|\mathbf{w}\|^2\\\text{subject to}\quad &y_i(\mathbf{w}^{T}\mathbf{x}_i+b)\geq1\end{aligned}\]</div></div><p>Assumes linearly separable data and allows no training violations.</p>
-<h3 class="subsection-title">Soft-margin SVM</h3><div class="formula math-equation"><div class="math-render">\[\begin{aligned}\text{Minimise}\quad &\frac12\|\mathbf{w}\|^2+C\sum_i\xi_i\\\text{subject to}\quad &y_i(\mathbf{w}^{T}\mathbf{x}_i+b)\geq1-\xi_i,\quad \xi_i\geq0\end{aligned}\]</div></div><p>C controls the penalty for margin violations: high C penalises errors strongly; low C allows more violations in exchange for a wider margin.</p>
-<h3 class="subsection-title">Kernel trick</h3><div class="formula math-equation"><div class="math-render">\[K(\mathbf{x},\mathbf{z})=\boldsymbol{\phi}(\mathbf{x})^{T}\boldsymbol{\phi}(\mathbf{z})\]</div></div><table><tr><th>Kernel</th><th>Formula</th></tr><tr><td>Linear</td><td>K=xᵀz</td></tr><tr><td>Polynomial</td><td>K=(γxᵀz+r)ᵈ</td></tr><tr><td>RBF / Gaussian</td><td>K=exp(−γ||x−z||²)</td></tr></table>
-<h3 class="subsection-title">PYQ · July 2024 · Unit III · Q6(c)</h3><p>Class 1: {(1,1),(1,2),(2,1)}. Class 2: {(0,0),(1,0),(0,1)}. The nearest points lie on x₁+x₂=2 for positive and x₁+x₂=1 for negative. Separator:</p><div class="answer"><strong>x₁+x₂=1.5</strong>. Canonical w=(2,2), b=−3. Support vectors: (1,0),(0,1),(1,1). Margin width=2/||w||=1/√2≈.7071.</div>
-<h3 class="subsection-title">PYQ · July/August 2025 · Unit III · Q5(b)</h3><p>Positive points: (3,1),(3,−1),(6,1),(6,−1). Negative points: (1,0),(0,1),(0,−1),(−1,0). With a bias term, maximum-margin separator is x=2; canonical w=(1,0), b=−2. Support vectors: (1,0),(3,1),(3,−1); margin width=2. If the bias is forced to zero, a separating hyperplane through the origin cannot classify all points correctly.</p>
-<h3 class="subsection-title">PYQ · July 2026 · Unit III · Q6(b)</h3><p>Fraud points (2,5),(3,6),(4,5); non-fraud (8,9),(9,8),(10,10). The supporting sums are 9 and 17; maximum-margin boundary is x₁+x₂=13. Support vectors are (4,5),(8,9),(9,8). For overlapping data, use soft margin and/or an RBF kernel.</p>
-
-<div class="deepwalk" id="detailed-svm">
-<h3 class="subsection-title">Detailed PYQ solution: maximum-margin hyperplane — July 2024, Unit III, Q6(c) (6 marks)</h3>
-<p>Class 1 (+1): (1,1), (1,2), (2,1). Class 2 (−1): (0,0), (1,0), (0,1).</p>
-<p>Observe the sums \(x_1+x_2\): Class 1 has minimum sum 2, while Class 2 has maximum sum 1. A separating line halfway between these supporting lines is:</p>
-<div class="formula">\[x_1+x_2=1.5\]</div>
-<p>Write the canonical form \(w^Tx+b=0\). Choose \(w=(2,2)\), \(b=-3\), so the decision function is \(f(x)=2x_1+2x_2-3\).</p>
-<ul><li>Positive support vector (1,1): \(f=2+2-3=1\).</li><li>Negative support vector (1,0): \(f=2-3=-1\).</li><li>Negative support vector (0,1): \(f=2-3=-1\).</li></ul>
-<p>The remaining points satisfy the margin inequality strictly. Therefore the support vectors are (1,1), (1,0), (0,1).</p>
-<div class="formula">\[\text{Margin width}=\frac2{\|w\|}=\frac2{\sqrt{2^2+2^2}}=\frac2{\sqrt8}=\frac1{\sqrt2}\approx0.7071\]</div>
-<div class="result"><strong>Optimal line:</strong> \(x_1+x_2=1.5\). <strong>Support vectors:</strong> (1,1), (1,0), (0,1). <strong>Margin width:</strong> approximately 0.7071.</div>
-
-<h3 class="subsection-title">Detailed PYQ solution: SVM with and without bias — July/August 2025, Unit III, Q6(b) (10 marks)</h3>
-<p>Positive points: (3,1), (3,−1), (6,1), (6,−1). Negative points: (1,0), (0,1), (0,−1), (−1,0).</p>
-<p>The positive points have \(x_1\geq3\); the rightmost negative point is (1,0). The nearest parallel supporting lines are \(x_1=1\) and \(x_1=3\). Their midpoint is \(x_1=2\).</p>
-<div class="formula">\[w=(1,0),\quad b=-2,\quad f(x)=x_1-2=0\]</div>
-<p>Support vectors are (1,0), (3,1), (3,−1). Since \(\|w\|=1\), the margin width is \(2/\|w\|=2\).</p>
-<p><strong>Without bias:</strong> the separator is constrained to pass through the origin, \(w^Tx=0\). Such a line cannot separate the given classes: the negative point (1,0) lies on the same positive-x side as all positive points, while other negative points lie on both sides. A nonzero intercept is required.</p>
-<div class="result"><strong>With bias:</strong> the maximum-margin separator is \(x_1=2\), margin 2. <strong>Without bias:</strong> no valid origin-passing separator exists for this dataset.</div>
-
-<h3 class="subsection-title">Detailed PYQ solution: Fraud boundary — July 2026, Unit III, Q6(b) (10 marks)</h3>
-<p>Fraudulent (−1): (2,5), (3,6), (4,5). Non-fraudulent (+1): (8,9), (9,8), (10,10).</p>
-<p>For each group, inspect the sum \(x_1+x_2\): fraud sums are 7, 9, 9; non-fraud sums are 17, 17, 20. The closest parallel supporting lines are \(x_1+x_2=9\) and \(x_1+x_2=17\); the midpoint separator is:</p>
-<div class="formula">\[x_1+x_2=13\]</div>
-<p>Canonical parameters are \(w=(1/4,1/4)\), \(b=-13/4\). Then the support vectors satisfy \(y_i(w^Tx_i+b)=1\): (4,5) on the fraud side and (8,9),(9,8) on the non-fraud side.</p>
-<div class="formula">\[\text{Margin width}=\frac{2}{\sqrt{(1/4)^2+(1/4)^2}}=4\sqrt2\approx5.657\]</div>
-<div class="result"><strong>Optimal boundary = \(x_1+x_2=13\).</strong> Support vectors are (4,5), (8,9), (9,8).</div>
-<p>If fraudulent and non-fraudulent patterns overlap, a hard-margin separator may not exist. Soft-margin SVM introduces slack variables \(\xi_i\) and penalty C; an RBF or polynomial kernel can model a curved boundary in an implicit feature space.</p>
-</div>
-
-</section>
-
       <section class="note-section" id="revision">
-<h2 class="section-title">10. Unit III PYQ map and final checklist</h2>
-<div class="table-wrap"><table><tr><th>Paper</th><th>Topics</th></tr><tr><td>2023</td><td>Weighted KNN regression; SVM; Naïve Bayes hiring example; effect of k.</td></tr><tr><td>July 2024</td><td>Least-squares regression; ID3; KNN; CART/Gini; Naïve Bayes stolen car; SVM.</td></tr><tr><td>Make-up Aug 2024</td><td>KNN, ID3, Gini, Naïve Bayes, SVM advantages and hyperplane.</td></tr><tr><td>July/Aug 2025</td><td>Regression; CART; species Naïve Bayes; SVM hyperplane.</td></tr><tr><td>Supplementary Sep 2025</td><td>SVM; regression; Naïve Bayes; Gini; ID3; linear/non-linear separation.</td></tr><tr><td>July 2026</td><td>Multiple regression; full ID3 tree; Flu Naïve Bayes; SVM fraud boundary.</td></tr></table></div>
-<h3 class="subsection-title">Practice checklist</h3><ol><li>Perform KNN with k=3, showing every distance and the final vote.</li><li>Explain why feature scaling matters.</li><li>Fit a least-squares line and predict a new value.</li><li>Calculate entropy, information gain and Gini for candidate splits.</li><li>Calculate Naïve Bayes priors, likelihoods and posterior scores.</li><li>Draw an SVM separator and identify support vectors.</li><li>Differentiate hard margin, soft margin and kernel trick.</li></ol><div class="callout good"><strong>Numerical-answer pattern:</strong> formula → substitution → intermediate table → final value/class → one-sentence interpretation.</div>
+<h2 class="section-title">8. Unit III PYQ map and final checklist</h2>
+<div class="table-wrap"><table><tr><th>Paper</th><th>Unit III Topic Coverage (24IS51 Alignment)</th><th>Key Task</th></tr>
+<tr><td>2023 Q5(a), Q6(c)</td><td>Similarity-based learning &amp; KNN</td><td>10-row KNN distance sorting, regression averaging &amp; effect of k</td></tr>
+<tr><td>July 2024 Q5(a), Q5(b), Q6(a)</td><td>Linear regression; ID3 decision tree; Gini/CART</td><td>OLS regression line &amp; prediction; Entropy/IG root selection; Gini split</td></tr>
+<tr><td>July/Aug 2025 Q5(a), Q5(b)</td><td>Simple linear regression; CART Decision Tree</td><td>Slope &amp; intercept prediction; Gini-based CART tree construction</td></tr>
+<tr><td>Supp. Aug/Sep 2025 Q5(b), Q6(b)</td><td>Least-squares regression; COVID-19 ID3 tree</td><td>Regression coefficients &amp; multi-level ID3 entropy calculation</td></tr>
+<tr><td>July 2026 Q5(a), Q5(b)</td><td>Multiple linear regression; ID3 Decision Tree</td><td>Normal-equation linear fit &amp; 12-mark ID3 tree induction</td></tr></table></div>
+<h3 class="subsection-title">Practice checklist</h3>
+<ol><li>Distinguish lazy (instance-based) vs eager (model-based) learners and trace Euclidean, Manhattan &amp; Minkowski distances.</li><li>Solve KNN classification/regression numericals plus Weighted KNN, Nearest Centroid, and Locally Weighted Regression (LWR).</li><li>Fit Simple Linear Regression (\(a,b\)), Multiple Linear Regression Normal Equation, and evaluate MSE, RMSE, MAE, \(R^2\) &amp; Adjusted \(R^2\).</li><li>Explain Polynomial Regression feature expansion &amp; degree bias-variance tradeoff, and compute Logistic Regression logit, odds &amp; \(\sigma(z)\).</li><li>Compute Entropy, Information Gain (ID3), Gain Ratio (C4.5), and Gini Impurity (CART) to construct full decision trees.</li></ol>
+<div class="callout good"><strong>Unit III exam checklist:</strong> write the exact formula first, show a neat intermediate working table (distances, deviations, or class counts per branch), state units/thresholds clearly, and box the final prediction.</div>
 </section>
 
       <!-- Unit Navigation Footer -->
@@ -626,7 +511,7 @@
 
       <!-- Prescribed Syllabus Disclaimer -->
       <p class="reference-disclaimer">
-        24IS51 · Machine Learning · Unit III · Complete illustrated study edition with worked 2023–2026 PYQ solutions. Verify conventions against S. Sridhar &amp; M. Vijayalakshmi and your faculty notes before the exam.
+        24IS51 · Machine Learning · Unit III · Aligned with the official MSRIT 24IS51 syllabus &amp; S. Sridhar / M. Vijayalakshmi (Oxford University Press). Verify with faculty notes before the exam.
       </p>
     </main>
   </div>

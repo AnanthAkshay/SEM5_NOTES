@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Unit 5: Neural Networks, PCA, Ensembles & Model Evaluation | ML Notes | SEM 5 ISE</title>
-  <meta name="description" content="Complete illustrated exam study notes for Machine Learning (24IS51) Unit 5: biological & artificial neurons, perceptron & linear separability, MLP forward pass & backpropagation, gradient descent, PCA, bagging/Random Forest/AdaBoost ensembles, feature subset selection, experimental design & statistical tests.">
+  <title>Unit 5: Ensemble Learning &amp; Clustering Algorithms | ML Notes | SEM 5 ISE</title>
+  <meta name="description" content="Complete syllabus-aligned study notes for Machine Learning (24IS51) Unit 5: Ensemble Learning (Parallel/Bagging/Random Forest, Incremental Ensembles, Sequential/AdaBoost/Boosting) and Clustering Algorithms (Approaches, Proximity Measures, Hierarchical AGNES/DIANA, Partitional K-Means/K-Medoids, Density-based DBSCAN, Grid-based STING/CLIQUE &amp; EM).">
 
   <!-- Prevent Theme Flash -->
   <script>
@@ -27,13 +27,9 @@
   <link rel="stylesheet" href="../../../css/notes.css">
 </head>
 <body>
-  <!-- Accessibility Skip Link -->
   <a href="#main-content" class="skip-link">Skip to main notes</a>
-
-  <!-- Top Reading Progress Bar -->
   <div id="reading-progress-bar" role="progressbar" aria-label="Reading progress" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
 
-  <!-- Sticky Topbar Navigation -->
   <header class="notes-topbar">
     <div class="notes-topbar-inner">
       <div class="topbar-left">
@@ -69,7 +65,6 @@
     </div>
   </header>
 
-  <!-- Mobile 'On this page' Trigger Pill (under 1024px only) -->
   <div class="mobile-toc-bar">
     <button id="mobile-toc-btn" class="mobile-toc-pill" aria-expanded="false" aria-controls="notes-sidebar">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
@@ -78,9 +73,7 @@
     </button>
   </div>
 
-  <!-- Page Layout Container (max-width 1200px, 2 columns on desktop) -->
   <div class="notes-container">
-    <!-- Desktop Sticky Sidebar / Mobile Sheet Modal -->
     <aside class="notes-sidebar" id="notes-sidebar" aria-label="Table of Contents">
       <div class="sidebar-header">
         <span class="sidebar-label">Unit 5 contents</span>
@@ -91,28 +84,25 @@
       <nav class="toc-nav" id="toc-nav">
         <ol class="toc-list">
           <li class="toc-item"><a href="#study-guide" class="toc-link">How to use this guide</a></li>
-          <li class="toc-item"><a href="#overview" class="toc-link">1. Unit V scope and topic map</a></li>
-          <li class="toc-item"><a href="#bio" class="toc-link">2. Biological and artificial neural networks</a></li>
-          <li class="toc-item"><a href="#perceptron" class="toc-link">3. Perceptron and linear separability</a></li>
-          <li class="toc-item"><a href="#mlp" class="toc-link">4. MLP forward pass and backpropagation</a></li>
-          <li class="toc-item"><a href="#gradient" class="toc-link">5. Gradient descent and learning threshold</a></li>
-          <li class="toc-item"><a href="#pca" class="toc-link">6. Principal Component Analysis (PCA)</a></li>
-          <li class="toc-item"><a href="#ensemble" class="toc-link">7. Ensemble learning: bagging, Random Forest and boosting</a></li>
-          <li class="toc-item"><a href="#features" class="toc-link">8. Feature subset selection</a></li>
-          <li class="toc-item"><a href="#experiments" class="toc-link">9. Experimental design, validation and statistical tests</a></li>
-          <li class="toc-item"><a href="#revision" class="toc-link">10. Unit V PYQ map and checklist</a></li>
+          <li class="toc-item"><a href="#overview" class="toc-link">1. Unit V overview</a></li>
+          <li class="toc-item"><a href="#ensemble-parallel" class="toc-link">2. Ensemble learning: overview &amp; parallel models</a></li>
+          <li class="toc-item"><a href="#ensemble-inc-seq" class="toc-link">3. Incremental &amp; sequential ensemble models</a></li>
+          <li class="toc-item"><a href="#clustering-intro" class="toc-link">4. Clustering overview &amp; proximity measures</a></li>
+          <li class="toc-item"><a href="#hierarchical" class="toc-link">5. Hierarchical clustering (AGNES, DIANA &amp; linkage)</a></li>
+          <li class="toc-item"><a href="#partitional" class="toc-link">6. Partitional clustering (K-means, K-medoids) &amp; choosing k</a></li>
+          <li class="toc-item"><a href="#density" class="toc-link">7. Density-based clustering (DBSCAN &amp; OPTICS)</a></li>
+          <li class="toc-item"><a href="#grid-based" class="toc-link">8. Grid-based clustering (STING/CLIQUE) &amp; EM</a></li>
+          <li class="toc-item"><a href="#revision" class="toc-link">9. Unit V PYQ map &amp; checklist</a></li>
         </ol>
       </nav>
     </aside>
     <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
 
-    <!-- Main Content Column (max-width 760px, 72ch line length) -->
     <main class="notes-main" id="main-content">
-      <!-- Unit Header Hero Card -->
       <header class="notes-header-card" id="hero">
-        <div class="header-mono-label">24IS51 · UNIT 5 · ~55 min read</div>
-        <h1 class="notes-headline">Neural Networks, PCA, Ensembles & Model Evaluation</h1>
-        <p class="notes-subheadline">Perceptron & MLP backpropagation · gradient descent · PCA dimensionality reduction · bagging, Random Forest & boosting · feature selection · cross-validation & statistical tests.</p>
+        <div class="header-mono-label">24IS51 · UNIT 5 · ~65 min read</div>
+        <h1 class="notes-headline">Ensemble Learning &amp; Clustering Algorithms</h1>
+        <p class="notes-subheadline">Parallel, Incremental &amp; Sequential Ensembles (Bagging, Random Forest, Learn++, AdaBoost) · Clustering Approaches, Proximity Measures, Hierarchical (AGNES/DIANA), Partitional (K-Means/K-Medoids), Density-Based (DBSCAN) &amp; Grid-Based (STING/CLIQUE).</p>
 
         <div class="syllabus-card">
           <div class="syllabus-header-row">
@@ -120,10 +110,8 @@
             <span>OFFICIAL SYLLABUS TOPICS COVERED</span>
           </div>
           <ul class="syllabus-list">
-            <li><strong>Neural Networks (Perceptron & MLP):</strong> Biological vs artificial neurons, activation functions, Perceptron learning rule, XOR linear separability, MLP forward pass & backpropagation.</li>
-            <li><strong>Optimization & PCA:</strong> Batch/SGD/mini-batch gradient descent, covariance matrix, eigenvalues/eigenvectors, Principal Component Analysis (PCA).</li>
-            <li><strong>Ensemble Learning & Feature Selection:</strong> Bagging, Random Forest, AdaBoost/boosting bias-variance trade-off, Filter/Wrapper/Embedded feature subset selection.</li>
-            <li><strong>Experimental Design & Evaluation:</strong> Randomisation, replication, blocking, controllable vs nuisance factors, holdout/k-fold/5×2 CV/bootstrap, paired statistical tests.</li>
+            <li><strong>Ensemble Learning:</strong> Introduction, Parallel Ensemble Models (Voting, Bagging, Random Forest), Incremental Ensemble Models, Sequential Ensemble Models (AdaBoost, Boosting).</li>
+            <li><strong>Clustering Algorithms:</strong> Introduction to Clustering Approaches, Proximity Measures, Hierarchical Clustering Algorithms (AGNES, DIANA &amp; Linkage), Partitional Clustering (K-Means, K-Medoids), Density-Based Methods (DBSCAN), Grid-Based Approach (STING, CLIQUE).</li>
           </ul>
         </div>
         <div class="source-links-card">
@@ -132,180 +120,85 @@
         </div>
       </header>
 
-      <!-- Unit Content Sections -->
-      <section class="note-section" id="study-guide"><div class="kicker">Autumn / Winter academic edition</div><h2 class="section-title">How to use this guide</h2><p>Study in this order: concept → formula → worked numerical → PYQ solution → self-check. For algorithm questions, show the steps and stopping condition. For numerical questions, show the formula, substitution, intermediate calculations and final interpretation.</p><div class="callout warn"><strong>Source and scope note:</strong> Based on the supplied IS61/IS62 papers (2023–July 2026). The uploaded textbook extract contributes Chapter 10 Artificial Neural Networks. PCA, ensembles, feature selection, validation and experiment-design sections are expanded from the supplied papers and standard ML methods. Confirm current unit boundaries against your course's latest syllabus.</div><span class="tag">Syllabus topic map</span><span class="tag">Worked numericals</span><span class="tag">PYQ solutions</span><span class="tag">Flowcharts</span><span class="tag">Revision checklist</span></section>
+      <section class="note-section" id="study-guide"><div class="kicker">24IS51 · Syllabus-aligned edition</div><h2 class="section-title">How to use this guide</h2><p>Unit V follows the exact <strong>24IS51 Machine Learning syllabus</strong> order: <strong>Ensemble Learning</strong> (Introduction, Parallel, Incremental &amp; Sequential Ensemble Models) → <strong>Clustering Algorithms</strong> (Clustering Approaches, Proximity Measures, Hierarchical Clustering, Partitional Clustering, Density-Based Methods &amp; Grid-Based Approach + EM).</p><div class="callout good"><strong>Textbook &amp; exam alignment:</strong> Aligned with S. Sridhar &amp; M. Vijayalakshmi (<em>Machine Learning</em>, Oxford University Press — Chapters 12 &amp; 13) and MSRIT / VTU PYQs (2023–2026). Note: Neural Networks are covered in Unit IV and PCA in Unit II per the 24IS51 syllabus.</div><span class="tag">Parallel &amp; Incremental Ensembles</span><span class="tag">AdaBoost &amp; Bagging</span><span class="tag">Proximity &amp; Hierarchical</span><span class="tag">K-Means &amp; DBSCAN</span><span class="tag">Grid-Based Clustering</span></section>
 
       <section class="note-section" id="overview">
-<div class="kicker">CO5 · Neural networks and model evaluation</div><h2 class="section-title">1. Unit V overview</h2><p>The supplied papers place artificial neural networks/perceptrons, MLP forward and backward propagation, gradient descent, PCA, ensembles, feature selection, cross-validation and experiment design/statistical comparison under Unit V / CO5 (some early papers place PCA under Unit IV).</p>
-<div class="table-wrap"><table><tr><th>Block</th><th>Skills</th></tr><tr><td>Neural networks</td><td>Perceptron, activation, MLP, forward pass, backpropagation, gradient descent.</td></tr><tr><td>PCA</td><td>Centre data, covariance, eigenvalues/eigenvectors, projection, explained variance.</td></tr><tr><td>Ensembles</td><td>Bagging, Random Forest, Boosting and AdaBoost.</td></tr><tr><td>Feature selection</td><td>Filter, wrapper and embedded methods.</td></tr><tr><td>Evaluation / experiments</td><td>Holdout, k-fold, 5×2 CV, bootstrap, factors, design principles and statistical tests.</td></tr></table></div>
-<div class="callout good"><strong>Textbook coverage:</strong> Chapter 10 of the supplied extract covers Artificial Neural Networks. PCA, ensembles, feature selection, validation and experiment-design topics are expanded from the uploaded PYQs and standard ML methods.</div>
+<div class="kicker">CO5 · Ensemble models &amp; unsupervised clustering</div><h2 class="section-title">1. Unit V overview</h2>
+<p>According to the prescribed <strong>24IS51 syllabus</strong>, Unit V covers two high-weightage ML modules: combining diverse learners via ensemble strategies and discovering unlabeled structures via clustering algorithms.</p>
+<div class="table-wrap"><table><tr><th>Syllabus Module</th><th>Topics Covered</th><th>Key Exam Skills</th></tr>
+<tr><td><strong>1. Ensemble Learning</strong></td><td>Introduction, Parallel Ensemble Models (Voting, Bagging, Random Forest), Incremental Ensemble Models (Learn++ / Streaming), Sequential Ensemble Models (AdaBoost, Boosting)</td><td>Contrast bias-variance effects, solve AdaBoost weight updates, explain bootstrap variance reduction &amp; incremental stream ensembles</td></tr>
+<tr><td><strong>2. Clustering Algorithms</strong></td><td>Clustering Approaches, Proximity Measures, Hierarchical (AGNES, DIANA, Linkage), Partitional (K-Means, K-Medoids, Elbow), Density-Based (DBSCAN), Grid-Based (STING, CLIQUE)</td><td>Calculate distance/similarity matrices, trace K-means &amp; Manhattan iterations, construct AGNES/DIANA dendrograms, classify DBSCAN &amp; Grid cells</td></tr>
+</table></div>
 </section>
 
-      <section class="note-section" id="bio">
-<h2 class="section-title">2. Biological inspiration and artificial neurons</h2><p>A biological neuron receives signals through dendrites, integrates them in the cell body and transmits an output through the axon. An artificial neuron abstracts this as weighted inputs, a bias and an activation function.</p>
-<figure class="visual-figure" role="group" aria-label="Biological and artificial neuron diagram"><div class="visual-frame"><svg viewBox="0 0 850 240" role="img" aria-label="Biological neuron and artificial neuron"><g fill="#eadbd1" stroke="#b88d78" stroke-width="2"><circle cx="220" cy="120" r="36"/><path d="M184 112 L110 70 M184 130 L105 165 M194 92 L155 35 M194 148 L160 208 M256 120 H375" fill="none" stroke="#986b60" stroke-width="7" stroke-linecap="round"/></g><g class="vlabel"><text x="105" y="28">Dendrites</text><text x="220" y="176" text-anchor="middle">Cell body</text><text x="360" y="98" text-anchor="middle">Axon</text></g><g fill="#702d3c" stroke="#4b2028" stroke-width="1.5"><circle cx="600" cy="120" r="38"/><rect x="500" y="25" width="60" height="35" rx="7"/><rect x="500" y="91" width="60" height="35" rx="7"/><rect x="500" y="157" width="60" height="35" rx="7"/></g><g class="vtext"><text x="530" y="43">x₁</text><text x="530" y="109">x₂</text><text x="530" y="175">x₃</text><text x="600" y="120">Σ</text></g><g class="vedge"><path d="M560 43 L572 92 M560 109 H572 M560 175 L572 148 M638 120 H740"/></g><text x="690" y="100" class="vlabel">Activation</text><text x="760" y="125" class="vlabel">Output</text><text x="600" y="215" class="vnote">Artificial neuron: weighted sum + bias → activation.</text></svg></div><figcaption>Biological neuron analogy and artificial weighted-sum unit.</figcaption></figure>
-<h3 class="subsection-title">Artificial neuron formula</h3><div class="formula math-equation"><div class="math-render">\[z=\sum_{i=1}^{n}w_ix_i+b,\qquad y=\varphi(z)\]</div></div><p>xᵢ are inputs, wᵢ weights, b bias and φ activation.</p><h3 class="subsection-title">Activation functions</h3>
-<div class="table-wrap"><table><tr><th>Function</th><th>Formula</th><th>Use</th></tr><tr><td>Step</td><td>1 if z≥θ else 0</td><td>Classic perceptron.</td></tr><tr><td>Sigmoid</td><td>1/(1+e⁻ᶻ)</td><td>Output in (0,1); derivative φ(1−φ).</td></tr><tr><td>Tanh</td><td>(eᶻ−e⁻ᶻ)/(eᶻ+e⁻ᶻ)</td><td>Output in (−1,1).</td></tr><tr><td>ReLU</td><td>max(0,z)</td><td>Common hidden-layer activation.</td></tr></table></div>
-
-<h3 class="subsection-title">PYQ · 2025 · Dendrites and axons</h3><p>Dendrites receive incoming signals; the axon carries the neuron's outgoing signal to other neurons. In the artificial analogy, inputs feed a weighted sum and the output is passed to later units.</p>
-
-<div class="deepwalk" id="detailed-firing-bagging">
-<h3 class="subsection-title">Detailed PYQ: Neural firing threshold — July/August 2025, Unit V, Q9(a) (7 marks)</h3>
-<p>A biological neuron receives signals through dendrites. These signals are integrated in the cell body. If the combined stimulation reaches a firing threshold, the neuron sends an action potential along its axon.</p>
-<p>An artificial neuron models this using a weighted sum \(z=\sum_i w_ix_i+b\) and an activation function. With a step function:</p>
-<div class="formula">\[y=\begin{cases}1,&z\geq0\\0,&z<0\end{cases}\]</div>
-<p><strong>Example:</strong> let \(x_1=1,x_2=0\), \(w_1=0.8,w_2=0.4,b=-0.5\). Then \(z=0.8+0-0.5=0.3\), so output \(y=1\). If \(x_1=0,x_2=0\), then \(z=-0.5\), so output \(y=0\).</p>
-<div class="result">The threshold separates inactive and active responses. In the artificial model, bias shifts the threshold and weights control how strongly each input contributes.</div>
-
+      <section class="note-section" id="ensemble-parallel">
+<div class="kicker">Ensemble learning — part 1</div><h2 class="section-title">2. Ensemble learning: introduction &amp; parallel models</h2>
+<p><strong>Ensemble learning</strong> combines predictions from a diverse committee of base models rather than trusting a single estimator. When individual hypotheses have independent errors, combining them cuts variance and improves generalization accuracy.</p>
+<ul>
+<li><strong>Why Ensembles Work:</strong> (1) <em>Statistical</em> averaging prevents choosing one bad hypothesis among equally good fits; (2) <em>Computational</em> parallel restarts escape poor local optima; (3) <em>Representational</em> combination expresses richer decision boundaries than any single base learner.</li>
+<li><strong>Voting &amp; Averaging:</strong> <em>Hard voting</em> picks the majority predicted class label; <em>Soft voting</em> averages predicted probabilities; regression ensembles take the unweighted or weighted mean.</li>
+</ul>
+<p>An ensemble combines predictions from multiple base learners to improve robustness, stability or accuracy.</p><h3 class="subsection-title">Bagging (Bootstrap Aggregating)</h3><ol><li>Create bootstrap samples by sampling training rows with replacement.</li><li>Train base learners independently, often in parallel.</li><li>Combine predictions by majority vote (classification) or average (regression).</li></ol><p>Bagging primarily reduces variance; it is useful for unstable learners such as deep decision trees.</p>
+<figure class="visual-figure" role="group" aria-label="Bagging bootstrap ensemble flow"><div class="visual-frame"><svg viewBox="0 0 850 250" role="img" aria-label="Bagging workflow"><g fill="#702d3c" stroke="#4b2028" stroke-width="1.3"><rect x="20" y="85" width="140" height="70" rx="9"/><rect x="240" y="20" width="150" height="55" rx="8"/><rect x="240" y="92" width="150" height="55" rx="8"/><rect x="240" y="164" width="150" height="55" rx="8"/><rect x="485" y="85" width="150" height="70" rx="9"/><rect x="690" y="85" width="140" height="70" rx="9"/></g><g class="vtext" font-size="14"><text x="90" y="112">Training</text><text x="90" y="132">dataset</text><text x="315" y="43">Bootstrap 1</text><text x="315" y="115">Bootstrap 2</text><text x="315" y="187">Bootstrap n</text><text x="560" y="112">Independent</text><text x="560" y="132">learners</text><text x="760" y="112">Vote /</text><text x="760" y="132">average</text></g><g class="vedge"><path d="M160 120 H205 V47 H235 M205 120 H235 M205 120 V192 H235 M390 47 H450 V105 H480 M390 120 H480 M390 192 H450 V135 H480 M635 120 H685"/></g></svg></div><figcaption>Bagging fits independent learners on bootstrap samples, then aggregates their predictions.</figcaption></figure>
+<h3 class="subsection-title">Random Forest</h3><p>Random Forest combines bagging of decision trees with random feature subsets at each split. Bootstrap row sampling plus feature randomness reduces correlation between trees.</p>
+<div class="deepwalk" id="detailed-ensembles">
+<h3 class="subsection-title">Bagging example — unstable decision trees</h3>
+<p>Suppose five bootstrap samples produce five decision trees. For one test patient, their class predictions are Yes, Yes, No, Yes, No. Majority voting gives 3 Yes votes and 2 No votes, so the bagged ensemble predicts Yes. A single tree may be unstable under a small change in training data; averaging/voting across independently trained trees reduces variance.</p>
+</div>
+<div class="deepwalk" id="detailed-bagging-trees">
 <h3 class="subsection-title">Detailed PYQ: Bagging and unstable decision trees — July/August 2025, Unit V, Q10(a) (6 marks)</h3>
 <p>Decision trees are unstable: a small change in training examples can lead to a different split near the root and a different tree. Bagging reduces this variance by training many trees independently on bootstrap samples and aggregating their predictions.</p>
 <ol><li>Draw a bootstrap sample of size n from the original n examples with replacement.</li><li>Train one decision tree on each bootstrap sample.</li><li>Repeat for B trees.</li><li>For classification, use majority vote; for regression, average predictions.</li></ol>
 <p>Example: if five trees predict Yes, Yes, No, Yes, No, then the ensemble predicts Yes by 3-to-2 majority vote. Each tree has different sampling noise; aggregation is usually more stable than relying on one tree.</p>
 </div>
-
 </section>
 
-      <section class="note-section" id="perceptron">
-<h2 class="section-title">3. Perceptron and linear separability</h2><p>A perceptron is a single neuron with weighted sum and threshold activation. It divides input space using a linear decision boundary.</p><h3 class="subsection-title">PYQ · 2023 / Supplementary 2025 · Perceptron for AND</h3><p>Choose w₁=w₂=1 and bias b=−1.5. Output y=1 if z≥0, otherwise 0.</p>
-<div class="table-wrap"><table><tr><th>x₁</th><th>x₂</th><th>z=x₁+x₂−1.5</th><th>Output</th></tr><tr><td>0</td><td>0</td><td>−1.5</td><td>0</td></tr><tr><td>0</td><td>1</td><td>−0.5</td><td>0</td></tr><tr><td>1</td><td>0</td><td>−0.5</td><td>0</td></tr><tr><td>1</td><td>1</td><td>0.5</td><td>1</td></tr></table></div>
+      <section class="note-section" id="ensemble-inc-seq">
+<div class="kicker">Ensemble learning — part 2</div><h2 class="section-title">3. Incremental &amp; sequential ensemble models</h2>
 
-<figure class="visual-figure" role="group" aria-label="Perceptron AND decision boundary"><div class="visual-frame"><svg viewBox="0 0 800 250" role="img" aria-label="Perceptron AND gate decision boundary"><path d="M90 205 V30 M90 205 H365" stroke="#482c2d" stroke-width="2" fill="none"/><path d="M115 180 L310 50" stroke="#702d3c" stroke-width="3"/><g fill="#9a3d3b"><circle cx="115" cy="180" r="8"/><circle cx="115" cy="80" r="8"/><circle cx="315" cy="180" r="8"/></g><circle cx="315" cy="50" r="9" fill="#55715e"/><g class="vlabel"><text x="110" y="225">(0,0)→0</text><text x="180" y="30">(0,1)→0</text><text x="300" y="225">(1,0)→0</text><text x="330" y="45">(1,1)→1</text></g><text x="580" y="80" class="vlabel">x₁+x₂≥1.5 → 1</text><text x="580" y="110" class="vlabel">otherwise → 0</text></svg></div><figcaption>A single line separates the positive AND input (1,1) from the three negative points.</figcaption></figure>
-<h3 class="subsection-title">Linear separability</h3><p>Two classes are linearly separable if a line/plane/hyperplane can separate them without error. AND and OR are linearly separable. XOR is not linearly separable with a single straight boundary.</p><h3 class="subsection-title">Why one perceptron is limited</h3><ul><li>Only a linear decision boundary.</li><li>Cannot solve XOR by itself.</li><li>Cannot represent complex hierarchical features.</li></ul><p>MLPs use hidden layers and non-linear activations to form non-linear boundaries.</p>
+<figure class="visual-figure" role="group" aria-label="Comparison of Parallel, Incremental and Sequential ensemble architectures"><div class="visual-frame"><svg viewBox="0 0 880 215" role="img" aria-label="Parallel vs Incremental vs Sequential ensemble training">
+<g fill="#eadbd1" stroke="#b88d78" stroke-width="1.5">
+<rect x="14" y="25" width="272" height="165" rx="10"/>
+<rect x="304" y="25" width="272" height="165" rx="10"/>
+<rect x="594" y="25" width="272" height="165" rx="10"/>
+</g>
+<g class="vlabel">
+<text x="150" y="48" text-anchor="middle">PARALLEL (Bagging / RF)</text>
+<text x="440" y="48" text-anchor="middle">INCREMENTAL (Learn++ / Stream)</text>
+<text x="730" y="48" text-anchor="middle">SEQUENTIAL (AdaBoost / GBM)</text>
+</g>
+<g fill="#702d3c" stroke="#4b2028" stroke-width="1.3">
+<rect x="36" y="72" width="66" height="34" rx="6"/><rect x="117" y="72" width="66" height="34" rx="6"/><rect x="198" y="72" width="66" height="34" rx="6"/>
+<rect x="36" y="132" width="228" height="34" rx="7"/>
+<rect x="316" y="72" width="72" height="34" rx="6"/><rect x="404" y="72" width="72" height="34" rx="6"/><rect x="492" y="72" width="72" height="34" rx="6"/>
+<rect x="316" y="132" width="248" height="34" rx="7"/>
+<rect x="606" y="72" width="72" height="34" rx="6"/><rect x="694" y="72" width="72" height="34" rx="6"/><rect x="782" y="72" width="72" height="34" rx="6"/>
+<rect x="606" y="132" width="248" height="34" rx="7"/>
+</g>
+<g class="vtext" font-size="11.5">
+<text x="69" y="89">M1</text><text x="150" y="89">M2</text><text x="231" y="89">Mk</text>
+<text x="150" y="149">Vote / Average</text>
+<text x="352" y="89">D1 -&gt; M1</text><text x="440" y="89">D2 -&gt; M2</text><text x="528" y="89">Dt -&gt; Mt</text>
+<text x="440" y="149">Weighted Stream Vote</text>
+<text x="642" y="89">M1(w1)</text><text x="730" y="89">M2(w2)</text><text x="818" y="89">Mt(wt)</text>
+<text x="730" y="149">Weighted Error Focus</text>
+</g>
+<g class="vedge"><path d="M678 89 H694 M766 89 H782 M388 89 H404 M476 89 H492"/></g>
+</svg></div><figcaption>Parallel ensembles train independently; Incremental ensembles assimilate new chunks without retraining from scratch; Sequential ensembles boost prior mistakes.</figcaption></figure>
 
+<h3 class="subsection-title">Incremental ensemble models</h3>
+<p>Standard batch ensembles assume all training records fit in memory at once. When data arrives continuously in streams or large batches across time, retraining every model from zero is prohibitive. <strong>Incremental ensemble models</strong> update the committee progressively as new datasets \(D_1, D_2, \dots, D_t\) arrive without forgetting previously learned concepts.</p>
+<ul>
+<li><strong>Learn++ (Incremental Boosting Framework):</strong> Trains new weak hypotheses on each incoming chunk \(D_t\), reweights instances misclassified by the <em>existing ensemble</em> so newly added experts specialize in novel or drifted patterns, and aggregates all experts via weighted majority voting.</li>
+<li><strong>Online Bagging (OzaBagging):</strong> Simulates bootstrap sampling on streaming points by drawing random weight \(k \sim \text{Poisson}(1)\) per arriving example to update base learners incrementally.</li>
+<li><strong>Concept Drift Handling:</strong> Sliding windows and <strong>Dynamic Weighted Majority (DWM)</strong> down-weight outdated experts whose recent stream accuracy drops and spawn fresh experts to track shifting distributions.</li>
+</ul>
 
-<div class="deepwalk" id="detailed-perceptron-gradient">
-<h3 class="subsection-title">Detailed perceptron for AND — 2023 Unit V, Q9(a) (6 marks)</h3>
-<p>Use the step activation \(y=1\) when \(z\ge0\), otherwise \(y=0\), where \(z=w_1x_1+w_2x_2+b\). Choose \(w_1=1,w_2=1,b=-1.5\).</p>
-<div class="table-wrap"><table><tr><th>x1</th><th>x2</th><th>Weighted sum \(z=x_1+x_2-1.5\)</th><th>Output</th><th>AND target</th></tr>
-<tr><td>0</td><td>0</td><td>−1.5</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>−0.5</td><td>0</td><td>0</td></tr>
-<tr><td>1</td><td>0</td><td>−0.5</td><td>0</td><td>0</td></tr><tr><td>1</td><td>1</td><td>0.5</td><td>1</td><td>1</td></tr></table></div>
-<p>The boundary is \(x_1+x_2=1.5\). Only (1,1) lies on the positive side, so all four truth-table rows are classified correctly.</p>
-<div class="result"><strong>Perceptron for AND: \(w_1=1,w_2=1,b=-1.5\).</strong></div>
-<h3 class="subsection-title">Why XOR is not linearly separable</h3>
-<p>XOR outputs 1 for (0,1) and (1,0), but 0 for (0,0) and (1,1). The positive points occupy opposite corners of the square; no single straight line can isolate both positive points from both negative points. A hidden layer with nonlinear activation is needed.</p>
-
-<h3 class="subsection-title">Numerical gradient-descent example</h3>
-<p>Minimise \(J(w)=(w-3)^2\). Then \(dJ/dw=2(w-3)\). Start at \(w_0=0\) and learning rate \(\eta=0.1\):</p>
-<div class="table-wrap"><table><tr><th>Step</th><th>Current w</th><th>Gradient \(2(w-3)\)</th><th>Update</th><th>New w</th></tr>
-<tr><td>0</td><td>0.0000</td><td>−6.0000</td><td>0−0.1(−6)</td><td>0.6000</td></tr>
-<tr><td>1</td><td>0.6000</td><td>−4.8000</td><td>0.6−0.1(−4.8)</td><td>1.0800</td></tr>
-<tr><td>2</td><td>1.0800</td><td>−3.8400</td><td>1.08−0.1(−3.84)</td><td>1.4640</td></tr>
-<tr><td>3</td><td>1.4640</td><td>−3.0720</td><td>1.464−0.1(−3.072)</td><td>1.7712</td></tr></table></div>
-<p>The parameter moves toward the minimum w=3. A larger learning rate moves faster but can overshoot; a very small one converges slowly.</p>
-</div>
-
-
-</section>
-
-      <section class="note-section" id="mlp">
-<h2 class="section-title">4. Multi-Layer Perceptron (MLP)</h2><p>An MLP is a feed-forward network with input, hidden and output layers. Each neuron computes a weighted sum, adds bias and applies an activation.</p>
-<figure class="visual-figure" role="group" aria-label="Multilayer perceptron architecture"><div class="visual-frame"><svg viewBox="0 0 820 260" role="img" aria-label="Multilayer perceptron"><g fill="#eadbd1" stroke="#b88d78" stroke-width="1.5"><circle cx="100" cy="70" r="24"/><circle cx="100" cy="180" r="24"/><circle cx="360" cy="60" r="24"/><circle cx="360" cy="130" r="24"/><circle cx="360" cy="200" r="24"/><circle cx="650" cy="95" r="24"/><circle cx="650" cy="175" r="24"/></g><g class="vedge"><path d="M124 70 L336 60 M124 70 L336 130 M124 70 L336 200 M124 180 L336 60 M124 180 L336 130 M124 180 L336 200 M384 60 L626 95 M384 60 L626 175 M384 130 L626 95 M384 130 L626 175 M384 200 L626 95 M384 200 L626 175"/></g><g class="vdark"><text x="100" y="70">x₁</text><text x="100" y="180">x₂</text><text x="360" y="60">h₁</text><text x="360" y="130">h₂</text><text x="360" y="200">h₃</text><text x="650" y="95">ŷ₁</text><text x="650" y="175">ŷ₂</text></g><g class="vlabel" text-anchor="middle"><text x="100" y="235">Input</text><text x="360" y="245">Hidden</text><text x="650" y="235">Output</text></g></svg></div><figcaption>Information flows from input neurons through hidden neurons to output neurons.</figcaption></figure>
-<h3 class="subsection-title">Forward pass</h3><ol><li>Load input values.</li><li>For each hidden neuron calculate z=Σwx+b and h=φ(z).</li><li>Pass hidden activations forward.</li><li>Calculate output activations.</li><li>Calculate the loss against target values.</li></ol>
-<h3 class="subsection-title">Worked forward pass</h3><p>Inputs x₁=1, x₂=.5. Hidden 1 weights (.5,−.4), bias .1. Hidden 2 weights (−.3,.8), bias −.2. Output weights (.7,−.5), bias .05. Sigmoid activation.</p><div class="formula math-equation"><div class="math-render">\[z_{h_1}=0.5(1)-0.4(0.5)+0.1=0.4,\qquad h_1=\sigma(0.4)=0.5987\]</div></div><div class="formula math-equation"><div class="math-render">\[z_{h_2}=-0.3(1)+0.8(0.5)-0.2=-0.1,\qquad h_2=\sigma(-0.1)=0.4750\]</div></div><div class="formula math-equation"><div class="math-render">\[z_o=0.7(0.5987)-0.5(0.4750)+0.05=0.2316,\qquad \widehat{y}=\sigma(0.2316)=0.5576\]</div></div>
-<h3 class="subsection-title">Backpropagation</h3><p>Backpropagation uses the chain rule to calculate the loss gradient with respect to each weight. Gradient descent updates weights:</p><div class="formula math-equation"><div class="math-render">\[w_{\text{new}}=w_{\text{old}}-\eta\frac{\partial E}{\partial w}\]</div></div><p>For a sigmoid output o with target t and squared-error loss:</p><div class="formula math-equation"><div class="math-render">\[\delta_o=(o-t)o(1-o),\qquad \frac{\partial E}{\partial w_{ho}}=\delta_o h\]</div></div>
-<h3 class="subsection-title">PYQ · 2023 · Unit V · Q10(c) · MLP numerical</h3><p>Inputs x₁=.05,x₂=.10; hidden bias=.35; output bias=.60; weights w₁=.15,w₂=.20,w₃=.25,w₄=.30,w₅=.40,w₆=.45,w₇=.50,w₈=.55; targets t₁=.01,t₂=.99; sigmoid; learning rate η=.5. Use squared error E=½Σ(t−o)².</p>
-<div class="table-wrap"><table><tr><th>Forward-pass value</th><th>Result</th></tr><tr><td>Hidden h₁</td><td>σ(.05×.15+.10×.20+.35)=.593270</td></tr><tr><td>Hidden h₂</td><td>σ(.05×.25+.10×.30+.35)=.596884</td></tr><tr><td>Output o₁</td><td>σ(.593270×.40+.596884×.45+.60)=.751365</td></tr><tr><td>Output o₂</td><td>σ(.593270×.50+.596884×.55+.60)=.772928</td></tr><tr><td>E₁</td><td>½(.01−.751365)²=.274811</td></tr><tr><td>E₂</td><td>½(.99−.772928)²=.023560</td></tr><tr><td>Total error</td><td><strong>.298371</strong></td></tr></table></div>
-<p>Output deltas:</p><div class="formula math-equation"><div class="math-render">\[\delta_{o_1}=(o_1-t_1)o_1(1-o_1)=0.138499\]</div></div><div class="formula math-equation"><div class="math-render">\[\delta_{o_2}=(o_2-t_2)o_2(1-o_2)=-0.038098\]</div></div><p>Update the four hidden-to-output weights:</p>
-<div class="table-wrap"><table><tr><th>Weight</th><th>Gradient</th><th>Updated value</th></tr><tr><td>w₅</td><td>δₒ₁h₁=.082167</td><td>.40−.5(.082167)=<strong>.358916</strong></td></tr><tr><td>w₆</td><td>δₒ₁h₂=.082669</td><td><strong>.408666</strong></td></tr><tr><td>w₇</td><td>δₒ₂h₁=−.022603</td><td><strong>.511301</strong></td></tr><tr><td>w₈</td><td>δₒ₂h₂=−.022740</td><td><strong>.561370</strong></td></tr></table></div>
-<p>For hidden-layer backpropagation, use the original output weights in the delta calculation:</p><div class="formula math-equation"><div class="math-render">\[\delta_{h_1}=(\delta_{o_1}w_5+\delta_{o_2}w_7)h_1(1-h_1)=0.008771\]</div></div><div class="formula math-equation"><div class="math-render">\[\delta_{h_2}=(\delta_{o_1}w_6+\delta_{o_2}w_8)h_2(1-h_2)=0.009954\]</div></div><table><tr><th>Weight</th><th>Gradient</th><th>Updated value</th></tr><tr><td>w₁</td><td>δₕ₁x₁=.000439</td><td><strong>.149781</strong></td></tr><tr><td>w₂</td><td>δₕ₁x₂=.000877</td><td><strong>.199561</strong></td></tr><tr><td>w₃</td><td>δₕ₂x₁=.000498</td><td><strong>.249751</strong></td></tr><tr><td>w₄</td><td>δₕ₂x₂=.000995</td><td><strong>.299502</strong></td></tr></table><div class="answer"><strong>Result after one backpropagation update:</strong> w₁=.149781, w₂=.199561, w₃=.249751, w₄=.299502, w₅=.358916, w₆=.408666, w₇=.511301, w₈=.561370. Values are rounded to six decimal places.</div>
-
-<div class="deepwalk" id="detailed-mlp-epoch">
-<h3 class="subsection-title">Full MLP one-epoch PYQ — 2023 Unit V, Q10(c) (8 marks)</h3>
-<p>The paper’s network has two inputs, two hidden neurons and two outputs. Inputs: \(x_1=0.05,x_2=0.10\). Initial weights: \(w_1=.15,w_2=.20,w_3=.25,w_4=.30,w_5=.40,w_6=.45,w_7=.50,w_8=.55\). Hidden bias \(b_1=.35\), output bias \(b_2=.60\); targets \(t_1=.01,t_2=.99\); sigmoid activation; learning rate \(\eta=.5\).</p>
-<h4>Step 1 — Forward pass at hidden layer</h4>
-<div class="formula">\[net_{h_1}=0.05(0.15)+0.10(0.20)+0.35=0.3775\]</div>
-<div class="formula">\[h_1=\sigma(0.3775)=\frac{1}{1+e^{-0.3775}}=0.593270\]</div>
-<div class="formula">\[net_{h_2}=0.05(0.25)+0.10(0.30)+0.35=0.3925\]</div>
-<div class="formula">\[h_2=\sigma(0.3925)=0.596884\]</div>
-<h4>Step 2 — Forward pass at output layer</h4>
-<div class="formula">\[net_{o_1}=0.593270(0.40)+0.596884(0.45)+0.60=1.105906\]</div>
-<div class="formula">\[o_1=\sigma(1.105906)=0.751365\]</div>
-<div class="formula">\[net_{o_2}=0.593270(0.50)+0.596884(0.55)+0.60=1.224921\]</div>
-<div class="formula">\[o_2=\sigma(1.224921)=0.772928\]</div>
-<h4>Step 3 — Calculate total squared error</h4>
-<div class="formula">\[E_1=\frac12(t_1-o_1)^2=\frac12(0.01-0.751365)^2=0.274811\]</div>
-<div class="formula">\[E_2=\frac12(t_2-o_2)^2=\frac12(0.99-0.772928)^2=0.023560\]</div>
-<div class="result">\[E_{total}=E_1+E_2=0.298371\]</div>
-<h4>Step 4 — Output-layer deltas</h4>
-<div class="formula">\[\delta_{o_1}=(o_1-t_1)o_1(1-o_1)=0.138499\]</div>
-<div class="formula">\[\delta_{o_2}=(o_2-t_2)o_2(1-o_2)=-0.038098\]</div>
-<p>Gradient for an output weight is \(\partial E/\partial w_{ho}=\delta_o h\). Update \(w_{new}=w_{old}-\eta(\partial E/\partial w)\).</p>
-<div class="table-wrap"><table><tr><th>Weight</th><th>Gradient calculation</th><th>Update</th><th>New weight</th></tr>
-<tr><td>w5</td><td>0.138499×0.593270=0.082167</td><td>0.40−0.5(0.082167)</td><td>0.358916</td></tr>
-<tr><td>w6</td><td>0.138499×0.596884=0.082668</td><td>0.45−0.5(0.082668)</td><td>0.408666</td></tr>
-<tr><td>w7</td><td>−0.038098×0.593270=−0.022603</td><td>0.50−0.5(−0.022603)</td><td>0.511301</td></tr>
-<tr><td>w8</td><td>−0.038098×0.596884=−0.022740</td><td>0.55−0.5(−0.022740)</td><td>0.561370</td></tr></table></div>
-<h4>Step 5 — Backpropagate to hidden neurons</h4>
-<p>Use the <strong>original</strong> output weights in the hidden-delta calculation:</p>
-<div class="formula">\[\delta_{h_1}=(\delta_{o_1}w_5+\delta_{o_2}w_7)h_1(1-h_1)=0.008771\]</div>
-<div class="formula">\[\delta_{h_2}=(\delta_{o_1}w_6+\delta_{o_2}w_8)h_2(1-h_2)=0.009954\]</div>
-<div class="table-wrap"><table><tr><th>Weight</th><th>Gradient</th><th>Update</th><th>New weight</th></tr>
-<tr><td>w1</td><td>0.008771×0.05=0.000439</td><td>0.15−0.5(0.000439)</td><td>0.149781</td></tr>
-<tr><td>w2</td><td>0.008771×0.10=0.000877</td><td>0.20−0.5(0.000877)</td><td>0.199561</td></tr>
-<tr><td>w3</td><td>0.009954×0.05=0.000498</td><td>0.25−0.5(0.000498)</td><td>0.249751</td></tr>
-<tr><td>w4</td><td>0.009954×0.10=0.000995</td><td>0.30−0.5(0.000995)</td><td>0.299502</td></tr></table></div>
-<div class="result"><strong>After one forward/backward epoch:</strong> w1=.149781, w2=.199561, w3=.249751, w4=.299502, w5=.358916, w6=.408666, w7=.511301, w8=.561370. These are rounded to six decimal places.</div>
-<div class="warning"><strong>Common mistake:</strong> Update weights only after using the forward-pass values and calculating all relevant deltas. When computing hidden deltas for standard backpropagation, use the original output weights from the forward pass, not already-updated values.</div>
-</div>
-
-
-</section>
-
-      <section class="note-section" id="gradient">
-<h2 class="section-title">5. Gradient descent</h2><p>Gradient descent minimises a differentiable loss by moving parameters opposite the gradient.</p><div class="formula math-equation"><div class="math-render">\[\boldsymbol{\theta}_{t+1}=\boldsymbol{\theta}_t-\eta\nabla J(\boldsymbol{\theta}_t)\]</div></div><p>η is the learning rate. Too large can cause overshooting or divergence; too small makes learning slow.</p>
-<div class="table-wrap"><table><tr><th>Type</th><th>Gradient calculation</th><th>Characteristic</th></tr><tr><td>Batch GD</td><td>Entire training set</td><td>Stable but expensive updates.</td></tr><tr><td>SGD</td><td>One training example</td><td>Noisy but frequent updates.</td></tr><tr><td>Mini-batch GD</td><td>Small batch</td><td>Balances vectorisation and update noise.</td></tr></table></div>
-<h3 class="subsection-title">Neural firing threshold · PYQ</h3><p>A biological neuron fires when combined input reaches a threshold. In an artificial step neuron, z=Σwᵢxᵢ+b; output is 1 when z≥0, otherwise 0. Bias controls the effective threshold.</p>
-</section>
-
-      <section class="note-section" id="pca">
-<h2 class="section-title">6. Principal Component Analysis</h2><p>PCA is an unsupervised linear dimensionality-reduction method. It finds orthogonal directions that capture decreasing amounts of variance.</p>
-<figure class="visual-figure" role="group" aria-label="PCA dimensionality reduction flowchart"><div class="visual-frame"><svg viewBox="0 0 850 220" role="img" aria-label="PCA pipeline"><defs><marker id="pcarr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="#986b60"/></marker></defs><g fill="#702d3c" stroke="#4b2028" stroke-width="1.3"><rect x="15" y="60" width="140" height="82" rx="9"/><rect x="190" y="60" width="140" height="82" rx="9"/><rect x="365" y="60" width="140" height="82" rx="9"/><rect x="540" y="60" width="140" height="82" rx="9"/><rect x="715" y="60" width="120" height="82" rx="9"/></g><g class="vtext" font-size="14"><text x="85" y="90">Centre /</text><text x="85" y="111">scale data</text><text x="260" y="90">Covariance</text><text x="260" y="111">matrix</text><text x="435" y="90">Eigenvalues /</text><text x="435" y="111">eigenvectors</text><text x="610" y="90">Choose top k</text><text x="610" y="111">components</text><text x="775" y="90">Project</text><text x="775" y="111">data</text></g><g stroke="#986b60" stroke-width="2" fill="none" marker-end="url(#pcarr)"><path d="M155 101 H185"/><path d="M330 101 H360"/><path d="M505 101 H535"/><path d="M680 101 H710"/></g><text x="425" y="187" class="vnote">Principal components are orthogonal directions sorted by decreasing variance.</text></svg></div><figcaption>PCA pipeline from centering through covariance/eigendecomposition to projection.</figcaption></figure>
-<h3 class="subsection-title">Algorithm</h3><ol><li>Arrange observations as rows and features as columns.</li><li>Standardise features if scales/units differ; otherwise centre by subtracting each feature mean.</li><li>Compute covariance matrix.</li><li>Find eigenvalues/eigenvectors.</li><li>Sort eigenvectors by descending eigenvalue.</li><li>Select top k and project the centred data.</li></ol><div class="formula math-equation"><div class="math-render">\[\operatorname{Cov}(X)=\frac{1}{n-1}X_c^{T}X_c,\qquad \operatorname{Cov}(X)\mathbf{v}=\lambda\mathbf{v},\qquad Z=X_cW_k\]</div></div>
-<h3 class="subsection-title">PYQ · 2023 Unit IV / later Unit V · PCA data</h3><p>Points (2,1),(3,5),(4,3),(5,6),(6,7),(7,8). Sample covariance:</p><div class="formula math-equation"><div class="math-render">\[\bar{\mathbf{x}}=(4.5,5.0),\qquad \operatorname{Cov}(X)=\begin{bmatrix}3.5&4.4\\4.4&6.8\end{bmatrix}\]</div></div><table><tr><th>PC</th><th>Eigenvalue</th><th>Unit eigenvector</th><th>Explained variance</th></tr><tr><td>PC1</td><td>9.8492</td><td>(.5696,.8219)</td><td><strong>95.62%</strong></td></tr><tr><td>PC2</td><td>.4508</td><td>(−.8219,.5696)</td><td>4.38%</td></tr></table><div class="answer">PC1 explains about 95.62% of the variance. Projecting onto PC1 reduces two dimensions to one while retaining most of the variance. Eigenvector signs may be reversed without changing the component.</div>
-
-<div class="deepwalk" id="detailed-pca">
-<h3 class="subsection-title">Manual PCA calculation — 2023 Unit IV and Supplementary August 2025 Unit V, Q9(a); the 2025 paper uses the same six points</h3>
-<p>Data points: (2,1), (3,5), (4,3), (5,6), (6,7), (7,8). Treat rows as observations and columns as two features.</p>
-<h4>Step 1 — Find the mean of each feature</h4>
-<div class="formula">\[\bar x=\frac{2+3+4+5+6+7}{6}=4.5,\qquad \bar y=\frac{1+5+3+6+7+8}{6}=5\]</div>
-<h4>Step 2 — Centre the observations</h4>
-<div class="table-wrap"><table><tr><th>Point</th><th>x−4.5</th><th>y−5</th></tr>
-<tr><td>(2,1)</td><td>−2.5</td><td>−4</td></tr><tr><td>(3,5)</td><td>−1.5</td><td>0</td></tr>
-<tr><td>(4,3)</td><td>−0.5</td><td>−2</td></tr><tr><td>(5,6)</td><td>0.5</td><td>1</td></tr>
-<tr><td>(6,7)</td><td>1.5</td><td>2</td></tr><tr><td>(7,8)</td><td>2.5</td><td>3</td></tr></table></div>
-<h4>Step 3 — Sample covariance matrix</h4>
-<p>Use \(n-1=5\) in the denominator. The sums are \(\sum(x-\bar{x})^2=17.5\), \(\sum(y-\bar{y})^2=34\), and \(\sum(x-\bar{x})(y-\bar{y})=22\).</p>
-<div class="formula">\[\Sigma=\begin{bmatrix}17.5/5&22/5\\22/5&34/5\end{bmatrix}=\begin{bmatrix}3.5&4.4\\4.4&6.8\end{bmatrix}\]</div>
-<h4>Step 4 — Eigenvalues and eigenvectors</h4>
-<p>Solve \(|\Sigma-\lambda I|=0\). The eigenvalues are:</p>
-<div class="formula">\[\lambda_1=9.8492,\qquad\lambda_2=0.4508\]</div>
-<p>Corresponding unit eigenvectors (one valid sign choice) are:</p>
-<div class="formula">\[v_1=(0.5696,0.8219)^T,\qquad v_2=(-0.8219,0.5696)^T\]</div>
-<h4>Step 5 — Explained variance</h4>
-<div class="formula">\[\text{Total variance}=9.8492+0.4508=10.3000\]</div>
-<div class="formula">\[\text{PC1 fraction}=\frac{9.8492}{10.3}\times100\%=95.62\%\]</div>
-<div class="formula">\[\text{PC2 fraction}=\frac{0.4508}{10.3}\times100\%=4.38\%\]</div>
-<h4>Step 6 — Project the centred points onto PC1</h4>
-<div class="formula">\[z_i=(x_i-\bar{x},y_i-\bar{y})\cdot v_1\]</div>
-<div class="table-wrap"><table><tr><th>Point</th><th>PC1 score (approx.)</th></tr>
-<tr><td>(2,1)</td><td>−4.7117</td></tr><tr><td>(3,5)</td><td>−0.8544</td></tr><tr><td>(4,3)</td><td>−1.9286</td></tr>
-<tr><td>(5,6)</td><td>1.1067</td></tr><tr><td>(6,7)</td><td>2.4982</td></tr><tr><td>(7,8)</td><td>3.8898</td></tr></table></div>
-<div class="result"><strong>Conclusion:</strong> retaining PC1 alone reduces the two-dimensional data to one dimension while retaining about 95.62% of sample variance. The sign of an eigenvector may be reversed; all scores then reverse sign but the PCA direction is unchanged.</div>
-</div>
-
-
-</section>
-
-      <section class="note-section" id="ensemble">
-<h2 class="section-title">7. Ensemble methods</h2><p>An ensemble combines predictions from multiple base learners to improve robustness, stability or accuracy.</p><h3 class="subsection-title">Bagging (Bootstrap Aggregating)</h3><ol><li>Create bootstrap samples by sampling training rows with replacement.</li><li>Train base learners independently, often in parallel.</li><li>Combine predictions by majority vote (classification) or average (regression).</li></ol><p>Bagging primarily reduces variance; it is useful for unstable learners such as deep decision trees.</p>
-<figure class="visual-figure" role="group" aria-label="Bagging bootstrap ensemble flow"><div class="visual-frame"><svg viewBox="0 0 850 250" role="img" aria-label="Bagging workflow"><g fill="#702d3c" stroke="#4b2028" stroke-width="1.3"><rect x="20" y="85" width="140" height="70" rx="9"/><rect x="240" y="20" width="150" height="55" rx="8"/><rect x="240" y="92" width="150" height="55" rx="8"/><rect x="240" y="164" width="150" height="55" rx="8"/><rect x="485" y="85" width="150" height="70" rx="9"/><rect x="690" y="85" width="140" height="70" rx="9"/></g><g class="vtext" font-size="14"><text x="90" y="112">Training</text><text x="90" y="132">dataset</text><text x="315" y="43">Bootstrap 1</text><text x="315" y="115">Bootstrap 2</text><text x="315" y="187">Bootstrap n</text><text x="560" y="112">Independent</text><text x="560" y="132">learners</text><text x="760" y="112">Vote /</text><text x="760" y="132">average</text></g><g class="vedge"><path d="M160 120 H205 V47 H235 M205 120 H235 M205 120 V192 H235 M390 47 H450 V105 H480 M390 120 H480 M390 192 H450 V135 H480 M635 120 H685"/></g></svg></div><figcaption>Bagging fits independent learners on bootstrap samples, then aggregates their predictions.</figcaption></figure>
-<h3 class="subsection-title">Random Forest</h3><p>Random Forest combines bagging of decision trees with random feature subsets at each split. Bootstrap row sampling plus feature randomness reduces correlation between trees.</p><h3 class="subsection-title">Boosting and AdaBoost</h3><p>Boosting trains learners sequentially. Later learners focus on examples that earlier models handled poorly. AdaBoost starts with equal example weights, trains a weak learner, increases weights on mistakes, assigns each learner a weight based on its accuracy, and combines weighted predictions.</p>
+<h3 class="subsection-title">Boosting and AdaBoost</h3><p>Boosting trains learners sequentially. Later learners focus on examples that earlier models handled poorly. AdaBoost starts with equal example weights, trains a weak learner, increases weights on mistakes, assigns each learner a weight based on its accuracy, and combines weighted predictions.</p>
 <div class="table-wrap"><table><tr><th>Bagging</th><th>Boosting</th></tr><tr><td>Parallel, independent models.</td><td>Sequential models.</td></tr><tr><td>Bootstrap samples.</td><td>Reweighted examples / residual-focused fitting.</td></tr><tr><td>Mainly reduces variance.</td><td>Can reduce bias; may be sensitive to noisy labels.</td></tr><tr><td>Vote or average.</td><td>Weighted vote or sum.</td></tr></table></div>
 <h3 class="subsection-title">PYQ · 2025/2026</h3><p>Explain how bagging improves unstable decision trees: diverse bootstrap samples create different trees, and aggregation reduces variance. Compare with boosting: sequential learners focus on earlier mistakes. Random Forest adds random feature subsets at each split.</p>
-
-<div class="deepwalk" id="detailed-ensembles">
-<h3 class="subsection-title">Bagging example — unstable decision trees</h3>
-<p>Suppose five bootstrap samples produce five decision trees. For one test patient, their class predictions are Yes, Yes, No, Yes, No. Majority voting gives 3 Yes votes and 2 No votes, so the bagged ensemble predicts Yes. A single tree may be unstable under a small change in training data; averaging/voting across independently trained trees reduces variance.</p>
+<div class="callout good"><strong>Gradient Boosting contrast:</strong> Whereas AdaBoost increases sample weights after classification errors, <strong>Gradient Boosting (GBM)</strong> trains each sequential regression tree to predict the negative gradient (pseudo-residuals \(r_i = y_i - F_{m-1}(x_i)\)) of a differentiable loss function.</div>
+<div class="deepwalk" id="detailed-adaboost-compare">
 <h3 class="subsection-title">AdaBoost one-round numerical illustration</h3>
 <p>Four training examples start with equal weights \(D_i=1/4\). A weak classifier misclassifies exactly one of the four, so weighted error is \(\epsilon=0.25\).</p>
 <div class="formula">\[\alpha=\frac12\ln\frac{1-\epsilon}{\epsilon}=\frac12\ln 3=0.5493\]</div>
@@ -319,103 +212,545 @@
 <tr><td>Training</td><td>Independent learners, often parallel</td><td>Sequential learners</td></tr><tr><td>Data treatment</td><td>Bootstrap samples with replacement</td><td>Reweight errors or fit residuals</td></tr>
 <tr><td>Combination</td><td>Vote/average</td><td>Weighted vote/sum</td></tr><tr><td>Main effect</td><td>Primarily reduces variance</td><td>Can reduce bias and improve fit</td></tr><tr><td>Noise sensitivity</td><td>Often more robust</td><td>Can focus excessively on noisy/outlier examples</td></tr></table></div>
 </div>
-
-
 </section>
 
-      <section class="note-section" id="features">
-<h2 class="section-title">8. Feature subset selection</h2><p>Feature selection chooses a subset of existing predictors. Feature extraction (for example, PCA) transforms the originals into new combinations.</p>
-<div class="table-wrap"><table><tr><th>Method</th><th>How it works</th><th>Examples</th></tr><tr><td>Filter</td><td>Scores features independently of a chosen model.</td><td>Correlation, chi-square, mutual information, ANOVA.</td></tr><tr><td>Wrapper</td><td>Tests candidate subsets by fitting and evaluating a model.</td><td>Forward selection, backward elimination, RFE.</td></tr><tr><td>Embedded</td><td>Selection occurs during model training.</td><td>L1/Lasso, tree-based importance.</td></tr></table></div>
-<h3 class="subsection-title">PYQ · 2025/2026</h3><p>For a six-mark answer, define feature selection; explain filter, wrapper and embedded; give one example and one trade-off for each. Filters are fast but model-independent; wrappers are model-specific but expensive; embedded methods combine selection and fitting.</p>
+      <section class="note-section" id="clustering-intro">
+<div class="kicker">Clustering algorithms — part 1</div><h2 class="section-title">4. Introduction to clustering &amp; proximity measures</h2>
+<h3 class="subsection-title">What is clustering?</h3>
+<p><strong>Clustering</strong> is an unsupervised learning task that partitions unlabeled data objects into natural groups (clusters) such that intra-cluster similarity is maximized (objects inside the same cluster resemble one another) and inter-cluster similarity is minimized (objects across different clusters differ clearly).</p>
+<div class="table-wrap"><table><tr><th>Clustering Approach</th><th>Core Idea &amp; Cluster Shape</th><th>Representative Algorithms</th></tr>
+<tr><td><strong>Hierarchical</strong></td><td>Nested dendrogram tree merged bottom-up (AGNES) or split top-down (DIANA)</td><td>Single, Complete, Average, Ward linkage</td></tr>
+<tr><td><strong>Partitional</strong></td><td>Directly optimizes \(k\) flat partitions around centroids or medoids</td><td>K-Means, K-Medoids (PAM), K-Modes</td></tr>
+<tr><td><strong>Density-Based</strong></td><td>Grows clusters across dense \(\varepsilon\)-neighborhoods; isolates sparse noise</td><td>DBSCAN, OPTICS, DENCLUE</td></tr>
+<tr><td><strong>Grid-Based</strong></td><td>Quantizes data space into finite cells for fast \(O(\text{cells})\) querying</td><td>STING, CLIQUE</td></tr>
+<tr><td><strong>Model-Based</strong></td><td>Fits statistical mixture distributions maximizing likelihood</td><td>Expectation-Maximization (EM / GMM)</td></tr></table></div>
+<hr>
+<h3 class="subsection-title">Proximity &amp; distance measures</h3>
+<p>Note: Besides Euclidean, Manhattan, Minkowski, and Supremum distances, categorical/text clustering commonly uses <strong>Cosine similarity</strong> \(\cos(\theta)=\frac{\mathbf{x}\cdot\mathbf{y}}{\|\mathbf{x}\|\|\mathbf{y}\|}\) and <strong>Jaccard similarity</strong> \(J(A,B)=\frac{|A\cap B|}{|A\cup B|}\).</p>
+<p>A distance function measures how far apart two feature vectors are. Choose it according to feature type, scale and application.</p>
+<div class="formula math-equation"><div class="equation-heading">Euclidean distance</div><div class="math-render">\[d_2(\mathbf{x},\mathbf{y})=\sqrt{\sum_{i=1}^{m}(x_i-y_i)^2}\]</div></div>
+<div class="formula math-equation"><div class="equation-heading">Manhattan distance</div><div class="math-render">\[d_1(\mathbf{x},\mathbf{y})=\sum_{i=1}^{m}|x_i-y_i|\]</div></div>
+<div class="formula math-equation"><div class="equation-heading">Minkowski distance</div><div class="math-render">\[d_q(\mathbf{x},\mathbf{y})=\left(\sum_{i=1}^{m}|x_i-y_i|^q\right)^{1/q}\]</div></div>
+<div class="formula math-equation"><div class="equation-heading">Chebyshev distance</div><div class="math-render">\[d_\infty(\mathbf{x},\mathbf{y})=\max_i|x_i-y_i|\]</div></div>
+<h3 class="subsection-title">Worked distance example</h3>
+<p>For x=(22,1,42,10) and y=(20,0,36,8), differences in absolute value are (2,1,6,2).</p>
+<div class="table-wrap"><table><tr><th>Measure</th><th>Calculation</th><th>Result</th></tr>
+<tr><td>Euclidean</td><td>√(2²+1²+6²+2²)=√45</td><td>6.708</td></tr>
+<tr><td>Manhattan</td><td>2+1+6+2</td><td>11</td></tr>
+<tr><td>Minkowski q=3</td><td>(2³+1³+6³+2³)^(1/3)</td><td>≈6.1534</td></tr>
+<tr><td>Supremum</td><td>max(2,1,6,2)</td><td>6</td></tr></table></div>
 
-<div class="deepwalk" id="detailed-feature-selection">
-<h3 class="subsection-title">Detailed PYQ: Three methods of feature subset selection — July/August 2025, Unit V, Q9(b) (6 marks)</h3>
-<p>Suppose a student-performance dataset has six attributes: attendance, study hours, previous GPA, sleep hours, commute time and social-media time. The target is pass/fail.</p>
-<div class="table-wrap"><table><tr><th>Method</th><th>How it selects features</th><th>Concrete example</th><th>Strength / limitation</th></tr>
-<tr><td>Filter</td><td>Scores each feature independently of the final learning algorithm.</td><td>Use mutual information or chi-square to rank attendance, study hours and prior GPA; retain the top three.</td><td>Fast and scalable; may miss feature interactions.</td></tr>
-<tr><td>Wrapper</td><td>Trains/evaluates a chosen model on candidate subsets.</td><td>Forward selection: start empty, add the feature that most improves cross-validation score, repeat until no gain.</td><td>Can find model-specific subsets; computationally expensive and can overfit validation.</td></tr>
-<tr><td>Embedded</td><td>Selection happens during model training.</td><td>L1-regularised logistic regression shrinks some feature coefficients to zero; tree-based models can also rank features.</td><td>Often more efficient than wrappers; selection depends on the model and regularisation.</td></tr></table></div>
-<div class="result"><strong>Exam conclusion:</strong> filter = pre-model statistical ranking; wrapper = evaluate subsets using a model; embedded = feature selection is built into model fitting.</div>
+<div class="callout warn"><strong>Scaling:</strong> If a feature ranges from 0–1 and another from 0–100, the second can dominate Euclidean/Manhattan distance. Standardise features before clustering unless the scales are intentionally meaningful.</div>
+
+
+<div class="deepwalk" id="detailed-distance-kmeans">
+<h3 class="subsection-title">Detailed distance calculation — July 2024, Unit II, Q4(a) (8 marks)</h3>
+<p>Objects are \(x=(22,1,42,10)\) and \(y=(20,0,36,8)\). Absolute coordinate differences are \((2,1,6,2)\).</p>
+<div class="step"><strong>1. Euclidean:</strong><div class="formula">\[d_2=\sqrt{2^2+1^2+6^2+2^2}=\sqrt{45}=6.7082\]</div></div>
+<div class="step"><strong>2. Manhattan:</strong><div class="formula">\[d_1=2+1+6+2=11\]</div></div>
+<div class="step"><strong>3. Minkowski, q=3:</strong><div class="formula">\[d_3=(2^3+1^3+6^3+2^3)^{1/3}=233^{1/3}=6.1534\]</div></div>
+<div class="step"><strong>4. Supremum/Chebyshev:</strong><div class="formula">\[d_\infty=\max(2,1,6,2)=6\]</div></div>
+<div class="result">Final values: Euclidean 6.7082; Manhattan 11; Minkowski (q=3) 6.1534; Supremum 6.</div>
 </div>
-
-
 </section>
 
-      <section class="note-section" id="experiments">
-<h2 class="section-title">9. Experimental design and evaluation</h2><p>A machine-learning experiment tests a hypothesis using a controlled and reproducible protocol: define the question, datasets, methods, baselines, metrics, validation scheme and analysis.</p>
-<figure class="visual-figure" role="group" aria-label="ML experiment design diagram"><div class="visual-frame"><svg viewBox="0 0 900 230" role="img" aria-label="ML experimental design process"><rect x="25" y="70" width="180" height="95" rx="10" fill="#eadbd1" stroke="#b88d78"/><rect x="360" y="70" width="180" height="95" rx="10" fill="#702d3c"/><rect x="695" y="70" width="180" height="95" rx="10" fill="#eadbd1" stroke="#b88d78"/><g class="vdark"><text x="115" y="105">Input / data</text><text x="115" y="130">features, split</text><text x="785" y="105">Output / response</text><text x="785" y="130">accuracy, loss</text></g><g class="vtext"><text x="450" y="105">ML process</text><text x="450" y="130">train / evaluate</text></g><g class="vedge"><path d="M205 118 H355 M540 118 H690"/></g><rect x="290" y="10" width="320" height="42" rx="7" fill="#e8eee6" stroke="#55715e"/><text x="450" y="36" class="vlabel" text-anchor="middle">Controllable: model, features, hyperparameters</text><path d="M450 52 V67" stroke="#55715e" stroke-width="2"/><rect x="290" y="184" width="320" height="42" rx="7" fill="#f5ead8" stroke="#b17b3f"/><text x="450" y="210" class="vlabel" text-anchor="middle">Nuisance: sampling noise, environment, distribution shift</text><path d="M450 165 V181" stroke="#b17b3f" stroke-width="2"/></svg></div><figcaption>Inputs pass through training and evaluation to measured responses. Controllable choices and nuisance factors influence the result.</figcaption></figure>
-<h3 class="subsection-title">Three core principles</h3><ol><li><strong>Randomisation:</strong> randomise assignment/order to reduce systematic bias.</li><li><strong>Replication:</strong> repeat runs or use multiple seeds to estimate variation.</li><li><strong>Blocking:</strong> group similar conditions to control nuisance variation.</li></ol><h3 class="subsection-title">Controllable versus uncontrollable factors</h3>
-<div class="table-wrap"><table><tr><th>Controllable</th><th>Uncontrollable / nuisance</th></tr><tr><td>Algorithm, architecture, feature subset, learning rate, regularisation, k, train duration.</td><td>Measurement noise, real-world distribution changes, sampling variation, unknown confounders.</td></tr></table></div>
+      <section class="note-section" id="hierarchical">
+<div class="kicker">Clustering algorithms — part 2</div><h2 class="section-title">5. Hierarchical clustering algorithms</h2>
+<p>Hierarchical clustering builds a hierarchy of nested clusters. The result is often shown as a <strong>dendrogram</strong>, a tree whose merge/split height represents dissimilarity.</p>
+<div class="grid2">
+<div><h3 class="subsection-title">AGNES (agglomerative)</h3><ol><li>Start with every point as its own cluster.</li><li>Find the two closest clusters.</li><li>Merge them.</li><li>Recompute inter-cluster distances.</li><li>Repeat until one cluster or the desired number remains.</li></ol></div>
+<div><h3 class="subsection-title">DIANA (divisive)</h3><ol><li>Start with all points in one cluster.</li><li>Choose the most heterogeneous cluster.</li><li>Move its most dissimilar object into a splinter group.</li><li>Move other objects when they are closer to the splinter group.</li><li>Recursively split until the desired hierarchy is reached.</li></ol></div></div>
+<div class="visual-figure" role="group" aria-label="AGNES agglomerative clustering sequence">
+<div class="visual-frame"><svg viewBox="0 0 820 210" role="img" aria-label="Agglomerative hierarchical clustering sequence">
+<defs><marker id="harr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="#986b60"/></marker></defs>
+<g fill="#eadbd1" stroke="#b88d78" stroke-width="1.4"><rect x="20" y="65" width="125" height="70" rx="9"/><rect x="190" y="65" width="125" height="70" rx="9"/><rect x="360" y="65" width="125" height="70" rx="9"/><rect x="530" y="65" width="125" height="70" rx="9"/></g>
+<g class="vdark"><text x="82" y="92">A B C D</text><text x="82" y="115">singletons</text><text x="252" y="92">Merge closest</text><text x="252" y="115">A + B</text><text x="422" y="92">Recompute</text><text x="422" y="115">linkage</text><text x="592" y="92">Merge again</text><text x="592" y="115">until done</text></g>
+<path d="M145 100 H185 M315 100 H355 M485 100 H525" class="vedge"/>
+<text x="725" y="93" class="vlabel" text-anchor="middle">Dendrogram</text><text x="725" y="115" class="vlabel" text-anchor="middle">records heights</text>
+<path d="M655 100 H675" class="vedge"/>
+<text x="410" y="180" class="vnote">AGNES starts with one cluster per point and repeatedly merges the closest pair.</text>
+</svg></div><p class="small">AGNES progresses from singleton clusters to larger groups; the merge heights form a dendrogram.</p></div>
+<h3 class="subsection-title">Linkage methods</h3>
+<div class="table-wrap"><table><tr><th>Linkage</th><th>Distance between clusters A and B</th><th>Behaviour</th></tr>
+<tr><td>Single</td><td>min d(a,b)</td><td>Can create long chains; sensitive to bridging points.</td></tr>
+<tr><td>Complete</td><td>max d(a,b)</td><td>Prefers compact clusters; can be sensitive to outliers.</td></tr>
+<tr><td>Average</td><td>Mean of all cross-cluster distances</td><td>Compromise between single and complete.</td></tr></table></div>
 
-<h3 class="subsection-title">Validation methods</h3>
-<div class="table-wrap"><table><tr><th>Method</th><th>Procedure</th><th>Strength / limitation</th></tr><tr><td>Holdout</td><td>Split once into train/validation/test.</td><td>Fast; depends on split.</td></tr><tr><td>Random subsampling</td><td>Repeat random holdout.</td><td>More stable; test sets may overlap.</td></tr><tr><td>k-fold CV</td><td>Train on k−1 folds, test on remaining; repeat k times.</td><td>Each instance tested once.</td></tr><tr><td>5×2 CV</td><td>Five random two-way splits; train/test in both directions.</td><td>Ten paired runs; useful for comparing two classifiers.</td></tr><tr><td>Bootstrap</td><td>Sample n examples with replacement; evaluate out-of-bag.</td><td>Useful for smaller datasets.</td></tr></table></div>
+<h3 class="subsection-title">PYQ · 2023, Make-up 2024, 2025 · AGNES on six points</h3>
+<p>A(1,1), B(1.5,1.5), C(5,5), D(3,4), E(4,4), F(3,3.5). Using Euclidean distance and <strong>single linkage</strong> (state this assumption because the question does not specify a linkage rule):</p>
+<div class="table-wrap"><table><tr><th>Merge</th><th>Distance</th><th>New cluster</th></tr><tr><td>D with F</td><td>0.500</td><td>{D,F}</td></tr><tr><td>A with B</td><td>0.707</td><td>{A,B}</td></tr><tr><td>E with {D,F}</td><td>1.000</td><td>{D,E,F}</td></tr><tr><td>C with {D,E,F}</td><td>1.414</td><td>{C,D,E,F}</td></tr><tr><td>{A,B} with {C,D,E,F}</td><td>2.500</td><td>All points</td></tr></table></div>
 
-<h3 class="subsection-title">Worked k-fold example</h3><p>With n=10 and k=5, each fold has two instances. Train five times on eight instances and validate on the remaining two. Average the five scores. Keep a separate final test set untouched during model selection.</p>
-<h3 class="subsection-title">5×2 cross-validation</h3><p>Repeat five times. Each time randomly divide data into halves A and B; run 1 trains on A/tests on B, and run 2 trains on B/tests on A. This yields ten test results.</p>
-<div class="table-wrap"><table><tr><th>Repetition</th><th>Run 1</th><th>Run 2</th></tr><tr><td>1</td><td>Train A₁, test B₁</td><td>Train B₁, test A₁</td></tr><tr><td>2</td><td>Train A₂, test B₂</td><td>Train B₂, test A₂</td></tr><tr><td>3</td><td>Train A₃, test B₃</td><td>Train B₃, test A₃</td></tr><tr><td>4</td><td>Train A₄, test B₄</td><td>Train B₄, test A₄</td></tr><tr><td>5</td><td>Train A₅, test B₅</td><td>Train B₅, test A₅</td></tr></table></div>
+<div class="visual-figure"><div class="visual-frame"><svg viewBox="0 0 820 300" role="img" aria-label="Single linkage dendrogram for points A to F">
+<g class="vedge"><path d="M90 230 V210 H160 V230 M280 230 V190 H350 V230 M350 190 V160 H455 V190 M520 230 V160 H455 V160 M160 210 V95 H455 V160 M630 230 V95 H455 V95"/></g>
+<g class="vlabel" text-anchor="middle"><text x="90" y="254">A</text><text x="160" y="254">B</text><text x="280" y="254">D</text><text x="350" y="254">F</text><text x="520" y="254">E</text><text x="630" y="254">C</text>
+<text x="195" y="197">0.707</text><text x="315" y="178">0.500</text><text x="408" y="147">1.000</text><text x="470" y="83">1.414</text><text x="305" y="72">2.500</text></g>
+<path d="M45 230 H765" stroke="#482c2d" stroke-width="1.5"/><text x="405" y="286" class="vnote">Conceptual dendrogram; merge heights are the linkage distances in the table.</text></svg></div><figcaption>Single-link merge order. A dendrogram should show the same order and heights.</figcaption></div>
+<h3 class="subsection-title">PYQ · July 2024 · Unit IV · Q7(c) · similarity matrix</h3>
+<p>For a similarity matrix, larger values mean more similar. Given P1–P5, the single-link similarity merge order is: P2–P5 at .98; add P3 at .85; add P4 at .76; add P1 at .55. For complete-link similarity: P2–P5 at .98; add P3 at .64; merge P1–P4 at .55; then merge the two larger clusters at minimum cross-similarity .10.</p>
+<div class="callout warn"><strong>Do not reverse the rule:</strong> For distance matrices, single link uses the minimum and complete link uses the maximum. For similarity matrices, single-link similarity uses the maximum and complete-link similarity uses the minimum.</div>
+<h3 class="subsection-title">PYQ · July/August 2025 · Unit IV · complete-link distance matrix</h3>
 
-<h3 class="subsection-title">Bootstrap fact</h3><p>For a bootstrap sample of size n drawn with replacement from n observations, expected distinct observations ≈1−e⁻¹≈63.2%; about 36.8% are out-of-bag on average.</p>
-<h3 class="subsection-title">Statistical testing</h3><p>For two models tested on the same folds, calculate paired score differences. A paired t-test tests whether the mean difference is zero; Wilcoxon signed-rank is a non-parametric alternative. McNemar's test can compare paired classification disagreements on one test set.</p><div class="callout warn"><strong>Interpretation:</strong> a p-value is not an effect size. Report the magnitude and uncertainty of the difference, and avoid repeatedly tuning against the final test set.</div>
+<h3 class="subsection-title">PYQ · July/August 2025 · Unit IV · Q8(a) · 8 marks — single-link matrix</h3>
+<p>Distance matrix:</p>
+<div class="table-wrap"><table><tr><th></th><th>a</th><th>b</th><th>c</th><th>d</th><th>e</th></tr>
+<tr><td>a</td><td>0</td><td>9</td><td>3</td><td>6</td><td>11</td></tr>
+<tr><td>b</td><td>9</td><td>0</td><td>7</td><td>5</td><td>10</td></tr>
+<tr><td>c</td><td>3</td><td>7</td><td>0</td><td>9</td><td>2</td></tr>
+<tr><td>d</td><td>6</td><td>5</td><td>9</td><td>0</td><td>8</td></tr>
+<tr><td>e</td><td>11</td><td>10</td><td>2</td><td>8</td><td>0</td></tr></table></div>
 
-<div class="deepwalk" id="detailed-validation">
-<h3 class="subsection-title">Detailed 5-fold cross-validation example</h3>
-<p>Suppose there are 10 examples and \(k=5\). Split them into five folds of two examples each. Every round trains on 8 examples and validates on the remaining 2.</p>
-<div class="table-wrap"><table><tr><th>Round</th><th>Validation fold</th><th>Training folds</th><th>Validation accuracy (illustrative)</th></tr>
-<tr><td>1</td><td>F1</td><td>F2,F3,F4,F5</td><td>80%</td></tr><tr><td>2</td><td>F2</td><td>F1,F3,F4,F5</td><td>90%</td></tr>
-<tr><td>3</td><td>F3</td><td>F1,F2,F4,F5</td><td>80%</td></tr><tr><td>4</td><td>F4</td><td>F1,F2,F3,F5</td><td>90%</td></tr>
-<tr><td>5</td><td>F5</td><td>F1,F2,F3,F4</td><td>80%</td></tr></table></div>
-<div class="formula">\[\text{Mean CV accuracy}=\frac{80+90+80+90+80}{5}=84\%\]</div>
-<p>Each example is used for validation exactly once. The final test set must remain separate and untouched during model selection.</p>
-<h3 class="subsection-title">5×2 cross-validation</h3>
-<p>Repeat five times. In each repetition, randomly split the dataset into A and B: train on A/test on B, then train on B/test on A. This gives ten train/test runs. It is commonly used for comparing two learners on repeated paired splits.</p>
-<h3 class="subsection-title">Bootstrap example</h3>
-<p>Original examples are A,B,C,D,E. One bootstrap sample of size 5 could be A,B,B,D,E. Because sampling is with replacement, B appears twice and C is absent. C is an out-of-bag example for this resample. Fit on the bootstrap sample and evaluate on its out-of-bag examples; repeat with many bootstrap samples.</p>
-<p>For a sample of size n drawn with replacement from n records, the probability a specific record is never selected is \((1-1/n)^n\), which approaches \(e^{-1}\approx0.368\). Thus about 36.8% of the original examples are out-of-bag on average.</p>
-<h3 class="subsection-title">Paired statistical test — illustrative calculation</h3>
-<p>Suppose Model A and Model B are evaluated on the same five folds. Differences \(d_i=Score(A)-Score(B)\) are 0.04, 0.03, 0.06, 0.02, 0.05. The mean difference is 0.04. A paired t-test tests \(H_0:\mu_d=0\) using:</p>
-<div class="formula">\[t=\frac{\bar d}{s_d/\sqrt n}\]</div>
-<p>Here \(s_d\approx0.01581\), so \(t\approx0.04/(0.01581/\sqrt5)=5.66\) with 4 degrees of freedom. The result suggests A scores higher on these paired folds, but practical significance and the validity of test assumptions still matter.</p>
-<div class="warning">A p-value is not the size of the improvement. Report the score difference and its uncertainty, and do not repeatedly tune the model against the final test set.</div>
+<div class="table-wrap"><table><tr><th>Merge step</th><th>Reason</th><th>Height</th></tr>
+<tr><td>c with e</td><td>Smallest distance = 2</td><td>2</td></tr>
+<tr><td>a joins {c,e}</td><td>min(d(a,c)=3,d(a,e)=11)=3</td><td>3</td></tr>
+<tr><td>b with d</td><td>Distance = 5</td><td>5</td></tr>
+<tr><td>{a,c,e} joins {b,d}</td><td>Minimum cross-distance = min(9,6,7,9,10,8)=6</td><td>6</td></tr></table></div>
+
+<div class="answer"><strong>Single-link dendrogram order:</strong> (c,e) at 2 → (a,c,e) at 3; (b,d) at 5; final merge at 6.</div>
+<h3 class="subsection-title">PYQ · Supplementary August 2025 · Unit IV · Q8(b) · DIANA matrix</h3>
+<p>For the supplied dissimilarity matrix on a,b,c,d,e, the average dissimilarities in the initial cluster are: a=7.25, b=7.75, c=5.25, d=7.00, e=7.75. There is a tie between b and e for the first splinter object; choose b and state the tie-break.</p>
+<p>Comparing each remaining object’s average distance to the splinter group with its average distance to the remaining group moves d into the splinter group first (d is 5 from b, while its average distance to a,c,e is 7.67). No further object moves in this first split. After moving d, recheck the remaining objects against the updated groups: for a, average to {b,d} is (9+6)/2=7.5 while average to {c,e} is (3+11)/2=7.0; for c, 8.0 versus 2.5; for e, 9.0 versus 6.5. None moves, so the split is stable.</p>
+<div class="answer"><strong>One valid first DIANA split under this tie-break:</strong> {b,d} and {a,c,e}. The next steps recursively split the cluster with the largest dissimilarity. A different choice of tied initial splinter (e) can produce a different but valid hierarchy.</div>
+
+<p>For P1…P5 with distances: P1–P2=.15, P1–P3=.20, P1–P4=.14, P1–P5=.25; P2–P3=.15, P2–P4=.28, P2–P5=.11; P3–P4=.29, P3–P5=.22; P4–P5=.39:</p>
+<div class="table-wrap"><table><tr><th>Merge</th><th>Complete-link distance</th></tr><tr><td>P2 with P5</td><td>0.11</td></tr><tr><td>P1 with P4</td><td>0.14</td></tr><tr><td>P3 joins {P2,P5}</td><td>max(.15,.22)=0.22</td></tr><tr><td>{P1,P4} joins {P2,P3,P5}</td><td>max cross-distance=.39</td></tr></table></div>
+
+<h3 class="subsection-title">PYQ · July 2026 · Unit IV · single link on A, B, C</h3>
+<p>Distances AB=.15, BC=.20, AC=.25. First merge A and B at .15. Distance from {A,B} to C under single link is min(.25,.20)=.20. Final merge occurs at .20.</p>
+
+<div class="deepwalk" id="detailed-hierarchical">
+<h3 class="subsection-title">Detailed AGNES: six-point Euclidean example — 2023 Unit IV, Q8(a); 2024 / Make-up 2024 / 2025 Unit IV</h3>
+<p>Points: A(1,1), B(1.5,1.5), C(5,5), D(3,4), E(4,4), F(3,3.5). Use Euclidean distance and single linkage for this worked hierarchy.</p>
+<h4>Step 1 — Calculate the pairwise distance matrix</h4>
+<div class="table-wrap"><table><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th></tr>
+<tr><th>A</th><td>0</td><td>0.707</td><td>5.657</td><td>3.606</td><td>4.243</td><td>3.202</td></tr>
+<tr><th>B</th><td>0.707</td><td>0</td><td>4.950</td><td>2.915</td><td>3.536</td><td>2.500</td></tr>
+<tr><th>C</th><td>5.657</td><td>4.950</td><td>0</td><td>2.236</td><td>1.414</td><td>2.500</td></tr>
+<tr><th>D</th><td>3.606</td><td>2.915</td><td>2.236</td><td>0</td><td>1.000</td><td>0.500</td></tr>
+<tr><th>E</th><td>4.243</td><td>3.536</td><td>1.414</td><td>1.000</td><td>0</td><td>1.118</td></tr>
+<tr><th>F</th><td>3.202</td><td>2.500</td><td>2.500</td><td>0.500</td><td>1.118</td><td>0</td></tr></table></div>
+<h4>Step 2 — Merge the closest pair at each level</h4>
+<div class="table-wrap"><table><tr><th>Step</th><th>Merge</th><th>Single-link calculation</th><th>Height</th></tr>
+<tr><td>1</td><td>D with F</td><td>Direct distance D–F</td><td>0.500</td></tr>
+<tr><td>2</td><td>A with B</td><td>Direct distance A–B</td><td>0.707</td></tr>
+<tr><td>3</td><td>E joins {D,F}</td><td>min(d(E,D),d(E,F))=min(1.000,1.118)</td><td>1.000</td></tr>
+<tr><td>4</td><td>C joins {D,E,F}</td><td>min(2.236,1.414,2.500)</td><td>1.414</td></tr>
+<tr><td>5</td><td>{A,B} joins {C,D,E,F}</td><td>minimum cross-distance = d(B,F)=2.500</td><td>2.500</td></tr></table></div>
+<p>Thus the dendrogram's merge order is \(D,F\) → \(A,B\) → \(E\) joins \(DF\) → \(C\) joins \(DEF\) → \(AB\) joins \(CDEF\). In the X-Y plane, the first compact group is {D,E,F}, then C joins it; A and B form a separate pair until the final merge.</p>
+
+<h3 class="subsection-title">Detailed single-link and complete-link on the 2024 similarity matrix — Unit IV, Q7(c) (7 marks)</h3>
+<p>The entries are <strong>similarities</strong>, so larger values mean closer objects. This is the reverse of a distance matrix.</p>
+<h4>Single-link similarity</h4>
+<ol><li>Largest entry is S(P2,P5)=0.98 → merge P2 and P5.</li><li>Similarity of {P2,P5} to P3 is max(0.64,0.85)=0.85 → add P3.</li><li>Similarity of {P2,P3,P5} to P4 is max(0.47,0.44,0.76)=0.76 → add P4.</li><li>Similarity of {P2,P3,P4,P5} to P1 is max(0.10,0.41,0.55,0.35)=0.55 → add P1.</li></ol>
+<div class="result">Single-link merge order: (P2,P5) at .98; +P3 at .85; +P4 at .76; +P1 at .55.</div>
+<h4>Complete-link similarity</h4>
+<ol><li>Merge P2 and P5 at .98.</li><li>Similarity of {P2,P5} to P3 is min(.64,.85)=.64; this is larger than P1-P4=.55, so add P3.</li><li>Merge P1 and P4 at .55.</li><li>Final similarity between {P2,P3,P5} and {P1,P4} is the minimum cross-similarity: min(.10,.47,.41,.44,.35,.76)=.10.</li></ol>
+<div class="result">Complete-link merge order: (P2,P5) at .98; +P3 at .64; (P1,P4) at .55; final merge at .10.</div>
+<div class="warning">For a similarity matrix, single-link uses the maximum pairwise similarity and complete-link uses the minimum pairwise similarity. Do not apply the distance-matrix min/max rules directly.</div>
+
+<h3 class="subsection-title">Detailed complete-link distance matrix — July/August 2025, Unit IV, Q7(c) / Q5? (8 marks)</h3>
+<p>Given P1…P5 distances: \(d_{12}=.15,d_{13}=.20,d_{14}=.14,d_{15}=.25,d_{23}=.15,d_{24}=.28,d_{25}=.11,d_{34}=.29,d_{35}=.22,d_{45}=.39\).</p>
+<ol><li>Smallest value is P2–P5=.11. Merge {P2,P5}.</li><li>Next smallest remaining singleton distance is P1–P4=.14. Merge {P1,P4}.</li><li>Complete-link distance from {P2,P5} to P3 is max(.15,.22)=.22. Add P3.</li><li>Final complete-link distance between {P1,P4} and {P2,P3,P5} is max(.15,.20,.25,.28,.29,.39)=.39.</li></ol>
+<div class="result">Merge heights: 0.11, 0.14, 0.22, 0.39.</div>
+
+<h3 class="subsection-title">Detailed single-link distance matrix — July/August 2025, Unit IV, Q8(a); Make-up August 2024, Unit IV, Q8(b) (8 marks)</h3>
+<p>Distance matrix on a,b,c,d,e:</p>
+<div class="table-wrap"><table><tr><th></th><th>a</th><th>b</th><th>c</th><th>d</th><th>e</th></tr>
+<tr><th>a</th><td>0</td><td>9</td><td>3</td><td>6</td><td>11</td></tr><tr><th>b</th><td>9</td><td>0</td><td>7</td><td>5</td><td>10</td></tr>
+<tr><th>c</th><td>3</td><td>7</td><td>0</td><td>9</td><td>2</td></tr><tr><th>d</th><td>6</td><td>5</td><td>9</td><td>0</td><td>8</td></tr>
+<tr><th>e</th><td>11</td><td>10</td><td>2</td><td>8</td><td>0</td></tr></table></div>
+<ol><li>Minimum distance is c-e=2 → merge {c,e}.</li><li>Distance from a to {c,e} is min(3,11)=3 → merge a, yielding {a,c,e}.</li><li>Next minimum is b-d=5 → merge {b,d}.</li><li>Distance between {a,c,e} and {b,d} is the minimum of cross pairs: min(9,6,7,9,10,8)=6 → final merge.</li></ol>
+<div class="result">Single-link hierarchy: (c,e) at 2; {a,c,e} at 3; (b,d) at 5; all points at 6.</div>
+
+<h3 class="subsection-title">Illustrative DIANA first split — July 2026, Unit IV, Q8(a) (the paper requests DIANA with an example; this matrix is an additional worked illustration)</h3>
+<p>For the same a-e dissimilarity matrix, compute each object's average dissimilarity to all other four objects:</p>
+<div class="table-wrap"><table><tr><th>Object</th><th>Sum of distances</th><th>Average</th></tr>
+<tr><td>a</td><td>9+3+6+11=29</td><td>7.25</td></tr><tr><td>b</td><td>9+7+5+10=31</td><td>7.75</td></tr>
+<tr><td>c</td><td>3+7+9+2=21</td><td>5.25</td></tr><tr><td>d</td><td>6+5+9+8=28</td><td>7.00</td></tr>
+<tr><td>e</td><td>11+10+2+8=31</td><td>7.75</td></tr></table></div>
+<p>b and e tie as the most dissimilar objects. Choose b as the first splinter object and state this tie-break.</p>
+<p>Compare each remaining object’s distance to splinter {b} with its average distance to the remaining group:</p>
+<ul><li>a: to b=9; average to {a,c,d,e} excluding itself = (3+6+11)/3=6.667 → keep with remainder.</li>
+<li>c: to b=7; average to {a,c,d,e} excluding itself = (3+9+2)/3=4.667 → keep.</li>
+<li>d: to b=5; average to {a,c,d,e} excluding itself = (6+9+8)/3=7.667 → move to splinter.</li>
+<li>e: to b=10; average to {a,c,d,e} excluding itself = (11+2+8)/3=7.000 → keep.</li></ul>
+<div class="result">First DIANA split with this tie-break is {b,d} and {a,c,e}. Subsequent splits are applied recursively to the most heterogeneous cluster. Because the first maximum has a tie (b and e), another tie-break can produce a different valid hierarchy.</div>
+
+<h3 class="subsection-title">Detailed single-linkage solution — July 2026, Unit IV, Q8(b) (7 marks)</h3>
+<p>Distances: AB=.15, AC=.25, BC=.20. The smallest distance is AB=.15, so merge A and B first. Single-link distance from cluster {A,B} to C is:</p>
+<div class="formula">\[d(\{A,B\},C)=\min(d(A,C),d(B,C))=\min(0.25,0.20)=0.20\]</div>
+<div class="result">Dendrogram: A and B merge at 0.15; C joins {A,B} at 0.20.</div>
 </div>
 
 
 
-<div class="deepwalk" id="detailed-experiment-design">
-<h3 class="subsection-title">Detailed PYQ: Three principles of experimental design — July 2024, Unit V, Q10(a) (8 marks); Make-up August 2024, Q10(b) (10 marks)</h3>
-<h4>1. Randomisation</h4>
-<p>Randomly assign experimental units to treatment groups or randomise the order of runs. This reduces systematic bias from unknown factors.</p>
-<p><strong>Example:</strong> compare model A and model B on 20 random train/test splits. Do not always run A on the easiest split and B on the hardest split. Randomise or pair the splits so the comparison is fair.</p>
-<h4>2. Replication</h4>
-<p>Repeat each treatment/experiment independently to estimate natural variation and make the result less dependent on one lucky run.</p>
-<p><strong>Example:</strong> train the same model with five random seeds. Report the average and standard deviation of accuracy instead of only the best seed.</p>
-<h4>3. Blocking</h4>
-<p>Group similar experimental units into blocks before comparing treatments. This controls a nuisance source of variation.</p>
-<p><strong>Example:</strong> if datasets have very different difficulty, treat each dataset as a block and evaluate every algorithm on each dataset. Compare model scores within each dataset before averaging across datasets.</p>
-<div class="result"><strong>Exam conclusion:</strong> randomisation reduces bias, replication estimates variability, and blocking controls known nuisance variation.</div>
 
-<h3 class="subsection-title">Detailed PYQ: Controllable and uncontrollable factors — July 2024, Unit V, Q10(b) (12 marks)</h3>
-<p>An ML experiment can be represented as a process: inputs and selected factors enter a learning procedure; the procedure produces a measured response such as accuracy, error or training time.</p>
-<div class="table-wrap"><table><tr><th>Category</th><th>Examples</th><th>Can the experimenter set it directly?</th></tr>
-<tr><td>Controllable factors</td><td>Algorithm, feature set, train/test split protocol, learning rate, number of trees, depth, k, regularisation, batch size.</td><td>Usually yes.</td></tr>
-<tr><td>Uncontrollable or nuisance factors</td><td>Measurement noise, sampling variation, real-world distribution shift, hardware fluctuations, unknown confounders.</td><td>Not completely; they can be measured, blocked, randomised or monitored.</td></tr></table></div>
-<p><strong>Worked example:</strong> compare two classifiers on a medical dataset. Controllable factors: the algorithms, features, hyperparameters, split seeds and metric. Uncontrollable factors: errors in recorded measurements, patient mix in the collected sample and changes in the population after deployment. Keep the test protocol fixed and use repeated splits/seeds to estimate the effect of sampling variation.</p>
-<div class="result">The response variable is the measured output (e.g. validation accuracy). Factors influence the response; the goal is to estimate the effect of controllable choices while limiting bias from uncontrolled variation.</div>
+<div class="deepwalk" id="detailed-link-vs-kmeans">
+<h3 class="subsection-title">PYQ: Average-link clustering versus k-means — July 2024 Q8(c), July/August 2025 Q8(c) (6 marks)</h3>
+<div class="table-wrap"><table><tr><th>Aspect</th><th>Average-link hierarchical clustering</th><th>k-means</th></tr>
+<tr><td>Approach</td><td>Bottom-up hierarchy: merge the two closest clusters.</td><td>Partitioning: assign points to the nearest centroid.</td></tr>
+<tr><td>Input choice</td><td>No k required at the beginning; choose a cut level later.</td><td>k must be specified before the algorithm runs.</td></tr>
+<tr><td>Distance between clusters</td><td>Average of all pairwise distances between points in the two clusters.</td><td>Distance from each point to cluster centroid during assignment.</td></tr>
+<tr><td>Output</td><td>Dendrogram and nested clusters.</td><td>One flat partition into k clusters.</td></tr>
+<tr><td>Update</td><td>Clusters are merged; merge decisions are generally irreversible.</td><td>Centroids are recomputed and assignments can change before convergence.</td></tr>
+<tr><td>Data types / shape</td><td>Can use a precomputed distance matrix and many dissimilarity choices.</td><td>Uses numeric feature vectors and centroid means; sensitive to scale and outliers.</td></tr>
+<tr><td>Cost</td><td>Typically more expensive for large datasets and dense distance matrices.</td><td>Usually faster and scalable for large numeric datasets.</td></tr></table></div>
+<p><strong>Average-link formula:</strong></p>
+<div class="formula">\[D_{avg}(A,B)=\frac{1}{|A||B|}\sum_{x\in A}\sum_{y\in B}d(x,y)\]</div>
+<p><strong>k-means objective:</strong></p>
+<div class="formula">\[WCSS=\sum_{j=1}^{k}\sum_{x\in C_j}\|x-\mu_j\|^2\]</div>
+<div class="result"><strong>Summary:</strong> Average-link creates a hierarchy by merging clusters based on average pairwise distance. k-means repeatedly assigns points to k centroids and minimises within-cluster squared error.</div>
+</div>
+</section>
 
-<h3 class="subsection-title">Detailed PYQ: Guidelines before starting an ML experiment — July 2024, Unit V, Q9(a) (10 marks)</h3>
-<ol><li>Define the research question or hypothesis clearly.</li><li>Select a suitable and representative dataset; inspect missing values, class balance and possible leakage.</li><li>Choose a simple baseline and appropriate comparison methods.</li><li>Define the train/validation/test protocol before tuning.</li><li>Select metrics that match the task: accuracy/F1/ROC-AUC for classification; MAE/RMSE/R² for regression.</li><li>Specify preprocessing and ensure it is fitted only on training data within each fold.</li><li>Plan hyperparameter ranges, compute limits and stopping criteria.</li><li>Use repeated seeds or cross-validation where appropriate.</li><li>Record code, software versions, data versions, seeds, hardware and parameters.</li><li>Report mean performance, variation, limitations and practical significance; reserve the final test set for one final evaluation.</li></ol>
-<div class="result"><strong>Key idea:</strong> a good experiment is fair, reproducible, correctly validated and measured with an appropriate metric.</div>
+      <section class="note-section" id="partitional">
+<div class="kicker">Clustering algorithms — part 3</div><h2 class="section-title">6. Partitional clustering (K-means, K-medoids) &amp; choosing k</h2>
+<p>k-means partitions n observations into k clusters. Each observation belongs to the cluster whose centroid is closest. The objective is to minimise within-cluster sum of squared distances (WCSS).</p><div class="formula math-equation"><div class="math-render">\[\mathrm{WCSS}=\sum_{j=1}^{k}\sum_{\mathbf{x}\in C_j}\|\mathbf{x}-\boldsymbol{\mu}_j\|^2\]</div></div>
+<div class="visual-figure"><div class="visual-frame"><svg viewBox="0 0 850 278" role="img" aria-label="K-means clustering illustration">
+<g fill="#55715e"><circle cx="110" cy="80" r="7"/><circle cx="150" cy="105" r="7"/><circle cx="195" cy="65" r="7"/><circle cx="160" cy="145" r="7"/></g>
+<g fill="#9a6a35"><circle cx="470" cy="160" r="7"/><circle cx="520" cy="190" r="7"/><circle cx="560" cy="145" r="7"/><circle cx="600" cy="185" r="7"/></g>
+<g fill="none" stroke="#55715e" stroke-width="2" stroke-dasharray="7 5"><ellipse cx="155" cy="100" rx="105" ry="76"/></g>
+<g fill="none" stroke="#9a6a35" stroke-width="2" stroke-dasharray="7 5"><ellipse cx="540" cy="168" rx="110" ry="68"/></g>
+<path d="M155 87 L155 113 M142 100 H168" stroke="#291619" stroke-width="4"/><path d="M540 155 L540 181 M527 168 H553" stroke="#291619" stroke-width="4"/>
+<text x="155" y="202" class="vlabel" text-anchor="middle">Cluster 1 / centroid μ₁</text><text x="540" y="262" class="vlabel" text-anchor="middle">Cluster 2 / centroid μ₂</text>
+<text x="420" y="28" class="vnote">Assign → update means → repeat until assignments stop changing.</text></svg></div><figcaption>Illustrative k-means partition. Crosses represent centroids; the dashed boundaries are conceptual cluster regions.</figcaption></div>
+<h3 class="subsection-title">Algorithm</h3>
+<ol><li>Choose k initial centroids.</li><li>Calculate each point's distance to every centroid.</li><li>Assign each point to its nearest centroid.</li><li>Update each centroid as the mean of points assigned to that cluster.</li><li>Repeat assignment and update until assignments/centroids stop changing or the iteration limit is reached.</li></ol>
+<div class="formula math-equation"><div class="math-render">\[\boldsymbol{\mu}_j=\frac{1}{|C_j|}\sum_{\mathbf{x}\in C_j}\mathbf{x}\]</div></div>
+<h3 class="subsection-title">PYQ · 2023, July 2024, Supplementary 2025 · 8 points; k=3</h3>
+<p>Points: A1(2,10), A2(2,5), A3(8,4), A4(5,8), A5(7,5), A6(6,4), A7(1,2), A8(4,9). Initial centroids: A1, A4, A7.</p>
+<div class="table-wrap"><table><tr><th>Iteration</th><th>Cluster 1</th><th>Cluster 2</th><th>Cluster 3</th></tr>
+<tr><td>1 assignment</td><td>A1</td><td>A3,A4,A5,A6,A8</td><td>A2,A7</td></tr>
+<tr><td>1 new centroid</td><td>(2,10)</td><td>(6,6)</td><td>(1.5,3.5)</td></tr>
+<tr><td>2 assignment</td><td>A1,A8</td><td>A3,A4,A5,A6</td><td>A2,A7</td></tr>
+<tr><td>2 new centroid</td><td>(3,9.5)</td><td>(6.5,5.25)</td><td>(1.5,3.5)</td></tr>
+<tr><td>3 assignment</td><td>A1,A4,A8</td><td>A3,A5,A6</td><td>A2,A7</td></tr>
+<tr><td>3 new centroid</td><td>(3.667,9)</td><td>(7,4.333)</td><td>(1.5,3.5)</td></tr></table></div>
+
+<p>Iteration 4 produces the same assignments, so the algorithm has converged.</p>
+<div class="answer"><strong>Final clusters:</strong> C1={A1,A4,A8}, μ₁=(3.667,9); C2={A3,A5,A6}, μ₂=(7,4.333); C3={A2,A7}, μ₃=(1.5,3.5).</div>
+<h3 class="subsection-title">PYQ · July/August 2025 · Unit IV · Q7(a) · 7 marks</h3>
+<p>k=2, initial centroids (2,3) and (5,6); points P1(2,3), P2(5,6), P3(8,7), P4(1,4), P5(2,2), P6(6,7), P7(3,4), P8(8,6).</p>
+<div class="table-wrap"><table><tr><th>Iteration</th><th>Cluster 1</th><th>Cluster 2</th><th>New centroids</th></tr>
+<tr><td>1</td><td>P1,P4,P5,P7</td><td>P2,P3,P6,P8</td><td>(2,3.25), (6.75,6.5)</td></tr>
+<tr><td>2</td><td>P1,P4,P5,P7</td><td>P2,P3,P6,P8</td><td>Unchanged → converged</td></tr></table></div>
+
+<h3 class="subsection-title">PYQ · July 2026 · Unit IV · Q7(a) · 7 marks</h3>
+
+<h3 class="subsection-title">PYQ · July 2024 · Unit IV · Q7(a) · 7 marks — six-point k-means</h3>
+<p>Points: S1(85,52), S2(70,36), S3(68,30), S4(79,38), S5(82,42), S6(88,47). The paper says k=2 but does not state initial centroids, so the result is not unique. <strong>Illustrative assumption:</strong> initialise at S1=(85,52) and S2=(70,36).</p>
+<div class="table-wrap"><table><tr><th>Iteration</th><th>Cluster 1</th><th>Cluster 2</th><th>Updated centroids</th></tr>
+<tr><td>1</td><td>S1,S5,S6</td><td>S2,S3,S4</td><td>(85,47), (72.33,34.67)</td></tr>
+<tr><td>2</td><td>S1,S5,S6</td><td>S2,S3,S4</td><td>Unchanged; converged</td></tr></table></div>
+
+<div class="callout warn">In an exam, if initial centroids are absent, state the values you assume before calculating. A different initialisation may lead to a different local solution.</div>
+
+<p>Points: P1(2,3), P2(5,6), P3(8,7), P4(1,4). Initial centroids C1=(2,3), C2=(5,6).</p>
+<div class="table-wrap"><table><tr><th>Point</th><th>d(C1)</th><th>d(C2)</th><th>Assignment</th></tr>
+<tr><td>P1</td><td>0</td><td>4.243</td><td>C1</td></tr>
+<tr><td>P2</td><td>4.243</td><td>0</td><td>C2</td></tr>
+<tr><td>P3</td><td>7.211</td><td>3.162</td><td>C2</td></tr>
+<tr><td>P4</td><td>1.414</td><td>4.472</td><td>C1</td></tr></table></div>
+
+<div class="answer">After one full iteration: C1={P1,P4}, new centroid=(1.5,3.5); C2={P2,P3}, new centroid=(6.5,6.5).</div>
+<h3 class="subsection-title">PYQ · 2023 · Unit IV · Q8(b) · Manhattan distance</h3>
+<p>Initial centres are OB2=(1,2,2) and OB6=(2,4,2). With Manhattan distance, the first assignment is:</p>
+<div class="table-wrap"><table><tr><th>Object</th><th>Coordinates</th><th>d to OB2</th><th>d to OB6</th><th>Cluster</th></tr>
+<tr><td>OB1</td><td>(1,4,1)</td><td>3</td><td>2</td><td>2</td></tr>
+<tr><td>OB2</td><td>(1,2,2)</td><td>0</td><td>3</td><td>1</td></tr>
+<tr><td>OB3</td><td>(1,4,2)</td><td>2</td><td>1</td><td>2</td></tr>
+<tr><td>OB4</td><td>(2,1,2)</td><td>2</td><td>3</td><td>1</td></tr>
+<tr><td>OB5</td><td>(1,1,1)</td><td>2</td><td>5</td><td>1</td></tr>
+<tr><td>OB6</td><td>(2,4,2)</td><td>3</td><td>0</td><td>2</td></tr>
+<tr><td>OB7</td><td>(1,1,2)</td><td>1</td><td>4</td><td>1</td></tr>
+<tr><td>OB8</td><td>(2,1,1)</td><td>3</td><td>4</td><td>1</td></tr></table></div>
+
+<p>First assignment: C1={OB2,OB4,OB5,OB7,OB8}; C2={OB1,OB3,OB6}. The question specifies Manhattan distance; if asked to update centres, state whether your course uses coordinate means (standard k-means convention) or coordinate medians (the L1-optimal k-medians update).</p>
+
+<div class="deepwalk" id="detailed-kmeans-2">
+<h3 class="subsection-title">Detailed PYQ: k-means for two iterations — July/August 2025, Unit IV, Q7(a) (7 marks)</h3>
+<p>Points: P1(2,3), P2(5,6), P3(8,7), P4(1,4), P5(2,2), P6(6,7), P7(3,4), P8(8,6). Initial centres are C1=(2,3), C2=(5,6).</p>
+<h4>Iteration 1</h4>
+<div class="table-wrap"><table><tr><th>Point</th><th>d(C1)</th><th>d(C2)</th><th>Assignment</th></tr>
+<tr><td>P1</td><td>0.000</td><td>4.243</td><td>C1</td></tr><tr><td>P2</td><td>4.243</td><td>0.000</td><td>C2</td></tr>
+<tr><td>P3</td><td>7.211</td><td>3.162</td><td>C2</td></tr><tr><td>P4</td><td>1.414</td><td>4.472</td><td>C1</td></tr>
+<tr><td>P5</td><td>1.000</td><td>5.000</td><td>C1</td></tr><tr><td>P6</td><td>5.657</td><td>1.414</td><td>C2</td></tr>
+<tr><td>P7</td><td>1.414</td><td>2.828</td><td>C1</td></tr><tr><td>P8</td><td>6.708</td><td>3.000</td><td>C2</td></tr></table></div>
+<p>C1={P1,P4,P5,P7}; C2={P2,P3,P6,P8}. New means:</p>
+<div class="formula">\[\mu_1=\left(\frac{2+1+2+3}{4},\frac{3+4+2+4}{4}\right)=(2,3.25)\]</div>
+<div class="formula">\[\mu_2=\left(\frac{5+8+6+8}{4},\frac{6+7+7+6}{4}\right)=(6.75,6.5)\]</div>
+<h4>Iteration 2</h4>
+<div class="table-wrap"><table><tr><th>Point</th><th>d(2,3.25)</th><th>d(6.75,6.5)</th><th>Assignment</th></tr>
+<tr><td>P1</td><td>0.250</td><td>5.900</td><td>C1</td></tr><tr><td>P2</td><td>4.070</td><td>1.820</td><td>C2</td></tr>
+<tr><td>P3</td><td>7.075</td><td>1.346</td><td>C2</td></tr><tr><td>P4</td><td>1.250</td><td>6.270</td><td>C1</td></tr>
+<tr><td>P5</td><td>1.250</td><td>6.543</td><td>C1</td></tr><tr><td>P6</td><td>5.483</td><td>0.901</td><td>C2</td></tr>
+<tr><td>P7</td><td>1.250</td><td>4.507</td><td>C1</td></tr><tr><td>P8</td><td>6.600</td><td>1.346</td><td>C2</td></tr></table></div>
+<p>Assignments do not change, so the algorithm has converged.</p>
+<div class="result"><strong>Final clusters:</strong> C1={P1,P4,P5,P7}, centroid=(2,3.25); C2={P2,P3,P6,P8}, centroid=(6.75,6.5).</div>
+
+<h3 class="subsection-title">Detailed PYQ: k-means one iteration — July 2026, Unit IV, Q7(a) (7 marks)</h3>
+<p>Points P1=(2,3), P2=(5,6), P3=(8,7), P4=(1,4). Initial centroids C1=(2,3), C2=(5,6).</p>
+<div class="table-wrap"><table><tr><th>Point</th><th>Distance to C1</th><th>Distance to C2</th><th>Assigned cluster</th></tr>
+<tr><td>P1</td><td>\(\sqrt0=0\)</td><td>\(\sqrt{18}=4.243\)</td><td>C1</td></tr>
+<tr><td>P2</td><td>\(\sqrt{18}=4.243\)</td><td>0</td><td>C2</td></tr>
+<tr><td>P3</td><td>\(\sqrt{52}=7.211\)</td><td>\(\sqrt{10}=3.162\)</td><td>C2</td></tr>
+<tr><td>P4</td><td>\(\sqrt2=1.414\)</td><td>\(\sqrt{20}=4.472\)</td><td>C1</td></tr></table></div>
+<p>After one assignment pass, C1={P1,P4}, C2={P2,P3}. If the question asks only assignments after one iteration, stop here. If asked to update centroids, calculate:</p>
+<div class="formula">\[\mu_1=\left(\frac{2+1}{2},\frac{3+4}{2}\right)=(1.5,3.5),\quad \mu_2=\left(\frac{5+8}{2},\frac{6+7}{2}\right)=(6.5,6.5)\]</div>
+<div class="result"><strong>After one full assignment iteration:</strong> C1={P1,P4}; C2={P2,P3}.</div>
 </div>
 
 
+
+
+<div class="deepwalk" id="detailed-2024-six-point-kmeans">
+<h3 class="subsection-title">Detailed PYQ: k-means on six samples — July 2024, Unit IV, Q7(a) (7 marks)</h3>
+<p><strong>Source data:</strong> S1(85,52), S2(70,36), S3(68,30), S4(79,38), S5(82,42), S6(88,47). The paper asks for two clusters but does not specify the initial centroids. Therefore the final answer is not unique.</p>
+<p><strong>Explicit assumption for this worked answer:</strong> initialise C1 at S1=(85,52) and C2 at S2=(70,36). Use Euclidean distance and the coordinate-wise arithmetic mean to update the centroids.</p>
+<h4>Iteration 1 — compute every distance</h4>
+<div class="table-wrap"><table><tr><th>Sample</th><th>Coordinates</th><th>To C1=(85,52)</th><th>To C2=(70,36)</th><th>Assignment</th></tr>
+<tr><td>S1</td><td>(85,52)</td><td>0</td><td>\(\sqrt{15^2+16^2}=21.932\)</td><td>C1</td></tr>
+<tr><td>S2</td><td>(70,36)</td><td>21.932</td><td>0</td><td>C2</td></tr>
+<tr><td>S3</td><td>(68,30)</td><td>\(\sqrt{17^2+22^2}=27.803\)</td><td>\(\sqrt{2^2+6^2}=6.325\)</td><td>C2</td></tr>
+<tr><td>S4</td><td>(79,38)</td><td>\(\sqrt{6^2+14^2}=15.232\)</td><td>\(\sqrt{9^2+2^2}=9.220\)</td><td>C2</td></tr>
+<tr><td>S5</td><td>(82,42)</td><td>\(\sqrt{3^2+10^2}=10.440\)</td><td>\(\sqrt{12^2+6^2}=13.416\)</td><td>C1</td></tr>
+<tr><td>S6</td><td>(88,47)</td><td>\(\sqrt{3^2+5^2}=5.831\)</td><td>\(\sqrt{18^2+11^2}=21.095\)</td><td>C1</td></tr></table></div>
+<p>Thus C1={S1,S5,S6} and C2={S2,S3,S4}.</p>
+<h4>Step 2 — update centroids</h4>
+<div class="formula">\[\mu_1=\left(\frac{85+82+88}{3},\frac{52+42+47}{3}\right)=(85,47)\]</div>
+<div class="formula">\[\mu_2=\left(\frac{70+68+79}{3},\frac{36+30+38}{3}\right)=(72.333,34.667)\]</div>
+<h4>Step 3 — reassign using the updated centroids</h4>
+<div class="table-wrap"><table><tr><th>Sample</th><th>To new C1=(85,47)</th><th>To new C2=(72.333,34.667)</th><th>Assignment</th></tr>
+<tr><td>S1</td><td>5.000</td><td>21.472</td><td>C1</td></tr><tr><td>S2</td><td>18.601</td><td>2.688</td><td>C2</td></tr>
+<tr><td>S3</td><td>24.042</td><td>6.369</td><td>C2</td></tr><tr><td>S4</td><td>10.817</td><td>7.453</td><td>C2</td></tr>
+<tr><td>S5</td><td>5.831</td><td>12.134</td><td>C1</td></tr><tr><td>S6</td><td>3.000</td><td>19.938</td><td>C1</td></tr></table></div>
+<p>No assignment changes. The updated centroids also remain unchanged, so this assumed initialisation has converged.</p>
+<div class="result"><strong>For the stated initial-centroid assumption:</strong> C1={S1,S5,S6}, centroid=(85,47); C2={S2,S3,S4}, centroid=(72.333,34.667).</div>
+<div class="warning">Because the paper omitted starting centroids, write the assumption at the top of an exam solution. A different valid initialisation can lead to another local clustering.</div>
+</div>
+
+
+
+<div class="deepwalk" id="detailed-makeup-manhattan-kmeans">
+<h3 class="subsection-title">Detailed PYQ: Manhattan k-means on height and weight — Make-up August 2024, Unit IV, Q8(a) (10 marks)</h3>
+<p><strong>Source data:</strong></p>
+<div class="table-wrap"><table><tr><th>Person</th><th>Height</th><th>Weight</th></tr>
+<tr><td>1</td><td>185</td><td>72</td></tr><tr><td>2</td><td>170</td><td>56</td></tr><tr><td>3</td><td>168</td><td>60</td></tr><tr><td>4</td><td>179</td><td>68</td></tr>
+<tr><td>5</td><td>182</td><td>72</td></tr><tr><td>6</td><td>188</td><td>77</td></tr><tr><td>7</td><td>180</td><td>71</td></tr><tr><td>8</td><td>180</td><td>70</td></tr>
+<tr><td>9</td><td>183</td><td>84</td></tr><tr><td>10</td><td>180</td><td>88</td></tr><tr><td>11</td><td>180</td><td>67</td></tr><tr><td>12</td><td>177</td><td>76</td></tr></table></div>
+<p>The paper says two clusters and Manhattan distance, but it does not give initial centroids. <strong>Assumption for this worked answer:</strong> choose person 1=(185,72) and person 2=(170,56) as initial centres. For the classroom k-means convention, update centres using coordinate means; because the metric is L1, note that coordinate medians would be the L1-optimal k-medians update.</p>
+<div class="formula">\[d_1((h,w),(h_c,w_c))=|h-h_c|+|w-w_c|\]</div>
+<h4>Iteration 1 — distance and assignment table</h4>
+<div class="table-wrap"><table><tr><th>Person</th><th>To C1=(185,72)</th><th>To C2=(170,56)</th><th>Assignment</th></tr>
+<tr><td>1 (185,72)</td><td>0</td><td>15+16=31</td><td>C1</td></tr>
+<tr><td>2 (170,56)</td><td>31</td><td>0</td><td>C2</td></tr>
+<tr><td>3 (168,60)</td><td>17+12=29</td><td>2+4=6</td><td>C2</td></tr>
+<tr><td>4 (179,68)</td><td>6+4=10</td><td>9+12=21</td><td>C1</td></tr>
+<tr><td>5 (182,72)</td><td>3+0=3</td><td>12+16=28</td><td>C1</td></tr>
+<tr><td>6 (188,77)</td><td>3+5=8</td><td>18+21=39</td><td>C1</td></tr>
+<tr><td>7 (180,71)</td><td>5+1=6</td><td>10+15=25</td><td>C1</td></tr>
+<tr><td>8 (180,70)</td><td>5+2=7</td><td>10+14=24</td><td>C1</td></tr>
+<tr><td>9 (183,84)</td><td>2+12=14</td><td>13+28=41</td><td>C1</td></tr>
+<tr><td>10 (180,88)</td><td>5+16=21</td><td>10+32=42</td><td>C1</td></tr>
+<tr><td>11 (180,67)</td><td>5+5=10</td><td>10+11=21</td><td>C1</td></tr>
+<tr><td>12 (177,76)</td><td>8+4=12</td><td>7+20=27</td><td>C1</td></tr></table></div>
+<p>Assignments: C1={1,4,5,6,7,8,9,10,11,12}; C2={2,3}.</p>
+<h4>Step 2 — update the coordinate means</h4>
+<div class="formula">\[\mu_1=\left(\frac{1814}{10},\frac{745}{10}\right)=(181.4,74.5)\]</div>
+<div class="formula">\[\mu_2=\left(\frac{170+168}{2},\frac{56+60}{2}\right)=(169,58)\]</div>
+<h4>Step 3 — second assignment pass</h4>
+<p>Using Manhattan distance to the new centres:</p>
+<div class="table-wrap"><table><tr><th>Person</th><th>To C1=(181.4,74.5)</th><th>To C2=(169,58)</th><th>Assignment</th></tr>
+<tr><td>1</td><td>6.1</td><td>30</td><td>C1</td></tr><tr><td>2</td><td>29.9</td><td>3</td><td>C2</td></tr>
+<tr><td>3</td><td>27.9</td><td>3</td><td>C2</td></tr><tr><td>4</td><td>8.9</td><td>20</td><td>C1</td></tr>
+<tr><td>5</td><td>3.1</td><td>27</td><td>C1</td></tr><tr><td>6</td><td>9.1</td><td>38</td><td>C1</td></tr>
+<tr><td>7</td><td>4.9</td><td>24</td><td>C1</td></tr><tr><td>8</td><td>5.9</td><td>23</td><td>C1</td></tr>
+<tr><td>9</td><td>11.1</td><td>40</td><td>C1</td></tr><tr><td>10</td><td>14.9</td><td>41</td><td>C1</td></tr>
+<tr><td>11</td><td>8.9</td><td>20</td><td>C1</td></tr><tr><td>12</td><td>5.9</td><td>26</td><td>C1</td></tr></table></div>
+<p>The assignments are unchanged; this assumed initialisation has converged.</p>
+<div class="result"><strong>Final result under the stated initialisation and mean-update convention:</strong> C1={1,4,5,6,7,8,9,10,11,12}, centre=(181.4,74.5); C2={2,3}, centre=(169,58).</div>
+<div class="warning">The initial centroids are not specified in the source question, so this is one reproducible worked answer, not a unique official partition. Also remember the distinction between k-means (mean update) and k-medians (median update) under Manhattan distance.</div>
+</div>
+<div class="deepwalk" id="detailed-kmeans-full">
+<h3 class="subsection-title">Complete k-means iterations — 2023 Unit IV, Q7(a); July 2024 Q8(b); Supplementary 2025 Q7(a) (10 / 8 marks)</h3>
+<p>Points are A1(2,10), A2(2,5), A3(8,4), A4(5,8), A5(7,5), A6(6,4), A7(1,2), A8(4,9). Initial centroids are A1, A4 and A7: \(\mu_1=(2,10)\), \(\mu_2=(5,8)\), \(\mu_3=(1,2)\). Use Euclidean distance.</p>
+<h4>Iteration 1 — distance to each initial centroid</h4>
+<div class="table-wrap"><table><tr><th>Point</th><th>d to μ1=(2,10)</th><th>d to μ2=(5,8)</th><th>d to μ3=(1,2)</th><th>Cluster</th></tr>
+<tr><td>A1</td><td>0.000</td><td>3.606</td><td>8.062</td><td>C1</td></tr>
+<tr><td>A2</td><td>5.000</td><td>4.243</td><td>3.162</td><td>C3</td></tr>
+<tr><td>A3</td><td>8.485</td><td>5.000</td><td>7.280</td><td>C2</td></tr>
+<tr><td>A4</td><td>3.606</td><td>0.000</td><td>7.211</td><td>C2</td></tr>
+<tr><td>A5</td><td>7.071</td><td>3.606</td><td>6.708</td><td>C2</td></tr>
+<tr><td>A6</td><td>7.211</td><td>4.123</td><td>5.385</td><td>C2</td></tr>
+<tr><td>A7</td><td>8.062</td><td>7.211</td><td>0.000</td><td>C3</td></tr>
+<tr><td>A8</td><td>2.236</td><td>1.414</td><td>7.616</td><td>C2</td></tr></table></div>
+<p>Thus C1={A1}, C2={A3,A4,A5,A6,A8}, C3={A2,A7}. Recompute each centroid by taking the coordinate-wise mean:</p>
+<div class="formula">\[\mu_1=(2,10),\quad \mu_2=\left(\frac{8+5+7+6+4}{5},\frac{4+8+5+4+9}{5}\right)=(6,6),\quad \mu_3=(1.5,3.5)\]</div>
+<h4>Iteration 2 — reassign using new centroids</h4>
+<div class="table-wrap"><table><tr><th>Point</th><th>d to (2,10)</th><th>d to (6,6)</th><th>d to (1.5,3.5)</th><th>Cluster</th></tr>
+<tr><td>A1</td><td>0.000</td><td>5.657</td><td>6.519</td><td>C1</td></tr><tr><td>A2</td><td>5.000</td><td>4.123</td><td>1.581</td><td>C3</td></tr>
+<tr><td>A3</td><td>8.485</td><td>2.828</td><td>6.519</td><td>C2</td></tr><tr><td>A4</td><td>3.606</td><td>2.236</td><td>5.701</td><td>C2</td></tr>
+<tr><td>A5</td><td>7.071</td><td>1.414</td><td>5.701</td><td>C2</td></tr><tr><td>A6</td><td>7.211</td><td>2.000</td><td>4.528</td><td>C2</td></tr>
+<tr><td>A7</td><td>8.062</td><td>6.403</td><td>1.581</td><td>C3</td></tr><tr><td>A8</td><td>2.236</td><td>3.606</td><td>6.042</td><td>C1</td></tr></table></div>
+<p>New clusters: C1={A1,A8}; C2={A3,A4,A5,A6}; C3={A2,A7}. Updated centroids are \((3,9.5)\), \((6.5,5.25)\), and \((1.5,3.5)\).</p>
+<h4>Iteration 3 — final reassignment</h4>
+<div class="table-wrap"><table><tr><th>Point</th><th>d to (3,9.5)</th><th>d to (6.5,5.25)</th><th>d to (1.5,3.5)</th><th>Cluster</th></tr>
+<tr><td>A1</td><td>1.118</td><td>6.543</td><td>6.519</td><td>C1</td></tr><tr><td>A2</td><td>4.610</td><td>4.507</td><td>1.581</td><td>C3</td></tr>
+<tr><td>A3</td><td>7.433</td><td>1.953</td><td>6.519</td><td>C2</td></tr><tr><td>A4</td><td>2.500</td><td>3.132</td><td>5.701</td><td>C1</td></tr>
+<tr><td>A5</td><td>6.021</td><td>0.559</td><td>5.701</td><td>C2</td></tr><tr><td>A6</td><td>6.265</td><td>1.346</td><td>4.528</td><td>C2</td></tr>
+<tr><td>A7</td><td>7.762</td><td>6.388</td><td>1.581</td><td>C3</td></tr><tr><td>A8</td><td>1.118</td><td>4.507</td><td>6.042</td><td>C1</td></tr></table></div>
+<p>Assignments are C1={A1,A4,A8}, C2={A3,A5,A6}, C3={A2,A7}. Updating gives \(\mu_1=(3.667,9)\), \(\mu_2=(7,4.333)\), \(\mu_3=(1.5,3.5)\). A fourth assignment leaves every cluster unchanged, so the algorithm converges.</p>
+<div class="result"><strong>Final answer:</strong> C1={A1,A4,A8}; C2={A3,A5,A6}; C3={A2,A7}; centroids approximately (3.667,9), (7,4.333), (1.5,3.5).</div>
+</div>
+<div class="deepwalk" id="detailed-manhattan-kmeans">
+<h3 class="subsection-title">Detailed Manhattan k-means assignment — 2023 Unit IV, Q8(b) (10 marks)</h3>
+<p>Initial centroids are OB2=(1,2,2) and OB6=(2,4,2). Use Manhattan distance \(d_1(x,c)=|x_1-c_1|+|x_2-c_2|+|x_3-c_3|\).</p>
+<div class="table-wrap"><table><tr><th>Object</th><th>Coordinates</th><th>To OB2 (1,2,2)</th><th>To OB6 (2,4,2)</th><th>Assignment</th></tr>
+<tr><td>OB1</td><td>(1,4,1)</td><td>0+2+1=3</td><td>1+0+1=2</td><td>C2</td></tr>
+<tr><td>OB2</td><td>(1,2,2)</td><td>0</td><td>1+2+0=3</td><td>C1</td></tr>
+<tr><td>OB3</td><td>(1,4,2)</td><td>0+2+0=2</td><td>1+0+0=1</td><td>C2</td></tr>
+<tr><td>OB4</td><td>(2,1,2)</td><td>1+1+0=2</td><td>0+3+0=3</td><td>C1</td></tr>
+<tr><td>OB5</td><td>(1,1,1)</td><td>0+1+1=2</td><td>1+3+1=5</td><td>C1</td></tr>
+<tr><td>OB6</td><td>(2,4,2)</td><td>1+2+0=3</td><td>0</td><td>C2</td></tr>
+<tr><td>OB7</td><td>(1,1,2)</td><td>0+1+0=1</td><td>1+3+0=4</td><td>C1</td></tr>
+<tr><td>OB8</td><td>(2,1,1)</td><td>1+1+1=3</td><td>0+3+1=4</td><td>C1</td></tr></table></div>
+<p>First assignment: C1={OB2,OB4,OB5,OB7,OB8}; C2={OB1,OB3,OB6}. If using the arithmetic-mean update specified by a course’s k-means convention, the new centroids are (1.4,1.2,1.6) and (1.333,4,1.667). Reassignment with the same L1 distance leaves the same two clusters.</p>
+<div class="warning">Strictly, arithmetic means minimise squared Euclidean distances, while coordinate-wise medians minimise L1 distances. If the question explicitly specifies Manhattan distance, follow the convention taught in class and state whether the update is the mean (k-means variant) or median (k-medians).</div>
+</div>
+<h3 class="subsection-title">K-Medoids (PAM — Partitioning Around Medoids)</h3>
+<p>Because K-Means computes arithmetic centroids, extreme outliers pull cluster centers away from true core regions. <strong>K-Medoids (PAM)</strong> instead chooses an <em>actual representative training instance (medoid)</em> for each cluster and swaps medoids iteratively to minimize absolute dissimilarity \(\sum_{j=1}^k\sum_{x\in C_j}|x - m_j|\), making it robust to outliers and arbitrary distance metrics.</p>
+<hr>
+<h3 class="subsection-title">Choosing optimal number of clusters (Elbow &amp; Silhouette)</h3>
+<p>k-means requires k to be chosen. The <strong>Elbow method</strong> runs k-means for several k values and plots WCSS (within-cluster sum of squares) against k. WCSS decreases as k increases. Choose a k near the point where the improvement begins to flatten.</p>
+<div class="visual-figure"><div class="visual-frame"><svg viewBox="0 0 800 300" role="img" aria-label="Elbow method WCSS chart">
+<path d="M75 35 V245 H740" stroke="#482c2d" stroke-width="2" fill="none"/>
+<g class="vlabel"><text x="25" y="36">High</text><text x="30" y="245">Low</text><text x="380" y="284">Number of clusters k</text><text x="30" y="18">WCSS</text></g>
+<polyline points="110,55 220,125 330,174 440,196 550,207 660,214" fill="none" stroke="#702d3c" stroke-width="3"/>
+<g fill="#9a6a35"><circle cx="110" cy="55" r="6"/><circle cx="220" cy="125" r="6"/><circle cx="330" cy="174" r="6"/><circle cx="440" cy="196" r="6"/><circle cx="550" cy="207" r="6"/><circle cx="660" cy="214" r="6"/></g>
+<path d="M330 174 V245" stroke="#9a6a35" stroke-dasharray="6 5" stroke-width="2"/>
+<text x="330" y="160" class="vlabel" text-anchor="middle">Elbow ≈ k=3</text>
+<g class="vlabel"><text x="110" y="264">1</text><text x="220" y="264">2</text><text x="330" y="264">3</text><text x="440" y="264">4</text><text x="550" y="264">5</text><text x="660" y="264">6</text></g></svg></div><figcaption>Illustrative WCSS curve. The elbow is a visual trade-off rather than a guaranteed mathematically unique k.</figcaption></div>
+<ol><li>Choose a range of k values.</li><li>Run k-means for each k, ideally with multiple random initialisations.</li><li>Record the best WCSS for each k.</li><li>Plot WCSS vs k.</li><li>Choose the elbow where further clusters give diminishing returns.</li></ol>
+<h3 class="subsection-title">Other ways to choose k</h3>
+<p>Silhouette score measures cohesion and separation; gap statistic compares observed dispersion with a reference null distribution. Domain knowledge and cluster stability should also be considered.</p>
+</section>
+
+      <section class="note-section" id="density">
+<div class="kicker">Clustering algorithms — part 4</div><h2 class="section-title">7. Density-based clustering methods</h2>
+<p>DBSCAN groups points in dense regions and labels isolated points as noise. It uses two parameters:</p>
+<ul><li><strong>ε (epsilon):</strong> neighbourhood radius.</li><li><strong>MinPts:</strong> minimum number of points in an ε-neighbourhood for the point to be considered core (conventions differ on whether the point itself is counted; state the convention).</li></ul>
+<div class="table-wrap"><table><tr><th>Point type</th><th>Definition</th></tr><tr><td>Core</td><td>Has at least MinPts points in its ε-neighbourhood.</td></tr><tr><td>Border</td><td>Has fewer than MinPts neighbours but lies within ε of a core point.</td></tr><tr><td>Noise</td><td>Neither core nor border; not density-reachable from a core point.</td></tr></table></div>
+
+<div class="visual-figure"><div class="visual-frame"><svg viewBox="0 0 820 270" role="img" aria-label="DBSCAN core border and noise points">
+<circle cx="200" cy="130" r="95" fill="#e8eee6" stroke="#55715e" stroke-dasharray="6 5" stroke-width="2"/>
+<g fill="#55715e"><circle cx="155" cy="110" r="9"/><circle cx="195" cy="85" r="9"/><circle cx="230" cy="130" r="9"/><circle cx="185" cy="160" r="9"/><circle cx="245" cy="185" r="9"/></g>
+<circle cx="265" cy="70" r="8" fill="#9a6a35"/><circle cx="115" cy="185" r="8" fill="#9a6a35"/>
+<g fill="#9a3d3b"><circle cx="550" cy="130" r="8"/><circle cx="650" cy="210" r="8"/></g>
+<g class="vlabel"><text x="170" y="30">ε-neighbourhood</text><text x="290" y="140">Core</text><text x="270" y="66">Border</text><text x="575" y="110">Noise</text></g>
+<path d="M400 130 H470" stroke="#986b60" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="610" y="250" class="vnote">Illustrative categories; actual status depends on ε and MinPts.</text></svg></div><figcaption>DBSCAN expands clusters from core points; border points attach to a nearby dense region; isolated points remain noise.</figcaption></div>
+<div class="visual-figure" role="group" aria-label="DBSCAN clustering flowchart">
+<div class="visual-frame"><svg viewBox="0 0 850 205" role="img" aria-label="DBSCAN point expansion flowchart">
+<defs><marker id="dbarr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="#986b60"/></marker></defs>
+<g fill="#702d3c" stroke="#4b2028" stroke-width="1.3"><rect x="15" y="55" width="150" height="72" rx="9"/><polygon points="245,45 315,91 245,137 175,91"/><rect x="365" y="20" width="170" height="62" rx="9"/><rect x="365" y="120" width="170" height="62" rx="9"/><rect x="625" y="55" width="200" height="72" rx="9"/></g>
+<g class="vtext" font-size="14"><text x="90" y="82">Pick</text><text x="90" y="103">unvisited point</text><text x="245" y="91">Core?</text><text x="450" y="47">Expand</text><text x="450" y="65">cluster</text><text x="450" y="147">Mark noise</text><text x="450" y="165">temporarily</text><text x="725" y="82">Continue until</text><text x="725" y="103">all points visited</text></g>
+<g class="vedge"><path d="M165 91 H175 M315 75 L360 51 M315 108 L360 151 M535 51 L620 80 M535 151 L620 105"/></g>
+<g class="vlabel"><text x="335" y="39">Yes</text><text x="335" y="145">No</text></g>
+</svg></div><p class="small">DBSCAN checks each point's epsilon neighbourhood; core points seed clusters and sparse points may be noise.</p></div>
+<h3 class="subsection-title">DBSCAN algorithm</h3>
+<ol><li>Visit an unprocessed point and find its ε-neighbours.</li><li>If it has fewer than MinPts, mark it temporarily as noise.</li><li>If it is a core point, start a cluster and recursively add density-reachable neighbours.</li><li>Continue until all points have been visited.</li></ol>
+<p>DBSCAN can find non-spherical clusters and detect noise, unlike k-means. It can struggle when cluster densities differ greatly or feature scaling is poor.</p>
+<div class="deepwalk" id="detailed-dbscan">
+<h3 class="subsection-title">Worked DBSCAN example (illustrative)</h3>
+<p>Let \(\varepsilon=1.1\) and MinPts=3, counting the point itself. Points are A(0,0), B(0,1), C(1,0), D(1,1), E(4,4), F(4,5), G(5,4), H(8,8).</p>
+<div class="table-wrap"><table><tr><th>Point</th><th>ε-neighbours (including itself)</th><th>Count</th><th>Type / outcome</th></tr>
+<tr><td>A</td><td>A,B,C</td><td>3</td><td>Core; starts cluster 1</td></tr><tr><td>B</td><td>A,B,D</td><td>3</td><td>Core; cluster 1</td></tr>
+<tr><td>C</td><td>A,C,D</td><td>3</td><td>Core; cluster 1</td></tr><tr><td>D</td><td>B,C,D</td><td>3</td><td>Core; cluster 1</td></tr>
+<tr><td>E</td><td>E,F,G</td><td>3</td><td>Core; starts cluster 2</td></tr><tr><td>F</td><td>E,F</td><td>2</td><td>Border; attached to cluster 2</td></tr>
+<tr><td>G</td><td>E,G</td><td>2</td><td>Border; attached to cluster 2</td></tr><tr><td>H</td><td>H</td><td>1</td><td>Noise</td></tr></table></div>
+<div class="result">Clusters: {A,B,C,D} and {E,F,G}. H is noise.</div>
+</div>
+<div class="callout good"><strong>Varying densities — OPTICS &amp; DENCLUE:</strong> Standard DBSCAN uses a single global \(\varepsilon\), struggling when clusters have widely varying densities. <strong>OPTICS</strong> resolves this by producing a reachability plot ordering points across density thresholds, while <strong>DENCLUE</strong> models density using Gaussian kernel density estimation peaks.</div>
+</section>
+
+      <section class="note-section" id="grid-based">
+<div class="kicker">Clustering algorithms — part 5</div><h2 class="section-title">8. Grid-based clustering approach &amp; EM overview</h2>
+
+<h3 class="subsection-title">Grid-based clustering (STING &amp; CLIQUE)</h3>
+<p><strong>Grid-based clustering algorithms</strong> quantize the continuous multi-dimensional feature space into a finite number of rectangular cells forming a regular <strong>grid structure</strong>. All clustering operations run directly on the aggregated grid cells rather than raw data tuples, achieving fast processing time \(O(m)\) dependent on the number of cells \(m\) rather than dataset size \(n\).</p>
+
+<figure class="visual-figure" role="group" aria-label="Grid-based clustering dense cells diagram"><div class="visual-frame"><svg viewBox="0 0 820 250" role="img" aria-label="2D grid partitioning showing dense connected clusters and sparse cells">
+<g stroke="#b88d78" stroke-width="1.2" fill="#fbf6ee">
+<rect x="110" y="25" width="90" height="45"/><rect x="200" y="25" width="90" height="45" fill="#d7e6dc" stroke="#55715e" stroke-width="2"/>
+<rect x="290" y="25" width="90" height="45" fill="#d7e6dc" stroke="#55715e" stroke-width="2"/><rect x="380" y="25" width="90" height="45"/>
+<rect x="470" y="25" width="90" height="45"/><rect x="560" y="25" width="90" height="45"/>
+<rect x="110" y="70" width="90" height="45"/><rect x="200" y="70" width="90" height="45" fill="#d7e6dc" stroke="#55715e" stroke-width="2"/>
+<rect x="290" y="70" width="90" height="45" fill="#d7e6dc" stroke="#55715e" stroke-width="2"/><rect x="380" y="70" width="90" height="45"/>
+<rect x="470" y="70" width="90" height="45"/><rect x="560" y="70" width="90" height="45" fill="#efe0d4" stroke="#9a6a35" stroke-width="2"/>
+<rect x="110" y="115" width="90" height="45"/><rect x="200" y="115" width="90" height="45"/>
+<rect x="290" y="115" width="90" height="45"/><rect x="380" y="115" width="90" height="45"/>
+<rect x="470" y="115" width="90" height="45" fill="#efe0d4" stroke="#9a6a35" stroke-width="2"/><rect x="560" y="115" width="90" height="45" fill="#efe0d4" stroke="#9a6a35" stroke-width="2"/>
+<rect x="110" y="160" width="90" height="45"/><rect x="200" y="160" width="90" height="45"/>
+<rect x="290" y="160" width="90" height="45"/><rect x="380" y="160" width="90" height="45"/>
+<rect x="470" y="160" width="90" height="45" fill="#efe0d4" stroke="#9a6a35" stroke-width="2"/><rect x="560" y="160" width="90" height="45" fill="#efe0d4" stroke="#9a6a35" stroke-width="2"/>
+</g>
+<g fill="#482c2d"><circle cx="230" cy="48" r="4"/><circle cx="255" cy="40" r="4"/><circle cx="242" cy="58" r="4"/>
+<circle cx="320" cy="46" r="4"/><circle cx="348" cy="52" r="4"/><circle cx="332" cy="37" r="4"/>
+<circle cx="235" cy="92" r="4"/><circle cx="265" cy="88" r="4"/><circle cx="248" cy="103" r="4"/>
+<circle cx="315" cy="90" r="4"/><circle cx="350" cy="95" r="4"/><circle cx="335" cy="82" r="4"/>
+<circle cx="595" cy="92" r="4"/><circle cx="615" cy="88" r="4"/><circle cx="605" cy="102" r="4"/>
+<circle cx="505" cy="135" r="4"/><circle cx="530" cy="142" r="4"/><circle cx="515" cy="150" r="4"/>
+<circle cx="595" cy="135" r="4"/><circle cx="622" cy="142" r="4"/><circle cx="608" cy="149" r="4"/>
+<circle cx="505" cy="182" r="4"/><circle cx="532" cy="178" r="4"/><circle cx="518" cy="192" r="4"/>
+<circle cx="600" cy="182" r="4"/><circle cx="622" cy="178" r="4"/><circle cx="610" cy="192" r="4"/>
+<circle cx="145" cy="182" r="4"/><circle cx="395" cy="145" r="4"/></g>
+<text x="290" y="230" class="vlabel" text-anchor="middle">Dense Cluster 1 (connected shaded cells)</text>
+<text x="580" y="230" class="vlabel" text-anchor="middle">Dense Cluster 2 (count &gt;= T)</text>
+</svg></div><figcaption>Grid-based clustering identifies dense cells (count &ge; threshold \(\tau\)) and merges edge-adjacent dense cells into connected clusters while ignoring sparse noise points.</figcaption></figure>
+
+<ul>
+<li><strong>STING (STatistical INformation Grid):</strong> Divides spatial area into a hierarchy of rectangular cells across multiple resolutions. Each higher-level cell aggregates summary statistics (count \(n\), mean \(m\), std dev \(s\), min, max, distribution type) of its child cells, answering region queries top-down in \(O(K)\) time where \(K\) is the lowest-layer grid cell count.</li>
+<li><strong>CLIQUE (CLustering In QUEst):</strong> Integrates grid partitioning with density thresholding to discover dense subspaces in <strong>high-dimensional data</strong>. Using an Apriori-style downward closure rule, any dense \(k\)-dimensional cell must project onto dense \((k-1)\)-dimensional cells, outputting minimal Disjunctive Normal Form (DNF) cluster descriptions.</li>
+<li><strong>Strengths &amp; Trade-offs:</strong> Fast processing time independent of \(n\) and scales cleanly with large spatial tables; however, cluster boundaries run horizontally/vertically along grid edges unless cells are fine-grained.</li>
+</ul>
+
+<div class="callout good"><strong>Step-by-step grid trace:</strong> Partition a \([0,10]^2\) region into \(5\times 5\) unit squares (\(\text{size } 2\times 2\)), count points per cell, keep dense cells with \(\text{count}\ge \tau=3\), and run BFS/DFS across shared cell edges to merge adjacent dense cells into final clusters.</div>
+
+<hr>
+<h3 class="subsection-title">Probabilistic clustering: Expectation-Maximization (EM) &amp; GMM</h3>
+<p>EM estimates parameters when data include hidden/latent assignments, as in a Gaussian Mixture Model (GMM). Each point has a probability of belonging to each component.</p>
+<div class="visual-figure"><div class="visual-frame"><svg viewBox="0 0 800 190" role="img" aria-label="EM algorithm expectation maximization cycle">
+<defs><marker id="emarr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="#986b60"/></marker></defs>
+<rect x="70" y="48" width="220" height="85" rx="12" fill="#702d3c"/><rect x="510" y="48" width="220" height="85" rx="12" fill="#702d3c"/>
+<g class="vtext"><text x="180" y="78">E-step</text><text x="180" y="105">estimate responsibilities</text><text x="620" y="78">M-step</text><text x="620" y="105">update parameters</text></g>
+<g class="vedge"><path d="M290 90 H505"/><path d="M510 150 C510 178 290 178 290 150"/></g>
+<text x="400" y="78" class="vlabel" text-anchor="middle">posterior weights</text><text x="400" y="183" class="vnote">Repeat until likelihood / parameter changes converge.</text></svg></div><figcaption>EM alternates between estimating hidden memberships and updating model parameters.</figcaption></div>
+<p>For mixture component k, responsibilities are:</p>
+<div class="formula math-equation"><div class="math-render">\[r_{ik}=\frac{\pi_k\,\mathcal{N}(\mathbf{x}_i\mid\boldsymbol{\mu}_k,\Sigma_k)}{\sum_{j=1}^{K}\pi_j\,\mathcal{N}(\mathbf{x}_i\mid\boldsymbol{\mu}_j,\Sigma_j)}\]</div></div>
+<p><strong>E-step:</strong> compute rᵢₖ. <strong>M-step:</strong> update mixture weights πₖ, means μₖ and covariances Σₖ using the responsibilities. Repeat until convergence.</p>
+<div class="deepwalk" id="detailed-em-gmm">
+<h3 class="subsection-title">Worked EM responsibility example (illustrative one-dimensional GMM)</h3>
+<p>Assume two Gaussian components with equal mixing weights \(\pi_1=\pi_2=0.5\), means \(\mu_1=0,\mu_2=5\), and variance 1 for both. Consider points x=1 and x=4. The E-step computes each point’s probability of belonging to each component:</p>
+<div class="formula">\[r_{ik}=\frac{\pi_k\,\mathcal N(x_i\mid\mu_k,1)}{\sum_j\pi_j\,\mathcal N(x_i\mid\mu_j,1)}\]</div>
+<p>For x=1, the common Gaussian normalising factor cancels. The relative exponential terms are \(e^{-1/2}\) and \(e^{-8}\):</p>
+<div class="formula">\[r_{1,1}=\frac{e^{-0.5}}{e^{-0.5}+e^{-8}}\approx0.99945,\quad r_{1,2}\approx0.00055\]</div>
+<p>For x=4, the distances to means 0 and 5 are 4 and 1:</p>
+<div class="formula">\[r_{2,1}=\frac{e^{-8}}{e^{-8}+e^{-0.5}}\approx0.00055,\quad r_{2,2}\approx0.99945\]</div>
+<p><strong>M-step:</strong> update effective counts \(N_k=\sum_i r_{ik}\), means \(\mu_k=\sum_i r_{ik}x_i/N_k\), and weights \(\pi_k=N_k/n\). With these near-one-hot responsibilities, the new means are approximately 1.0017 and 3.9983. Repeat E and M until the log-likelihood changes very little.</p>
+</div>
 </section>
 
       <section class="note-section" id="revision">
-<h2 class="section-title">10. Unit V PYQ map and checklist</h2>
-<div class="table-wrap"><table><tr><th>Paper</th><th>Unit V / CO5 topics</th></tr><tr><td>2023</td><td>Perceptron AND; gradient descent; MLP forward pass; linear separability; MLP limits; total error and weight update.</td></tr><tr><td>July 2024</td><td>Experiment guidelines; k-fold and bootstrap; design principles; controllable/uncontrollable factors.</td></tr><tr><td>July/Aug 2025</td><td>Neural firing threshold; feature subset selection; boosting and bagging; PCA; dendrites/axons.</td></tr><tr><td>Supplementary Sep 2025</td><td>PCA; linear separability; AdaBoost/Random Forest; Bagging vs Boosting; perceptron AND.</td></tr><tr><td>July 2026</td><td>PCA; ensemble methods; feature selection; cross-validation; statistical tests.</td></tr></table></div>
-<h3 class="subsection-title">Final self-test</h3><ol><li>Draw a perceptron and compute AND outputs.</li><li>Explain why XOR is not linearly separable.</li><li>Compute a forward pass and one backprop update.</li><li>Differentiate batch, SGD and mini-batch.</li><li>Compute PCA mean, covariance and first component.</li><li>Compare bagging, Random Forest and AdaBoost.</li><li>Explain filter, wrapper and embedded feature selection.</li><li>Compare holdout, k-fold, 5×2 CV and bootstrap.</li><li>Explain randomisation, replication and blocking.</li><li>Describe paired tests for model comparison.</li></ol><div class="callout good"><strong>10-mark ANN numerical:</strong> draw and label the architecture; calculate each weighted sum and activation; show the output and loss; calculate the delta; write the learning-rate update; state the updated parameter.</div>
+<h2 class="section-title">9. Unit V PYQ map and final checklist</h2>
+<div class="table-wrap"><table><tr><th>Paper / Topic</th><th>Unit V Syllabus Coverage (24IS51 Alignment)</th><th>Core Exam Task</th></tr>
+<tr><td>2025/2026 &amp; Q10(a)</td><td>Ensemble Learning: Parallel (Bagging, RF), Incremental, Sequential (AdaBoost)</td><td>Explain how bagging stabilizes decision trees; compute AdaBoost \(\alpha_t\) &amp; sample weights; compare Parallel vs Incremental vs Sequential</td></tr>
+<tr><td>July 2024 Unit II Q4(a)</td><td>Clustering Proximity Measures</td><td>Compute Euclidean, Manhattan, Minkowski (\(q=3\)) &amp; Chebyshev distances</td></tr>
+<tr><td>2023 Q7(a), Q8(b); 2024–2026 Q7(a)</td><td>Partitional Clustering (K-Means &amp; Choosing k)</td><td>Execute multi-iteration Euclidean &amp; Manhattan k-means tables + Elbow / Silhouette</td></tr>
+<tr><td>2023 Q8(a); 2024 Q7(c); 2025 Q8(a,b); 2026 Q8(a,b)</td><td>Hierarchical Clustering (AGNES, DIANA &amp; Linkage)</td><td>Trace Single, Complete &amp; Average linkage distance matrix merges and draw dendrograms</td></tr>
+<tr><td>DBSCAN, STING &amp; CLIQUE</td><td>Density-Based &amp; Grid-Based Clustering</td><td>Label Core/Border/Noise points in DBSCAN; explain STING statistical hierarchy &amp; CLIQUE subspace grids</td></tr></table></div>
+<h3 class="subsection-title">Practice checklist</h3>
+<ol><li>Contrast Parallel Ensembles (Bagging, Random Forest), Incremental Ensembles (Learn++, stream adaptation), and Sequential Ensembles (AdaBoost, Gradient Boosting).</li><li>Compute AdaBoost hypothesis weight \(\alpha_t=\frac{1}{2}\ln\frac{1-\varepsilon_t}{\varepsilon_t}\) and updated normalized sample weights for one boosting round.</li><li>Calculate Euclidean, Manhattan, Minkowski, Cosine &amp; Jaccard distances and execute full 3-iteration K-means clustering tables.</li><li>Merge a \(6\times 6\) similarity/distance matrix with Single, Complete, and Average linkage (AGNES) and sketch the resulting dendrogram heights.</li><li>Trace DBSCAN with \(\varepsilon\) and \(\text{MinPts}\), distinguish STING vs CLIQUE grid clustering, and explain E-step vs M-step in EM/GMM.</li></ol>
 </section>
 
-      <!-- Unit Navigation Footer -->
       <footer class="unit-nav-footer">
         <a href="../unit4/unit-4-notes.html" class="nav-arrow-btn">
           <span class="nav-arrow-sub">&larr; Previous</span>
@@ -425,17 +760,14 @@
           <span class="nav-arrow-sub">Course Portal</span>
           <span class="nav-arrow-title">IS51 Overview</span>
         </a>
-
       </footer>
 
-      <!-- Prescribed Syllabus Disclaimer -->
       <p class="reference-disclaimer">
-        24IS51 · Machine Learning · Unit V · Complete illustrated study edition with worked PYQ solutions. Verify conventions against S. Sridhar &amp; M. Vijayalakshmi and your faculty notes before the exam.
+        24IS51 · Machine Learning · Unit V · Aligned with the official MSRIT 24IS51 syllabus &amp; S. Sridhar / M. Vijayalakshmi (Oxford University Press). Verify with faculty notes before the exam.
       </p>
     </main>
   </div>
 
-  <!-- Shared Scripts: KaTeX Auto-Render & Notes Client Engine -->
   <script src="../../../assets/katex/katex.min.js"></script>
   <script src="../../../assets/katex/contrib/auto-render.min.js"></script>
   <script src="../../../js/notes.js"></script>
