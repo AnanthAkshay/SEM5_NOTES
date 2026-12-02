@@ -849,7 +849,7 @@
 
   // --- Render Units & Files List ---
   function renderUnitsList(subject, isPracticeOnly = false) {
-    const units = subject.units.filter(u => isPracticeOnly ? u.isPractice : (!u.isPractice && typeof u.unitNumber === 'number'));
+    const units = subject.units.filter(u => isPracticeOnly ? u.isPractice : (!u.isPractice && (typeof u.unitNumber === 'number' || u.unitNumber === 'Units 1–5')));
 
     if (units.length === 0) {
       return `
@@ -861,10 +861,14 @@
 
     const isCollapsed = sessionStorage.getItem(`units_collapsed_${subject.id}_${state.currentTab}`) === 'true';
     const isOpen = !isCollapsed ? 'open' : '';
+    const numericCount = units.filter(u => typeof u.unitNumber === 'number').length;
+    const countLabel = isPracticeOnly
+      ? `${units.length} ${units.length === 1 ? 'UNIT' : 'UNITS'}`
+      : `${numericCount} ${numericCount === 1 ? 'UNIT' : 'UNITS'}${units.some(u => u.unitNumber === 'Units 1–5') ? ' · + FULL COURSE NOTES' : ''}`;
 
     return `
       <div class="units-header-bar">
-        <span class="units-count-label">${units.length} ${units.length === 1 ? 'UNIT' : 'UNITS'}</span>
+        <span class="units-count-label">${countLabel}</span>
         <button id="toggle-all-units-btn" class="pill-btn-outline pill-btn-sm toggle-all-btn" onclick="window.SEM5_APP.toggleAllUnits()" aria-expanded="${!isCollapsed ? 'true' : 'false'}">
           <span>${!isCollapsed ? 'COLLAPSE ALL' : 'EXPAND ALL'}</span>
         </button>

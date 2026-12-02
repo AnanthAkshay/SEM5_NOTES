@@ -321,6 +321,11 @@ async function buildHandwrittenNotebook(browser, subId, unitNum) {
         p.classList.add('hand-code-box');
       });
 
+      // Freeze resolved image URLs so cloned HTML under build/handwritten/ loads unit assets reliably.
+      clone.querySelectorAll('img').forEach(img => {
+        if (img.src) img.setAttribute('src', img.src);
+      });
+
       const sanitizedHtml = clone.innerHTML
         .replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g, ' ')
         .replace(/\u2588/g, '')
