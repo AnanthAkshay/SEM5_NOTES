@@ -839,8 +839,8 @@ window.SEM5_DATA = {
               "originalName": "unit-1-notes.html",
               "path": "notes/se/unit1/unit-1-notes.html",
               "type": "notes",
-              "sizeBytes": 27519,
-              "size": "27 KB",
+              "sizeBytes": 134071,
+              "size": "131 KB",
               "tag": "Interactive notes"
             },
             {
@@ -849,8 +849,8 @@ window.SEM5_DATA = {
               "originalName": "se-unit1-handwritten.pdf",
               "path": "notes/se/unit1/handwritten/se-unit1-handwritten.pdf",
               "type": "handwritten",
-              "sizeBytes": 383350,
-              "size": "374 KB",
+              "sizeBytes": 1544578,
+              "size": "1.5 MB",
               "tag": "Vector Handwritten"
             },
             {
@@ -903,8 +903,8 @@ window.SEM5_DATA = {
               "originalName": "unit-2-notes.html",
               "path": "notes/se/unit2/unit-2-notes.html",
               "type": "notes",
-              "sizeBytes": 26080,
-              "size": "25 KB",
+              "sizeBytes": 121256,
+              "size": "118 KB",
               "tag": "Interactive notes"
             },
             {
@@ -913,8 +913,8 @@ window.SEM5_DATA = {
               "originalName": "se-unit2-handwritten.pdf",
               "path": "notes/se/unit2/handwritten/se-unit2-handwritten.pdf",
               "type": "handwritten",
-              "sizeBytes": 370935,
-              "size": "362 KB",
+              "sizeBytes": 1254467,
+              "size": "1.2 MB",
               "tag": "Vector Handwritten"
             },
             {
@@ -983,8 +983,8 @@ window.SEM5_DATA = {
               "originalName": "unit-4-notes.html",
               "path": "notes/se/unit4/unit-4-notes.html",
               "type": "notes",
-              "sizeBytes": 66210,
-              "size": "65 KB",
+              "sizeBytes": 72706,
+              "size": "71 KB",
               "tag": "Interactive notes"
             },
             {
@@ -993,8 +993,8 @@ window.SEM5_DATA = {
               "originalName": "se-unit4-handwritten.pdf",
               "path": "notes/se/unit4/handwritten/se-unit4-handwritten.pdf",
               "type": "handwritten",
-              "sizeBytes": 723291,
-              "size": "706 KB",
+              "sizeBytes": 793975,
+              "size": "775 KB",
               "tag": "Vector Handwritten"
             }
           ]
@@ -1011,8 +1011,8 @@ window.SEM5_DATA = {
               "originalName": "unit-5-notes.html",
               "path": "notes/se/unit5/unit-5-notes.html",
               "type": "notes",
-              "sizeBytes": 71128,
-              "size": "69 KB",
+              "sizeBytes": 76031,
+              "size": "74 KB",
               "tag": "Interactive notes"
             },
             {
@@ -1021,8 +1021,8 @@ window.SEM5_DATA = {
               "originalName": "se-unit5-handwritten.pdf",
               "path": "notes/se/unit5/handwritten/se-unit5-handwritten.pdf",
               "type": "handwritten",
-              "sizeBytes": 875368,
-              "size": "855 KB",
+              "sizeBytes": 971282,
+              "size": "949 KB",
               "tag": "Vector Handwritten"
             }
           ]
@@ -1399,8 +1399,8 @@ window.SEM5_DATA = {
               "originalName": "unit-1-notes.html",
               "path": "notes/cn/unit1/unit-1-notes.html",
               "type": "notes",
-              "sizeBytes": 29822,
-              "size": "29 KB",
+              "sizeBytes": 131669,
+              "size": "129 KB",
               "tag": "Interactive notes"
             },
             {
@@ -1409,8 +1409,8 @@ window.SEM5_DATA = {
               "originalName": "cn-unit1-handwritten.pdf",
               "path": "notes/cn/unit1/handwritten/cn-unit1-handwritten.pdf",
               "type": "handwritten",
-              "sizeBytes": 411671,
-              "size": "402 KB",
+              "sizeBytes": 1320837,
+              "size": "1.3 MB",
               "tag": "Vector Handwritten"
             },
             {
@@ -1439,8 +1439,8 @@ window.SEM5_DATA = {
               "originalName": "unit-2-notes.html",
               "path": "notes/cn/unit2/unit-2-notes.html",
               "type": "notes",
-              "sizeBytes": 26854,
-              "size": "26 KB",
+              "sizeBytes": 120350,
+              "size": "118 KB",
               "tag": "Interactive notes"
             },
             {
@@ -1449,8 +1449,8 @@ window.SEM5_DATA = {
               "originalName": "cn-unit2-handwritten.pdf",
               "path": "notes/cn/unit2/handwritten/cn-unit2-handwritten.pdf",
               "type": "handwritten",
-              "sizeBytes": 403465,
-              "size": "394 KB",
+              "sizeBytes": 1239740,
+              "size": "1.2 MB",
               "tag": "Vector Handwritten"
             },
             {
@@ -1479,8 +1479,8 @@ window.SEM5_DATA = {
               "originalName": "unit-3-notes.html",
               "path": "notes/cn/unit3/unit-3-notes.html",
               "type": "notes",
-              "sizeBytes": 29797,
-              "size": "29 KB",
+              "sizeBytes": 123276,
+              "size": "120 KB",
               "tag": "Interactive notes"
             },
             {
@@ -1489,8 +1489,8 @@ window.SEM5_DATA = {
               "originalName": "cn-unit3-handwritten.pdf",
               "path": "notes/cn/unit3/handwritten/cn-unit3-handwritten.pdf",
               "type": "handwritten",
-              "sizeBytes": 461096,
-              "size": "450 KB",
+              "sizeBytes": 1248982,
+              "size": "1.2 MB",
               "tag": "Vector Handwritten"
             },
             {
@@ -1519,8 +1519,8 @@ window.SEM5_DATA = {
               "originalName": "unit-4-notes.html",
               "path": "notes/cn/unit4/unit-4-notes.html",
               "type": "notes",
-              "sizeBytes": 25242,
-              "size": "25 KB",
+              "sizeBytes": 90504,
+              "size": "88 KB",
               "tag": "Interactive notes"
             },
             {
@@ -1529,8 +1529,8 @@ window.SEM5_DATA = {
               "originalName": "cn-unit4-handwritten.pdf",
               "path": "notes/cn/unit4/handwritten/cn-unit4-handwritten.pdf",
               "type": "handwritten",
-              "sizeBytes": 364045,
-              "size": "356 KB",
+              "sizeBytes": 1006269,
+              "size": "983 KB",
               "tag": "Vector Handwritten"
             }
           ]
@@ -1547,8 +1547,8 @@ window.SEM5_DATA = {
               "originalName": "unit-5-notes.html",
               "path": "notes/cn/unit5/unit-5-notes.html",
               "type": "notes",
-              "sizeBytes": 25224,
-              "size": "25 KB",
+              "sizeBytes": 87135,
+              "size": "85 KB",
               "tag": "Interactive notes"
             },
             {
@@ -1557,8 +1557,8 @@ window.SEM5_DATA = {
               "originalName": "cn-unit5-handwritten.pdf",
               "path": "notes/cn/unit5/handwritten/cn-unit5-handwritten.pdf",
               "type": "handwritten",
-              "sizeBytes": 360082,
-              "size": "352 KB",
+              "sizeBytes": 939999,
+              "size": "918 KB",
               "tag": "Vector Handwritten"
             }
           ]
@@ -1982,8 +1982,8 @@ window.SEM5_DATA = {
               "originalName": "unit-1-notes.html",
               "path": "notes/toc/unit1/unit-1-notes.html",
               "type": "notes",
-              "sizeBytes": 43031,
-              "size": "42 KB",
+              "sizeBytes": 105841,
+              "size": "103 KB",
               "tag": "Interactive notes"
             },
             {
@@ -1992,8 +1992,8 @@ window.SEM5_DATA = {
               "originalName": "toc-unit1-handwritten.pdf",
               "path": "notes/toc/unit1/handwritten/toc-unit1-handwritten.pdf",
               "type": "handwritten",
-              "sizeBytes": 574672,
-              "size": "561 KB",
+              "sizeBytes": 1143144,
+              "size": "1.1 MB",
               "tag": "Vector Handwritten"
             },
             {
@@ -2004,6 +2004,17 @@ window.SEM5_DATA = {
               "type": "pdf",
               "sizeBytes": 45578825,
               "size": "43.5 MB",
+              "tag": "Recent Notes",
+              "coverageTag": "Covers Units 1–5"
+            },
+            {
+              "id": "toc-toc-notes-oken-pdf",
+              "title": "Theory of Computation Handwritten Class Notebook (Part 2)",
+              "originalName": "toc-notes-oken.pdf",
+              "path": "notes/toc/recent-notes/toc-notes-oken.pdf",
+              "type": "pdf",
+              "sizeBytes": 37518654,
+              "size": "35.8 MB",
               "tag": "Recent Notes",
               "coverageTag": "Covers Units 1–5"
             }
@@ -2021,8 +2032,8 @@ window.SEM5_DATA = {
               "originalName": "unit-2-notes.html",
               "path": "notes/toc/unit2/unit-2-notes.html",
               "type": "notes",
-              "sizeBytes": 42454,
-              "size": "41 KB",
+              "sizeBytes": 103556,
+              "size": "101 KB",
               "tag": "Interactive notes"
             },
             {
@@ -2031,8 +2042,8 @@ window.SEM5_DATA = {
               "originalName": "toc-unit2-handwritten.pdf",
               "path": "notes/toc/unit2/handwritten/toc-unit2-handwritten.pdf",
               "type": "handwritten",
-              "sizeBytes": 595556,
-              "size": "582 KB",
+              "sizeBytes": 1047063,
+              "size": "1023 KB",
               "tag": "Vector Handwritten"
             }
           ]
@@ -2049,8 +2060,8 @@ window.SEM5_DATA = {
               "originalName": "unit-3-notes.html",
               "path": "notes/toc/unit3/unit-3-notes.html",
               "type": "notes",
-              "sizeBytes": 40708,
-              "size": "40 KB",
+              "sizeBytes": 88419,
+              "size": "86 KB",
               "tag": "Interactive notes"
             },
             {
@@ -2059,8 +2070,8 @@ window.SEM5_DATA = {
               "originalName": "toc-unit3-handwritten.pdf",
               "path": "notes/toc/unit3/handwritten/toc-unit3-handwritten.pdf",
               "type": "handwritten",
-              "sizeBytes": 531916,
-              "size": "519 KB",
+              "sizeBytes": 1056877,
+              "size": "1.0 MB",
               "tag": "Vector Handwritten"
             }
           ]
@@ -2077,8 +2088,8 @@ window.SEM5_DATA = {
               "originalName": "unit-4-notes.html",
               "path": "notes/toc/unit4/unit-4-notes.html",
               "type": "notes",
-              "sizeBytes": 30640,
-              "size": "30 KB",
+              "sizeBytes": 89791,
+              "size": "88 KB",
               "tag": "Interactive notes"
             },
             {
@@ -2087,8 +2098,8 @@ window.SEM5_DATA = {
               "originalName": "toc-unit4-handwritten.pdf",
               "path": "notes/toc/unit4/handwritten/toc-unit4-handwritten.pdf",
               "type": "handwritten",
-              "sizeBytes": 414527,
-              "size": "405 KB",
+              "sizeBytes": 972162,
+              "size": "949 KB",
               "tag": "Vector Handwritten"
             }
           ]
@@ -2105,8 +2116,8 @@ window.SEM5_DATA = {
               "originalName": "unit-5-notes.html",
               "path": "notes/toc/unit5/unit-5-notes.html",
               "type": "notes",
-              "sizeBytes": 35146,
-              "size": "34 KB",
+              "sizeBytes": 96004,
+              "size": "94 KB",
               "tag": "Interactive notes"
             },
             {
@@ -2115,8 +2126,8 @@ window.SEM5_DATA = {
               "originalName": "toc-unit5-handwritten.pdf",
               "path": "notes/toc/unit5/handwritten/toc-unit5-handwritten.pdf",
               "type": "handwritten",
-              "sizeBytes": 452200,
-              "size": "442 KB",
+              "sizeBytes": 1096170,
+              "size": "1.0 MB",
               "tag": "Vector Handwritten"
             }
           ]
@@ -2402,8 +2413,8 @@ window.SEM5_DATA = {
               "originalName": "unit-1-notes.html",
               "path": "notes/ai/unit1/unit-1-notes.html",
               "type": "notes",
-              "sizeBytes": 31940,
-              "size": "31 KB",
+              "sizeBytes": 110760,
+              "size": "108 KB",
               "tag": "Interactive notes"
             },
             {
@@ -2412,8 +2423,8 @@ window.SEM5_DATA = {
               "originalName": "ai-unit1-handwritten.pdf",
               "path": "notes/ai/unit1/handwritten/ai-unit1-handwritten.pdf",
               "type": "handwritten",
-              "sizeBytes": 442273,
-              "size": "432 KB",
+              "sizeBytes": 1204703,
+              "size": "1.1 MB",
               "tag": "Vector Handwritten"
             },
             {
@@ -2440,8 +2451,8 @@ window.SEM5_DATA = {
               "originalName": "unit-2-notes.html",
               "path": "notes/ai/unit2/unit-2-notes.html",
               "type": "notes",
-              "sizeBytes": 31143,
-              "size": "30 KB",
+              "sizeBytes": 96821,
+              "size": "95 KB",
               "tag": "Interactive notes"
             },
             {
@@ -2450,8 +2461,8 @@ window.SEM5_DATA = {
               "originalName": "ai-unit2-handwritten.pdf",
               "path": "notes/ai/unit2/handwritten/ai-unit2-handwritten.pdf",
               "type": "handwritten",
-              "sizeBytes": 419461,
-              "size": "410 KB",
+              "sizeBytes": 911908,
+              "size": "891 KB",
               "tag": "Vector Handwritten"
             },
             {
@@ -2478,8 +2489,8 @@ window.SEM5_DATA = {
               "originalName": "unit-3-notes.html",
               "path": "notes/ai/unit3/unit-3-notes.html",
               "type": "notes",
-              "sizeBytes": 36775,
-              "size": "36 KB",
+              "sizeBytes": 92989,
+              "size": "91 KB",
               "tag": "Interactive notes"
             },
             {
@@ -2488,9 +2499,19 @@ window.SEM5_DATA = {
               "originalName": "ai-unit3-handwritten.pdf",
               "path": "notes/ai/unit3/handwritten/ai-unit3-handwritten.pdf",
               "type": "handwritten",
-              "sizeBytes": 486435,
-              "size": "475 KB",
+              "sizeBytes": 1005946,
+              "size": "982 KB",
               "tag": "Vector Handwritten"
+            },
+            {
+              "id": "ai-ai-unit-3-pdf",
+              "title": "Unit 3 - Knowledge-Based Agents, Propositional & FOL Logic",
+              "originalName": "ai-unit-3.pdf",
+              "path": "notes/ai/recent-notes/ai-unit-3.pdf",
+              "type": "pdf",
+              "sizeBytes": 442114,
+              "size": "432 KB",
+              "tag": "Recent Notes"
             }
           ]
         },
@@ -2506,8 +2527,8 @@ window.SEM5_DATA = {
               "originalName": "unit-4-notes.html",
               "path": "notes/ai/unit4/unit-4-notes.html",
               "type": "notes",
-              "sizeBytes": 27736,
-              "size": "27 KB",
+              "sizeBytes": 70125,
+              "size": "68 KB",
               "tag": "Interactive notes"
             },
             {
@@ -2516,9 +2537,19 @@ window.SEM5_DATA = {
               "originalName": "ai-unit4-handwritten.pdf",
               "path": "notes/ai/unit4/handwritten/ai-unit4-handwritten.pdf",
               "type": "handwritten",
-              "sizeBytes": 413518,
-              "size": "404 KB",
+              "sizeBytes": 797938,
+              "size": "779 KB",
               "tag": "Vector Handwritten"
+            },
+            {
+              "id": "ai-ai-unit-4-pdf",
+              "title": "Unit 4 - Uncertainty, Bayesian Networks & Generative AI",
+              "originalName": "ai-unit-4.pdf",
+              "path": "notes/ai/recent-notes/ai-unit-4.pdf",
+              "type": "pdf",
+              "sizeBytes": 4717068,
+              "size": "4.5 MB",
+              "tag": "Recent Notes"
             }
           ]
         },
@@ -2534,8 +2565,8 @@ window.SEM5_DATA = {
               "originalName": "unit-5-notes.html",
               "path": "notes/ai/unit5/unit-5-notes.html",
               "type": "notes",
-              "sizeBytes": 29115,
-              "size": "28 KB",
+              "sizeBytes": 61132,
+              "size": "60 KB",
               "tag": "Interactive notes"
             },
             {
@@ -2544,9 +2575,19 @@ window.SEM5_DATA = {
               "originalName": "ai-unit5-handwritten.pdf",
               "path": "notes/ai/unit5/handwritten/ai-unit5-handwritten.pdf",
               "type": "handwritten",
-              "sizeBytes": 422436,
-              "size": "413 KB",
+              "sizeBytes": 703816,
+              "size": "687 KB",
               "tag": "Vector Handwritten"
+            },
+            {
+              "id": "ai-ai-unit-5-pdf",
+              "title": "Unit 5 - Prompt Engineering, Responsible AI & Applications",
+              "originalName": "ai-unit-5.pdf",
+              "path": "notes/ai/recent-notes/ai-unit-5.pdf",
+              "type": "pdf",
+              "sizeBytes": 8287662,
+              "size": "7.9 MB",
+              "tag": "Recent Notes"
             }
           ]
         },
@@ -2908,8 +2949,8 @@ window.SEM5_DATA = {
               "originalName": "unit-1-notes.html",
               "path": "notes/rmipr/unit1/unit-1-notes.html",
               "type": "notes",
-              "sizeBytes": 28047,
-              "size": "27 KB",
+              "sizeBytes": 49833,
+              "size": "49 KB",
               "tag": "Interactive notes"
             },
             {
@@ -2918,8 +2959,8 @@ window.SEM5_DATA = {
               "originalName": "rmipr-unit1-handwritten.pdf",
               "path": "notes/rmipr/unit1/handwritten/rmipr-unit1-handwritten.pdf",
               "type": "handwritten",
-              "sizeBytes": 371688,
-              "size": "363 KB",
+              "sizeBytes": 547486,
+              "size": "535 KB",
               "tag": "Vector Handwritten"
             },
             {
@@ -2948,8 +2989,8 @@ window.SEM5_DATA = {
               "originalName": "unit-2-notes.html",
               "path": "notes/rmipr/unit2/unit-2-notes.html",
               "type": "notes",
-              "sizeBytes": 25186,
-              "size": "25 KB",
+              "sizeBytes": 42754,
+              "size": "42 KB",
               "tag": "Interactive notes"
             },
             {
@@ -2958,8 +2999,8 @@ window.SEM5_DATA = {
               "originalName": "rmipr-unit2-handwritten.pdf",
               "path": "notes/rmipr/unit2/handwritten/rmipr-unit2-handwritten.pdf",
               "type": "handwritten",
-              "sizeBytes": 334439,
-              "size": "327 KB",
+              "sizeBytes": 502598,
+              "size": "491 KB",
               "tag": "Vector Handwritten"
             },
             {
@@ -2988,8 +3029,8 @@ window.SEM5_DATA = {
               "originalName": "unit-3-notes.html",
               "path": "notes/rmipr/unit3/unit-3-notes.html",
               "type": "notes",
-              "sizeBytes": 30071,
-              "size": "29 KB",
+              "sizeBytes": 43036,
+              "size": "42 KB",
               "tag": "Interactive notes"
             },
             {
@@ -2998,9 +3039,19 @@ window.SEM5_DATA = {
               "originalName": "rmipr-unit3-handwritten.pdf",
               "path": "notes/rmipr/unit3/handwritten/rmipr-unit3-handwritten.pdf",
               "type": "handwritten",
-              "sizeBytes": 413729,
-              "size": "404 KB",
+              "sizeBytes": 557666,
+              "size": "545 KB",
               "tag": "Vector Handwritten"
+            },
+            {
+              "id": "rmipr-rm-ipr-unit3-numericals-pdf",
+              "title": "Unit 3 - Hypothesis Testing Numerical Problems (Z, t, Chi-Square)",
+              "originalName": "rm-ipr-unit3-numericals.pdf",
+              "path": "notes/rmipr/recent-notes/rm-ipr-unit3-numericals.pdf",
+              "type": "pdf",
+              "sizeBytes": 678377,
+              "size": "662 KB",
+              "tag": "Recent Notes"
             },
             {
               "id": "rmipr-rm-ipr-unit3-part1-pdf",
@@ -3028,8 +3079,8 @@ window.SEM5_DATA = {
               "originalName": "unit-4-notes.html",
               "path": "notes/rmipr/unit4/unit-4-notes.html",
               "type": "notes",
-              "sizeBytes": 30801,
-              "size": "30 KB",
+              "sizeBytes": 42788,
+              "size": "42 KB",
               "tag": "Interactive notes"
             },
             {
@@ -3038,8 +3089,8 @@ window.SEM5_DATA = {
               "originalName": "rmipr-unit4-handwritten.pdf",
               "path": "notes/rmipr/unit4/handwritten/rmipr-unit4-handwritten.pdf",
               "type": "handwritten",
-              "sizeBytes": 417605,
-              "size": "408 KB",
+              "sizeBytes": 476551,
+              "size": "465 KB",
               "tag": "Vector Handwritten"
             }
           ]
@@ -3056,8 +3107,8 @@ window.SEM5_DATA = {
               "originalName": "unit-5-notes.html",
               "path": "notes/rmipr/unit5/unit-5-notes.html",
               "type": "notes",
-              "sizeBytes": 30807,
-              "size": "30 KB",
+              "sizeBytes": 38187,
+              "size": "37 KB",
               "tag": "Interactive notes"
             },
             {
@@ -3066,8 +3117,8 @@ window.SEM5_DATA = {
               "originalName": "rmipr-unit5-handwritten.pdf",
               "path": "notes/rmipr/unit5/handwritten/rmipr-unit5-handwritten.pdf",
               "type": "handwritten",
-              "sizeBytes": 407427,
-              "size": "398 KB",
+              "sizeBytes": 466576,
+              "size": "456 KB",
               "tag": "Vector Handwritten"
             }
           ]
@@ -3508,8 +3559,8 @@ window.SEM5_DATA = {
               "originalName": "unit-1-notes.html",
               "path": "notes/reactjs/unit1/unit-1-notes.html",
               "type": "notes",
-              "sizeBytes": 22656,
-              "size": "22 KB",
+              "sizeBytes": 32318,
+              "size": "32 KB",
               "tag": "Interactive notes"
             },
             {
@@ -3518,8 +3569,8 @@ window.SEM5_DATA = {
               "originalName": "reactjs-unit1-handwritten.pdf",
               "path": "notes/reactjs/unit1/handwritten/reactjs-unit1-handwritten.pdf",
               "type": "handwritten",
-              "sizeBytes": 397105,
-              "size": "388 KB",
+              "sizeBytes": 431437,
+              "size": "421 KB",
               "tag": "Vector Handwritten"
             },
             {
@@ -3548,8 +3599,8 @@ window.SEM5_DATA = {
               "originalName": "unit-2-notes.html",
               "path": "notes/reactjs/unit2/unit-2-notes.html",
               "type": "notes",
-              "sizeBytes": 26303,
-              "size": "26 KB",
+              "sizeBytes": 28222,
+              "size": "28 KB",
               "tag": "Interactive notes"
             },
             {
@@ -3558,8 +3609,8 @@ window.SEM5_DATA = {
               "originalName": "reactjs-unit2-handwritten.pdf",
               "path": "notes/reactjs/unit2/handwritten/reactjs-unit2-handwritten.pdf",
               "type": "handwritten",
-              "sizeBytes": 439124,
-              "size": "429 KB",
+              "sizeBytes": 428502,
+              "size": "418 KB",
               "tag": "Vector Handwritten"
             },
             {
@@ -3586,8 +3637,8 @@ window.SEM5_DATA = {
               "originalName": "unit-3-notes.html",
               "path": "notes/reactjs/unit3/unit-3-notes.html",
               "type": "notes",
-              "sizeBytes": 26664,
-              "size": "26 KB",
+              "sizeBytes": 33826,
+              "size": "33 KB",
               "tag": "Interactive notes"
             },
             {
@@ -3596,9 +3647,19 @@ window.SEM5_DATA = {
               "originalName": "reactjs-unit3-handwritten.pdf",
               "path": "notes/reactjs/unit3/handwritten/reactjs-unit3-handwritten.pdf",
               "type": "handwritten",
-              "sizeBytes": 449024,
-              "size": "438 KB",
+              "sizeBytes": 538203,
+              "size": "526 KB",
               "tag": "Vector Handwritten"
+            },
+            {
+              "id": "reactjs-reactjs-unit3-pdf",
+              "title": "Unit 3 - Event Handling, SyntheticEvent & Controlled Forms",
+              "originalName": "reactjs-unit3.pdf",
+              "path": "notes/reactjs/recent-notes/reactjs-unit3.pdf",
+              "type": "pdf",
+              "sizeBytes": 466764,
+              "size": "456 KB",
+              "tag": "Recent Notes"
             }
           ]
         },
@@ -3614,8 +3675,8 @@ window.SEM5_DATA = {
               "originalName": "unit-4-notes.html",
               "path": "notes/reactjs/unit4/unit-4-notes.html",
               "type": "notes",
-              "sizeBytes": 22099,
-              "size": "22 KB",
+              "sizeBytes": 30140,
+              "size": "29 KB",
               "tag": "Interactive notes"
             },
             {
@@ -3624,9 +3685,19 @@ window.SEM5_DATA = {
               "originalName": "reactjs-unit4-handwritten.pdf",
               "path": "notes/reactjs/unit4/handwritten/reactjs-unit4-handwritten.pdf",
               "type": "handwritten",
-              "sizeBytes": 338743,
-              "size": "331 KB",
+              "sizeBytes": 369263,
+              "size": "361 KB",
               "tag": "Vector Handwritten"
+            },
+            {
+              "id": "reactjs-reactjs-unit4-pdf",
+              "title": "Unit 4 - React DevTools, Profiler & React Router",
+              "originalName": "reactjs-unit4.pdf",
+              "path": "notes/reactjs/recent-notes/reactjs-unit4.pdf",
+              "type": "pdf",
+              "sizeBytes": 1052137,
+              "size": "1.0 MB",
+              "tag": "Recent Notes"
             }
           ]
         },
@@ -3642,8 +3713,8 @@ window.SEM5_DATA = {
               "originalName": "unit-5-notes.html",
               "path": "notes/reactjs/unit5/unit-5-notes.html",
               "type": "notes",
-              "sizeBytes": 23012,
-              "size": "22 KB",
+              "sizeBytes": 31507,
+              "size": "31 KB",
               "tag": "Interactive notes"
             },
             {
@@ -3652,9 +3723,19 @@ window.SEM5_DATA = {
               "originalName": "reactjs-unit5-handwritten.pdf",
               "path": "notes/reactjs/unit5/handwritten/reactjs-unit5-handwritten.pdf",
               "type": "handwritten",
-              "sizeBytes": 371019,
-              "size": "362 KB",
+              "sizeBytes": 437612,
+              "size": "427 KB",
               "tag": "Vector Handwritten"
+            },
+            {
+              "id": "reactjs-reactjs-unit5-pdf",
+              "title": "Unit 5 - Styling, Hooks, .env & Netlify Deployment",
+              "originalName": "reactjs-unit5.pdf",
+              "path": "notes/reactjs/recent-notes/reactjs-unit5.pdf",
+              "type": "pdf",
+              "sizeBytes": 223942,
+              "size": "219 KB",
+              "tag": "Recent Notes"
             }
           ]
         },
@@ -3940,8 +4021,8 @@ window.SEM5_DATA = {
               "originalName": "unit-1-notes.html",
               "path": "notes/evs/unit1/unit-1-notes.html",
               "type": "notes",
-              "sizeBytes": 22117,
-              "size": "22 KB",
+              "sizeBytes": 26689,
+              "size": "26 KB",
               "tag": "Interactive notes"
             },
             {
@@ -3950,8 +4031,8 @@ window.SEM5_DATA = {
               "originalName": "evs-unit1-handwritten.pdf",
               "path": "notes/evs/unit1/handwritten/evs-unit1-handwritten.pdf",
               "type": "handwritten",
-              "sizeBytes": 312719,
-              "size": "305 KB",
+              "sizeBytes": 290449,
+              "size": "284 KB",
               "tag": "Vector Handwritten"
             },
             {
@@ -3980,8 +4061,8 @@ window.SEM5_DATA = {
               "originalName": "unit-2-notes.html",
               "path": "notes/evs/unit2/unit-2-notes.html",
               "type": "notes",
-              "sizeBytes": 21431,
-              "size": "21 KB",
+              "sizeBytes": 26029,
+              "size": "25 KB",
               "tag": "Interactive notes"
             },
             {
@@ -3990,8 +4071,8 @@ window.SEM5_DATA = {
               "originalName": "evs-unit2-handwritten.pdf",
               "path": "notes/evs/unit2/handwritten/evs-unit2-handwritten.pdf",
               "type": "handwritten",
-              "sizeBytes": 312086,
-              "size": "305 KB",
+              "sizeBytes": 326712,
+              "size": "319 KB",
               "tag": "Vector Handwritten"
             },
             {
@@ -4020,8 +4101,8 @@ window.SEM5_DATA = {
               "originalName": "unit-3-notes.html",
               "path": "notes/evs/unit3/unit-3-notes.html",
               "type": "notes",
-              "sizeBytes": 22263,
-              "size": "22 KB",
+              "sizeBytes": 26795,
+              "size": "26 KB",
               "tag": "Interactive notes"
             },
             {
@@ -4030,8 +4111,8 @@ window.SEM5_DATA = {
               "originalName": "evs-unit3-handwritten.pdf",
               "path": "notes/evs/unit3/handwritten/evs-unit3-handwritten.pdf",
               "type": "handwritten",
-              "sizeBytes": 319078,
-              "size": "312 KB",
+              "sizeBytes": 335798,
+              "size": "328 KB",
               "tag": "Vector Handwritten"
             }
           ]
@@ -4048,8 +4129,8 @@ window.SEM5_DATA = {
               "originalName": "unit-4-notes.html",
               "path": "notes/evs/unit4/unit-4-notes.html",
               "type": "notes",
-              "sizeBytes": 23177,
-              "size": "23 KB",
+              "sizeBytes": 44648,
+              "size": "44 KB",
               "tag": "Interactive notes"
             },
             {
@@ -4058,8 +4139,8 @@ window.SEM5_DATA = {
               "originalName": "evs-unit4-handwritten.pdf",
               "path": "notes/evs/unit4/handwritten/evs-unit4-handwritten.pdf",
               "type": "handwritten",
-              "sizeBytes": 347921,
-              "size": "340 KB",
+              "sizeBytes": 508092,
+              "size": "496 KB",
               "tag": "Vector Handwritten"
             }
           ]
@@ -4076,8 +4157,8 @@ window.SEM5_DATA = {
               "originalName": "unit-5-notes.html",
               "path": "notes/evs/unit5/unit-5-notes.html",
               "type": "notes",
-              "sizeBytes": 23629,
-              "size": "23 KB",
+              "sizeBytes": 36999,
+              "size": "36 KB",
               "tag": "Interactive notes"
             },
             {
@@ -4086,8 +4167,8 @@ window.SEM5_DATA = {
               "originalName": "evs-unit5-handwritten.pdf",
               "path": "notes/evs/unit5/handwritten/evs-unit5-handwritten.pdf",
               "type": "handwritten",
-              "sizeBytes": 321533,
-              "size": "314 KB",
+              "sizeBytes": 434363,
+              "size": "424 KB",
               "tag": "Vector Handwritten"
             }
           ]
@@ -4482,9 +4563,9 @@ window.SEM5_DATA = {
     ]
   },
   "meta": {
-    "totalFiles": 202,
-    "totalSize": "152.0 MB",
-    "totalSizeBytes": 159343004,
+    "totalFiles": 210,
+    "totalSize": "215.8 MB",
+    "totalSizeBytes": 226332729,
     "lastUpdated": "2026-10-10",
     "academicYear": "2026–2027",
     "semester": "Semester V",

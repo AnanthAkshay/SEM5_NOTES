@@ -123,6 +123,12 @@ RECENT_NOTES_REGISTRY = {
             'title': "Theory of Computation Complete Course Notebook",
             'tag': "Recent Notes",
             'coverageTag': "Covers Units 1–5"
+        },
+        'toc-notes-oken.pdf': {
+            'unit': 1,
+            'title': "Theory of Computation Handwritten Class Notebook (Part 2)",
+            'tag': "Recent Notes",
+            'coverageTag': "Covers Units 1–5"
         }
     },
     'ai': {
@@ -134,6 +140,21 @@ RECENT_NOTES_REGISTRY = {
         'ai-unit-2.pdf': {
             'unit': 2,
             'title': "Unit 2 Notes",
+            'tag': "Recent Notes"
+        },
+        'ai-unit-3.pdf': {
+            'unit': 3,
+            'title': "Unit 3 - Knowledge-Based Agents, Propositional & FOL Logic",
+            'tag': "Recent Notes"
+        },
+        'ai-unit-4.pdf': {
+            'unit': 4,
+            'title': "Unit 4 - Uncertainty, Bayesian Networks & Generative AI",
+            'tag': "Recent Notes"
+        },
+        'ai-unit-5.pdf': {
+            'unit': 5,
+            'title': "Unit 5 - Prompt Engineering, Responsible AI & Applications",
             'tag': "Recent Notes"
         }
     },
@@ -152,6 +173,11 @@ RECENT_NOTES_REGISTRY = {
             'unit': 3,
             'title': "Unit 3 - Intellectual Property Rights & Patents (Part 1)",
             'tag': "Recent Notes"
+        },
+        'rm-ipr-unit3-numericals.pdf': {
+            'unit': 3,
+            'title': "Unit 3 - Hypothesis Testing Numerical Problems (Z, t, Chi-Square)",
+            'tag': "Recent Notes"
         }
     },
     'reactjs': {
@@ -163,6 +189,21 @@ RECENT_NOTES_REGISTRY = {
         'reactjs-unit2.pdf': {
             'unit': 2,
             'title': "Unit 2 - Components, State Management & Hooks",
+            'tag': "Recent Notes"
+        },
+        'reactjs-unit3.pdf': {
+            'unit': 3,
+            'title': "Unit 3 - Event Handling, SyntheticEvent & Controlled Forms",
+            'tag': "Recent Notes"
+        },
+        'reactjs-unit4.pdf': {
+            'unit': 4,
+            'title': "Unit 4 - React DevTools, Profiler & React Router",
+            'tag': "Recent Notes"
+        },
+        'reactjs-unit5.pdf': {
+            'unit': 5,
+            'title': "Unit 5 - Styling, Hooks, .env & Netlify Deployment",
             'tag': "Recent Notes"
         }
     },
