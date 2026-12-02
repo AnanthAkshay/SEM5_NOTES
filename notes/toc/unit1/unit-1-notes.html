@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Unit 1: Finite Automata, NFA & Epsilon-NFA | TOC Notes | SEM 5 ISE</title>
-  <meta name="description" content="Syllabus-aligned study notes for Theory of Computation (24IS54) Unit 1: Central concepts, DFA design, NFA, Subset construction, Epsilon-NFA conversion & applications with 2024-2026 solved PYQs.">
+  <meta name="description" content="Complete syllabus-aligned study notes for Theory of Computation (24IS54) Unit 1: Central concepts, DFA 5-tuple & designs, NFA, Lazy Subset construction, Epsilon-NFA conversion & applications with 2024-2026 solved PYQs.">
 
   <!-- Prevent Theme Flash -->
   <script>
@@ -85,12 +85,14 @@
         <ol class="toc-list">
           <li class="toc-item"><a href="#study-guide" class="toc-link">How to use this guide</a></li>
           <li class="toc-item"><a href="#overview" class="toc-link">1. Unit I overview</a></li>
-          <li class="toc-item"><a href="#central-concepts" class="toc-link">2. Central concepts of automata theory</a></li>
+          <li class="toc-item"><a href="#central-concepts" class="toc-link">2. Central concepts & proof techniques</a></li>
           <li class="toc-item"><a href="#dfa" class="toc-link">3. Deterministic Finite Automata (DFA)</a></li>
-          <li class="toc-item"><a href="#nfa" class="toc-link">4. NFA & subset construction</a></li>
-          <li class="toc-item"><a href="#epsilon-nfa" class="toc-link">5. Epsilon-NFA & conversion to DFA</a></li>
-          <li class="toc-item"><a href="#applications" class="toc-link">6. Real-world applications of finite automata</a></li>
-          <li class="toc-item"><a href="#revision" class="toc-link">7. Unit I PYQ map & final checklist</a></li>
+          <li class="toc-item"><a href="#dfa-design" class="toc-link">4. Detailed DFA design patterns</a></li>
+          <li class="toc-item"><a href="#nfa" class="toc-link">5. Nondeterministic Finite Automata (NFA)</a></li>
+          <li class="toc-item"><a href="#subset-construction" class="toc-link">6. Equivalence of NFA & DFA: Subset construction</a></li>
+          <li class="toc-item"><a href="#epsilon-nfa" class="toc-link">7. Epsilon-NFA, ECLOSE & DFA conversion</a></li>
+          <li class="toc-item"><a href="#applications" class="toc-link">8. Real-world applications of finite automata</a></li>
+          <li class="toc-item"><a href="#revision" class="toc-link">9. Unit I PYQ map & final checklist</a></li>
         </ol>
       </nav>
     </aside>
@@ -98,9 +100,9 @@
 
     <main class="notes-main" id="main-content">
       <header class="notes-header-card" id="hero">
-        <div class="header-mono-label">24IS54 &middot; UNIT 1 &middot; ~50 min read</div>
+        <div class="header-mono-label">24IS54 &middot; UNIT 1 &middot; ~60 min read</div>
         <h1 class="notes-headline">Finite Automata, NFA &amp; Epsilon-Transitions</h1>
-        <p class="notes-subheadline">Central Concepts of Automata &middot; DFA 5-Tuple &amp; Design &middot; NFA &amp; Subset Construction &middot; Epsilon-NFA to DFA Conversion &middot; Applications — with 2024–2026 solved PYQs.</p>
+        <p class="notes-subheadline">Central Concepts &amp; Induction &middot; DFA 5-Tuple &amp; Design Patterns &middot; NFA &amp; Lazy Subset Construction &middot; Epsilon-NFA to DFA &middot; Real-World Applications — with full 2024&ndash;2026 solved PYQs.</p>
 
         <div class="syllabus-card">
           <div class="syllabus-header-row">
@@ -108,9 +110,9 @@
             <span>OFFICIAL SYLLABUS TOPICS COVERED</span>
           </div>
           <ul class="syllabus-list">
-            <li><strong>Introduction to Finite Automata:</strong> Central concepts (\(\Sigma, w, \varepsilon, \Sigma^*, \Sigma^+\), languages), Deterministic Finite Automata (DFA), extended transition \(\hat{\delta}\).</li>
-            <li><strong>Nondeterministic Automata:</strong> Nondeterministic Finite Automata (NFA), NFA-to-DFA subset construction &amp; lazy evaluation.</li>
-            <li><strong>Epsilon-Transitions &amp; Applications:</strong> Applications of finite automata, \(\varepsilon\)-NFA, \(\mathrm{ECLOSE}(q)\), and \(\varepsilon\)-NFA to DFA conversion.</li>
+            <li><strong>Central Concepts &amp; DFA:</strong> Alphabets, strings, \(\Sigma^*, \Sigma^+\), language operations, Chomsky hierarchy, DFA 5-tuple, \(\hat{\delta}\), product/complement DFA, modulo &amp; substring design.</li>
+            <li><strong>NFA &amp; Subset Construction:</strong> \(\delta: Q\times\Sigma\to\mathcal{P}(Q)\), branching trees, complement failure counterexample, Rabin-Scott equivalence &amp; lazy subset evaluation.</li>
+            <li><strong>Epsilon-NFA &amp; Applications:</strong> \(\mathrm{ECLOSE}(q)\) algorithm, \(\varepsilon\)-NFA to DFA conversion, DFA/NFA/\(\varepsilon\)-NFA comparison, lexical analyzers &amp; pattern search.</li>
           </ul>
         </div>
         <div class="source-links-card">
@@ -121,296 +123,897 @@
 
       
       <section class="note-section" id="study-guide">
-<div class="kicker">24IS54 · Syllabus-aligned edition</div>
+<div class="kicker">24IS54 &middot; Syllabus-aligned master edition</div>
 <h2 class="section-title">How to use this guide</h2>
-<p>Unit I follows the official <strong>24IS54 Theory of Computation</strong> sequence: <strong>Central Concepts of Automata Theory</strong> &rarr; <strong>Deterministic Finite Automata (DFA)</strong> &rarr; <strong>Nondeterministic Finite Automata (NFA) &amp; Subset Construction</strong> &rarr; <strong>Applications of Finite Automata</strong> &rarr; <strong>Finite Automata with Epsilon-Transitions</strong>.</p>
-<div class="callout good"><strong>Textbook &amp; exam alignment:</strong> Aligned with Hopcroft, Motwani &amp; Ullman (<em>Introduction to Automata Theory, Languages, and Computation</em>, 3rd Ed., Chapter 2), John C. Martin, and authentic MSRIT IS54 SEE/CIE papers (Feb 2024, Feb/Mar 2025, Jan 2026). Always write the 5-tuple formal definition, state diagram, transition table, and an explicit string acceptance trace in 8–10 mark questions.</div>
-<span class="tag">Alphabets &amp; Languages</span><span class="tag">DFA 5-Tuple &amp; Design</span><span class="tag">NFA &amp; Subset Construction</span><span class="tag">Epsilon-Closure</span><span class="tag">2024–2026 PYQs</span>
+<p>Unit I establishes the mathematical machinery of <strong>finite-state computation</strong> for <strong>24IS54 Theory of Computation</strong> following Hopcroft, Motwani &amp; Ullman (<em>Introduction to Automata Theory, Languages, and Computation</em>, 3rd Ed., Chapters 1 and 2) and John C. Martin. Sections progress strictly in syllabus order: <strong>Central Concepts &amp; Proof Techniques</strong> &rarr; <strong>Deterministic Finite Automata (DFA) &amp; Extended Transitions</strong> &rarr; <strong>Systematic DFA Design Patterns</strong> &rarr; <strong>Nondeterministic Finite Automata (NFA)</strong> &rarr; <strong>Subset Construction &amp; Lazy Determinization</strong> &rarr; <strong>Epsilon-NFA &amp; Closure Conversion</strong> &rarr; <strong>Real-World Applications</strong>.</p>
+<div class="callout good"><strong>MSRIT SEE &amp; CIE scoring rubric:</strong> In every 6&ndash;10 mark automaton design question (Feb 2024, Feb/Mar 2025, CIE-1 Oct 2025, Jan 2026), examiners award full credit only when you present four elements: (1) explicit meaning of each state, (2) the formal 5-tuple \(M=(Q,\Sigma,\delta,q_0,F)\), (3) the complete transition table and state diagram with start arrow and double-circled accept states, and (4) an explicit step-by-step \(\hat{\delta}\) trace on both an accepted and a rejected sample string.</div>
+<span class="tag">Alphabets &amp; Induction</span><span class="tag">DFA 5-Tuple &amp; Design</span><span class="tag">NFA &amp; Complement Trap</span><span class="tag">Lazy Subset Construction</span><span class="tag">ECLOSE &amp; e-NFA</span><span class="tag">2024&ndash;2026 PYQs</span>
 </section>
       <section class="note-section" id="overview">
-<div class="kicker">CO1 · Finite state computation</div>
+<div class="kicker">CO1 &middot; Finite memory language recognition</div>
 <h2 class="section-title">1. Unit I overview</h2>
-<p>Finite automata provide the mathematical foundation for recognizing regular patterns using finite memory. Every state encodes everything relevant remembered from the prefix read so far.</p>
+<p>A finite automaton models an abstract digital computer whose memory capacity is bounded by a fixed, finite number of internal states \(|Q|\). Because it possesses no external stack or infinite read/write tape, every state must summarize the exact equivalence class of prefixes seen so far. Despite this severe memory bound, finite automata form the core engine of compiler lexical analyzers, regex search utilities, communication protocol controllers, and synchronous digital hardware.</p>
 <div class="table-wrap"><table>
-<tr><th>Syllabus Module</th><th>Key Concepts</th><th>Must-Know Exam Skills</th></tr>
-<tr><td><strong>Central Concepts</strong></td><td>Alphabet \(\Sigma\), String \(w\), Length \(|w|\), Empty string \(\varepsilon\), \(\Sigma^*\), \(\Sigma^+\), Languages</td><td>Compute \(\Sigma^k\), language concatenation \(L_1 L_2\), Kleene star vs positive closure</td></tr>
-<tr><td><strong>DFA</strong></td><td>\(M=(Q,\Sigma,\delta,q_0,F)\), \(\delta: Q\times\Sigma\to Q\), \(\hat{\delta}\), complementation</td><td>Design modulo DFAs (divisible by 5), substring exclusion, parity &amp; end-pattern DFAs</td></tr>
-<tr><td><strong>NFA &amp; Subset Construction</strong></td><td>\(\delta: Q\times\Sigma\to \mathcal{P}(Q)\), nondeterministic branching, lazy evaluation</td><td>Build NFAs for union/suffix patterns, tabulate subset construction \(\mathcal{P}(Q)\)</td></tr>
-<tr><td><strong>Applications &amp; Epsilon-NFA</strong></td><td>Lexical analyzers, grep, \(\text{ECLOSE}(q)\), \(\varepsilon\)-NFA to DFA conversion</td><td>Compute \(\text{ECLOSE}\) sets, fill \(\delta'(S,a)\), explain lexical scanning stages</td></tr>
+<tr><th>Syllabus Module</th><th>Formal Concepts &amp; Machinery</th><th>Core Exam Deliverables</th></tr>
+<tr><td><strong>Central Concepts &amp; Proofs</strong></td><td>\(\Sigma, w, |w|, \varepsilon, \Sigma^k, \Sigma^+, \Sigma^*, L_1 L_2, L^*\), Chomsky hierarchy, structural induction</td><td>Distinguish \(\emptyset\) vs \(\{\varepsilon\}\), compute powers/concatenations, write inductive proofs</td></tr>
+<tr><td><strong>DFA Model &amp; Extended \(\hat{\delta}\)</strong></td><td>\(M=(Q,\Sigma,\delta,q_0,F)\), total \(\delta: Q\times\Sigma\to Q\), \(\hat{\delta}(q,wa)\), complementation, product DFA</td><td>Verify totality/determinism, prove \(\hat{\delta}(q,xy)=\hat{\delta}(\hat{\delta}(q,x),y)\), trace inputs</td></tr>
+<tr><td><strong>DFA Design Patterns</strong></td><td>Modulo-\(k\) binary divisibility, \(2\times 2\) parity product, prefix-suffix tracking, trap/dead states</td><td>Design DFAs for mod-5, even/odd parities, no-<code>aab</code>, <code>000</code>, and <code>w(ab+ba)</code></td></tr>
+<tr><td><strong>NFA &amp; Subset Construction</strong></td><td>\(\delta: Q\times\Sigma\to\mathcal{P}(Q)\), multi-branch paths, complement failure, Rabin-Scott \(2^n\) construction</td><td>Prove NFA state-flip fails for \(\overline{L}\), run lazy reachable subset table on suffix NFAs</td></tr>
+<tr><td><strong>Epsilon-NFA &amp; Applications</strong></td><td>\(\delta: Q\times(\Sigma\cup\{\varepsilon\})\to\mathcal{P}(Q)\), \(\mathrm{ECLOSE}(q)\), lexer scanners, <code>grep</code>, TCP/hardware FSMs</td><td>Compute \(\mathrm{ECLOSE}(S)\) via DFS/BFS, build equivalent DFA, compare DFA/NFA/\(\varepsilon\)-NFA</td></tr>
 </table></div>
+<figure class="visual-figure" role="group" aria-label="Unit I model conversion roadmap"><div class="visual-frame"><svg viewBox="0 0 820 155" role="img" aria-label="Equivalence roadmap between Epsilon-NFA, NFA, DFA, and Regular Languages">
+<defs><marker id="u1ov_arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 9 5 L 0 9 z" fill="#482c2d"/></marker></defs>
+<g fill="#702d3c" stroke="#4b2028" stroke-width="1.6">
+<rect x="25" y="42" width="165" height="66" rx="10"/><rect x="235" y="42" width="165" height="66" rx="10"/><rect x="445" y="42" width="165" height="66" rx="10"/>
+<rect x="655" y="42" width="145" height="66" rx="10" fill="#55715e" stroke="#364b3d"/>
+</g>
+<g class="vtext" font-size="13">
+<text x="107" y="66">Epsilon-NFA</text><text x="107" y="88">Spontaneous moves</text>
+<text x="317" y="66">NFA (No eps)</text><text x="317" y="88">Branching choices</text>
+<text x="527" y="66">Total DFA</text><text x="527" y="88">Unique path + trap</text>
+<text x="727" y="66">Regular L(M)</text><text x="727" y="88">O(|w|) Linear Scan</text>
+</g>
+<g stroke="#482c2d" stroke-width="1.8" fill="none" marker-end="url(#u1ov_arr)">
+<path d="M190 75 H232"/><path d="M400 75 H442"/><path d="M610 75 H652"/>
+</g>
+<g class="vlabel" font-size="11">
+<text x="211" y="34">ECLOSE</text><text x="421" y="34">Subset</text><text x="631" y="34">Accept</text>
+</g>
+<text x="410" y="136" class="vnote">All three models recognize the exact same family of Regular Languages (Type 3 in the Chomsky Hierarchy).</text>
+</svg></div><figcaption>Roadmap of Unit I equivalence: spontaneous epsilon-NFAs, branching NFAs, and deterministic DFAs all recognize identical Regular Languages.</figcaption></figure>
 </section>
       <section class="note-section" id="central-concepts">
-<div class="kicker">Foundations &amp; formal notation</div>
-<h2 class="section-title">2. Central concepts of automata theory</h2>
-<p>Automata theory formalizes computation using sets of symbols, finite strings, and sets of strings called languages.</p>
+<div class="kicker">Foundations, algebra &amp; formal proofs</div>
+<h2 class="section-title">2. Central concepts of automata theory &amp; mathematical proofs</h2>
+<p>Automata theory replaces ambiguous natural-language descriptions of computation with exact set-theoretic objects: <strong>alphabets</strong>, <strong>strings</strong>, and <strong>languages</strong>.</p>
+
+<h3 class="subsection-title">2.1 Alphabets, strings, powers &amp; closure operators</h3>
 <div class="table-wrap"><table>
-<tr><th>Concept</th><th>Formal Notation</th><th>Meaning &amp; Example</th></tr>
-<tr><td><strong>Alphabet</strong></td><td>\(\Sigma\)</td><td>Finite, non-empty set of symbols. Binary alphabet: \(\Sigma=\{0,1\}\); ASCII: 128 characters.</td></tr>
-<tr><td><strong>String (Word)</strong></td><td>\(w \in \Sigma^*\)</td><td>Finite sequence of symbols chosen from \(\Sigma\); e.g., \(w=0101\) over \(\{0,1\}\).</td></tr>
-<tr><td><strong>Empty String</strong></td><td>\(\varepsilon\)</td><td>Unique string with zero symbols; identity for concatenation: \(w\varepsilon = \varepsilon w = w\).</td></tr>
-<tr><td><strong>String Length</strong></td><td>\(|w|\)</td><td>Count of symbol positions in \(w\): \(|0110|=4\), \(|\varepsilon|=0\).</td></tr>
-<tr><td><strong>Concatenation</strong></td><td>\(xy\)</td><td>Appending \(y\) after \(x\): if \(x=ab, y=ba\), then \(xy=abba\), \(|xy|=|x|+|y|\).</td></tr>
-<tr><td><strong>Language</strong></td><td>\(L \subseteq \Sigma^*\)</td><td>Any set of strings over \(\Sigma\), finite or infinite (e.g., primes in binary).</td></tr>
+<tr><th>Concept</th><th>Formal Notation &amp; Definition</th><th>Properties &amp; Worked Examples</th></tr>
+<tr><td><strong>Alphabet</strong></td><td>\(\Sigma\) (finite, non-empty set of indivisible symbols)</td><td>Binary \(\Sigma=\{0,1\}\), ternary \(\Sigma=\{a,b,c\}\), ASCII (128 chars). Must be finite and non-empty.</td></tr>
+<tr><td><strong>String (Word)</strong></td><td>\(w = a_1 a_2 \cdots a_k\), each \(a_i \in \Sigma\)</td><td>Finite ordered sequence of symbols, e.g. \(w=01101\) over \(\{0,1\}\). Order matters: \(ab \neq ba\).</td></tr>
+<tr><td><strong>Empty String</strong></td><td>\(\varepsilon\) (or \(\Lambda\)): unique string of zero symbols</td><td>Identity element of concatenation: \(\varepsilon w = w \varepsilon = w\).</td></tr>
+<tr><td><strong>String Length</strong></td><td>\(|w|\): count of symbol positions in \(w\)</td><td>\(|0110|=4,\ |\varepsilon|=0,\ |xy|=|x|+|y|\).</td></tr>
+<tr><td><strong>Reversal</strong></td><td>\(w^R = a_k a_{k-1} \cdots a_1\); \(\varepsilon^R = \varepsilon\)</td><td>\((011)^R = 110\); \((xy)^R = y^R x^R\). If \(w = w^R\), \(w\) is a palindrome.</td></tr>
+<tr><td><strong>Prefix, Suffix, Substring</strong></td><td>\(w = xyz\) for \(x, y, z \in \Sigma^*\)</td><td>\(x\) is a prefix, \(z\) is a suffix, \(y\) is a substring. A prefix/suffix is <em>proper</em> if \(\neq w\).</td></tr>
+<tr><td><strong>Powers of \(\Sigma\)</strong></td><td>\(\Sigma^0=\{\varepsilon\}\), \(\Sigma^{k} = \{a w \mid a\in\Sigma, w\in\Sigma^{k-1}\}\)</td><td>If \(|\Sigma|=2\), then \(|\Sigma^k|=2^k\). E.g., \(\{0,1\}^2=\{00,01,10,11\}\).</td></tr>
+<tr><td><strong>Positive &amp; Kleene Closure</strong></td><td>\(\Sigma^+ = \bigcup_{k=1}^{\infty} \Sigma^k\),\quad \(\Sigma^* = \Sigma^0 \cup \Sigma^+ = \bigcup_{k=0}^{\infty} \Sigma^k\)</td><td>\(\Sigma^*\) is countably infinite and ALWAYS contains \(\varepsilon\), while \(\Sigma^+ = \Sigma^* \setminus \{\varepsilon\}\).</td></tr>
+<tr><td><strong>Formal Language</strong></td><td>Any subset \(L \subseteq \Sigma^*\) (finite or infinite)</td><td>\(L_1=\{0,01\}\) (finite); \(L_2=\{0^n 1^n \mid n\ge 1\}\) (infinite); \(\emptyset = \{\}\) (empty language).</td></tr>
 </table></div>
 
-<div class="formula math-equation"><div class="equation-heading">Kleene closure, positive closure &amp; language operations</div><div class="math-render">\[\Sigma^0 = \{\varepsilon\},\qquad \Sigma^+ = \bigcup_{k=1}^{\infty} \Sigma^k,\qquad \Sigma^* = \Sigma^0 \cup \Sigma^+ = \bigcup_{k=0}^{\infty} \Sigma^k\]</div></div>
-<div class="formula math-equation"><div class="equation-heading">Language concatenation &amp; Kleene star</div><div class="math-render">\[L_1 L_2 = \{xy \mid x\in L_1,\ y\in L_2\},\qquad L^* = \bigcup_{i=0}^{\infty} L^i \quad (L^0=\{\varepsilon\})\]</div></div>
+<div class="callout warn"><strong>Critical exam distinction &mdash; Empty Language \(\emptyset\) vs Empty-String Language \(\{\varepsilon\}\):</strong> The empty language \(\emptyset = \{\}\) has <em>cardinality zero</em> (no strings at all). The language \(\{\varepsilon\}\) has <em>cardinality one</em> (it contains one string, whose length is 0). Notice \(\emptyset^* = \emptyset^0 \cup \emptyset^1 \cup \cdots = \{\varepsilon\} \cup \emptyset = \{\varepsilon\}\), whereas \(\emptyset^+ = \emptyset\)!</div>
 
-<figure class="visual-figure" role="group" aria-label="Chomsky hierarchy of formal languages"><div class="visual-frame"><svg viewBox="0 0 820 260" role="img" aria-label="Nested Chomsky hierarchy from Regular to Recursively Enumerable">
-<ellipse cx="410" cy="132" rx="355" ry="112" fill="#efe0d4" stroke="#986b60" stroke-width="1.8"/>
-<ellipse cx="410" cy="144" rx="280" ry="86" fill="#e5d0c0" stroke="#702d3c" stroke-width="1.8"/>
-<ellipse cx="410" cy="156" rx="205" ry="62" fill="#d7e6dc" stroke="#55715e" stroke-width="1.8"/>
-<ellipse cx="410" cy="168" rx="125" ry="38" fill="#702d3c" stroke="#4b2028" stroke-width="1.8"/>
-<text x="410" y="42" class="vdark" font-weight="bold">Type 0: Recursively Enumerable (Turing Machine)</text>
+<h3 class="subsection-title">2.2 Language operations &amp; the Chomsky Hierarchy</h3>
+<p>Because languages are sets of strings over \(\Sigma^*\), standard Boolean set operations (union \(L_1 \cup L_2\), intersection \(L_1 \cap L_2\), complement \(\overline{L} = \Sigma^* \setminus L\), difference \(L_1 \setminus L_2\)) apply directly, alongside string-specific algebraic operations:</p>
+<div class="formula math-equation"><div class="equation-heading">Concatenation, powers, Kleene closure &amp; language reversal</div><div class="math-render">\[L_1 L_2 = \{xy \mid x \in L_1,\ y \in L_2\},\qquad L^0 = \{\varepsilon\},\qquad L^{k} = L^{k-1} L,\qquad L^* = \bigcup_{i=0}^{\infty} L^i,\qquad L^R = \{w^R \mid w \in L\}\]</div></div>
+
+<figure class="visual-figure" role="group" aria-label="Chomsky hierarchy of formal languages"><div class="visual-frame"><svg viewBox="0 0 820 265" role="img" aria-label="Nested Chomsky hierarchy from Type 3 Regular to Type 0 Recursively Enumerable">
+<ellipse cx="410" cy="134" rx="360" ry="116" fill="#efe0d4" stroke="#986b60" stroke-width="1.8"/>
+<ellipse cx="410" cy="146" rx="285" ry="90" fill="#e5d0c0" stroke="#702d3c" stroke-width="1.8"/>
+<ellipse cx="410" cy="158" rx="210" ry="64" fill="#d7e6dc" stroke="#55715e" stroke-width="1.8"/>
+<ellipse cx="410" cy="170" rx="135" ry="38" fill="#702d3c" stroke="#4b2028" stroke-width="1.8"/>
+<text x="410" y="42" class="vdark" font-weight="bold">Type 0: Recursively Enumerable (Turing Machine - Unit V)</text>
 <text x="410" y="79" class="vdark" font-weight="bold">Type 1: Context-Sensitive (Linear Bounded Automaton)</text>
-<text x="410" y="114" class="vdark" font-weight="bold">Type 2: Context-Free Languages (Pushdown Automaton)</text>
-<text x="410" y="168" class="vtext" font-size="14">Type 3: Regular (FA / Unit I-II)</text>
-</svg></div><figcaption>Chomsky hierarchy showing strict containment: Regular (Unit I-II) inside CFL (Unit III-IV) inside CSL inside Recursively Enumerable (Unit V).</figcaption></figure>
+<text x="410" y="116" class="vdark" font-weight="bold">Type 2: Context-Free Languages (CFG / PDA - Units III &amp; IV)</text>
+<text x="410" y="170" class="vtext" font-size="13.5">Type 3: Regular (DFA/NFA/RE - Units I &amp; II)</text>
+</svg></div><figcaption>Chomsky Hierarchy showing strict set inclusion: Regular (Type 3) &sub; Context-Free (Type 2) &sub; Context-Sensitive (Type 1) &sub; Recursively Enumerable (Type 0).</figcaption></figure>
+
+<figure class="visual-figure" role="group" aria-label="String substring anatomy and alphabet powers lattice"><div class="visual-frame"><svg viewBox="0 0 820 175" role="img" aria-label="Anatomy of a string decomposition w = x y z and binary alphabet powers Sigma^0 through Sigma^3">
+<rect x="25" y="22" width="370" height="132" rx="10" fill="#fbf6ee" stroke="#b88d78" stroke-width="1.6"/>
+<text x="210" y="44" class="vlabel" text-anchor="middle">String Decomposition: w = 01101 (|w| = 5)</text>
+<g fill="#eadbd1" stroke="#986b60" stroke-width="1.4">
+<rect x="48" y="64" width="90" height="36" rx="6"/><rect x="148" y="64" width="120" height="36" rx="6" fill="#d7e6dc" stroke="#55715e"/><rect x="278" y="64" width="94" height="36" rx="6"/>
+</g>
+<g class="vdark" font-size="13">
+<text x="93" y="82">x = "01"</text><text x="208" y="82">y = "10" (sub)</text><text x="325" y="82">z = "1"</text>
+</g>
+<text x="93" y="120" class="vnote">Prefix</text><text x="208" y="120" class="vnote">Substring</text><text x="325" y="120" class="vnote">Suffix</text>
+<text x="210" y="141" class="vnote">Reversal w^R = 10110 | Empty prefix eps always valid</text>
+
+<rect x="425" y="22" width="370" height="132" rx="10" fill="#fbf6ee" stroke="#b88d78" stroke-width="1.6"/>
+<text x="610" y="44" class="vlabel" text-anchor="middle">Powers of Binary Alphabet Sigma = {0, 1}</text>
+<g class="vdark" font-size="12.5" text-anchor="start">
+<text x="445" y="72">Sigma^0 = {eps} (1 string, length 0)</text>
+<text x="445" y="94">Sigma^1 = {0, 1} (2 strings, length 1)</text>
+<text x="445" y="116">Sigma^2 = {00, 01, 10, 11} (4 strings)</text>
+<text x="445" y="138">Sigma* = Sigma^0 U Sigma+ (contains eps)</text>
+</g>
+</svg></div><figcaption>String anatomy (prefix, substring, suffix, reversal) and inductive power sets building Sigma*.</figcaption></figure>
+
+<h3 class="subsection-title">2.3 Proof techniques in Automata Theory (Induction &amp; Contradiction)</h3>
+<p>Hopcroft Ch. 1 emphasizes three proof paradigms used throughout all five units of TOC:</p>
+<ul>
+<li><strong>Proof by Contradiction:</strong> Assume the negation of the theorem (e.g., assume \(L=\{0^n 1^n\}\) is regular or that a Halting decider \(H\) exists) and derive a logical impossibility. Used for the Pumping Lemma (Units II &amp; IV) and Undecidability (Unit V).</li>
+<li><strong>Mathematical Induction on Integers (e.g., string length \(|w|\)):</strong> Prove a base case at \(|w|=0\) (\(w=\varepsilon\)), assume the claim holds for all strings of length \(n\), and prove it for strings of length \(n+1\) written as \(xa\) (\(a\in\Sigma\)).</li>
+<li><strong>Structural Induction:</strong> Prove a property on recursively defined objects such as Regular Expressions (Unit II) or Parse Trees (Unit III) by checking primitive base expressions and proving preservation across every inductive constructor.</li>
+</ul>
 
 <div class="deepwalk" id="dw-central-ops">
-<h3 class="subsection-title">Step-by-step worked example: String powers &amp; language concatenation</h3>
-<p>Given \(\Sigma=\{a,b\}\), \(L_1=\{\varepsilon, a\}\), and \(L_2=\{b, bb\}\):</p>
-<div class="step"><strong>Step 1 — Powers of \(\Sigma\):</strong> \(\Sigma^0=\{\varepsilon\}\), \(\Sigma^1=\{a,b\}\), \(\Sigma^2=\{aa,ab,ba,bb\}\) (total \(|\Sigma^k|=2^k\)). Thus \(\Sigma^+=\Sigma^1\cup\Sigma^2\cup\cdots\) excludes \(\varepsilon\), whereas \(\Sigma^*\) includes \(\varepsilon\).</div>
-<div class="step"><strong>Step 2 — Pairwise concatenation \(L_1 L_2\):</strong> Multiply every string in \(L_1\) on the left by every string in \(L_2\): \(\varepsilon b = b\), \(\varepsilon bb = bb\), \(ab = ab\), \(abb = abb\).</div>
-<div class="step"><strong>Step 3 — Reverse &amp; Kleene star:</strong> \(L_2^R=\{b,bb\}\) since both are palindromes; \(L_1^* = (\{\varepsilon,a\})^* = a^* = \{\varepsilon, a, aa, aaa, \dots\}\).</div>
-<div class="result"><strong>Final result:</strong> \(L_1 L_2 = \{b, bb, ab, abb\}\) with cardinality \(|L_1 L_2|=4\), and \(L_1^*=a^*\).</div>
+<h3 class="subsection-title">Step-by-step worked example: Language algebra &amp; inductive reversal proof</h3>
+<p><strong>Part A:</strong> Given \(\Sigma=\{a,b\}\), \(L_1=\{\varepsilon, a, ab\}\), and \(L_2=\{b, bb\}\), compute \(L_1 L_2\), \(L_2 L_1\), \((L_1)^2\), and \(L_1^R\):</p>
+<div class="step"><strong>Step 1 &mdash; Left-to-right concatenation \(L_1 L_2\):</strong> Pair every \(x \in L_1\) with every \(y \in L_2\):
+\(\varepsilon b = b,\ \varepsilon bb = bb,\ ab = ab,\ abb = abb,\ abb = abb,\ abbb = abbb\). Deduplicating identical strings yields \(L_1 L_2 = \{b, bb, ab, abb, abbb\}\) (5 strings).</div>
+<div class="step"><strong>Step 2 &mdash; Non-commutativity check \(L_2 L_1\):</strong> Pairing \(y \in L_2\) before \(x \in L_1\) gives \(L_2 L_1 = \{b, ba, bab, bb, bba, bbab\} \neq L_1 L_2\)! Language concatenation is <strong>not commutative</strong>.</div>
+<div class="step"><strong>Step 3 &mdash; Language power &amp; reversal:</strong> \(L_1^2 = L_1 L_1 = \{\varepsilon, a, ab, aa, aab, aba, abab\}\) and \(L_1^R = \{\varepsilon, a, ba\}\). Notice \(\varepsilon \in L_1 \implies L_1 \subseteq L_1^2\).</div>
+<div class="step"><strong>Part B &mdash; Prove \((xy)^R = y^R x^R\) by induction on \(|y|\):</strong>
+<br><em>Basis (\(|y|=0\), so \(y=\varepsilon\)):</em> \((x\varepsilon)^R = x^R = \varepsilon x^R = \varepsilon^R x^R\). True.
+<br><em>Inductive Step:</em> Assume \((xz)^R = z^R x^R\) for \(|z|=n\). Let \(y = za\) with \(a\in\Sigma\). Then \((xy)^R = (xza)^R = a(xz)^R = a(z^R x^R) = (az^R)x^R = (za)^R x^R = y^R x^R\). Q.E.D.</div>
+<div class="result"><strong>Final Takeaway:</strong> Unlike sets, string concatenation and language concatenation do not commute; reversal distributes backward over concatenation.</div>
 </div>
 
-<div class="pyq"><div class="meta">PYQ · SEE Jan 2026 Q1a (4m) &amp; Feb 2024 Q2b (4m)</div>
-<h4>Explain central concepts of automata theory and discuss (i) Kleene Star and (ii) Concatenation of languages.</h4>
-<p><strong>Solution:</strong></p>
+<div class="pyq"><div class="meta">PYQ &middot; SEE Jan 2026 Q1a (4m) &amp; CIE-1 Oct 2025 Q1a (7m)</div>
+<h4>Define the central concepts of automata theory with suitable examples: (i) Alphabet (\(\Sigma\)), (ii) String (\(w\)) &amp; Length (\(|w|\)), (iii) Empty String (\(\varepsilon\)), (iv) Kleene Star (\(\Sigma^*\)) &amp; Positive Closure (\(\Sigma^+\)), (v) Language (\(L\)), (vi) Finite Automata.</h4>
+<p><strong>Model Answer:</strong></p>
+<ol>
+<li><strong>Alphabet (\(\Sigma\)):</strong> A finite, non-empty set of atomic symbols. Example: Binary alphabet \(\Sigma=\{0,1\}\), decimal digits \(\Sigma=\{0,1,\dots,9\}\).</li>
+<li><strong>String (\(w\)) &amp; Length (\(|w|\)):</strong> A finite sequence of symbols chosen from \(\Sigma\). The length \(|w|\) is the total number of symbol positions in \(w\). Example: For \(\Sigma=\{0,1\}\), \(w=01101\) has length \(|01101|=5\).</li>
+<li><strong>Empty String (\(\varepsilon\)):</strong> The unique string containing zero symbols, satisfying \(|\varepsilon|=0\) and \(w\varepsilon = \varepsilon w = w\) for every \(w\in\Sigma^*\).</li>
+<li><strong>Kleene Star (\(\Sigma^*\)) &amp; Positive Closure (\(\Sigma^+\)):</strong> \(\Sigma^* = \bigcup_{k=0}^{\infty} \Sigma^k = \Sigma^0 \cup \Sigma^1 \cup \Sigma^2 \cup \cdots\) contains all finite strings including \(\varepsilon\) (for \(\Sigma=\{a\}\), \(\Sigma^*=\{\varepsilon, a, aa, aaa,\dots\}\)). Positive closure excludes length-0: \(\Sigma^+ = \bigcup_{k=1}^{\infty} \Sigma^k = \Sigma^* \setminus \{\varepsilon\} = \{a, aa, aaa,\dots\}\).</li>
+<li><strong>Language (\(L\)):</strong> Any set of strings drawn from \(\Sigma^*\), i.e., \(L \subseteq \Sigma^*\). It can be finite (\(L=\{0, 01, 11\}\)) or infinite (\(L=\{0^n 1^n \mid n \ge 1\}\)), or empty (\(L=\emptyset\)).</li>
+<li><strong>Finite Automata (FA):</strong> An abstract mathematical machine with a finite number of internal states, an input alphabet, a start state, accepting states, and transition rules that read an input string symbol-by-symbol from left to right and decide acceptance or rejection.</li>
+</ol>
+<div class="answer"><strong>Verification Note:</strong> Always state explicitly that \(\Sigma\) is <em>finite and non-empty</em>, whereas \(L \subseteq \Sigma^*\) may be <em>infinite or empty</em> (\(\emptyset\)).</div>
+</div>
+
+<div class="pyq"><div class="meta">PYQ &middot; SEE Feb 2024 Q2b (4m)</div>
+<h4>Discuss the following with examples: (i) Kleene Star of a Language (\(L^*\)) and (ii) Concatenation of Languages (\(L_1 L_2\)).</h4>
+<p><strong>Model Answer:</strong></p>
 <ul>
-<li><strong>Alphabet (\(\Sigma\)) &amp; Strings:</strong> \(\Sigma=\{0,1\}\); strings are finite sequences like \(011\), with length \(|011|=3\) and empty string \(|\varepsilon|=0\).</li>
-<li><strong>Kleene Star (\(L^*\)):</strong> Set of strings formed by concatenating zero or more strings from \(L\), formally \(L^* = L^0 \cup L^1 \cup L^2 \cup \cdots\) with \(L^0=\{\varepsilon\}\). Example: for \(L=\{0, 11\}\), \(L^*=\{\varepsilon, 0, 11, 00, 011, 110, 1111, \dots\}\). Notice \(\varepsilon\) is <em>always</em> in \(L^*\), even when \(L=\emptyset\) (\(\emptyset^*=\{\varepsilon\}\)).</li>
-<li><strong>Concatenation (\(L_1 L_2\)):</strong> \(L_1 L_2 = \{u v \mid u \in L_1, v \in L_2\}\). If \(L_1=\{0,01\}\) and \(L_2=\{\varepsilon, 1\}\), then \(L_1 L_2 = \{0, 01, 011\}\). Note: \(\emptyset L = L \emptyset = \emptyset\).</li>
+<li><strong>(i) Kleene Star of a Language (\(L^*\)):</strong> Given a language \(L \subseteq \Sigma^*\), its Kleene star (Kleene closure) is the infinite union of zero or more concatenations of strings from \(L\):
+\[L^* = \bigcup_{i=0}^{\infty} L^i = L^0 \cup L^1 \cup L^2 \cup \cdots \qquad \text{where } L^0 = \{\varepsilon\}\]
+<em>Example:</em> Let \(L = \{0, 11\}\). Then \(L^0 = \{\varepsilon\}\), \(L^1 = \{0, 11\}\), \(L^2 = \{00, 011, 110, 1111\}\), so \(L^* = \{\varepsilon, 0, 11, 00, 011, 110, 1111, \dots\}\). Notice \(\varepsilon\) belongs to \(L^*\) for <em>every</em> language \(L\), including \(L = \emptyset\) (\(\emptyset^* = \{\varepsilon\}\)).</li>
+<li><strong>(ii) Concatenation of Languages (\(L_1 L_2\)):</strong> Given two languages \(L_1, L_2 \subseteq \Sigma^*\), their concatenation is formed by appending every string in \(L_2\) after every string in \(L_1\):
+\[L_1 L_2 = \{uv \mid u \in L_1,\ v \in L_2\}\]
+<em>Example:</em> Let \(L_1 = \{0, 01\}\) and \(L_2 = \{\varepsilon, 1\}\). Multiplying pairwise: \(0\cdot\varepsilon=0,\ 0\cdot 1=01,\ 01\cdot\varepsilon=01,\ 01\cdot 1=011\), giving \(L_1 L_2 = \{0, 01, 011\}\). Special boundary identities: \(L\{\varepsilon\} = \{\varepsilon\}L = L\) (identity), while \(L\emptyset = \emptyset L = \emptyset\) (annihilator).</li>
 </ul>
-<div class="answer"><strong>Exam distinction:</strong> \(\emptyset \neq \{\varepsilon\}\). \(\emptyset\) contains zero strings; \(\{\varepsilon\}\) contains one string of length zero.</div>
+<div class="answer"><strong>Final Check:</strong> \(L^*\) always contains \(\varepsilon\) (because \(L^0 = \{\varepsilon\}\)), whereas \(\emptyset L = \emptyset\) contains zero strings.</div>
 </div>
 </section>
       <section class="note-section" id="dfa">
-<div class="kicker">Deterministic state transitions</div>
-<h2 class="section-title">3. Deterministic Finite Automata (DFA)</h2>
-<p>A <strong>Deterministic Finite Automaton (DFA)</strong> reads an input string one symbol at a time from left to right and makes a <em>unique, unambiguous next-state move</em> from its current state on every alphabet symbol.</p>
+<div class="kicker">Deterministic transitions &amp; extended \(\hat{\delta}\)</div>
+<h2 class="section-title">3. Deterministic Finite Automata (DFA), 5-tuple &amp; extended transition</h2>
+<p>A <strong>Deterministic Finite Automaton (DFA)</strong> scans an input string strictly left-to-right, one symbol at a time, executing a <em>unique, unambiguous next-state transition</em> for every current state and every alphabet symbol. No guessing and no spontaneous moves without reading input are allowed.</p>
 
-<div class="formula math-equation"><div class="equation-heading">Formal 5-tuple &amp; extended transition function</div><div class="math-render">\[M = (Q,\ \Sigma,\ \delta,\ q_0,\ F)\]</div></div>
+<h3 class="subsection-title">3.1 Formal 5-tuple &amp; representations</h3>
+<div class="formula math-equation"><div class="equation-heading">Formal 5-tuple definition of a DFA</div><div class="math-render">\[M = (Q,\ \Sigma,\ \delta,\ q_0,\ F)\]</div></div>
 <ul>
-<li>\(Q\): finite non-empty set of states; \(\Sigma\): finite input alphabet; \(q_0 \in Q\): initial state; \(F \subseteq Q\): set of accepting (final) states.</li>
-<li>\(\delta: Q \times \Sigma \to Q\): total transition function (every \((q,a)\) pair maps to <strong>exactly one</strong> state).</li>
-<li><strong>Extended transition function \(\hat{\delta}: Q \times \Sigma^* \to Q\):</strong> Base \(\hat{\delta}(q, \varepsilon)=q\); Induction \(\hat{\delta}(q, wa)=\delta(\hat{\delta}(q, w), a)\). Language accepted: \(L(M)=\{w\in\Sigma^* \mid \hat{\delta}(q_0,w)\in F\}\).</li>
+<li><strong>\(Q\):</strong> A finite, non-empty set of internal states.</li>
+<li><strong>\(\Sigma\):</strong> A finite set of input symbols (input alphabet).</li>
+<li><strong>\(\delta: Q \times \Sigma \to Q\):</strong> A <em>total, single-valued</em> transition function. Every pair \((q, a) \in Q \times \Sigma\) must map to <strong>exactly one</strong> state in \(Q\) (hence no missing entries and no multiple targets). If a prefix permanently violates the language condition, \(\delta\) routes it to an explicit <strong>trap (dead) state</strong>.</li>
+<li><strong>\(q_0 \in Q\):</strong> The unique start (initial) state, indicated in diagrams by an incoming arrow labeled <code>Start</code> (or \(\to\) in transition tables).</li>
+<li><strong>\(F \subseteq Q\):</strong> The set of accepting (final) states, drawn as concentric double circles (marked with \(*\) in tables). Note \(F\) may be empty (\(\emptyset\)) or all of \(Q\).</li>
 </ul>
 
-<figure class="visual-figure" role="group" aria-label="DFA accepting binary strings divisible by 5"><div class="visual-frame"><svg viewBox="0 0 860 220" role="img" aria-label="Modulo 5 remainder DFA diagram">
-<defs><marker id="dfaarr" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto"><path d="M0 0 L8 3.5 L0 7 Z" fill="#986b60"/></marker></defs>
-<g fill="#702d3c" stroke="#4b2028" stroke-width="1.5">
-<circle cx="105" cy="110" r="28"/><circle cx="105" cy="110" r="22" fill="none" stroke="#fff5e9" stroke-width="1.5"/>
-<circle cx="265" cy="110" r="26"/><circle cx="425" cy="110" r="26"/>
-<circle cx="585" cy="110" r="26"/><circle cx="745" cy="110" r="26"/>
-</g>
-<g class="vtext" font-size="14">
-<text x="105" y="110">q0 (0)</text><text x="265" y="110">q1 (1)</text><text x="425" y="110">q2 (2)</text><text x="585" y="110">q3 (3)</text><text x="745" y="110">q4 (4)</text>
-</g>
-<g stroke="#986b60" stroke-width="1.8" fill="none" marker-end="url(#dfaarr)">
-<path d="M35 110 H72"/>
-<path d="M90 83 C75 40, 135 40, 120 83"/>
-<path d="M133 110 H236"/>
-<path d="M131 98 Q265 35 399 98"/>
-<path d="M291 110 H396"/>
-<path d="M291 122 Q425 182 559 122"/>
-<path d="M402 126 Q265 182 131 126"/>
-<path d="M451 110 H556"/>
-<path d="M450 96 Q585 35 719 96"/>
-<path d="M611 110 H716"/>
-<path d="M745 83 C730 40, 775 40, 760 83"/>
-<path d="M722 125 Q585 200 448 125"/>
-</g>
-<g class="vlabel">
-<text x="52" y="96">Start</text><text x="105" y="34">0</text><text x="184" y="98">1</text>
-<text x="265" y="54">1 on q1</text><text x="344" y="98">0</text><text x="425" y="168">0 on q2 -&gt; q4</text>
-<text x="265" y="168">0 on q2 -&gt; q0</text><text x="504" y="98">1</text><text x="748" y="34">1 on q4</text>
-<text x="664" y="98">0</text><text x="585" y="182">1 on q4 -&gt; q3</text>
-</g>
-</svg></div><figcaption>DFA recognizing binary numbers divisible by 5 (remainder states q0..q4; q0 is start and accepting).</figcaption></figure>
+<h3 class="subsection-title">3.2 Extended transition function \(\hat{\delta}\) &amp; language of a DFA</h3>
+<p>While \(\delta\) processes single characters, the <strong>extended transition function</strong> \(\hat{\delta}: Q \times \Sigma^* \to Q\) tells us what state the DFA reaches after reading an entire string \(w \in \Sigma^*\). It is defined recursively:</p>
+<div class="formula math-equation"><div class="equation-heading">Recursive definition of \(\hat{\delta}\) and accepted language \(L(M)\)</div><div class="math-render">\[\text{Basis: } \hat{\delta}(q, \varepsilon) = q \qquad \text{Induction: } \hat{\delta}(q, xa) = \delta\big(\hat{\delta}(q, x),\ a\big) \quad (x\in\Sigma^*, a\in\Sigma) \qquad L(M) = \{w \in \Sigma^* \mid \hat{\delta}(q_0, w) \in F\}\]</div></div>
 
-<div class="deepwalk" id="dw-dfa-constructions">
-<h3 class="subsection-title">Step-by-step DFA designs: Binary divisible by 5, substring &amp; parity</h3>
-<div class="step"><strong>1. Binary divisible by 5 (remainder tracking):</strong> Reading bit \(b\in\{0,1\}\) updates value \(V' = 2V + b\). Thus remainder state transition is exact arithmetic: \[\delta(q_r, b) = q_{(2r+b)\bmod 5}\] Starting at \(q_0\) (accepting for \(0\) mod 5):
-\(\delta(q_0,0)=q_0,\ \delta(q_0,1)=q_1\); \(\delta(q_1,0)=q_2,\ \delta(q_1,1)=q_3\); \(\delta(q_2,0)=q_4,\ \delta(q_2,1)=q_0\); \(\delta(q_3,0)=q_1,\ \delta(q_3,1)=q_2\); \(\delta(q_4,0)=q_3,\ \delta(q_4,1)=q_4\).
-Trace \(w=1010_2 = 10_{10}\): \(q_0 \xrightarrow{1} q_1 \xrightarrow{0} q_2 \xrightarrow{1} q_0 \xrightarrow{0} q_0 \in F\) (Accepted).</div>
-<div class="step"><strong>2. Even number of \(a\)'s and odd number of \(b\)'s:</strong> Combine parities into 4 product states \(Q=\{EE, EO, OE, OO\}\) with \(q_0=EE\) and \(F=\{EO\}\). Reading \(a\) toggles the first bit (\(EE \leftrightarrow OE,\ EO \leftrightarrow OO\)); reading \(b\) toggles the second bit (\(EE \leftrightarrow EO,\ OE \leftrightarrow OO\)). Trace <code>aab</code>: \(EE \xrightarrow{a} OE \xrightarrow{a} EE \xrightarrow{b} EO \in F\) (Accepted).</div>
-<div class="step"><strong>3. Strings over \(\{a,b\}\) EXCEPT substring <code>aab</code>:</strong> Build prefix matcher for <code>aab</code>: states \(q_0\) (nothing matched), \(q_1\) (ends in <code>a</code>), \(q_2\) (ends in <code>aa</code>), \(q_3\) (trap/dead state once <code>aab</code> seen). Transitions: \(\delta(q_0,a)=q_1,\ \delta(q_0,b)=q_0\); \(\delta(q_1,a)=q_2,\ \delta(q_1,b)=q_0\); \(\delta(q_2,a)=q_2,\ \delta(q_2,b)=q_3\); \(\delta(q_3,a)=q_3,\ \delta(q_3,b)=q_3\). Here \(F=\{q_0, q_1, q_2\}\)!</div>
-<div class="result"><strong>Design principle:</strong> For complement pattern languages ("no substring \(P\)"), design a DFA matching substring \(P\) with absorbing accept state \(q_f\), then flip \(F \leftarrow Q \setminus \{q_f\}\) because DFAs are closed under complement!</div>
+<p><strong>Key Algebraic Property of \(\hat{\delta}\):</strong> For any state \(q \in Q\) and any two strings \(x, y \in \Sigma^*\), \(\hat{\delta}(q, xy) = \hat{\delta}(\hat{\delta}(q, x), y)\). Proof follows immediately by induction on \(|y|\): for \(y=\varepsilon\), \(\hat{\delta}(q, x\varepsilon)=\hat{\delta}(q,x)=\hat{\delta}(\hat{\delta}(q,x),\varepsilon)\); for \(y=za\), \(\hat{\delta}(q, xza)=\delta(\hat{\delta}(q,xz),a)=\delta(\hat{\delta}(\hat{\delta}(q,x),z),a)=\hat{\delta}(\hat{\delta}(q,x),za)\).</p>
+
+<figure class="visual-figure" role="group" aria-label="DFA accepting binary strings ending in 01"><div class="visual-frame"><svg viewBox="0 0 680 200" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="DFA accepting strings ending in 01">
+  <defs>
+    <style>
+      .state-c { fill: #f8efe7; stroke: #b88d78; stroke-width: 2.2; }
+      .state-start { stroke: #482c2d; stroke-width: 2.5; }
+      .state-acc { fill: rgba(46, 195, 107, 0.12); stroke: #2f7a53; stroke-width: 2.5; }
+      .state-acc-inner { fill: none; stroke: #2f7a53; stroke-width: 1.8; }
+      .st-txt { font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 700; fill: #482c2d; text-anchor: middle; dominant-baseline: middle; }
+      .trans-line { stroke: #482c2d; stroke-width: 1.8; fill: none; marker-end: url(#u1_01_arrow-toc); }
+      .trans-lbl { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; font-weight: 700; fill: #482c2d; text-anchor: middle; dominant-baseline: middle; }
+      .start-arrow { stroke: #482c2d; stroke-width: 2; fill: none; marker-end: url(#u1_01_arrow-toc); }
+    </style>
+    <marker id="u1_01_arrow-toc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#482c2d"/>
+    </marker>
+  </defs>
+
+  <!-- Start Arrow -->
+  <line x1="30" y1="100" x2="85" y2="100" class="start-arrow"/>
+  <text x="50" y="88" class="trans-lbl">Start</text>
+
+  <!-- State q0 (Start) -->
+  <circle cx="120" cy="100" r="30" class="state-c state-start"/>
+  <text x="120" y="100" class="st-txt">q0</text>
+
+  <!-- Self-loop on q0 (input 1) -->
+  <path d="M 105 72 C 100 25, 140 25, 135 72" class="trans-line"/>
+  <text x="120" y="32" class="trans-lbl">1</text>
+
+  <!-- q0 to q1 on 0 -->
+  <path d="M 150 90 L 290 90" class="trans-line"/>
+  <text x="220" y="78" class="trans-lbl">0</text>
+
+  <!-- State q1 (Seen 0) -->
+  <circle cx="320" cy="100" r="30" class="state-c"/>
+  <text x="320" y="100" class="st-txt">q1</text>
+
+  <!-- Self loop on q1 (input 0) -->
+  <path d="M 305 72 C 300 25, 340 25, 335 72" class="trans-line"/>
+  <text x="320" y="32" class="trans-lbl">0</text>
+
+  <!-- q1 to q2 on 1 -->
+  <path d="M 350 90 L 490 90" class="trans-line"/>
+  <text x="420" y="78" class="trans-lbl">1</text>
+
+  <!-- State q2 (Accept, Seen 01) -->
+  <circle cx="520" cy="100" r="30" class="state-acc"/>
+  <circle cx="520" cy="100" r="24" class="state-acc-inner"/>
+  <text x="520" y="100" class="st-txt">q2</text>
+
+  <!-- q2 back to q1 on 0 -->
+  <path d="M 500 120 C 450 170, 390 170, 340 125" class="trans-line"/>
+  <text x="420" y="165" class="trans-lbl">0</text>
+
+  <!-- q2 back to q0 on 1 -->
+  <path d="M 520 130 C 520 190, 120 190, 120 130" class="trans-line"/>
+  <text x="320" y="195" class="trans-lbl">1</text>
+</svg></div><figcaption>Complete DFA M = ({q0, q1, q2}, {0, 1}, delta, q0, {q2}) recognizing L = {w in {0, 1}* | w ends in 01}. Every state has exactly 2 outgoing transitions (one for 0, one for 1).</figcaption></figure>
+
+<h3 class="subsection-title">3.3 Complementation &amp; Product DFA constructions</h3>
+<p>Because a DFA is total and deterministic, every string \(w \in \Sigma^*\) follows a <strong>single unique computation path</strong> ending in either \(F\) or \(Q \setminus F\):</p>
+<ul>
+<li><strong>Complement DFA (\(\overline{L(M)}\)):</strong> Simply invert the accepting set on a complete DFA (keeping dead states intact!): \(\overline{M} = (Q, \Sigma, \delta, q_0, Q \setminus F)\). Then \(w \in L(\overline{M}) \iff \hat{\delta}(q_0, w) \in Q \setminus F \iff w \notin L(M)\).</li>
+<li><strong>Product DFA (\(L_1 \cap L_2\) or \(L_1 \cup L_2\)):</strong> Given \(M_1=(Q_1,\Sigma,\delta_1,q_{01},F_1)\) and \(M_2=(Q_2,\Sigma,\delta_2,q_{02},F_2)\), run both machines in parallel using states \(Q_1 \times Q_2\), start \((q_{01}, q_{02})\), and transition \(\delta((p,q), a) = (\delta_1(p,a), \delta_2(q,a))\). Accepting set \(F_1 \times F_2\) gives intersection; \((F_1 \times Q_2) \cup (Q_1 \times F_2)\) gives union.</li>
+</ul>
+
+<div class="deepwalk" id="dw-dfa-hat">
+<h3 class="subsection-title">Step-by-step worked trace: Inductive \(\hat{\delta}\) evaluation on ending-in-01 DFA</h3>
+<p>Using the DFA above (\(q_0\): default/trailing <code>1</code>, \(q_1\): trailing <code>0</code>, \(q_2^*\): trailing <code>01</code>), let us verify \(w_1 = 1001\) and \(w_2 = 1010\) strictly via the recursive definition \(\hat{\delta}(q_0, xa) = \delta(\hat{\delta}(q_0, x), a)\):</p>
+<div class="table-wrap"><table>
+<tr><th>State</th><th>Input <code>0</code></th><th>Input <code>1</code></th><th>Invariant Prefix Meaning</th></tr>
+<tr><td>\(\to q_0\)</td><td>\(q_1\)</td><td>\(q_0\)</td><td>Empty or ends in <code>1</code> (not <code>01</code>)</td></tr>
+<tr><td>\(q_1\)</td><td>\(q_1\)</td><td>\(q_2\)</td><td>Most recent symbol was <code>0</code></td></tr>
+<tr><td>\(*q_2\)</td><td>\(q_1\)</td><td>\(q_0\)</td><td>Most recent two symbols were <code>01</code> (Accept)</td></tr>
+</table></div>
+<div class="step"><strong>Trace 1 &mdash; \(w_1 = 1001\):</strong>
+<br>\(\hat{\delta}(q_0, \varepsilon) = q_0\) (Basis)
+<br>\(\hat{\delta}(q_0, 1) = \delta(\hat{\delta}(q_0, \varepsilon), 1) = \delta(q_0, 1) = q_0\)
+<br>\(\hat{\delta}(q_0, 10) = \delta(\hat{\delta}(q_0, 1), 0) = \delta(q_0, 0) = q_1\)
+<br>\(\hat{\delta}(q_0, 100) = \delta(\hat{\delta}(q_0, 10), 0) = \delta(q_1, 0) = q_1\)
+<br>\(\hat{\delta}(q_0, 1001) = \delta(\hat{\delta}(q_0, 100), 1) = \delta(q_1, 1) = q_2 \in F \implies\) <strong>Accepted</strong>.</div>
+<div class="step"><strong>Trace 2 &mdash; \(w_2 = 1010\):</strong>
+<br>\(\hat{\delta}(q_0, 101) = \delta(\hat{\delta}(q_0, 10), 1) = \delta(q_1, 1) = q_2\) (accepted after <code>101</code>)
+<br>\(\hat{\delta}(q_0, 1010) = \delta(\hat{\delta}(q_0, 101), 0) = \delta(q_2, 0) = q_1 \notin F \implies\) <strong>Rejected</strong>.</div>
+<div class="result"><strong>Complement Check:</strong> Flipping \(F\) to \(\overline{F} = \{q_0, q_1\}\) accepts \(1010\) (ends in \(q_1\in\overline{F}\)) and rejects \(1001\) (ends in \(q_2\notin\overline{F}\)), recognizing all strings NOT ending in <code>01</code>!</div>
 </div>
 
-<div class="pyq"><div class="meta">PYQ · SEE Feb 2024 Q1a (8m), Feb/Mar 2025 Q1a (10m) &amp; Jan 2026 Q1b (8m)</div>
-<h4>Construct DFAs for: (i) Even \(a\)'s and even \(b\)'s (trace <code>aabbbb</code>), (ii) \(L=\{w(ab+ba)\mid w\in\{a,b\}^*\}\), (iii) Three consecutive 0's (<code>000</code>).</h4>
-<p><strong>Solved answers:</strong></p>
+<div class="pyq"><div class="meta">PYQ &middot; SEE Feb/Mar 2025 Q2a (5m) &amp; Jan 2026 Q1c (8m) &middot; toc-q02</div>
+<h4>Define Deterministic Finite Automata (DFA). Discuss its 5-tuple components \((Q, \Sigma, \delta, q_0, F)\) and the extended transition function \(\hat{\delta}\) with an illustrative example.</h4>
+<p><strong>Model Answer:</strong></p>
+<p>A <strong>Deterministic Finite Automaton (DFA)</strong> is a finite-state machine in which, from every state and for every input symbol, there is exactly one deterministic transition to a next state.</p>
+<ol>
+<li><strong>Formal 5-tuple:</strong> \(M = (Q, \Sigma, \delta, q_0, F)\), where \(Q\) is a finite non-empty set of states, \(\Sigma\) is a finite input alphabet, \(\delta: Q \times \Sigma \to Q\) is a total transition function, \(q_0 \in Q\) is the unique start state, and \(F \subseteq Q\) is the set of final/accepting states.</li>
+<li><strong>Extended Transition Function \(\hat{\delta}: Q \times \Sigma^* \to Q\):</strong> Maps a starting state and an entire string to the ending state recursively via \(\hat{\delta}(q, \varepsilon)=q\) (basis) and \(\hat{\delta}(q, xa)=\delta(\hat{\delta}(q,x), a)\) (induction). The accepted language is \(L(M)=\{w\in\Sigma^* \mid \hat{\delta}(q_0, w) \in F\}\).</li>
+<li><strong>Illustrative Example (Strings over \(\{0,1\}\) containing substring <code>01</code>):</strong> Let \(Q=\{q_0, q_1, q_2\}\), \(\Sigma=\{0,1\}\), \(q_0\) start, \(F=\{q_2\}\), and transitions:
+\(\delta(q_0,0)=q_1,\ \delta(q_0,1)=q_0;\ \delta(q_1,0)=q_1,\ \delta(q_1,1)=q_2;\ \delta(q_2,0)=q_2,\ \delta(q_2,1)=q_2\).
+<br>Tracing \(w = 1011\): \(\hat{\delta}(q_0, \varepsilon)=q_0 \to \hat{\delta}(q_0, 1)=q_0 \to \hat{\delta}(q_0, 10)=q_1 \to \hat{\delta}(q_0, 101)=q_2 \to \hat{\delta}(q_0, 1011)=q_2 \in F\). Accepted!</li>
+</ol>
+<div class="answer"><strong>Verification:</strong> Every state in the example has exactly two outgoing transitions (for <code>0</code> and <code>1</code>), and \(1011\) reaches \(q_2\in F\).</div>
+</div>
+
+<div class="pyq"><div class="meta">PYQ &middot; SEE Feb/Mar 2025 Q1b (4m)</div>
+<h4>How do you determine whether a given finite automaton transition diagram/table is a valid DFA? Illustrate with a counterexample and correction.</h4>
+<p><strong>Model Answer:</strong></p>
+<p>To justify whether a finite automaton \(M = (Q, \Sigma, \delta, q_0, F)\) is a valid <strong>DFA</strong>, verify three mandatory mathematical conditions:</p>
+<ol>
+<li><strong>No \(\varepsilon\)-transitions:</strong> No arc may be labeled with \(\varepsilon\) (spontaneous transitions without reading an input symbol violate determinism).</li>
+<li><strong>At most one outgoing transition per \((q, a)\):</strong> No state \(q \in Q\) may have two distinct transitions carrying the same symbol \(a \in \Sigma\) (no nondeterministic branching).</li>
+<li><strong>Totality (At least one outgoing transition per \((q, a)\)):</strong> For every state \(q \in Q\) and every symbol \(a \in \Sigma\), \(\delta(q, a)\) must be defined (every cell of the transition table must contain exactly one state, never \(\emptyset\)).</li>
+</ol>
+<p><strong>Example &amp; Fix:</strong> Suppose \(M\) over \(\{0,1\}\) has \(q_0 \xrightarrow{0} q_1 \xrightarrow{1} q_2^*\) with missing transitions \(\delta(q_0, 1)=\emptyset\) or two transitions \(\delta(q_0, 0)=\{q_0, q_1\}\). Because \(\delta\) either lacks a defined move or branches to multiple states, \(M\) is <strong>NOT a DFA</strong> (it is an NFA). If transitions are merely missing (partial automaton), adding a non-accepting dead state \(q_d\) absorbing all missing inputs converts it into a valid total DFA.</p>
+<div class="answer"><strong>Exam Checklist:</strong> In a 4-mark justification question, check (a) exact out-degree \(=|\Sigma|\) on every state, (b) unique symbols on outgoing arcs, and (c) zero \(\varepsilon\)-edges.</div>
+</div>
+</section>
+      <section class="note-section" id="dfa-design">
+<div class="kicker">Modulo, parity, substring &amp; endpoint automata</div>
+<h2 class="section-title">4. Detailed DFA design patterns &amp; constructions</h2>
+<p>Almost every university exam DFA construction problem falls into one of six reusable structural templates. Designing the state space cleanly before drawing transitions eliminates errors.</p>
+
+<div class="table-wrap"><table>
+<tr><th>Pattern Family</th><th>State Memory Design Principle</th><th>State Count Formula</th></tr>
+<tr><td><strong>1. Binary Divisibility mod \(k\)</strong></td><td>\(q_r\) stores remainder \(r = \text{val}(w)\bmod k\); reading bit \(b\) gives \(\delta(q_r, b) = q_{(2r+b)\bmod k}\)</td><td>Exactly \(k\) states (\(q_0\) start &amp; accept)</td></tr>
+<tr><td><strong>2. Multi-Symbol Parity</strong></td><td>Cartesian product of mod-2 counters: \(\{EE, EO, OE, OO\}\)</td><td>\(2^m\) states for \(m\) independent parities</td></tr>
+<tr><td><strong>3. Substring Inclusion / Exclusion</strong></td><td>KMP longest-prefix match states \(q_0 \dots q_{|P|}\); absorb in \(q_{|P|}\) (flip \(F\) for exclusion)</td><td>\(|P|+1\) states</td></tr>
+<tr><td><strong>4. Suffix / Ending Pattern</strong></td><td>Remember last \(k\) symbols seen (sliding window of length \(k\))</td><td>Up to \(|\Sigma|^k\) or \(|P|+1\) minimal states</td></tr>
+<tr><td><strong>5. Exact Bounded Counts</strong></td><td>2D grid \((i, j)\) for \(i \le A, j \le B\) plus one trap state \(q_{\text{dead}}\) for exceeding bounds</td><td>\((A+1)(B+1) + 1\) states</td></tr>
+<tr><td><strong>6. Prefix + Parity Combination</strong></td><td>Verify prefix sequentially (reject mismatches to trap \(q_d\)), then enter 2-state parity cycle</td><td>\(|P| + 2 + 1\) states</td></tr>
+</table></div>
+
+<figure class="visual-figure" role="group" aria-label="Modulo 5 Binary Divisibility DFA"><div class="visual-frame"><svg viewBox="0 0 840 245" role="img" aria-label="Modulo 5 Binary Divisibility DFA with all 10 verified transitions">
+<defs><marker id="u1_mod5_m5arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 9 5 L 0 9 z" fill="#482c2d"/></marker></defs>
+<g fill="#702d3c" stroke="#4b2028" stroke-width="1.6">
+<circle cx="110" cy="122" r="28"/><circle cx="110" cy="122" r="22" fill="none" stroke="#fff5e9" stroke-width="1.5"/>
+<circle cx="265" cy="122" r="26"/><circle cx="420" cy="122" r="26"/><circle cx="575" cy="122" r="26"/><circle cx="730" cy="122" r="26"/>
+</g>
+<g class="vtext" font-size="13.5">
+<text x="110" y="122">q0 (0)</text><text x="265" y="122">q1 (1)</text><text x="420" y="122">q2 (2)</text><text x="575" y="122">q3 (3)</text><text x="730" y="122">q4 (4)</text>
+</g>
+<g stroke="#482c2d" stroke-width="1.6" fill="none" marker-end="url(#u1_mod5_m5arr)">
+<path d="M34 122 H79"/>
+<path d="M97 96 C82 52, 138 52, 123 96"/>
+<path d="M138 122 H236"/>
+<path d="M291 122 H391"/>
+<path d="M288 106 Q420 40 552 106"/>
+<path d="M446 122 Q575 68 704 122"/>
+<path d="M398 138 Q265 202 132 138"/>
+<path d="M551 134 Q420 185 289 134"/>
+<path d="M549 122 H449"/>
+<path d="M704 122 H604"/>
+<path d="M717 96 C702 52, 758 52, 743 96"/>
+</g>
+<g class="vlabel" font-size="11.5">
+<text x="55" y="108">Start</text><text x="110" y="45">0</text><text x="187" y="110">1</text>
+<text x="342" y="110">0</text><text x="420" y="54">1 (q1-&gt;q3)</text>
+<text x="580" y="80">0 (q2-&gt;q4)</text><text x="265" y="182">1 (q2-&gt;q0)</text>
+<text x="420" y="172">0 (q3-&gt;q1)</text><text x="500" y="110">1 (q3-&gt;q2)</text>
+<text x="655" y="110">0 (q4-&gt;q3)</text><text x="730" y="45">1</text>
+</g>
+</svg></div><figcaption>Verified Modulo-5 Binary Divisibility DFA: q0 is start and accept; transitions satisfy delta(qr, b) = q((2r+b) mod 5).</figcaption></figure>
+
+<figure class="visual-figure" role="group" aria-label="4-State Parity DFA for Even a and Odd b"><div class="visual-frame"><svg viewBox="0 0 680 280" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="4-State Parity DFA for Even a's and Odd b's (Ramaiah SEE Jan 2026 Q1.b.iv)">
+  <defs>
+    <style>
+      .p-state { fill: #f8efe7; stroke: #b88d78; stroke-width: 2.2; }
+      .p-acc { fill: rgba(46, 195, 107, 0.12); stroke: #2f7a53; stroke-width: 2.5; }
+      .p-acc-in { fill: none; stroke: #2f7a53; stroke-width: 1.8; }
+      .p-txt { font-family: 'JetBrains Mono', monospace; font-size: 13.5px; font-weight: 700; fill: #482c2d; text-anchor: middle; dominant-baseline: middle; }
+      .p-sub { font-family: var(--font-body); font-size: 10px; fill: #6e574d; text-anchor: middle; }
+      .p-line { stroke: #482c2d; stroke-width: 1.6; fill: none; marker-end: url(#u1_par_arrow-p); }
+      .p-lbl { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; fill: #482c2d; text-anchor: middle; dominant-baseline: middle; }
+    </style>
+    <marker id="u1_par_arrow-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#482c2d"/>
+    </marker>
+  </defs>
+
+  <!-- Start Arrow to q_ee -->
+  <line x1="30" y1="90" x2="90" y2="90" class="p-line"/>
+  <text x="55" y="78" class="p-lbl">Start</text>
+
+  <!-- q_ee (Even a, Even b) -> Top Left -->
+  <circle cx="130" cy="90" r="32" class="p-state"/>
+  <text x="130" y="90" class="p-txt">q_ee</text>
+  <text x="130" y="45" class="p-sub">(Even a, Even b)</text>
+
+  <!-- q_oe (Odd a, Even b) -> Top Right -->
+  <circle cx="470" cy="90" r="32" class="p-state"/>
+  <text x="470" y="90" class="p-txt">q_oe</text>
+  <text x="470" y="45" class="p-sub">(Odd a, Even b)</text>
+
+  <!-- q_eo (Even a, Odd b) -> Bottom Left (ACCEPT STATE) -->
+  <circle cx="130" cy="210" r="32" class="p-acc"/>
+  <circle cx="130" cy="210" r="26" class="p-acc-in"/>
+  <text x="130" y="210" class="p-txt" fill="#2f7a53">q_eo</text>
+  <text x="130" y="258" class="p-sub">(Even a, Odd b * ACCEPT)</text>
+
+  <!-- q_oo (Odd a, Odd b) -> Bottom Right -->
+  <circle cx="470" cy="210" r="32" class="p-state"/>
+  <text x="470" y="210" class="p-txt">q_oo</text>
+  <text x="470" y="258" class="p-sub">(Odd a, Odd b)</text>
+
+  <!-- Horizontal transitions on 'a' -->
+  <!-- q_ee to q_oe (Top a forward) -->
+  <path d="M 162 80 L 438 80" class="p-line"/>
+  <text x="300" y="70" class="p-lbl">a</text>
+  <!-- q_oe to q_ee (Top a backward) -->
+  <path d="M 438 100 L 162 100" class="p-line"/>
+  <text x="300" y="112" class="p-lbl">a</text>
+
+  <!-- q_eo to q_oo (Bottom a forward) -->
+  <path d="M 162 200 L 438 200" class="p-line"/>
+  <text x="300" y="190" class="p-lbl">a</text>
+  <!-- q_oo to q_eo (Bottom a backward) -->
+  <path d="M 438 220 L 162 220" class="p-line"/>
+  <text x="300" y="232" class="p-lbl">a</text>
+
+  <!-- Vertical transitions on 'b' -->
+  <!-- q_ee to q_eo (Left b downward) -->
+  <path d="M 120 122 L 120 178" class="p-line"/>
+  <text x="106" y="150" class="p-lbl">b</text>
+  <!-- q_eo to q_ee (Left b upward) -->
+  <path d="M 140 178 L 140 122" class="p-line"/>
+  <text x="154" y="150" class="p-lbl">b</text>
+
+  <!-- q_oe to q_oo (Right b downward) -->
+  <path d="M 460 122 L 460 178" class="p-line"/>
+  <text x="446" y="150" class="p-lbl">b</text>
+  <!-- q_oo to q_oe (Right b upward) -->
+  <path d="M 480 178 L 480 122" class="p-line"/>
+  <text x="494" y="150" class="p-lbl">b</text>
+</svg></div><figcaption>4-state Cartesian product DFA for Even number of a's and Odd number of b's (Ramaiah SEE Jan 2026 Q1b-iv).</figcaption></figure>
+
+<figure class="visual-figure" role="group" aria-label="DFA for even length strings starting with 00"><div class="visual-frame"><svg viewBox="0 0 740 220" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="DFA for even length strings beginning with 00 (Ramaiah CIE-1 Q3.a.i)">
+  <defs>
+    <style>
+      .el-state { fill: #f8efe7; stroke: #b88d78; stroke-width: 2.2; }
+      .el-acc { fill: rgba(46, 195, 107, 0.12); stroke: #2f7a53; stroke-width: 2.5; }
+      .el-acc-in { fill: none; stroke: #2f7a53; stroke-width: 1.8; }
+      .el-dead { fill: rgba(239, 68, 68, 0.1); stroke: #EF4444; stroke-width: 2; }
+      .el-txt { font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 700; fill: #482c2d; text-anchor: middle; dominant-baseline: middle; }
+      .el-line { stroke: #482c2d; stroke-width: 1.6; fill: none; marker-end: url(#u1_ev00_arrow-el); }
+      .el-lbl { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; fill: #482c2d; text-anchor: middle; dominant-baseline: middle; }
+    </style>
+    <marker id="u1_ev00_arrow-el" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#482c2d"/>
+    </marker>
+  </defs>
+
+  <!-- Start Arrow -->
+  <line x1="20" y1="80" x2="60" y2="80" class="el-line"/>
+  <text x="40" y="68" class="el-lbl">Start</text>
+
+  <!-- q0 (len 0) -->
+  <circle cx="90" cy="80" r="28" class="el-state"/>
+  <text x="90" y="80" class="el-txt">q0</text>
+
+  <!-- q0 to q1 on 0 -->
+  <path d="M 118 80 L 202 80" class="el-line"/>
+  <text x="160" y="70" class="el-lbl">0</text>
+
+  <!-- q1 (len 1, saw 0) -->
+  <circle cx="230" cy="80" r="28" class="el-state"/>
+  <text x="230" y="80" class="el-txt">q1</text>
+
+  <!-- q1 to q2 on 0 -->
+  <path d="M 258 80 L 392 80" class="el-line"/>
+  <text x="325" y="70" class="el-lbl">0</text>
+
+  <!-- q2 (len 2 even, saw 00 -> ACCEPT) -->
+  <circle cx="420" cy="80" r="28" class="el-acc"/>
+  <circle cx="420" cy="80" r="22" class="el-acc-in"/>
+  <text x="420" y="80" class="el-txt" fill="#2f7a53">q2</text>
+
+  <!-- q2 to q3 on 0,1 -->
+  <path d="M 448 70 L 572 70" class="el-line"/>
+  <text x="510" y="60" class="el-lbl">0, 1</text>
+
+  <!-- q3 (len odd >= 3) -->
+  <circle cx="600" cy="80" r="28" class="el-state"/>
+  <text x="600" y="80" class="el-txt">q3</text>
+
+  <!-- q3 back to q2 on 0,1 -->
+  <path d="M 572 90 L 448 90" class="el-line"/>
+  <text x="510" y="102" class="el-lbl">0, 1</text>
+
+  <!-- Trap state (q_trap) on bottom -->
+  <circle cx="160" cy="170" r="25" class="el-dead"/>
+  <text x="160" y="170" class="el-txt" fill="#EF4444">q_d</text>
+
+  <!-- q0 on 1 to trap -->
+  <path d="M 105 104 L 145 148" class="el-line"/>
+  <text x="115" y="132" class="el-lbl">1</text>
+
+  <!-- q1 on 1 to trap -->
+  <path d="M 215 104 L 175 148" class="el-line"/>
+  <text x="205" y="132" class="el-lbl">1</text>
+
+  <!-- Trap self loop on 0,1 -->
+  <path d="M 148 193 C 140 225, 180 225, 172 193" class="el-line"/>
+  <text x="160" y="215" class="el-lbl">0, 1</text>
+</svg></div><figcaption>5-state DFA for even-length binary strings beginning with 00 (Ramaiah CIE-1 Q3a-i), showing trap state q_d.</figcaption></figure>
+
+<div class="deepwalk" id="dw-dfa-patterns">
+<h3 class="subsection-title">Step-by-step worked designs: Mod-5 divisibility, No-<code>101</code> exclusion &amp; 2a-3b grid</h3>
+<div class="step"><strong>Design 1 &mdash; Binary numbers divisible by 5 (SEE Feb 2024 Q1a):</strong>
+<br>Reading binary digits MSB-first, appending bit \(b\in\{0,1\}\) to current integer \(V\) yields \(V' = 2V + b\). Modulo 5 gives \(\delta(q_r, b) = q_{(2r+b)\bmod 5}\).
+<div class="table-wrap"><table>
+<tr><th>State (Remainder)</th><th>Input <code>0</code>: \((2r+0)\bmod 5\)</th><th>Input <code>1</code>: \((2r+1)\bmod 5\)</th></tr>
+<tr><td>\(\to *q_0\) (rem 0)</td><td>\(q_0\)</td><td>\(q_1\)</td></tr>
+<tr><td>\(q_1\) (rem 1)</td><td>\(q_2\)</td><td>\(q_3\)</td></tr>
+<tr><td>\(q_2\) (rem 2)</td><td>\(q_4\)</td><td>\(q_0\)</td></tr>
+<tr><td>\(q_3\) (rem 3)</td><td>\(q_1\)</td><td>\(q_2\)</td></tr>
+<tr><td>\(q_4\) (rem 4)</td><td>\(q_3\)</td><td>\(q_4\)</td></tr>
+</table></div>
+<strong>Traces:</strong> Input \(1010_2 = 10_{10}\): \(q_0 \xrightarrow{1} q_1 \xrightarrow{0} q_2 \xrightarrow{1} q_0 \xrightarrow{0} q_0 \in F\) (Accept). Input \(1101_2 = 13_{10}\): \(q_0 \xrightarrow{1} q_1 \xrightarrow{1} q_3 \xrightarrow{0} q_1 \xrightarrow{1} q_3 \notin F\) (Reject, rem 3). Note: if \(\varepsilon\) is excluded as an empty binary string, add a separate non-accepting start state \(q_{\text{start}}\) going to \(q_0\) on <code>0</code> and \(q_1\) on <code>1</code>; standard Hopcroft convention treats \(\varepsilon\) as value 0 (accepted in \(q_0\)).</div>
+
+<div class="step"><strong>Design 2 &mdash; Strings over \(\{0,1\}\) NOT containing substring <code>101</code>:</strong>
+<br>Track longest suffix matching a prefix of <code>101</code>: \(q_0\) (no match), \(q_1\) (ends in <code>1</code>), \(q_2\) (ends in <code>10</code>), \(q_3\) (seen <code>101</code> &mdash; reject trap!).
+<br>Transitions: \(\delta(q_0,0)=q_0,\ \delta(q_0,1)=q_1;\ \delta(q_1,0)=q_2,\ \delta(q_1,1)=q_1;\ \delta(q_2,0)=q_0,\ \delta(q_2,1)=q_3;\ \delta(q_3,0)=q_3,\ \delta(q_3,1)=q_3\). Accept set \(F = \{q_0, q_1, q_2\}\). Notice on <code>1100</code>: \(q_0 \xrightarrow{1} q_1 \xrightarrow{1} q_1 \xrightarrow{0} q_2 \xrightarrow{0} q_0 \in F\) (Accept), while <code>1101</code>: \(q_0 \to q_1 \to q_1 \to q_2 \xrightarrow{1} q_3 \notin F\) (Reject).</div>
+
+<div class="step"><strong>Design 3 &mdash; Strings over \(\{a,b\}\) with at least 3 consecutive <code>1</code>s (<code>111</code> over <code>{0,1}</code>):</strong>
+<br>4 states \(q_0, q_1, q_2, q_3^*\) counting consecutive trailing <code>1</code>s: on <code>1</code> advance \(q_0\to q_1\to q_2\to q_3^*\); on <code>0</code> reset \(q_0, q_1, q_2 \to q_0\); once in \(q_3^*\), self-loop on both <code>0</code> and <code>1</code>.</div>
+<div class="result"><strong>Golden rule for substring DFAs:</strong> On a mismatch inside a prefix matcher, NEVER blindly reset to \(q_0\)! Always compute the longest suffix of what you just read that is still a valid prefix of the target (just like \(\delta(q_2, 0)=q_1\) when matching <code>00</code> inside <code>01</code>, or \(\delta(q_2, a)=q_2\) when matching <code>aa</code> inside <code>aab</code>!).</div>
+</div>
+
+<div class="pyq"><div class="meta">PYQ &middot; SEE Feb 2024 Q1a (8m) &amp; Q1b (8m)</div>
+<h4>(a) Construct a DFA accepting binary strings divisible by 5. (b) Construct DFAs for: (i) strings over \(\{a,b\}\) with exactly 2 \(a\)'s and 3 \(b\)'s, and (ii) \(L=\{w\in\{a,b,c\}^*\mid w\text{ starts and ends with the same symbol}\}\).</h4>
+<p><strong>Model Answer:</strong></p>
 <ul>
-<li><strong>(i) Even \(a\), Even \(b\):</strong> States \(\{EE, EO, OE, OO\}\), Start \(= EE\), Accept \(= \{EE\}\). Trace of <code>aabbbb</code>:
-\(EE \xrightarrow{a} OE \xrightarrow{a} EE \xrightarrow{b} EO \xrightarrow{b} EE \xrightarrow{b} EO \xrightarrow{b} EE \in F\) &rArr; <strong>Valid (Accepted)</strong>.</li>
-<li><strong>(ii) Ends with <code>ab</code> or <code>ba</code> (\(w(ab+ba)\)):</strong> States track last two symbols: \(q_0\) (start), \(q_a\) (last=<code>a</code>), \(q_b\) (last=<code>b</code>), \(q_{ab}\) (ends=<code>ab</code>, accept), \(q_{ba}\) (ends=<code>ba</code>, accept). Transitions: from \(q_0\) go to \(q_a/q_b\); from \(q_a\) on \(a\to q_a\), on \(b\to q_{ab}\); from \(q_{ab}\) on \(a\to q_{ba}\), on \(b\to q_b\); from \(q_{ba}\) on \(a\to q_a\), on \(b\to q_{ab}\); from \(q_b\) on \(a\to q_{ba}\), on \(b\to q_b\).</li>
-<li><strong>(iii) Substring <code>000</code>:</strong> States \(q_0 \xrightarrow{0} q_1 \xrightarrow{0} q_2 \xrightarrow{0} q_3^*\) (absorbing accept); on input <code>1</code>, \(q_0, q_1, q_2\) reset to \(q_0\), while \(q_3\) self-loops on <code>0,1</code>.</li>
+<li><strong>Part (a) Binary Divisible by 5:</strong> \(M = (\{q_0, q_1, q_2, q_3, q_4\}, \{0, 1\}, \delta, q_0, \{q_0\})\) with transitions given in the verified table above (\(\delta(q_r, b) = q_{(2r+b)\bmod 5}\)). Trace \(1111_2 = 15\): \(q_0 \xrightarrow{1} q_1 \xrightarrow{1} q_3 \xrightarrow{1} q_2 \xrightarrow{1} q_0 \in F\). Accepted!</li>
+<li><strong>Part (b)(i) Exactly 2 \(a\)'s and 3 \(b\)'s:</strong> Let state \(q_{i,j}\) represent reading \(i \in \{0, 1, 2\}\) \(a\)'s and \(j \in \{0, 1, 2, 3\}\) \(b\)'s, plus one absorbing dead state \(q_d\) whenever \(i \gt 2\) or \(j \gt 3\) (total \(3 \times 4 + 1 = 13\) states).
+<br>Start state: \(q_{0,0}\); Final state: \(F = \{q_{2,3}\}\).
+<br>Transition rule:
+\[\delta(q_{i,j}, a) = \begin{cases} q_{i+1,j} & i \lt 2 \\ q_d & i = 2 \end{cases},\qquad \delta(q_{i,j}, b) = \begin{cases} q_{i,j+1} & j \lt 3 \\ q_d & j = 3 \end{cases},\qquad \delta(q_d, a) = \delta(q_d, b) = q_d\]
+Trace <code>aabbb</code>: \(q_{0,0} \xrightarrow{a} q_{1,0} \xrightarrow{a} q_{2,0} \xrightarrow{b} q_{2,1} \xrightarrow{b} q_{2,2} \xrightarrow{b} q_{2,3} \in F\) (Accept). Trace <code>aaabbb</code>: enters \(q_d\) on the 3rd <code>a</code> (Reject).</li>
+<li><strong>Part (b)(ii) Starts and ends with same symbol over \(\{a,b,c\}\):</strong> Use 7 states (assuming non-empty strings \(|w|\ge 1\); if \(\varepsilon\) is accepted, also mark \(q_0\)):
+<br>From start \(q_0\): \(\delta(q_0, a)=q_a^*,\ \delta(q_0, b)=q_b^*,\ \delta(q_0, c)=q_c^*\) (singletons accept!).
+<br>Inside the \(a\)-branch (remembering first symbol was <code>a</code>): \(\delta(q_a^*, a)=q_a^*,\ \delta(q_a^*, b)=q_a',\ \delta(q_a^*, c)=q_a'\), and \(\delta(q_a', a)=q_a^*,\ \delta(q_a', b)=q_a',\ \delta(q_a', c)=q_a'\).
+<br>Symmetrically for the \(b\)-branch (\(q_b^*, q_b'\)) and \(c\)-branch (\(q_c^*, q_c'\)). Total \(F = \{q_a^*, q_b^*, q_c^*\}\).</li>
 </ul>
-<div class="answer"><strong>Additional PYQ Check — Starts and ends with same symbol over \(\{a,b,c\}\) (Feb 2024 Q1b-ii):</strong> Start state \(q_0\) (does not accept \(\varepsilon\), unless non-empty omitted); branches to three sub-DFAs remembering first symbol \(a, b,\) or \(c\), accepting only when latest symbol equals remembered start symbol (7 or 10 states depending on accepting \(\Sigma^1\) singletons).</div>
+<div class="answer"><strong>Verification:</strong> For <code>abca</code>, path is \(q_0 \xrightarrow{a} q_a^* \xrightarrow{b} q_a' \xrightarrow{c} q_a' \xrightarrow{a} q_a^* \in F\) (Accepted). For <code>abcb</code>, ends in \(q_a' \notin F\) (Rejected).</div>
+</div>
+
+<div class="pyq"><div class="meta">PYQ &middot; SEE Feb/Mar 2025 Q1a (10m) &amp; Jan 2026 Q1b (8m) &amp; CIE-1 Oct 2025 Q3a (7m)</div>
+<h4>Construct complete DFAs with transition tables and sample traces for: (i) Even \(a\)'s and even \(b\)'s (trace <code>aabbbb</code>), (ii) \(L=\{w(ab+ba)\mid w\in\{a,b\}^*\}\), (iii) Strings over \(\{a,b\}\) excluding substring <code>aab</code>, (iv) Three consecutive <code>0</code>s (<code>000</code>), (v) Even length starting with <code>00</code>, (vi) No two consecutive identical characters, and (vii) Not ending in <code>00</code> or <code>11</code>.</h4>
+<p><strong>Complete Model Solutions:</strong></p>
+<ul>
+<li><strong>(i) Even \(a\)'s and Even \(b\)'s:</strong> \(Q=\{q_{ee}, q_{oe}, q_{eo}, q_{oo}\},\ q_0=q_{ee},\ F=\{q_{ee}\}\). Transitions: on \(a\), \(q_{ee}\leftrightarrow q_{oe}\) and \(q_{eo}\leftrightarrow q_{oo}\); on \(b\), \(q_{ee}\leftrightarrow q_{eo}\) and \(q_{oe}\leftrightarrow q_{oo}\).
+<br>Trace <code>aabbbb</code>: \(q_{ee} \xrightarrow{a} q_{oe} \xrightarrow{a} q_{ee} \xrightarrow{b} q_{eo} \xrightarrow{b} q_{ee} \xrightarrow{b} q_{eo} \xrightarrow{b} q_{ee} \in F\). Valid!</li>
+<li><strong>(ii) Ends in <code>ab</code> or <code>ba</code> (\(w(ab+ba)\)):</strong> 5 states \(Q=\{q_0, q_a, q_b, q_{ab}^*, q_{ba}^*\}\):
+\(\delta(q_0, a)=q_a,\ \delta(q_0, b)=q_b\);\quad \(\delta(q_a, a)=q_a,\ \delta(q_a, b)=q_{ab}^*\);\quad \(\delta(q_b, a)=q_{ba}^*,\ \delta(q_b, b)=q_b\);\quad \(\delta(q_{ab}^*, a)=q_{ba}^*,\ \delta(q_{ab}^*, b)=q_b\);\quad \(\delta(q_{ba}^*, a)=q_a,\ \delta(q_{ba}^*, b)=q_{ab}^*\). Trace <code>abba</code>: \(q_0\to q_a\to q_{ab}^*\to q_b\to q_{ba}^* \in F\).</li>
+<li><strong>(iii) Excludes substring <code>aab</code>:</strong> 4 states \(Q=\{q_0, q_1, q_2, q_3\}\) with \(F=\{q_0, q_1, q_2\}\) (all non-<code>aab</code> states accept!):
+\(\delta(q_0,a)=q_1,\ \delta(q_0,b)=q_0\);\quad \(\delta(q_1,a)=q_2,\ \delta(q_1,b)=q_0\);\quad \(\delta(q_2,a)=q_2\text{ (still ends in aa!)},\ \delta(q_2,b)=q_3\text{ (trap)}\);\quad \(\delta(q_3,a)=\delta(q_3,b)=q_3\).</li>
+<li><strong>(iv) Three consecutive <code>0</code>s (<code>000</code>):</strong> 4 states \(Q=\{q_0, q_1, q_2, q_3^*\}\) with \(F=\{q_3^*\}\):
+\(\delta(q_0,0)=q_1,\ \delta(q_1,0)=q_2,\ \delta(q_2,0)=q_3^*\); \(\delta(q_0,1)=\delta(q_1,1)=\delta(q_2,1)=q_0\); \(\delta(q_3^*,0)=\delta(q_3^*,1)=q_3^*\).</li>
+<li><strong>(v) Even length starting with <code>00</code>:</strong> 5 states \(Q=\{q_0, q_1, q_2^*, q_3, q_d\}\):
+\(\delta(q_0,0)=q_1,\ \delta(q_0,1)=q_d;\ \delta(q_1,0)=q_2^*,\ \delta(q_1,1)=q_d;\ \delta(q_2^*,0)=\delta(q_2^*,1)=q_3;\ \delta(q_3,0)=\delta(q_3,1)=q_2^*;\ \delta(q_d,0)=\delta(q_d,1)=q_d\). (Figure above).</li>
+<li><strong>(vi) No two consecutive identical chars over \(\{a,b\}\):</strong> 4 states \(Q=\{q_0^*, q_a^*, q_b^*, q_d\}\):
+\(\delta(q_0^*,a)=q_a^*,\ \delta(q_0^*,b)=q_b^*;\ \delta(q_a^*,a)=q_d,\ \delta(q_a^*,b)=q_b^*;\ \delta(q_b^*,a)=q_a^*,\ \delta(q_b^*,b)=q_d;\ \delta(q_d,a)=\delta(q_d,b)=q_d\).</li>
+<li><strong>(vii) Does not end in <code>00</code> or <code>11</code>:</strong> 7 states \(Q=\{q_\varepsilon^*, q_0^*, q_1^*, q_{01}^*, q_{10}^*, q_{00}, q_{11}\}\) where only \(q_{00}, q_{11}\) are non-accepting:
+\(q_\varepsilon^* \xrightarrow{0} q_0^*,\ \xrightarrow{1} q_1^*;\ q_0^* \xrightarrow{0} q_{00},\ \xrightarrow{1} q_{01}^*;\ q_1^* \xrightarrow{0} q_{10}^*,\ \xrightarrow{1} q_{11};\ q_{01}^* \text{ and } q_{11} \xrightarrow{0} q_{10}^*,\ \xrightarrow{1} q_{11};\ q_{10}^* \text{ and } q_{00} \xrightarrow{0} q_{00},\ \xrightarrow{1} q_{01}^*\).</li>
+</ul>
+<div class="answer"><strong>Verification:</strong> Notice in (iii) how \(\delta(q_2, a) = q_2\) keeps track of <code>aa</code> so a subsequent <code>b</code> still triggers <code>q3</code> on <code>aaab</code>, and in (vii) all strings of length &le; 1 are accepted in <code>q_\varepsilon^*, q_0^*, q_1^*</code>.</div>
 </div>
 </section>
       <section class="note-section" id="nfa">
-<div class="kicker">Nondeterministic branching &amp; determinization</div>
-<h2 class="section-title">4. Nondeterministic Finite Automata (NFA) &amp; subset construction</h2>
-<p>An <strong>NFA</strong> generalizes a DFA by allowing <em>zero, one, or many possible next states</em> from a state on a single input symbol. A string is accepted if <strong>at least one</strong> computation path ends in \(F\).</p>
+<div class="kicker">Branching computation &amp; existential acceptance</div>
+<h2 class="section-title">5. Nondeterministic Finite Automata (NFA) &amp; branching</h2>
+<p>A <strong>Nondeterministic Finite Automaton (NFA)</strong> relaxes the determinism rules of DFAs: from a given state and input symbol, it may transition to <strong>zero, one, or multiple states simultaneously</strong>. Conceptually, an NFA clones itself to explore all possible paths in parallel, and accepts an input string \(w\) if <strong>at least one computational path</strong> finishes in an accepting state.</p>
 
-<div class="formula math-equation"><div class="equation-heading">NFA 5-tuple &amp; subset construction rule</div><div class="math-render">\[N = (Q,\ \Sigma,\ \delta,\ q_0,\ F),\qquad \delta: Q \times \Sigma \to \mathcal{P}(Q),\qquad \delta_D(S, a) = \bigcup_{p \in S} \delta_N(p, a)\]</div></div>
+<div class="formula math-equation"><div class="equation-heading">NFA 5-tuple, extended transition \(\hat{\delta}\) &amp; language \(L(N)\)</div><div class="math-render">\[N = (Q,\ \Sigma,\ \delta,\ q_0,\ F),\qquad \delta: Q \times \Sigma \to \mathcal{P}(Q),\qquad \hat{\delta}(q, wa) = \bigcup_{p \in \hat{\delta}(q, w)} \delta(p, a),\qquad L(N) = \{w \in \Sigma^* \mid \hat{\delta}(q_0, w) \cap F \neq \emptyset\}\]</div></div>
 
-<div class="callout warn"><strong>Complement trap in NFAs (Feb 2024 Q1c PYQ):</strong> Swapping accept and non-accept states of an NFA \(N\) does <strong>NOT</strong> in general accept \(\overline{L(N)}\)! Example: Let \(L=\{a, aa\}\) accepted by NFA where \(q_0 \xrightarrow{a} q_1^* \xrightarrow{a} q_2^*\) and \(q_0 \xrightarrow{a} q_3\) (dead non-accepting branch). On input <code>a</code>, \(N\) reaches \(\{q_1, q_3\}\) so <code>a</code> is accepted. If we flip accepting states to \(\{q_0, q_3\}\), input <code>a</code> STILL reaches \(q_3\) (now accepting!), so <code>a</code> would be accepted by both \(N\) and its "flipped" NFA! Always convert NFA &rarr; DFA first, then complement.</div>
+<h3 class="subsection-title">5.1 Computation tree &amp; why NFA complementation by state-flip fails</h3>
+<p>Because an NFA may generate dead branches (\(\delta(p, a) = \emptyset\)) alongside accepting branches, an NFA never needs an explicit trap state. However, this existential acceptance rule creates a notorious trap when trying to complement an NFA:</p>
+<div class="callout alert"><strong>NFA Complementation Trap (Feb 2024 Q1c PYQ):</strong> Swapping accepting states \(F \leftarrow Q \setminus F\) in an NFA does <strong>NOT</strong> in general accept \(\overline{L(N)}\)! Suppose \(w\) has two computation paths in \(N\): Path 1 ends in \(f \in F\) (so \(w \in L(N)\)), while Path 2 ends in \(r \notin F\). In the flipped NFA \(N'\), Path 2 now ends in \(r \in Q \setminus F\), so \(N'\) <strong>still accepts \(w\)</strong>! Even simpler, a dead path halting early causes both machines to reject or accept inconsistently. Always convert NFA &rarr; complete DFA first, then flip accepting states.</div>
 
-<figure class="visual-figure" role="group" aria-label="NFA for strings ending in 01 and equivalent subset DFA"><div class="visual-frame"><svg viewBox="0 0 840 215" role="img" aria-label="NFA branching versus Lazy Subset Construction DFA">
-<defs><marker id="nfarr" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto"><path d="M0 0 L8 3.5 L0 7 Z" fill="#986b60"/></marker></defs>
-<text x="195" y="24" class="vlabel" text-anchor="middle">NFA: L = { w | w ends in 01 }</text>
-<g fill="#702d3c" stroke="#4b2028" stroke-width="1.5">
-<circle cx="80" cy="115" r="24"/><circle cx="200" cy="115" r="24"/><circle cx="320" cy="115" r="26"/><circle cx="320" cy="115" r="20" fill="none" stroke="#fff5e9" stroke-width="1.4"/>
+<figure class="visual-figure" role="group" aria-label="NFA branching computation tree for w = 00101"><div class="visual-frame"><svg viewBox="0 0 820 220" role="img" aria-label="Computation tree of 3-state NFA ending in 01 on input 00101">
+<defs><marker id="nfatree_arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 9 5 L 0 9 z" fill="#482c2d"/></marker></defs>
+<text x="410" y="24" class="vlabel" text-anchor="middle">NFA Computation Tree for "w ends in 01" on input w = 00101</text>
+<g fill="#702d3c" stroke="#4b2028" stroke-width="1.4">
+<circle cx="70" cy="115" r="20"/><circle cx="195" cy="70" r="19"/><circle cx="195" cy="160" r="19"/>
+<circle cx="330" cy="52" r="19"/><circle cx="330" cy="108" r="19"/>
+<circle cx="475" cy="52" r="19"/><circle cx="475" cy="108" r="20" fill="#55715e" stroke="#364b3d"/>
+<circle cx="620" cy="52" r="19"/><circle cx="620" cy="108" r="19"/>
+<circle cx="755" cy="52" r="19"/><circle cx="755" cy="108" r="21" fill="#55715e" stroke="#364b3d"/>
+<circle cx="755" cy="108" r="16" fill="none" stroke="#fff5e9" stroke-width="1.4"/>
 </g>
-<g class="vtext" font-size="14"><text x="80" y="115">q0</text><text x="200" y="115">q1</text><text x="320" y="115">q2</text></g>
-<g stroke="#986b60" stroke-width="1.8" fill="none" marker-end="url(#nfarr)">
-<path d="M22 115 H53"/><path d="M68 92 C55 48, 105 48, 92 92"/><path d="M104 115 H173"/><path d="M224 115 H291"/>
+<g fill="#f8e9e5" stroke="#9a3d3b" stroke-width="1.4">
+<rect x="285" y="142" width="90" height="36" rx="8"/><rect x="430" y="142" width="90" height="36" rx="8"/>
 </g>
-<g class="vlabel"><text x="80" y="46">0, 1</text><text x="140" y="102">0</text><text x="260" y="102">1</text></g>
-<line x1="400" y1="20" x2="400" y2="195" stroke="#dfcbbd" stroke-width="1.8" stroke-dasharray="5 5"/>
-<text x="620" y="24" class="vlabel" text-anchor="middle">Equivalent Subset DFA (Lazy Evaluation)</text>
-<g fill="#55715e" stroke="#364b3d" stroke-width="1.5">
-<rect x="425" y="92" width="66" height="44" rx="12"/>
-<rect x="550" y="92" width="84" height="44" rx="12"/>
-<rect x="695" y="92" width="94" height="44" rx="12"/><rect x="700" y="97" width="84" height="34" rx="9" fill="none" stroke="#fff5e9" stroke-width="1.3"/>
+<g class="vtext" font-size="12">
+<text x="70" y="115">q0</text><text x="195" y="70">q0</text><text x="195" y="160">q1</text>
+<text x="330" y="52">q0</text><text x="330" y="108">q1</text>
+<text x="475" y="52">q0</text><text x="475" y="108">q2</text>
+<text x="620" y="52">q0</text><text x="620" y="108">q1</text>
+<text x="755" y="52">q0</text><text x="755" y="108">q2*</text>
 </g>
-<g class="vtext" font-size="13"><text x="458" y="114">{q0}</text><text x="592" y="114">{q0,q1}</text><text x="742" y="114">{q0,q2}</text></g>
-<g stroke="#986b60" stroke-width="1.8" fill="none" marker-end="url(#nfarr)">
-<path d="M405 114 H422"/><path d="M491 114 H547"/><path d="M634 114 H692"/>
-<path d="M578 92 C568 55, 616 55, 606 92"/>
-<path d="M742 136 Q665 182 592 136"/><path d="M720 136 Q590 205 458 136"/>
+<g class="vdark" font-size="11.5">
+<text x="330" y="160">q1 (dies on 0)</text><text x="475" y="160">q2 (dies on 0)</text>
 </g>
-<g class="vlabel"><text x="518" y="102">0</text><text x="662" y="102">1</text><text x="592" y="53">0</text><text x="665" y="176">0</text><text x="590" y="196">1</text></g>
-</svg></div><figcaption>Left: 3-state NFA guessing when final "01" begins. Right: Reachable-only (lazy) subset DFA with 3 reachable subsets instead of 2^3=8.</figcaption></figure>
+<g stroke="#482c2d" stroke-width="1.5" fill="none" marker-end="url(#nfatree_arr)">
+<path d="M88 106 L174 75"/><path d="M88 124 L174 155"/>
+<path d="M214 66 L309 54"/><path d="M214 76 L309 103"/>
+<path d="M214 160 H282"/>
+<path d="M349 52 H453"/><path d="M349 108 H452"/>
+<path d="M494 52 H598"/><path d="M493 62 L599 102"/><path d="M495 108 L495 140"/>
+<path d="M639 52 H733"/><path d="M639 108 H731"/>
+</g>
+<g class="vlabel" font-size="11">
+<text x="130" y="80">0</text><text x="130" y="152">0</text>
+<text x="260" y="48">0</text><text x="260" y="98">0</text><text x="248" y="150">0</text>
+<text x="400" y="44">1</text><text x="400" y="98">1</text>
+<text x="545" y="44">0</text><text x="545" y="94">0</text>
+<text x="685" y="44">1</text><text x="685" y="98">1</text>
+</g>
+<text x="410" y="205" class="vnote">Active set at end: delta_hat(q0, 00101) = {q0, q2}. Since q2 is in F, input 00101 is ACCEPTED despite dead branches!</text>
+</svg></div><figcaption>Parallel NFA branching tree on input 00101: dead branches vanish while surviving branch q0->q0->q0->q0->q1->q2* accepts.</figcaption></figure>
 
-<div class="deepwalk" id="dw-subset">
-<h3 class="subsection-title">Step-by-step worked trace: Subset construction with lazy evaluation</h3>
-<p>Convert the NFA for \(L=\{w\in\{0,1\}^*\mid w\text{ ends in }01\}\) (states \(q_0, q_1, q_2\), \(\delta(q_0,0)=\{q_0,q_1\},\ \delta(q_0,1)=\{q_0\},\ \delta(q_1,1)=\{q_2\}\)):</p>
-<div class="step"><strong>Step 1 — Start subset \([q_0]=\{q_0\}\):</strong> On <code>0</code>, \(\delta(q_0,0)=\{q_0,q_1\}\) (new subset!). On <code>1</code>, \(\delta(q_0,1)=\{q_0\}\).</div>
-<div class="step"><strong>Step 2 — Expand \(\{q_0, q_1\}\):</strong> On <code>0</code>: \(\delta(q_0,0)\cup\delta(q_1,0)=\{q_0,q_1\}\cup\emptyset=\{q_0,q_1\}\). On <code>1</code>: \(\delta(q_0,1)\cup\delta(q_1,1)=\{q_0\}\cup\{q_2\}=\{q_0,q_2\}\) (new subset, accepting because \(q_2\in F\)).</div>
-<div class="step"><strong>Step 3 — Expand \(\{q_0, q_2\}\):</strong> On <code>0</code>: \(\delta(q_0,0)\cup\delta(q_2,0)=\{q_0,q_1\}\). On <code>1</code>: \(\delta(q_0,1)\cup\delta(q_2,1)=\{q_0\}\). No new subsets remain!</div>
-<div class="result"><strong>Resulting Minimal Subset DFA:</strong> Only 3 reachable states (\(\{q_0\}, \{q_0,q_1\}, \{q_0,q_2\}^*\)) out of \(2^3=8\) total subsets.</div>
+<div class="deepwalk" id="dw-nfa-design">
+<h3 class="subsection-title">Step-by-step worked trace: Designing NFAs &amp; computing \(\hat{\delta}\) sets</h3>
+<p><strong>Design Problem:</strong> Construct an NFA recognizing \(L=\{w\in\{0,1\}^*\mid\text{the 3rd symbol from the right is }1\}\). Explain why an NFA needs only 4 states whereas an equivalent DFA needs 8.</p>
+<div class="step"><strong>Step 1 &mdash; Nondeterministic Guess Strategy:</strong> Stay in \(q_0\) reading arbitrary prefixes (<code>0</code> or <code>1</code>). Whenever a <code>1</code> arrives, guess it is the 3rd-from-last symbol and branch to \(q_1\); then read any two symbols (<code>0,1</code>) via \(q_1 \to q_2 \to q_3^*\), where \(q_3^*\) has no outgoing moves (any extra symbol kills that premature guess!).</div>
+<div class="step"><strong>Step 2 &mdash; Transition Table:</strong> \(\delta(q_0, 0)=\{q_0\},\ \delta(q_0, 1)=\{q_0, q_1\};\ \delta(q_1, 0)=\delta(q_1, 1)=\{q_2\};\ \delta(q_2, 0)=\delta(q_2, 1)=\{q_3^*\};\ \delta(q_3^*, 0)=\delta(q_3^*, 1)=\emptyset\).</div>
+<div class="step"><strong>Step 3 &mdash; Trace active set \(\hat{\delta}(q_0, 1100)\):</strong>
+<br>\(\hat{\delta}(q_0, 1) = \{q_0, q_1\}\)
+<br>\(\hat{\delta}(q_0, 11) = \delta(q_0,1)\cup\delta(q_1,1) = \{q_0, q_1, q_2\}\)
+<br>\(\hat{\delta}(q_0, 110) = \delta(q_0,0)\cup\delta(q_1,0)\cup\delta(q_2,0) = \{q_0, q_2, q_3^*\}\)
+<br>\(\hat{\delta}(q_0, 1100) = \delta(q_0,0)\cup\delta(q_2,0)\cup\delta(q_3^*,0) = \{q_0, q_3^*\}\).</div>
+<div class="result"><strong>Final Decision:</strong> Since \(\{q_0, q_3^*\} \cap \{q_3^*\} \neq \emptyset\), <code>1100</code> is <strong>Accepted</strong> (3rd from right is indeed <code>1</code>). A deterministic DFA must remember all 3 trailing bits (\(2^3 = 8\) states), whereas the NFA guesses the position in just 4 states!</div>
 </div>
 
-<div class="pyq"><div class="meta">PYQ · SEE Feb 2024 Q2a (8m), Feb/Mar 2025 Q2b (5m) &amp; Jan 2026 Q2b (8m)</div>
-<h4>Design NFAs for (i) \(L=\{w\in\{a,b\}^*\mid \exists x,y\ (w=xabbaay \lor w=xbabay)\}\), (ii) <code>w</code> ends in <code>ab</code> (show <code>aabb</code> is invalid), and (iii) DFA from NFA ending in <code>01</code>.</h4>
-<p><strong>Solutions:</strong></p>
+<div class="pyq"><div class="meta">PYQ &middot; SEE Feb 2024 Q1c (4m) &middot; toc-q06</div>
+<h4>Define Nondeterministic Finite Automata (NFA). Explain with a concrete counterexample why swapping accepting and non-accepting states in an NFA does not necessarily yield an NFA for the complement language \(\overline{L}\).</h4>
+<p><strong>Model Answer:</strong></p>
+<p>An <strong>NFA</strong> is a 5-tuple \(N = (Q, \Sigma, \delta, q_0, F)\) where \(\delta: Q \times \Sigma \to \mathcal{P}(Q)\) maps each state-symbol pair to a set of possible next states. A string \(w\) is accepted iff \(\hat{\delta}(q_0, w) \cap F \neq \emptyset\).</p>
+<p><strong>Concrete Counterexample:</strong> Consider \(\Sigma=\{a\}\) and NFA \(N = (\{q_0, q_1, q_2\}, \{a\}, \delta, q_0, \{q_2\})\) with transitions \(\delta(q_0, a) = \{q_1, q_2\}\) and \(\delta(q_1, a) = \delta(q_2, a) = \emptyset\). Clearly \(L(N) = \{a\}\). Now swap accepting and non-accepting states to obtain \(N'\) with \(F' = Q \setminus \{q_2\} = \{q_0, q_1\}\):</p>
 <ul>
-<li><strong>(i) Two-pattern NFA:</strong> From start state \(q_0\) with self-loops on \(a,b\), branch nondeterministically to path 1: \(q_0 \xrightarrow{a} p_1 \xrightarrow{b} p_2 \xrightarrow{b} p_3 \xrightarrow{a} p_4 \xrightarrow{a} p_f^*\) and path 2: \(q_0 \xrightarrow{b} r_1 \xrightarrow{a} r_2 \xrightarrow{b} r_3 \xrightarrow{a} r_4 \xrightarrow{y=a\text{ fails?}}\) Wait: substring <code>babay</code> (ending in <code>y</code> meaning arbitrary suffix loop \(a,b\) on \(r_f^*\) and \(p_f^*\)). Note: <code>babay</code> has final letter <code>y</code> inside the question (<code>xbabay</code> means \(x \cdot baba \cdot y\)! Wait: if \(y\in\{a,b\}^*\) and <code>xbaba y</code>, pattern is <code>bab</code> + <code>a</code> or <code>babay</code>! Let's show path 2 strictly as 4 transitions <code>b,a,b,a</code> followed by <code>b,a</code> loop on accept state).</li>
-<li><strong>(ii) Ends in <code>ab</code> &amp; trace <code>aabb</code>:</strong> NFA has \(q_0 \xrightarrow{a,b} q_0\), \(q_0 \xrightarrow{a} q_1 \xrightarrow{b} q_2^*\). Trace <code>aabb</code>: \(\hat{\delta}(q_0, a)=\{q_0,q_1\}\), \(\hat{\delta}(q_0, aa)=\{q_0,q_1\}\), \(\hat{\delta}(q_0, aab)=\{q_0,q_2\}\), \(\hat{\delta}(q_0, aabb)=\{q_0\} \notin F\) &rArr; <strong>Rejected (Invalid)</strong>.</li>
+<li>On input \(w = a\): \(\hat{\delta}(q_0, a) = \{q_1, q_2\}\). Since \(q_2 \in F\), \(a \in L(N)\). Yet since \(q_1 \in F'\), \(a\) is <strong>ALSO accepted by \(N'\)</strong>! Thus \(L(N') = \{\varepsilon, a\} \neq \overline{L(N)} = \{a\}^* \setminus \{a\}\).</li>
+<li>On input \(w = aa\): \(\hat{\delta}(q_0, aa) = \emptyset\), so \(aa\) is rejected by <strong>both</strong> \(N\) and \(N'\)!</li>
 </ul>
-<div class="answer"><strong>Key theorem:</strong> Every NFA has an equivalent DFA recognizing the exact same regular language via subset construction (\(L(N) = L(D)\)).</div>
+<div class="answer"><strong>Correct Protocol:</strong> Convert NFA \(N\) to an equivalent <em>total</em> DFA \(D\) (including any dead state) using subset construction, and only then flip \(F_D \leftarrow Q_D \setminus F_D\).</div>
+</div>
+
+<div class="pyq"><div class="meta">PYQ &middot; SEE Feb 2024 Q2a (8m) &amp; Feb/Mar 2025 Q2b (5m)</div>
+<h4>(a) Define NFA and construct NFAs for: (i) \(L=\{w\in\{a,b\}^*\mid \exists x,y\in\{a,b\}^*\ ((w=xabbaay)\lor(w=xbabay))\}\), (ii) \(L=\{w\in\{a,b\}^*\mid w\text{ is an optional }a\text{ followed by }aa\text{ followed by }b^*\}\). (b) Construct an NFA ending in <code>ab</code> and trace why <code>aabb</code> is invalid.</h4>
+<p><strong>Model Answer:</strong></p>
+<ul>
+<li><strong>Part (a)(i) Substring <code>abbaa</code> or <code>baba</code>:</strong> The existential condition \(w = xabbaay \lor xbabay\) with \(x,y\in\{a,b\}^*\) specifies all strings containing either <code>abbaa</code> or <code>baba</code> as a substring. Let \(q_0\) be start with self-loop \(\delta(q_0, a) \ni q_0,\ \delta(q_0, b) \ni q_0\), and shared accepting sink \(q_f^*\) with self-loop \(\delta(q_f^*, a) = \delta(q_f^*, b) = \{q_f^*\}\):
+<br>Branch 1 (for <code>abbaa</code>): \(q_0 \xrightarrow{a} p_1 \xrightarrow{b} p_2 \xrightarrow{b} p_3 \xrightarrow{a} p_4 \xrightarrow{a} q_f^*\).
+<br>Branch 2 (for <code>baba</code>): \(q_0 \xrightarrow{b} r_1 \xrightarrow{a} r_2 \xrightarrow{b} r_3 \xrightarrow{a} q_f^*\).
+<br>Check: Reading <code>bbabaa</code> traverses \(q_0 \xrightarrow{b} q_0 \xrightarrow{b} r_1 \xrightarrow{a} r_2 \xrightarrow{b} r_3 \xrightarrow{a} q_f^* \xrightarrow{a} q_f^* \in F\). Accepted!</li>
+<li><strong>Part (a)(ii) Optional <code>a</code> followed by <code>aa</code> followed by \(b^*\):</strong> This language is \((a+\varepsilon)aa b^* = aa b^* \cup aaa b^*\).
+<br>NFA without \(\varepsilon\): \(Q=\{q_0, q_1, q_2, q_3^*\}\) where \(\delta(q_0, a)=\{q_1, q_2\}\), \(\delta(q_1, a)=\{q_2\}\), \(\delta(q_2, a)=\{q_3^*\}\), and wait: if \(aa\) with NO optional <code>a</code> is valid, \(q_2\) itself must accept! Even cleaner: \(q_0 \xrightarrow{a} q_1 \xrightarrow{a} q_2^*\) (accepts <code>aa</code>), \(q_2^* \xrightarrow{a} q_3^*\) (absorbs optional leading <code>a</code> as 3rd <code>a</code>!), and both \(q_2^*, q_3^*\) self-loop on <code>b</code> (`q2* -> b -> q_f^*<code>, </code>q_f^* -> b -> q_f^*<code>, wait: if </code>q2* -> b -> q_f*<code> where </code>q_f*<code> loops ONLY on </code>b<code>, we avoid </code>aabaa`!). Let's verify exact deterministic/NFA path: \(q_0 \xrightarrow{a} q_1 \xrightarrow{a} q_2^*,\ q_2^* \xrightarrow{a} q_3^*,\ q_2^* \xrightarrow{b} q_4^*,\ q_3^* \xrightarrow{b} q_4^*,\ q_4^* \xrightarrow{b} q_4^*\), all other transitions \(\emptyset\). Accepts strictly \(\{aa b^n, aaa b^n \mid n \ge 0\}\).</li>
+<li><strong>Part (b) Ends in <code>ab</code> &amp; Invalidity Trace for <code>aabb</code>:</strong> NFA \(N = (\{q_0, q_1, q_2\}, \{a, b\}, \delta, q_0, \{q_2\})\) with \(\delta(q_0, a)=\{q_0, q_1\},\ \delta(q_0, b)=\{q_0\},\ \delta(q_1, b)=\{q_2\}\).
+<br>Trace <code>aabb</code>:
+<br>\(\hat{\delta}(q_0, a) = \{q_0, q_1\}\);
+<br>\(\hat{\delta}(q_0, aa) = \delta(q_0,a)\cup\delta(q_1,a) = \{q_0,q_1\}\cup\emptyset = \{q_0, q_1\}\);
+<br>\(\hat{\delta}(q_0, aab) = \delta(q_0,b)\cup\delta(q_1,b) = \{q_0\}\cup\{q_2\} = \{q_0, q_2\}\) (valid if string ended here);
+<br>\(\hat{\delta}(q_0, aabb) = \delta(q_0,b)\cup\delta(q_2,b) = \{q_0\}\cup\emptyset = \{q_0\}\).
+<br>Since \(\{q_0\} \cap \{q_2\} = \emptyset\), <code>aabb</code> is <strong>Invalid (Rejected)</strong>.</li>
+</ul>
+<div class="answer"><strong>Verification:</strong> Both NFAs accept every valid string in the specification and crash on invalid tails.</div>
+</div>
+</section>
+      <section class="note-section" id="subset-construction">
+<div class="kicker">Rabin-Scott theorem &amp; lazy determinization</div>
+<h2 class="section-title">6. Equivalence of NFA and DFA: Subset construction &amp; lazy evaluation</h2>
+<p>Although nondeterminism makes automata dramatically shorter to write, Rabin and Scott (1959) proved that <strong>DFAs and NFAs recognize the exact same class of languages</strong>. Every NFA \(N\) can be converted into an equivalent DFA \(D\) whose states represent subsets of \(Q_N\).</p>
+
+<div class="formula math-equation"><div class="equation-heading">Subset (Powerset) Construction Specification</div><div class="math-render">\[Q_D \subseteq \mathcal{P}(Q_N),\qquad q_{0D} = \{q_{0N}\},\qquad \delta_D(S, a) = \bigcup_{p \in S} \delta_N(p, a),\qquad F_D = \{S \in Q_D \mid S \cap F_N \neq \emptyset\}\]</div></div>
+
+<h3 class="subsection-title">6.1 Formal proof sketch of Rabin-Scott Equivalence</h3>
+<p><strong>Theorem:</strong> For every NFA \(N\), the subset DFA \(D\) satisfies \(L(D) = L(N)\).
+<br><strong>Proof by Induction on string length \(|w|\):</strong> We prove \(\hat{\delta}_D(\{q_0\}, w) = \hat{\delta}_N(q_0, w)\) for all \(w \in \Sigma^*\):
+<br><em>Basis (\(|w|=0, w=\varepsilon\)):</em> \(\hat{\delta}_D(\{q_0\}, \varepsilon) = \{q_0\} = \hat{\delta}_N(q_0, \varepsilon)\).
+<br><em>Inductive Step:</em> Assume \(\hat{\delta}_D(\{q_0\}, x) = \hat{\delta}_N(q_0, x) = S\). For \(w = xa\) (\(a\in\Sigma\)):
+\[\hat{\delta}_D(\{q_0\}, xa) = \delta_D(S, a) = \bigcup_{p\in S} \delta_N(p, a) = \bigcup_{p\in\hat{\delta}_N(q_0, x)} \delta_N(p, a) = \hat{\delta}_N(q_0, xa)\]
+Thus \(w \in L(D) \iff \hat{\delta}_D(\{q_0\}, w) \in F_D \iff \hat{\delta}_N(q_0, w) \cap F_N \neq \emptyset \iff w \in L(N)\). Q.E.D.</p>
+
+<h3 class="subsection-title">6.2 Lazy evaluation vs full \(2^n\) powerset &amp; exponential blowup</h3>
+<p>An \(n\)-state NFA has \(2^n\) theoretical subsets, which quickly explodes (\(2^5 = 32,\ 2^{10} = 1024\)). In <strong>Lazy Evaluation (Reachable Subset Construction)</strong>, we start solely with \([q_0]\) and expand subsets via BFS/queue only as new reachable subsets are discovered. Most practical NFAs touch only a tiny fraction of \(2^n\) states; however, in the worst case (such as "\(n\)-th symbol from the right is <code>1</code>"), all \(2^n\) states are genuinely reachable and unavoidable.</p>
+
+<figure class="visual-figure" role="group" aria-label="NFA ending in 01 converted to 3-state Lazy Subset DFA"><div class="visual-frame"><svg viewBox="0 0 680 160" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="DFA resulting from subset construction">
+<defs><marker id="u1_sub_arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 9 5 L 0 9 z" fill="#482c2d"/></marker></defs>
+                  <title>DFA from Subset Construction</title>
+                  <desc>DFA with 3 states [p], [p, q], and [p, r].</desc>
+                  <!-- Start -->
+                  <line x1="30" y1="80" x2="80" y2="80" stroke="#482c2d" stroke-width="2" marker-end="url(#u1_sub_arr)" />
+                  <text x="45" y="72" font-family="'JetBrains Mono', monospace" font-size="11" fill="#6e574d">Start</text>
+
+                  <!-- State [p] -->
+                  <circle cx="120" cy="80" r="30" fill="#f8efe7" stroke="#482c2d" stroke-width="2" />
+                  <text x="120" y="86" font-family="'JetBrains Mono', monospace" font-size="13" font-weight="700" text-anchor="middle" fill="#482c2d">[p]</text>
+                  <!-- Loop on 1 -->
+                  <path d="M 105 52 C 105 20, 135 20, 135 52" fill="none" stroke="#482c2d" stroke-width="1.8" />
+                  <text x="120" y="18" font-family="'JetBrains Mono', monospace" font-size="12" text-anchor="middle" fill="#482c2d">1</text>
+
+                  <!-- Transition [p] -> [p, q] on 0 -->
+                  <line x1="150" y1="80" x2="280" y2="80" stroke="#482c2d" stroke-width="2" />
+                  <text x="215" y="72" font-family="'JetBrains Mono', monospace" font-size="13" font-weight="700" text-anchor="middle" fill="#17673a">0</text>
+
+                  <!-- State [p, q] -->
+                  <circle cx="310" cy="80" r="32" fill="#f8efe7" stroke="#482c2d" stroke-width="2" />
+                  <text x="310" y="86" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="700" text-anchor="middle" fill="#482c2d">[p, q]</text>
+                  <!-- Loop on 0 -->
+                  <path d="M 295 50 C 295 18, 325 18, 325 50" fill="none" stroke="#482c2d" stroke-width="1.8" />
+                  <text x="310" y="16" font-family="'JetBrains Mono', monospace" font-size="12" text-anchor="middle" fill="#482c2d">0</text>
+
+                  <!-- Transition [p, q] -> [p, r] on 1 -->
+                  <line x1="342" y1="80" x2="468" y2="80" stroke="#482c2d" stroke-width="2" />
+                  <text x="405" y="72" font-family="'JetBrains Mono', monospace" font-size="13" font-weight="700" text-anchor="middle" fill="#17673a">1</text>
+
+                  <!-- State [p, r] (Accept) -->
+                  <circle cx="500" cy="80" r="32" fill="#d7e6dc" stroke="#2f7a53" stroke-width="2" />
+                  <circle cx="500" cy="80" r="26" fill="none" stroke="#2f7a53" stroke-width="1.8" />
+                  <text x="500" y="86" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="700" text-anchor="middle" fill="#17673a">[p, r]</text>
+
+                  <!-- [p, r] -> [p, q] on 0 -->
+                  <path d="M 478 102 C 410 145, 390 145, 332 102" fill="none" stroke="#482c2d" stroke-width="1.8" />
+                  <text x="405" y="140" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="700" text-anchor="middle" fill="#482c2d">0</text>
+
+                  <!-- [p, r] -> [p] on 1 -->
+                  <path d="M 480 58 C 400 -10, 220 -10, 140 58" fill="none" stroke="#482c2d" stroke-width="1.8" stroke-dasharray="3" />
+                  <text x="310" y="5" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="700" text-anchor="middle" fill="#482c2d">1</text>
+                </svg></div><figcaption>Reachable 3-state Subset DFA produced via Lazy Evaluation from the 3-state NFA for L = {w | w ends in 01} (Ramaiah SEE Jan 2026 Q2b).</figcaption></figure>
+
+<div class="deepwalk" id="dw-subset-2nd">
+<h3 class="subsection-title">Step-by-step worked trace: Lazy subset construction for 2nd symbol from right = 1</h3>
+<p>Convert the 3-state NFA \(N = (\{q_0, q_1, q_2\}, \{0, 1\}, \delta_N, q_0, \{q_2\})\) accepting strings whose 2nd symbol from the right is <code>1</code>, where \(\delta_N(q_0, 0)=\{q_0\},\ \delta_N(q_0, 1)=\{q_0, q_1\},\ \delta_N(q_1, 0)=\{q_2\},\ \delta_N(q_1, 1)=\{q_2\}\):</p>
+<div class="step"><strong>Step 1 &mdash; Expand Start Subset \(A = \{q_0\}\):</strong>
+<br>\(\delta_D(\{q_0\}, 0) = \{q_0\} = A\);\qquad \(\delta_D(\{q_0\}, 1) = \{q_0, q_1\} = B\) (New subset queued).</div>
+<div class="step"><strong>Step 2 &mdash; Expand \(B = \{q_0, q_1\}\):</strong>
+<br>\(\delta_D(\{q_0, q_1\}, 0) = \{q_0\} \cup \{q_2\} = \{q_0, q_2\} = C\) (New, accepting since \(q_2\in C\)).
+<br>\(\delta_D(\{q_0, q_1\}, 1) = \{q_0, q_1\} \cup \{q_2\} = \{q_0, q_1, q_2\} = D\) (New, accepting since \(q_2\in D\)).</div>
+<div class="step"><strong>Step 3 &mdash; Expand \(C = \{q_0, q_2\}\) &amp; \(D = \{q_0, q_1, q_2\}\):</strong>
+<br>\(\delta_D(\{q_0, q_2\}, 0) = \{q_0\}\cup\emptyset = A\);\qquad \(\delta_D(\{q_0, q_2\}, 1) = \{q_0, q_1\}\cup\emptyset = B\).
+<br>\(\delta_D(\{q_0, q_1, q_2\}, 0) = \{q_0, q_2\} = C\);\qquad \(\delta_D(\{q_0, q_1, q_2\}, 1) = \{q_0, q_1, q_2\} = D\).</div>
+<div class="table-wrap"><table>
+<tr><th>Subset State</th><th>Last 2 Bits Encoded</th><th>Input <code>0</code></th><th>Input <code>1</code></th><th>Accept?</th></tr>
+<tr><td>\(\to A=\{q_0\}\)</td><td><code>00</code> or &lt;2 chars (not <code>1_</code>)</td><td>\(A=\{q_0\}\)</td><td>\(B=\{q_0,q_1\}\)</td><td>No</td></tr>
+<tr><td>\(B=\{q_0, q_1\}\)</td><td>Ends in <code>01</code></td><td>\(C=\{q_0,q_2\}\)</td><td>\(D=\{q_0,q_1,q_2\}\)</td><td>No</td></tr>
+<tr><td>\(*C=\{q_0, q_2\}\)</td><td>Ends in <code>10</code></td><td>\(A=\{q_0\}\)</td><td>\(B=\{q_0,q_1\}\)</td><td><strong>Yes</strong></td></tr>
+<tr><td>\(*D=\{q_0, q_1, q_2\}\)</td><td>Ends in <code>11</code></td><td>\(C=\{q_0,q_2\}\)</td><td>\(D=\{q_0,q_1,q_2\}\)</td><td><strong>Yes</strong></td></tr>
+</table></div>
+<div class="result"><strong>Verified Result:</strong> Only 4 of \(2^3=8\) subsets are reachable, and they correspond one-to-one with the last 2 bits (<code>00, 01, 10, 11</code>), proving why \(k\)-th-bit-from-right DFAs require \(2^k\) states!</div>
+</div>
+
+<div class="pyq"><div class="meta">PYQ &middot; SEE Jan 2026 Q2b (8m) &middot; toc-q20</div>
+<h4>Design a DFA for the NFA language \(L=\{w \in \{0, 1\}^* \mid w\text{ ends in }01\}\) using Lazy Evaluation.</h4>
+<p><strong>Model Answer:</strong></p>
+<p><strong>1. Source NFA \(N = (\{p, q, r\}, \{0, 1\}, \delta_N, p, \{r\})\):</strong>
+\(\delta_N(p, 0) = \{p, q\},\ \delta_N(p, 1) = \{p\};\ \delta_N(q, 0) = \emptyset,\ \delta_N(q, 1) = \{r\};\ \delta_N(r, 0) = \delta_N(r, 1) = \emptyset\).</p>
+<p><strong>2. Lazy Reachable Subset Construction:</strong></p>
+<ul>
+<li>Start state \(A = [p]\): \(\delta_D([p], 0) = [p, q]\) (new state \(B\));\quad \(\delta_D([p], 1) = [p] = A\).</li>
+<li>State \(B = [p, q]\): \(\delta_D([p, q], 0) = \delta_N(p, 0)\cup\delta_N(q, 0) = \{p, q\}\cup\emptyset = [p, q] = B\);\quad \(\delta_D([p, q], 1) = \{p\}\cup\{r\} = [p, r]\) (new accepting state \(C\), since \(r \in C\)).</li>
+<li>State \(C = [p, r]\): \(\delta_D([p, r], 0) = \{p, q\}\cup\emptyset = [p, q] = B\);\quad \(\delta_D([p, r], 1) = \{p\}\cup\emptyset = [p] = A\).</li>
+</ul>
+<div class="table-wrap"><table>
+<tr><th>DFA State</th><th>Input <code>0</code></th><th>Input <code>1</code></th><th>Status</th></tr>
+<tr><td>\(\to [p]\)</td><td>\([p, q]\)</td><td>\([p]\)</td><td>Start (Non-accept)</td></tr>
+<tr><td>\([p, q]\)</td><td>\([p, q]\)</td><td>\([p, r]\)</td><td>Non-accept</td></tr>
+<tr><td>\(*[p, r]\)</td><td>\([p, q]\)</td><td>\([p]\)</td><td><strong>Accepting</strong> (\(r\in [p,r]\))</td></tr>
+</table></div>
+<div class="answer"><strong>Trace Verification:</strong> Input <code>1101</code>: \([p] \xrightarrow{1} [p] \xrightarrow{1} [p] \xrightarrow{0} [p,q] \xrightarrow{1} [p,r] \in F_D\) (Accepted). Out of \(2^3=8\) subsets, Lazy Evaluation visits only 3 reachable states.</div>
 </div>
 </section>
       <section class="note-section" id="epsilon-nfa">
-<div class="kicker">Spontaneous transitions &amp; closure</div>
-<h2 class="section-title">5. Finite Automata with Epsilon-transitions (Epsilon-NFA)</h2>
-<p>An <strong>\(\varepsilon\)-NFA</strong> allows transitions on the empty string \(\varepsilon\), letting the automaton jump between states <em>without consuming an input symbol</em>. While \(\varepsilon\)-transitions do not increase computational power (every \(\varepsilon\)-NFA equals a DFA), they make modular composition (Thompson's construction, union/concatenation/star) trivial.</p>
+<div class="kicker">Spontaneous transitions &amp; closure conversion</div>
+<h2 class="section-title">7. Finite automata with \(\varepsilon\)-transitions (\(\varepsilon\)-NFA) &amp; conversion to DFA</h2>
+<p>An <strong>\(\varepsilon\)-NFA</strong> generalizes an NFA by allowing arcs labeled with the empty string \(\varepsilon\), enabling the machine to transition spontaneously without consuming any symbol from the input tape.</p>
 
-<div class="formula math-equation"><div class="equation-heading">Epsilon-closure &amp; extended transition of an epsilon-NFA</div><div class="math-render">\[\mathrm{ECLOSE}(S) = \{p \mid \exists q \in S \text{ reachable from } q \text{ via zero or more } \varepsilon\text{-edges}\},\qquad \hat{\delta}(q, wa) = \mathrm{ECLOSE}\!\left(\bigcup_{p \in \hat{\delta}(q, w)} \delta(p, a)\right)\]</div></div>
+<div class="formula math-equation"><div class="equation-heading">Formal \(\varepsilon\)-NFA 5-tuple, \(\mathrm{ECLOSE}\) &amp; extended transition</div><div class="math-render">\[E = (Q,\ \Sigma,\ \delta,\ q_0,\ F),\qquad \delta: Q \times (\Sigma \cup \{\varepsilon\}) \to \mathcal{P}(Q),\qquad \hat{\delta}(q, wa) = \mathrm{ECLOSE}\!\left(\bigcup_{p \in \hat{\delta}(q, w)} \delta(p, a)\right)\]</div></div>
+
+<h3 class="subsection-title">7.1 Why use \(\varepsilon\)-transitions &amp; how to compute \(\mathrm{ECLOSE}(q)\)</h3>
+<ul>
+<li><strong>Modular Regex Compilation:</strong> Thompson's algorithm chains sub-automata for union (\(R_1 + R_2\)), concatenation (\(R_1 R_2\)), and Kleene star (\(R_1^*\)) purely via \(\varepsilon\)-bridges without modifying internal states.</li>
+<li><strong>Optional Prefixes &amp; Multi-Format Tokens:</strong> Parsing optional signs <code>(+|-|eps)digits</code> or optional fractional parts <code>(.digits|eps)</code> becomes clean and declarative.</li>
+<li><strong>\(\mathrm{ECLOSE}(q)\) Algorithm (BFS/DFS along \(\varepsilon\)-arcs):</strong> Initialize \(C = \{q\}\), push \(q\) onto a worklist/stack; while non-empty, pop \(u\), and for every \(v \in \delta(u, \varepsilon)\) not yet in \(C\), insert \(v\) into \(C\) and push \(v\). For a set \(S \subseteq Q\), \(\mathrm{ECLOSE}(S) = \bigcup_{q\in S}\mathrm{ECLOSE}(q)\). Note \(q \in \mathrm{ECLOSE}(q)\) <em>always</em>!</li>
+</ul>
 
 <div class="table-wrap"><table>
-<tr><th>Feature</th><th>DFA</th><th>NFA</th><th>\(\varepsilon\)-NFA</th></tr>
-<tr><td>Transition domain</td><td>\(Q \times \Sigma \to Q\)</td><td>\(Q \times \Sigma \to \mathcal{P}(Q)\)</td><td>\(Q \times (\Sigma \cup \{\varepsilon\}) \to \mathcal{P}(Q)\)</td></tr>
-<tr><td>\(\varepsilon\)-moves allowed?</td><td>No</td><td>No</td><td>Yes (spontaneous state jumps)</td></tr>
-<tr><td>Next state count</td><td>Always exactly 1</td><td>0, 1, or more</td><td>0, 1, or more + \(\mathrm{ECLOSE}\)</td></tr>
-<tr><td>Recognizable languages</td><td>All Regular</td><td>All Regular</td><td>All Regular (identical power)</td></tr>
+<tr><th>Comparison Dimension</th><th>DFA</th><th>NFA</th><th>\(\varepsilon\)-NFA</th></tr>
+<tr><td><strong>Transition Function</strong></td><td>\(\delta: Q\times\Sigma\to Q\)</td><td>\(\delta: Q\times\Sigma\to \mathcal{P}(Q)\)</td><td>\(\delta: Q\times(\Sigma\cup\{\varepsilon\})\to \mathcal{P}(Q)\)</td></tr>
+<tr><td><strong>Next States per Move</strong></td><td>Always exactly 1</td><td>0, 1, or many</td><td>0, 1, or many + \(\varepsilon\)-closure</td></tr>
+<tr><td><strong>Spontaneous Moves?</strong></td><td>Not allowed</td><td>Not allowed</td><td>Allowed (\(\varepsilon\)-transitions)</td></tr>
+<tr><td><strong>Trap / Dead State</strong></td><td>Explicitly required for totality</td><td>Not needed (\(\emptyset\) crashes branch)</td><td>Not needed (\(\emptyset\) crashes branch)</td></tr>
+<tr><td><strong>Start Configuration</strong></td><td>\(q_0\)</td><td>\(\{q_0\}\)</td><td>\(\mathrm{ECLOSE}(q_0)\)</td></tr>
+<tr><td><strong>Language Power</strong></td><td>Regular Languages</td><td>Regular Languages</td><td>Regular Languages (identical)</td></tr>
+<tr><td><strong>Execution Time</strong></td><td>\(O(|w|)\) (fastest scanner)</td><td>\(O(|Q|^2 |w|)\)</td><td>\(O((|Q|+|E_\varepsilon|)|w|)\)</td></tr>
 </table></div>
 
-<figure class="visual-figure" role="group" aria-label="Epsilon-NFA to DFA conversion pipeline"><div class="visual-frame"><svg viewBox="0 0 820 155" role="img" aria-label="Four-step epsilon-NFA to DFA subset pipeline">
-<defs><marker id="eparr" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto"><path d="M0 0 L8 3.5 L0 7 Z" fill="#986b60"/></marker></defs>
+<figure class="visual-figure" role="group" aria-label="Epsilon-NFA to DFA conversion pipeline and 0*1*2* example"><div class="visual-frame"><svg viewBox="0 0 840 205" role="img" aria-label="Epsilon-NFA for 0*1*2* and 4-step DFA conversion pipeline">
+<defs><marker id="ep2arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 9 5 L 0 9 z" fill="#482c2d"/></marker></defs>
+<text x="195" y="22" class="vlabel" text-anchor="middle">Example e-NFA for L = 0* 1* 2*</text>
 <g fill="#702d3c" stroke="#4b2028" stroke-width="1.5">
-<rect x="20" y="38" width="170" height="68" rx="10"/><rect x="225" y="38" width="175" height="68" rx="10"/>
-<rect x="435" y="38" width="175" height="68" rx="10"/><rect x="645" y="38" width="155" height="68" rx="10" fill="#55715e" stroke="#364b3d"/>
+<circle cx="75" cy="95" r="23"/><circle cx="195" cy="95" r="23"/>
+<circle cx="315" cy="95" r="25" fill="#55715e" stroke="#364b3d"/><circle cx="315" cy="95" r="19" fill="none" stroke="#fff5e9" stroke-width="1.4"/>
 </g>
-<g class="vtext" font-size="13">
-<text x="105" y="64">1. Compute ECLOSE</text><text x="105" y="86">for every state q</text>
-<text x="312" y="64">2. Start State D0</text><text x="312" y="86">S0 = ECLOSE(q0)</text>
-<text x="522" y="64">3. Transition Table</text><text x="522" y="86">ECLOSE(delta(S, a))</text>
-<text x="722" y="64">4. Accept States</text><text x="722" y="86">Any S with S n F != 0</text>
+<g class="vtext" font-size="13"><text x="75" y="95">q0</text><text x="195" y="95">q1</text><text x="315" y="95">q2*</text></g>
+<g stroke="#482c2d" stroke-width="1.6" fill="none" marker-end="url(#ep2arr)">
+<path d="M22 95 H49"/><path d="M98 95 H169"/><path d="M218 95 H287"/>
+<path d="M65 74 C52 34, 98 34, 85 74"/><path d="M185 74 C172 34, 218 34, 205 74"/><path d="M305 72 C292 32, 338 32, 325 72"/>
 </g>
-<g class="vedge" marker-end="url(#eparr)"><path d="M190 72 H222"/><path d="M400 72 H432"/><path d="M610 72 H642"/></g>
-</svg></div><figcaption>Standard 4-stage pipeline converting any epsilon-NFA to its equivalent DFA via reachable ECLOSE sets.</figcaption></figure>
+<g class="vlabel" font-size="11.5">
+<text x="75" y="34">0</text><text x="195" y="34">1</text><text x="315" y="34">2</text>
+<text x="133" y="83">eps</text><text x="253" y="83">eps</text>
+</g>
+<text x="195" y="155" class="vnote">ECLOSE(q0)={q0,q1,q2}, ECLOSE(q1)={q1,q2}, ECLOSE(q2)={q2}</text>
+<line x1="395" y1="18" x2="395" y2="188" stroke="#dfcbbd" stroke-width="1.6" stroke-dasharray="5 5"/>
+<text x="615" y="22" class="vlabel" text-anchor="middle">4-Step e-NFA -&gt; DFA Pipeline</text>
+<g fill="#eadbd1" stroke="#b88d78" stroke-width="1.4">
+<rect x="415" y="45" width="185" height="52" rx="8"/><rect x="625" y="45" width="195" height="52" rx="8"/>
+<rect x="415" y="120" width="185" height="52" rx="8"/><rect x="625" y="120" width="195" height="52" rx="8" fill="#d7e6dc" stroke="#55715e"/>
+</g>
+<g class="vdark" font-size="12">
+<text x="507" y="65" font-weight="bold">1. ECLOSE(q) for all q</text><text x="507" y="83">DFS over eps-edges</text>
+<text x="722" y="65" font-weight="bold">2. Start S0 = ECLOSE(q0)</text><text x="722" y="83">Queue S0 in DFA</text>
+<text x="507" y="140" font-weight="bold">3. Transition Rule</text><text x="507" y="158">ECLOSE(Union d(p,a))</text>
+<text x="722" y="140" font-weight="bold">4. Accept States FD</text><text x="722" y="158">S in FD iff S n F != empty</text>
+</g>
+</svg></div><figcaption>Classic Hopcroft e-NFA for 0*1*2* alongside the 4-step ECLOSE subset conversion procedure.</figcaption></figure>
 
-<div class="deepwalk" id="dw-enfa-to-dfa">
-<h3 class="subsection-title">Detailed PYQ solution: Convert epsilon-NFA to DFA — Feb/Mar 2025 Q2c (10 marks)</h3>
-<p><strong>Given \(\varepsilon\)-NFA:</strong> States \(\{p\text{ (start)}, q, r\text{ (final)}\}\) with \(\delta(p,\varepsilon)=\{r\}\), \(\delta(p,a)=\{q\}\), \(\delta(p,b)=\{p,r\}\); \(\delta(q,\varepsilon)=\emptyset\), \(\delta(q,a)=\{p\}\), \(\delta(q,b)=\emptyset\); \(\delta(r,\varepsilon)=\{p,q\}\), \(\delta(r,a)=\{r\}\), \(\delta(r,b)=\{p\}\).</p>
-<div class="step"><strong>Step 1 — Compute \(\mathrm{ECLOSE}\) for each state:</strong>
+<div class="deepwalk" id="dw-enfa-012">
+<h3 class="subsection-title">Step-by-step worked conversions: (A) \(0^*1^*2^*\) \(\varepsilon\)-NFA and (B) Feb/Mar 2025 Q2c</h3>
+<div class="step"><strong>Part A &mdash; Convert the \(0^*1^*2^*\) \(\varepsilon\)-NFA (\(q_0, q_1, q_2^*\)) to DFA:</strong>
+<br>1. Compute closures: \(\mathrm{ECLOSE}(q_2)=\{q_2\}\);\quad \(\mathrm{ECLOSE}(q_1)=\{q_1, q_2\}\);\quad \(\mathrm{ECLOSE}(q_0)=\{q_0, q_1, q_2\}\).
+<br>2. Start state \(A = \mathrm{ECLOSE}(q_0) = \{q_0, q_1, q_2\}\) (accepting since \(q_2 \in A\)):
 <ul>
-<li>\(\mathrm{ECLOSE}(r) = \{r\} \cup \{p, q\} = \{p, q, r\}\) (since \(r \xrightarrow{\varepsilon} p, q\)).</li>
-<li>\(\mathrm{ECLOSE}(p) = \{p\} \cup \mathrm{ECLOSE}(r) = \{p, q, r\}\) (via \(p \xrightarrow{\varepsilon} r \xrightarrow{\varepsilon} p, q\)).</li>
-<li>\(\mathrm{ECLOSE}(q) = \{q\}\) (no outgoing \(\varepsilon\)-edge).</li>
-</ul></div>
-<div class="step"><strong>Step 2 — Start state of DFA \(S_0 = \mathrm{ECLOSE}(p) = \{p, q, r\}\):</strong> Since \(r \in S_0\), \(S_0\) itself is accepting! Compute transitions from \(S_0\):
-<ul>
-<li>\(\delta'(S_0, a) = \mathrm{ECLOSE}(\delta(p,a) \cup \delta(q,a) \cup \delta(r,a)) = \mathrm{ECLOSE}(\{q, p, r\}) = \{p, q, r\} = S_0\).</li>
-<li>\(\delta'(S_0, b) = \mathrm{ECLOSE}(\delta(p,b) \cup \delta(q,b) \cup \delta(r,b)) = \mathrm{ECLOSE}(\{p, r\} \cup \emptyset \cup \{p\}) = \mathrm{ECLOSE}(\{p, r\}) = \{p, q, r\} = S_0\).</li>
-</ul></div>
-<div class="result"><strong>Minimized Result:</strong> Every move from \(\{p,q,r\}\) returns to \(\{p,q,r\}^*\), so this entire 3-state \(\varepsilon\)-NFA collapses to a single-state DFA recognizing \((a+b)^*\)!</div>
+<li>\(\delta_D(A, 0) = \mathrm{ECLOSE}(\delta(q_0,0)\cup\delta(q_1,0)\cup\delta(q_2,0)) = \mathrm{ECLOSE}(\{q_0\}) = \{q_0,q_1,q_2\} = A\).</li>
+<li>\(\delta_D(A, 1) = \mathrm{ECLOSE}(\{q_1\}) = \{q_1, q_2\} = B\) (New accepting state).</li>
+<li>\(\delta_D(A, 2) = \mathrm{ECLOSE}(\{q_2\}) = \{q_2\} = C\) (New accepting state).</li>
+</ul>
+3. Expand \(B=\{q_1, q_2\}\): \(\delta_D(B,0) = \mathrm{ECLOSE}(\emptyset) = \emptyset = D\) (dead state!); \(\delta_D(B,1) = B\); \(\delta_D(B,2) = C\).
+<br>4. Expand \(C=\{q_2\}\): \(\delta_D(C,0) = \emptyset = D\); \(\delta_D(C,1) = \emptyset = D\); \(\delta_D(C,2) = C\). Dead state \(D=\emptyset\) self-loops on \(0,1,2\).</div>
+
+<div class="step"><strong>Part B &mdash; Complete PYQ Conversion (Feb/Mar 2025 Q2c &amp; CIE-1 Q2a):</strong>
+<br>Given \(\varepsilon\)-NFA over \(\{a,b\}\) with states \(\{p\text{ (start)}, q, r^*\}\) and \(\delta(p,\varepsilon)=\{r\},\ \delta(p,a)=\{q\},\ \delta(p,b)=\{p,r\}\);\quad \(\delta(q,\varepsilon)=\emptyset,\ \delta(q,a)=\{p\},\ \delta(q,b)=\emptyset\);\quad \(\delta(r,\varepsilon)=\{p,q\},\ \delta(r,a)=\{r\},\ \delta(r,b)=\{p\}\):
+<br>1. <strong>ECLOSE sets:</strong>
+\(\mathrm{ECLOSE}(q)=\{q\}\);\quad \(\mathrm{ECLOSE}(r)=\{r\}\cup\{p,q\}=\{p,q,r\}\) (via \(r\xrightarrow{\varepsilon} p,q\));\quad \(\mathrm{ECLOSE}(p)=\{p\}\cup\mathrm{ECLOSE}(r)=\{p,q,r\}\).
+<br>2. <strong>DFA Start State:</strong> \(S_0 = \mathrm{ECLOSE}(p) = \{p, q, r\}\). Since \(r \in S_0\), \(S_0\) is accepting!
+<br>3. <strong>DFA Transitions from \(S_0\):</strong>
+<br>\(\delta_D(S_0, a) = \mathrm{ECLOSE}(\delta(p,a)\cup\delta(q,a)\cup\delta(r,a)) = \mathrm{ECLOSE}(\{q\}\cup\{p\}\cup\{r\}) = \{p,q,r\} = S_0\).
+<br>\(\delta_D(S_0, b) = \mathrm{ECLOSE}(\delta(p,b)\cup\delta(q,b)\cup\delta(r,b)) = \mathrm{ECLOSE}(\{p,r\}\cup\emptyset\cup\{p\}) = \mathrm{ECLOSE}(\{p,r\}) = \{p,q,r\} = S_0\).</div>
+<div class="result"><strong>Final Minimized Equivalence:</strong> For Feb/Mar 2025 Q2c, every transition from \(S_0=\{p,q,r\}^*\) loops right back to \(S_0^*\), collapsing the 3-state \(\varepsilon\)-NFA into a 1-state DFA recognizing \((a+b)^*\)!</div>
 </div>
 
-<div class="pyq"><div class="meta">PYQ · Feb/Mar 2025 Q1c (6m) &amp; Jan 2026 Q2a/Q2c (4m + 8m)</div>
-<h4>What is the usage of \(\varepsilon\)-transitions and how do you compute \(\varepsilon\)-closures? Contrast DFA, NFA, and \(\varepsilon\)-NFA.</h4>
-<p><strong>Key exam points:</strong> (1) \(\varepsilon\)-transitions glue sub-automata cleanly in regex compilers (union/concatenation/closure without state conflicts) and represent optional sign/whitespace tokens; (2) \(\mathrm{ECLOSE}(q)\) starts with \(\{q\}\) and performs BFS/DFS strictly along \(\varepsilon\)-labeled arcs until no new states appear; (3) All three models recognize exact regular languages, differing only in transition determinism and compactness.</p>
+<div class="pyq"><div class="meta">PYQ &middot; SEE Feb/Mar 2025 Q1c (6m) &amp; Jan 2026 Q2a/Q2c (4m + 8m) &amp; Q2c 2025 (10m) &middot; toc-q07</div>
+<h4>(a) Explain the usage of \(\varepsilon\)-transitions and how \(\varepsilon\)-closures are computed with an example. (b) Differentiate DFA, NFA, and \(\varepsilon\)-NFA. (c) Compute \(\mathrm{ECLOSE}\) and convert the \(\{p,q,r\}\) \(\varepsilon\)-NFA to a DFA.</h4>
+<p><strong>Model Answer:</strong></p>
+<ul>
+<li><strong>(a) Usage &amp; \(\mathrm{ECLOSE}\) Computation:</strong> \(\varepsilon\)-transitions let a finite automaton shift state spontaneously without consuming input. They are essential in: (1) Thompson's RE-to-FA compilation (gluing union, concatenation, and star blocks cleanly), (2) modeling optional subpatterns (such as optional <code>+</code>/<code>-</code> signs in numeric literals), and (3) converting multi-accept DFAs into reversed NFAs.
+<br>To compute \(\mathrm{ECLOSE}(q)\), start with set \(S=\{q\}\) and repeatedly add any state reachable from a state in \(S\) along a single \(\varepsilon\)-arc until no new states appear. For example, in the 4-state \(\varepsilon\)-NFA where \(q_0 \xrightarrow{\varepsilon} q_1, q_2\) and \(q_1 \xrightarrow{\varepsilon} q_3\): \(\mathrm{ECLOSE}(q_0)=\{q_0, q_1, q_2, q_3\}\), \(\mathrm{ECLOSE}(q_1)=\{q_1, q_3\}\), \(\mathrm{ECLOSE}(q_2)=\{q_2\}\), \(\mathrm{ECLOSE}(q_3)=\{q_3\}\).</li>
+<li><strong>(b) Comparison Table:</strong> See the 7-row formal comparison matrix above contrasting transition codomains (\(Q\) vs \(\mathcal{P}(Q)\)), \(\varepsilon\)-moves, trap states, start configurations, language power (all regular), and simulation complexities.</li>
+<li><strong>(c) Full Conversion of \(\{p, q, r\}\) \(\varepsilon\)-NFA:</strong>
+<div class="table-wrap"><table>
+<tr><th>DFA State Subset</th><th>Input <code>a</code>: \(\mathrm{ECLOSE}(\delta(S,a))\)</th><th>Input <code>b</code>: \(\mathrm{ECLOSE}(\delta(S,b))\)</th><th>Accepting?</th></tr>
+<tr><td>\(\to *A = \{p, q, r\}\)</td><td>\(\mathrm{ECLOSE}(\{q, p, r\}) = \{p, q, r\} = A\)</td><td>\(\mathrm{ECLOSE}(\{p, r\}) = \{p, q, r\} = A\)</td><td><strong>Yes</strong> (\(r\in A\))</td></tr>
+</table></div>
+Formal equivalent DFA: \(D = (\{A\}, \{a, b\}, \delta_D, A, \{A\})\) accepting \((a+b)^*\).</li>
+</ul>
+<div class="answer"><strong>Verification:</strong> Check \(\varepsilon \in L(D)\) because \(r \in \mathrm{ECLOSE}(p)\); check <code>a</code> via \(p\xrightarrow{\varepsilon}r\xrightarrow{a}r\) and <code>b</code> via \(p\xrightarrow{b}r\). All strings in \((a+b)^*\) are accepted!</div>
 </div>
 </section>
       <section class="note-section" id="applications">
-<div class="kicker">Compiler design, regex engines &amp; hardware</div>
-<h2 class="section-title">6. Real-world applications of finite automata</h2>
-<p>Finite automata serve as the execution core in software engineering wherever fixed-memory pattern validation or sequential state control is needed.</p>
+<div class="kicker">Compilers, regex engines, protocols &amp; hardware</div>
+<h2 class="section-title">8. Real-world applications of finite automata</h2>
+<p>Every high-speed pattern recognition or bounded-state control system in computer engineering compiles down to a Deterministic Finite Automaton.</p>
 <ul>
-<li><strong>1. Lexical Analysis (Scanners like Lex / Flex):</strong> Token specifications (identifiers, floating literals, keywords) are written as regexes, compiled into NFAs, merged into one minimized DFA, and executed in \(O(1)\) per input character.</li>
-<li><strong>2. Pattern Searching &amp; Text Editors (<code>grep</code>, IDEs):</strong> Searching a file of length \(N\) for keyword patterns runs in deterministic \(O(N)\) linear time using a compiled finite automaton without backtracking.</li>
-<li><strong>3. Communication Protocols &amp; Digital Hardware:</strong> TCP connection lifecycles (<code>LISTEN</code>, <code>SYN_SENT</code>, <code>ESTABLISHED</code>) and sequential clocked circuits (vending machines, traffic lights) are specified and verified as finite state machines.</li>
+<li><strong>1. Compiler Lexical Analysis (Lex / Flex Scanners):</strong> Programming language tokens (identifiers, integer/float literals, keywords, punctuation) are specified as Regular Expressions. Scanner generators compile all token REs into NFAs via Thompson's construction, merge them under a fresh start state via \(\varepsilon\)-transitions, convert the combined \(\varepsilon\)-NFA into a single minimized DFA, and emit a C lookup table <code>next_state = T[state][char]</code> running in strictly \(O(N)\) linear time! Priority tie-breaking ("maximal munch" longest match + earliest rule wins) resolves keyword <code>if</code> vs identifier <code>iffy</code> cleanly.</li>
+<li><strong>2. High-Speed Text Search (<code>grep</code>, KMP, Aho-Corasick &amp; Network IDS):</strong> Searching gigabytes of text or network packets (Snort/Suricata intrusion detection) for patterns avoids exponential backtracking (ReDoS) by simulating DFA states directly in \(O(N)\) time.</li>
+<li><strong>3. Communication Protocol Verification:</strong> Network protocols such as TCP (<code>CLOSED</code>, <code>LISTEN</code>, <code>SYN_SENT</code>, <code>SYN_RCVD</code>, <code>ESTABLISHED</code>, <code>FIN_WAIT_1</code>, <code>TIME_WAIT</code>) are formally specified and deadlock-checked as finite state machines.</li>
+<li><strong>4. Sequential Digital Hardware Controllers:</strong> Synchronous Mealy and Moore FSMs implement traffic light controllers, vending machines, elevator logic, and CPU instruction fetch-decode control units in Verilog/VHDL.</li>
 </ul>
 
-<figure class="visual-figure" role="group" aria-label="Lexical analyzer token pipeline using DFA"><div class="visual-frame"><svg viewBox="0 0 820 135" role="img" aria-label="Regex to DFA compiler lexical scanning flow">
-<defs><marker id="lexarr" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto"><path d="M0 0 L8 3.5 L0 7 Z" fill="#986b60"/></marker></defs>
+<figure class="visual-figure" role="group" aria-label="Lexical analyzer token pipeline using DFA"><div class="visual-frame"><svg viewBox="0 0 820 145" role="img" aria-label="Compiler regex to minimized DFA lexical scanning pipeline">
+<defs><marker id="lex1arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 9 5 L 0 9 z" fill="#482c2d"/></marker></defs>
 <g fill="#eadbd1" stroke="#b88d78" stroke-width="1.5">
-<rect x="20" y="34" width="165" height="60" rx="8"/><rect x="230" y="34" width="165" height="60" rx="8"/>
-<rect x="440" y="34" width="165" height="60" rx="8"/><rect x="650" y="34" width="150" height="60" rx="8" fill="#55715e" stroke="#364b3d"/>
+<rect x="20" y="34" width="165" height="68" rx="8"/><rect x="230" y="34" width="165" height="68" rx="8"/>
+<rect x="440" y="34" width="165" height="68" rx="8"/><rect x="650" y="34" width="150" height="68" rx="8" fill="#55715e" stroke="#364b3d"/>
 </g>
-<g class="vdark" font-size="13"><text x="102" y="57">Token Regexes</text><text x="102" y="77">[a-z][a-z0-9]*</text>
-<text x="312" y="57">NFA Union</text><text x="312" y="77">Thompson + epsilon</text>
-<text x="522" y="57">Minimized DFA</text><text x="522" y="77">Subset + Hopcroft</text></g>
-<g class="vtext" font-size="13"><text x="725" y="57">Fast Scanner</text><text x="725" y="77">O(N) Token Stream</text></g>
-<g class="vedge" marker-end="url(#lexarr)"><path d="M185 64 H227"/><path d="M395 64 H437"/><path d="M605 64 H647"/></g>
-</svg></div><figcaption>How compilers turn human-readable regular expressions into linear-time DFA scanners.</figcaption></figure>
+<g class="vdark" font-size="12.5"><text x="102" y="57" font-weight="bold">1. Token Regexes</text><text x="102" y="80">[a-z][a-z0-9]*</text>
+<text x="312" y="57" font-weight="bold">2. Combined e-NFA</text><text x="312" y="80">Thompson Union</text>
+<text x="522" y="57" font-weight="bold">3. Minimized DFA</text><text x="522" y="80">Subset + Hopcroft</text></g>
+<g class="vtext" font-size="12.5"><text x="725" y="57">4. Fast Scanner</text><text x="725" y="80">O(N) Token Stream</text></g>
+<g stroke="#482c2d" stroke-width="1.7" fill="none" marker-end="url(#lex1arr)"><path d="M185 68 H227"/><path d="M395 68 H437"/><path d="M605 68 H647"/></g>
+</svg></div><figcaption>Compiler lexical scanner pipeline compiling token regexes into a single linear-time DFA table.</figcaption></figure>
 
-<div class="deepwalk" id="dw-lexer">
-<h3 class="subsection-title">Worked trace: DFA scanner validating a programming identifier</h3>
-<p>Identifier regex: \(L = \text{letter} \cdot (\text{letter} + \text{digit})^*\). States: \(q_0 \xrightarrow{\text{letter}} q_1^*\) (accept loop on letter/digit), while \(q_0 \xrightarrow{\text{digit}} q_{\text{dead}}\).</p>
-<div class="step"><strong>Input <code>rate2</code>:</strong> \(q_0 \xrightarrow{\text{r}} q_1 \xrightarrow{\text{a}} q_1 \xrightarrow{\text{t}} q_1 \xrightarrow{\text{e}} q_1 \xrightarrow{2} q_1 \in F\) (Valid Identifier Token).</div>
-<div class="step"><strong>Input <code>2rate</code>:</strong> \(q_0 \xrightarrow{2} q_{\text{dead}} \xrightarrow{\text{r}} q_{\text{dead}}\dots\) (Rejected immediately at character 1).</div>
-<div class="result"><strong>Why Lexers Use DFAs:</strong> Exactly one table lookup <code>state = table[state][char]</code> per character — zero recursion, zero backtracking.</div>
+<div class="deepwalk" id="dw-lexer-app">
+<h3 class="subsection-title">Step-by-step worked trace: Maximal-munch Lexical Scanner DFA</h3>
+<p>Suppose a lexer recognizes keywords (<code>if</code>) and identifiers (<code>[a-z][a-z0-9]*</code>) using merged states: \(q_0\) (start), \(q_1^*\) (<code>i</code> &rarr; ID), \(q_2^*\) (<code>if</code> &rarr; KEYWORD), \(q_{\text{id}}^*\) (ID), and \(q_d\) (dead):</p>
+<div class="step"><strong>Step 1 &mdash; Input <code>if </code> (followed by delimiter):</strong> \(q_0 \xrightarrow{\text{i}} q_1^* \xrightarrow{\text{f}} q_2^*\) (no transition on space &rArr; longest match reached is <code>q_2*</code> &rArr; emit <code>KEYWORD(if)</code>!).</div>
+<div class="step"><strong>Step 2 &mdash; Input <code>iffy</code>:</strong> \(q_0 \xrightarrow{\text{i}} q_1^* \xrightarrow{\text{f}} q_2^* \xrightarrow{\text{f}} q_{\text{id}}^* \xrightarrow{\text{y}} q_{\text{id}}^*\) &rArr; maximal munch continues past <code>if</code> and emits <code>ID(iffy)</code> rather than splitting into <code>if</code> + <code>fy</code>!</div>
+<div class="step"><strong>Step 3 &mdash; Input <code>2sum</code>:</strong> \(q_0 \xrightarrow{2} q_d\) (digit cannot begin an identifier &rArr; lexical error or integer literal token).</div>
+<div class="result"><strong>Why DFAs Power Lexers:</strong> Tokenizing a 100,000-line file takes strictly 1 array lookup per character with zero recursion or backtracking.</div>
 </div>
 
-<div class="pyq"><div class="meta">PYQ · Unit I · 5 marks</div>
-<h4>Discuss two real-world computer science applications of Finite Automata.</h4>
-<p>Explain <strong>(1) Compiler Lexical Analysis</strong> (converting token regular expressions to a single minimized DFA for linear-time tokenization) and <strong>(2) Text Pattern Searching / Protocol Verification</strong> (exact substring matching via KMP/automata and modeling TCP state transitions), citing \(O(N)\) execution time and bounded memory.</p>
+<div class="pyq"><div class="meta">PYQ &middot; Unit I &middot; 5 marks &middot; toc-q15</div>
+<h4>Discuss two real-world computer science applications of Finite Automata and Regular Expressions.</h4>
+<p><strong>Model Answer:</strong></p>
+<ol>
+<li><strong>Compiler Lexical Analysis (Lex / Flex):</strong> The lexical analyzer reads source code character streams and partitions them into tokens (identifiers, keywords, operators, numeric constants). Each token family is declared as a Regular Expression (e.g., identifier <code>[a-zA-Z_][a-zA-Z0-9_]*</code>). Tools like Flex combine all token REs using Thompson's \(\varepsilon\)-NFA construction, determinize via subset construction, minimize the DFA, and emit a deterministic transition table that tokenizes files in \(O(N)\) linear time with maximal-munch longest matching.</li>
+<li><strong>Text Pattern Searching &amp; Intrusion Detection (<code>grep</code>, KMP, Aho-Corasick):</strong> Text editors, UNIX utilities (<code>grep</code>, <code>awk</code>), and high-throughput Network Intrusion Detection Systems (Snort, Suricata) compile search signatures into finite automata. Unlike naive backtracking regex engines that suffer exponential blowup, DFA-driven matchers inspect each incoming byte once in deterministic \(O(1)\) time per character.</li>
+</ol>
+<div class="answer"><strong>Bonus Application:</strong> Sequential digital circuits (Mealy/Moore FSMs) and TCP/HTTP protocol state verification also model states and transitions directly as DFAs.</div>
 </div>
 </section>
       <section class="note-section" id="revision">
-<h2 class="section-title">7. Unit I PYQ map and final checklist</h2>
+<div class="kicker">Complete Unit I exam synthesis</div>
+<h2 class="section-title">9. Unit I PYQ map &amp; final checklist</h2>
 <div class="table-wrap"><table>
-<tr><th>Exam Paper &amp; Question</th><th>Syllabus Topic Tested</th><th>Core Verification Technique</th></tr>
-<tr><td>Feb 2024 Q1a, Q1b; 2025 Q1a; Jan 2026 Q1b</td><td>DFA Construction (mod 5, parity, <code>000</code>, no <code>aab</code>)</td><td>Draw dead/trap state, check every state has \(|\Sigma|\) arrows, trace test input</td></tr>
-<tr><td>Feb 2024 Q1c, Q2a; 2025 Q2b; Jan 2026 Q2b</td><td>NFA, Complement Non-Closure, Subset Construction</td><td>Show counterexample branch for NFA complement; tabulate lazy reachable sets</td></tr>
-<tr><td>Feb 2024 Q2c; 2025 Q1c, Q2c; Jan 2026 Q2a, Q2c</td><td>Epsilon-Closure &amp; \(\varepsilon\)-NFA to DFA Conversion</td><td>Compute \(\mathrm{ECLOSE}\) recursively; apply \(\delta'(S,a)=\mathrm{ECLOSE}(\delta(S,a))\)</td></tr>
+<tr><th>Exam Paper &amp; Question</th><th>Topic Tested</th><th>Key Verification Formula / Rule</th></tr>
+<tr><td>Jan 2026 Q1a, Q1c; Feb 2024 Q2b; 2025 Q2a</td><td>Central concepts, \(\Sigma^*\), \(L_1 L_2\), DFA 5-tuple &amp; \(\hat{\delta}\)</td><td>\(\emptyset^*=\{\varepsilon\}\), \(\hat{\delta}(q,xa)=\delta(\hat{\delta}(q,x),a)\)</td></tr>
+<tr><td>Feb 2024 Q1a, Q1b; 2025 Q1a,b; Jan 2026 Q1b; CIE-1 Q3a</td><td>DFA Designs (mod 5, parities, <code>000</code>, no-<code>aab</code>, <code>w(ab+ba)</code>)</td><td>\(\delta(q_r,b)=q_{(2r+b)\bmod k}\); total out-degree \(=|\Sigma|\)</td></tr>
+<tr><td>Feb 2024 Q1c, Q2a; 2025 Q2b; Jan 2026 Q2b</td><td>NFA, Complement Non-Closure, Lazy Subset Construction</td><td>Counterexample \(L=\{a\}\); \(\delta_D(S,a)=\bigcup_{p\in S}\delta_N(p,a)\)</td></tr>
+<tr><td>Feb/Mar 2025 Q1c, Q2c; Jan 2026 Q2a, Q2c; CIE-1 Q2a</td><td>\(\varepsilon\)-NFA, \(\mathrm{ECLOSE}\), \(\varepsilon\)-NFA &rarr; DFA, Applications</td><td>\(\delta_D(S,a)=\mathrm{ECLOSE}(\delta(S,a))\); Lexers &amp; <code>grep</code></td></tr>
 </table></div>
-<h3 class="subsection-title">Final self-check</h3>
+<h3 class="subsection-title">Final self-check before Unit II</h3>
 <ol>
-<li>State the difference between \(\Sigma^+\) and \(\Sigma^*\), and between \(\emptyset\) and \(\{\varepsilon\}\).</li>
-<li>Design a modulo-5 DFA and trace \(1010_2\) through \(\hat{\delta}(q_0, 1010)\).</li>
-<li>Show why swapping accepting states fails on an NFA with dead/non-accepting choices.</li>
-<li>Execute subset construction lazily on an NFA ending in <code>01</code>.</li>
-<li>Compute \(\mathrm{ECLOSE}\) for every state and build the equivalent DFA table from an \(\varepsilon\)-NFA.</li>
+<li>Distinguish \(\emptyset\) vs \(\{\varepsilon\}\), and \(\Sigma^+\) vs \(\Sigma^*\), and prove \((xy)^R = y^R x^R\) by induction on \(|y|\).</li>
+<li>Construct the 5-state modulo-5 DFA and trace \(1010_2\) (Accept) and \(1101_2\) (Reject) via \(\hat{\delta}\).</li>
+<li>Explain with a concrete counterexample why flipping \(F\) in an NFA fails to accept \(\overline{L}\).</li>
+<li>Execute Lazy Subset Construction on the 3-state suffix-<code>01</code> NFA and the 2nd-symbol-from-right=<code>1</code> NFA.</li>
+<li>Compute \(\mathrm{ECLOSE}\) for \(0^*1^*2^*\) and the \(\{p,q,r\}\) \(\varepsilon\)-NFA and verify every entry of the resulting DFA table.</li>
 </ol>
 </section>
 

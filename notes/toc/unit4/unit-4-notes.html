@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Unit 4: Pushdown Automata (PDA) | TOC Notes | SEM 5 ISE</title>
-  <meta name="description" content="Syllabus-aligned study notes for Theory of Computation (24IS54) Unit 4: Pushdown Automata model, IDs, Final State vs Empty Stack, DPDA vs NPDA, and CFG-to-PDA equivalence with 2024-2026 solved PYQs.">
+  <title>Unit 4: Pushdown Automata & CFL Properties | TOC Notes | SEM 5 ISE</title>
+  <meta name="description" content="Complete syllabus-aligned study notes for Theory of Computation (24IS54) Unit 4: PDA 7-tuple, IDs, L(P) vs N(P), DPDA vs NPDA, CFG-PDA equivalence, CFL Pumping Lemma, Closure & CYK with 2024-2026 solved PYQs.">
 
   <!-- Prevent Theme Flash -->
   <script>
@@ -85,11 +85,14 @@
         <ol class="toc-list">
           <li class="toc-item"><a href="#study-guide" class="toc-link">How to use this guide</a></li>
           <li class="toc-item"><a href="#overview" class="toc-link">1. Unit IV overview</a></li>
-          <li class="toc-item"><a href="#pda-model" class="toc-link">2. Pushdown Automaton: 7-tuple, model & IDs</a></li>
-          <li class="toc-item"><a href="#acceptance" class="toc-link">3. Acceptance modes: Final state vs Empty stack</a></li>
-          <li class="toc-item"><a href="#dpda-npda" class="toc-link">4. Deterministic PDA vs Non-Deterministic PDA</a></li>
-          <li class="toc-item"><a href="#cfg-to-pda" class="toc-link">5. Equivalence of CFG and PDA</a></li>
-          <li class="toc-item"><a href="#revision" class="toc-link">6. Unit IV PYQ map & checklist</a></li>
+          <li class="toc-item"><a href="#pda-model" class="toc-link">2. PDA architecture, 7-tuple, notation & IDs</a></li>
+          <li class="toc-item"><a href="#acceptance" class="toc-link">3. Acceptance modes: Final State vs Empty Stack</a></li>
+          <li class="toc-item"><a href="#pda-constructions" class="toc-link">4. Step-by-step DPDA & NPDA constructions with ID traces</a></li>
+          <li class="toc-item"><a href="#dpda-npda" class="toc-link">5. Deterministic PDA (DPDA) vs NPDA</a></li>
+          <li class="toc-item"><a href="#cfg-pda-equiv" class="toc-link">6. Equivalence of CFG and PDA</a></li>
+          <li class="toc-item"><a href="#cfl-pumping" class="toc-link">7. Pumping Lemma for Context-Free Languages</a></li>
+          <li class="toc-item"><a href="#cfl-properties" class="toc-link">8. Closure & decision properties of CFLs (CYK)</a></li>
+          <li class="toc-item"><a href="#revision" class="toc-link">9. Unit IV PYQ map & final checklist</a></li>
         </ol>
       </nav>
     </aside>
@@ -97,9 +100,9 @@
 
     <main class="notes-main" id="main-content">
       <header class="notes-header-card" id="hero">
-        <div class="header-mono-label">24IS54 &middot; UNIT 4 &middot; ~45 min read</div>
-        <h1 class="notes-headline">Pushdown Automata (PDA)</h1>
-        <p class="notes-subheadline">PDA Working Model &amp; IDs &middot; Acceptance by Final State vs Empty Stack &middot; DPDA vs NPDA &middot; Equivalence of PDA and CFG — with 2024–2026 solved PYQs.</p>
+        <div class="header-mono-label">24IS54 &middot; UNIT 4 &middot; ~60 min read</div>
+        <h1 class="notes-headline">Pushdown Automata &amp; Properties of CFLs</h1>
+        <p class="notes-subheadline">PDA 7-Tuple, Notation &amp; IDs &middot; Final State vs Empty Stack &middot; DPDA vs NPDA &middot; CFG &harr; PDA Equivalence &middot; CFL Pumping Lemma, Closure &amp; CYK — with 2024&ndash;2026 solved PYQs.</p>
 
         <div class="syllabus-card">
           <div class="syllabus-header-row">
@@ -107,9 +110,9 @@
             <span>OFFICIAL SYLLABUS TOPICS COVERED</span>
           </div>
           <ul class="syllabus-list">
-            <li><strong>The Pushdown Automata:</strong> 7-tuple model, graphical notation, Instantaneous Descriptions \((q,w,\gamma)\), languages accepted by Final State \(L(P)\) &amp; Empty Stack \(N(P)\).</li>
-            <li><strong>Equivalence of PDA &amp; CFG:</strong> Direct top-down simulation converting any CFG to an empty-stack PDA &amp; triple construction overview.</li>
-            <li><strong>Deterministic Pushdown Automata:</strong> Formal DPDA rules, DPDA vs NPDA power gap, and balanced/counting PDA traces.</li>
+            <li><strong>Pushdown Automata Model:</strong> 7-tuple \((Q,\Sigma,\Gamma,\delta,q_0,Z_0,F)\), graphical notation, Instantaneous Descriptions \((q,w,\gamma)\), Final State \(L(P)\) &harr; Empty Stack \(N(P)\).</li>
+            <li><strong>DPDA, NPDA &amp; Equivalence:</strong> Determinism criteria, DCFL vs CFL (\(wCw^R\) vs \(ww^R\)), \(a^n b^{3n}\), \(n_a=n_b\), single-state CFG&rarr;PDA &amp; <code>[p,A,q]</code> PDA&rarr;CFG conversions.</li>
+            <li><strong>Properties of CFLs:</strong> Bar-Hillel CFL Pumping Lemma (\(a^n b^n c^n\), \(ww\)), closure (\(\cup,\cdot,*,R,\cap\text{Reg}\)) vs non-closure (\(\cap,\overline{L}\)), and CYK \(O(n^3)\) membership.</li>
           </ul>
         </div>
         <div class="source-links-card">
@@ -120,152 +123,488 @@
 
       
       <section class="note-section" id="study-guide">
-<div class="kicker">24IS54 · Syllabus-aligned edition</div>
+<div class="kicker">24IS54 &middot; Syllabus-aligned master edition</div>
 <h2 class="section-title">How to use this guide</h2>
-<p>Unit IV strictly follows the <strong>24IS54 Unit IV syllabus</strong>: <strong>Pushdown Automata Model &amp; Graphical Notation</strong> &rarr; <strong>Instantaneous Descriptions (ID)</strong> &rarr; <strong>Languages of a PDA (Final State vs Empty Stack)</strong> &rarr; <strong>Deterministic vs Non-Deterministic PDA</strong> &rarr; <strong>Equivalence of PDA &amp; CFG (Direct CFG-to-PDA Construction)</strong>.</p>
-<div class="callout good"><strong>Top exam convention rule:</strong> Every PDA design must state (1) the 7-tuple \(M=(Q,\Sigma,\Gamma,\delta,q_0,Z_0,F)\), (2) whether acceptance is by <strong>Final State \(L(P)\)</strong> or <strong>Empty Stack \(N(P)\)</strong>, and (3) a step-by-step \(\vdash\) ID trace for the exam's sample string!</div>
-<span class="tag">PDA 7-Tuple &amp; IDs</span><span class="tag">L(P) vs N(P)</span><span class="tag">DPDA vs NPDA</span><span class="tag">CFG to PDA</span><span class="tag">2024–2026 PYQs</span>
+<p>Unit IV pairs <strong>Pushdown Automata (PDA)</strong> &mdash; the machine recognizers corresponding exactly to Context-Free Grammars &mdash; with the formal <strong>Properties of Context-Free Languages</strong> (Hopcroft, Motwani &amp; Ullman Chapters 6 and 7). Coverage spans: <strong>PDA Architecture, 7-Tuple &amp; Graphical Notation</strong> &rarr; <strong>Instantaneous Descriptions (ID)</strong> &rarr; <strong>Acceptance by Final State \(L(P)\) vs Empty Stack \(N(P)\) &amp; Mutual Conversion</strong> &rarr; <strong>DPDA vs NPDA Constructions &amp; Traces</strong> &rarr; <strong>Equivalence of CFG &amp; PDA (CFG&rarr;PDA and <code>[p,A,q]</code> PDA&rarr;CFG)</strong> &rarr; <strong>CFL Pumping Lemma</strong> &rarr; <strong>Closure &amp; Decision Properties (CYK Algorithm)</strong>.</p>
+<div class="callout good"><strong>Exam presentation checklist:</strong> For every 8&ndash;10 mark PDA design problem, always write: (1) the formal 7-tuple \(P=(Q,\Sigma,\Gamma,\delta,q_0,Z_0,F)\), (2) whether acceptance is by <strong>Final State \(L(P)\)</strong> or <strong>Empty Stack \(N(P)\)</strong>, (3) every transition rule \(\delta(q, a, X)\) clearly labeled, and (4) a complete \(\vdash\) Instantaneous Description trace from \((q_0, w, Z_0)\) to acceptance!</div>
+<span class="tag">PDA 7-Tuple &amp; IDs</span><span class="tag">L(P) &harr; N(P)</span><span class="tag">DPDA vs NPDA</span><span class="tag">CFG &harr; PDA</span><span class="tag">CFL Pumping Lemma</span><span class="tag">CYK &amp; Closure</span>
 </section>
       <section class="note-section" id="overview">
-<div class="kicker">CO4 · Stack memory &amp; context-free recognition</div>
+<div class="kicker">CO4 &middot; Stack memory &amp; CFL boundaries</div>
 <h2 class="section-title">1. Unit IV overview</h2>
+<p>Why can a Finite Automaton recognize \((ab)^*\) yet fail on \(a^n b^n\) or balanced parentheses? Finite state memory saturates once nesting depth exceeds \(|Q|\). Attaching a single unbounded <strong>Last-In First-Out (LIFO) Stack</strong> to an \(\varepsilon\)-NFA solves arbitrary nested matching &mdash; giving us the <strong>Pushdown Automaton (PDA)</strong>, which recognizes the exact class of Context-Free Languages.</p>
 <div class="table-wrap"><table>
-<tr><th>Syllabus Module</th><th>Topics Covered</th><th>Key Exam Deliverables</th></tr>
-<tr><td><strong>PDA Working &amp; IDs</strong></td><td>Finite control + LIFO stack, 7-tuple, transition notation, \((q, w, \gamma) \vdash^* (q', w', \gamma')\)</td><td>Draw PDA block schematic &amp; trace exact ID sequence for strings</td></tr>
-<tr><td><strong>Languages &amp; Acceptance</strong></td><td>Final state acceptance \(L(P)\) vs Empty stack \(N(P)\) &amp; equivalence</td><td>Write formal set definitions &amp; explain empty-stack conversion</td></tr>
-<tr><td><strong>DPDA vs NPDA</strong></td><td>Determinism constraints, expressive gap (<code>ww^R</code> vs <code>wCw^R</code>)</td><td>Diagnose whether given transition set is DPDA or NPDA</td></tr>
-<tr><td><strong>PDA &amp; CFG Equivalence</strong></td><td>Single-state empty-stack PDA from any CFG, PDA-to-CFG overview</td><td>Convert CFGs directly into stack-simulation transitions \(\delta(q,\varepsilon,A)\)</td></tr>
+<tr><th>Syllabus Module</th><th>Core Formalisms &amp; Theorems</th><th>Exam Deliverables</th></tr>
+<tr><td><strong>PDA Model &amp; IDs</strong></td><td>7-tuple \((Q,\Sigma,\Gamma,\delta,q_0,Z_0,F)\), LIFO stack, arc notation <code>a, X / alpha</code>, IDs <code>(q, w, gamma)</code></td><td>Draw Input-Control-Stack diagram; explain stack ops &amp; trace \(\vdash\) sequences</td></tr>
+<tr><td><strong>Final State vs Empty Stack</strong></td><td>\(L(P)\) vs \(N(P)\), sentinel \(X_0\) mutual conversion proofs</td><td>State formal set definitions; convert between \(L(P)\) and \(N(P)\) cleanly</td></tr>
+<tr><td><strong>DPDA &amp; NPDA Designs</strong></td><td>Determinism constraints, \(\mathrm{DCFL} \subsetneq \mathrm{CFL}\) (\(wCw^R\) vs \(ww^R\)), \(a^n b^{3n}\), \(n_a=n_b\)</td><td>Design &amp; trace DPDAs/NPDAs; verify whether a transition table is DPDA or NPDA</td></tr>
+<tr><td><strong>CFG &harr; PDA Equivalence</strong></td><td>Single-state LMD simulator (<code>delta(q, eps, A)</code>), triple <code>[p, A, q]</code> PDA&rarr;CFG construction</td><td>Convert Jan 2026 / 2025 / 2024 CFGs to empty-stack PDAs; derive <code>[p, A, q]</code> rules</td></tr>
+<tr><td><strong>Properties of CFLs</strong></td><td>CFL Pumping Lemma (<code>z=uvwxy</code>), closure (\(\cup,\cdot,*,R,\cap\text{Reg}\)), non-closure (\(\cap,\overline{L}\)), CYK \(O(n^3)\)</td><td>Prove \(a^n b^n c^n, ww\) not CFL; prove non-closure under \(\cap\); run CYK DP table</td></tr>
 </table></div>
 </section>
       <section class="note-section" id="pda-model">
 <div class="kicker">Finite control augmented with LIFO stack</div>
-<h2 class="section-title">2. Pushdown Automaton working model, graphical notation &amp; IDs</h2>
-<p>A <strong>Pushdown Automaton (PDA)</strong> augments an \(\varepsilon\)-NFA with an infinite <strong>LIFO Stack</strong> so it can remember unbounded nesting counts (like \(a^n b^n\) or matched parentheses) that finite states alone cannot store.</p>
+<h2 class="section-title">2. Pushdown Automaton: 7-tuple, graphical notation &amp; IDs</h2>
+<p>A <strong>Pushdown Automaton (PDA)</strong> consists of three interacting components: (1) a <strong>read-only input tape</strong> scanned left-to-right, (2) a <strong>finite state control unit</strong>, and (3) an <strong>unbounded LIFO stack</strong> whose top symbol is inspected and rewritten at every move.</p>
 
-<div class="formula math-equation"><div class="equation-heading">PDA 7-tuple &amp; Instantaneous Description (ID) relation</div><div class="math-render">\[P = (Q,\ \Sigma,\ \Gamma,\ \delta,\ q_0,\ Z_0,\ F),\qquad (q,\ a w,\ X\beta) \vdash (p,\ w,\ \alpha\beta)\ \text{ if }(p,\alpha)\in\delta(q,a,X)\]</div></div>
-
-<figure class="visual-figure" role="group" aria-label="PDA hardware schematic: Input Tape, Finite Control, LIFO Stack"><div class="visual-frame"><svg viewBox="0 0 820 205" role="img" aria-label="PDA components: Read-only input tape, finite control unit, and unbounded stack">
-<defs><marker id="pdarr" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto"><path d="M0 0 L8 3.5 L0 7 Z" fill="#986b60"/></marker></defs>
-<g fill="#f8efe7" stroke="#b88d78" stroke-width="1.5">
-<rect x="65" y="25" width="60" height="42"/><rect x="125" y="25" width="60" height="42"/><rect x="185" y="25" width="60" height="42" fill="#e6cfc0"/><rect x="245" y="25" width="60" height="42"/><rect x="305" y="25" width="60" height="42"/>
-</g>
-<g class="vdark" font-size="16"><text x="95" y="46">a</text><text x="155" y="46">a</text><text x="215" y="46">b</text><text x="275" y="46">b</text><text x="335" y="46">...</text></g>
-<text x="215" y="13" class="vlabel" text-anchor="middle">Read-Only Input Tape (left to right)</text>
-<rect x="130" y="110" width="175" height="65" rx="10" fill="#702d3c" stroke="#4b2028" stroke-width="1.5"/>
-<text x="217" y="135" class="vtext" font-size="15">Finite Control</text><text x="217" y="156" class="vtext" font-size="12">State q in Q</text>
-<g fill="#eadbd1" stroke="#b88d78" stroke-width="1.4">
-<rect x="520" y="55" width="120" height="36"/><rect x="520" y="91" width="120" height="36"/><rect x="520" y="127" width="120" height="36"/>
-</g>
-<g class="vdark" font-size="14"><text x="580" y="73">Top: a</text><text x="580" y="109">a</text><text x="580" y="145">Bottom: Z0</text></g>
-<text x="580" y="34" class="vlabel" text-anchor="middle">Unbounded LIFO Stack (Gamma)</text>
-<g class="vedge" marker-end="url(#pdarr)"><path d="M215 68 V106"/><path d="M308 142 H514"/></g>
-<text x="412" y="130" class="vlabel" text-anchor="middle">Push / Pop / Replace Top</text>
-</svg></div><figcaption>Operational architecture of a PDA: Finite Control reads input symbol a and top-of-stack symbol X, updates state, and replaces X with string gamma.</figcaption></figure>
+<div class="formula math-equation"><div class="equation-heading">Formal 7-tuple of a PDA &amp; single-step ID move</div><div class="math-render">\[P = (Q,\ \Sigma,\ \Gamma,\ \delta,\ q_0,\ Z_0,\ F),\qquad \delta: Q \times (\Sigma \cup \{\varepsilon\}) \times \Gamma \to \mathcal{P}_{\text{fin}}(Q \times \Gamma^*),\qquad (q,\ aw,\ X\beta) \vdash (p,\ w,\ \alpha\beta)\ \text{ iff }(p,\alpha)\in\delta(q,a,X)\]</div></div>
 
 <ul>
-<li><strong>Graphical Arc Label Convention:</strong> An edge labeled \(a,\ X / \alpha\) from \(q\) to \(p\) means: in state \(q\), read input \(a\) (or \(\varepsilon\) without advancing tape), pop top stack symbol \(X\), transition to \(p\), and push string \(\alpha\) (leftmost symbol becomes new top of stack; \(\alpha=\varepsilon\) purely pops \(X\)).</li>
-<li><strong>Instantaneous Description (ID):</strong> Triple \((q, w, \gamma)\) recording current state \(q\), remaining unread input \(w\), and complete stack contents \(\gamma\) (top at left).</li>
+<li><strong>\(Q\):</strong> Finite set of control states; <strong>\(\Sigma\):</strong> finite input alphabet; <strong>\(\Gamma\):</strong> finite stack alphabet (includes input markers plus stack bottom \(Z_0\)).</li>
+<li><strong>\(q_0 \in Q\):</strong> Initial state; <strong>\(Z_0 \in \Gamma\):</strong> Initial bottom-of-stack sentinel placed on the stack at startup; <strong>\(F \subseteq Q\):</strong> Set of accepting states.</li>
+<li><strong>Graphical Edge Notation <code>a, X / alpha</code>:</strong> An arrow from state \(q\) to state \(p\) labeled \(a,\ X / \alpha\) specifies \((p, \alpha) \in \delta(q, a, X)\). Remember the <strong>leftmost-is-top convention</strong>:
+  <br>&bull; <strong>Push \(Y\):</strong> \(\alpha = Y X\) (top \(X\) is replaced by \(YX\), placing \(Y\) on top of \(X\), e.g. <code>a, Z0 / AZ0</code>).
+  <br>&bull; <strong>Pop \(X\):</strong> \(\alpha = \varepsilon\) (top \(X\) is removed, e.g. <code>b, A / eps</code>).
+  <br>&bull; <strong>Replace / Keep:</strong> \(\alpha = X\) (no net change) or \(\alpha = Y\) (overwrite top \(X\) with \(Y\)).</li>
+<li><strong>Instantaneous Description (ID):</strong> Triple \((q, w, \gamma) \in Q \times \Sigma^* \times \Gamma^*\) recording current state \(q\), unread input suffix \(w\), and complete stack contents \(\gamma\) (top symbol at left). Multi-step moves use reflexive-transitive closure \(\vdash^*\). Note the <em>stack-invariance lemma</em>: if \((q, x, \alpha) \vdash^* (p, y, \beta)\), then appending any unread input suffix \(u\) or lower stack \(\eta\) preserves the computation: \((q, xu, \alpha\eta) \vdash^* (p, yu, \beta\eta)\).</li>
 </ul>
 
-<div class="deepwalk" id="dw-pda-wcr">
-<h3 class="subsection-title">Detailed PYQ solution: Design PDA for \(wCw^R\) &amp; trace <code>abCba</code> — Feb/Mar 2025 Q7c (10 marks)</h3>
-<p><strong>Design Strategy:</strong> Push <code>a</code> and <code>b</code> before <code>C</code>; on <code>C</code>, stay stack unchanged and jump to matching phase; after <code>C</code>, pop matching top for each symbol; on end of input accept in \(q_f\).</p>
-<div class="step"><strong>Transitions:</strong>
-<br>\(\delta(q_0, a, Z_0)=\{(q_0, aZ_0)\},\ \delta(q_0, b, Z_0)=\{(q_0, bZ_0)\}\), &nbsp; \(\delta(q_0, a, a)=\{(q_0, aa)\},\ \delta(q_0, a, b)=\{(q_0, ab)\}\) (and symmetric pushes in \(q_0\)).
-<br>\(\delta(q_0, C, X)=\{(q_1, X)\}\) for \(X \in \{a, b, Z_0\}\) (switch phase on center marker).
-<br>\(\delta(q_1, a, a)=\{(q_1, \varepsilon)\},\ \delta(q_1, b, b)=\{(q_1, \varepsilon)\}\);\quad \(\delta(q_1, \varepsilon, Z_0)=\{(q_f, Z_0)\}\).</div>
-<div class="step"><strong>Step-by-step ID trace for <code>abCba</code>:</strong>
-\[(q_0, abCba, Z_0) \vdash (q_0, bCba, aZ_0) \vdash (q_0, Cba, baZ_0) \vdash (q_1, ba, baZ_0) \vdash (q_1, a, aZ_0) \vdash (q_1, \varepsilon, Z_0) \vdash (q_f, \varepsilon, Z_0)\]</div>
-<div class="result"><strong>Acceptance:</strong> Input is empty and state \(q_f \in F\) is reached &rArr; <code>abCba</code> is <strong>Accepted</strong>!</div>
+<figure class="visual-figure" role="group" aria-label="PDA hardware architecture schematic"><div class="visual-frame"><svg viewBox="0 0 840 190" role="img" aria-label="Operational architecture of a Pushdown Automaton: Read-Only Input Tape, Finite Control, and LIFO Stack">
+<defs><marker id="pda4_arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 9 5 L 0 9 z" fill="#482c2d"/></marker></defs>
+<text x="200" y="22" class="vlabel" text-anchor="middle">Read-Only Input Tape (left to right)</text>
+<g fill="#f8efe7" stroke="#b88d78" stroke-width="1.5">
+<rect x="65" y="34" width="54" height="42"/><rect x="119" y="34" width="54" height="42"/>
+<rect x="173" y="34" width="54" height="42" fill="#d7e6dc" stroke="#2f7a53" stroke-width="2.2"/>
+<rect x="227" y="34" width="54" height="42"/><rect x="281" y="34" width="54" height="42" stroke-dasharray="4 3"/>
+</g>
+<g class="vdark" font-size="16"><text x="92" y="55">a</text><text x="146" y="55">a</text><text x="200" y="55" font-weight="bold">b</text><text x="254" y="55">b</text><text x="308" y="55" font-size="12">EOF</text></g>
+<path d="M260 112 L200 79" stroke="#2f7a53" stroke-width="2" fill="none" marker-end="url(#pda4_arr)"/>
+<rect x="260" y="96" width="215" height="68" rx="12" fill="#702d3c" stroke="#4b2028" stroke-width="1.5"/>
+<text x="367" y="121" class="vtext" font-size="14" font-weight="bold">Finite State Control</text>
+<text x="367" y="144" class="vtext" font-size="12">State q1 &amp; rules delta(q,a,X)</text>
+<path d="M475 130 H585" stroke="#482c2d" stroke-width="2" fill="none" marker-end="url(#pda4_arr)"/>
+<text x="530" y="116" class="vlabel" text-anchor="middle">Push / Pop</text>
+<text x="690" y="22" class="vlabel" text-anchor="middle">Unbounded LIFO Stack</text>
+<path d="M585 36 V174 H795 V36" fill="none" stroke="#986b60" stroke-width="2.2"/>
+<g fill="#eadbd1" stroke="#b88d78" stroke-width="1.4">
+<rect x="600" y="48" width="180" height="36" rx="6" fill="#d7e6dc" stroke="#2f7a53" stroke-width="1.8"/>
+<rect x="600" y="90" width="180" height="36" rx="6"/>
+<rect x="600" y="132" width="180" height="36" rx="6"/>
+</g>
+<g class="vdark" font-size="13"><text x="690" y="66" fill="#1f4e37" stroke="none">Top: A (Popped on b)</text><text x="690" y="108">A</text><text x="690" y="150">Bottom: Z0</text></g>
+</svg></div><figcaption>Operational architecture of a Pushdown Automaton: Read-Only Input Tape, Finite Control, and unbounded LIFO Pushdown Stack.</figcaption></figure>
+
+<figure class="visual-figure" role="group" aria-label="PDA transition diagram and stack ID flow for a^n b^n"><div class="visual-frame"><svg viewBox="0 0 760 250" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pushdown Automaton State Diagram and Stack Trace for a^n b^n (Ramaiah CIE-2 Q1.b)">
+  <defs>
+    <style>
+      .pda-state { fill: #f8efe7; stroke: #b88d78; stroke-width: 2.2; }
+      .pda-acc { fill: rgba(46, 195, 107, 0.12); stroke: #2f7a53; stroke-width: 2.5; }
+      .pda-acc-in { fill: none; stroke: #2f7a53; stroke-width: 1.8; }
+      .pda-txt { font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 700; fill: #482c2d; text-anchor: middle; dominant-baseline: middle; }
+      .pda-line { stroke: #482c2d; stroke-width: 1.8; fill: none; marker-end: url(#u4_anbn_arrow-pda); }
+      .pda-lbl { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; fill: #482c2d; text-anchor: middle; dominant-baseline: middle; }
+      .stack-box { fill: #efe0d4; stroke: #b88d78; stroke-width: 1.5; }
+      .stack-elem { fill: rgba(46, 195, 107, 0.15); stroke: #2f7a53; stroke-width: 1.2; }
+      .stack-txt { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 700; fill: #482c2d; text-anchor: middle; dominant-baseline: middle; }
+    </style>
+    <marker id="u4_anbn_arrow-pda" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#482c2d"/>
+    </marker>
+  </defs>
+
+  <!-- Left: PDA State Transition Diagram -->
+  <g transform="translate(10, 15)">
+    <!-- Start Arrow -->
+    <line x1="20" y1="100" x2="55" y2="100" class="pda-line"/>
+    <text x="36" y="90" class="pda-lbl">Start</text>
+
+    <!-- State q0 (Push phase) -->
+    <circle cx="95" cy="100" r="30" class="pda-state"/>
+    <text x="95" y="100" class="pda-txt">q0</text>
+
+    <!-- q0 self-loop: a, Z0 -> AZ0 and a, A -> AA -->
+    <path d="M 80 72 C 60 20, 130 20, 110 72" class="pda-line"/>
+    <text x="95" y="24" class="pda-lbl">a, Z0 / AZ0</text>
+    <text x="95" y="38" class="pda-lbl">a, A / AA</text>
+
+    <!-- q0 to q1 on b, A -> epsilon -->
+    <path d="M 125 100 L 235 100" class="pda-line"/>
+    <text x="180" y="88" class="pda-lbl">b, A / eps</text>
+
+    <!-- State q1 (Pop phase) -->
+    <circle cx="265" cy="100" r="30" class="pda-state"/>
+    <text x="265" y="100" class="pda-txt">q1</text>
+
+    <!-- q1 self-loop: b, A -> epsilon -->
+    <path d="M 250 72 C 230 20, 300 20, 280 72" class="pda-line"/>
+    <text x="265" y="32" class="pda-lbl">b, A / eps</text>
+
+    <!-- q1 to q2 on epsilon, Z0 -> Z0 -->
+    <path d="M 295 100 L 405 100" class="pda-line"/>
+    <text x="350" y="88" class="pda-lbl">eps, Z0 / Z0</text>
+
+    <!-- State q2 (Accept state) -->
+    <circle cx="435" cy="100" r="30" class="pda-acc"/>
+    <circle cx="435" cy="100" r="24" class="pda-acc-in"/>
+    <text x="435" y="100" class="pda-txt" fill="#2f7a53">q2</text>
+  </g>
+
+  <!-- Right: Stack Trace Visualizer for w = aabb -->
+  <g transform="translate(490, 15)">
+    <rect x="0" y="0" width="250" height="210" rx="8" fill="#efe0d4" stroke="#b88d78" stroke-width="1.2"/>
+    <text x="125" y="22" font-family="var(--font-body)" font-size="12" font-weight="700" fill="#482c2d" text-anchor="middle">Stack ID Sequence (w = aabb)</text>
+
+    <!-- Step 0: [Z0] -->
+    <rect x="15" y="40" width="46" height="30" class="stack-box"/>
+    <text x="38" y="55" class="stack-txt">Z0</text>
+    <text x="38" y="82" font-family="'JetBrains Mono', monospace" font-size="9.5" fill="#6e574d" text-anchor="middle">(q0, aabb)</text>
+
+    <!-- Step 1: [A, Z0] -->
+    <rect x="70" y="40" width="46" height="50" class="stack-box"/>
+    <rect x="73" y="43" width="40" height="20" class="stack-elem"/>
+    <text x="93" y="53" class="stack-txt">A</text>
+    <text x="93" y="75" class="stack-txt">Z0</text>
+    <text x="93" y="102" font-family="'JetBrains Mono', monospace" font-size="9.5" fill="#6e574d" text-anchor="middle">(q0, abb)</text>
+
+    <!-- Step 2: [A, A, Z0] -->
+    <rect x="125" y="40" width="46" height="70" class="stack-box"/>
+    <rect x="128" y="43" width="40" height="18" class="stack-elem"/>
+    <text x="148" y="52" class="stack-txt">A</text>
+    <rect x="128" y="64" width="40" height="18" class="stack-elem"/>
+    <text x="148" y="73" class="stack-txt">A</text>
+    <text x="148" y="95" class="stack-txt">Z0</text>
+    <text x="148" y="122" font-family="'JetBrains Mono', monospace" font-size="9.5" fill="#6e574d" text-anchor="middle">(q0, bb)</text>
+
+    <!-- Step 3: [A, Z0] -->
+    <rect x="180" y="40" width="46" height="50" class="stack-box"/>
+    <rect x="183" y="43" width="40" height="20" class="stack-elem"/>
+    <text x="203" y="53" class="stack-txt">A</text>
+    <text x="203" y="75" class="stack-txt">Z0</text>
+    <text x="203" y="102" font-family="'JetBrains Mono', monospace" font-size="9.5" fill="#6e574d" text-anchor="middle">(q1, b)</text>
+
+    <!-- Final Step note -->
+    <text x="125" y="165" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700" fill="#2f7a53" text-anchor="middle">&vdash; (q1, eps, Z0) &vdash; (q2, eps, Z0)</text>
+    <text x="125" y="185" font-family="var(--font-body)" font-size="11" fill="#482c2d" text-anchor="middle">ACCEPTED by Final State q2 OK</text>
+  </g>
+</svg></div><figcaption>Complete PDA state diagram and stack ID progression for L = {a^n b^n | n >= 1} (CIE-2 Dec 2025 Q1b).</figcaption></figure>
+
+<div class="deepwalk" id="dw-pda-anbn">
+<h3 class="subsection-title">Step-by-step worked PDA design &amp; ID trace: \(L=\{a^n b^n \mid n \ge 1\}\)</h3>
+<p><strong>7-Tuple:</strong> \(P = (\{q_0, q_1, q_2\}, \{a, b\}, \{A, Z_0\}, \delta, q_0, Z_0, \{q_2\})\).</p>
+<div class="step"><strong>Transitions \(\delta\):</strong>
+<br>(1) \(\delta(q_0, a, Z_0) = \{(q_0, A Z_0)\}\) &mdash; push first <code>A</code> onto bottom sentinel \(Z_0\).
+<br>(2) \(\delta(q_0, a, A) = \{(q_0, AA)\}\) &mdash; push one <code>A</code> for each subsequent <code>a</code>.
+<br>(3) \(\delta(q_0, b, A) = \{(q_1, \varepsilon)\}\) &mdash; first <code>b</code> pops <code>A</code> and shifts to popping phase \(q_1\) (never allowing another <code>a</code>!).
+<br>(4) \(\delta(q_1, b, A) = \{(q_1, \varepsilon)\}\) &mdash; pop one <code>A</code> for each remaining <code>b</code>.
+<br>(5) \(\delta(q_1, \varepsilon, Z_0) = \{(q_2, Z_0)\}\) &mdash; once all <code>A</code>'s are matched exposing \(Z_0\), enter final state \(q_2\).</div>
+<div class="step"><strong>Accepted Trace on <code>aabb</code>:</strong>
+\[(q_0, aabb, Z_0) \vdash (q_0, abb, AZ_0) \vdash (q_0, bb, AAZ_0) \vdash (q_1, b, AZ_0) \vdash (q_1, \varepsilon, Z_0) \vdash (q_2, \varepsilon, Z_0)\]
+Input is empty and \(q_2 \in F\) &rArr; <strong>Accepted</strong>!</div>
+<div class="step"><strong>Rejected Trace on <code>aab</code> (short <code>b</code>s) &amp; <code>aba</code> (interleaved):</strong>
+<br>&bull; <code>aab</code>: \((q_0, aab, Z_0) \vdash (q_0, ab, AZ_0) \vdash (q_0, b, AAZ_0) \vdash (q_1, \varepsilon, AZ_0)\) &mdash; halts in \(q_1 \notin F\) with <code>A</code> on stack (<code>delta(q_1, eps, A)</code> undefined) &rArr; <strong>Rejected</strong>!
+<br>&bull; <code>aba</code>: \((q_0, aba, Z_0) \vdash (q_0, ba, AZ_0) \vdash (q_1, a, Z_0)\) &mdash; transitions to \(q_2\) via <code>(5)</code> leaving unread <code>a</code>, then crashes &rArr; <strong>Rejected</strong>!</div>
+<div class="result"><strong>Key Check:</strong> Enforcing phase shift `q0 -> q1<code> on the first </code>b<code> prevents </code>abab` from being wrongly accepted!</div>
 </div>
 
-<div class="pyq"><div class="meta">PYQ · SEE Feb 2024 Q7b/c (6m+4m) &amp; Feb/Mar 2025 Q7a/8a (4m+10m)</div>
-<h4>Describe the working model, graphical notation, and information conveyed by an Instantaneous Description (ID) of a PDA.</h4>
-<p>Explain the 3 hardware components (Input tape, Finite control, LIFO Stack), arc format <code>input, stack_top / replacement</code> (<code>a, X / aX</code> for push, <code>b, a / epsilon</code> for pop), and note an ID \((q, w, \gamma)\) captures the complete snapshot needed to continue execution deterministically or nondeterministically.</p>
+<div class="pyq"><div class="meta">PYQ &middot; SEE Feb 2024 Q7b (6m), Q7c (4m), Feb/Mar 2025 Q7a (4m) &amp; Q8a (10m)</div>
+<h4>Explain the working model of a PDA with a neat diagram, illustrate its graphical transition notation, and describe the information conveyed by an Instantaneous Description (ID).</h4>
+<p><strong>Complete Model Answer:</strong></p>
+<ol>
+<li><strong>Working Model &amp; 7-Tuple:</strong> A PDA \(P=(Q,\Sigma,\Gamma,\delta,q_0,Z_0,F)\) combines a read-only input tape (moving left-to-right), a finite control unit holding state \(q\in Q\), and an unbounded LIFO stack initially containing bottom marker \(Z_0\in\Gamma\). In one step, \(P\) reads symbol \(a\in\Sigma\cup\{\varepsilon\}\) and pops top stack symbol \(X\in\Gamma\), consults \(\delta(q,a,X)\) to choose next state \(p\), and pushes replacement string \(\alpha\in\Gamma^*\) (leftmost symbol on top).</li>
+<li><strong>Graphical Notation:</strong> Transitions are drawn as directed edges \(q \xrightarrow{a,\ X / \alpha} p\). For example, \(q_0 \xrightarrow{a,\ Z_0 / AZ_0} q_0\) pushes <code>A</code>, \(q_0 \xrightarrow{b,\ A / \varepsilon} q_1\) pops <code>A</code>, and \(q_1 \xrightarrow{\varepsilon,\ Z_0 / Z_0} q_2\) reads stack top without popping on an \(\varepsilon\)-move.</li>
+<li><strong>Instantaneous Description (ID):</strong> Written as triple \((q, w, \gamma)\), an ID encodes the complete snapshot required to resume execution: (i) current finite-control state \(q \in Q\), (ii) remaining unconsumed input tape suffix \(w \in \Sigma^*\), and (iii) full stack contents \(\gamma \in \Gamma^*\) from top (leftmost) down to bottom. The one-step relation \((q, aw, X\beta) \vdash (p, w, \alpha\beta)\) and multi-step \(\vdash^*\) trace every configuration path.</li>
+</ol>
 </div>
 </section>
       <section class="note-section" id="acceptance">
-<div class="kicker">Two equivalent acceptance definitions</div>
-<h2 class="section-title">3. Languages accepted by a PDA: Final state vs Empty stack</h2>
-<div class="formula math-equation"><div class="equation-heading">Final state acceptance \(L(P)\) vs Empty stack acceptance \(N(P)\)</div><div class="math-render">\[L(P) = \{w \mid (q_0, w, Z_0) \vdash^* (q, \varepsilon, \gamma),\ q \in F\},\qquad N(P) = \{w \mid (q_0, w, Z_0) \vdash^* (q, \varepsilon, \varepsilon)\}\]</div></div>
+<div class="kicker">Equivalence of \(L(P)\) and \(N(P)\)</div>
+<h2 class="section-title">3. Acceptance by Final State vs Empty Stack</h2>
+<p>A PDA can declare acceptance in two distinct ways once the input string \(w\) has been completely consumed:</p>
+
+<div class="formula math-equation"><div class="equation-heading">Final State Acceptance \(L(P)\) vs Empty Stack Acceptance \(N(P)\)</div><div class="math-render">\[L(P) = \{w\in\Sigma^* \mid (q_0, w, Z_0) \vdash^* (q, \varepsilon, \gamma),\ q \in F\} \qquad\qquad N(P) = \{w\in\Sigma^* \mid (q_0, w, Z_0) \vdash^* (q, \varepsilon, \varepsilon),\ q \in Q\}\]</div></div>
 
 <ul>
-<li><strong>Equivalence Theorem:</strong> For any PDA \(P_F\) accepting by final state, there exists a PDA \(P_N\) accepting by empty stack such that \(L(P_F)=N(P_N)\), and conversely.</li>
-<li><strong>\(L(P) \to N(P)\):</strong> Add a new bottom sentinel \(X_0\) under \(Z_0\); whenever \(P_F\) enters any final state \(q \in F\), branch via \(\varepsilon\) to a drain state \(q_{\text{drain}}\) that pops every stack symbol until \(\varepsilon\).</li>
-<li><strong>\(N(P) \to L(P)\):</strong> Place a fresh sentinel \(X_0\) under \(Z_0\); whenever \(P_N\) exposes \(X_0\) (meaning its original stack just emptied!), jump via \(\delta(q, \varepsilon, X_0) = \{(q_f, \varepsilon)\}\) into a single accepting state \(q_f\).</li>
+<li><strong>By Final State \(L(P)\):</strong> Input is exhausted (\(w=\varepsilon\)) and current state \(q \in F\); leftover stack \(\gamma \in \Gamma^*\) does not matter.</li>
+<li><strong>By Empty Stack \(N(P)\):</strong> Input is exhausted AND stack is completely empty (\(\gamma = \varepsilon\)); \(F\) is irrelevant (typically \(F=\emptyset\)).</li>
 </ul>
 
-<div class="deepwalk" id="dw-equal-ab">
-<h3 class="subsection-title">Detailed PYQ solution: PDA for equal a's &amp; b's + trace <code>abbaba</code> — Feb 2024 Q7a (10m)</h3>
-<p>Design a single-state / 2-state PDA recognizing \(L=\{w\in\{a,b\}^*\mid n_a(w)=n_b(w)\}\) via empty stack (or final state \(q_f\)): stack stores net excess of whichever letter currently leads!</p>
-<div class="step"><strong>Transition Rules in \(q_0\):</strong>
-<ul>
-<li>If bottom \(Z_0\) is on top: \(\delta(q_0, a, Z_0)=(q_0, aZ_0),\ \delta(q_0, b, Z_0)=(q_0, bZ_0)\).</li>
-<li>Same symbol extends lead (push): \(\delta(q_0, a, a)=(q_0, aa),\ \delta(q_0, b, b)=(q_0, bb)\).</li>
-<li>Opposite symbol cancels lead (pop): \(\delta(q_0, a, b)=(q_0, \varepsilon),\ \delta(q_0, b, a)=(q_0, \varepsilon)\).</li>
-<li>Acceptance rule: \(\delta(q_0, \varepsilon, Z_0)=(q_f, Z_0)\) (final state) or \((q_0, \varepsilon)\) (empty stack).</li>
-</ul></div>
-<div class="step"><strong>ID Trace for <code>abbaba</code>:</strong>
-\[(q_0, abbaba, Z_0) \vdash (q_0, bbaba, aZ_0) \vdash (q_0, baba, Z_0) \vdash (q_0, aba, bZ_0) \vdash (q_0, ba, Z_0) \vdash (q_0, a, bZ_0) \vdash (q_0, \varepsilon, Z_0) \vdash (q_f, \varepsilon, Z_0)\]</div>
-<div class="result"><strong>Result:</strong> Net imbalance drops cleanly back to \(Z_0\) after 3 <code>a</code>'s and 3 <code>b</code>'s &rArr; Accepted! Notice this PDA is strictly deterministic (DPDA)!</div>
+<h3 class="subsection-title">Formal Equivalence Theorem &amp; Mutual Conversion Rules</h3>
+<p><strong>Theorem:</strong> A language \(L\) is accepted by some PDA by final state iff \(L\) is accepted by some PDA by empty stack.</p>
+
+<figure class="visual-figure" role="group" aria-label="Mutual conversion between Final State PDA and Empty Stack PDA using bottom sentinel X0"><div class="visual-frame"><svg viewBox="0 0 840 185" role="img" aria-label="Sentinel X0 constructions converting Final State L(P) to Empty Stack N(P) and vice versa">
+<defs><marker id="acc4arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 9 5 L 0 9 z" fill="#482c2d"/></marker></defs>
+<rect x="18" y="18" width="385" height="148" rx="10" fill="#fbf6ee" stroke="#b88d78" stroke-width="1.4"/>
+<text x="210" y="38" class="vlabel" text-anchor="middle">L(PF) -&gt; N(PN): Final State to Empty Stack</text>
+<g fill="#702d3c" stroke="#4b2028" stroke-width="1.4">
+<circle cx="62" cy="96" r="19"/><rect x="125" y="70" width="115" height="52" rx="8" fill="#eadbd1" stroke="#986b60"/>
+<circle cx="322" cy="96" r="22" fill="#55715e" stroke="#364b3d"/>
+</g>
+<g class="vtext" font-size="11.5"><text x="62" y="96">p0</text><text x="322" y="96">q_drain</text></g>
+<g class="vdark" font-size="11.5"><text x="182" y="92" font-weight="bold">Original PF</text><text x="182" y="110">(X0 at bottom)</text></g>
+<g stroke="#482c2d" stroke-width="1.5" fill="none" marker-end="url(#acc4arr)">
+<path d="M81 96 H122"/><path d="M240 96 H297"/>
+<path d="M312 76 C298 40, 346 40, 332 76"/>
+</g>
+<g class="vlabel" font-size="10.5">
+<text x="102" y="80">eps,X0/Z0X0</text><text x="268" y="80">f in F: eps</text><text x="322" y="42">eps, Y/eps</text>
+</g>
+<text x="210" y="152" class="vnote">X0 prevents accidental mid-run empty stack inside PF!</text>
+
+<rect x="435" y="18" width="385" height="148" rx="10" fill="#fbf6ee" stroke="#b88d78" stroke-width="1.4"/>
+<text x="627" y="38" class="vlabel" text-anchor="middle">N(PN) -&gt; L(PF): Empty Stack to Final State</text>
+<g fill="#702d3c" stroke="#4b2028" stroke-width="1.4">
+<circle cx="480" cy="96" r="19"/><rect x="545" y="70" width="115" height="52" rx="8" fill="#eadbd1" stroke="#986b60"/>
+<circle cx="745" cy="96" r="23" fill="#55715e" stroke="#364b3d"/><circle cx="745" cy="96" r="17" fill="none" stroke="#fff5e9" stroke-width="1.3"/>
+</g>
+<g class="vtext" font-size="11.5"><text x="480" y="96">p0</text><text x="745" y="96">qf*</text></g>
+<g class="vdark" font-size="11.5"><text x="602" y="92" font-weight="bold">Original PN</text><text x="602" y="110">(pops down to X0)</text></g>
+<g stroke="#482c2d" stroke-width="1.5" fill="none" marker-end="url(#acc4arr)">
+<path d="M499 96 H542"/><path d="M660 96 H719"/>
+</g>
+<g class="vlabel" font-size="10.5"><text x="520" y="80">eps,X0/Z0X0</text><text x="690" y="80">eps,X0/eps</text></g>
+<text x="627" y="152" class="vnote">Whenever PN empties its stack, X0 is exposed -&gt; enter qf*!</text>
+</svg></div><figcaption>Both conversions insert a fresh bottom sentinel X0 below Z0 so internal stack clears cannot corrupt acceptance.</figcaption></figure>
+
+<ol>
+<li><strong>\(L(P_F) \to N(P_N)\):</strong> Introduce a new start state \(p_0\), a drain state \(q_{\text{drain}}\), and bottom marker \(X_0 \notin \Gamma\). Set \(\delta_N(p_0, \varepsilon, X_0) = \{(q_0, Z_0 X_0)\}\). Whenever \(P_F\) is in any \(f \in F\), allow \(\delta_N(f, \varepsilon, Y) \ni (q_{\text{drain}}, \varepsilon)\) for all \(Y \in \Gamma \cup \{X_0\}\), and in \(q_{\text{drain}}\) pop every symbol \(\delta_N(q_{\text{drain}}, \varepsilon, Y) = \{(q_{\text{drain}}, \varepsilon)\}\) until empty! (Notice \(X_0\) ensures \(P_F\) can never accidentally empty the stack before reaching \(F\)).</li>
+<li><strong>\(N(P_N) \to L(P_F)\):</strong> Add \(p_0\), unique final state \(q_f\), and bottom marker \(X_0\). Start with \(\delta_F(p_0, \varepsilon, X_0) = \{(q_0, Z_0 X_0)\}\). For every original state \(q \in Q\), add \(\delta_F(q, \varepsilon, X_0) = \{(q_f, \varepsilon)\}\): whenever \(P_N\) empties its own stack, \(X_0\) surfaces on top and jumps immediately to \(q_f \in F\)!</li>
+</ol>
+
+<div class="deepwalk" id="dw-lp-to-np">
+<h3 class="subsection-title">Step-by-step worked conversion: Final-state \(a^n b^n\) PDA &rarr; Empty-stack PDA</h3>
+<p>Convert our Final-State PDA \(P_F\) for \(L=\{a^n b^n \mid n\ge 1\}\) (final \(F=\{q_2\}\)) into an Empty-Stack PDA \(P_N\):</p>
+<div class="step"><strong>Step 1 &mdash; Add Start \(p_0\), Drain \(q_d\), and Sentinel \(X_0\):</strong>
+<br>&bull; \(\delta_N(p_0, \varepsilon, X_0) = \{(q_0, Z_0 X_0)\}\).
+<br>&bull; Copy all rules of \(P_F\) unchanged for \(q_0, q_1\).
+<br>&bull; From final state \(q_2\) (where \(P_F\) accepts with \(Z_0\) on top), connect to drain: \(\delta_N(q_2, \varepsilon, Y) = \{(q_d, \varepsilon)\}\) for \(Y \in \{A, Z_0, X_0\}\), and drain loop \(\delta_N(q_d, \varepsilon, Y) = \{(q_d, \varepsilon)\}\).</div>
+<div class="step"><strong>Step 2 &mdash; Trace <code>aabb</code> to Empty Stack:</strong>
+\[(p_0, aabb, X_0) \vdash (q_0, aabb, Z_0 X_0) \vdash (q_0, abb, AZ_0 X_0) \vdash (q_0, bb, AAZ_0 X_0) \vdash (q_1, b, AZ_0 X_0)\]
+\[\vdash (q_1, \varepsilon, Z_0 X_0) \vdash (q_2, \varepsilon, Z_0 X_0) \vdash (q_d, \varepsilon, X_0) \vdash (q_d, \varepsilon, \varepsilon)\]</div>
+<div class="result"><strong>Result:</strong> Both unread input AND stack are simultaneously \(\varepsilon\), accepting <code>aabb</code> strictly by empty stack \(N(P_N)\)! (Even simpler direct empty-stack PDA for \(a^n b^n\) simply replaces \(\delta(q_1, \varepsilon, Z_0) = \{(q_1, \varepsilon)\}\)).</div>
 </div>
 
-<div class="pyq"><div class="meta">PYQ · SEE Feb 2024 Q8a (5m) &amp; Jan 2026 Q7b (5m)</div>
-<h4>Explain \(L=\{w \mid (q_0, w, Z_0)\vdash^*(q, \varepsilon, \varepsilon)\}\) and compare Final State vs Empty Stack acceptance.</h4>
-<p>Note \(N(P)=\{w\mid (q_0,w,Z_0)\vdash^*(q,\varepsilon,\varepsilon)\}\) defines acceptance by <strong>empty stack</strong> (<code>q</code> can be ANY state once both input and stack are simultaneously \(\varepsilon\)). Contrast with final state \(L(P)\) where final stack \(\gamma \in \Gamma^*\) may remain non-empty as long as \(q \in F\).</p>
+<div class="pyq"><div class="meta">PYQ &middot; SEE Feb 2024 Q8a (5m), Feb/Mar 2025 Q7b (6m) &amp; Jan 2026 Q7b (5m)</div>
+<h4>Explain the set notation \(L = \{w \mid (q_0, w, Z_0) \vdash^* (q, \varepsilon, \varepsilon)\}\). What language acceptance mode does it represent? Compare Final State vs Empty Stack acceptance with concrete examples.</h4>
+<p><strong>Complete Model Answer:</strong></p>
+<ol>
+<li><strong>Interpretation of Set Notation:</strong> \(L = \{w \mid (q_0, w, Z_0) \vdash^* (q, \varepsilon, \varepsilon)\}\) formally defines <strong>Acceptance by Empty Stack \(N(P)\)</strong>. Starting in initial state \(q_0\) with input \(w\) and only bottom symbol \(Z_0\) on the stack, a string \(w\) is accepted if there exists a valid computation sequence \(\vdash^*\) that completely consumes the entire input (\(\varepsilon\)) AND leaves the stack completely empty (\(\varepsilon\)), halting in <em>any</em> state \(q \in Q\).</li>
+<li><strong>Comparison Table:</strong>
+<div class="table-wrap"><table>
+<tr><th>Criterion</th><th>Acceptance by Final State \(L(P)\)</th><th>Acceptance by Empty Stack \(N(P)\)</th></tr>
+<tr><td>Stopping Configuration</td><td>\((q, \varepsilon, \gamma)\) with \(q \in F\), any stack \(\gamma\in\Gamma^*\)</td><td>\((q, \varepsilon, \varepsilon)\) with empty stack, any state \(q\in Q\)</td></tr>
+<tr><td>Role of \(F\)</td><td>Must be non-empty to accept any string</td><td>Typically \(F = \emptyset\) (ignored)</td></tr>
+<tr><td>Example (\(a^n b^n, n\ge 1\))</td><td>End at \((q_2, \varepsilon, Z_0)\) with \(F=\{q_2\}\)</td><td>End at \((q_1, \varepsilon, \varepsilon)\) via \(\delta(q_1, \varepsilon, Z_0)=(q_1, \varepsilon)\)</td></tr>
+<tr><td>DPDA Prefix Property</td><td>Accepts all DCFLs (including prefixes)</td><td>Can accept only <em>prefix-free</em> DCFLs without an endmarker</td></tr>
+</table></div></li>
+<li><strong>Equivalence Note:</strong> Both modes recognize the exact same class of Context-Free Languages for NPDAs (converting via sentinel \(X_0\) as shown above).</li>
+</ol>
+</div>
+</section>
+      <section class="note-section" id="pda-constructions">
+<div class="kicker">Deterministic &amp; nondeterministic stack designs</div>
+<h2 class="section-title">4. Step-by-step DPDA &amp; NPDA constructions with ID traces</h2>
+<p>Designing a PDA requires separating the stack action into clear phases: <strong>pushing</strong> counts/prefixes, <strong>switching</strong> at a marker or midpoint (deterministically or via \(\varepsilon\)-guess), and <strong>popping/canceling</strong> against matching suffixes.</p>
+
+<figure class="visual-figure" role="group" aria-label="PDA state diagrams for wCw^R and a^n b^3n"><div class="visual-frame"><svg viewBox="0 0 840 205" role="img" aria-label="Left: DPDA for wCw^R. Right: DPDA for a^n b^3n">
+<defs><marker id="pda4arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 9 5 L 0 9 z" fill="#482c2d"/></marker></defs>
+<text x="200" y="22" class="vlabel" text-anchor="middle">DPDA for L = { w C w^R } (Feb/Mar 2025 Q7c)</text>
+<g fill="#702d3c" stroke="#4b2028" stroke-width="1.5">
+<circle cx="70" cy="118" r="24"/><circle cx="215" cy="118" r="24"/>
+<circle cx="350" cy="118" r="25" fill="#55715e" stroke="#364b3d"/><circle cx="350" cy="118" r="19" fill="none" stroke="#fff5e9" stroke-width="1.3"/>
+</g>
+<g class="vtext" font-size="13"><text x="70" y="118">q0</text><text x="215" y="118">q1</text><text x="350" y="118">qf*</text></g>
+<g stroke="#482c2d" stroke-width="1.6" fill="none" marker-end="url(#pda4arr)">
+<path d="M18 118 H43"/><path d="M55 96 C32 40, 108 40, 85 96"/>
+<path d="M94 118 H188"/>
+<path d="M200 96 C177 40, 253 40, 230 96"/>
+<path d="M239 118 H322"/>
+</g>
+<g class="vlabel" font-size="10.5">
+<text x="70" y="34">a,X/aX; b,X/bX</text><text x="141" y="104">C, X/X</text>
+<text x="215" y="34">a,a/eps; b,b/eps</text><text x="280" y="104">eps, Z0/Z0</text>
+</g>
+<line x1="415" y1="20" x2="415" y2="188" stroke="#dfcbbd" stroke-width="1.6" stroke-dasharray="5 5"/>
+<text x="630" y="22" class="vlabel" text-anchor="middle">DPDA for L = { a^n b^3n | n &gt;= 1 } (Jan 2026 Q7a)</text>
+<g fill="#702d3c" stroke="#4b2028" stroke-width="1.5">
+<circle cx="485" cy="118" r="24"/><circle cx="635" cy="118" r="24"/>
+<circle cx="775" cy="118" r="25" fill="#55715e" stroke="#364b3d"/><circle cx="775" cy="118" r="19" fill="none" stroke="#fff5e9" stroke-width="1.3"/>
+</g>
+<g class="vtext" font-size="13"><text x="485" y="118">q0</text><text x="635" y="118">q1</text><text x="775" y="118">qf*</text></g>
+<g stroke="#482c2d" stroke-width="1.6" fill="none" marker-end="url(#pda4arr)">
+<path d="M432 118 H458"/><path d="M470 96 C444 40, 526 40, 500 96"/>
+<path d="M509 118 H608"/>
+<path d="M620 96 C596 40, 674 40, 650 96"/>
+<path d="M659 118 H747"/>
+</g>
+<g class="vlabel" font-size="10.5">
+<text x="485" y="34">a,Z0/aaaZ0; a,a/aaaa</text><text x="558" y="104">b, a/eps</text>
+<text x="635" y="34">b, a/eps</text><text x="704" y="104">eps, Z0/Z0</text>
+</g>
+</svg></div><figcaption>Transition diagrams for two major SEE PDAs: marked palindrome wCw^R (left) and 1:3 multiplier a^n b^3n (right).</figcaption></figure>
+
+<figure class="visual-figure" role="group" aria-label="NPDA for even palindromes w w^R"><div class="visual-frame"><svg viewBox="0 0 820 185" role="img" aria-label="NPDA for unmarked even palindromes w w^R using epsilon midpoint guess">
+<defs><marker id="npda4arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 9 5 L 0 9 z" fill="#482c2d"/></marker></defs>
+<text x="410" y="22" class="vlabel" text-anchor="middle">NPDA for Unmarked Even Palindromes L = { w w^R | w in {a,b}* }</text>
+<g fill="#702d3c" stroke="#4b2028" stroke-width="1.5">
+<circle cx="155" cy="108" r="26"/><circle cx="415" cy="108" r="26"/>
+<circle cx="675" cy="108" r="28" fill="#55715e" stroke="#364b3d"/><circle cx="675" cy="108" r="21" fill="none" stroke="#fff5e9" stroke-width="1.4"/>
+</g>
+<g class="vtext" font-size="13"><text x="155" y="108">q0</text><text x="415" y="108">q1</text><text x="675" y="108">q2*</text></g>
+<g stroke="#482c2d" stroke-width="1.6" fill="none" marker-end="url(#npda4arr)">
+<path d="M45 108 H126"/><path d="M138 84 C112 30, 198 30, 172 84"/>
+<path d="M181 108 H386"/>
+<path d="M398 84 C372 30, 458 30, 432 84"/>
+<path d="M441 108 H644"/>
+</g>
+<g class="vlabel" font-size="11.5">
+<text x="84" y="95">Start</text><text x="155" y="34">a,X/aX ; b,X/bX (Push w)</text>
+<text x="284" y="94">eps, X/X (Nondet Guess!)</text><text x="415" y="34">a,a/eps ; b,b/eps (Pop w^R)</text>
+<text x="544" y="94">eps, Z0/Z0 (Accept)</text>
+</g>
+<text x="410" y="168" class="vnote">Because q0 has BOTH consuming moves (a, X) and spontaneous (eps, X) on the same stack top X, this machine is strictly NPDA!</text>
+</svg></div><figcaption>Unmarked even-palindrome NPDA: q0 nondeterministically guesses the exact midpoint via epsilon, X / X without a delimiter symbol.</figcaption></figure>
+
+<div class="deepwalk" id="dw-pda-designs">
+<h3 class="subsection-title">Step-by-step worked PDA designs &amp; traces (\(wCw^R\), \(n_a=n_b\), \(a^n b^{2n}\), \(ww^R\))</h3>
+<div class="step"><strong>1. Marked Palindromes \(L = \{w C w^R \mid w \in \{a,b\}^*\}\) (Feb/Mar 2025 Q7c, 10m):</strong>
+<br>7-Tuple: \(P = (\{q_0, q_1, q_f\}, \{a, b, C\}, \{a, b, Z_0\}, \delta, q_0, Z_0, \{q_f\})\).
+<br>Transitions for every \(X \in \{a, b, Z_0\}\):
+&bull; Push \(w\): \(\delta(q_0, a, X)=\{(q_0, aX)\},\ \delta(q_0, b, X)=\{(q_0, bX)\}\).
+&bull; Switch at center marker \(C\): \(\delta(q_0, C, X)=\{(q_1, X)\}\).
+&bull; Match \(w^R\): \(\delta(q_1, a, a)=\{(q_1, \varepsilon)\},\ \delta(q_1, b, b)=\{(q_1, \varepsilon)\}\).
+&bull; Accept: \(\delta(q_1, \varepsilon, Z_0)=\{(q_f, Z_0)\}\).
+<br><strong>ID Trace for <code>abCba</code>:</strong>
+\[(q_0, abCba, Z_0) \vdash (q_0, bCba, aZ_0) \vdash (q_0, Cba, baZ_0) \vdash (q_1, ba, baZ_0) \vdash (q_1, a, aZ_0) \vdash (q_1, \varepsilon, Z_0) \vdash (q_f, \varepsilon, Z_0)\]
+Halts with empty input in \(q_f \in F\) &rArr; <strong>Valid (Accepted)</strong>!</div>
+
+<div class="step"><strong>2. Equal \(a\)'s and \(b\)'s in ANY order \(L = \{w\in\{a,b\}^* \mid n_a(w) = n_b(w)\}\) (Feb 2024 Q7a &amp; Jan 2026 Q8b):</strong>
+<br>Use stack to track net surplus of leading symbol! 7-Tuple: \(P=(\{q_0, q_f\}, \{a,b\}, \{a,b,Z_0\}, \delta, q_0, Z_0, \{q_f\})\).
+<br>Transitions:
+&bull; Balanced stack (\(Z_0\) on top): \(\delta(q_0, a, Z_0)=\{(q_0, aZ_0)\},\ \delta(q_0, b, Z_0)=\{(q_0, bZ_0)\}\).
+&bull; Extend surplus (push): \(\delta(q_0, a, a)=\{(q_0, aa)\},\ \delta(q_0, b, b)=\{(q_0, bb)\}\).
+&bull; Cancel opposite lead (pop): \(\delta(q_0, a, b)=\{(q_0, \varepsilon)\},\ \delta(q_0, b, a)=\{(q_0, \varepsilon)\}\).
+&bull; Wait on DPDA check! If we add \(\delta(q_0, \varepsilon, Z_0)=\{(q_f, Z_0)\}\), wait: if \(q_0\) has BOTH \(\delta(q_0, \varepsilon, Z_0)\) AND \(\delta(q_0, a, Z_0)\), that would violate DPDA condition 2 if the input continues (e.g., <code>abba</code> returns to \(Z_0\) midway after <code>ab</code>!). Wait: how is <code>n_a(w)=n_b(w)</code> recognized as a <strong>DPDA</strong> (Jan 2026 Q8b)?
+<br><strong>Pro-level DPDA trick:</strong> Make \(q_0\) itself accepting (<code>F = {q_0}</code>? Wait: if \(q_0\) only holds when stack is <code>Z_0</code>, use 2 states: \(q_0^*\) (accepting, stack ONLY <code>Z_0</code>!) and \(q_1\) (non-accepting, stack non-empty!)):
+<ul>
+<li>Start in \(q_0^* \in F\) with \(Z_0\): \(\delta(q_0^*, a, Z_0)=(q_1, aZ_0),\ \delta(q_0^*, b, Z_0)=(q_1, bZ_0)\).</li>
+<li>In \(q_1\) (surplus active): \(\delta(q_1, a, a)=(q_1, aa),\ \delta(q_1, b, b)=(q_1, bb)\), and pops \(\delta(q_1, a, b)=(q_1, \varepsilon),\ \delta(q_1, b, a)=(q_1, \varepsilon)\); PLUS when \(Z_0\) reappears via \(\delta(q_1, \varepsilon, Z_0)=(q_0^*, Z_0)\) (notice \(q_1\) has NO transitions on <code>a</code> or <code>b</code> when top is <code>Z_0</code>!!), it returns deterministically to \(q_0^*\)!</li>
+</ul>
+Check trace for <code>abbaba</code> in the 2-state DPDA (<code>q0*</code> accept, <code>q1</code> non-accept):
+\[(q_0^*, abbaba, Z_0) \vdash (q_1, bbaba, aZ_0) \vdash (q_1, baba, Z_0) \vdash (q_0^*, baba, Z_0) \vdash (q_1, aba, bZ_0) \vdash (q_1, ba, Z_0) \vdash (q_0^*, ba, Z_0) \vdash (q_1, a, bZ_0) \vdash (q_1, \varepsilon, Z_0) \vdash (q_0^*, \varepsilon, Z_0)\]
+Zero \(\varepsilon\)-conflicts on \(q_0^*\) or \(q_1\) &rArr; strictly a <strong>DPDA</strong>!</div>
+
+<div class="step"><strong>3. Unmarked Even Palindromes \(L = \{w w^R \mid w \in \{a,b\}^*\}\) (Strict NPDA):</strong>
+<br>Trace \(w = \text{abba}\) showing branching:
+<br>&bull; Branch 1 (guesses midpoint too early at index 1): \((q_0, abba, Z_0) \vdash (q_0, bba, aZ_0) \vdash (q_1, bba, aZ_0)\) &mdash; crashes (<code>b</code> vs <code>a</code>).
+<br>&bull; Branch 2 (guesses exact midpoint at index 2): \((q_0, abba, Z_0) \vdash (q_0, bba, aZ_0) \vdash (q_0, ba, baZ_0) \vdash (q_1, ba, baZ_0) \vdash (q_1, a, aZ_0) \vdash (q_1, \varepsilon, Z_0) \vdash (q_2^*, \varepsilon, Z_0)\) &rArr; <strong>Accepted</strong>!</div>
+<div class="result"><strong>Exam Takeaway:</strong> Adding \(q_1\) vs \(q_0^*\) makes <code>n_a(w)=n_b(w)</code> cleanly deterministic without any <code>(eps, Z0)</code> vs <code>(a, Z0)</code> conflict!</div>
+</div>
+
+<div class="pyq"><div class="meta">PYQ &middot; SEE Jan 2026 Q7a (10m) &amp; Feb 2024 Q7a (10m) &amp; Jan 2026 Q8b (8m)</div>
+<h4>(a) Design a PDA to accept \(L = \{a^n b^{3n} \mid n \ge 1\}\), draw its transition diagram, and show the ID sequence for <code>aabbbbbb</code>. (b) Design a PDA for \(L=\{w\in\{a,b\}^* \mid n_a(w)=n_b(w)\}\), justify whether it is a DPDA, and trace <code>abbaba</code>.</h4>
+<p><strong>Complete Model Solutions:</strong></p>
+<ul>
+<li><strong>(a) PDA for \(a^n b^{3n}\):</strong> 7-Tuple \(P=(\{q_0, q_1, q_f\}, \{a,b\}, \{a, Z_0\}, \delta, q_0, Z_0, \{q_f\})\).
+<br>Strategy: Push <strong>three</strong> <code>a</code> tokens onto the stack for every <code>a</code> read; pop <strong>one</strong> <code>a</code> for every <code>b</code> read!
+<br>Transitions:
+\(\delta(q_0, a, Z_0)=\{(q_0, aaa Z_0)\}\);\quad \(\delta(q_0, a, a)=\{(q_0, aaaa)\}\);
+\(\delta(q_0, b, a)=\{(q_1, \varepsilon)\}\);\quad \(\delta(q_1, b, a)=\{(q_1, \varepsilon)\}\);\quad \(\delta(q_1, \varepsilon, Z_0)=\{(q_f, Z_0)\}\).
+<br><strong>ID Trace for <code>aabbbbbb</code> (\(n=2\), 2 <code>a</code>'s &rarr; 6 stack <code>a</code>'s, popped by 6 <code>b</code>'s):</strong>
+\[(q_0, aabbbbbb, Z_0) \vdash (q_0, abbbbbb, aaaZ_0) \vdash (q_0, bbbbbb, aaaaaaZ_0) \vdash (q_1, bbbbb, aaaaaZ_0)\]
+\[\vdash (q_1, bbbb, aaaaZ_0) \vdash (q_1, bbb, aaaZ_0) \vdash (q_1, bb, aaZ_0) \vdash (q_1, b, aZ_0) \vdash (q_1, \varepsilon, Z_0) \vdash (q_f, \varepsilon, Z_0)\]
+Since \(q_f \in F\) and input is empty, <code>aabbbbbb</code> is <strong>Accepted</strong>!</li>
+<li><strong>(b) DPDA for \(n_a(w) = n_b(w)\):</strong> Using the two-state formulation \(P = (\{q_0, q_1\}, \{a, b\}, \{a, b, Z_0\}, \delta, q_0, Z_0, \{q_0\})\) with \(\delta(q_0, a, Z_0)=\{(q_1, aZ_0)\},\ \delta(q_0, b, Z_0)=\{(q_1, bZ_0)\}\), push/pop inside \(q_1\) (\(\delta(q_1, a, a)=\{(q_1, aa)\},\ \delta(q_1, a, b)=\{(q_1, \varepsilon)\}\), symmetric for <code>b</code>), and \(\delta(q_1, \varepsilon, Z_0)=\{(q_0, Z_0)\}\):
+<br><strong>Why it IS a DPDA:</strong> Every \((q, \text{sym}, X)\) has at most 1 move, AND the only \(\varepsilon\)-move \(\delta(q_1, \varepsilon, Z_0)\) occurs on <code>(q1, Z0)</code>, where \(\delta(q_1, a, Z_0)=\delta(q_1, b, Z_0)=\emptyset\)! Zero conflicts!
+<br><strong>Trace <code>abbaba</code>:</strong> \((q_0, abbaba, Z_0) \vdash (q_1, bbaba, aZ_0) \vdash (q_1, baba, Z_0) \vdash (q_0, baba, Z_0) \vdash (q_1, aba, bZ_0) \vdash (q_1, ba, Z_0) \vdash (q_0, ba, Z_0) \vdash (q_1, a, bZ_0) \vdash (q_1, \varepsilon, Z_0) \vdash (q_0, \varepsilon, Z_0)\). Since \(q_0 \in F\), Accepted!</li>
+</ul>
+</div>
+
+<div class="pyq"><div class="meta">PYQ &middot; SEE Jan 2026 Q8a (6m)</div>
+<h4>What type of strings are accepted by the following PDA? Describe each transition:<br>(i) \(\delta(q_0,a,Z_0)=(q_0, aZ_0)\),\quad (ii) \(\delta(q_0,a,a)=(q_0, aa)\),\quad (iii) \(\delta(q_0,b,a)=(q_1, \varepsilon)\),\quad (iv) \(\delta(q_1,b,a)=(q_1, \varepsilon)\),\quad (v) \(\delta(q_1,\varepsilon,Z_0)=(q_f, Z_0)\).</h4>
+<p><strong>Complete Model Answer:</strong></p>
+<ul>
+<li><strong>Rule (i):</strong> In start state \(q_0\) with empty stack (\(Z_0\)), reads the first mandatory <code>a</code> and pushes <code>a</code> onto <code>Z0</code>. (Note \(\varepsilon\) is NOT accepted because there is no \(\delta(q_0, \varepsilon, Z_0)\)).</li>
+<li><strong>Rule (ii):</strong> Reads any additional <code>a</code>s while in \(q_0\) and pushes each onto the stack, counting \(n \ge 1\) <code>a</code>s.</li>
+<li><strong>Rule (iii):</strong> On reading the first <code>b</code>, pops one <code>a</code> and transitions irreversibly to state \(q_1\) (blocking any subsequent <code>a</code>).</li>
+<li><strong>Rule (iv):</strong> While in \(q_1\), each subsequent <code>b</code> pops one matching <code>a</code>.</li>
+<li><strong>Rule (v):</strong> When all <code>a</code>'s have been popped and <code>Z0</code> surfaces at top of stack, moves via \(\varepsilon\) to accepting state \(q_f\).</li>
+</ul>
+<div class="answer"><strong>Language Recognized:</strong> \(L(P) = \{a^n b^n \mid n \ge 1\}\) (accepted by final state \(F=\{q_f\}\)). Note if input has fewer <code>b</code>'s than <code>a</code>'s, <code>Z0</code> never surfaces; if more <code>b</code>'s than <code>a</code>'s, <code>q1</code> crashes after entering <code>qf</code> with unread <code>b</code>'s!</div>
 </div>
 </section>
       <section class="note-section" id="dpda-npda">
-<div class="kicker">Determinism &amp; strict expressive gap</div>
-<h2 class="section-title">4. Deterministic PDA (DPDA) vs Non-Deterministic PDA (NPDA)</h2>
-<p>Unlike Finite Automata (where DFA = NFA in language power), <strong>NPDA is strictly more powerful than DPDA</strong>!</p>
+<div class="kicker">DCFLs vs CFLs &amp; determinism auditing</div>
+<h2 class="section-title">5. Deterministic PDA (DPDA) vs Non-Deterministic PDA (NPDA)</h2>
+<p>For Finite Automata, DFA and NFA have equal recognition power. For Pushdown Automata, <strong>Nondeterministic PDAs (NPDA) are strictly more powerful than Deterministic PDAs (DPDA)</strong>!</p>
 
-<div class="formula math-equation"><div class="equation-heading">Two formal conditions required for Determinism (DPDA)</div><div class="math-render">\[\text{1. } |\delta(q,a,X)| \le 1 \quad \forall a\in\Sigma\cup\{\varepsilon\} \qquad \text{2. If }\delta(q,\varepsilon,X)\neq\emptyset \implies \delta(q,a,X)=\emptyset \ \forall a\in\Sigma\]</div></div>
+<div class="formula math-equation"><div class="equation-heading">Two Formal Requirements for Determinism (DPDA)</div><div class="math-render">\[\text{1. } |\delta(q, a, X)| \le 1 \quad \forall q\in Q,\ \forall a\in\Sigma\cup\{\varepsilon\},\ \forall X\in\Gamma \qquad\qquad \text{2. } \delta(q, \varepsilon, X) \neq \emptyset \implies \delta(q, a, X) = \emptyset \ \forall a\in\Sigma\]</div></div>
 
 <div class="table-wrap"><table>
-<tr><th>Property</th><th>DPDA</th><th>NPDA</th></tr>
-<tr><td>Choices per \((q, a, X)\)</td><td>At most 1 transition</td><td>0, 1, or many transitions</td></tr>
-<tr><td>\(\varepsilon\) + input conflict</td><td>Forbidden: cannot have both \(\delta(q,\varepsilon,X)\) and \(\delta(q,a,X)\)</td><td>Permitted freely</td></tr>
-<tr><td>Language class recognized</td><td>Deterministic CFLs (proper subset of CFLs)</td><td>ALL Context-Free Languages (CFLs)</td></tr>
-<tr><td>Representative example</td><td>\(wCw^R,\ n_a(w)=n_b(w),\ a^n b^{3n}\)</td><td>\(ww^R\) (unmarked palindromes), \(a^n b^n \cup a^n b^{2n}\)</td></tr>
-<tr><td>Complement closure</td><td>Closed under complement</td><td>NOT closed under complement</td></tr>
+<tr><th>Property</th><th>Deterministic PDA (DPDA)</th><th>Non-Deterministic PDA (NPDA)</th></tr>
+<tr><td><strong>Max transitions per \((q, a, X)\)</strong></td><td>At most 1 pair \((p, \alpha)\)</td><td>0, 1, or arbitrarily many pairs</td></tr>
+<tr><td><strong>\(\varepsilon\)-move vs Input-move conflict</strong></td><td>Strictly forbidden on same \((q, X)\)</td><td>Allowed freely (parallel branching)</td></tr>
+<tr><td><strong>Language Class Recognized</strong></td><td><strong>DCFL</strong> (Deterministic Context-Free)</td><td><strong>All CFLs</strong> (Full Type 2 class)</td></tr>
+<tr><td><strong>Containment Hierarchy</strong></td><td colspan="2">\(\mathrm{Regular} \subsetneq \mathrm{DCFL} \subsetneq \mathrm{CFL}\) (both inclusions are strict!)</td></tr>
+<tr><td><strong>Closure under Complement</strong></td><td><strong>Closed</strong> under complement (\(\overline{L}\in\mathrm{DCFL}\))</td><td><strong>NOT closed</strong> under complement!</td></tr>
+<tr><td><strong>Classic Witnesses</strong></td><td>\(wCw^R,\ a^n b^n,\ a^n b^{3n},\ n_a(w)=n_b(w)\)</td><td>\(ww^R\) (no center marker), \(a^n b^n \cup a^n b^{2n}\)</td></tr>
 </table></div>
 
-<div class="deepwalk" id="dw-bracket-dpda">
-<h3 class="subsection-title">Detailed PYQ solution: Check Determinism &amp; Analyze PDA — Jan 2026 Q7c (5m) &amp; Q8a (6m)</h3>
-<div class="step"><strong>Jan 2026 Q7c — Balanced <code>( )</code> and <code>[ ]</code> rules:</strong> Notice rules (i)-(viii) on input <code>(</code>, <code>[</code>, <code>)</code>, <code>]</code> cover unique <code>(state, symbol, stack_top)</code> combinations (<code>(q0,(,Z0)</code>, <code>(q0,[,Z0)</code>, <code>(q1,(,()</code>, ..., <code>(q1,], [)</code>), while rule (ix) uses \(\delta(q_1, \varepsilon, Z_0)=(q_0, Z_0)\). Wait: does <code>q1</code> have ANY non-\(\varepsilon\) transition when top of stack is \(Z_0\)? Check rules (iii)-(viii): ALL read top <code>(</code> or <code>[</code>, NEVER <code>Z0</code>! Therefore \(\delta(q_1, a, Z_0) = \emptyset\) for all terminals \(a\), so both DPDA conditions hold — it is a <strong>DPDA (NOT an NPDA needing guessing)</strong>!</div>
-<div class="step"><strong>Jan 2026 Q8a — Identify language of given PDA:</strong>
-\(\delta(q_0,a,Z_0)=(q_0,aZ_0),\ \delta(q_0,a,a)=(q_0,aa),\ \delta(q_0,b,a)=(q_1,\varepsilon),\ \delta(q_1,b,a)=(q_1,\varepsilon),\ \delta(q_1,\varepsilon,Z_0)=(q_f,Z_0)\).
-<br>In \(q_0\), at least one <code>a</code> must push <code>a</code> onto <code>Z0</code>; subsequent <code>a</code>'s push on <code>a</code>; first <code>b</code> pops an <code>a</code> and moves to \(q_1\); \(q_1\) pops remaining <code>a</code>'s on <code>b</code>; exposing \(Z_0\) moves via \(\varepsilon\) to \(q_f\). Total <code>a</code>'s pushed equals total <code>b</code>'s popped with \(n \ge 1\).</div>
-<div class="result"><strong>Language Recognized:</strong> \(L = \{a^n b^n \mid n \ge 1\}\), and because \(\delta(q_0,\varepsilon,Z_0)=\emptyset\) and \(\delta(q_1, a/b, Z_0)=\emptyset\), this machine is a clean <strong>DPDA</strong>!</div>
-</div>
+<p><strong>Why is \(L=\{w w^R\}\) NOT a DCFL?</strong> Without a center marker <code>C</code>, a DPDA reading <code>0000...</code> cannot tell whether the midpoint already passed (<code>00 | 00</code> vs <code>000 | 000</code>) because it only inspects the prefix once without branching or rewinding. By contrast, LR(k) programming languages (Java, C, Python syntax) are designed carefully to lie inside DCFL so compilers parse them deterministically in \(O(n)\) linear time!</p>
 
-<div class="pyq"><div class="meta">PYQ · SEE Jan 2026 Q7a (10m)</div>
-<h4>Design a PDA for \(L = \{a^n b^{3n} \mid n \ge 1\}\), draw its transition diagram, and show IDs for <code>aabbbbbb</code>.</h4>
-<p><strong>Design rule (Push 3 matching tokens per <code>a</code>, pop 1 per <code>b</code>):</strong>
-<br>\(\delta(q_0, a, Z_0)=(q_0, aaa Z_0)\);\quad \(\delta(q_0, a, a)=(q_0, aaaa)\);
-<br>\(\delta(q_0, b, a)=(q_1, \varepsilon)\);\quad \(\delta(q_1, b, a)=(q_1, \varepsilon)\);\quad \(\delta(q_1, \varepsilon, Z_0)=(q_f, Z_0)\).
-<br><strong>ID Trace for <code>aabbbbbb</code> (\(n=2\), 2 <code>a</code>'s push 6 <code>a</code>'s popped by 6 <code>b</code>'s):</strong>
-\[(q_0, aabbbbbb, Z_0) \vdash (q_0, abbbbbb, aaaZ_0) \vdash (q_0, bbbbbb, aaaaaaZ_0) \vdash^6 (q_1, \varepsilon, Z_0) \vdash (q_f, \varepsilon, Z_0)\]
-Accepted cleanly in \(q_f\)!</p>
+<figure class="visual-figure" role="group" aria-label="DPDA single deterministic path vs NPDA branching for center-less palindromes"><div class="visual-frame"><svg viewBox="0 0 820 225" role="img" aria-label="Comparison schematic of DPDA versus NPDA on palindrome recognition">
+<rect x="20" y="18" width="375" height="190" rx="12" fill="#f7ece4" stroke="#55715e" stroke-width="1.6"/>
+<text x="207" y="42" text-anchor="middle" class="vlabel">DPDA (w C w^R): Single Unique Move</text>
+<circle cx="72" cy="112" r="24" fill="#d7e6dc" stroke="#55715e" stroke-width="1.8"/><text x="72" y="112" class="vdark">q0</text>
+<circle cx="207" cy="112" r="24" fill="#d7e6dc" stroke="#55715e" stroke-width="1.8"/><text x="207" y="112" class="vdark">q1</text>
+<circle cx="342" cy="112" r="24" fill="#55715e" stroke="#2c4435" stroke-width="2"/><circle cx="342" cy="112" r="19" fill="none" stroke="#f6efe8" stroke-width="1.4"/><text x="342" y="112" class="vtext">q2</text>
+<line x1="96" y1="112" x2="177" y2="112" stroke="#2f3f36" stroke-width="1.8" marker-end="url(#u4dp-a)"/>
+<line x1="231" y1="112" x2="312" y2="112" stroke="#2f3f36" stroke-width="1.8" marker-end="url(#u4dp-a)"/>
+<path d="M58,92 C52,58 92,58 86,92" fill="none" stroke="#2f3f36" stroke-width="1.6" marker-end="url(#u4dp-a)"/>
+<path d="M193,92 C187,58 227,58 221,92" fill="none" stroke="#2f3f36" stroke-width="1.6" marker-end="url(#u4dp-a)"/>
+<text x="72" y="60" text-anchor="middle" class="vnote">a,b: push</text>
+<text x="137" y="102" text-anchor="middle" class="vnote">C, X/X</text>
+<text x="207" y="60" text-anchor="middle" class="vnote">match/pop</text>
+<text x="272" y="102" text-anchor="middle" class="vnote">eps, Z0/Z0</text>
+<text x="207" y="180" text-anchor="middle" class="vnote">Marker C prevents any eps vs input conflict</text>
+
+<rect x="425" y="18" width="375" height="190" rx="12" fill="#f7ece4" stroke="#702d3c" stroke-width="1.6"/>
+<text x="612" y="42" text-anchor="middle" class="vlabel">NPDA (w w^R): Nondeterministic Guess</text>
+<circle cx="485" cy="112" r="24" fill="#d7e6dc" stroke="#55715e" stroke-width="1.8"/><text x="485" y="112" class="vdark">q0</text>
+<circle cx="622" cy="82" r="23" fill="#eadbd1" stroke="#702d3c" stroke-width="1.8"/><text x="622" y="82" class="vdark">q0</text>
+<circle cx="622" cy="146" r="23" fill="#eadbd1" stroke="#702d3c" stroke-width="1.8"/><text x="622" y="146" class="vdark">q1</text>
+<circle cx="748" cy="146" r="23" fill="#702d3c" stroke="#4b2028" stroke-width="2"/><circle cx="748" cy="146" r="18" fill="none" stroke="#f6efe8" stroke-width="1.4"/><text x="748" y="146" class="vtext">q2</text>
+<line x1="509" y1="104" x2="594" y2="85" stroke="#2f3f36" stroke-width="1.8" marker-end="url(#u4dp-a)"/>
+<line x1="509" y1="120" x2="594" y2="142" stroke="#702d3c" stroke-width="1.8" marker-end="url(#u4dp-a)"/>
+<line x1="645" y1="146" x2="719" y2="146" stroke="#2f3f36" stroke-width="1.8" marker-end="url(#u4dp-a)"/>
+<text x="550" y="83" text-anchor="middle" class="vnote">a, X/aX</text>
+<text x="550" y="150" text-anchor="middle" class="vnote">eps, X/X</text>
+<text x="682" y="136" text-anchor="middle" class="vnote">eps, Z0/Z0</text>
+<text x="612" y="191" text-anchor="middle" class="vnote">Branch conflict: input move AND eps move from q0!</text>
+<defs><marker id="u4dp-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#4b2028"/></marker></defs>
+</svg></div><figcaption>DPDA requires disjoint input and epsilon transitions (<code>C</code> tells the machine exactly when to pop), whereas NPDA branches via <code>eps</code> from <code>q0</code> at every character to guess the midpoint of <code>ww^R</code>.</figcaption></figure>
+
+<div class="pyq"><div class="meta">PYQ &middot; SEE Feb 2024 Q8b (5m), Feb/Mar 2025 Q8b (6m) &amp; Jan 2026 Q7c (5m)</div>
+<h4>(a) Differentiate DPDA and NPDA. (b) Check whether the following bracket-matching PDA transitions belong to an NPDA (requiring nondeterminism) or a DPDA, and justify:<br>(i) \(\delta(q_0,(,Z_0)=(q_1,(Z_0)\),\ (ii) \(\delta(q_0,[,Z_0)=(q_1,[Z_0)\),\ (iii) \(\delta(q_1,(,()=(q_1,(()\),\ (iv) \(\delta(q_1,(,[)=(q_1,([)\),\ (v) \(\delta(q_1,[,()=(q_1,[()\),\ (vi) \(\delta(q_1,[,[)=(q_1,[[)\),\ (vii) \(\delta(q_1,),( )=(q_1,\varepsilon)\),\ (viii) \(\delta(q_1,],[)=(q_1,\varepsilon)\),\ (ix) \(\delta(q_1,\varepsilon,Z_0)=(q_0,Z_0)\).</h4>
+<p><strong>Complete Model Answer:</strong></p>
+<ol>
+<li><strong>(a) DPDA vs NPDA Distinction:</strong> State both determinism conditions (\(|\delta(q,a,X)| \le 1\) and no overlap between \(\delta(q,\varepsilon,X)\) and \(\delta(q,a,X)\)) and cite the strict hierarchy \(\mathrm{Regular} \subsetneq \mathrm{DCFL} \subsetneq \mathrm{CFL}\) using \(wCw^R \in \mathrm{DCFL}\) vs \(ww^R \in \mathrm{CFL} \setminus \mathrm{DCFL}\).</li>
+<li><strong>(b) Determinism Audit on Jan 2026 Q7c Transitions:</strong>
+<ul>
+<li><em>Check Condition 1 (Uniqueness):</em> Every <code>(state, input, stack_top)</code> triple in rules (i)&ndash;(ix) maps to a single pair (`|delta| <= 1<code>) with zero duplicate keys: </code>(q0, (, Z0)<code>, </code>(q0, [, Z0)<code>, </code>(q1, (, ()<code>, </code>(q1, (, [)<code>, </code>(q1, [, ()<code>, </code>(q1, [, [)<code>, </code>(q1, ), ()<code>, </code>(q1, ], [)<code>, </code>(q1, eps, Z0)`.</li>
+<li><em>Check Condition 2 (\(\varepsilon\)-Conflict):</em> The ONLY \(\varepsilon\)-transition is rule (ix) on state <code>q1</code> with stack top <code>Z0</code>: \(\delta(q_1, \varepsilon, Z_0) = (q_0, Z_0)\). Inspecting rules (iii)&ndash;(viii) in <code>q1</code>, ALL consuming transitions read stack top <code>(</code> or <code>[</code>, NEVER <code>Z0</code>! Therefore \(\delta(q_1, a, Z_0) = \emptyset\) for every terminal \(a \in \{(, ), [, ]\}\).</li>
+</ul></li>
+</ol>
+<div class="answer"><strong>Conclusion:</strong> Both DPDA conditions hold strictly! Thus these transitions define a <strong>DPDA</strong> (NOT an NPDA needing nondeterministic guessing) accepting balanced <code>()</code> and <code>[]</code> brackets!</div>
 </div>
 </section>
-      <section class="note-section" id="cfg-to-pda">
-<div class="kicker">Direct leftmost derivation on stack</div>
-<h2 class="section-title">5. Equivalence of CFG and PDA</h2>
-<p>A language is Context-Free <strong>if and only if</strong> it is recognized by some Pushdown Automaton. Converting any CFG \(G=(V, \Sigma, P, S)\) to a <strong>single-state empty-stack PDA</strong> simulates a Leftmost Derivation top-down directly on the stack!</p>
+      <section class="note-section" id="cfg-pda-equiv">
+<div class="kicker">Two-way constructive equivalence</div>
+<h2 class="section-title">6. Equivalence of CFG and PDA (CFG &harr; PDA)</h2>
+<p>Every Context-Free Grammar \(G\) generates a language recognized by an empty-stack PDA (<strong>CFG &rarr; PDA</strong>), and conversely every empty-stack PDA converts to an equivalent CFG (<strong>PDA &rarr; CFG</strong>), establishing \(\mathrm{CFL} = \mathrm{NPDA}\).</p>
 
-<div class="formula math-equation"><div class="equation-heading">Two canonical CFG-to-PDA transition rules (single state q)</div><div class="math-render">\[\text{1. Expand variable } A\to\alpha:\quad (q, \alpha) \in \delta(q,\ \varepsilon,\ A) \qquad\qquad \text{2. Match terminal } a:\quad \delta(q,\ a,\ a) = \{(q, \varepsilon)\}\]</div></div>
-<p>Here \(Q=\{q\},\ \Gamma = V \cup \Sigma,\ Z_0 = S,\ F=\emptyset\) (accepting by empty stack). Every time a variable sits at the top of the stack, nondeterministically expand one of its productions onto the stack; every time a terminal sits at the top, match and pop it against the input tape!</p>
+<h3 class="subsection-title">6.1 Direct CFG &rarr; Empty-Stack PDA (Single-State LMD Simulator)</h3>
+<p>Given \(G=(V, \Sigma, P, S)\), define single-state empty-stack PDA \(P = (\{q\}, \Sigma, V \cup \Sigma, \delta, q, S, \emptyset)\) with just two rule schemas:</p>
+<div class="formula math-equation"><div class="equation-heading">Canonical CFG-to-PDA Transition Rules</div><div class="math-render">\[\text{1. Expand Variable } A\to\alpha \in P:\quad (q, \alpha) \in \delta(q,\ \varepsilon,\ A) \qquad\qquad \text{2. Match Terminal } a\in\Sigma:\quad \delta(q,\ a,\ a) = \{(q, \varepsilon)\}\]</div></div>
+<p>Starting from \((q, w, S)\), whenever a variable \(A\) sits at the top of the stack, \(P\) nondeterministically replaces \(A\) by one of its productions \(\alpha\) (without reading input); whenever a terminal \(a\) sits at the top, \(P\) cancels it against the next input character. Emptying the stack means a complete Leftmost Derivation \(S \Rightarrow_{lm}^* w\) just succeeded!</p>
 
-<figure class="visual-figure" role="group" aria-label="Single-state CFG-to-PDA leftmost derivation stack simulation"><div class="visual-frame"><svg viewBox="0 0 820 155" role="img" aria-label="Single state q expanding variables and matching input terminals on stack">
-<defs><marker id="cparr" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto"><path d="M0 0 L8 3.5 L0 7 Z" fill="#986b60"/></marker></defs>
+<figure class="visual-figure" role="group" aria-label="Single-state CFG to PDA self-loop simulation diagram"><div class="visual-frame"><svg viewBox="0 0 820 155" role="img" aria-label="Single state q expanding CFG variables and matching terminals on stack">
+<defs><marker id="cp4arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 9 5 L 0 9 z" fill="#482c2d"/></marker></defs>
 <rect x="335" y="45" width="150" height="65" rx="14" fill="#702d3c" stroke="#4b2028" stroke-width="1.5"/>
 <text x="410" y="72" class="vtext" font-size="16">State q</text>
-<text x="410" y="94" class="vtext" font-size="12">(Single-state NPDA)</text>
-<path d="M260 77 H332" class="vedge" marker-end="url(#cparr)"/><text x="275" y="64" class="vlabel">Start: S</text>
-<path d="M335 60 C235 8, 235 148, 335 96" stroke="#986b60" stroke-width="2" fill="none" marker-end="url(#cparr)"/>
-<path d="M485 60 C585 8, 585 148, 485 96" stroke="#55715e" stroke-width="2" fill="none" marker-end="url(#cparr)"/>
+<text x="410" y="94" class="vtext" font-size="11.5">(Single-state NPDA)</text>
+<path d="M250 77 H332" stroke="#482c2d" stroke-width="1.7" fill="none" marker-end="url(#cp4arr)"/><text x="275" y="64" class="vlabel">Start: S</text>
+<path d="M335 60 C235 8, 235 148, 335 96" stroke="#482c2d" stroke-width="2" fill="none" marker-end="url(#cp4arr)"/>
+<path d="M485 60 C585 8, 585 148, 485 96" stroke="#55715e" stroke-width="2" fill="none" marker-end="url(#cp4arr)"/>
 <g class="vlabel" font-size="12">
 <text x="135" y="55" text-anchor="middle">Expand Variables (eps-move):</text>
 <text x="135" y="78" text-anchor="middle">delta(q, eps, A) -&gt; alpha</text>
@@ -274,41 +613,209 @@ Accepted cleanly in \(q_f\)!</p>
 <text x="685" y="78" text-anchor="middle">delta(q, a, a) -&gt; epsilon</text>
 <text x="685" y="100" text-anchor="middle">for every terminal a in Sigma</text>
 </g>
-</svg></div><figcaption>Canonical single-state CFG-to-PDA construction: left self-loop expands grammar rules via epsilon, right self-loop cancels matching terminals.</figcaption></figure>
+</svg></div><figcaption>Canonical CFG-to-PDA construction: single state q simulates Leftmost Derivations top-down on the stack.</figcaption></figure>
 
-<div class="deepwalk" id="dw-cfg-pda">
-<h3 class="subsection-title">Detailed PYQ solutions: CFG to PDA — Feb 2024 Q8c (10m), 2025 Q8c (4m) &amp; Jan 2026 Q8c (6m)</h3>
-<div class="step"><strong>1. Feb 2024 Q8c: \(S \to 0S1 \mid A,\quad A \to 1A0 \mid S \mid \varepsilon\):</strong>
-Single-state PDA \(P=(\{q\}, \{0,1\}, \{S,A,0,1\}, \delta, q, S, \emptyset)\) with:
-<ul>
-<li>\(\delta(q, \varepsilon, S) = \{(q, 0S1),\ (q, A)\}\)</li>
-<li>\(\delta(q, \varepsilon, A) = \{(q, 1A0),\ (q, S),\ (q, \varepsilon)\}\)</li>
-<li>\(\delta(q, 0, 0) = \{(q, \varepsilon)\},\quad \delta(q, 1, 1) = \{(q, \varepsilon)\}\).</li>
-</ul>
-Test string <code>0101</code>: \((q, 0101, S) \vdash (q, 0101, 0S1) \vdash (q, 101, S1) \vdash (q, 101, A1) \vdash (q, 101, 1A01) \vdash (q, 01, A01) \vdash (q, 01, 01) \vdash (q, 1, 1) \vdash (q, \varepsilon, \varepsilon)\) (Empty stack &rArr; Accepted!).</div>
-<div class="step"><strong>2. Jan 2026 Q8c: \(S \to aABC,\ A \to aB \mid a,\ B \to bA \mid b,\ C \to a\):</strong>
-Stack start \(=S\): \(\delta(q,\varepsilon,S)=\{(q,aABC)\}\), \(\delta(q,\varepsilon,A)=\{(q,aB),(q,a)\}\), \(\delta(q,\varepsilon,B)=\{(q,bA),(q,b)\}\), \(\delta(q,\varepsilon,C)=\{(q,a)\}\), plus terminal pops \(\delta(q,a,a)=\{(q,\varepsilon)\},\ \delta(q,b,b)=\{(q,\varepsilon)\}\).</div>
-<div class="result"><strong>Grading shortcut:</strong> Always list all \(\delta(q,\varepsilon,A)\) expansion transitions AND remember the terminal pop transitions \(\delta(q,t,t)=(q,\varepsilon)\) for every terminal \(t\in\Sigma\)!</div>
+<h3 class="subsection-title">6.2 PDA &rarr; CFG Conversion (Hopcroft Triple-State <code>[p, A, q]</code> Construction)</h3>
+<p>Given an empty-stack PDA \(P=(Q,\Sigma,\Gamma,\delta,q_0,Z_0,\emptyset)\), define composite variables \([p, X, q]\) meaning: <em>"the set of all input strings \(w\) that completely pop symbol \(X\) from the stack while transitioning \(P\) from state \(p\) to state \(q\)"</em> (i.e., \((p, w, X) \vdash^* (q, \varepsilon, \varepsilon)\)):</p>
+<ol>
+<li><strong>Start Rules:</strong> Add \(S \to [q_0, Z_0, q]\) for every \(q \in Q\).</li>
+<li><strong>Pop Rules:</strong> For every transition \((r, \varepsilon) \in \delta(q, a, A)\) (where \(a \in \Sigma\cup\{\varepsilon\}\)), emit \([q, A, r] \to a\).</li>
+<li><strong>Push/Replace Rules:</strong> For every transition \((r_0, B_1 B_2 \cdots B_k) \in \delta(q, a, A)\) with \(k \ge 1\), emit across all choices of states \(r_1, r_2, \dots, r_k \in Q\):
+\[[q, A, r_k] \to a\,[r_0, B_1, r_1]\,[r_1, B_2, r_2]\,\cdots\,[r_{k-1}, B_k, r_k]\]</li>
+</ol>
+
+<div class="deepwalk" id="dw-pda-to-cfg">
+<h3 class="subsection-title">Step-by-step worked trace: Triple <code>[p, A, q]</code> PDA-to-CFG conversion</h3>
+<p>Convert the 2-state empty-stack PDA \(P = (\{q_0, q_1\}, \{a, b\}, \{Z_0, A\}, \delta, q_0, Z_0, \emptyset)\) for \(L=\{a^n b^n \mid n\ge 1\}\) with rules: (1) \(\delta(q_0, a, Z_0)=(q_0, A Z_0)\), (2) \(\delta(q_0, a, A)=(q_0, A A)\), (3) \(\delta(q_0, b, A)=(q_1, \varepsilon)\), (4) \(\delta(q_1, b, A)=(q_1, \varepsilon)\), (5) \(\delta(q_1, \varepsilon, Z_0)=(q_1, \varepsilon)\):</p>
+<div class="step"><strong>Step 1 &mdash; Emit Start &amp; Pop Rules:</strong>
+<br>&bull; \(S \to [q_0, Z_0, q_0] \mid [q_0, Z_0, q_1]\).
+<br>&bull; From pops (3), (4), (5): \([q_0, A, q_1] \to b\),\quad \([q_1, A, q_1] \to b\),\quad \([q_1, Z_0, q_1] \to \varepsilon\).</div>
+<div class="step"><strong>Step 2 &mdash; Emit Push Rules (for \(k=2\)):</strong>
+<br>&bull; From (1) \(\delta(q_0, a, Z_0) = (q_0, A Z_0)\), enumerate \(r_1, r_2 \in \{q_0, q_1\}\):
+<br>\([q_0, Z_0, q_0] \to a [q_0, A, q_0][q_0, Z_0, q_0] \mid a [q_0, A, q_1][q_1, Z_0, q_0]\)
+<br>\([q_0, Z_0, q_1] \to a [q_0, A, q_0][q_0, Z_0, q_1] \mid a [q_0, A, q_1][q_1, Z_0, q_1]\)
+<br>&bull; From (2) \(\delta(q_0, a, A) = (q_0, A A)\), similarly:
+<br>\([q_0, A, q_1] \to a [q_0, A, q_0][q_0, A, q_1] \mid a [q_0, A, q_1][q_1, A, q_1]\) (plus <code>[q0, A, q0]</code> rules).</div>
+<div class="step"><strong>Step 3 &mdash; Prune Non-Generating Triples:</strong> Because neither <code>q0</code> nor <code>Z0</code> can be popped back into <code>q0</code>, variables \([q_0, A, q_0], [q_1, Z_0, q_0], [q_0, Z_0, q_0]\) have no terminal derivations! Removing them leaves:
+<br>\(S \to [q_0, Z_0, q_1]\),
+<br>\([q_0, Z_0, q_1] \to a [q_0, A, q_1] [q_1, Z_0, q_1]\),
+<br>\([q_1, Z_0, q_1] \to \varepsilon\),
+<br>\([q_0, A, q_1] \to b \mid a [q_0, A, q_1] [q_1, A, q_1]\),
+<br>\([q_1, A, q_1] \to b\).</div>
+<div class="result"><strong>Final Simplified Grammar:</strong> Setting \(X = [q_0, A, q_1]\) and substituting \([q_1, Z_0, q_1]=\varepsilon,\ [q_1, A, q_1]=b\) yields \(S \to aX,\ X \to aXb \mid b\), which generates the exact language \(\{a^n b^n \mid n \ge 1\}\)!</div>
 </div>
 
-<div class="pyq"><div class="meta">PYQ · SEE Feb/Mar 2025 Q8c (4m)</div>
-<h4>Convert grammar \(S \to 0AA,\ A \to 0S \mid 1S \mid 0\) to an empty-stack PDA.</h4>
-<p>PDA \(P=(\{q\},\{0,1\},\{S,A,0,1\},\delta,q,S,\emptyset)\): \(\delta(q,\varepsilon,S)=\{(q,0AA)\}\); \(\delta(q,\varepsilon,A)=\{(q,0S),(q,1S),(q,0)\}\); \(\delta(q,0,0)=\{(q,\varepsilon)\}\); \(\delta(q,1,1)=\{(q,\varepsilon)\}\).</p>
+<div class="pyq"><div class="meta">PYQ &middot; SEE Feb 2024 Q8c (10m), Feb/Mar 2025 Q8c (4m) &amp; Jan 2026 Q8c (6m)</div>
+<h4>Convert the following CFGs to equivalent empty-stack PDAs:<br>(a) \(S \to 0S1 \mid A,\ A \to 1A0 \mid S \mid \varepsilon\) (trace <code>0101</code>) [Feb 2024 Q8c];<br>(b) \(S \to 0AA,\ A \to 0S \mid 1S \mid 0\) [Feb/Mar 2025 Q8c];<br>(c) \(S \to aABC,\ A \to aB \mid a,\ B \to bA \mid b,\ C \to a\) [Jan 2026 Q8c].</h4>
+<p><strong>Complete Model Answers:</strong></p>
+<ul>
+<li><strong>(a) Feb 2024 Q8c:</strong> \(P = (\{q\}, \{0,1\}, \{S,A,0,1\}, \delta, q, S, \emptyset)\) with:
+<br>&bull; \(\delta(q, \varepsilon, S) = \{(q, 0S1),\ (q, A)\}\)
+<br>&bull; \(\delta(q, \varepsilon, A) = \{(q, 1A0),\ (q, S),\ (q, \varepsilon)\}\)
+<br>&bull; \(\delta(q, 0, 0) = \{(q, \varepsilon)\},\quad \delta(q, 1, 1) = \{(q, \varepsilon)\}\).
+<br><strong>ID Trace for <code>0101</code>:</strong> \((q, 0101, S) \vdash (q, 0101, 0S1) \vdash (q, 101, S1) \vdash (q, 101, A1) \vdash (q, 101, 1A01) \vdash (q, 01, A01) \vdash (q, 01, 01) \vdash (q, 1, 1) \vdash (q, \varepsilon, \varepsilon)\) (Empty stack &rArr; Accepted!).</li>
+<li><strong>(b) Feb/Mar 2025 Q8c:</strong> \(P = (\{q\}, \{0,1\}, \{S,A,0,1\}, \delta, q, S, \emptyset)\) with:
+<br>\(\delta(q, \varepsilon, S) = \{(q, 0AA)\}\);\quad \(\delta(q, \varepsilon, A) = \{(q, 0S),\ (q, 1S),\ (q, 0)\}\);\quad \(\delta(q, 0, 0) = \{(q, \varepsilon)\}\);\quad \(\delta(q, 1, 1) = \{(q, \varepsilon)\}\).
+<br>Trace <code>000</code>: \((q, 000, S) \vdash (q, 000, 0AA) \vdash (q, 00, AA) \vdash (q, 00, 0A) \vdash (q, 0, A) \vdash (q, 0, 0) \vdash (q, \varepsilon, \varepsilon)\).</li>
+<li><strong>(c) Jan 2026 Q8c:</strong> \(P = (\{q\}, \{a,b\}, \{S,A,B,C,a,b\}, \delta, q, S, \emptyset)\) with:
+<br>\(\delta(q, \varepsilon, S) = \{(q, aABC)\}\);\quad \(\delta(q, \varepsilon, A) = \{(q, aB),\ (q, a)\}\);\quad \(\delta(q, \varepsilon, B) = \{(q, bA),\ (q, b)\}\);\quad \(\delta(q, \varepsilon, C) = \{(q, a)\}\);\quad \(\delta(q, a, a) = \{(q, \varepsilon)\}\);\quad \(\delta(q, b, b) = \{(q, \varepsilon)\}\).
+<br>Trace <code>aaba</code>: \((q, aaba, S) \vdash (q, aaba, aABC) \vdash (q, aba, ABC) \vdash (q, aba, aBC) \vdash (q, ba, BC) \vdash (q, ba, bC) \vdash (q, a, C) \vdash (q, a, a) \vdash (q, \varepsilon, \varepsilon)\).</li>
+</ul>
+<div class="answer"><strong>Critical Rule:</strong> Never forget the terminal-matching transitions \(\delta(q, t, t)=\{(q,\varepsilon)\}\) for every terminal \(t\in\Sigma\); without them, terminals pushed onto the stack could never pop!</div>
+</div>
+</section>
+      <section class="note-section" id="cfl-pumping">
+<div class="kicker">Bar-Hillel's lemma &amp; non-CFL proofs</div>
+<h2 class="section-title">7. Pumping Lemma for Context-Free Languages</h2>
+<p>Just as the Regular Pumping Lemma proved \(a^n b^n\) is beyond finite automata, the <strong>CFL Pumping Lemma (Bar-Hillel's Lemma)</strong> proves that triple-counting and cross-serial matching languages (such as \(a^n b^n c^n\) and \(w w\)) are beyond Context-Free Grammars and Pushdown Automata!</p>
+
+<div class="formula math-equation"><div class="equation-heading">CFL Pumping Lemma (5 Conditions on \(z = u v w x y\))</div><div class="math-render">\[\forall\text{ CFL } L,\ \exists p \ge 1:\ \forall z\in L \text{ with } |z|\ge p,\ \exists u,v,w,x,y:\ z = uvwxy,\ \text{(1) }|vwx| \le p,\ \text{(2) }|vx| \ge 1,\ \text{(3) }\forall i\ge 0,\ u v^i w x^i y \in L\]</div></div>
+
+<p><strong>Intuition from CNF Binary Parse Trees:</strong> Convert \(G\) to CNF with \(k = |V|\) variables and set pumping length \(p = 2^k\). Any string \(z\) of length \(\ge 2^k\) requires a parse tree of height \(\ge k + 1\). Along the longest root-to-leaf path (length \(\ge k+1\)), at least one variable \(A\) must repeat among the bottom \(k+1\) nodes: \(S \Rightarrow^* u A y \Rightarrow^* u v A x y \Rightarrow^* u v w x y\). Repeating or deleting the inner self-embedding subtree \(A \Rightarrow^* v A x\) pumps <strong>both \(v\) and \(x\) simultaneously</strong> while keeping \(|vwx| \le 2^k = p\)!</p>
+
+<figure class="visual-figure" role="group" aria-label="CNF parse tree repeated variable A pumping u v^i w x^i y"><div class="visual-frame"><svg viewBox="0 0 860 215" role="img" aria-label="CNF parse tree with repeated nonterminal A generating u v w x y">
+<g fill="#efe0d4" stroke="#986b60" stroke-width="1.6">
+<polygon points="360,22 90,178 630,178"/>
+<polygon points="360,68 190,178 530,178" fill="#eadbd1" stroke="#702d3c"/>
+<polygon points="360,118 285,178 435,178" fill="#d7e6dc" stroke="#55715e"/>
+</g>
+<g fill="#702d3c" stroke="#4b2028" stroke-width="1.3">
+<circle cx="360" cy="22" r="14"/><circle cx="360" cy="68" r="14"/><circle cx="360" cy="118" r="14"/>
+</g>
+<g class="vtext" font-size="12"><text x="360" y="22">S</text><text x="360" y="68">A</text><text x="360" y="118">A</text></g>
+<g class="vdark" font-size="13" font-weight="bold">
+<text x="140" y="198">u</text><text x="238" y="198">v</text><text x="360" y="198">w</text><text x="482" y="198">x</text><text x="580" y="198">y</text>
+</g>
+<text x="750" y="88" class="vlabel" text-anchor="middle">Height &lt;= |V|+1</text>
+<text x="750" y="112" class="vnote">=&gt; |vwx| &lt;= p</text>
+<text x="750" y="138" class="vnote">|vx| &gt;= 1 (pump)</text>
+</svg></div><figcaption>Pigeonhole repetition of non-terminal A near the bottom of a CNF parse tree forces paired pumping of v and x within window |vwx| <= p.</figcaption></figure>
+
+<div class="deepwalk" id="dw-cfl-pumping">
+<h3 class="subsection-title">Step-by-step CFL Pumping Lemma proofs: \(a^n b^n c^n\), \(a^n b^n c^{2n}\), and \(w w\)</h3>
+<div class="step"><strong>Proof 1 &mdash; \(L_1 = \{a^n b^n c^n \mid n \ge 1\}\) is NOT Context-Free:</strong>
+<br>1. <em>Assume CFL:</em> Let \(p \ge 1\) be the CFL pumping length. Pick \(z = a^p b^p c^p \in L_1\) (\(|z|=3p \ge p\)).
+<br>2. <em>Analyze bounded window \(|vwx| \le p\):</em> Because <code>a^p</code>, <code>b^p</code>, and <code>c^p</code> each have length \(p\), ANY contiguous substring \(vwx\) of length \(\le p\) can touch <strong>at most two distinct symbol types</strong> (either <code>a</code>s and <code>b</code>s, OR <code>b</code>s and <code>c</code>s, never both <code>a</code> and <code>c</code>!).
+<br>3. <em>Pump \(i = 0\) (or \(i = 2\)):</em> Since \(|vx| \ge 1\), \(vx\) contains at least one character from at most two types, while the third symbol type stays completely untouched at count \(p\)! Pumping up with \(i=2\) yields \(u v^2 w x^2 y\), increasing one or two symbol counts strictly above \(p\) while leaving at least one symbol count equal to \(p\). Hence counts cannot all match \(\implies u v^2 w x^2 y \notin L_1\). Contradiction!</div>
+
+<div class="step"><strong>Proof 2 &mdash; \(L_2 = \{a^n b^n c^{2n} \mid n \ge 1\}\) is NOT Context-Free:</strong>
+<br>Pick \(z = a^p b^p c^{2p} \in L_2\). By \(|vwx| \le p\), <code>vwx</code> cannot span from <code>a</code> to <code>c</code> (separated by \(p\) <code>b</code>s!). Pump \(i = 2\): if <code>vx</code> lacks <code>c</code>, then \(n_a + n_b\) grows while \(n_c = 2p\) stays fixed (violating \(n_c = 2n_a = 2n_b\)); if <code>vx</code> lacks <code>a</code>, then \(n_a = p\) stays fixed while \(n_b\) or \(n_c\) increases! Either way \(u v^2 w x^2 y \notin L_2\). Contradiction!</div>
+
+<div class="step"><strong>Proof 3 &mdash; Reduplication Language \(L_3 = \{w w \mid w \in \{0,1\}^*\}\) is NOT Context-Free:</strong>
+<br>Choose \(z = 0^p 1^p 0^p 1^p \in L_3\) (\(|z|=4p\)). Divide \(z = u v w x y\) with \(|vwx| \le p\) and \(|vx| \ge 1\).
+<br><em>Case 1:</em> \(vwx\) lies entirely in the first half (\(0^p 1^p\)) or entirely in the second half (\(0^p 1^p\)). Then pumping \(i=0\) (\(uwy\)) deletes symbols from only one half; for instance, if \(vwx\) lies inside the first \(0^p\), deleting \(vx\) leaves \(0^{p-k} 1^p 0^p 1^p\), whose midpoint falls inside the first \(1^p\) block, forcing the second half to begin with \(1\)s followed by \(0^p 1^p\) while the first half has only \(0\)s before \(1\)s &mdash; impossible for any square \(tt\)!
+<br><em>Case 2:</em> \(vwx\) straddles the center boundary (\(1^p\) of left half and \(0^p\) of right half). Since \(|vwx| \le p\), \(vx\) can contain ONLY \(1\)s from the left half's tail and \(0\)s from the right half's head. Deleting \(vx\) (\(i=0\)) produces \(0^p 1^{p-j} 0^{p-k} 1^p\) where \(j + k \ge 1\). Now left \(0^p\) exceeds \(0^{p-k}\) or right \(1^p\) exceeds \(1^{p-j}\) &mdash; impossible for \(uwy = tt\)!</div>
+<div class="result"><strong>Conclusion:</strong> Because \(a^n b^n c^n\), \(a^n b^n c^{2n}\), and \(ww\) violate the CFL Pumping Lemma across every bounded \(vwx\) window, none of them is a Context-Free Language!</div>
+</div>
+
+<div class="pyq"><div class="meta">PYQ &middot; Unit IV / Hopcroft Ch. 7 (8 marks)</div>
+<h4>State the Pumping Lemma for Context-Free Languages and prove that \(L=\{a^n b^n c^n \mid n \ge 1\}\) and \(L'=\{ww \mid w \in \{a,b\}^*\}\) are not context-free.</h4>
+<p><strong>1. Statement of the CFL Pumping Lemma (Bar-Hillel):</strong> If \(L\) is a context-free language, then there exists a constant \(p \ge 1\) (pumping length) such that every string \(z \in L\) with \(|z| \ge p\) can be decomposed into five substrings \(z = u v w x y\) satisfying all three conditions:</p>
+<div class="answer">
+1. \(|v w x| \le p\) (bounded middle window),<br>
+2. \(|v x| \ge 1\) (at least one of \(v, x\) is non-empty), and<br>
+3. \(\forall i \ge 0,\ u v^i w x^i y \in L\) (paired pumping preserves membership).
+</div>
+<p><strong>2. Proof that \(L = \{a^n b^n c^n \mid n \ge 1\}\) is NOT a CFL:</strong> Assume for contradiction that \(L\) is a CFL with pumping length \(p \ge 1\). Choose \(z = a^p b^p c^p \in L\), which has length \(|z| = 3p \ge p\). By the lemma, \(z = uvwxy\) with \(|vwx| \le p\) and \(|vx| \ge 1\). Because the substring \(vwx\) has length at most \(p\) while the middle block \(b^p\) has length \(p\), \(vwx\) cannot touch both \(a\)'s and \(c\)'s simultaneously — it contains <em>at most two</em> distinct symbol types:</p>
+<div class="step"><strong>Case A (\(vwx\) has no \(c\)'s):</strong> \(v, x \in \{a,b\}^*\). Since \(|vx| \ge 1\), setting \(i = 2\) yields \(z_2 = u v^2 w x^2 y\), which strictly increases the total count of \(a\)'s and/or \(b\)'s above \(p\) while keeping the count of \(c\)'s equal to \(p\). Hence \(z_2 \notin L\).</div>
+<div class="step"><strong>Case B (\(vwx\) has no \(a\)'s):</strong> \(v, x \in \{b,c\}^*\). Again, pumping \(i = 2\) increases the count of \(b\)'s and/or \(c\)'s above \(p\) while the number of \(a\)'s remains \(p\). Hence \(u v^2 w x^2 y \notin L\).</div>
+<p>In both exhaustive cases we reach a contradiction, so \(L = \{a^n b^n c^n \mid n \ge 1\}\) is <strong>not context-free</strong>.</p>
+<p><strong>3. Proof that \(L' = \{ww \mid w \in \{a,b\}^*\}\) is NOT a CFL:</strong> Assume for contradiction that \(L'\) is a CFL with pumping length \(p \ge 1\). Choose \(z = a^p b^p a^p b^p = ww \in L'\) (where \(w = a^p b^p\) and \(|z| = 4p \ge p\)), and decompose \(z = uvwxy\) with \(|vwx| \le p\) and \(|vx| \ge 1\).</p>
+<div class="step"><strong>Case 1 (\(vwx\) lies entirely within the first half \(a^p b^p\) or entirely within the second half \(a^p b^p\)):</strong> Deleting \(v, x\) (\(i = 0\)) shrinks the total length from \(4p\) to \(4p - |vx|\), shifting the midpoint by \(|vx|/2 \le p/2\) positions into the second half (or vice versa). Since \(vx\) contains at most two blocks and removes at least one symbol from one half only, the two halves of \(uwy\) cannot match cleanly — specifically, if \(vwx\) starts in the first \(a^p\) it leaves fewer than \(p\) leading \(a\)'s before the first \(b\) while the second half's \(a^p\) stays intact; if it touches only the second half the leading half remains \(a^p b^p\) while the trailing half loses symbols. Thus \(uwy \notin L'\).</div>
+<div class="step"><strong>Case 2 (\(vwx\) straddles the midpoint between the first \(b^p\) and second \(a^p\)):</strong> Because \(|vwx| \le p\), \(vwx\) can touch ONLY the right-end \(b\)'s of the first half and the left-end \(a\)'s of the second half! Setting \(i = 0\) leaves \(uwy = a^p b^{p-r} a^{p-s} b^p\) with \(r+s = |vx| \ge 1\). Notice the leading \(a\)-block still has length \(p\) and the trailing \(b\)-block still has length \(p\), yet the middle \(b\)-block or \(a\)-block strictly shrunk below \(p\), so \(uwy\) cannot equal \(t t\) for any string \(t\)!</div>
+<p>Every position of \(vwx\) produces \(uwy \notin L'\), contradicting the CFL Pumping Lemma. Hence \(L' = \{ww\}\) is <strong>not context-free</strong>.</p>
+</div>
+</section>
+      <section class="note-section" id="cfl-properties">
+<div class="kicker">Closed vs non-closed ops &amp; CYK DP</div>
+<h2 class="section-title">8. Closure &amp; decision properties of Context-Free Languages</h2>
+<p>Unlike Regular Languages (which are closed under all Boolean operations and have decidable equivalence), Context-Free Languages break closure under intersection and complement, and several core equivalence/ambiguity questions become <strong>undecidable</strong>!</p>
+
+<div class="table-wrap"><table>
+<tr><th>Operation / Property</th><th>CFL Status</th><th>Proof / Reason / Complexity</th></tr>
+<tr><td><strong>Union (\(L_1 \cup L_2\))</strong></td><td><strong>CLOSED</strong></td><td>\(S \to S_1 \mid S_2\) (disjoint variable sets)</td></tr>
+<tr><td><strong>Concatenation (\(L_1 L_2\))</strong></td><td><strong>CLOSED</strong></td><td>\(S \to S_1 S_2\)</td></tr>
+<tr><td><strong>Kleene Star (\(L^*\))</strong></td><td><strong>CLOSED</strong></td><td>\(S \to S_1 S \mid \varepsilon\)</td></tr>
+<tr><td><strong>Reversal (\(L^R\))</strong></td><td><strong>CLOSED</strong></td><td>Reverse RHS of every production \(A \to \alpha^R\)</td></tr>
+<tr><td><strong>Homomorphism &amp; Inverse Hom.</strong></td><td><strong>CLOSED</strong></td><td>Substitute \(h(a)\) in rules; simulate buffer in PDA for \(h^{-1}\)</td></tr>
+<tr><td><strong>Intersection with Regular (\(L \cap R\))</strong></td><td><strong>CLOSED</strong></td><td>Product construction combining NPDA \(P\) for \(L\) with DFA \(D\) for \(R\)!</td></tr>
+<tr><td><strong>General Intersection (\(L_1 \cap L_2\))</strong></td><td><strong>NOT CLOSED</strong></td><td>\(L_1=\{a^n b^n c^m\} \cap L_2=\{a^m b^n c^n\} = \{a^n b^n c^n\} \notin \mathrm{CFL}\)!</td></tr>
+<tr><td><strong>Complement (\(\overline{L}\)) &amp; Difference</strong></td><td><strong>NOT CLOSED</strong></td><td>If \(\overline{L}\) were closed, De Morgan \(L_1 \cap L_2 = \overline{\overline{L_1}\cup\overline{L_2}}\) would close \(\cap\)!</td></tr>
+<tr><td><strong>Emptiness (\(L(G) = \emptyset\))</strong></td><td><strong>Decidable</strong></td><td>Test whether start symbol \(S\) is <em>generating</em> in \(O(|G|)\) time!</td></tr>
+<tr><td><strong>Finiteness (\(|L(G)| \lt \infty\))</strong></td><td><strong>Decidable</strong></td><td>Simplify CFG (generating + reachable), build dependency graph, test for cycles in \(O(|G|)\)</td></tr>
+<tr><td><strong>Membership (\(w \in L(G)\))</strong></td><td><strong>Decidable</strong></td><td>Convert \(G\) to CNF; run <strong>CYK Dynamic Programming</strong> in \(O(|w|^3 \cdot |P|)\) time!</td></tr>
+<tr><td><strong>Equivalence, Ambiguity, Containment, \(L(G)=\Sigma^*\)</strong></td><td><strong>UNDECIDABLE</strong></td><td>Reducible from Post Correspondence Problem (PCP) / TM computation histories (Unit V)</td></tr>
+</table></div>
+
+<figure class="visual-figure" role="group" aria-label="CYK dynamic programming triangular table for w equals aaba"><div class="visual-frame"><svg viewBox="0 0 820 245" role="img" aria-label="CYK triangular table verifying aaba is generated by start symbol S">
+<text x="410" y="24" text-anchor="middle" class="vlabel">CYK DP Table for w = a a b a (CNF: S-&gt;AB|BC, A-&gt;BA|a, B-&gt;CC|b, C-&gt;AB|a)</text>
+<g fill="#f7ece4" stroke="#8b5e54" stroke-width="1.5">
+<rect x="335" y="42" width="150" height="36" rx="4" fill="#d7e6dc" stroke="#55715e" stroke-width="2"/>
+<rect x="255" y="84" width="150" height="36" rx="4"/><rect x="415" y="84" width="150" height="36" rx="4"/>
+<rect x="175" y="126" width="150" height="36" rx="4"/><rect x="335" y="126" width="150" height="36" rx="4"/><rect x="495" y="126" width="150" height="36" rx="4"/>
+<rect x="95" y="168" width="150" height="36" rx="4"/><rect x="255" y="168" width="150" height="36" rx="4"/><rect x="415" y="168" width="150" height="36" rx="4"/><rect x="575" y="168" width="150" height="36" rx="4"/>
+</g>
+<g class="vdark" font-size="13">
+<text x="410" y="60" font-weight="bold">X(1,4) = {S, A}</text>
+<text x="330" y="102">X(1,3) = {B}</text><text x="490" y="102">X(2,4) = -</text>
+<text x="250" y="144">X(1,2) = {B}</text><text x="410" y="144">X(2,3) = {S,C}</text><text x="570" y="144">X(3,4) = {S,A}</text>
+<text x="170" y="186">X(1,1) = {A,C}</text><text x="330" y="186">X(2,2) = {A,C}</text><text x="490" y="186">X(3,3) = {B}</text><text x="650" y="186">X(4,4) = {A,C}</text>
+</g>
+<g class="vlabel" font-size="13">
+<text x="170" y="226" text-anchor="middle">a (1)</text><text x="330" y="226" text-anchor="middle">a (2)</text><text x="490" y="226" text-anchor="middle">b (3)</text><text x="650" y="226" text-anchor="middle">a (4)</text>
+</g>
+</svg></div><figcaption>Bottom-up CYK table on w = aaba: X(1,4) combines X(1,3)={B} with X(4,4)={A,C} via BC -> S, proving w is in L(G) in O(n^3) time.</figcaption></figure>
+
+<div class="deepwalk" id="dw-cyk-nonclosure">
+<h3 class="subsection-title">Step-by-step worked trace: CYK DP membership table &amp; non-closure proof</h3>
+<div class="step"><strong>Part A &mdash; Non-Closure Counterexample (\(L_1 \cap L_2 \notin \mathrm{CFL}\)):</strong>
+<br>Both \(L_1 = \{a^n b^n c^m \mid n, m \ge 1\}\) (CFG: \(S_1 \to A C,\ A\to aAb \mid ab,\ C\to cC \mid c\)) and \(L_2 = \{a^m b^n c^n \mid m, n \ge 1\}\) (CFG: \(S_2 \to A B,\ A\to aA \mid a,\ B\to bBc \mid bc\)) are valid CFLs.
+<br>Yet their intersection forces both \(i=j\) AND \(j=k\):
+\[L_1 \cap L_2 = \{a^n b^n c^n \mid n \ge 1\}\]
+which we just proved via the CFL Pumping Lemma is NOT context-free! Hence CFLs are NOT closed under intersection (and by De Morgan's Law, NOT closed under complement!).</div>
+
+<div class="step"><strong>Part B &mdash; CYK Membership DP Trace for \(w = \text{baaba}\) (\(n = 5\)):</strong>
+<br>Given CNF Grammar: \(S \to AB \mid BC,\quad A \to BA \mid a,\quad B \to CC \mid b,\quad C \to AB \mid a\).
+<br>Table entry \(V_{i,j}\) stores all variables \(X\) deriving substring \(w[i..j]\) (1-indexed \(1\le i\le j\le 5\)).
+<div class="table-wrap"><table>
+<tr><th>Substring Length</th><th>Triangular CYK Cells \(V_{i, i+\ell-1}\) (left to right)</th></tr>
+<tr><td><strong>Length 5 (<code>baaba</code>)</strong></td><td>\(V_{1,5} = \{\mathbf{S}, A, C\}\) &nbsp;(since \(B\in V_{1,1}, C\in V_{2,5} \implies S\to BC\); \(A\in V_{1,2}, B\in V_{3,3}\dots\))</td></tr>
+<tr><td><strong>Length 4</strong></td><td>\(V_{1,4} = \emptyset\);\qquad \(V_{2,5} = \{A, C, S\}\)</td></tr>
+<tr><td><strong>Length 3</strong></td><td>\(V_{1,3} = \emptyset\);\qquad \(V_{2,4} = \{B\}\);\qquad \(V_{3,5} = \{B\}\)</td></tr>
+<tr><td><strong>Length 2</strong></td><td>\(V_{1,2} = \{A, S\}\);\qquad \(V_{2,3} = \{B\}\);\qquad \(V_{3,4} = \{C, S\}\);\qquad \(V_{4,5} = \{A, S\}\)</td></tr>
+<tr><td><strong>Length 1 (Chars)</strong></td><td><code>b</code>: \(\{B\}\);\quad <code>a</code>: \(\{A,C\}\);\quad <code>a</code>: \(\{A,C\}\);\quad <code>b</code>: \(\{B\}\);\quad <code>a</code>: \(\{A,C\}\)</td></tr>
+</table></div>
+<p>Check \(V_{1,5}\): splitting at \(k=1\) pairs <code>b</code> (\(V_{1,1}=\{B\}\)) with <code>aaba</code> (\(V_{2,5}=\{A,C,S\}\)), giving \(BA \implies A\) and \(BC \implies S, A, C\).</p></div>
+<div class="result"><strong>Membership Decision:</strong> Because start symbol \(S \in V_{1,5}\), string <code>baaba</code> is <strong>Accepted</strong> in \(O(n^3)\) DP time!</div>
+</div>
+
+<div class="pyq"><div class="meta">PYQ &middot; Unit IV / Hopcroft Ch. 7 (8 marks)</div>
+<h4>Prove that CFLs are closed under Union, Star, and Intersection with a Regular Language, but NOT closed under general Intersection or Complement. Summarize Decidable vs Undecidable problems for CFLs.</h4>
+<p><strong>Complete Model Solution:</strong></p>
+<ol>
+<li><strong>Closed under Union &amp; Star:</strong> Given CFGs \(G_1=(V_1,\Sigma,P_1,S_1)\) and \(G_2=(V_2,\Sigma,P_2,S_2)\) with renamed disjoint variables: Union adds \(S\to S_1\mid S_2\); Star adds \(S\to S_1 S \mid \varepsilon\).</li>
+<li><strong>Closed under \(L_{\mathrm{CFL}} \cap L_{\mathrm{Reg}}\):</strong> Given PDA \(P=(Q_P,\Sigma,\Gamma,\delta_P,q_{0P},Z_0,F_P)\) for \(L_{\mathrm{CFL}}\) and DFA \(D=(Q_D,\Sigma,\delta_D,q_{0D},F_D)\) for \(L_{\mathrm{Reg}}\), run them synchronously via product PDA \(M=(Q_P\times Q_D,\Sigma,\Gamma,\delta,(q_{0P},q_{0D}),Z_0,F_P\times F_D)\): consuming transitions update both (<code>((p', \delta_D(r,a)), \alpha)</code>) while \(\varepsilon\)-transitions advance only \(P\) (<code>((p', r), \alpha)</code>). Thus \(L(M) = L_{\mathrm{CFL}} \cap L_{\mathrm{Reg}}\) is a CFL!</li>
+<li><strong>Not Closed under \(\cap\) or Complement:</strong> Exhibit \(L_1=\{a^n b^n c^m\}\) and \(L_2=\{a^m b^n c^n\}\) (both CFLs) whose intersection \(\{a^n b^n c^n\}\) fails the CFL Pumping Lemma. By De Morgan \(L_1\cap L_2 = \overline{\overline{L_1}\cup\overline{L_2}}\), complement cannot be closed either.</li>
+<li><strong>Decidability Summary:</strong> Membership (<code>CYK O(n^3)</code>), Emptiness (<code>generating check on S</code>), and Finiteness (<code>acyclic reduced CFG</code>) are <strong>Decidable</strong>; Equivalence (<code>L(G1)=L(G2)</code>), Ambiguity, and Universality (<code>L(G)=\Sigma^*</code>) are <strong>Undecidable</strong>.</li>
+</ol>
 </div>
 </section>
       <section class="note-section" id="revision">
-<h2 class="section-title">6. Unit IV PYQ map and final checklist</h2>
+<div class="kicker">Complete Unit IV exam synthesis</div>
+<h2 class="section-title">9. Unit IV PYQ map &amp; final checklist</h2>
 <div class="table-wrap"><table>
-<tr><th>Exam Paper &amp; Question</th><th>Topic Covered</th><th>Key Requirement</th></tr>
-<tr><td>Feb 2024 Q7b,c; 2025 Q7a,8a; Jan 2026 Q7b</td><td>PDA Block Model, Notation, ID &amp; \(L(P)\) vs \(N(P)\)</td><td>Write 7-tuple, draw Input-Control-Stack diagram, explain \((q,w,\gamma)\vdash\)</td></tr>
-<tr><td>Feb 2024 Q7a,8b; 2025 Q7c,8b; Jan 2026 Q7a,7c,8a,8b</td><td>PDA Designs (<code>wCw^R</code>, <code>a^n b^3n</code>, <code>n_a=n_b</code>) &amp; DPDA vs NPDA</td><td>Give full ID trace on exam string; verify empty \(\delta(q,\varepsilon,X)\) vs \(\delta(q,a,X)\)</td></tr>
-<tr><td>Feb 2024 Q8c; 2025 Q8c; Jan 2026 Q8c</td><td>CFG to Empty-Stack PDA Conversion</td><td>Include BOTH \(\varepsilon\)-expansion rules AND terminal pop rules \(\delta(q,t,t)=(q,\varepsilon)\)</td></tr>
+<tr><th>Exam Paper &amp; Question</th><th>Topic Covered</th><th>Mandatory Requirement</th></tr>
+<tr><td>Feb 2024 Q7b,c, 8a; 2025 Q7a,7b,8a; Jan 2026 Q7b</td><td>PDA Block Model, Notation, ID, \(L(P)\) vs \(N(P)\)</td><td>Write 7-tuple, draw stack-control schematic, explain \((q, w, \gamma) \vdash\)</td></tr>
+<tr><td>Feb 2024 Q7a,8b; 2025 Q7c,8b; CIE-2 Q1b; Jan 2026 Q7a,7c,8a,8b</td><td>PDA Designs (<code>a^n b^n</code>, <code>wCw^R</code>, <code>a^n b^3n</code>, <code>n_a=n_b</code>) &amp; DPDA vs NPDA</td><td>Give full ID trace (<code>abCba</code>, <code>aabbbbbb</code>, <code>abbaba</code>); audit \(\varepsilon\)-conflict rule</td></tr>
+<tr><td>Feb 2024 Q8c; 2025 Q8c; Jan 2026 Q8c</td><td>CFG &harr; PDA Equivalence</td><td>List BOTH \(\delta(q,\varepsilon,A)\) expansion rules AND terminal pops \(\delta(q,t,t)=(q,\varepsilon)\)</td></tr>
+<tr><td>Hopcroft Ch. 7 Core</td><td>CFL Pumping Lemma, Closure &amp; CYK</td><td>Prove <code>a^n b^n c^n</code> &amp; <code>ww</code> non-CFL; show <code>L1 cap L2</code> counterexample &amp; CYK DP</td></tr>
 </table></div>
-<h3 class="subsection-title">Final self-check</h3>
+<h3 class="subsection-title">Final self-check before Unit V</h3>
 <ol>
-<li>Trace <code>abCba</code> on the \(wCw^R\) DPDA and <code>abbaba</code> on the equal-\(a/b\) PDA.</li>
-<li>Explain why NPDA recognizes \(ww^R\) while DPDA cannot.</li>
-<li>Convert any CFG into a single-state empty-stack PDA and trace a valid word to \((q,\varepsilon,\varepsilon)\).</li>
+<li>Trace <code>abCba</code> on the \(wCw^R\) DPDA, <code>aabbbbbb</code> on \(a^n b^{3n}\), and <code>abbaba</code> on the 2-state \(n_a=n_b\) DPDA.</li>
+<li>Explain the sentinel \(X_0\) trick converting between \(L(P)\) and \(N(P)\), and why \(w w^R\) cannot be a DCFL.</li>
+<li>Convert Jan 2026 Q8c and Feb 2024 Q8c CFGs to empty-stack PDAs and derive the <code>[p, A, q]</code> CFG for \(a^n b^n\).</li>
+<li>Prove \(a^n b^n c^n\) and \(ww\) are non-CFLs via the CFL Pumping Lemma and explain CYK's \(O(n^3)\) triangular table.</li>
 </ol>
 </section>
 

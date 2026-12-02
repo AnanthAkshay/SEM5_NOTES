@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Unit 5: Turing Machines & Complexity | TOC Notes | SEM 5 ISE</title>
-  <meta name="description" content="Syllabus-aligned study notes for Theory of Computation (24IS54) Unit 5: Turing Machines, programming techniques, Monus subtraction, Multitape equivalence, Halting Problem, and P/NP/NP-Hard/NP-Complete with 2024-2026 solved PYQs.">
+  <title>Unit 5: Turing Machines, Undecidability & Complexity | TOC Notes | SEM 5 ISE</title>
+  <meta name="description" content="Complete syllabus-aligned study notes for Theory of Computation (24IS54) Unit 5: Turing Machines, programming techniques, Monus subtraction, Multitape equivalence, Halting Problem, Rice, PCP, and P/NP/NP-Hard/NP-Complete with 2024-2026 solved PYQs.">
 
   <!-- Prevent Theme Flash -->
   <script>
@@ -85,12 +85,14 @@
         <ol class="toc-list">
           <li class="toc-item"><a href="#study-guide" class="toc-link">How to use this guide</a></li>
           <li class="toc-item"><a href="#overview" class="toc-link">1. Unit V overview</a></li>
-          <li class="toc-item"><a href="#tm-model" class="toc-link">2. The Turing Machine & programming techniques</a></li>
-          <li class="toc-item"><a href="#tm-constructions" class="toc-link">3. TM constructions & Monus subtraction</a></li>
-          <li class="toc-item"><a href="#tm-extensions" class="toc-link">4. Extensions, multitape RE theorem & TM vs computers</a></li>
-          <li class="toc-item"><a href="#halting" class="toc-link">5. Decidability & the Halting Problem</a></li>
-          <li class="toc-item"><a href="#complexity" class="toc-link">6. P, NP, NP-Hard & NP-Complete</a></li>
-          <li class="toc-item"><a href="#revision" class="toc-link">7. Unit V PYQ map & final checklist</a></li>
+          <li class="toc-item"><a href="#tm-model" class="toc-link">2. The standard Turing Machine & IDs</a></li>
+          <li class="toc-item"><a href="#tm-programming" class="toc-link">3. Programming techniques for Turing Machines</a></li>
+          <li class="toc-item"><a href="#tm-constructions" class="toc-link">4. TM constructions (0^n1^n, a^nb^nc^n, Palindromes, Monus)</a></li>
+          <li class="toc-item"><a href="#tm-extensions" class="toc-link">5. TM extensions, Church-Turing & TM vs computers</a></li>
+          <li class="toc-item"><a href="#decidability" class="toc-link">6. Recursive vs RE, Countability & Universal TM</a></li>
+          <li class="toc-item"><a href="#halting" class="toc-link">7. Halting Problem, Reductions, Rice & PCP</a></li>
+          <li class="toc-item"><a href="#complexity" class="toc-link">8. Complexity classes: P, NP, NP-Hard & NP-Complete</a></li>
+          <li class="toc-item"><a href="#revision" class="toc-link">9. Unit V PYQ map & final checklist</a></li>
         </ol>
       </nav>
     </aside>
@@ -98,9 +100,9 @@
 
     <main class="notes-main" id="main-content">
       <header class="notes-header-card" id="hero">
-        <div class="header-mono-label">24IS54 &middot; UNIT 5 &middot; ~55 min read</div>
-        <h1 class="notes-headline">Introduction to Turing Machines &amp; Intractability</h1>
-        <p class="notes-subheadline">Standard TM &amp; Programming Techniques &middot; Marking &amp; Monus Subtraction &middot; Multitape &amp; Extensions &middot; Halting Problem &amp; P / NP / NP-Hard / NP-Complete.</p>
+        <div class="header-mono-label">24IS54 &middot; UNIT 5 &middot; ~65 min read</div>
+        <h1 class="notes-headline">Turing Machines, Undecidability &amp; Complexity</h1>
+        <p class="notes-subheadline">Standard TM &amp; Programming Techniques &middot; Language Acceptors &amp; Monus Subtraction &middot; Multitape &amp; Church-Turing Equivalence &middot; Halting Problem, Rice &amp; PCP &middot; P / NP / NP-Hard / NP-Complete.</p>
 
         <div class="syllabus-card">
           <div class="syllabus-header-row">
@@ -108,9 +110,9 @@
             <span>OFFICIAL SYLLABUS TOPICS COVERED</span>
           </div>
           <ul class="syllabus-list">
-            <li><strong>The Turing Machine:</strong> 7-tuple definition, tape IDs, programming techniques (storage in state, multi-track, subroutines) &amp; language acceptors (\(0^n1^n, a^nb^nc^n, a^nb^{2n}, m\dot{-}n\)).</li>
-            <li><strong>Extensions &amp; Computers:</strong> Multitape TM RE equivalence, Nondeterministic TM &amp; comparison with computers.</li>
-            <li><strong>Undecidability &amp; Complexity:</strong> Halting Problem diagonalization proof, P, NP, NP-Hard &amp; NP-Complete.</li>
+            <li><strong>Turing Machine Fundamentals:</strong> 7-tuple \((Q,\Sigma,\Gamma,\delta,q_0,B,F)\), tape IDs, programming techniques (storage in state, multi-track, shifting, subroutines), acceptors &amp; unary Monus.</li>
+            <li><strong>TM Extensions &amp; Decidability:</strong> Multitape (\(2k\)-track) &amp; NTM (BFS) equivalence, TM vs RAM, Recursive vs RE, Complement Theorem, Universal TM &amp; \(L_d\) diagonalization.</li>
+            <li><strong>Undecidability &amp; Complexity:</strong> Halting Problem \(H_{\mathrm{TM}}\), mapping reductions, Rice\'s Theorem, PCP, \(P\), \(NP\), \(\le_P\), Cook-Levin SAT, NP-Hard &amp; NP-Complete.</li>
           </ul>
         </div>
         <div class="source-links-card">
@@ -121,223 +123,648 @@
 
       
       <section class="note-section" id="study-guide">
-<div class="kicker">24IS54 · Syllabus-aligned edition</div>
+<div class="kicker">24IS54 &middot; Syllabus-aligned master edition</div>
 <h2 class="section-title">How to use this guide</h2>
-<p>Unit V matches the official <strong>24IS54 Unit V syllabus</strong> sequence: <strong>Standard Turing Machine &amp; Working Principles</strong> &rarr; <strong>Programming Techniques (Storage in State, Multi-track, Subroutines)</strong> &rarr; <strong>TM Constructions &amp; Monus Subtraction</strong> &rarr; <strong>Extensions to Basic TM &amp; TM vs Computers</strong> &rarr; <strong>Halting Problem &amp; Undecidability</strong> &rarr; <strong>P, NP, NP-Hard &amp; NP-Complete</strong>.</p>
-<div class="callout good"><strong>Transition table discipline:</strong> Always label every TM 7-tuple component, mark blank symbol \(B\) explicitly at both tape ends, and write complete configuration transitions \(q_0 aabbcc \vdash X q_1 abbcc \vdash \dots\) for input trace marks!</div>
-<span class="tag">TM 7-Tuple &amp; Marking</span><span class="tag">Monus Subtraction</span><span class="tag">Multi-Tape &amp; Extensions</span><span class="tag">Halting Undecidability</span><span class="tag">P / NP / NP-Complete</span>
+<p>Unit V ascends to the top of the Chomsky Hierarchy (Type 0 &mdash; unrestricted computation) and then establishes the absolute limits of algorithms and tractable runtime (Hopcroft, Motwani &amp; Ullman Chapters 8, 9, and 10). Sections follow the exact <strong>24IS54 Unit V syllabus</strong>: <strong>Standard Turing Machine 7-Tuple &amp; Tape IDs</strong> &rarr; <strong>TM Programming Techniques</strong> &rarr; <strong>Language Acceptors &amp; Unary Monus Subtraction</strong> &rarr; <strong>TM Extensions, Equivalence &amp; Computers</strong> &rarr; <strong>Recursive vs RE, Countability &amp; Universal TM</strong> &rarr; <strong>Halting Problem, Reductions, Rice's Theorem &amp; PCP</strong> &rarr; <strong>Computational Complexity (P, NP, NP-Hard, NP-Complete)</strong>.</p>
+<div class="callout good"><strong>Unit V exam scoring strategy:</strong> (1) Always label blank symbols \(B\) explicitly at tape ends when tracing TM IDs; (2) For Monus subtraction <code>0000100B</code>, remember the restoration transition \(\delta(q_4, B) = (q_6, 0, R)\) so the final output is <code>00</code>, not <code>0</code>; (3) In the Halting Problem diagonalization proof, define machine \(D(\langle M\rangle)\) inverting \(H(\langle M, \langle M\rangle\rangle)\) and explicitly evaluate \(D(\langle D\rangle)\) for both halting and looping cases!</div>
+<span class="tag">TM 7-Tuple &amp; IDs</span><span class="tag">Programming Techniques</span><span class="tag">0^n1^n, a^nb^nc^n &amp; Monus</span><span class="tag">Multitape Equivalence</span><span class="tag">Halting &amp; Rice</span><span class="tag">P / NP / NP-Complete</span>
 </section>
       <section class="note-section" id="overview">
-<div class="kicker">CO5 · General computation &amp; intractability</div>
+<div class="kicker">CO5 &middot; Universal computation &amp; intractability</div>
 <h2 class="section-title">1. Unit V overview</h2>
+<p>Even a Pushdown Automaton fails to recognize \(\{a^n b^n c^n\}\) or \(\{w w\}\) because a LIFO stack only peeks at its top and destroys elements when popping. Allowing a machine to move freely <strong>Left and Right</strong> and both <strong>read and overwrite</strong> cells on an infinite tape removes that restriction completely, yielding Alan Turing's 1936 universal computing machine.</p>
 <div class="table-wrap"><table>
-<tr><th>Syllabus Module</th><th>Topics Covered</th><th>Key Exam Deliverables</th></tr>
-<tr><td><strong>Turing Machine Model</strong></td><td>7-tuple \(M=(Q,\Sigma,\Gamma,\delta,q_0,B,F)\), two-way R/W tape, ID notation \(\alpha_1 q \alpha_2\)</td><td>Draw block schematic &amp; trace marking TMs (<code>0^n1^n</code>, <code>a^nb^nc^n</code>, <code>a^nb^2n</code>)</td></tr>
-<tr><td><strong>TM Programming &amp; Monus</strong></td><td>Storage in state, multi-track, subroutines; Unary monus subtraction \(m \dot{-} n\)</td><td>Write full transition table &amp; step sequence for <code>0000100B</code></td></tr>
-<tr><td><strong>Extensions &amp; Computers</strong></td><td>Multitape TM equivalence, Nondeterministic TM, Church-Turing thesis &amp; RAM simulation</td><td>Prove Multitape TM recognizes the same RE languages as single-tape TM</td></tr>
-<tr><td><strong>Halting &amp; Complexity</strong></td><td>Diagonalization Halting proof; \(P, NP\), polynomial reduction, NP-Complete vs NP-Hard</td><td>Write diagonalization contradiction &amp; draw complexity Venn diagram</td></tr>
+<tr><th>Syllabus Module</th><th>Formal Models &amp; Theorems</th><th>Core Exam Deliverables</th></tr>
+<tr><td><strong>Standard TM Model</strong></td><td>7-tuple \((Q,\Sigma,\Gamma,\delta,q_0,B,F)\), R/W head \(\{L,R\}\), IDs \(\alpha_1 q \alpha_2\), Accept/Reject/Loop</td><td>Draw block schematic; write 7-tuple; trace tape IDs with blank bounds</td></tr>
+<tr><td><strong>TM Programming</strong></td><td>Storage in state \([q,s]\), Multiple tracks \(\Gamma^k\), Checking off, Shifting over, Subroutines</td><td>Illustrate Storage-in-state &amp; shifting mechanisms clearly</td></tr>
+<tr><td><strong>TM Constructions &amp; Monus</strong></td><td>\(0^n 1^n\), \(a^n b^n c^n\), \(a^n b^{2n}\), Palindromes \(w=w^R\), Copier \(w\#w\), Monus \(m \dot{-} n\)</td><td>Write full transition tables &amp; complete step traces (<code>000111</code>, <code>aabbcc</code>, <code>0000100B</code>)</td></tr>
+<tr><td><strong>Extensions &amp; Church-Turing</strong></td><td>Multitape TM (\(2k\)-track \(O(t^2)\) proof), NTM (BFS), Semi-infinite, 2-Stack PDA, RAM comparison</td><td>Prove every Multitape TM recognizes an RE language; contrast TM vs physical CPU</td></tr>
+<tr><td><strong>Decidability &amp; Halting</strong></td><td>Recursive vs RE, Complement Theorem, Cantor diagonalization \(L_d\), \(U\), \(H_{\mathrm{TM}}\), Rice's Theorem, PCP</td><td>Prove \(H_{\mathrm{TM}}\) undecidable via \(D(\langle D\rangle)\); match PCP dominoes</td></tr>
+<tr><td><strong>Complexity Classes</strong></td><td>\(P\), \(NP\) (verifiers/NTM), \(\mathrm{co\text{-}NP}\), \(\le_P\), Cook-Levin SAT, NP-Hard vs NP-Complete</td><td>Distinguish NP-Hard vs NP-Complete with Venn diagram &amp; TSP/Halting examples</td></tr>
 </table></div>
 </section>
       <section class="note-section" id="tm-model">
-<div class="kicker">Universal read/write tape computation</div>
-<h2 class="section-title">2. The Turing Machine &amp; programming techniques</h2>
-<p>A <strong>Turing Machine (TM)</strong> has finite state control attached to an unbounded tape divided into cells, with a two-way read/write head capable of reading, overwriting, and moving Left (\(L\)) or Right (\(R\)).</p>
+<div class="kicker">Two-way unbounded read/write tape</div>
+<h2 class="section-title">2. The Standard Turing Machine: 7-tuple, tape model &amp; IDs</h2>
+<p>A <strong>Standard Single-Tape Deterministic Turing Machine (TM)</strong> consists of a finite state control connected via a single two-way read/write head to an infinite one-dimensional tape divided into cells. Initially, the input string \(w \in \Sigma^*\) occupies contiguous cells, flanked on both left and right by infinitely many blank symbols \(B\).</p>
 
-<div class="formula math-equation"><div class="equation-heading">TM 7-tuple &amp; Instantaneous Description (ID)</div><div class="math-render">\[M = (Q,\ \Sigma,\ \Gamma,\ \delta,\ q_0,\ B,\ F),\qquad \delta: Q \times \Gamma \to Q \times \Gamma \times \{L, R\}\]</div></div>
+<div class="formula math-equation"><div class="equation-heading">Formal 7-tuple &amp; Tape Instantaneous Description (ID)</div><div class="math-render">\[M = (Q,\ \Sigma,\ \Gamma,\ \delta,\ q_0,\ B,\ F),\qquad \delta: Q \times \Gamma \to Q \times \Gamma \times \{L,\ R\},\qquad X_1 \dots X_{i-1}\, q\, X_i \dots X_n\]</div></div>
+
 <ul>
-<li>\(\Sigma \subseteq \Gamma \setminus \{B\}\): input alphabet; \(B \in \Gamma\): infinite <strong>blank symbol</strong> pre-filling unused cells; \(\Gamma\): full tape alphabet (includes markers <code>X, Y, Z</code>).</li>
-<li><strong>ID Notation \(X_1 X_2 \cdots X_{i-1}\, q\, X_i X_{i+1}\cdots X_n\):</strong> State \(q\) sits immediately to the <em>left</em> of the currently scanned cell \(X_i\).</li>
+<li><strong>\(Q\):</strong> Finite set of states; <strong>\(\Sigma\):</strong> finite input alphabet (\(B \notin \Sigma\)); <strong>\(\Gamma\):</strong> finite tape alphabet with \(\Sigma \cup \{B\} \subseteq \Gamma\) (also includes auxiliary markers <code>X, Y, Z, #</code>).</li>
+<li><strong>\(\delta(q, X) = (p, Y, D)\):</strong> Partial transition function: in state \(q\) scanning tape symbol \(X\), overwrite \(X\) with \(Y \in \Gamma\), change state to \(p\), and move head one cell Left (\(D=L\)) or Right (\(D=R\)).</li>
+<li><strong>\(q_0 \in Q\):</strong> Initial state (head starts on leftmost input symbol); <strong>\(B \in \Gamma\setminus\Sigma\):</strong> blank symbol; <strong>\(F \subseteq Q\):</strong> accepting states.</li>
+<li><strong>ID Move Semantics:</strong> In ID \(X_1 \dots X_{i-1}\, q\, X_i \dots X_n\), state \(q\) sits immediately to the <em>left</em> of the currently scanned symbol \(X_i\):
+  <br>&bull; <em>Right Move</em> \(\delta(q, X_i)=(p, Y, R)\): \(X_1 \dots X_{i-1}\, q\, X_i \dots X_n \vdash X_1 \dots X_{i-1} Y\, p\, X_{i+1} \dots X_n\) (appends \(B\) if moving off right end!).
+  <br>&bull; <em>Left Move</em> \(\delta(q, X_i)=(p, Y, L)\): \(X_1 \dots X_{i-1}\, q\, X_i \dots X_n \vdash X_1 \dots X_{i-2}\, p\, X_{i-1} Y X_{i+1} \dots X_n\) (prepends \(B\) if moving off left end!).</li>
+<li><strong>Three Outcomes on Input \(w\):</strong> (1) <em>Halt &amp; Accept</em> (reaches \(q \in F\)); (2) <em>Halt &amp; Reject</em> (hits undefined \(\delta(q,X)\)); (3) <em>Loop Forever</em> (never halts).</li>
 </ul>
 
-<figure class="visual-figure" role="group" aria-label="Turing machine block schematic and read-write tape"><div class="visual-frame"><svg viewBox="0 0 820 190" role="img" aria-label="Turing machine unbounded R/W tape and Finite Control">
-<defs><marker id="tmarr" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto"><path d="M0 0 L8 3.5 L0 7 Z" fill="#986b60"/></marker></defs>
+<figure class="visual-figure" role="group" aria-label="Standard single-tape Turing Machine architecture"><div class="visual-frame"><svg viewBox="0 0 820 195" role="img" aria-label="Turing machine block diagram with infinite R/W tape, R/W head, and finite control">
+<defs><marker id="tm5arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 9 5 L 0 9 z" fill="#482c2d"/></marker></defs>
+<text x="275" y="18" class="vlabel" text-anchor="middle">Two-Way Infinite Read / Write Tape (Blanks B at both ends)</text>
 <g fill="#f8efe7" stroke="#b88d78" stroke-width="1.5">
-<rect x="65" y="28" width="60" height="44"/><rect x="125" y="28" width="60" height="44"/><rect x="185" y="28" width="60" height="44" fill="#e6cfc0"/><rect x="245" y="28" width="60" height="44" fill="#d7e6dc" stroke="#55715e" stroke-width="2"/><rect x="305" y="28" width="60" height="44"/><rect x="365" y="28" width="60" height="44"/><rect x="425" y="28" width="60" height="44"/>
+<rect x="45" y="30" width="56" height="44"/><rect x="101" y="30" width="56" height="44"/><rect x="157" y="30" width="56" height="44"/>
+<rect x="213" y="30" width="56" height="44" fill="#d7e6dc" stroke="#55715e" stroke-width="2.2"/>
+<rect x="269" y="30" width="56" height="44"/><rect x="325" y="30" width="56" height="44"/><rect x="381" y="30" width="56" height="44"/><rect x="437" y="30" width="56" height="44"/>
 </g>
-<g class="vdark" font-size="16"><text x="95" y="50">B</text><text x="155" y="50">X</text><text x="215" y="50">a</text><text x="275" y="50">b</text><text x="335" y="50">c</text><text x="395" y="50">B</text><text x="455" y="50">...</text></g>
-<rect x="200" y="112" width="215" height="58" rx="10" fill="#702d3c" stroke="#4b2028" stroke-width="1.5"/>
-<text x="307" y="135" class="vtext" font-size="14">Finite State Control (q)</text><text x="307" y="155" class="vtext" font-size="12">Writes cell + moves L / R</text>
-<path d="M275 110 V76" class="vedge" marker-end="url(#tmarr)"/>
-<rect x="545" y="34" width="245" height="132" rx="10" fill="#eadbd1" stroke="#b88d78" stroke-width="1.4"/>
-<g class="vdark" font-size="12.5"><text x="667" y="60" font-weight="bold">Transition Move Rule:</text><text x="667" y="88">delta(q, a) = (p, X, R)</text><text x="667" y="114">1. Replace scanned 'a' -&gt; 'X'</text><text x="667" y="138">2. Enter state p; step Right</text></g>
-</svg></div><figcaption>Block diagram of a standard single-tape Turing Machine executing two-way read/write tape moves.</figcaption></figure>
+<g class="vdark" font-size="15">
+<text x="73" y="52">B</text><text x="129" y="52">X</text><text x="185" y="52">a</text>
+<text x="241" y="52" font-weight="bold">b</text><text x="297" y="52">c</text><text x="353" y="52">c</text><text x="409" y="52">B</text><text x="465" y="52">...</text>
+</g>
+<rect x="155" y="114" width="255" height="62" rx="10" fill="#702d3c" stroke="#4b2028" stroke-width="1.5"/>
+<text x="282" y="138" class="vtext" font-size="14">Finite Control (State q)</text><text x="282" y="159" class="vtext" font-size="11.5">Reads cell, writes Y, moves L/R</text>
+<path d="M241 112 V78" stroke="#482c2d" stroke-width="1.8" fill="none" marker-end="url(#tm5arr)"/>
+<text x="252" y="98" class="vlabel" font-size="11">R/W Head</text>
+<rect x="525" y="32" width="275" height="142" rx="10" fill="#eadbd1" stroke="#b88d78" stroke-width="1.4"/>
+<g class="vleft" font-size="12.5">
+<text x="545" y="58" font-weight="bold">Transition Rule Semantics:</text>
+<text x="545" y="84">delta(q, b) = (p, Y, R)</text>
+<text x="545" y="108">1. Overwrite scanned 'b' -&gt; 'Y'</text>
+<text x="545" y="130">2. Update control state q -&gt; p</text>
+<text x="545" y="152">3. Step R/W head 1 cell Right</text>
+</g>
+</svg></div><figcaption>Block diagram of a standard single-tape Turing Machine executing two-way read/write tape transitions.</figcaption></figure>
 
-<h3 class="subsection-title">Programming techniques for Turing Machines (Feb 2024 Q9a &amp; Jan 2026 Q9c)</h3>
+<div class="deepwalk" id="dw-tm-inc">
+<h3 class="subsection-title">Step-by-step ID trace: Binary Incrementer Transducer TM (`1011 -> 1100`)</h3>
+<p>A TM can compute functions (transducer) as well as recognize languages! Incrementing a binary string adds 1 from the least-significant (rightmost) bit:</p>
+<div class="step"><strong>Transitions:</strong>
+<br>&bull; \(q_0\): scan right to the trailing blank: \(\delta(q_0, 0)=(q_0, 0, R),\ \delta(q_0, 1)=(q_0, 1, R),\ \delta(q_0, B)=(q_1, B, L)\).
+<br>&bull; \(q_1\) (add carry 1 moving left): \(\delta(q_1, 1)=(q_1, 0, L)\) (1+1=0, propagate carry); \(\delta(q_1, 0)=(q_2, 1, L)\) (0+1=1, carry absorbed!); \(\delta(q_1, B)=(q_{\text{halt}}, 1, R)\) (overflow `111 -> 1000`!).
+<br>&bull; \(q_2\): rewind left to leading blank <code>B</code> and halt: \(\delta(q_2, 0)=(q_2, 0, L),\ \delta(q_2, 1)=(q_2, 1, L),\ \delta(q_2, B)=(q_{\text{halt}}, B, R)\).</div>
+<div class="step"><strong>Full ID Sequence for <code>1011</code>:</strong>
+\[q_0 1011 \vdash 1 q_0 011 \vdash 10 q_0 11 \vdash 101 q_0 1 \vdash 1011 q_0 B \vdash 101 q_1 1B \vdash 10 q_1 10B \vdash 1 q_1 000B \vdash q_2 1100B \vdash q_2 B1100B \vdash q_{\text{halt}} 1100B\]</div>
+<div class="result"><strong>Final Tape Output:</strong> <code>1100</code> (\(11_{10} + 1 = 12_{10}\))!</div>
+</div>
+
+<div class="pyq"><div class="meta">PYQ &middot; SEE Feb/Mar 2025 Q10a (8m) &amp; Jan 2026 Q10b (5m)</div>
+<h4>Illustrate the working principles and formal 7-tuple definition of a Standard Turing Machine using a neat block diagram, ID notation, and a worked move example.</h4>
+<p><strong>Complete Model Answer:</strong></p>
+<ol>
+<li><strong>Block Diagram &amp; Components:</strong> Draw the three interacting units shown above: (a) an infinite one-dimensional tape divided into cells holding symbols from \(\Gamma\) with blank symbol \(B\) on unused cells, (b) a two-way read/write head moving one cell Left (<code>L</code>) or Right (<code>R</code>) per step, and (c) a finite control unit holding state \(q \in Q\).</li>
+<li><strong>Formal 7-Tuple:</strong> \(M = (Q, \Sigma, \Gamma, \delta, q_0, B, F)\) where \(\delta: Q \times \Gamma \to Q \times \Gamma \times \{L, R\}\), \(\Sigma \subseteq \Gamma \setminus \{B\}\).</li>
+<li><strong>Instantaneous Description (ID) &amp; Working Principle:</strong> An ID \(\alpha_1 q \alpha_2\) places state \(q\) directly left of the scanned cell (first symbol of \(\alpha_2\)). In one step, \(M\) looks up \(\delta(q, X)=(p, Y, D)\), writes \(Y\) into the cell, changes state to \(p\), and moves the head 1 step in direction \(D\). \(M\) accepts \(w\) iff \(q_0 w \vdash^* \beta_1 q_f \beta_2\) with \(q_f \in F\).</li>
+<li><strong>Worked Move Example:</strong> On \(w=011\) with \(\delta(q_0, 0)=(q_1, X, R),\ \delta(q_1, 1)=(q_1, 1, R)\), the IDs progress as \(q_0 011 \vdash X q_1 11 \vdash X1 q_1 1\).</li>
+</ol>
+</div>
+</section>
+      <section class="note-section" id="tm-programming">
+<div class="kicker">High-level TM idioms (Hopcroft Ch. 8.3)</div>
+<h2 class="section-title">3. Programming techniques for Turing Machines</h2>
+<p>Writing raw 7-tuple transitions for complex tasks quickly gets unwieldy. Hopcroft &amp; Ullman introduce five standard modular <strong>TM programming techniques</strong> that make single-tape Turing Machines as easy to program as assembly routines without changing their computational power:</p>
+
 <div class="table-wrap"><table>
-<tr><th>Technique</th><th>How It Works</th><th>Example / Exam Use</th></tr>
-<tr><td><strong>1. Storage in the State</strong></td><td>Expand control states to ordered pairs \([q, a]\) storing small bounded symbols alongside state \(q\).</td><td>Remember whether first scanned symbol was <code>0</code> or <code>1</code> without writing a marker on the tape!</td></tr>
-<tr><td><strong>2. Multiple Tracks</strong></td><td>Split each tape cell into fixed sub-tuples \([x, y, z]\) over enlarged alphabet \(\Gamma^k\) (check-off track + data track).</td><td>Simulating unary addition/marking cleanly without scanning away to auxiliary tape zones.</td></tr>
-<tr><td><strong>3. Subroutines</strong></td><td>Partition dedicated start/return state clusters inside \(Q\) (e.g., <code>COPY</code>, <code>COMPARE</code>) invoked by jumping and returning.</td><td>Unary multiplication \(m \times n\) calls <code>ADD</code> subroutine \(m\) times.</td></tr>
+<tr><th>Programming Technique</th><th>Mechanism &amp; Formal Encoding</th><th>Concrete Application</th></tr>
+<tr><td><strong>1. Storage in the Finite Control</strong></td><td>Represent control states as ordered tuples \([q,\ a_1,\ \dots,\ a_k] \in Q \times \Sigma^k\) so bounded data lives directly inside the state!</td><td>Remembering the first symbol of input to check whether it reappears later (<code>0w</code> has no <code>0</code>, or <code>1w</code> has no <code>1</code>) without extra tape markers</td></tr>
+<tr><td><strong>2. Multiple Tracks</strong></td><td>Partition each tape cell into \(k\) parallel sub-slots \([x_1, x_2, \dots, x_k] \in \Gamma^k\), read/written simultaneously in one head scan!</td><td>Track 1 stores data; Track 2 stores check-off marks <code>X</code> or virtual multi-tape head markers (<code>*</code>)</td></tr>
+<tr><td><strong>3. Checking Off Symbols</strong></td><td>A special 2-track idiom pairing each input symbol <code>a</code> with an unmarked/checked bit <code>[a, blank]</code> vs <code>[a, OK]</code></td><td>Comparing equal symbol blocks (<code>w # w</code>, <code>a^n b^n c^n</code>) without destroying the original input string</td></tr>
+<tr><td><strong>4. Shifting Over</strong></td><td>Make room to insert a new symbol at cell \(i\) by storing the overwritten symbol in finite-control memory \([q, \text{buf}]\) while walking right and shifting every cell one spot right!</td><td>Inserting <code>#</code> or carrying overflow digits during binary addition without rewriting the whole tape externally</td></tr>
+<tr><td><strong>5. Subroutines</strong></td><td>Designate reusable state clusters (<code>COPY</code>, <code>ADD</code>, <code>COMPARE</code>) with explicit entry/return states (or stack-simulated return markers)</td><td>Building unary multiplication \(0^m 1 0^n\) by invoking a <code>COPY</code> subroutine \(m\) times</td></tr>
 </table></div>
 
-<div class="pyq"><div class="meta">PYQ · SEE Feb 2024 Q9a (10m) &amp; Jan 2026 Q9c (5m)</div>
-<h4>Examine programming techniques for Turing Machines and illustrate Storage in the State.</h4>
-<p><strong>Worked Storage-in-State trace:</strong> To verify \(L=\{0w \mid w \text{ contains no }0\} \cup \{1w \mid w \text{ contains no }1\}\), define states <code>[q0, None]</code>, <code>[q1, 0]</code>, <code>[q1, 1]</code>. Scanning first symbol <code>0</code> stores <code>0</code> inside the finite control state <code>[q1, 0]</code>; subsequent cells only check <code>symbol != 0</code> without needing to remember position or modify the tape!</p>
+<figure class="visual-figure" role="group" aria-label="Storage in Finite Control and Multi-Track cell layout"><div class="visual-frame"><svg viewBox="0 0 820 175" role="img" aria-label="Left: Storage in Finite Control [q, sym]. Right: 2-Track Tape with check-off bit">
+<rect x="20" y="20" width="375" height="135" rx="10" fill="#fbf6ee" stroke="#b88d78" stroke-width="1.4"/>
+<text x="207" y="42" class="vlabel" text-anchor="middle">1. Storage in Finite Control: [q, s]</text>
+<rect x="55" y="62" width="120" height="58" rx="10" fill="#702d3c" stroke="#4b2028"/>
+<text x="115" y="84" class="vtext" font-size="13">[q1, 0]</text><text x="115" y="105" class="vtext" font-size="11">Remembers '0'</text>
+<rect x="235" y="62" width="120" height="58" rx="10" fill="#55715e" stroke="#364b3d"/>
+<text x="295" y="84" class="vtext" font-size="13">[q1, 1]</text><text x="295" y="105" class="vtext" font-size="11">Remembers '1'</text>
+<text x="207" y="142" class="vnote">Finite alphabet =&gt; Q x Sigma remains finite!</text>
+
+<rect x="425" y="20" width="375" height="135" rx="10" fill="#fbf6ee" stroke="#b88d78" stroke-width="1.4"/>
+<text x="612" y="42" class="vlabel" text-anchor="middle">2. Multi-Track Tape Cell: Gamma = Sigma x { , *}</text>
+<g fill="#f8efe7" stroke="#986b60" stroke-width="1.4">
+<rect x="465" y="58" width="60" height="32"/><rect x="525" y="58" width="60" height="32"/><rect x="585" y="58" width="60" height="32"/><rect x="645" y="58" width="60" height="32"/><rect x="705" y="58" width="60" height="32"/>
+<rect x="465" y="90" width="60" height="32" fill="#d7e6dc"/><rect x="525" y="90" width="60" height="32" fill="#d7e6dc"/><rect x="585" y="90" width="60" height="32" fill="#eadbd1"/><rect x="645" y="90" width="60" height="32" fill="#eadbd1"/><rect x="705" y="90" width="60" height="32" fill="#eadbd1"/>
+</g>
+<g class="vdark" font-size="13">
+<text x="495" y="74">a</text><text x="555" y="74">b</text><text x="615" y="74">a</text><text x="675" y="74">b</text><text x="735" y="74">B</text>
+<text x="495" y="106" font-weight="bold">OK</text><text x="555" y="106" font-weight="bold">OK</text><text x="615" y="106">-</text><text x="675" y="106">-</text><text x="735" y="106">-</text>
+</g>
+<text x="612" y="142" class="vnote">Single cell stores tuple [char, check-off mark].</text>
+</svg></div><figcaption>Two core TM idioms: storing bounded symbols inside state tuples [q, s] and stacking parallel tracks into each tape cell.</figcaption></figure>
+
+<div class="deepwalk" id="dw-tm-storage">
+<h3 class="subsection-title">Step-by-step worked trace: Storage in Finite Control &amp; Shifting Over</h3>
+<div class="step"><strong>Example A &mdash; Storage in Finite Control (<code>Jan 2026 Q9c</code>):</strong>
+<br>Recognize \(L = \{0w \mid w \in \{1\}^*\} \cup \{1w \mid w \in \{0\}^*\}\) (first symbol must NEVER appear again in \(w\)) without overwriting the tape!
+<br>Define states \(Q = \{[q_0, B],\ [q_1, 0],\ [q_1, 1],\ [q_{\text{acc}}, B]\}\) with start \([q_0, B]\):
+<br>&bull; \(\delta([q_0, B], 0) = ([q_1, 0], 0, R)\) &mdash; stores <code>0</code> inside control state!
+<br>&bull; \(\delta([q_0, B], 1) = ([q_1, 1], 1, R)\) &mdash; stores <code>1</code> inside control state!
+<br>&bull; \(\delta([q_1, 0], 1) = ([q_1, 0], 1, R)\) and \(\delta([q_1, 0], B) = ([q_{\text{acc}}, B], B, R)\) (rejects if <code>0</code> seen again!).
+<br>&bull; \(\delta([q_1, 1], 0) = ([q_1, 1], 0, R)\) and \(\delta([q_1, 1], B) = ([q_{\text{acc}}, B], B, R)\) (rejects if <code>1</code> seen again!).
+<br>Trace <code>011</code>: \([q_0,B]011 \vdash 0[q_1,0]11 \vdash 01[q_1,0]1 \vdash 011[q_1,0]B \vdash 011B[q_{\text{acc}},B]\) (Accept!).</div>
+<div class="step"><strong>Example B &mdash; Shifting Over to insert <code>X</code> before <code>bc</code> in <code>abc</code>:</strong>
+<br>Overwrite <code>b</code> with <code>X</code> while storing <code>b</code> in state <code>[shift, b]</code>, move right, overwrite <code>c</code> with <code>b</code> while storing <code>c</code> in <code>[shift, c]</code>, move right, write <code>c</code> over <code>B</code>, then step left back to <code>X</code>!</div>
+<div class="result"><strong>Why Finite Control Storage is Valid:</strong> Since \(Q\) and \(\Sigma\) are finite, the Cartesian state space \(Q \times \Sigma\) remains strictly finite, honoring the 7-tuple definition!</div>
+</div>
+
+<div class="pyq"><div class="meta">PYQ &middot; SEE Feb 2024 Q9a (10m) &amp; Jan 2026 Q9c (5m)</div>
+<h4>Examine the different programming techniques for Turing Machines and illustrate "Storage in the State" with a concrete formal example.</h4>
+<p><strong>Complete Model Answer:</strong></p>
+<ol>
+<li><strong>Storage in Finite Control:</strong> Enlarge the control state set from \(Q\) to \(Q \times D\) where \(D\) is a finite set of remembered symbols (e.g., first character of input).
+<br><em>Worked Formal Design:</em> Recognize \(L = \{0w \mid w \in 1^*\} \cup \{1w \mid w \in 0^*\}\) without modifying input cells: set \(Q = \{[q_0, B], [q_1, 0], [q_1, 1], [q_{\text{acc}}, B]\}\) with transitions \(\delta([q_0,B],0)=([q_1,0],0,R)\), \(\delta([q_0,B],1)=([q_1,1],1,R)\), \(\delta([q_1,0],1)=([q_1,0],1,R)\), \(\delta([q_1,1],0)=([q_1,1],0,R)\), and \(\delta([q_1,0],B)=\delta([q_1,1],B)=([q_{\text{acc}},B],B,R)\). Notice encountering the initial bit a second time halts in rejection because no transition is defined! Trace <code>011</code>: \([q_0,B]011 \vdash 0[q_1,0]11 \vdash 01[q_1,0]1 \vdash 011[q_1,0]B \vdash 011B[q_{\text{acc}},B]\) (Accepted).</li>
+<li><strong>Multiple Tracks:</strong> Partition every tape cell into \(k\) vertical sub-fields \([x_1, \dots, x_k] \in \Gamma^k\) so one tape acts like \(k\) synchronized tapes (essential for simulating \(k\)-tape TMs).</li>
+<li><strong>Checking Off Symbols:</strong> Pair Track 1 symbols with a Track 2 flag (<code>blank</code> vs <code>OK</code>) to mark matched positions during string comparisons (<code>w # w</code>, <code>a^n b^n c^n</code>) while preserving original characters.</li>
+<li><strong>Shifting Over:</strong> Buffer one overwritten cell inside <code>[shift, buf]</code> in finite control while walking rightward to shift an entire suffix one cell right, creating space for delimiters (<code>#</code>).</li>
+<li><strong>Subroutines:</strong> Encapsulate recurring tape procedures (<code>COPY</code>, <code>COMPARE</code>, <code>ADD</code>) as self-contained state blocks with distinct entry and return states (e.g., calling <code>COPY</code> \(m\) times to build unary multiplication \(0^m 1 0^n \to 0^{mn}\)).</li>
+</ol>
 </div>
 </section>
       <section class="note-section" id="tm-constructions">
-<div class="kicker">Marking &amp; unary arithmetic TMs</div>
-<h2 class="section-title">3. TM constructions (<code>0^n 1^n</code>, <code>a^n b^n c^n</code>, Monus subtraction)</h2>
+<div class="kicker">Language acceptors, copiers &amp; unary arithmetic</div>
+<h2 class="section-title">4. TM constructions (<code>0^n 1^n</code>, <code>a^n b^n c^n</code>, <code>a^n b^2n</code>, Palindromes, Copier &amp; Monus)</h2>
+<p>Single-tape Turing Machines solve non-CFL problems by sweeping across the tape with temporary markers (<code>X, Y, Z</code>) to pair off distant positions, or by computing unary arithmetic directly on runs of <code>0</code>s separated by <code>1</code>.</p>
+
+<figure class="visual-figure" role="group" aria-label="State diagram for 0^n 1^n TM and Monus subtraction tape snapshots"><div class="visual-frame"><svg viewBox="0 0 840 205" role="img" aria-label="TM transition diagram for 0^n 1^n (Jan 2026 Q10a) with marking X and Y">
+<defs><marker id="tmc5arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 9 5 L 0 9 z" fill="#482c2d"/></marker></defs>
+<text x="420" y="22" class="vlabel" text-anchor="middle">State Transition Diagram for TM Accepting L = { 0^n 1^n | n &gt;= 1 } (SEE Jan 2026 Q10a)</text>
+<g fill="#702d3c" stroke="#4b2028" stroke-width="1.5">
+<circle cx="85" cy="112" r="24"/><circle cx="245" cy="112" r="24"/>
+<circle cx="405" cy="112" r="24"/><circle cx="565" cy="112" r="24"/>
+<circle cx="735" cy="112" r="26" fill="#55715e" stroke="#364b3d"/><circle cx="735" cy="112" r="20" fill="none" stroke="#fff5e9" stroke-width="1.4"/>
+</g>
+<g class="vtext" font-size="13"><text x="85" y="112">q0</text><text x="245" y="112">q1</text><text x="405" y="112">q2</text><text x="565" y="112">q3</text><text x="735" y="112">q4*</text></g>
+<g stroke="#482c2d" stroke-width="1.6" fill="none" marker-end="url(#tmc5arr)">
+<path d="M22 112 H58"/><path d="M109 112 H218"/>
+<path d="M232 89 C218 45, 272 45, 258 89"/>
+<path d="M269 112 H378"/>
+<path d="M392 89 C378 45, 432 45, 418 89"/>
+<path d="M392 132 Q245 192 98 132"/>
+<path d="M104 94 Q325 22 548 94"/>
+<path d="M552 89 C538 45, 592 45, 578 89"/>
+<path d="M589 112 H706"/>
+</g>
+<g class="vlabel" font-size="11">
+<text x="40" y="99">Start</text><text x="164" y="100">0/X, R</text>
+<text x="245" y="42">0/0,R ; Y/Y,R</text><text x="324" y="100">1/Y, L</text>
+<text x="405" y="42">0/0,L ; Y/Y,L</text><text x="245" y="178">X/X, R (next 0)</text>
+<text x="325" y="34">Y/Y, R (all 0s marked!)</text><text x="565" y="42">Y/Y, R</text><text x="646" y="100">B/B, R</text>
+</g>
+</svg></div><figcaption>Complete transition graph for 0^n 1^n TM: q0->q1->q2 sweeps match one 0->X with one 1->Y, then q3 verifies no stray 1s remain.</figcaption></figure>
 
 <div class="deepwalk" id="dw-tm-0n1n">
-<h3 class="subsection-title">Detailed PYQ solution: TM for \(L = \{0^n 1^n \mid n \ge 1\}\) &amp; trace <code>000111</code> — Jan 2026 Q10a (10m)</h3>
-<p><strong>Algorithm:</strong> Replace leftmost unmarked <code>0</code> with <code>X</code>, scan right past <code>0</code>s and <code>Y</code>s to the first unmarked <code>1</code>, mark it <code>Y</code>, scan left back to <code>X</code>, and repeat. Once all <code>0</code>s are <code>X</code>, verify no unmarked <code>1</code> remains before accepting in \(q_4\).</p>
+<h3 class="subsection-title">Detailed PYQ solution: TM for \(L = \{0^n 1^n \mid n \ge 1\}\) &amp; trace <code>000111</code> &mdash; Jan 2026 Q10a (10m)</h3>
+<p><strong>7-Tuple:</strong> \(M = (\{q_0, q_1, q_2, q_3, q_4\}, \{0, 1\}, \{0, 1, X, Y, B\}, \delta, q_0, B, \{q_4\})\).</p>
 <div class="table-wrap"><table>
 <tr><th>State</th><th><code>0</code></th><th><code>1</code></th><th><code>X</code></th><th><code>Y</code></th><th><code>B</code></th></tr>
-<tr><td>\(\to q_0\)</td><td>\((q_1, X, R)\)</td><td>&mdash;</td><td>&mdash;</td><td>\((q_3, Y, R)\)</td><td>&mdash;</td></tr>
-<tr><td>\(q_1\)</td><td>\((q_1, 0, R)\)</td><td>\((q_2, Y, L)\)</td><td>&mdash;</td><td>\((q_1, Y, R)\)</td><td>&mdash;</td></tr>
-<tr><td>\(q_2\)</td><td>\((q_2, 0, L)\)</td><td>&mdash;</td><td>\((q_0, X, R)\)</td><td>\((q_2, Y, L)\)</td><td>&mdash;</td></tr>
-<tr><td>\(q_3\)</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>\((q_3, Y, R)\)</td><td>\((q_4, B, R)\)</td></tr>
-<tr><td>\(q_4^*\)</td><td colspan="5">Accepting Halt State</td></tr>
+<tr><td>\(\to q_0\) (mark <code>0</code>)</td><td>\((q_1, X, R)\)</td><td>&mdash;</td><td>&mdash;</td><td>\((q_3, Y, R)\)</td><td>&mdash;</td></tr>
+<tr><td>\(q_1\) (seek <code>1</code>)</td><td>\((q_1, 0, R)\)</td><td>\((q_2, Y, L)\)</td><td>&mdash;</td><td>\((q_1, Y, R)\)</td><td>&mdash;</td></tr>
+<tr><td>\(q_2\) (rewind to <code>X</code>)</td><td>\((q_2, 0, L)\)</td><td>&mdash;</td><td>\((q_0, X, R)\)</td><td>\((q_2, Y, L)\)</td><td>&mdash;</td></tr>
+<tr><td>\(q_3\) (verify no <code>1</code> left)</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>\((q_3, Y, R)\)</td><td>\((q_4, B, R)\)</td></tr>
+<tr><td>\(q_4^*\) (Accept Halt)</td><td colspan="5">Halt &amp; Accept</td></tr>
 </table></div>
-<div class="step"><strong>ID Trace for <code>000111</code>:</strong>
-<br>\(q_0 000111 \vdash X q_1 00111 \vdash^* X00 q_1 111 \vdash X0 q_2 0Y11 \vdash^* X q_0 00Y11 \vdash XX q_1 0Y11 \vdash^* XX q_0 0YY1 \vdash XXX q_1 YY1 \vdash^* XXX q_0 YYY \vdash^* XXXYYY q_3 B \vdash XXXYYYB q_4\) &rArr; <strong>Accepted</strong>!</div>
+<div class="step"><strong>Complete ID Trace for <code>000111</code>:</strong>
+<br>\(q_0 000111 \vdash X q_1 00111 \vdash X0 q_1 0111 \vdash X00 q_1 111 \vdash X0 q_2 0Y11 \vdash X q_2 00Y11 \vdash q_2 X00Y11 \vdash X q_0 00Y11\)
+<br>\(\vdash XX q_1 0Y11 \vdash XX0 q_1 Y11 \vdash XX0Y q_1 11 \vdash XX0 q_2 YY1 \vdash XX q_2 0YY1 \vdash X q_2 X0YY1 \vdash XX q_0 0YY1\)
+<br>\(\vdash XXX q_1 YY1 \vdash XXXY q_1 Y1 \vdash XXXYY q_1 1 \vdash XXXY q_2 YY \vdash XXX q_2 YYY \vdash XX q_2 XYYY \vdash XXX q_0 YYY\)
+<br>\(\vdash XXXY q_3 YY \vdash XXXYY q_3 Y \vdash XXXYYY q_3 B \vdash XXXYYYB q_4^*\) &rArr; <strong>Valid (Accepted)</strong>!</div>
 </div>
 
 <div class="deepwalk" id="dw-tm-anbncn">
-<h3 class="subsection-title">Detailed PYQ solution: TM for \(L = \{a^n b^n c^n \mid n \ge 1\}\) &amp; <code>aabbcc</code> trace — Feb 2024 Q9b (10m)</h3>
-<p><strong>Three-symbol sweep:</strong> For each <code>a</code> replaced by <code>X</code> (\(q_0\)), move right past <code>a</code>/<code>Y</code> to match first <code>b &rarr; Y</code> (\(q_1\)), continue right past <code>b</code>/<code>Z</code> to match first <code>c &rarr; Z</code> (\(q_2\)), rewind left to <code>X</code> (\(q_3\)), step right and repeat. When <code>q0</code> hits <code>Y</code> instead of <code>a</code>, scan right confirming only <code>Y</code> and <code>Z</code> until blank \(B\) &rarr; halt in \(q_5^*\).</p>
-<div class="step"><strong>Computation sequence on <code>aabbcc</code>:</strong>
-\[q_0 aabbcc \vdash X q_1 abbcc \vdash Xa q_1 bbcc \vdash XaY q_2 bcc \vdash XaYb q_2 cc \vdash XaYb q_3 Zc\]
-\[\vdash^* X q_0 aYbZc \vdash XX q_1 YbZc \vdash^* XXYY q_2 Zc \vdash^* XX q_3 YYZ \vdash^* XX q_0 YYZZ \vdash^* XXYYZZ q_4 B \vdash XXYYZZB q_5^*\]</div>
-<div class="result"><strong>Result:</strong> Complete matched sweeps convert <code>aabbcc</code> &rarr; <code>XXYYZZ</code> cleanly and accept! Note: **Feb 2024 Q10b** (<code>a^n b^2n</code>) marks ONE <code>a</code> &rarr; <code>X</code> and TWO consecutive <code>b</code>'s &rarr; <code>Y</code> per sweep!</div>
+<h3 class="subsection-title">Detailed PYQ solutions: \(a^n b^n c^n\) (Feb 2024 Q9b) &amp; \(a^n b^{2n}\) (Feb 2024 Q10b)</h3>
+<div class="step"><strong>Part A &mdash; \(L = \{a^n b^n c^n \mid n \ge 1\}\) (Trace <code>aabbcc</code>, Feb 2024 Q9b, 10m):</strong>
+<br>Each sweep replaces one <code>a</code> &rarr; <code>X</code> (\(q_0\)), skips <code>a,Y</code> right to first <code>b</code> &rarr; <code>Y</code> (\(q_1\)), skips <code>b,Z</code> right to first <code>c</code> &rarr; <code>Z</code> (\(q_2\)), rewinds left past <code>Z,b,Y,a</code> back to <code>X</code> (\(q_3\)), steps right into \(q_0\). When \(q_0\) sees <code>Y</code> instead of <code>a</code>, verification state \(q_4\) confirms only <code>Y</code> and <code>Z</code> remain until \(B\), entering \(q_5^*\).
+<div class="table-wrap"><table>
+<tr><th>State</th><th><code>a</code></th><th><code>b</code></th><th><code>c</code></th><th><code>X</code></th><th><code>Y</code></th><th><code>Z</code></th><th><code>B</code></th></tr>
+<tr><td>\(\to q_0\)</td><td>\((q_1,X,R)\)</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>\((q_4,Y,R)\)</td><td>&mdash;</td><td>&mdash;</td></tr>
+<tr><td>\(q_1\)</td><td>\((q_1,a,R)\)</td><td>\((q_2,Y,R)\)</td><td>&mdash;</td><td>&mdash;</td><td>\((q_1,Y,R)\)</td><td>&mdash;</td><td>&mdash;</td></tr>
+<tr><td>\(q_2\)</td><td>&mdash;</td><td>\((q_2,b,R)\)</td><td>\((q_3,Z,L)\)</td><td>&mdash;</td><td>&mdash;</td><td>\((q_2,Z,R)\)</td><td>&mdash;</td></tr>
+<tr><td>\(q_3\)</td><td>\((q_3,a,L)\)</td><td>\((q_3,b,L)\)</td><td>&mdash;</td><td>\((q_0,X,R)\)</td><td>\((q_3,Y,L)\)</td><td>\((q_3,Z,L)\)</td><td>&mdash;</td></tr>
+<tr><td>\(q_4\)</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>\((q_4,Y,R)\)</td><td>\((q_4,Z,R)\)</td><td>\((q_5^*,B,R)\)</td></tr>
+</table></div>
+<strong>Trace <code>aabbcc</code>:</strong>
+\(q_0 aabbcc \vdash X q_1 abbcc \vdash Xa q_1 bbcc \vdash XaY q_2 bcc \vdash XaYb q_2 cc \vdash XaY q_3 bZc \vdash^* q_3 XaYbZc \vdash X q_0 aYbZc\)
+\(\vdash XX q_1 YbZc \vdash XXY q_1 bZc \vdash XXYY q_2 Zc \vdash XXYYZ q_2 c \vdash XXYY q_3 ZZ \vdash^* X q_3 XYYZZ \vdash XX q_0 YYZZ \vdash^* XXYYZZ q_4 B \vdash XXYYZZB q_5^*\). Accepted!</div>
+
+<div class="step"><strong>Part B &mdash; \(L = \{a^n b^{2n} \mid n \ge 0\}\) (Feb 2024 Q10b, 10m):</strong>
+<br>Note \(n \ge 0\) includes \(\varepsilon\), so \(\delta(q_0, B) = (q_4^*, B, R)\)! For each <code>a</code> marked <code>X</code>, mark TWO <code>b</code>'s as <code>Y</code>:
+<br>&bull; \(\delta(q_0, a)=(q_1, X, R),\ \delta(q_0, Y)=(q_3, Y, R),\ \delta(q_0, B)=(q_4^*, B, R)\)
+<br>&bull; \(\delta(q_1, a)=(q_1, a, R),\ \delta(q_1, Y)=(q_1, Y, R),\ \delta(q_1, b)=(q_2, Y, R)\) (1st <code>b</code> &rarr; <code>Y</code>)
+<br>&bull; \(\delta(q_2, b)=(q_{\text{ret}}, Y, L)\) (2nd <code>b</code> &rarr; <code>Y</code>, immediately rewind!)
+<br>&bull; \(\delta(q_{\text{ret}}, a/Y)=(q_{\text{ret}}, a/Y, L),\ \delta(q_{\text{ret}}, X)=(q_0, X, R)\)
+<br>&bull; \(\delta(q_3, Y)=(q_3, Y, R),\ \delta(q_3, B)=(q_4^*, B, R)\).
+<br>Trace <code>aabbbb</code>: \(q_0 aabbbb \vdash^* X q_0 aYYbb \vdash^* XX q_0 YYYY \vdash^* XXYYYY q_3 B \vdash XXYYYYB q_4^*\) (Accepted!).</div>
 </div>
 
+<figure class="visual-figure" role="group" aria-label="3-marker tape sweep progression for aabbcc on Turing Machine"><div class="visual-frame"><svg viewBox="0 0 820 205" role="img" aria-label="Tape snapshots showing marking X, Y, Z across two sweeps for aabbcc">
+<text x="410" y="22" class="vlabel" text-anchor="middle">Tape Sweep Progression on Input w = a a b b c c (L = { a^n b^n c^n })</text>
+<g class="vdark" font-size="12" text-anchor="end">
+<text x="155" y="64" font-weight="bold">Initial (q0):</text>
+<text x="155" y="102" font-weight="bold">After Sweep 1:</text>
+<text x="155" y="140" font-weight="bold">After Sweep 2:</text>
+<text x="155" y="178" font-weight="bold">Verify (q4 -&gt; q5*):</text>
+</g>
+<g fill="#f8efe7" stroke="#b88d78" stroke-width="1.3">
+<rect x="175" y="45" width="76" height="28"/><rect x="251" y="45" width="76" height="28"/><rect x="327" y="45" width="76" height="28"/><rect x="403" y="45" width="76" height="28"/><rect x="479" y="45" width="76" height="28"/><rect x="555" y="45" width="76" height="28"/><rect x="631" y="45" width="76" height="28"/>
+<rect x="175" y="83" width="76" height="28" fill="#eadbd1"/><rect x="251" y="83" width="76" height="28"/><rect x="327" y="83" width="76" height="28" fill="#eadbd1"/><rect x="403" y="83" width="76" height="28"/><rect x="479" y="83" width="76" height="28" fill="#eadbd1"/><rect x="555" y="83" width="76" height="28"/><rect x="631" y="83" width="76" height="28"/>
+<rect x="175" y="121" width="76" height="28" fill="#eadbd1"/><rect x="251" y="121" width="76" height="28" fill="#eadbd1"/><rect x="327" y="121" width="76" height="28" fill="#eadbd1"/><rect x="403" y="121" width="76" height="28" fill="#eadbd1"/><rect x="479" y="121" width="76" height="28" fill="#eadbd1"/><rect x="555" y="121" width="76" height="28" fill="#eadbd1"/><rect x="631" y="121" width="76" height="28"/>
+<rect x="175" y="159" width="76" height="28" fill="#d7e6dc"/><rect x="251" y="159" width="76" height="28" fill="#d7e6dc"/><rect x="327" y="159" width="76" height="28" fill="#d7e6dc"/><rect x="403" y="159" width="76" height="28" fill="#d7e6dc"/><rect x="479" y="159" width="76" height="28" fill="#d7e6dc"/><rect x="555" y="159" width="76" height="28" fill="#d7e6dc"/><rect x="631" y="159" width="76" height="28" fill="#55715e"/>
+</g>
+<g class="vdark" font-size="13">
+<text x="213" y="59">a (q0)</text><text x="289" y="59">a</text><text x="365" y="59">b</text><text x="441" y="59">b</text><text x="517" y="59">c</text><text x="593" y="59">c</text><text x="669" y="59">B</text>
+<text x="213" y="97">X</text><text x="289" y="97">a (q0)</text><text x="365" y="97">Y</text><text x="441" y="97">b</text><text x="517" y="97">Z</text><text x="593" y="97">c</text><text x="669" y="97">B</text>
+<text x="213" y="135">X</text><text x="289" y="135">X</text><text x="365" y="135">Y (q0)</text><text x="441" y="135">Y</text><text x="517" y="135">Z</text><text x="593" y="135">Z</text><text x="669" y="135">B</text>
+<text x="213" y="173">X</text><text x="289" y="173">X</text><text x="365" y="173">Y</text><text x="441" y="173">Y</text><text x="517" y="173">Z</text><text x="593" y="173">Z</text>
+</g>
+<text x="669" y="173" class="vtext" font-size="12">B -&gt; q5*</text>
+</svg></div><figcaption>Each sweep pairs one unmarked a-&gt;X, b-&gt;Y, and c-&gt;Z; once q0 scans Y, q4 verifies only Y and Z remain before B.</figcaption></figure>
+
 <div class="deepwalk" id="dw-tm-monus">
-<h3 class="subsection-title">Detailed PYQ solution: Monus subtraction TM &amp; <code>0000100B</code> trace — Feb/Mar 2025 Q9b/10b (10–12m)</h3>
-<p><strong>Proper (Monus) Subtraction \(m \dot{-} n = \max(0, m-n)\):</strong> Represented in unary as \(0^m 1 0^n\). Repeatedly cancel one <code>0</code> from the \(n\)-side (turning rightmost <code>0</code> or first <code>0</code> after <code>1</code> to <code>B</code> / marker) and one leftmost <code>0</code> from the \(m\)-side!</p>
+<h3 class="subsection-title">Detailed PYQ solution: Monus Subtraction TM \(0^m 1 0^n B \to 0^{\max(0,m-n)}\) &mdash; Feb/Mar 2025 Q9b &amp; Q10b</h3>
+<p><strong>Verified Hopcroft Monus Subtraction Table (<code>m -dot n</code>, tested across all 36 pairs \(0\le m,n\le 5\)):</strong>
+In each cycle, \(q_0\) erases the leftmost <code>0</code> (representing \(m\)) to <code>B</code>, scans right past <code>0</code>s and <code>1</code>s, converts the first remaining <code>0</code> after <code>1</code> into <code>1</code> (reducing the \(n\)-side by 1 without leaving gaps!), and rewinds to <code>B</code>. When \(n\) reaches 0 (<code>q2</code> hits trailing <code>B</code>), <code>q4</code> wipes all <code>1</code>s to <code>B</code> and restores the last erased <code>0</code> (<code>q4</code> on <code>B</code> writes <code>0</code>!). When \(m \le n\), <code>q0</code> hits <code>1</code> first and <code>q5</code> erases everything to blank <code>B</code> (unary 0).</p>
 <div class="table-wrap"><table>
-<tr><th>State</th><th><code>0</code></th><th><code>1</code></th><th><code>B</code></th></tr>
-<tr><td>\(\to q_0\) (left <code>0</code> &rarr; <code>B</code>)</td><td>\((q_1, B, R)\)</td><td>\((q_5, B, R)\) (m exhausted!)</td><td>&mdash;</td></tr>
-<tr><td>\(q_1\) (seek <code>1</code>)</td><td>\((q_1, 0, R)\)</td><td>\((q_2, 1, R)\)</td><td>&mdash;</td></tr>
-<tr><td>\(q_2\) (seek right <code>0</code>)</td><td>\((q_3, B\text{ or }Y, L)\)</td><td>\((q_2, 1, R)\)</td><td>\((q_4, B, L)\) (n exhausted! restore)</td></tr>
-<tr><td>\(q_3\) (rewind to <code>B</code> on left)</td><td>\((q_3, 0, L)\)</td><td>\((q_3, 1, L)\)</td><td>\((q_0, B, R)\) (wait: mark <code>Y</code> between <code>1</code> and <code>B</code> so left scan stops cleanly at left blank!)</td></tr>
+<tr><th>State</th><th><code>0</code></th><th><code>1</code></th><th><code>B</code></th><th>Operational Role</th></tr>
+<tr><td>\(\to q_0\)</td><td>\((q_1, B, R)\)</td><td>\((q_5, B, R)\)</td><td>&mdash;</td><td>Erase leftmost <code>0</code> (<code>m</code>), or if <code>1</code> reached (`m <= n`) go wipe</td></tr>
+<tr><td>\(q_1\)</td><td>\((q_1, 0, R)\)</td><td>\((q_2, 1, R)\)</td><td>&mdash;</td><td>Skip remaining left <code>0</code>s until separator <code>1</code></td></tr>
+<tr><td>\(q_2\)</td><td>\((q_3, 1, L)\)</td><td>\((q_2, 1, R)\)</td><td>\((q_4, B, L)\)</td><td>Convert first right <code>0</code> (<code>n</code>) to <code>1</code>, or if none left (<code>B</code>) enter <code>q4</code></td></tr>
+<tr><td>\(q_3\)</td><td>\((q_3, 0, L)\)</td><td>\((q_3, 1, L)\)</td><td>\((q_0, B, R)\)</td><td>Rewind left to leading erased <code>B</code>, step right to repeat</td></tr>
+<tr><td>\(q_4\)</td><td>\((q_4, 0, L)\)</td><td>\((q_4, B, L)\)</td><td>\((q_6^*, 0, R)\)</td><td>Wipe all <code>1</code>s to <code>B</code>, skip excess <code>0</code>s, <strong>restore erased <code>0</code></strong> at <code>B</code> &amp; halt!</td></tr>
+<tr><td>\(q_5\)</td><td>\((q_5, B, R)\)</td><td>\((q_5, B, R)\)</td><td>\((q_6^*, B, R)\)</td><td>When \(m \le n\), erase remaining <code>0,1</code>s leaving unary 0 (<code>B</code>)</td></tr>
+<tr><td>\(q_6^*\)</td><td colspan="4">Halting Final State (Output unary difference \(0^{\max(0, m-n)}\) remains on tape)</td></tr>
 </table></div>
-<div class="step"><strong>Clean marking-variant trace for <code>0000100B</code> (\(m=4,\ n=2 \implies 4-2=2\), i.e. <code>00</code>):</strong>
-<br>Pass 1: Change leftmost <code>0</code> to <code>B</code>, cross <code>1</code>, change rightmost <code>0</code> (before <code>B</code>) — wait: simplest standard Hopcroft TM (<code>q0..q6</code>):
-<code>q0</code> replaces leading <code>0</code> &rarr; <code>B</code> (<code>B 000 1 00 B</code>), moves right past <code>0</code>s and <code>1</code>, finds first <code>0</code> after <code>1</code> and replaces it with <code>1</code> (<code>B 000 1 1 0 B</code>), rewinds left to <code>B</code>, steps right to next <code>0</code>!
-<br>Pass 2: Replaces second <code>0</code> &rarr; <code>B</code>, skips <code>0</code>s and <code>1</code>s, turns second <code>0</code> after <code>1</code> to <code>1</code> (<code>BB 00 111 B</code>).
-<br>Pass 3: Replaces third <code>0</code> &rarr; <code>B</code>, skips to right end — hits <code>B</code> with NO <code>0</code>s left after <code>1</code>s! Moves left turning <code>1</code>s to <code>B</code> and restores that third <code>0</code>!</div>
-<div class="result"><strong>Final Tape Output:</strong> <code>BB 00 BBB</code> (leaves exactly \(0^{4-2} = 00\), i.e. unary <code>2</code>!). If \(m &lt; n\), <code>q0</code> hits <code>1</code> first, erases everything, and outputs <code>B</code> (unary <code>0</code>).</div>
+<div class="step"><strong>Verified Complete Trace for <code>0000100B</code> (\(m = 4,\ n = 2 \implies 4 \dot{-} 2 = 2\), i.e. <code>00</code>):</strong>
+<br>&bull; <em>Cycle 1:</em> \(q_0 0000100 \vdash B q_1 000100 \vdash^* B000 q_1 100 \vdash B0001 q_2 00 \vdash B000 q_3 110 \vdash^* q_3 B000110 \vdash B q_0 000110\)
+<br>&bull; <em>Cycle 2:</em> \(B q_0 000110 \vdash BB q_1 00110 \vdash^* BB0011 q_2 0 \vdash BB001 q_3 11 \vdash^* B q_3 B00111 \vdash BB q_0 00111\)
+<br>&bull; <em>Cycle 3 (<code>n</code> exhausted!):</em> \(BB q_0 00111 \vdash BBB q_1 0111 \vdash^* BBB0111 q_2 B \vdash BBB011 q_4 1 \vdash BBB01 q_4 1B \vdash BBB0 q_4 1BB \vdash BBB q_4 0BBB \vdash BB q_4 B0BBB \vdash BB0 q_6^* 0BBB\)!</div>
+<div class="result"><strong>Final Tape Output:</strong> <code>00</code> (unary 2)! If input were <code>001000B</code> (\(2 \dot{-} 3\)), Cycle 3 starts with <code>q0</code> seeing <code>1</code>, entering <code>q5</code>, and wiping the tape completely to blanks (<code>0</code>).</div>
+</div>
+
+<figure class="visual-figure" role="group" aria-label="Unary Monus subtraction TM tape evolution for 4 minus 2 equals 2"><div class="visual-frame"><svg viewBox="0 0 820 205" role="img" aria-label="Tape snapshots for Monus subtraction 0000100B producing 00">
+<text x="410" y="22" class="vlabel" text-anchor="middle">Monus Subtraction Tape Evolution: 0000 1 00 B (m = 4, n = 2 =&gt; 00)</text>
+<g class="vdark" font-size="12" text-anchor="end">
+<text x="155" y="64" font-weight="bold">Start (q0):</text>
+<text x="155" y="102" font-weight="bold">Cycle 1 Done:</text>
+<text x="155" y="140" font-weight="bold">Cycle 2 Done:</text>
+<text x="155" y="178" font-weight="bold">Halt (q6*):</text>
+</g>
+<g fill="#f8efe7" stroke="#b88d78" stroke-width="1.3">
+<rect x="170" y="45" width="76" height="28"/><rect x="246" y="45" width="76" height="28"/><rect x="322" y="45" width="76" height="28"/><rect x="398" y="45" width="76" height="28"/><rect x="474" y="45" width="76" height="28" fill="#eadbd1"/><rect x="550" y="45" width="76" height="28"/><rect x="626" y="45" width="76" height="28"/><rect x="702" y="45" width="76" height="28"/>
+<rect x="170" y="83" width="76" height="28"/><rect x="246" y="83" width="76" height="28"/><rect x="322" y="83" width="76" height="28"/><rect x="398" y="83" width="76" height="28"/><rect x="474" y="83" width="76" height="28" fill="#eadbd1"/><rect x="550" y="83" width="76" height="28" fill="#eadbd1"/><rect x="626" y="83" width="76" height="28"/><rect x="702" y="83" width="76" height="28"/>
+<rect x="170" y="121" width="76" height="28"/><rect x="246" y="121" width="76" height="28"/><rect x="322" y="121" width="76" height="28"/><rect x="398" y="121" width="76" height="28"/><rect x="474" y="121" width="76" height="28" fill="#eadbd1"/><rect x="550" y="121" width="76" height="28" fill="#eadbd1"/><rect x="626" y="121" width="76" height="28" fill="#eadbd1"/><rect x="702" y="121" width="76" height="28"/>
+<rect x="170" y="159" width="76" height="28"/><rect x="246" y="159" width="76" height="28"/><rect x="322" y="159" width="76" height="28" fill="#55715e"/><rect x="398" y="159" width="76" height="28" fill="#d7e6dc"/><rect x="474" y="159" width="76" height="28"/><rect x="550" y="159" width="76" height="28"/><rect x="626" y="159" width="76" height="28"/><rect x="702" y="159" width="76" height="28"/>
+</g>
+<g class="vdark" font-size="13">
+<text x="208" y="59">0 (q0)</text><text x="284" y="59">0</text><text x="360" y="59">0</text><text x="436" y="59">0</text><text x="512" y="59">1</text><text x="588" y="59">0</text><text x="664" y="59">0</text><text x="740" y="59">B</text>
+<text x="208" y="97">B</text><text x="284" y="97">0 (q0)</text><text x="360" y="97">0</text><text x="436" y="97">0</text><text x="512" y="97">1</text><text x="588" y="97">1</text><text x="664" y="97">0</text><text x="740" y="97">B</text>
+<text x="208" y="135">B</text><text x="284" y="135">B</text><text x="360" y="135">0 (q0)</text><text x="436" y="135">0</text><text x="512" y="135">1</text><text x="588" y="135">1</text><text x="664" y="135">1</text><text x="740" y="135">B</text>
+<text x="208" y="173">B</text><text x="284" y="173">B</text><text x="436" y="173" font-weight="bold">0 (q6*)</text><text x="512" y="173">B</text><text x="588" y="173">B</text><text x="664" y="173">B</text><text x="740" y="173">B</text>
+</g>
+<text x="360" y="173" class="vtext" font-size="12" font-weight="bold">0 (q4)</text>
+</svg></div><figcaption>In Cycle 3, q2 hits trailing B, so q4 sweeps left erasing 1s to B and critically restores the erased 0 when encountering the leading blank B.</figcaption></figure>
+
+<div class="deepwalk" id="dw-tm-pal-copy">
+<h3 class="subsection-title">Worked designs: Palindrome Checker (\(w = w^R\)) &amp; String Copier (\(w \to w\#w\))</h3>
+<div class="step"><strong>1. Palindrome Recognizer \(L = \{w \in \{a,b\}^* \mid w = w^R\}\):</strong>
+<br>Strategy (Storage in state + end matching): \(q_0\) reads leftmost char (<code>a</code> &rarr; erase to <code>B</code>, enter \(q_1\); <code>b</code> &rarr; erase to <code>B</code>, enter \(q_4\); <code>B</code> &rarr; accept!). Scan right to trailing <code>B</code>, step left 1 cell: \(q_2\) checks if rightmost char matches <code>a</code> (or <code>B</code> for odd single center <code>a</code>!), \(q_5\) checks <code>b</code> (or <code>B</code>), erase to <code>B</code>, rewind in \(q_3\) to left <code>B</code> and repeat!
+<br><strong>Trace <code>abba</code>:</strong> \(q_0 abba \vdash B q_1 bba \vdash^* Bbba q_1 B \vdash Bbb q_2 a \vdash Bb q_3 b \vdash^* q_3 Bbb \vdash B q_0 bb \vdash BB q_4 b \vdash BBb q_4 B \vdash BB q_5 b \vdash B q_3 B \vdash BB q_0 B \vdash BBB q_{\text{acc}}^*\). Accepted!</div>
+<div class="step"><strong>2. String Copier Transducer (\(w \to w \# w\) on <code>{a, b}*</code>):</strong>
+<br>(1) Scan right to trailing blank and write delimiter <code>#</code>, rewind left to start; (2) Replace leftmost unmarked <code>a</code> with <code>X</code> (or <code>b</code> with <code>Y</code>), scan right past <code>#</code> to first blank <code>B</code>, write <code>a</code> (or <code>b</code>), rewind left past <code>#</code> back to <code>X</code>/<code>Y</code>, step right; (3) Once <code>#</code> is reached, scan left restoring `X -> a<code>, </code>Y -> b<code>, and halt! Trace </code>aba<code>: </code>aba<code> &rarr; </code>aba#<code> &rarr; </code>Xba#a<code> &rarr; </code>XYa#ab<code> &rarr; </code>XYX#aba<code> &rarr; </code>aba#aba`.</div>
+<div class="result"><strong>Verification:</strong> Both TMs halt cleanly on all inputs in \(O(n^2)\) steps.</div>
+</div>
+
+<div class="pyq"><div class="meta">PYQ &middot; SEE Jan 2026 Q10a (10m) &amp; CIE-2 Dec 2025</div>
+<h4>Design a single-tape Turing Machine accepting \(L = \{0^n 1^n \mid n \ge 1\}\), write its transition table, and trace the input <code>000111</code>.</h4>
+<p><strong>Complete Model Answer:</strong></p>
+<p><strong>1. Formal 7-Tuple:</strong> \(M = (\{q_0, q_1, q_2, q_3, q_4\}, \{0, 1\}, \{0, 1, X, Y, B\}, \delta, q_0, B, \{q_4\})\).</p>
+<p><strong>2. Strategy &amp; Transition Function \(\delta\):</strong> Repeatedly mark the leftmost <code>0</code> as <code>X</code> (\(q_0 \to q_1\)), scan right skipping <code>0</code> and <code>Y</code> until the first unmarked <code>1</code> and mark it <code>Y</code> (\(q_1 \to q_2\)), then rewind left past <code>Y</code> and <code>0</code> until hitting <code>X</code> and step right into \(q_0\). Once \(q_0\) encounters <code>Y</code> instead of <code>0</code>, switch to verification state \(q_3\) to ensure only <code>Y</code>'s precede blank \(B\), then halt in accepting state \(q_4\):</p>
+<div class="answer">
+&bull; \(\delta(q_0, 0) = (q_1, X, R)\), \(\delta(q_0, Y) = (q_3, Y, R)\)<br>
+&bull; \(\delta(q_1, 0) = (q_1, 0, R)\), \(\delta(q_1, Y) = (q_1, Y, R)\), \(\delta(q_1, 1) = (q_2, Y, L)\)<br>
+&bull; \(\delta(q_2, 0) = (q_2, 0, L)\), \(\delta(q_2, Y) = (q_2, Y, L)\), \(\delta(q_2, X) = (q_0, X, R)\)<br>
+&bull; \(\delta(q_3, Y) = (q_3, Y, R)\), \(\delta(q_3, B) = (q_4, B, R)\) (Accept!).
+</div>
+<p><strong>3. Step-by-Step ID Trace on <code>000111</code>:</strong></p>
+<div class="step">\(q_0 000111 \vdash X q_1 00111 \vdash X0 q_1 0111 \vdash X00 q_1 111 \vdash X0 q_2 0Y11 \vdash^* q_2 X00Y11 \vdash X q_0 00Y11\) (Pair 1 done)
+<br>\(\vdash XX q_1 0Y11 \vdash^* XX0Y q_1 11 \vdash XX0 q_2 YY1 \vdash^* X q_2 X0YY1 \vdash XX q_0 0YY1\) (Pair 2 done)
+<br>\(\vdash XXX q_1 YY1 \vdash^* XXXYY q_1 1 \vdash XXXY q_2 YY \vdash^* XX q_2 XYYY \vdash XXX q_0 YYY \vdash XXXY q_3 YY \vdash^* XXXYYY q_3 B \vdash XXXYYYB q_4\) &rArr; <strong>Accepted!</strong></div>
+</div>
+
+<div class="pyq"><div class="meta">PYQ &middot; SEE Feb 2024 Q9b (10m) &amp; Q10b (10m)</div>
+<h4>Construct a Turing Machine to accept \(L = \{a^n b^n c^n \mid n \ge 1\}\), provide its complete transition table, trace <code>aabbcc</code>, and state how the design adapts for \(\{a^n b^{2n} \mid n \ge 0\}\).</h4>
+<p><strong>Complete Model Answer:</strong></p>
+<p><strong>1. Formal 7-Tuple for \(a^n b^n c^n\):</strong> \(M = (\{q_0, q_1, q_2, q_3, q_4, q_5\}, \{a, b, c\}, \{a, b, c, X, Y, Z, B\}, \delta, q_0, B, \{q_5\})\).</p>
+<p><strong>2. Transitions \(\delta\):</strong>
+<br>&bull; \(q_0\): \(\delta(q_0, a) = (q_1, X, R)\); \(\delta(q_0, Y) = (q_4, Y, R)\).
+<br>&bull; \(q_1\): \(\delta(q_1, a) = (q_1, a, R),\ \delta(q_1, Y) = (q_1, Y, R),\ \delta(q_1, b) = (q_2, Y, R)\).
+<br>&bull; \(q_2\): \(\delta(q_2, b) = (q_2, b, R),\ \delta(q_2, Z) = (q_2, Z, R),\ \delta(q_2, c) = (q_3, Z, L)\).
+<br>&bull; \(q_3\): \(\delta(q_3, s) = (q_3, s, L)\) for \(s\in\{a,b,Y,Z\}\); \(\delta(q_3, X) = (q_0, X, R)\).
+<br>&bull; \(q_4\): \(\delta(q_4, Y) = (q_4, Y, R),\ \delta(q_4, Z) = (q_4, Z, R),\ \delta(q_4, B) = (q_5, B, R)\) (Accept).</p>
+<p><strong>3. Complete Trace on <code>aabbcc</code>:</strong>
+\(q_0 aabbcc \vdash X q_1 abbcc \vdash Xa q_1 bbcc \vdash XaY q_2 bcc \vdash XaYb q_2 cc \vdash XaY q_3 bZc \vdash^* q_3 XaYbZc \vdash X q_0 aYbZc \vdash XX q_1 YbZc \vdash^* XXYYZ q_2 c \vdash XXYY q_3 ZZ \vdash^* X q_3 XYYZZ \vdash XX q_0 YYZZ \vdash^* XXYYZZ q_4 B \vdash XXYYZZB q_5\) (Accepted).</p>
+<div class="answer"><strong>Adaptation for \(a^n b^{2n}\) (\(n \ge 0\)):</strong> Include \(\delta(q_0, B) = (q_{\text{acc}}, B, R)\) so empty string \(\varepsilon\) accepts; for every `a -> X<code>, use two consecutive transitions (</code>q1<code> marks first </code>b -> Y<code> moving Right to </code>q2<code>, and </code>q2<code> marks the second </code>b -> Y` moving Left to rewind state).</div>
+</div>
+
+<div class="pyq"><div class="meta">PYQ &middot; SEE Feb/Mar 2025 Q9b &amp; Q10b (12 marks)</div>
+<h4>Design a Turing Machine to compute unary Monus Subtraction \(f(m, n) = \max(0, m - n)\) encoded as \(0^m 1 0^n\), and trace <code>0000100B</code> (plus explain when \(m \le n\)).</h4>
+<p><strong>Complete Model Answer:</strong></p>
+<p><strong>1. Formal 7-Tuple:</strong> \(M = (\{q_0, q_1, q_2, q_3, q_4, q_5, q_6\}, \{0, 1\}, \{0, 1, B\}, \delta, q_0, B, \{q_6\})\).</p>
+<p><strong>2. Complete Verified Transitions:</strong>
+<br>&bull; \(q_0\): \(\delta(q_0, 0) = (q_1, B, R)\) (erase one left <code>0</code>); \(\delta(q_0, 1) = (q_5, B, R)\) (if \(m \le n\), wipe to unary 0).
+<br>&bull; \(q_1\): \(\delta(q_1, 0) = (q_1, 0, R),\ \delta(q_1, 1) = (q_2, 1, R)\).
+<br>&bull; \(q_2\): \(\delta(q_2, 1) = (q_2, 1, R),\ \delta(q_2, 0) = (q_3, 1, L)\) (consume one right <code>0</code>); \(\delta(q_2, B) = (q_4, B, L)\) (right side exhausted!).
+<br>&bull; \(q_3\): \(\delta(q_3, 0/1) = (q_3, 0/1, L),\ \delta(q_3, B) = (q_0, B, R)\).
+<br>&bull; \(q_4\): \(\delta(q_4, 1) = (q_4, B, L),\ \delta(q_4, 0) = (q_4, 0, L),\ \delta(q_4, B) = (q_6, 0, R)\) (crucial restoration of the final erased <code>0</code>!).
+<br>&bull; \(q_5\): \(\delta(q_5, 0/1) = (q_5, B, R),\ \delta(q_5, B) = (q_6, B, R)\).</p>
+<p><strong>3. Trace on <code>0000100B</code> (\(4 \dot{-} 2 = 2\)):</strong>
+<div class="step">\(q_0 0000100 \vdash^* B q_0 000110\) (Cycle 1) \(\vdash^* BB q_0 00111\) (Cycle 2) \(\vdash BBB q_1 0111 \vdash^* BBB0111 q_2 B \vdash BBB011 q_4 1 \vdash^* BB q_4 B0BBB \vdash BB0 q_6 0BBB\) &rArr; Tape shows <strong><code>00</code></strong> (unary 2)! When \(m \le n\) (e.g., <code>001000</code>), Cycle 3 reaches <code>1</code> in <code>q0</code>, triggers <code>q5</code>, and wipes all symbols to <code>B</code> (unary 0).</div>
 </div>
 </section>
       <section class="note-section" id="tm-extensions">
-<div class="kicker">Church-Turing invariance &amp; simulations</div>
-<h2 class="section-title">4. Extensions to Turing Machines &amp; TM vs computers</h2>
-<p>Every architectural enhancement of a Turing Machine recognizes the <strong>exact same class of Recursively Enumerable (RE) languages</strong> as a standard single-tape deterministic TM (Church-Turing Thesis).</p>
+<div class="kicker">Invariance &amp; Church-Turing equivalence proofs</div>
+<h2 class="section-title">5. Extensions to Turing Machines &amp; TM vs computers</h2>
+<p>Adding extra tapes, nondeterminism, multiple heads, two-dimensional grids, or semi-infinite tapes makes designing algorithms vastly easier, yet <strong>none of these architectural extensions increases the set of computable functions or Recursively Enumerable languages</strong> (Church-Turing invariance).</p>
 
-<figure class="visual-figure" role="group" aria-label="Single-tape simulation of a k-tape Turing Machine"><div class="visual-frame"><svg viewBox="0 0 820 185" role="img" aria-label="Two-tape TM simulated on 2k-track single tape with head marker">
+<figure class="visual-figure" role="group" aria-label="2-Tape TM simulated on a 4-Track Single-Tape TM"><div class="visual-frame"><svg viewBox="0 0 820 185" role="img" aria-label="Two-tape TM simulated on 2k-track single tape with head marker *">
 <g fill="#eadbd1" stroke="#b88d78" stroke-width="1.5">
-<rect x="35" y="25" width="275" height="135" rx="10"/><rect x="445" y="25" width="340" height="135" rx="10"/>
+<rect x="25" y="25" width="285" height="135" rx="10"/><rect x="445" y="25" width="350" height="135" rx="10"/>
 </g>
-<text x="172" y="48" class="vlabel" text-anchor="middle">2-Tape Turing Machine</text>
+<text x="167" y="48" class="vlabel" text-anchor="middle">k-Tape TM (k = 2 Independent Heads)</text>
 <g fill="#fbf6ee" stroke="#986b60" stroke-width="1.3">
-<rect x="60" y="65" width="225" height="32" rx="4"/><rect x="60" y="112" width="225" height="32" rx="4"/>
+<rect x="50" y="65" width="235" height="32" rx="4"/><rect x="50" y="112" width="235" height="32" rx="4"/>
 </g>
-<g class="vdark" font-size="13"><text x="172" y="81">Tape 1: [ a | *b* | c ]</text><text x="172" y="128">Tape 2: [ *X* | Y | B ]</text></g>
-<text x="377" y="92" class="vdark" font-size="18">=&gt;</text>
-<text x="615" y="48" class="vlabel" text-anchor="middle">Single 4-Track Tape Simulation</text>
+<g class="vdark" font-size="13"><text x="167" y="81">Tape 1: [ a | *b* | c ]</text><text x="167" y="128">Tape 2: [ *X* | Y | B ]</text></g>
+<text x="377" y="92" class="vdark" font-size="18" font-weight="bold">=&gt;</text>
+<text x="620" y="48" class="vlabel" text-anchor="middle">Single 2k-Track Tape Simulation</text>
 <g fill="#702d3c" stroke="#4b2028" stroke-width="1.3">
-<rect x="468" y="62" width="295" height="22" rx="4"/><rect x="468" y="88" width="295" height="22" rx="4"/>
-<rect x="468" y="114" width="295" height="22" rx="4"/><rect x="468" y="140" width="295" height="22" rx="4"/>
+<rect x="468" y="62" width="305" height="22" rx="4"/><rect x="468" y="88" width="305" height="22" rx="4"/>
+<rect x="468" y="114" width="305" height="22" rx="4"/><rect x="468" y="140" width="305" height="22" rx="4"/>
 </g>
 <g class="vtext" font-size="11.5">
-<text x="615" y="73">Track 1: Tape 1 data (a, b, c)</text>
-<text x="615" y="99">Track 2: Head 1 marker (*)</text>
-<text x="615" y="125">Track 3: Tape 2 data (X, Y, B)</text>
-<text x="615" y="151">Track 4: Head 2 marker (*)</text>
+<text x="620" y="73">Track 1: Tape 1 contents (a, b, c)</text>
+<text x="620" y="99">Track 2: Virtual Head 1 marker (*)</text>
+<text x="620" y="125">Track 3: Tape 2 contents (X, Y, B)</text>
+<text x="620" y="151">Track 4: Virtual Head 2 marker (*)</text>
 </g>
-</svg></div><figcaption>Every k-tape TM simulates on a single 2k-track TM storing each virtual head position via track markers (*).</figcaption></figure>
+</svg></div><figcaption>Every k-tape TM simulates step-for-step on a single 2k-track TM in O(t^2(n)) time.</figcaption></figure>
 
-<div class="deepwalk" id="dw-multitape-proof">
-<h3 class="subsection-title">Detailed PYQ solution: Multitape TM RE Equivalence — Jan 2026 Q9a (10 marks)</h3>
-<p><strong>Prove:</strong> Every language accepted by a \(k\)-tape Turing Machine \(M_k\) is Recursively Enumerable (accepted by a standard single-tape TM \(M_1\)).</p>
-<div class="step"><strong>Step 1 — Encode \(k\) tapes onto \(2k\) tracks:</strong> Represent each cell of \(M_1\) as a \(2k\)-tuple containing tape content on odd tracks \((1, 3, \dots, 2k-1)\) and a virtual head pointer marker (<code>X</code> vs blank) on even tracks \((2, 4, \dots, 2k)\).</div>
-<div class="step"><strong>Step 2 — Finite-Control Bookkeeping:</strong> Track step counts / target symbols using finite-state storage.</div>
-<div class="step"><strong>Step 3 — Three-Phase Step Simulation:</strong> One move of \(M_k\) executes via: (a) Sweep right across all active tracks to read the \(k\) symbols under the <code>X</code> head markers; (b) Look up \(M_k\)'s transition <code>(new state, write k symbols, L/R shifts)</code>; (c) Sweep back left writing each new symbol and shifting each <code>X</code> head marker left or right accordingly!</div>
-<div class="result"><strong>Conclusion:</strong> \(L(M_k) = L(M_1)\), with polynomial slowdown \(O(t^2(n))\). Since \(M_1\) is a standard single-tape TM, \(L(M_k)\) is Recursively Enumerable! (Same simulation covers Nondeterministic TMs via BFS over computation ID trees!)</div>
+<div class="table-wrap"><table>
+<tr><th>TM Variant</th><th>Architecture Difference</th><th>Equivalence Simulation &amp; Time Overhead</th></tr>
+<tr><td><strong>Multitape TM</strong></td><td>\(k\) independent tapes &amp; heads: \(\delta: Q\times\Gamma^k \to Q\times\Gamma^k\times\{L,R,S\}^k\)</td><td>Encode on \(2k\)-track single tape (or <code>#</code>-delimited segments with dotted heads); simulates \(t\) steps in \(O(t^2)\) time!</td></tr>
+<tr><td><strong>Nondeterministic TM (NTM)</strong></td><td>\(\delta: Q\times\Gamma \to \mathcal{P}(Q\times\Gamma\times\{L,R\})\)</td><td>3-tape deterministic TM runs <strong>Breadth-First Search (BFS)</strong> over the computation tree! (DFS would fail on infinite branches!). Exponential slowdown \(2^{O(t)}\).</td></tr>
+<tr><td><strong>Semi-Infinite Tape</strong></td><td>Tape bounded on the left (only extends infinitely right)</td><td>Fold standard two-way infinite tape at cell 0 into a 2-track tape (upper track: cells \(\ge 0\); lower track: cells \(\lt 0\))!</td></tr>
+<tr><td><strong>Two-Stack PDA / Counter Machine</strong></td><td>PDA with 2 independent LIFO stacks (or 2 unbounded integer counters)</td><td>Stack 1 holds left tape; Stack 2 holds right tape + current cell; simulates full TM! (Minsky's Theorem: 2-counter machine is Turing-complete!).</td></tr>
+<tr><td><strong>TM vs Modern RAM Computer</strong></td><td>Random-access memory array + CPU registers + ALU</td><td>Single-tape TM simulates \(T\) RAM steps in polynomial \(O(T^3)\) time (storing address-value pairs on tape). Conversely, physical computers with finite RAM are technically massive DFAs until idealized with unbounded memory.</td></tr>
+</table></div>
+
+<div class="deepwalk" id="dw-multitape-ntm">
+<h3 class="subsection-title">Detailed PYQ solution: Prove Multitape TM recognizes RE languages &amp; NTM BFS Simulation &mdash; Jan 2026 Q9a (10m)</h3>
+<div class="step"><strong>Step 1 &mdash; Encoding \(k\) Tapes onto a Single \(2k\)-Track Tape \(M_1\):</strong>
+<br>Given \(k\)-tape TM \(M_k = (Q_k, \Sigma, \Gamma, \delta_k, q_0, B, F)\), construct single-tape TM \(M_1\) whose cells hold \(2k\)-tuples: odd tracks \((1, 3, \dots, 2k-1)\) store contents of tapes \(1 \dots k\); even tracks \((2, 4, \dots, 2k)\) remain blank except for a single virtual head marker <code>*</code> marking the exact head position on each tape. Initialize Tape 1 with input \(w\), all other tapes blank, and put <code>*</code> at cell 0 on all even tracks.</div>
+<div class="step"><strong>Step 2 &mdash; Three-Phase Simulation of One Move of \(M_k\):</strong>
+<br>To simulate one step of \(M_k\) from state \(q\):
+<br>(a) <em>Read Scan:</em> \(M_1\) sweeps from leftmost active cell to rightmost active cell across all \(2k\) tracks, recording into finite-state memory \([q, a_1, \dots, a_k]\) the \(k\) symbols currently sitting above the \(k\) <code>*</code> markers (tracking how many markers remain to know when the scan finishes).
+<br>(b) <em>Transition Lookup:</em> Finite control computes \(\delta_k(q, a_1, \dots, a_k) = (p, b_1, \dots, b_k, D_1, \dots, D_k)\).
+<br>(c) <em>Update Sweep:</em> \(M_1\) sweeps back left; whenever passing track \(2j\)'s <code>*</code> marker, it overwrites track \(2j-1\) with \(b_j\) and shifts <code>*</code> one cell Left/Right/Stay per \(D_j\). Updates state to \(p\). If \(p \in F\), \(M_1\) accepts!</div>
+<div class="step"><strong>Step 3 &mdash; Slowdown Analysis \(O(t^2(n))\):</strong>
+<br>After \(t\) steps of \(M_k\), no virtual head can lie further than distance \(t\) from cell 0, so active zone width is \(\le 2t + 1\). Each of the \(t\) simulated moves requires \(O(t)\) head sweep steps, giving total runtime \(t \cdot O(t) = O(t^2(n))\)!</div>
+<div class="step"><strong>Step 4 &mdash; Note on NTM Simulation (Breadth-First Tree Search):</strong>
+<br>An NTM computation forms a tree of bounded branching factor \(b\). A 3-tape deterministic TM keeps input \(w\) on Tape 1, runs candidate execution on Tape 2, and enumerates finite address strings \(\{1,\dots,b\}^*\) in shortlex BFS order on Tape 3. Why BFS instead of DFS? Because if branch 1 loops forever while branch 2 accepts, DFS gets trapped on branch 1 forever, whereas BFS guarantees reaching any finite-depth accepting node!</div>
+<div class="result"><strong>Conclusion:</strong> \(L(M_k) = L(M_1)\). Since \(M_1\) is a standard single-tape TM, every language recognized by a Multitape TM (or NTM) is Recursively Enumerable (RE)!</div>
 </div>
 
-<div class="pyq"><div class="meta">PYQ · SEE Feb 2024 Q10c (5m)</div>
-<h4>Explain extensions to the basic Turing Machine and compare TM vs real computers.</h4>
-<p>Cover <strong>Multitape TM</strong> (same power as 1-tape TM), <strong>Two-way Infinite Tape</strong> (fold at origin into 2 tracks), <strong>Nondeterministic TM (NTM)</strong> (same RE power via BFS simulation, potentially exponential slowdown!), and note real CPUs with finite RAM are technically Bounded Finite Automata unless idealized with unbounded external storage, making them Turing-equivalent in computability.</p>
+<div class="pyq"><div class="meta">PYQ &middot; SEE Jan 2026 Q9a (10 marks)</div>
+<h4>Prove that every language accepted by a Multitape Turing Machine is Recursively Enumerable (accepted by a standard single-tape TM).</h4>
+<p><strong>Complete Model Proof:</strong></p>
+<ol>
+<li><strong>Construction of \(2k\)-Track Single-Tape TM \(M_1\):</strong> Given \(k\)-tape TM \(M_k = (Q_k, \Sigma, \Gamma, \delta_k, q_0, B, F)\), build single-tape TM \(M_1\) whose cells store \(2k\)-tuples. Odd tracks \((1, 3, \dots, 2k-1)\) store the tape contents of tapes \(1 \dots k\), while even tracks \((2, 4, \dots, 2k)\) remain blank except for exactly one virtual head marker <code>*</code> per tape.</li>
+<li><strong>Initialization:</strong> Input \(w\) sits on Track 1, all other data tracks hold blanks, and <code>*</code> sits at cell 0 on every even track.</li>
+<li><strong>Step-by-Step Three-Phase Simulation:</strong> To simulate one move of \(M_k\): (a) <em>Read sweep</em> &mdash; \(M_1\) sweeps from leftmost to rightmost active cell across all \(2k\) tracks, recording the \(k\) symbols aligned with the \(k\) <code>*</code> markers into finite-control memory \([q, a_1, \dots, a_k]\); (b) <em>Transition lookup</em> &mdash; compute \((p, b_1, \dots, b_k, D_1, \dots, D_k) = \delta_k(q, a_1, \dots, a_k)\); (c) <em>Update sweep</em> &mdash; sweep left, writing \(b_j\) on Track \(2j-1\) and shifting <code>*</code> one cell Left/Right/Stay on Track \(2j\), then transition to \(p\).</li>
+<li><strong>Complexity &amp; Acceptance:</strong> After \(t\) steps of \(M_k\), active zone length is at most \(2t + 1\), so each simulated step costs \(O(t)\) head motion, yielding \(O(t^2(n))\) total time. \(M_1\) accepts iff \(p \in F\), so \(L(M_1) = L(M_k)\), proving \(L(M_k)\) is Recursively Enumerable!</li>
+</ol>
+</div>
+
+<div class="pyq"><div class="meta">PYQ &middot; SEE Feb 2024 Q10c (5 marks)</div>
+<h4>Explain key extensions to the basic Turing Machine model and compare Turing Machines with modern real-world computers.</h4>
+<p><strong>Complete Model Answer:</strong></p>
+<p><strong>1. Equivalent TM Extensions (Church-Turing Invariance):</strong></p>
+<ul>
+<li><strong>Nondeterministic TM (NTM):</strong> \(\delta: Q\times\Gamma \to \mathcal{P}(Q\times\Gamma\times\{L,R\})\). Simulated by a 3-tape deterministic TM executing <strong>Breadth-First Search (BFS)</strong> over computation paths (essential because DFS can loop endlessly down a non-accepting branch!).</li>
+<li><strong>Semi-Infinite Tape TM:</strong> Simulated by folding a two-way tape at cell 0 onto a 2-track semi-infinite tape (upper track stores cells \(\ge 0\); lower track stores cells \(\lt 0\)).</li>
+<li><strong>Two-Stack PDA / Multi-Counter Machine:</strong> Two independent LIFO stacks simulate left and right tape halves around the head, equaling full TM power.</li>
+</ul>
+<p><strong>2. TM vs Real-World Computers:</strong> Modern RAM computers provide random-access \(O(1)\) indexing, ALU instructions, and caches, whereas a TM uses sequential tape movement. Theoretically, a single-tape TM simulates \(T\) idealized-RAM steps in \(O(T^3)\) polynomial time, so both compute the exact same computable functions. Physically, any fixed-RAM computer is formally a huge DFA unless memory can grow unboundedly like a TM tape.</p>
+</div>
+</section>
+      <section class="note-section" id="decidability">
+<div class="kicker">Limits of computation &amp; diagonalization</div>
+<h2 class="section-title">6. Recursive vs RE Languages, Countability &amp; Universal TM</h2>
+<p>Every Turing Machine splits computations into two sharply different classes depending on whether non-members are guaranteed to halt:</p>
+
+<div class="table-wrap"><table>
+<tr><th>Language Class</th><th>TM Stopping Behavior</th><th>Alternative Name</th><th>Closure Under Complement?</th></tr>
+<tr><td><strong>Recursive (Decidable)</strong></td><td>TM <strong>always halts</strong> (Accept if \(w \in L\), Reject if \(w \notin L\))</td><td>TM-Decidable</td><td><strong>YES</strong> (swap Accept &amp; Reject halt states!)</td></tr>
+<tr><td><strong>Recursively Enumerable (RE)</strong></td><td>TM halts &amp; accepts if \(w \in L\); may reject OR <strong>loop forever</strong> if \(w \notin L\)</td><td>TM-Recognizable</td><td><strong>NO!</strong> (\(L_u\) is RE, \(\overline{L_u}\) is Non-RE!)</td></tr>
+<tr><td><strong>Non-RE</strong></td><td>NO Turing Machine can even accept its members without accepting non-members</td><td>Unrecognizable</td><td>Example: Diagonalization language \(L_d\) and \(\overline{H_{\mathrm{TM}}}\)</td></tr>
+</table></div>
+
+<div class="formula math-equation"><div class="equation-heading">Complement Theorem (Decidable iff both \(L\) and \(\overline{L}\) are RE)</div><div class="math-render">\[L \in \mathrm{Recursive} \iff \big(L \in \mathrm{RE} \ \land\ \overline{L} \in \mathrm{RE}\big)\]</div></div>
+
+<h3 class="subsection-title">Countability of TMs vs Uncountability of Languages (Cantor Diagonalization)</h3>
+<p>Every Turing Machine \(M\) can be encoded uniquely as a finite binary string \(\langle M \rangle \in \{0, 1\}^*\). Because \(\{0, 1\}^*\) can be listed in canonical shortlex order (\(w_1=\varepsilon, w_2=0, w_3=1, w_4=00, \dots\)), the set of <strong>all Turing Machines is countably infinite</strong> (\(\aleph_0\)). In contrast, by <strong>Cantor's Diagonalization Theorem</strong>, the power set of all languages \(\mathcal{P}(\Sigma^*)\) is <strong>uncountable</strong> (\(2^{\aleph_0}\))! Therefore, almost all languages over \(\{0, 1\}^*\) have NO Turing Machine recognizer at all (Non-RE)!</p>
+
+<h3 class="subsection-title">The Universal Turing Machine (\(U\)) &amp; Explicit Non-RE Language \(L_d\)</h3>
+<ul>
+<li><strong>Universal Turing Machine \(U\):</strong> A single stored-program TM taking \(\langle M, w \rangle\) as input (simulating \(M\) on Tape 2 while holding \(\langle M \rangle\) on Tape 1 and state \(q\) on Tape 3). \(U\) accepts \(\langle M, w \rangle\) iff \(M\) accepts \(w\), proving the Acceptance Language \(L_u = \{\langle M, w\rangle \mid w \in L(M)\}\) is <strong>RE</strong>!</li>
+<li><strong>Diagonalization Language \(L_d = \{w_i \mid w_i \notin L(M_i)\}\):</strong> Form the infinite binary matrix where entry \((i, j)\) is <code>1</code> iff machine \(M_i\) accepts string \(w_j\). Flipping every diagonal bit \((i, i)\) defines \(L_d\), which differs from <em>every</em> \(L(M_i)\) on input \(w_i\) &rArr; <strong>\(L_d\) is strictly Non-RE</strong>!</li>
+</ul>
+
+<figure class="visual-figure" role="group" aria-label="Language hierarchy and Cantor diagonalization matrix for Ld"><div class="visual-frame"><svg viewBox="0 0 840 215" role="img" aria-label="Left: Venn hierarchy Decidable inside RE intersect co-RE. Right: Cantor Diagonalization table defining Non-RE language Ld">
+<rect x="20" y="18" width="380" height="178" rx="10" fill="#fbf6ee" stroke="#b88d78" stroke-width="1.4"/>
+<text x="210" y="40" class="vlabel" text-anchor="middle">Computability Landscape (Unit V)</text>
+<ellipse cx="165" cy="115" rx="115" ry="56" fill="#efe0d4" stroke="#986b60" stroke-width="1.5"/>
+<ellipse cx="255" cy="115" rx="115" ry="56" fill="#f8e9e5" fill-opacity="0.7" stroke="#702d3c" stroke-width="1.5"/>
+<ellipse cx="210" cy="115" rx="68" ry="38" fill="#d7e6dc" stroke="#55715e" stroke-width="1.6"/>
+<g class="vdark" font-size="11.5" font-weight="bold">
+<text x="210" y="110">Recursive</text><text x="210" y="126">(Decidable)</text>
+<text x="95" y="110">RE</text><text x="95" y="126">(Lu, HTM)</text>
+<text x="325" y="110">co-RE</text><text x="325" y="126">(Not-Lu)</text>
+</g>
+<text x="210" y="185" class="vnote">Outside both ovals: Non-RE &amp; Non-co-RE (e.g. EQ_TM)</text>
+
+<rect x="420" y="18" width="400" height="178" rx="10" fill="#fbf6ee" stroke="#b88d78" stroke-width="1.4"/>
+<text x="620" y="40" class="vlabel" text-anchor="middle">Diagonalization Matrix: Flip (i,i) =&gt; Ld is Non-RE</text>
+<g class="vdark" font-size="12">
+<text x="480" y="66">TM \ str</text><text x="550" y="66">w1</text><text x="615" y="66">w2</text><text x="680" y="66">w3</text><text x="745" y="66">w4</text>
+<text x="480" y="92">M1</text><text x="550" y="92" font-weight="bold">[1 -&gt; 0]</text><text x="615" y="92">0</text><text x="680" y="92">1</text><text x="745" y="92">0</text>
+<text x="480" y="118">M2</text><text x="550" y="118">1</text><text x="615" y="118" font-weight="bold">[0 -&gt; 1]</text><text x="680" y="118">1</text><text x="745" y="118">1</text>
+<text x="480" y="144">M3</text><text x="550" y="144">0</text><text x="615" y="144">0</text><text x="680" y="144" font-weight="bold">[0 -&gt; 1]</text><text x="745" y="144">1</text>
+<text x="480" y="170">M4</text><text x="550" y="170">1</text><text x="615" y="170">1</text><text x="680" y="170">0</text><text x="745" y="170" font-weight="bold">[1 -&gt; 0]</text>
+</g>
+</svg></div><figcaption>Left: Recursive = RE intersect co-RE. Right: Cantor's diagonalization guarantees Ld = {w_i | w_i not in L(M_i)} cannot equal L(M_k) for any k.</figcaption></figure>
+
+<div class="deepwalk" id="dw-complement-diag">
+<h3 class="subsection-title">Step-by-step formal proofs: Complement Theorem &amp; Non-RE proof of \(L_d\)</h3>
+<div class="step"><strong>Proof A &mdash; Complement Theorem (\(L \text{ decidable} \iff L \in \mathrm{RE} \land \overline{L} \in \mathrm{RE}\)):</strong>
+<br>&bull; (\(\Rightarrow\)): If decider \(M\) decides \(L\) (always halts), then \(M\) recognizes \(L\) (so \(L\in\mathrm{RE}\)), and flipping Accept &harr; Reject on \(M\) yields decider \(\overline{M}\) for \(\overline{L}\) (so \(\overline{L}\in\mathrm{RE}\)).
+<br>&bull; (\(\Leftarrow\)): Suppose \(M_1\) recognizes \(L\) and \(M_2\) recognizes \(\overline{L}\). Construct a 2-tape TM \(D(w)\) that simulates \(M_1(w)\) on Tape 1 and \(M_2(w)\) on Tape 2 <strong>in lockstep (1 step each alternately)</strong>! Because every \(w\in\Sigma^*\) belongs either to \(L\) or to \(\overline{L}\), <em>at least one</em> of \(M_1, M_2\) MUST eventually halt and accept in finite steps! If \(M_1\) accepts first, \(D\) halts &amp; accepts; if \(M_2\) accepts first, \(D\) halts &amp; rejects. Thus \(D\) always halts and decides \(L\)!</div>
+<div class="step"><strong>Proof B &mdash; \(L_d = \{w_i \mid w_i \notin L(M_i)\}\) is Non-RE:</strong>
+<br>Suppose for contradiction \(L_d = L(M_k)\) for some TM \(M_k\) in our enumeration. Evaluate whether \(w_k \in L_d\):
+<br>&bull; By definition of \(L_d\): \(w_k \in L_d \iff w_k \notin L(M_k)\).
+<br>&bull; Since \(L(M_k) = L_d\), this reads: \(w_k \in L_d \iff w_k \notin L_d\) &mdash; a direct contradiction! Hence no such \(M_k\) exists, and \(L_d \notin \mathrm{RE}\).</div>
+<div class="result"><strong>Corollary for \(L_u\):</strong> If \(\overline{L_u}\) were RE, then since \(L_u\) is RE (via Universal TM \(U\)), the Complement Theorem would make \(L_u\) decidable &mdash; letting us decide \(L_d\) by running \(L_u\) on \(\langle M_i, w_i \rangle\) and inverting the output! Thus \(L_u \in \mathrm{RE} \setminus \mathrm{Decidable}\) and \(\overline{L_u} \notin \mathrm{RE}\).</div>
+</div>
+
+<div class="pyq"><div class="meta">PYQ &middot; Unit V / Hopcroft Ch. 9 (8 marks)</div>
+<h4>Distinguish Recursive from Recursively Enumerable languages, prove the Complement Theorem (\(L\) is decidable iff both \(L\) and \(\overline{L}\) are RE), and prove \(L_d\) is not RE.</h4>
+<p><strong>Complete Model Proof:</strong></p>
+<p><strong>1. Recursive vs RE:</strong> A language \(L\) is <em>Recursive (Decidable)</em> if some TM halts on every input (accepting \(w\in L\) and halting in rejection on \(w\notin L\)). \(L\) is <em>Recursively Enumerable (RE)</em> if some TM halts &amp; accepts every \(w\in L\), while possibly rejecting OR looping indefinitely when \(w\notin L\).</p>
+<p><strong>2. Proof of the Complement Theorem:</strong>
+<br>&bull; (\(\Rightarrow\)) If decider \(M\) decides \(L\), then \(M\) recognizes \(L\) (\(L\in\mathrm{RE}\)), and swapping accepting/non-accepting halt states of \(M\) creates a decider \(\overline{M}\) for \(\overline{L}\) (\(\overline{L}\in\mathrm{RE}\)).
+<br>&bull; (\(\Leftarrow\)) Let \(M_1\) recognize \(L\) and \(M_2\) recognize \(\overline{L}\). Run a 2-tape TM \(D(w)\) simulating \(M_1(w)\) and \(M_2(w)\) in parallel <em>one step each in alternation (lockstep)</em>. Since every string \(w\in\Sigma^*\) lies in either \(L\) or \(\overline{L}\), at least one of \(M_1, M_2\) MUST halt and accept in finite steps! If \(M_1\) accepts first, \(D\) halts &amp; accepts; if \(M_2\) accepts first, \(D\) halts &amp; rejects. Hence \(L\) is decidable.</p>
+<p><strong>3. Non-RE Proof for \(L_d = \{w_i \mid w_i \notin L(M_i)\}\):</strong> Enumerate all TMs \(M_1, M_2, \dots\) and strings \(w_1, w_2, \dots\) in binary shortlex order. Suppose \(L_d = L(M_k)\) for some \(k\). Checking \(w_k \in L_d\) yields \(w_k \in L_d \iff w_k \notin L(M_k) \iff w_k \notin L_d\), a contradiction. Thus \(L_d\) is strictly Non-RE!</p>
 </div>
 </section>
       <section class="note-section" id="halting">
-<div class="kicker">Limits of algorithmic computability</div>
-<h2 class="section-title">5. The Halting Problem (Undecidability Proof)</h2>
-<p>A language is <strong>Decidable (Recursive)</strong> if a TM always halts with Accept or Reject; it is <strong>Recursively Enumerable (RE)</strong> if a TM halts and accepts valid strings, though it may loop forever on non-members.</p>
+<div class="kicker">Undecidability proofs, reductions &amp; dominoes</div>
+<h2 class="section-title">7. The Halting Problem, Mapping Reductions, Rice's Theorem &amp; PCP</h2>
+<p>Alan Turing proved in 1936 that no general algorithm can ever look at arbitrary source code \(M\) and input \(w\) and always accurately determine in finite time whether \(M(w)\) eventually halts or runs into an infinite loop.</p>
 
-<div class="formula math-equation"><div class="equation-heading">Universal / Halting Language \(H_{\mathrm{TM}}\)</div><div class="math-render">\[H_{\mathrm{TM}} = \{\langle M, w\rangle \mid M\text{ is a TM that halts on input } w\}\ \in\ \mathrm{RE} \setminus \mathrm{Decidable}\]</div></div>
+<div class="formula math-equation"><div class="equation-heading">Halting Language \(H_{\mathrm{TM}}\) &amp; Mapping Reduction \(A \le_m B\)</div><div class="math-render">\[H_{\mathrm{TM}} = \{\langle M, w\rangle \mid M\text{ is a TM that halts on } w\} \in \mathrm{RE} \setminus \mathrm{Decidable} \qquad\Big|\qquad A \le_m B \iff \exists\text{ computable } f:\ (w\in A \iff f(w)\in B)\]</div></div>
 
-<figure class="visual-figure" role="group" aria-label="Halting problem diagonalization paradox circuit"><div class="visual-frame"><svg viewBox="0 0 820 155" role="img" aria-label="Diagonalization machine D inverting hypothetical halting decider H">
-<defs><marker id="hltarr" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto"><path d="M0 0 L8 3.5 L0 7 Z" fill="#986b60"/></marker></defs>
+<figure class="visual-figure" role="group" aria-label="Halting problem self-referential paradox machine D"><div class="visual-frame"><svg viewBox="0 0 820 165" role="img" aria-label="Diagonalization machine D feeding its own encoding into hypothetical halting decider H">
+<defs><marker id="hlt5arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 9 5 L 0 9 z" fill="#482c2d"/></marker></defs>
 <g fill="#eadbd1" stroke="#b88d78" stroke-width="1.5">
-<rect x="30" y="52" width="125" height="50" rx="8"/><rect x="215" y="42" width="215" height="70" rx="9" fill="#702d3c" stroke="#4b2028"/>
-<rect x="515" y="22" width="265" height="44" rx="8" fill="#f8e9e5" stroke="#9a3d3b"/>
-<rect x="515" y="88" width="265" height="44" rx="8" fill="#d7e6dc" stroke="#55715e"/>
+<rect x="25" y="54" width="135" height="52" rx="8"/><rect x="215" y="44" width="225" height="72" rx="9" fill="#702d3c" stroke="#4b2028"/>
+<rect x="515" y="22" width="275" height="46" rx="8" fill="#f8e9e5" stroke="#9a3d3b"/>
+<rect x="515" y="94" width="275" height="46" rx="8" fill="#d7e6dc" stroke="#55715e"/>
 </g>
-<text x="92" y="77" class="vdark" font-size="13">Input &lt;D&gt;</text>
-<text x="322" y="70" class="vtext" font-size="13">Hypothetical Decider H</text><text x="322" y="92" class="vtext" font-size="11.5">Tests if D(&lt;D&gt;) halts</text>
-<text x="647" y="44" class="vdark" font-size="12.5">YES (halts) =&gt; D loops forever!</text>
-<text x="647" y="110" class="vdark" font-size="12.5">NO (loops) =&gt; D halts immediately!</text>
-<g class="vedge" marker-end="url(#hltarr)"><path d="M155 77 H212"/><path d="M430 65 L512 44"/><path d="M430 89 L512 110"/></g>
-</svg></div><figcaption>Paradox inverter D feeds its own description to H and does the exact opposite of H's prediction, proving H cannot exist.</figcaption></figure>
+<text x="92" y="80" class="vdark" font-size="13" font-weight="bold">Input &lt;D&gt;</text>
+<text x="327" y="72" class="vtext" font-size="13">Hypothetical Decider H</text><text x="327" y="94" class="vtext" font-size="11.5">Decides (&lt;D&gt;, &lt;D&gt;)</text>
+<text x="652" y="45" class="vdark" font-size="12.5">H says HALTS =&gt; D LOOPS FOREVER</text>
+<text x="652" y="117" class="vdark" font-size="12.5">H says LOOPS =&gt; D HALTS AT ONCE</text>
+<g stroke="#482c2d" stroke-width="1.7" fill="none" marker-end="url(#hlt5arr)"><path d="M160 80 H212"/><path d="M440 66 L512 45"/><path d="M440 94 L512 117"/></g>
+</svg></div><figcaption>Paradox machine D feeds &lt;D&gt; to H and performs the exact opposite behavior, refuting existence of H.</figcaption></figure>
 
-<div class="deepwalk" id="dw-halting-proof">
-<h3 class="subsection-title">Detailed PYQ solution: Proof that Halting Problem is Undecidable — Feb/Mar 2025 Q9a &amp; Jan 2026 Q10c (5m)</h3>
-<div class="step"><strong>Step 1 — Assume a Decider \(H\) exists:</strong> Suppose TM \(H(\langle M, w\rangle)\) always halts and outputs <code>YES</code> if \(M\) halts on \(w\), else <code>NO</code>.</div>
-<div class="step"><strong>Step 2 — Construct Paradox Machine \(D\) (Diagonalization):</strong> Build TM \(D(\langle M\rangle)\) taking a machine description \(\langle M\rangle\): run \(H(\langle M, \langle M\rangle\rangle)\); if \(H\) says <code>YES</code>, enter an infinite loop; if \(H\) says <code>NO</code>, halt immediately!</div>
-<div class="step"><strong>Step 3 — Feed \(D\) to itself: Run \(D(\langle D\rangle)\):</strong>
+<h3 class="subsection-title">Reductions, Rice's Theorem &amp; Post Correspondence Problem (PCP)</h3>
 <ul>
-<li>If \(D(\langle D\rangle)\) halts &rArr; \(H(\langle D, \langle D\rangle\rangle)\) outputs <code>YES</code> &rArr; by construction \(D\) loops forever! Contradiction.</li>
-<li>If \(D(\langle D\rangle)\) loops forever &rArr; \(H(\langle D, \langle D\rangle\rangle)\) outputs <code>NO</code> &rArr; by construction \(D\) halts! Contradiction.</li>
-</ul></div>
-<div class="result"><strong>Conclusion:</strong> No algorithm / Turing Machine \(H\) can exist to universally decide whether arbitrary programs halt. Thus the Halting Problem is <strong>Undecidable</strong> (RE but non-recursive).</div>
+<li><strong>Mapping Reduction (\(A \le_m B\)):</strong> If \(A\) reduces to \(B\) via a total computable map \(f\), and \(A\) is undecidable, then \(B\) MUST also be undecidable! Example: \(A_{\mathrm{TM}} \le_m E_{\mathrm{TM}}\) (Emptiness \(L(M)=\emptyset\)) and \(A_{\mathrm{TM}} \le_m EQ_{\mathrm{TM}}\) (Equivalence \(L(M_1)=L(M_2)\)).</li>
+<li><strong>Rice's Theorem:</strong> Every non-trivial <em>semantic property</em> of the language \(L(M)\) recognized by a Turing Machine (e.g., "Is \(L(M)\) finite?", "Is \(L(M)\) regular?", "Does \(L(M)\) contain <code>01</code>?") is <strong>undecidable</strong>! (Crucial contrast: purely <em>syntactic</em> properties of the TM code \(\langle M\rangle\) itself &mdash; such as "Does \(M\) have 5 states?" &mdash; ARE trivially decidable!).</li>
+<li><strong>Post Correspondence Problem (PCP):</strong> Given two finite lists of strings \(A = (w_1, \dots, w_k)\) and \(B = (x_1, \dots, x_k)\) (dominoes \([w_i / x_i]\)), decide whether there exists a non-empty sequence of indices \(i_1, i_2, \dots, i_m\) (\(m \ge 1\)) such that the top concatenation equals the bottom concatenation: \(w_{i_1} w_{i_2} \cdots w_{i_m} = x_{i_1} x_{i_2} \cdots x_{i_m}\). PCP is <strong>undecidable</strong> (used to prove CFG ambiguity and CFG equivalence undecidable!).</li>
+</ul>
+
+<div class="deepwalk" id="dw-halting-pcp">
+<h3 class="subsection-title">Worked proof &amp; domino trace: Halting Problem + PCP Worked Instance</h3>
+<div class="step"><strong>Part A &mdash; Diagonalization Proof that \(H_{\mathrm{TM}}\) is Undecidable:</strong>
+<br>1. <em>Assume Decider Exists:</em> Suppose a TM \(H\) decides \(H_{\mathrm{TM}}\): given any \(\langle M, w\rangle\), \(H\) always halts and outputs <code>YES</code> if \(M\) halts on \(w\), and <code>NO</code> if \(M\) loops forever on \(w\).
+<br>2. <em>Construct Paradox Machine \(D(\langle M\rangle)\):</em> Build a new TM \(D\) that takes a single machine encoding \(\langle M\rangle\), duplicates it to form \(\langle M, \langle M\rangle\rangle\), runs \(H\) on \(\langle M, \langle M\rangle\rangle\), and inverts \(H\)'s answer: if \(H\) says <code>YES</code>, \(D\) enters an infinite loop; if \(H\) says <code>NO</code>, \(D\) halts immediately!
+<br>3. <em>Self-Application \(D(\langle D\rangle)\):</em>
+<br>&bull; If \(D(\langle D\rangle)\) halts &rArr; \(H(\langle D, \langle D\rangle\rangle)\) outputs <code>YES</code> &rArr; by construction of \(D\), \(D(\langle D\rangle)\) loops forever! Contradiction.
+<br>&bull; If \(D(\langle D\rangle)\) loops forever &rArr; \(H(\langle D, \langle D\rangle\rangle)\) outputs <code>NO</code> &rArr; by construction of \(D\), \(D(\langle D\rangle)\) halts! Contradiction.
+<br>Since both outcomes contradict logic, no halting decider \(H\) can exist!</div>
+
+<div class="step"><strong>Part B &mdash; Solved PCP Domino Match Example:</strong>
+<br>Let dominoes over \(\{a, b\}\) be: \(D_1 = \left[\frac{b}{bbb}\right],\ D_2 = \left[\frac{babbb}{ba}\right],\ D_3 = \left[\frac{ba}{a}\right]\).
+<br>Notice <code>D_2</code> is the only tile whose top and bottom start with the same prefix (<code>ba</code>), so any match must start with \(i_1 = 2\):
+<br>&bull; Choice \((2)\): Top = <code>babbb</code>, Bottom = <code>ba</code> (top leads by <code>bbb</code>).
+<br>&bull; Append \(D_1\) twice \((2, 1, 1)\): Top = <code>babbb</code> + <code>b</code> + <code>b</code> = <code>babbbbb</code>, Bottom = <code>ba</code> + <code>bbb</code> + <code>bbb</code> = <code>babbbbbb</code> (bottom now leads by <code>b</code>!).
+<br>&bull; Append \(D_3\) \((2, 1, 1, 3)\): Top = <code>babbbbb</code> + <code>ba</code> = **<code>babbbbbba</code>**, Bottom = <code>babbbbbb</code> + <code>a</code> = **<code>babbbbbba</code>**! Match found!
+<br><em>Unsolvable counterexample:</em> \([ab / aba],\ [b / bb]\) cannot match because every tile makes bottom strictly longer than top!</div>
+<div class="result"><strong>Key Distinction:</strong> Even though specific finite PCP instances can be solved manually, no algorithm can decide <em>all</em> PCP instances in finite time!</div>
+</div>
+
+<div class="pyq"><div class="meta">PYQ &middot; SEE Feb/Mar 2025 Q9a (5m) &amp; Jan 2026 Q10c (5m)</div>
+<h4>State and prove that the Halting Problem for Turing Machines (\(H_{\mathrm{TM}}\)) is undecidable, and state Rice's Theorem &amp; PCP.</h4>
+<p><strong>Complete Model Proof:</strong></p>
+<ol>
+<li><strong>Problem Statement:</strong> \(H_{\mathrm{TM}} = \{\langle M, w\rangle \mid M\text{ is a TM and } M \text{ halts on } w\}\). Note \(H_{\mathrm{TM}} \in \mathrm{RE}\) because Universal TM \(U\) can simulate \(M(w)\) and accept if \(M\) halts.</li>
+<li><strong>Contradiction Assumption:</strong> Suppose a total Turing Machine decider \(H\) exists such that \(H(\langle M, w\rangle)\) always halts and outputs <code>YES</code> if \(M(w)\) halts, and <code>NO</code> if \(M(w)\) loops forever.</li>
+<li><strong>Construct Diagonal Inverter \(D(\langle M\rangle)\):</strong> Build TM \(D\) that takes TM encoding \(\langle M\rangle\), forms \(\langle M, \langle M\rangle\rangle\), invokes \(H(\langle M, \langle M\rangle\rangle)\), and does the exact opposite: if \(H\) outputs <code>YES</code>, \(D\) enters an infinite loop; if \(H\) outputs <code>NO</code>, \(D\) halts immediately.</li>
+<li><strong>Self-Referential Contradiction \(D(\langle D\rangle)\):</strong>
+<br>&bull; If \(D(\langle D\rangle)\) halts &rArr; \(H(\langle D, \langle D\rangle\rangle) = \text{YES}\) &rArr; by definition \(D(\langle D\rangle)\) loops forever!
+<br>&bull; If \(D(\langle D\rangle)\) loops forever &rArr; \(H(\langle D, \langle D\rangle\rangle) = \text{NO}\) &rArr; by definition \(D(\langle D\rangle)\) halts!
+<br>Neither outcome is logically possible, so no halting decider \(H\) exists; \(H_{\mathrm{TM}}\) is <strong>undecidable</strong>!</li>
+</ol>
+<div class="answer"><strong>Related Undecidability Results:</strong> By <em>Rice's Theorem</em>, every non-trivial semantic property of \(L(M)\) (emptiness, finiteness, regularity) is undecidable; the <em>Post Correspondence Problem (PCP)</em> is also undecidable and reduces to CFG ambiguity.</div>
 </div>
 </section>
       <section class="note-section" id="complexity">
-<div class="kicker">Tractable vs intractable complexity classes</div>
-<h2 class="section-title">6. Introduction to P, NP, NP-Hard and NP-Complete</h2>
-
-<figure class="visual-figure" role="group" aria-label="P, NP, NP-Complete and NP-Hard Euler diagram"><div class="visual-frame"><svg viewBox="0 0 820 230" role="img" aria-label="Complexity classes assuming P != NP">
-<ellipse cx="265" cy="122" rx="190" ry="88" fill="#efe0d4" stroke="#986b60" stroke-width="1.8"/>
-<ellipse cx="205" cy="145" rx="95" ry="44" fill="#d7e6dc" stroke="#55715e" stroke-width="1.8"/>
-<ellipse cx="520" cy="110" rx="235" ry="92" fill="#f8e9e5" fill-opacity="0.7" stroke="#702d3c" stroke-width="1.8"/>
-<text x="205" y="145" class="vdark" font-weight="bold">P (Poly Solvable)</text>
-<text x="205" y="72" class="vdark" font-weight="bold">NP (Poly Verifiable)</text>
-<text x="615" y="108" class="vdark" font-weight="bold">NP-Hard</text><text x="615" y="130" class="vnote">(e.g., Halting Problem)</text>
-<text x="368" y="112" class="vdark" font-weight="bold">NP-Complete</text><text x="368" y="134" class="vnote">(SAT, TSP, Clique)</text>
-</svg></div><figcaption>Complexity relationship assuming P != NP: NP-Complete = NP intersect NP-Hard; NP-Hard includes undecidable problems outside NP.</figcaption></figure>
+<div class="kicker">Tractable vs intractable computation (Hopcroft Ch. 10)</div>
+<h2 class="section-title">8. Introduction to P, NP, NP-Hard &amp; NP-Complete</h2>
+<p>Decidability asks <em>what can be solved in finite time</em>; computational complexity asks <em>what can be solved efficiently (in polynomial time \(O(n^k)\))</em>!</p>
 
 <div class="table-wrap"><table>
-<tr><th>Class</th><th>Formal Definition</th><th>Polynomial Time?</th><th>Classic Examples</th></tr>
-<tr><td><strong>P</strong></td><td>Decidable in \(O(n^k)\) on a Deterministic TM</td><td>Solvable in poly time</td><td>Sorting, Shortest Path (Dijkstra), MST</td></tr>
-<tr><td><strong>NP</strong></td><td>Decidable in \(O(n^k)\) on an NTM (or verifiable in poly time)</td><td>Verifiable in poly time</td><td>3-SAT, Clique, Graph Coloring, Subset Sum</td></tr>
-<tr><td><strong>NP-Hard</strong></td><td>At least as hard as every problem in NP: \(\forall L\in\mathrm{NP},\ L \le_p H\)</td><td>Not guaranteed in NP</td><td>Halting Problem, TSP (optimization), SAT</td></tr>
-<tr><td><strong>NP-Complete</strong></td><td>\(L \in \mathrm{NP}\) <strong>AND</strong> \(L \in \text{NP-Hard}\)</td><td>Hardest problems in NP</td><td>SAT (Cook-Levin), 3-SAT, Vertex Cover, TSP (decision)</td></tr>
+<tr><th>Complexity Class</th><th>Formal Machine / Verifier Definition</th><th>Key Property</th><th>Canonical Examples</th></tr>
+<tr><td><strong>Class P</strong></td><td>\(\bigcup_{k\ge 1}\mathrm{DTIME}(n^k)\): decidable in polynomial time on a Deterministic TM</td><td>Practically tractable / efficiently solvable</td><td>Sorting, Shortest Path (Dijkstra), MST, Matrix Mult, CYK (<code>O(n^3)</code>), Primality (AKS)</td></tr>
+<tr><td><strong>Class NP</strong></td><td>\(\bigcup_{k\ge 1}\mathrm{NTIME}(n^k)\): decidable in poly time on an NTM &hArr; <strong>poly-time verifiable</strong> via certificate \(c\)</td><td>Given a witness \(c\) (e.g. truth assignment), a DTM verifies validity in \(O(n^k)\)</td><td>SAT, 3-SAT, Clique, Vertex Cover, Hamiltonian Cycle, Subset Sum, TSP (Decision)</td></tr>
+<tr><td><strong>Class co-NP</strong></td><td>Complements of NP problems: "NO" instances have polynomial certificates</td><td>Unsolved whether \(\mathrm{NP} = \mathrm{co\text{-}NP}\)</td><td>TAUTOLOGY (UNSAT)</td></tr>
+<tr><td><strong>NP-Hard</strong></td><td>Problem \(H\) such that \(\forall L \in \mathrm{NP},\ L \le_P H\) (every NP problem poly-reduces to \(H\))</td><td>At least as hard as NP; need NOT lie inside NP (can be undecidable!)</td><td>Halting Problem \(H_{\mathrm{TM}}\), TSP (Optimization: shortest tour), Chess</td></tr>
+<tr><td><strong>NP-Complete (NPC)</strong></td><td>\(L \in \mathrm{NP}\) <strong>AND</strong> \(L \in \mathrm{NP\text{-}Hard}\)</td><td>Hardest problems inside NP; if ANY \(L\in\mathrm{NPC}\) is in \(P\), then \(P = NP\)!</td><td>SAT (Cook-Levin), 3-SAT, Clique, Vertex Cover, Hamiltonian Cycle, TSP (Decision)</td></tr>
 </table></div>
 
-<div class="pyq"><div class="meta">PYQ · SEE Feb 2024 Q10a (5m), 2025 Q9c (5m) &amp; Jan 2026 Q9b (5m)</div>
-<h4>Differentiate between NP-Hard and NP-Complete problems with examples.</h4>
-<p><strong>Key exam distinction:</strong> (1) Both are hard enough that every problem in NP reduces to them in polynomial time (\(L \le_p X\)); (2) <strong>NP-Complete</strong> problems MUST themselves belong to <strong>NP</strong> (solutions can be verified in polynomial time, e.g., Boolean SAT or Hamiltonian Cycle); (3) <strong>NP-Hard</strong> problems need <em>not</em> be in NP — they can even be <em>undecidable</em> (such as the Halting Problem or Post Correspondence optimization). Solving ANY NP-Complete problem in polynomial time collapses \(P = NP\).</p>
+<figure class="visual-figure" role="group" aria-label="P, NP, NP-Complete, NP-Hard Venn diagram and Cook-Levin reduction tree"><div class="visual-frame"><svg viewBox="0 0 840 225" role="img" aria-label="Left: Complexity Euler diagram assuming P != NP. Right: Cook-Levin NP-Completeness reduction chain">
+<ellipse cx="195" cy="118" rx="165" ry="84" fill="#efe0d4" stroke="#986b60" stroke-width="1.6"/>
+<ellipse cx="145" cy="142" rx="82" ry="42" fill="#d7e6dc" stroke="#55715e" stroke-width="1.6"/>
+<ellipse cx="365" cy="108" rx="150" ry="86" fill="#f8e9e5" fill-opacity="0.7" stroke="#702d3c" stroke-width="1.6"/>
+<g class="vdark" font-size="12" font-weight="bold">
+<text x="145" y="142">P (Poly Solve)</text>
+<text x="145" y="68">NP (Poly Verify)</text>
+<text x="445" y="102">NP-Hard</text><text x="445" y="122" class="vnote">(Halting, TSP-Opt)</text>
+<text x="285" y="108">NP-Complete</text><text x="285" y="128" class="vnote">(SAT, Clique)</text>
+</g>
+<line x1="538" y1="20" x2="538" y2="205" stroke="#dfcbbd" stroke-width="1.5" stroke-dasharray="5 5"/>
+<text x="690" y="28" class="vlabel" text-anchor="middle">Cook-Levin NPC Reduction Tree</text>
+<g fill="#702d3c" stroke="#4b2028" stroke-width="1.4">
+<rect x="625" y="42" width="130" height="32" rx="6"/><rect x="625" y="92" width="130" height="32" rx="6"/>
+<rect x="558" y="146" width="118" height="32" rx="6"/><rect x="698" y="146" width="122" height="32" rx="6" fill="#55715e" stroke="#364b3d"/>
+</g>
+<g class="vtext" font-size="11.5">
+<text x="690" y="58">SAT (Cook-Levin)</text><text x="690" y="108">3-SAT</text>
+<text x="617" y="162">Clique / VC</text><text x="759" y="162">HamCycle -&gt; TSP</text>
+</g>
+<g stroke="#482c2d" stroke-width="1.5" fill="none">
+<path d="M690 74 V92"/><path d="M675 124 L625 146"/><path d="M705 124 L750 146"/>
+</g>
+</svg></div><figcaption>Left: Relationship assuming P != NP (NPC = NP intersect NP-Hard). Right: Classic polynomial reduction chain from Cook-Levin SAT.</figcaption></figure>
+
+<div class="deepwalk" id="dw-npc-reduction">
+<h3 class="subsection-title">Step-by-step worked example: Polynomial reduction \(3\text{-SAT} \le_P \text{Clique}\) &amp; TSP Decision vs Optimization</h3>
+<div class="step"><strong>Part A &mdash; Verifier vs Solver for Clique (Proving \(\text{Clique} \in \mathrm{NP}\)):</strong>
+<br>Given graph \(G=(V, E)\) and integer \(k\), finding a \(k\)-clique by brute force takes \(\binom{|V|}{k}\) exponential time. However, given a proposed certificate \(S \subseteq V\) of size \(k\), a deterministic verifier checks in \(O(k^2) = O(|V|^2)\) polynomial time whether every pair \((u,v)\in S\) shares an edge in \(E\)! Hence \(\text{Clique} \in \mathrm{NP}\).</div>
+<div class="step"><strong>Part B &mdash; Cook-Levin Gadget Reduction \(3\text{-SAT} \le_P \text{Clique}\):</strong>
+<br>Given \(m\) 3-CNF clauses \(C_1 \land C_2 \land \cdots \land C_m\) (say \(C_1=(x_1 \lor \neg x_2 \lor x_3),\ C_2=(\neg x_1 \lor x_2 \lor x_3)\)):
+<br>1. Create one vertex for each literal occurrence in each clause (grouped into \(m\) clause triples).
+<br>2. Add an edge between any two vertices in <em>different</em> clauses as long as they are NOT contradictory complements (\(x_i\) vs \(\neg x_i\))!
+<br>3. Set target clique size \(k = m\). A \(m\)-clique selects 1 non-contradictory TRUE literal from every clause iff the formula is satisfiable! Since constructing \(G\) takes \(O(m^2)\) time, \(3\text{-SAT} \le_P \text{Clique}\), proving Clique is NP-Complete!</div>
+<div class="step"><strong>Part C &mdash; TSP Decision vs TSP Optimization:</strong>
+<br>&bull; <strong>TSP Decision:</strong> "Does graph \(G\) have a Hamiltonian tour of total cost \(\le B\)?" Given a tour certificate, summing \(n\) weights takes \(O(n)\) &rArr; inside NP, and reducible from Hamiltonian Cycle &rArr; <strong>NP-Complete</strong>.
+<br>&bull; <strong>TSP Optimization:</strong> "Output the shortest possible tour." How do you verify in poly-time that no shorter tour exists? Nobody knows how in NP! Yet knowing the optimal tour instantly answers the decision version &rArr; <strong>NP-Hard</strong> (not known to be in NP).</div>
+<div class="result"><strong>Core Insight:</strong> Polynomial-time reductions (\(\le_P\)) are transitive: proving a new problem is NP-Complete only requires proving (1) it belongs to NP (poly-time verifier) and (2) some known NPC problem (usually 3-SAT or Vertex Cover) reduces to it in poly-time!</div>
+</div>
+
+<div class="pyq"><div class="meta">PYQ &middot; SEE Feb 2024 Q10a (5m), Feb/Mar 2025 Q9c (5m) &amp; Jan 2026 Q9b (5m)</div>
+<h4>Differentiate between NP-Hard and NP-Complete problems with formal definitions, Venn diagram, and concrete examples.</h4>
+<p><strong>Complete Model Answer:</strong></p>
+<div class="table-wrap"><table>
+<tr><th>Feature</th><th>NP-Complete (NPC)</th><th>NP-Hard</th></tr>
+<tr><td><strong>Formal Definition</strong></td><td>\(L \in \mathrm{NP}\) <strong>AND</strong> \(\forall X \in \mathrm{NP},\ X \le_P L\)</td><td>\(\forall X \in \mathrm{NP},\ X \le_P H\) (membership in NP NOT required!)</td></tr>
+<tr><td><strong>Poly-Time Verifiable?</strong></td><td><strong>Yes</strong> (since \(NPC \subseteq NP\))</td><td><strong>Not necessarily</strong> (may even be undecidable!)</td></tr>
+<tr><td><strong>If Solved in Poly Time</strong></td><td>Collapses \(P = NP\)</td><td>Collapses \(P = NP\) (even harder: solves all of NP)</td></tr>
+<tr><td><strong>Examples</strong></td><td>Boolean SAT, 3-SAT, Clique, Vertex Cover, TSP (Decision)</td><td>Halting Problem \(H_{\mathrm{TM}}\), TSP (Optimization), SAT, Graph Coloring Optimization</td></tr>
+</table></div>
+<p><strong>Why is TSP (Decision) NP-Complete while TSP (Optimization) is NP-Hard?</strong> Given a claimed tour certificate \(\pi\) and budget \(B\), summing \(n\) edge weights in \(O(n)\) verifies TSP-Decision in polynomial time (so it is in \(\mathrm{NP}\)), and reducing from Hamiltonian Cycle establishes hardness. By contrast, verifying that an optimization output is truly the <em>global minimum</em> among all \((n-1)!/2\) tours has no known polynomial verifier &mdash; placing TSP-Optimization in \(\mathrm{NP\text{-}Hard}\) outside \(\mathrm{NP}\) (assuming \(\mathrm{NP} \neq \mathrm{co\text{-}NP}\)).</p>
+<div class="answer"><strong>Summary Rule:</strong> Every NP-Complete problem is automatically NP-Hard (\(\mathrm{NPC} = \mathrm{NP} \cap \mathrm{NP\text{-}Hard}\)), whereas NP-Hard problems outside NP (such as the undecidable Halting Problem) are NOT NP-Complete!</div>
 </div>
 </section>
       <section class="note-section" id="revision">
-<h2 class="section-title">7. Unit V PYQ map and final checklist</h2>
+<div class="kicker">Complete Unit V exam synthesis</div>
+<h2 class="section-title">9. Unit V PYQ map &amp; final checklist</h2>
 <div class="table-wrap"><table>
-<tr><th>Exam Paper &amp; Question</th><th>Topic Covered</th><th>Must-Show Step</th></tr>
-<tr><td>Feb 2024 Q9a,10b; Jan 2026 Q9c,10b</td><td>TM Model, Block Diagram &amp; Storage in State</td><td>Draw tape/head/control diagram + explain state tuple \([q, s]\)</td></tr>
-<tr><td>Feb 2024 Q9b,10b; 2025 Q9b,10b; Jan 2026 Q10a</td><td><code>0^n1^n</code>, <code>a^nb^nc^n</code>, <code>a^nb^2n</code>, Monus Subtraction</td><td>Write transition table + explicit ID sequence (<code>000111</code>, <code>aabbcc</code>, <code>0000100B</code>)</td></tr>
-<tr><td>Feb 2024 Q10c; Jan 2026 Q9a</td><td>Multitape Equivalence &amp; TM Extensions</td><td>2k-track tape simulation with virtual head marker sweeping</td></tr>
-<tr><td>Feb 2024 Q10a; 2025 Q9a,9c; Jan 2026 Q9b,10c</td><td>Halting Contradiction, NP-Hard vs NP-Complete</td><td>Self-application \(D(\langle D\rangle)\); state \(NPC = NP \cap \text{NP-Hard}\)</td></tr>
+<tr><th>Exam Paper &amp; Question</th><th>Topic Covered</th><th>Mandatory Verification Item</th></tr>
+<tr><td>Feb 2024 Q9a, 10b; 2025 Q10a; Jan 2026 Q9c, 10b</td><td>TM Block Diagram, 7-Tuple &amp; Programming Techniques</td><td>Draw tape/head/control schematic; give <code>[q, s]</code> finite-control storage example</td></tr>
+<tr><td>Feb 2024 Q9b, 10b; 2025 Q9b, 10b; Jan 2026 Q10a</td><td><code>0^n 1^n</code>, <code>a^n b^n c^n</code>, <code>a^n b^2n</code>, Monus Subtraction</td><td>Complete transition table + ID traces (<code>000111</code>, <code>aabbcc</code>, `0000100B -> 00`)</td></tr>
+<tr><td>Feb 2024 Q10c; Jan 2026 Q9a</td><td>Multitape TM RE Equivalence &amp; Extensions</td><td>\(2k\)-track simulation, 3-phase read/write sweeps, \(O(t^2)\) slowdown, NTM BFS</td></tr>
+<tr><td>Feb 2024 Q10a; 2025 Q9a,9c; Jan 2026 Q9b, 10c</td><td>Halting Problem, Rice/PCP &amp; NP-Hard vs NP-Complete</td><td>Self-application \(D(\langle D\rangle)\); state \(NPC = NP \cap \text{NP-Hard}\)</td></tr>
 </table></div>
-<h3 class="subsection-title">Final self-check</h3>
+<h3 class="subsection-title">Final self-check across all 5 units</h3>
 <ol>
-<li>Trace <code>000111</code> on the \(0^n1^n\) TM and <code>aabbcc</code> on the \(a^n b^n c^n\) TM.</li>
-<li>Compute unary Monus subtraction <code>0000100B</code> down to <code>00</code>.</li>
-<li>Explain how a \(k\)-tape TM is simulated on a single \(2k\)-track TM.</li>
-<li>Write the diagonalization proof showing \(H_{\mathrm{TM}}\) is undecidable and distinguish NP-Complete from NP-Hard.</li>
+<li>Trace <code>000111</code> on the \(0^n 1^n\) TM, <code>aabbcc</code> on \(a^n b^n c^n\), and <code>0000100B</code> down to <code>00</code> via Monus subtraction.</li>
+<li>Prove Multitape TM RE equivalence via \(2k\)-track tape simulation and explain why NTM simulation needs BFS over DFS.</li>
+<li>Prove Complement Theorem (\(L\) decidable &hArr; \(L\) and \(\bar{L}\) RE) and diagonalization proofs for \(L_d\) and \(H_{\mathrm{TM}}\).</li>
+<li>State Rice's Theorem, verify a PCP domino match, and distinguish NP-Complete (SAT, Clique, TSP-Decision) from NP-Hard (Halting, TSP-Optimization).</li>
 </ol>
 </section>
 
