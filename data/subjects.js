@@ -1479,8 +1479,8 @@ window.SEM5_DATA = {
               "originalName": "unit-3-notes.html",
               "path": "notes/cn/unit3/unit-3-notes.html",
               "type": "notes",
-              "sizeBytes": 123276,
-              "size": "120 KB",
+              "sizeBytes": 74602,
+              "size": "73 KB",
               "tag": "Interactive notes"
             },
             {
@@ -1489,8 +1489,8 @@ window.SEM5_DATA = {
               "originalName": "cn-unit3-handwritten.pdf",
               "path": "notes/cn/unit3/handwritten/cn-unit3-handwritten.pdf",
               "type": "handwritten",
-              "sizeBytes": 1248982,
-              "size": "1.2 MB",
+              "sizeBytes": 933573,
+              "size": "912 KB",
               "tag": "Vector Handwritten"
             },
             {
@@ -1519,8 +1519,8 @@ window.SEM5_DATA = {
               "originalName": "unit-4-notes.html",
               "path": "notes/cn/unit4/unit-4-notes.html",
               "type": "notes",
-              "sizeBytes": 90504,
-              "size": "88 KB",
+              "sizeBytes": 43597,
+              "size": "43 KB",
               "tag": "Interactive notes"
             },
             {
@@ -1529,8 +1529,8 @@ window.SEM5_DATA = {
               "originalName": "cn-unit4-handwritten.pdf",
               "path": "notes/cn/unit4/handwritten/cn-unit4-handwritten.pdf",
               "type": "handwritten",
-              "sizeBytes": 1006269,
-              "size": "983 KB",
+              "sizeBytes": 582412,
+              "size": "569 KB",
               "tag": "Vector Handwritten"
             }
           ]
@@ -1547,8 +1547,8 @@ window.SEM5_DATA = {
               "originalName": "unit-5-notes.html",
               "path": "notes/cn/unit5/unit-5-notes.html",
               "type": "notes",
-              "sizeBytes": 87135,
-              "size": "85 KB",
+              "sizeBytes": 51004,
+              "size": "50 KB",
               "tag": "Interactive notes"
             },
             {
@@ -1557,8 +1557,8 @@ window.SEM5_DATA = {
               "originalName": "cn-unit5-handwritten.pdf",
               "path": "notes/cn/unit5/handwritten/cn-unit5-handwritten.pdf",
               "type": "handwritten",
-              "sizeBytes": 939999,
-              "size": "918 KB",
+              "sizeBytes": 656178,
+              "size": "641 KB",
               "tag": "Vector Handwritten"
             }
           ]
@@ -4564,8 +4564,8 @@ window.SEM5_DATA = {
   },
   "meta": {
     "totalFiles": 210,
-    "totalSize": "215.8 MB",
-    "totalSizeBytes": 226332729,
+    "totalSize": "214.7 MB",
+    "totalSizeBytes": 225177930,
     "lastUpdated": "2026-10-10",
     "academicYear": "2026–2027",
     "semester": "Semester V",
