@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Unit 1: Introduction & Intelligent Agents | AI Notes | SEM 5 ISE</title>
-  <meta name="description" content="Syllabus-aligned study notes for Artificial Intelligence (24ISE552) Unit 1: 4 AI approaches, types/applications, intelligent agents, rationality, PEAS, task environments, and 5 agent architectures with 2023-2026 solved PYQs.">
+  <title>Unit 1: Foundations of AI & Intelligent Agents | AI Notes | SEM 5 ISE</title>
+  <meta name="description" content="Detailed notes for 24ISE552 Artificial Intelligence Unit 1: 4 approaches, Total Turing test, 8 foundations, AI vs ML vs DL, rationality vs omniscience, PEAS, 7 environment axes, 5 agent architectures, and solved MSRIT PYQs.">
 
   <!-- Prevent Theme Flash -->
   <script>
@@ -84,11 +84,16 @@
       <nav class="toc-nav" id="toc-nav">
         <ol class="toc-list">
           <li class="toc-item"><a href="#study-guide" class="toc-link">How to use this guide</a></li>
-          <li class="toc-item"><a href="#overview" class="toc-link">1. Unit I overview</a></li>
-          <li class="toc-item"><a href="#intro-ai" class="toc-link">2. Introduction, 4 approaches & types of AI</a></li>
-          <li class="toc-item"><a href="#agents-peas" class="toc-link">3. Intelligent agents, rationality, PEAS & environments</a></li>
-          <li class="toc-item"><a href="#agent-types" class="toc-link">4. Five intelligent agent architectures</a></li>
-          <li class="toc-item"><a href="#revision" class="toc-link">5. Unit I PYQ map & checklist</a></li>
+          <li class="toc-item"><a href="#ai-approaches" class="toc-link">1. What is AI, 4 Approaches & Total Turing Test</a></li>
+          <li class="toc-item"><a href="#foundations-history" class="toc-link">2. Eight Interdisciplinary Foundations & Historical Evolution</a></li>
+          <li class="toc-item"><a href="#ai-ml-dl-types" class="toc-link">3. AI vs ML vs DL, Types of AI & Engineering Domains</a></li>
+          <li class="toc-item"><a href="#agents-percepts" class="toc-link">4. Intelligent Agents, Percept Sequences, Function & Program</a></li>
+          <li class="toc-item"><a href="#rationality-autonomy" class="toc-link">5. Concept of Rationality, Omniscience, Exploration & Autonomy</a></li>
+          <li class="toc-item"><a href="#peas-framework" class="toc-link">6. Quantitative PEAS Framework Across 7 Real-World Domains</a></li>
+          <li class="toc-item"><a href="#env-properties" class="toc-link">7. Seven Task Environment Properties & Classification Matrix</a></li>
+          <li class="toc-item"><a href="#agent-architectures-12" class="toc-link">8. Agent Architectures I: Simple Reflex & Model-Based Reflex</a></li>
+          <li class="toc-item"><a href="#agent-architectures-345" class="toc-link">9. Agent Architectures II: Goal-Based, Utility-Based & Learning Agents</a></li>
+          <li class="toc-item"><a href="#unit1-pyq-map" class="toc-link">10. Unit I Consolidated PYQ Master Checklist</a></li>
         </ol>
       </nav>
     </aside>
@@ -96,9 +101,9 @@
 
     <main class="notes-main" id="main-content">
       <header class="notes-header-card" id="hero">
-        <div class="header-mono-label">24ISE552 &middot; UNIT 1 &middot; ~45 min read</div>
-        <h1 class="notes-headline">Introduction to AI &amp; Intelligent Agents</h1>
-        <p class="notes-subheadline">Four AI Approaches &middot; Narrow/General/Super AI &middot; Rational Agents, PEAS &amp; Task Environments &middot; Five Agent Architectures — with 2023–2026 solved PYQs.</p>
+        <div class="header-mono-label">24ISE552 &middot; UNIT 1 &middot; ~40 min read</div>
+        <h1 class="notes-headline">Foundations of AI &amp; Intelligent Agents</h1>
+        <p class="notes-subheadline">Four Approaches &amp; Total Turing Test &middot; AI vs ML vs DL &middot; Rationality, Omniscience &amp; Autonomy &middot; Quantitative PEAS &amp; 7 Environment Axes &middot; Five Agent Architectures (Pseudocode + Schematics) &amp; MSRIT PYQs.</p>
 
         <div class="syllabus-card">
           <div class="syllabus-header-row">
@@ -106,9 +111,11 @@
             <span>OFFICIAL SYLLABUS TOPICS COVERED</span>
           </div>
           <ul class="syllabus-list">
-            <li><strong>Introduction to AI:</strong> Definition &amp; 4 goals/approaches, academic foundations, types of AI, AI vs ML vs DL &amp; applications in engineering and society.</li>
-            <li><strong>Intelligent Agents:</strong> Agents &amp; environments, sensors &amp; actuators, rational agents, performance measures, PEAS, single-agent vs multi-agent environments.</li>
-            <li><strong>Types of Agents:</strong> Simple reflex, model-based reflex, goal-based, utility-based, and learning agents.</li>
+            <li><strong>Introduction to AI:</strong> Four historical definitions, Turing Test &amp; Total Turing Test, Eight interdisciplinary foundations, AI vs ML vs DL, Narrow/General/Super AI &amp; Hintze 4 functional types.</li>
+            <li><strong>Intelligent Agents:</strong> Sensors, actuators, percept sequences, abstract agent function \(f: P^* \to A\) vs finite agent program (\(\text{Agent}=\text{Architecture}+\text{Program}\)).</li>
+            <li><strong>Concept of Rationality:</strong> Four rationality determinants, Rationality vs Omniscience/Perfection, Information Gathering &amp; Autonomy.</li>
+            <li><strong>Task Environments:</strong> Quantitative PEAS tuples across 7 domains &amp; all 7 classification dimensions (Observability, Multi-agent, Determinism, Episodic, Static, Discrete, Known).</li>
+            <li><strong>Agent Architectures:</strong> Schematic diagrams, pseudocode, vacuum-world loop proofs &amp; trade-offs for Simple Reflex, Model-Based Reflex, Goal-Based, Utility-Based &amp; Learning Agents.</li>
           </ul>
         </div>
         <div class="source-links-card">
@@ -119,188 +126,797 @@
 
       
       <section class="note-section" id="study-guide">
-<div class="kicker">24ISE552 · Syllabus-aligned edition</div>
+<div class="kicker">24ISE552 &middot; Syllabus-aligned textbook master edition</div>
 <h2 class="section-title">How to use this guide</h2>
-<p>Unit I follows the exact <strong>24ISE552 Artificial Intelligence syllabus</strong>: <strong>Introduction to AI</strong> (4 definitions/approaches, foundations, Narrow/General/Super AI, engineering &amp; society applications) &rarr; <strong>Intelligent Agents</strong> (agents, environments, sensors, actuators, agent function vs program, rationality, PEAS framework, single-agent vs multi-agent &amp; task environment properties) &rarr; <strong>Five Agent Architectures</strong> (Simple Reflex, Model-Based Reflex, Goal-Based, Utility-Based, and Learning Agents).</p>
-<div class="callout good"><strong>Textbook &amp; PYQ alignment:</strong> Russell &amp; Norvig (<em>Artificial Intelligence: A Modern Approach</em>, 4th Ed., Chapters 1–2) plus Feb 2024, Feb/Mar 2025, and Jan 2026 SEE questions. Every topic includes SVG architecture diagrams, KaTeX rationality equations, PEAS deep-walks, and model exam answers.</div>
-<span class="tag">4 AI Approaches</span><span class="tag">PEAS &amp; Rationality</span><span class="tag">Task Environments</span><span class="tag">5 Agent Architectures</span><span class="tag">2023–2026 PYQs</span>
+<p>Unit I establishes the philosophical, mathematical, and architectural bedrock of modern Artificial Intelligence following Russell &amp; Norvig (<em>Artificial Intelligence: A Modern Approach</em>, 4th Ed., Chapters 1–2) and Rich, Knight &amp; Nair (Chapters 1–2). Every downstream topic in this course — Search &amp; Games in Unit II, Propositional &amp; First-Order Logic in Unit III, Bayesian Inference &amp; Transformers in Unit IV, and Prompting/Robotics/Responsible AI in Unit V — is a specialized realization of the <strong>Rational Agent Abstraction</strong> introduced here.</p>
+<div class="callout good"><strong>MSRIT SEE &amp; CIE scoring rubric:</strong> In every 6–10 mark Unit I question (SEE May 2023, Feb 2024, Feb 2025, Jan 2026 &amp; CIE-1), examiners award full credit when your answer supplies: (1) crisp formal definitions (e.g., \(f: P^* \to A\), 4 factors of rationality), (2) clean contrast tables (Rationality vs Omniscience, Traditional Programming vs ML/DL, 7 Environment Axes), (3) quantitative measurable metrics in <strong>PEAS</strong> specifications, and (4) both an annotated <strong>schematic diagram</strong> and abstract <strong>pseudocode loop</strong> when describing any agent architecture.</div>
+<span class="tag">4 Approaches &amp; Turing Test</span><span class="tag">8 Foundations</span><span class="tag">AI vs ML vs DL</span><span class="tag">PEAS &amp; 7 Env Axes</span><span class="tag">5 Agent Architectures</span><span class="tag">2023–2026 PYQs</span>
 </section>
-      <section class="note-section" id="overview">
-<div class="kicker">CO1 · Foundations &amp; rational agent design</div>
-<h2 class="section-title">1. Unit I overview</h2>
+      <section class="note-section" id="ai-approaches">
+<div class="kicker">Section 01 &middot; Definitions &amp; Turing Test</div>
+<h2 class="section-title">1. What Is Artificial Intelligence? The Four Historical Approaches</h2>
+<p>Artificial Intelligence is the science and engineering of creating machines capable of perceiving, reasoning, learning, and acting intelligently. Historically, Russell and Norvig organize eight influential textbook definitions along two orthogonal dimensions: the <strong>top/bottom axis</strong> concerns <em>internal thought processes and reasoning</em> versus <em>external observable behavior</em>, while the <strong>left/right axis</strong> measures fidelity against <em>human performance</em> versus an <em>ideal mathematical standard called rationality</em>.</p>
+<figure class="visual-figure"><div class="visual-frame"><svg viewBox="0 0 780 270" role="img" aria-label="Four Historical Approaches to Artificial Intelligence">
+  <rect x="18" y="14" width="744" height="242" rx="12" fill="#fbf6ee" stroke="#6b443d" stroke-width="1.8"/>
+  <text style="font-size:13.5px;" x="390" y="38" class="vdark" font-size="13.5" font-weight="700">Four Historical Approaches to Defining AI (Russell &amp; Norvig Ch. 1 &middot; CIE-1 Q1a)</text>
+
+  <text style="font-size:12px;" x="328" y="64" class="vdark" font-size="12" font-weight="700" fill="#702d3c">HUMAN-CENTRIC STANDARD</text>
+  <text style="font-size:12px;" x="610" y="64" class="vdark" font-size="12" font-weight="700" fill="#2f7a53">RATIONAL (IDEAL) STANDARD</text>
+
+  <rect x="30" y="78" width="140" height="76" rx="8" fill="#fffdf9" stroke="#6b443d" stroke-width="1.4"/>
+  <text style="font-size:12px;" x="100" y="106" class="vdark" font-size="12" font-weight="700">THINKING</text>
+  <text x="100" y="124" class="vnote">(Internal Thought /</text>
+  <text x="100" y="140" class="vnote">Reasoning Process)</text>
+
+  <rect x="186" y="78" width="280" height="76" rx="8" fill="#fff5e9" stroke="#9e6232" stroke-width="1.6"/>
+  <text style="font-size:12.5px;" x="326" y="100" class="vdark" font-size="12.5" font-weight="700">1. Thinking Humanly</text>
+  <text x="326" y="118" class="vnote" fill="#702d3c">Cognitive Modeling Approach</text>
+  <text x="326" y="137" class="vnote">Validates traces against psych &amp; fMRI data.</text>
+
+  <rect x="480" y="78" width="268" height="76" rx="8" fill="#fff5e9" stroke="#9e6232" stroke-width="1.6"/>
+  <text style="font-size:12.5px;" x="614" y="100" class="vdark" font-size="12.5" font-weight="700">2. Thinking Rationally</text>
+  <text x="614" y="118" class="vnote" fill="#2f7a53">"Laws of Thought" Approach</text>
+  <text x="614" y="137" class="vnote">Formal logic syllogisms; hits uncertainty limits.</text>
+
+  <rect x="30" y="166" width="140" height="76" rx="8" fill="#fffdf9" stroke="#6b443d" stroke-width="1.4"/>
+  <text style="font-size:12px;" x="100" y="194" class="vdark" font-size="12" font-weight="700">ACTING</text>
+  <text x="100" y="212" class="vnote">(External Behavior /</text>
+  <text x="100" y="228" class="vnote">Physical Actions)</text>
+
+  <rect x="186" y="166" width="280" height="76" rx="8" fill="#f8e9e5" stroke="#702d3c" stroke-width="1.6"/>
+  <text style="font-size:12.5px;" x="326" y="188" class="vdark" font-size="12.5" font-weight="700">3. Acting Humanly</text>
+  <text x="326" y="206" class="vnote" fill="#702d3c">The Turing Test Approach (1950)</text>
+  <text x="326" y="225" class="vnote">6 traits: NLP, KR, Logic, ML, Vision, Robotics.</text>
+
+  <rect x="480" y="166" width="268" height="76" rx="8" fill="#d7e6dc" stroke="#2f7a53" stroke-width="2"/>
+  <text style="font-size:12.5px;" x="614" y="188" class="vdark" font-size="12.5" font-weight="700" fill="#2f7a53">4. Acting Rationally</text>
+  <text x="614" y="206" class="vnote" fill="#2f7a53">Rational Agent Approach (Standard)</text>
+  <text style="font-size:10px;" x="614" y="225" class="vnote" font-size="10">Maximizes utility via percepts.</text>
+</svg></div><figcaption>Figure 1.1: The Four Historical Approaches to Defining Artificial Intelligence across Thought/Behavior and Human/Rational dimensions.</figcaption></figure>
 <div class="table-wrap"><table>
-<tr><th>Syllabus Module</th><th>Topics Covered</th><th>Key Exam Deliverables</th></tr>
-<tr><td><strong>1. Introduction to AI</strong></td><td>4 AI dimensions (Humanly vs Rationally; Thought vs Behavior), Foundations (Philosophy, Math, Economics, Neuroscience, Control, CS), AI Types (Narrow/General/Super; Reactive/Limited-Memory/ToM/Self-aware), AI vs ML vs DL, Applications</td><td>Define all 4 Turing/Cognitive/Logic/Rational approaches &amp; classify AI capability tiers</td></tr>
-<tr><td><strong>2. Intelligent Agents</strong></td><td>Agent function \(f: \mathcal{P}^* \to \mathcal{A}\), Sensors &amp; Actuators, 4 Rationality factors, PEAS (Automated Taxi, Agri Drone, Chess, Soccer), 7 Environment dimensions</td><td>Formulate full PEAS tuples &amp; classify Observability, Determinism, Episodic, Static, Discrete, Agents</td></tr>
-<tr><td><strong>3. Agent Architectures</strong></td><td>Simple Reflex, Model-Based Reflex (state/transition/sensor models), Goal-Based, Utility-Based (\(EU\)), Learning Agent (Critic/Learner/Performance/Problem Gen)</td><td>Draw internal feedback schematic diagrams &amp; pseudocode for each architecture</td></tr>
-</table></div>
-</section>
-      <section class="note-section" id="intro-ai">
-<div class="kicker">Foundations, AI taxonomy &amp; AI vs ML vs DL</div>
-<h2 class="section-title">2. Introduction, 4 dimensions &amp; types of AI</h2>
-<p><strong>Artificial Intelligence</strong> is structured along two orthogonal axes — <em>Thinking vs Acting</em> and <em>Human Fidelity vs Ideal Rationality</em> — producing Russell &amp; Norvig's four classical definitions:</p>
+<thead><tr><th>Quadrant / Approach</th><th>Dimension Axis</th><th>Core Principles &amp; Historical Benchmarks</th><th>Critical Evaluation &amp; Limits</th></tr></thead>
+<tbody>
+<tr><td><strong>1. Acting Humanly</strong><br>(The Turing Test, 1950)</td><td>Behavior + Human Fidelity</td><td>Proposed by Alan Turing: a system passes if a human interrogator, after posing written questions via teletype, cannot reliably distinguish machine replies from human replies. Avoids unproductive metaphysical debates over machine consciousness.</td><td>Engineered intelligence rarely aims merely to imitate human delays or arithmetic blunders; aeronautical pioneers succeeded by studying aerodynamics, not flapping artificial feathers!</td></tr>
+<tr><td><strong>2. Thinking Humanly</strong><br>(Cognitive Modeling)</td><td>Reasoning + Human Fidelity</td><td>Models the exact internal mental architecture of the human mind using three empirical channels: (a) <em>introspection</em> (observing one's own thought stream), (b) <em>psychological experiments</em> (recording reaction-time latencies), and (c) <em>brain imaging</em> (EEG/fMRI). Pioneered by Newell &amp; Simon's <strong>General Problem Solver (GPS, 1961)</strong> comparing program execution traces to human subjects.</td><td>Vital for cognitive science and computational neuroscience, but biological wetware bounds need not restrict optimal algorithmic problem-solving.</td></tr>
+<tr><td><strong>3. Thinking Rationally</strong><br>(Laws of Thought)</td><td>Reasoning + Ideal Standard</td><td>Rooted in Aristotle's syllogisms (irrefutable premise-to-conclusion steps) and 19th–20th century formal symbolic logic (Boole, Frege, Russell). Aims to build computational logicists solving any problem describable in logical notation.</td><td>Suffers two fatal obstacles: (1) Translating informal, noisy, uncertain real-world knowledge into 100% certain axioms is nearly impossible; (2) Combinatorial explosion swamps deductions even with dozens of facts.</td></tr>
+<tr><td><strong>4. Acting Rationally</strong><br>(Rational Agent Approach)</td><td>Behavior + Ideal Standard</td><td>Focuses on building <strong>Rational Agents</strong> that act to achieve the best outcome — or best <em>expected outcome</em> under uncertainty. <strong>Adopted as the standard paradigm of modern AI.</strong></td><td>Strictly more general than logic (covers non-deliberative reflexes) and mathematically grounded via decision theory, probability, and utility optimization independent of human quirks.</td></tr>
+</tbody></table></div>
 
-<div class="table-wrap"><table>
-<tr><th>Dimension</th><th>Human-Centered (Empirical)</th><th>Rationality-Centered (Ideal Logic / Utility)</th></tr>
-<tr><td><strong>Thought Process &amp; Reasoning</strong></td><td><strong>Thinking Humanly (Cognitive Modeling):</strong> Mimics human cognition via introspection, psychological experiments &amp; fMRI neural imaging.</td><td><strong>Thinking Rationally (Laws of Thought):</strong> Expresses problems in formal logic/syllogisms; limited by formalizing uncertain informal knowledge.</td></tr>
-<tr><td><strong>Behavior &amp; Action</strong></td><td><strong>Acting Humanly (Turing Test, 1950):</strong> Needs NLP, Knowledge Representation, Automated Reasoning, Machine Learning (+ Computer Vision &amp; Robotics for Total Turing Test).</td><td><strong>Acting Rationally (Rational Agent Approach):</strong> Chooses actions maximizing expected goal/utility achievement under computational bounds — the unifying core of modern AI!</td></tr>
-</table></div>
-
-<figure class="visual-figure" role="group" aria-label="AI ML DL concentric hierarchy and classification"><div class="visual-frame"><svg viewBox="0 0 840 190" role="img" aria-label="AI contains Machine Learning which contains Deep Learning; classified by Capability and Functionality">
-<rect x="20" y="18" width="420" height="154" rx="14" fill="#eadbd1" stroke="#b88d78" stroke-width="1.5"/>
-<text x="230" y="42" class="vdark" font-size="13" font-weight="bold">Artificial Intelligence (Rule-based, Search, Logic, ML)</text>
-<rect x="52" y="54" width="356" height="106" rx="12" fill="#d7e6dc" stroke="#55715e" stroke-width="1.5"/>
-<text x="230" y="76" class="vdark" font-size="12.5" font-weight="bold">Machine Learning (Statistical learning from data)</text>
-<rect x="95" y="88" width="270" height="58" rx="10" fill="#702d3c" stroke="#4b2028" stroke-width="1.5"/>
-<text x="230" y="113" class="vtext" font-size="12.5" font-weight="bold">Deep Learning (Multi-layer Neural Nets)</text>
-<text x="230" y="132" class="vtext" font-size="11">CNNs, Transformers, Diffusion Models</text>
-
-<rect x="465" y="18" width="355" height="72" rx="10" fill="#702d3c" stroke="#4b2028" stroke-width="1.4"/>
-<text x="642" y="42" class="vtext" font-size="12.5" font-weight="bold">Capability: ANI -&gt; AGI -&gt; ASI</text>
-<text x="642" y="62" class="vtext" font-size="11.2">Narrow (Today) | General (Human) | Super</text>
-
-<rect x="465" y="100" width="355" height="72" rx="10" fill="#55715e" stroke="#364b3d" stroke-width="1.4"/>
-<text x="642" y="124" class="vtext" font-size="12.5" font-weight="bold">Functionality: Reactive | Limited Memory</text>
-<text x="642" y="144" class="vtext" font-size="11.2">| Theory of Mind (Future) | Self-Aware</text>
-</svg></div><figcaption>AI taxonomy: AI encompasses rule/search reasoning plus ML and DL, classified by capability (ANI/AGI/ASI) and memory/awareness functionality.</figcaption></figure>
-
-<div class="deepwalk" id="dw-ai-types">
-<h3 class="subsection-title">Step-by-step comparison: AI Foundations &amp; Engineering/Societal Applications</h3>
-<div class="step"><strong>1. Six Academic Foundations of AI:</strong> Philosophy (mind/logic), Mathematics (probability, computability, decidability), Economics (utility &amp; game theory), Neuroscience (neurons &amp; synapses), Control Theory &amp; Cybernetics (feedback loops), and Computer Engineering &amp; Linguistics.</div>
-<div class="step"><strong>2. Real-World Applications (Engineering &amp; Society):</strong> Healthcare (diabetic retinopathy screening, AlphaFold protein structure), Autonomous Mobility (LiDAR sensor fusion, route planning), Finance (fraud detection, credit scoring), Cybersecurity (anomaly IDS), Smart Agriculture (precision irrigation &amp; drone spraying), and Education (adaptive tutoring).</div>
-</div>
-
-<div class="pyq"><div class="meta">PYQ · SEE Feb 2024 Q1a, Feb/Mar 2025 Q1b &amp; Jan 2026 Q1a (6–8m)</div>
-<h4>Explain the four major dimensions used to define AI: Acting Humanly, Thinking Humanly, Thinking Rationally, and Acting Rationally. Also differentiate AI, ML, and DL.</h4>
-<p><strong>Model answer:</strong> Present the 2&times;2 grid contrasting Human fidelity vs Rationality across Thought vs Behavior, cite the Turing Test's 4+2 capabilities, explain why <em>Acting Rationally</em> handles uncertainty and intractability better than pure logic, and contrast AI (broad intelligent behavior), ML (data-driven parameter learning), and DL (hierarchical end-to-end representation learning).</p>
-</div>
-</section>
-      <section class="note-section" id="agents-peas">
-<div class="kicker">Agent-environment loop, PEAS &amp; task environment matrix</div>
-<h2 class="section-title">3. Intelligent agents, rationality, PEAS &amp; task environments</h2>
-
-<div class="formula math-equation"><div class="equation-heading">Agent Function mapping percept history to actions &amp; Rationality Criterion</div><div class="math-render">\[f:\mathcal{P}^* \longrightarrow \mathcal{A},\qquad a^* = \arg\max_{a \in \mathcal{A}} \mathbb{E}\!\left[ U(\text{Outcome}) \mid \text{Percept History } \mathcal{P}^*,\ a \right]\]</div></div>
-
-<p>An <strong>Agent</strong> perceives its <strong>Environment</strong> through <strong>Sensors</strong> (cameras, LiDAR, DOM APIs, microphones) and acts upon it through <strong>Actuators</strong> (motors, steering, screen output, database writes). A <strong>Rational Agent</strong> selects the action expected to maximize its <strong>Performance Measure</strong>, judged by four factors: (1) the performance measure itself, (2) prior knowledge of the environment, (3) available actions, and (4) the percept sequence observed to date. Note: <em>Rationality \(\ne\) Omniscience</em> (perfection with hindsight) — rationality only requires maximizing <em>expected</em> success given incomplete observations!</p>
-
-<figure class="visual-figure" role="group" aria-label="Agent and environment feedback loop diagram"><div class="visual-frame"><svg viewBox="0 0 840 165" role="img" aria-label="Environment emits percepts to Agent Sensors; Agent Program decides actions via Actuators">
-<defs><marker id="agarr" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto"><path d="M0 0 L8 3.5 L0 7 Z" fill="#986b60"/></marker></defs>
-<rect x="40" y="34" width="230" height="92" rx="12" fill="#eadbd1" stroke="#b88d78" stroke-width="1.5"/>
-<text x="155" y="64" class="vdark" font-size="13.5" font-weight="bold">ENVIRONMENT</text>
-<text x="155" y="88" class="vdark" font-size="11.5">Physical or Digital World</text>
-<text x="155" y="108" class="vdark" font-size="11">(State transitions &amp; noise)</text>
-
-<rect x="460" y="22" width="340" height="118" rx="12" fill="#702d3c" stroke="#4b2028" stroke-width="1.5"/>
-<text x="630" y="48" class="vtext" font-size="13.5" font-weight="bold">INTELLIGENT AGENT</text>
-<rect x="480" y="60" width="90" height="60" rx="8" fill="#d7e6dc" stroke="#55715e"/>
-<text x="525" y="94" class="vdark" font-size="12" font-weight="bold">Sensors</text>
-<rect x="585" y="60" width="110" height="60" rx="8" fill="#55715e" stroke="#364b3d"/>
-<text x="640" y="84" class="vtext" font-size="11.8" font-weight="bold">Agent Program</text>
-<text x="640" y="102" class="vtext" font-size="10.5">f(P*) -&gt; a</text>
-<rect x="710" y="60" width="75" height="60" rx="8" fill="#eadbd1" stroke="#b88d78"/>
-<text x="747" y="94" class="vdark" font-size="11.8" font-weight="bold">Actuators</text>
-
-<g class="vedge" marker-end="url(#agarr)">
-<path d="M270 58 H476"/>
-<path d="M747 120 V148 H155 V128"/>
-</g>
-<text x="372" y="48" class="vlabel" font-size="11.5">Percepts (p_t)</text>
-<text x="450" y="159" class="vlabel" font-size="11.5">Actions (a_t) modify world state</text>
-</svg></div><figcaption>Fundamental Agent-Environment interaction loop: Agent = Architecture + Program executing across real-time sensor/actuator cycles.</figcaption></figure>
-
-<div class="table-wrap"><table>
-<tr><th>Agent Domain</th><th>P (Performance Measure)</th><th>E (Environment)</th><th>A (Actuators)</th><th>S (Sensors)</th></tr>
-<tr><td><strong>Automated Taxi</strong> (Feb 2024 Q1c)</td><td>Safe trip, minimal time/fuel, legal compliance, passenger comfort</td><td>Urban/highway roads, traffic, pedestrians, weather</td><td>Steering, accelerator, brake, turn signals, display/horn</td><td>Cameras, LiDAR, radar, GPS, speedometer, odometer</td></tr>
-<tr><td><strong>Smart Agri Drone</strong> (Jan 2026 Q1c)</td><td>Crop coverage %, pest detection accuracy, spray efficiency, battery safety</td><td>Farm fields, crop canopy, wind, obstacles</td><td>Rotors, spray nozzles/pump, route transceiver</td><td>Multispectral/RGB camera, LiDAR/ultrasonic, GPS, IMU</td></tr>
-<tr><td><strong>Online Chess / Soccer</strong> (2025 Q1a, 2026 Q2c)</td><td>Win/draw outcome, ELO score, valid moves under time clock / goals scored</td><td>Chess board + clock + remote opponent / soccer pitch + ball + players</td><td>Move transmission UI / robotic limb motors &amp; kick</td><td>Board API / vision cameras &amp; force sensors</td></tr>
-</table></div>
-
-<div class="deepwalk" id="dw-env-properties">
-<h3 class="subsection-title">Step-by-step analysis: 7 Task Environment Dimensions (Online Chess &amp; Automated Taxi)</h3>
-<div class="step"><strong>1. Online Chess vs Automated Taxi across all 7 R&amp;N dimensions:</strong>
-<ul>
-<li><strong>Observability:</strong> Chess is <em>Fully Observable</em> (entire 8&times;8 board state visible); Taxi is <em>Partially Observable</em> (occluded pedestrians, driver intentions).</li>
-<li><strong>Agents:</strong> Both are <em>Multi-Agent</em> — Chess is <em>Competitive</em>; Taxi is partially <em>Cooperative</em> (yielding avoids collisions) &amp; competitive (lane merges).</li>
-<li><strong>Determinism:</strong> Chess is <em>Deterministic</em> (from current board + move, though opponent move creates <em>Strategic</em> uncertainty); Taxi is <em>Stochastic</em> (tire slip, erratic drivers).</li>
-<li><strong>Episodic vs Sequential:</strong> Both are <em>Sequential</em> (current moves shape long-term future states, unlike spam filtering which is Episodic).</li>
-<li><strong>Static vs Dynamic:</strong> Timed Chess is <em>Semidynamic</em> (clock ticks while thinking); Taxi is strictly <em>Dynamic</em>.</li>
-<li><strong>Discrete vs Continuous:</strong> Chess is <em>Discrete</em>; Taxi position, speed &amp; steering angle are <em>Continuous</em>.</li>
-<li><strong>Known vs Unknown:</strong> Rules of Chess are <em>Known</em>; unexplored off-road physics may be <em>Unknown</em> until explored.</li>
-</ul></div>
-</div>
-
-<div class="pyq"><div class="meta">PYQ · SEE Feb 2024 Q1b/c/2a, Feb/Mar 2025 Q1a/1c/2c &amp; Jan 2026 Q1b/1c/2c</div>
-<h4>Formulate PEAS for Automated Taxi / Agricultural Drone / Soccer, differentiate Rationality vs Omniscience, and classify Online Chess across environment properties.</h4>
-<p>Always list all four PEAS fields explicitly in a clean 4-row or 4-column table, distinguish <em>Agent Architecture</em> (hardware/sensors) from <em>Agent Program</em> (code), and give clear real-world reasoning for Observability, Determinism, and Multi-Agent nature.</p>
-</div>
-</section>
-      <section class="note-section" id="agent-types">
-<div class="kicker">From reflex rules to utility optimization &amp; learning</div>
-<h2 class="section-title">4. The five intelligent agent architectures</h2>
-<p>As environments become partially observable, sequential, multi-objective, and dynamic, agent architectures progressively add memory, goal lookahead, continuous utility ranking, and adaptive learning:</p>
-
-<figure class="visual-figure" role="group" aria-label="Comparison of Simple Reflex, Model-Based, Goal-Based, Utility-Based, and Learning Agents"><div class="visual-frame"><svg viewBox="0 0 840 235" role="img" aria-label="Five agent tiers from Simple Reflex to Learning Agent with Critic, Learning Element, Performance Element, and Problem Generator">
-<defs><marker id="t5arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#986b60"/></marker></defs>
-<g fill="#702d3c" stroke="#4b2028" stroke-width="1.3">
-<rect x="20" y="20" width="142" height="78" rx="9"/><rect x="180" y="20" width="150" height="78" rx="9"/>
-<rect x="348" y="20" width="145" height="78" rx="9"/><rect x="512" y="20" width="150" height="78" rx="9"/>
-<rect x="680" y="20" width="140" height="78" rx="9" fill="#55715e" stroke="#364b3d"/>
-</g>
-<g class="vtext" font-size="11.5">
-<text x="91" y="44" font-weight="bold">1. Simple Reflex</text><text x="91" y="64">Current p -&gt; rule</text><text x="91" y="82">(No memory)</text>
-<text x="255" y="44" font-weight="bold">2. Model-Based</text><text x="255" y="64">+ Internal State</text><text x="255" y="82">(Tracks hidden world)</text>
-<text x="420" y="44" font-weight="bold">3. Goal-Based</text><text x="420" y="64">+ Goal Search / Plan</text><text x="420" y="82">(What if action a?)</text>
-<text x="587" y="44" font-weight="bold">4. Utility-Based</text><text x="587" y="64">+ Utility U(state)</text><text x="587" y="82">(Ranks tradeoffs)</text>
-<text x="750" y="44" font-weight="bold">5. Learning Agent</text><text x="750" y="64">Critic + Learner</text><text x="750" y="82">+ Problem Gen</text>
-</g>
-<g class="vedge" marker-end="url(#t5arr)"><path d="M162 59 H177"/><path d="M330 59 H345"/><path d="M493 59 H509"/><path d="M662 59 H677"/></g>
-
-<rect x="40" y="122" width="760" height="96" rx="11" fill="#eadbd1" stroke="#b88d78" stroke-width="1.4"/>
-<text x="420" y="144" class="vdark" font-size="12.5" font-weight="bold">Inside a Learning Agent (Jan 2026 Q2b) &amp; Two-State Vacuum Cleaner (2025 Q2a)</text>
-<rect x="65" y="156" width="155" height="48" rx="7" fill="#702d3c"/><text x="142" y="177" class="vtext" font-size="11" font-weight="bold">Critic</text><text x="142" y="193" class="vtext" font-size="10">Scores vs Perf Std</text>
-<rect x="250" y="156" width="165" height="48" rx="7" fill="#702d3c"/><text x="332" y="177" class="vtext" font-size="11" font-weight="bold">Learning Element</text><text x="332" y="193" class="vtext" font-size="10">Updates policy/model</text>
-<rect x="445" y="156" width="165" height="48" rx="7" fill="#55715e"/><text x="527" y="177" class="vtext" font-size="11" font-weight="bold">Performance Element</text><text x="527" y="193" class="vtext" font-size="10">Selects world actions</text>
-<rect x="635" y="156" width="145" height="48" rx="7" fill="#d7e6dc" stroke="#55715e"/><text x="707" y="177" class="vdark" font-size="11" font-weight="bold">Problem Generator</text><text x="707" y="193" class="vdark" font-size="10">Suggests exploration</text>
-<g class="vedge" marker-end="url(#t5arr)"><path d="M220 180 H247"/><path d="M415 180 H442"/><path d="M635 180 H613"/></g>
-</svg></div><figcaption>Progression of the 5 intelligent agent architectures plus the 4 internal blocks of a Learning Agent.</figcaption></figure>
-
-<div class="table-wrap"><table>
-<tr><th>Architecture</th><th>Core Mechanism</th><th>Pseudocode Core</th><th>When Required / Example</th></tr>
-<tr><td><strong>1. Simple Reflex</strong></td><td>Condition-action rules acting purely on instantaneous percept \(p_t\)</td><td><code>state = INTERPRET(p); rule = RULE-MATCH(state, rules); return rule.action</code></td><td>Two-state vacuum cleaner <code>(Loc, Status) -&gt; Suck / Right / Left</code> in fully observable world</td></tr>
-<tr><td><strong>2. Model-Based Reflex</strong></td><td>Maintains internal <code>state</code> updated by transition model (<code>how world evolves</code>) &amp; sensor model</td><td><code>state = UPDATE-STATE(state, action, p, model); return RULE-MATCH(state, rules).action</code></td><td>Autonomous car changing lanes while tracking blind-spot cars seen 2s ago</td></tr>
-<tr><td><strong>3. Goal-Based</strong></td><td>Looks ahead (<code>"what happens if I do action a?"</code>) to find paths reaching goal states</td><td>Uses search/planning over predicted states until <code>GOAL-TEST(s) == True</code></td><td>GPS navigator choosing highway exits toward destination city</td></tr>
-<tr><td><strong>4. Utility-Based</strong></td><td>Real-valued utility \(U(s) \in \mathbb{R}\) resolves conflicting goals via Expected Utility</td><td><code>return argmax_a SUM_s' P(s'|s,a) * U(s')</code></td><td>Balancing safety, fuel cost, and speed on icy highway routes (Jan 2026 Q2a)</td></tr>
-<tr><td><strong>5. Learning Agent</strong></td><td><em>Critic</em> evaluates percepts vs performance standard; <em>Learning Element</em> improves agent; <em>Problem Generator</em> explores</td><td>Updates Performance Element parameters iteratively from Critic feedback</td><td>Chess AI mastering openings via self-play reinforcement (Jan 2026 Q2b)</td></tr>
-</table></div>
-
-<div class="deepwalk" id="dw-vacuum-utility">
-<h3 class="subsection-title">Step-by-step trace: Two-State Vacuum Agent &amp; Utility-Based Action Choice</h3>
-<div class="step"><strong>1. Two-State Simple Reflex Vacuum (<code>Loc</code> \(\in \{A,B\}\), <code>Status</code> \(\in \{\text{Clean},\text{Dirty}\}\)):</strong>
-Percept <code>[A, Dirty]</code> &rarr; rule triggers <code>Suck</code>. Next step <code>[A, Clean]</code> &rarr; <code>Right</code>. At <code>[B, Dirty]</code> &rarr; <code>Suck</code>. At <code>[B, Clean]</code> &rarr; <code>Left</code>. Notice without state history, an offline simple reflex vacuum loops infinitely once both tiles are clean (<code>Left/Right</code> oscillation)!</div>
-<div class="step"><strong>2. Utility-Based Decision Example (Autonomous Braking vs Swerving):</strong>
-Suppose Route \(a_1\) reaches destination in \(10\text{ min}\) (\(U=70\)) with probability \(0.9\), or hits fog delay (\(U=20\)) with probability \(0.1\). Route \(a_2\) takes \(12\text{ min}\) deterministically (\(U=62\)):
-\[EU(a_1) = 0.9(70) + 0.1(20) = 63 + 2 = \mathbf{65} &gt; EU(a_2) = 62 \implies \text{Choose } a_1!\]</div>
-</div>
-
-<div class="pyq"><div class="meta">PYQ · SEE May 2023 Q1a/2a, Feb/Mar 2025 Q2a &amp; Jan 2026 Q2a/2b (6–10m)</div>
-<h4>Illustrate Simple Reflex (two-state vacuum), Model-Based, Utility-Based (with pseudocode), and Learning Agents with schematic diagrams.</h4>
-<p>Always include all 4 Learning Agent sub-blocks (<code>Critic</code>, <code>Learning Element</code>, <code>Performance Element</code>, <code>Problem Generator</code>) and explicitly label internal <code>State</code> + <code>How world evolves</code> + <code>What my actions do</code> on Model-Based and Utility-Based diagrams.</p>
-</div>
-</section>
-      <section class="note-section" id="revision">
-<h2 class="section-title">5. Unit I PYQ map and final checklist</h2>
-<div class="table-wrap"><table>
-<tr><th>Exam Paper &amp; Question</th><th>Topic Covered</th><th>Must-Include Element</th></tr>
-<tr><td>Feb 2024 Q1a; 2025 Q1b; Jan 2026 Q1a</td><td>4 AI Definitions (Thought/Behavior &times; Human/Rational)</td><td>2&times;2 matrix + Turing Test 6 capabilities</td></tr>
-<tr><td>Feb 2024 Q1b,1c,2a; 2025 Q1a,1c,2c; Jan 2026 Q1b,1c,2c</td><td>Agent Interaction, PEAS (Taxi/Drone/Chess/Soccer), 7 Env Dimensions</td><td>4-part PEAS table + Rationality vs Omniscience</td></tr>
-<tr><td>May 2023 Q1a,2a; 2025 Q2a; Jan 2026 Q2a,2b</td><td>5 Agent Types (Reflex, Model, Goal, Utility, Learning)</td><td>Schematic block diagrams + Expected Utility formula &amp; Critic loop</td></tr>
-</table></div>
-<h3 class="subsection-title">Final self-check</h3>
+<h3 class="subsection-title">1.1 Capabilities Required for the Turing Test &amp; Total Turing Test</h3>
+<p>Passing the purely textual <strong>Standard Turing Test</strong> already demands mastery of four core AI subfields; passing the physically embodied <strong>Total Turing Test</strong> — where the interrogator evaluates perceptual aptitude over video and passes physical objects through a hatch — adds two embodied physical disciplines:</p>
 <ol>
-<li>Contrast Thinking Humanly, Thinking Rationally, Acting Humanly, and Acting Rationally with AI/ML/DL differences.</li>
-<li>Write complete PEAS specs and 7-dimension classifications for an Automated Taxi, Agri Drone, and Online Chess system.</li>
-<li>Sketch all five intelligent agent architectures including expected utility maximization and the four learning-agent blocks.</li>
+<li><strong>Natural Language Processing (NLP):</strong> To parse nuanced human phrasing, idioms, pragmatics, and synthesize natural English replies.</li>
+<li><strong>Knowledge Representation:</strong> To store facts, domain structures, and beliefs learned before and during interaction.</li>
+<li><strong>Automated Reasoning:</strong> To deduce answers, enforce logical consistency, and handle incomplete queries dynamically.</li>
+<li><strong>Machine Learning:</strong> To adapt statistical patterns to unfamiliar topics and generalize from dialogue feedback.</li>
+<li><strong>Computer Vision &amp; Speech Perception (Total Turing Test):</strong> To segment scenes, track motion, and identify physical objects visually.</li>
+<li><strong>Robotics (Total Turing Test):</strong> To plan trajectories, grasp delicate objects, and move safely through physical 3D environments.</li>
 </ol>
+
+<div class="callout warn"><strong>Exam Why-Question — Why does modern AI favor Acting Rationally over Thinking Rationally?</strong> First, correct inference is only <em>one</em> mechanism for achieving rationality: recoiling from a hot stove or emergency vehicle braking in 20 ms must fire reflexively without running resolution proofs, and acting rationally accommodates both reflexes and deliberation. Second, rationality defines a clear mathematical optimization objective (maximizing expected performance measure), making formal theorem-proving in probability, control, and MDPs scientifically tractable.</div>
+
+<div class="deepwalk"><h3>Worked Contrast — Classifying Everyday Decisions Across All Four AI Paradigms</h3>
+<div class="step"><strong>Scenario A (Coffee Shop / Social Conversation):</strong> Generating polite natural chat while waiting in line matches <em>Acting Humanly</em> (passing behavioral conversation test). Introspecting how two teammates interpret facial tone during disagreement mirrors <em>Thinking Humanly</em> (cognitive theory of mind).</div>
+<div class="step"><strong>Scenario B (Fire Evacuation &amp; Medical Triage):</strong> Evaluating structural smoke heat, checking blocked exits, and deducting safe escape routes via rules illustrates <em>Thinking Rationally</em>; however, grabbing a child's hand immediately to exit and minimizing expected fatality under uncertain visibility exemplifies <em>Acting Rationally</em> (optimal expected outcome under time and uncertainty pressure).</div>
+<div class="result"><strong>Summary Rule:</strong> Any textbook problem prioritizing human-likeness falls left (Turing Test / Cognitive Modeling); any prioritizing mathematical optimality falls right (Laws of Thought / Rational Agent).</div>
+</div>
+
+<div class="pyq"><div class="meta">PYQ &middot; MSRIT SEE 2025 Q1b &amp; CIE-1 Q1a &middot; ai-q01</div>
+<h4>Explain the following two categories of Artificial Intelligence definition with respect to thought processes and behavior: (i) Acting Rationally, (ii) Thinking Humanly, and state the six capabilities needed for a Total Turing Test.</h4>
+<p><strong>Model Answer:</strong></p>
+<ul>
+<li><strong>(i) Acting Rationally (Rational Agent Approach):</strong> An agent perceives and acts. Acting rationally defines AI as designing agents whose actions achieve the best expected outcome (highest expected performance measure) given prior knowledge and current percepts. Unlike the laws-of-thought tradition, it permits both deductive inference and fast goal-directed reflexes (e.g., obstacle avoidance) whenever deliberation cannot finish in time, and integrates seamlessly with probability theory under partial observability.</li>
+<li><strong>(ii) Thinking Humanly (Cognitive Modeling Approach):</strong> Aims to replicate actual internal human cognitive processes rather than merely matching outputs. Researchers probe human cognition via <em>introspection</em>, <em>controlled psychological experiments</em>, and <em>brain imaging (fMRI/EEG)</em>, encode precise cognitive theories into software (e.g., Newell &amp; Simon's GPS), and verify that intermediate reasoning traces parallel human problem-solving steps.</li>
+<li><strong>Total Turing Test Requirements:</strong> NLP, Knowledge Representation, Automated Reasoning, Machine Learning (text Turing Test) + <em>Computer Vision/Perception</em> and <em>Robotics</em> (Total Turing Test).</li>
+</ul>
+<div class="answer"><strong>Examiner Check:</strong> Include the 2x2 grid labels (Thought vs Behavior; Human vs Ideal Rationality) for full 6–8 mark credit.</div>
+</div>
+</section>
+      <section class="note-section" id="foundations-history">
+<div class="kicker">Section 02 &middot; Academic Roots &amp; Timeline</div>
+<h2 class="section-title">2. Interdisciplinary Foundations &amp; Evolution of Artificial Intelligence</h2>
+<p>AI draws rigorous conceptual machinery from <strong>eight intellectual traditions</strong> stretching from ancient Greek philosophy through modern statistical computing (Russell &amp; Norvig Ch. 1.2):</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Foundation Discipline</th><th>Central Questions Asked</th><th>Concrete Formalism Contributed to AI</th></tr></thead>
+<tbody>
+<tr><td><strong>1. Philosophy</strong></td><td>Can formal rules generate valid conclusions? How does mind arise from physical matter?</td><td>Rationalism (Descartes), Empiricism &amp; Induction (Hume/Bacon), Logical Positivism, Utilitarian Ethics (Mill), Action theory (Aristotle).</td></tr>
+<tr><td><strong>2. Mathematics</strong></td><td>What is provable? What is computable? How do we reason with uncertainty?</td><td>Propositional &amp; First-Order Logic (Boole, Frege), Godel's Incompleteness Theorem, Turing Machine Computability, P vs NP Intractability (Cook-Karp), Kolmogorov Probability &amp; Bayes Rule.</td></tr>
+<tr><td><strong>3. Economics</strong></td><td>How do agents maximize payoff under competition and uncertainty?</td><td>Utility Theory &amp; Decision Theory (von Neumann-Morgenstern), Game Theory &amp; Nash Equilibrium, Markov Decision Processes (Bellman).</td></tr>
+<tr><td><strong>4. Neuroscience</strong></td><td>How do biological neural circuits process electrical information?</td><td>Neuron doctrine (Cajal), McCulloch &amp; Pitts threshold computing unit (1943), Hebbian synaptic learning, parallel cortical processing.</td></tr>
+<tr><td><strong>5. Psychology</strong></td><td>How do humans perceive, remember, and sequence thought?</td><td>Cognitive psychology treating the mind as an information-processing device (Craik, Miller, Neisser) &amp; reinforcement conditioning (Skinner).</td></tr>
+<tr><td><strong>6. Computer Engineering</strong></td><td>How do we construct physical machines fast enough for AI computation?</td><td>Stored-program digital architectures (von Neumann/Turing), Lisp/Prolog/Python abstractions, massively parallel GPUs/TPUs &amp; distributed clusters.</td></tr>
+<tr><td><strong>7. Control Theory &amp; Cybernetics</strong></td><td>How do machines regulate themselves stably under continuous disturbances?</td><td>Negative feedback loops (Wiener), PID control, Kalman filtering, stochastic optimal control minimizing cost-to-go functionals.</td></tr>
+<tr><td><strong>8. Linguistics</strong></td><td>How does syntax relate to meaning across human languages?</td><td>Chomsky's generative grammar hierarchy (directly linking to Formal Languages in TOC!), Computational Linguistics &amp; Statistical NLP.</td></tr>
+</tbody></table></div>
+
+<h3 class="subsection-title">2.1 Five Eras in the Historical Evolution of AI</h3>
+<ul>
+<li><strong>Era 1 — Gestation (1943–1955):</strong> McCulloch &amp; Pitts prove Boolean circuits built of artificial neurons compute arbitrary logic functions (1943); Hebb's synaptic weight update rule (1949); Alan Turing defines the Imitation Game and proposes learning machines (1950); Marvin Minsky builds SNARC neural computer (1951).</li>
+<li><strong>Era 2 — Birth &amp; Early Enthusiasm (1956–1973):</strong> The landmark <strong>1956 Dartmouth Summer Research Project</strong> (John McCarthy, Minsky, Shannon, Rochester) officially coins <em>"Artificial Intelligence"</em>. Followed by Logic Theorist, GPS, Arthur Samuel's self-learning Checkers, McCarthy's Lisp, and Rosenblatt's Perceptron (1957). Ended abruptly when Minsky &amp; Papert (1969) exposed single-layer Perceptron limits (XOR), and combinatorial explosion caused the <strong>First AI Winter (1974–1980)</strong>.</li>
+<li><strong>Era 3 — Expert &amp; Knowledge-Based Systems (1969–1986):</strong> Replacing fragile general problem-solvers with dense domain rules: <em>DENDRAL</em> (mass spectrometry), <em>MYCIN</em> (blood infection diagnosis with certainty factors), and <em>R1/XCON</em> (DEC VAX hardware configuration saving millions). Maintenance brittleness triggered the <strong>Second AI Winter (1987–1993)</strong>.</li>
+<li><strong>Era 4 — Statistical Machine Learning &amp; Agent Synthesis (1986–2011):</strong> Backpropagation renaissance (Rumelhart, Hinton, Williams, 1986), Judea Pearl's Bayesian Networks, Support Vector Machines, Random Forests, IBM Deep Blue defeating Kasparov (1997), DARPA Grand Challenge autonomous navigation (2005), and IBM Watson (2011).</li>
+<li><strong>Era 5 — Deep Learning, Big Data &amp; Foundation Models (2012–Present):</strong> AlexNet GPU ImageNet leap (2012), AlphaGo (2016), Vaswani et al. Transformer self-attention (2017), and multimodal generative foundation LLMs (GPT, Gemini, Claude) + Agentic tool-use pipelines.</li>
+</ul>
+</section>
+      <section class="note-section" id="ai-ml-dl-types">
+<div class="kicker">Section 03 &middot; Taxonomy &amp; Paradigms</div>
+<h2 class="section-title">3. Types of AI, AI vs ML vs DL &amp; Real-World Applications</h2>
+<p>A core conceptual pitfall in engineering interviews and university exams is treating <strong>Artificial Intelligence</strong>, <strong>Machine Learning</strong>, and <strong>Deep Learning</strong> as synonyms. In reality, they form strict mathematical subsets contrasting fundamentally with traditional deterministic software.</p>
+<figure class="visual-figure"><div class="visual-frame"><svg viewBox="0 0 760 310" role="img" aria-label="AI ML DL Nested Hierarchy and Subfields">
+  <rect x="20" y="16" width="720" height="278" rx="14" fill="#fbf6ee" stroke="#6b443d" stroke-width="2"/>
+  <text style="font-size:14px;" x="380" y="42" class="vdark" font-size="14" font-weight="700">AI &gt; Machine Learning (ML) &gt; Deep Learning (DL) + Generative AI</text>
+  <ellipse cx="258" cy="175" rx="220" ry="102" fill="#f8e9e5" stroke="#702d3c" stroke-width="2"/>
+  <text style="font-size:13px;" x="135" y="108" class="vleft" font-size="13" font-weight="700" fill="#702d3c">Artificial Intelligence (AI)</text>
+  <text style="font-size:11px;" x="135" y="125" class="vleft" font-size="11">Search, Logic, Planning, Robotics</text>
+
+  <ellipse cx="282" cy="186" rx="154" ry="72" fill="#fff5e9" stroke="#9e6232" stroke-width="2"/>
+  <text style="font-size:12.5px;" x="282" y="142" class="vdark" font-size="12.5" font-weight="700">Machine Learning (ML)</text>
+  <text x="282" y="158" class="vnote">Supervised, Unsupervised, RL</text>
+
+  <ellipse cx="305" cy="204" rx="98" ry="44" fill="#d7e6dc" stroke="#2f7a53" stroke-width="2"/>
+  <text style="font-size:12px;" x="305" y="199" class="vdark" font-size="12" font-weight="700" fill="#2f7a53">Deep Learning (DL)</text>
+  <text x="305" y="216" class="vnote">CNNs, RNNs, Transformers</text>
+
+  <rect x="502" y="68" width="224" height="62" rx="8" fill="#fffdf9" stroke="#6b443d" stroke-width="1.6"/>
+  <text style="font-size:12px;" x="614" y="92" class="vdark" font-size="12" font-weight="700">Supervised Learning</text>
+  <text x="614" y="110" class="vnote">Labeled (x, y): Classification, Regr.</text>
+
+  <rect x="502" y="142" width="224" height="62" rx="8" fill="#fffdf9" stroke="#6b443d" stroke-width="1.6"/>
+  <text style="font-size:12px;" x="614" y="166" class="vdark" font-size="12" font-weight="700">Unsupervised Learning</text>
+  <text x="614" y="184" class="vnote">Unlabeled x: K-Means, PCA, Density</text>
+
+  <rect x="502" y="216" width="224" height="62" rx="8" fill="#fffdf9" stroke="#2f7a53" stroke-width="1.6"/>
+  <text style="font-size:12px;" x="614" y="240" class="vdark" font-size="12" font-weight="700">Reinforcement &amp; GenAI</text>
+  <text x="614" y="258" class="vnote">Rewards / Autoregressive LLMs</text>
+</svg></div><figcaption>Figure 1.2: Nested hierarchy separating symbolic/search AI, statistical Machine Learning, Deep Learning, and learning paradigms.</figcaption></figure>
+<div class="table-wrap"><table>
+<thead><tr><th>Paradigm</th><th>Engineering Mechanism</th><th>Strengths, Hardware &amp; Canonical Applications</th></tr></thead>
+<tbody>
+<tr><td><strong>Traditional Programming</strong></td><td>Engineer manually codes explicit rules: <code>Rules + Data -> Answers</code>. Deterministic control flow.</td><td>Zero training data needed, provably audit-friendly, but brittle for unstructured speech/vision/ambiguity.</td></tr>
+<tr><td><strong>Artificial Intelligence (AI)</strong></td><td>Broadest discipline covering symbolic logic, heuristic search, game trees, knowledge graphs, robotics, and learning.</td><td>Includes zero-data planners (A*, Minimax Chess, SAT solvers, Wumpus KB agents) alongside statistical models.</td></tr>
+<tr><td><strong>Machine Learning (ML)</strong></td><td>Statistical algorithms optimizing model weights from data: <code>Data + Answers -> Rules</code>. Requires manual domain feature engineering.</td><td>Works cleanly on medium tabular datasets with CPU compute: Logistic Regression, Decision Trees, SVMs, K-Means, XGBoost.</td></tr>
+<tr><td><strong>Deep Learning (DL)</strong></td><td>Subset of ML utilizing multi-layer artificial neural networks to learn raw hierarchical feature representations automatically end-to-end.</td><td>Requires large corpora + GPU/TPU acceleration: CNN vision detectors, Speech Transformers, Diffusion models, LLMs.</td></tr>
+</tbody></table></div>
+
+<h3 class="subsection-title">3.1 Dual Taxonomy of AI Types (Capability vs Functional Memory)</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Taxonomy Dimension</th><th>Tier / Category</th><th>Precise Definition &amp; Concrete Benchmark Examples</th></tr></thead>
+<tbody>
+<tr><td rowspan="3"><strong>By Capability Scope</strong><br>(Philosophical / Maturity)</td><td><strong>1. Narrow AI (ANI / Weak AI)</strong></td><td>Specializes deeply in one clearly circumscribed domain using explicit rules or learned representations. <em>Every deployed AI system today</em> (Spam filters, Siri/Alexa, Google Maps routing, Chess engines, Cancer radiology CNNs) is Narrow AI.</td></tr>
+<tr><td><strong>2. General AI (AGI / Strong AI)</strong></td><td>Hypothetical human-level general intelligence capable of transferring reasoning seamlessly across arbitrary unfamiliar sciences, motor tasks, and social contexts without specialized retraining.</td></tr>
+<tr><td><strong>3. Super AI (ASI)</strong></td><td>Hypothetical intellect far exceeding the greatest collective human minds in creativity, scientific discovery, wisdom, and engineering planning.</td></tr>
+<tr><td rowspan="4"><strong>By Functionality &amp; Memory</strong><br>(Arend Hintze's 4 Types)</td><td><strong>Type 1: Reactive Machines</strong></td><td>Acts solely on current perceptual snapshots without storing past memories or learning from history (e.g., IBM Deep Blue evaluating live chess board state, Netflix baseline rules).</td></tr>
+<tr><td><strong>Type 2: Limited Memory</strong></td><td>Tracks recent perceptual trajectories temporarily to improve predictions (e.g., Self-driving lane velocity history, autoregressive LLM context windows, LSTM trackers).</td></tr>
+<tr><td><strong>Type 3: Theory of Mind</strong></td><td>Understands beliefs, intentions, emotions, and mental states of other interacting agents socially (active research area in multi-agent HRI).</td></tr>
+<tr><td><strong>Type 4: Self-Aware AI</strong></td><td>Hypothetical machines possessing subjective consciousness, first-person qualia, and autonomous self-reflection.</td></tr>
+</tbody></table></div>
+
+<h3 class="subsection-title">3.2 Major Real-World Applications of AI Across Modern Systems</h3>
+<ul>
+<li><strong>Maps &amp; Navigation:</strong> Heuristic A* path planning fused with real-time crowd-sourced traffic density and stochastic ETA models.</li>
+<li><strong>Facial Detection &amp; Biometric Verification:</strong> Deep convolutional metric embeddings extracting pose-invariant geometric encodings.</li>
+<li><strong>Conversational Agents &amp; Autocorrect:</strong> Transformer sequence modeling plus spell-error edit-distance ranking.</li>
+<li><strong>Recommendation Engines:</strong> Collaborative filtering and contextual bandits ranking e-commerce, streaming, and search feeds.</li>
+<li><strong>Autonomous Vehicles &amp; Precision Drones:</strong> Sensor fusion across Stereo Vision, LIDAR, and Radar feeding Kalman localization and trajectory planners.</li>
+</ul>
+<div class="pyq"><div class="meta">PYQ &middot; CIE-1 &amp; Faculty Core Bank &middot; Unit I</div>
+<h4>Differentiate clearly between Artificial Intelligence, Machine Learning, and Deep Learning, and explain the three capability-based classifications of AI with examples.</h4>
+<p><strong>Model Answer:</strong> State the nested relationship \(\text{DL} \subset \text{ML} \subset \text{AI}\) and contrast traditional rule-coding against ML data-driven parameter learning (manual features in shallow ML vs automatic hierarchical feature discovery in Deep Neural Networks). Then contrast <strong>ANI (Narrow/Weak AI)</strong> (single bounded task, e.g., chess/vision), <strong>AGI (Strong AI)</strong> (cross-domain human parity), and <strong>ASI (Super AI)</strong> (exceeding human cognition across all domains).</p>
+<div class="answer"><strong>Verification:</strong> Draw the nested Venn diagram (Figure 1.2) and give one distinct real example per tier for full marks.</div>
+</div>
+</section>
+      <section class="note-section" id="agents-percepts">
+<div class="kicker">Section 04 &middot; Mathematical Agent Formalism</div>
+<h2 class="section-title">4. Intelligent Agents, Percept Sequences &amp; Agent Function vs Program</h2>
+<p>An <strong>agent</strong> is any entity that can be viewed as perceiving its environment through <strong>sensors</strong> and acting upon that environment through <strong>actuators</strong> (effectors). The formal boundary between agent and environment is engineering-driven: human agents use eyes/ears (sensors) and hands/legs/vocal tract (actuators); robotic agents use LIDAR, cameras, and wheel encoders (sensors) and servo motors, wheels, and grippers (actuators); software agents receive keystrokes, network packets, and DOM/file payloads as sensors and write files, API responses, or screen UI via actuators.</p>
+<figure class="visual-figure"><div class="visual-frame"><svg viewBox="0 0 720 220" role="img" aria-label="Agent Environment interaction model with sensors and actuators">
+  <defs>
+    <marker id="aiu1-env_th-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 9 5 L 0 9 z" fill="var(--accent, #3b82f6)"/></marker>
+    <marker id="aiu1-env_th-arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 9 5 L 0 9 z" fill="var(--green, #10b981)"/></marker>
+  </defs>
+            <title>Agent-Environment Interaction Model</title>
+            <desc>SVG diagram illustrating an agent receiving percepts from the environment through sensors and applying actions through actuators</desc>
+
+            <!-- Agent Box -->
+            <g transform="translate(60, 30)">
+              <rect x="0" y="0" width="220" height="150" rx="16" fill="#f8efe7" stroke="#2f7a53" stroke-width="2.5" />
+              <text style="font-size:16px;font-size:16px;" x="110" y="35" font-family="Bricolage Grotesque" font-weight="700" font-size="16" text-anchor="middle" fill="#2f7a53">AGENT</text>
+              <rect x="25" y="55" width="170" height="75" rx="10" fill="#efe0d4" stroke="#986b60" stroke-width="1.5" />
+              <text style="font-size:13px;font-size:13px;" x="110" y="85" font-family="Inter" font-weight="600" font-size="13" text-anchor="middle" fill="#482c2d">Agent Program</text>
+              <text style="font-size:11px;font-size:11px;" x="110" y="105" font-family="JetBrains Mono" font-size="11" text-anchor="middle" fill="#6e574d">f: P* -&gt; A</text>
+            </g>
+
+            <!-- Environment Box -->
+            <g transform="translate(440, 30)">
+              <rect x="0" y="0" width="220" height="150" rx="16" fill="#f8efe7" stroke="#986b60" stroke-width="2" />
+              <text style="font-size:16px;font-size:16px;" x="110" y="85" font-family="Bricolage Grotesque" font-weight="700" font-size="16" text-anchor="middle" fill="#482c2d">ENVIRONMENT</text>
+            </g>
+
+            <!-- Sensors Flow (Percepts) -->
+            <!-- From Environment to Agent Sensors -->
+            <path d="M 440 65 L 280 65" stroke="#2f7a53" stroke-width="2" marker-end="url(#aiu1-env_th-arr-green)" />
+            <text style="font-size:12px;font-size:12px;" x="360" y="55" font-family="Inter" font-weight="700" font-size="12" fill="#2f7a53" text-anchor="middle">Sensors (Percepts)</text>
+
+            <!-- Actuators Flow (Actions) -->
+            <!-- From Agent Actuators to Environment -->
+            <path d="M 280 145 L 440 145" stroke="#986b60" stroke-width="2" marker-end="url(#aiu1-env_th-arr)" />
+            <text style="font-size:12px;font-size:12px;" x="360" y="135" font-family="Inter" font-weight="700" font-size="12" fill="#482c2d" text-anchor="middle">Actuators (Actions)</text>
+          </svg></div><figcaption>Figure 1.3: Continuous perception-action loop between an Intelligent Agent and its Environment via Sensors and Actuators.</figcaption></figure>
+
+<div class="formula math-equation"><div class="equation-heading">Agent Function Mapping and Physical Implementation Equation</div><div class="math-render">\[f: P^* \to A \qquad \text{implemented via} \qquad \text{Agent} = \text{Architecture} + \text{Program}\]</div></div>
+
+<ul>
+<li><strong>Percept (\(p_t\)):</strong> The agent's perceptual sensor readings at instant \(t\).</li>
+<li><strong>Percept Sequence (\(P^*\)):</strong> The complete chronological history of everything the agent has perceived up to instant \(t\), denoted \([p_1, p_2, \dots, p_t] \in P^*\). Critically, a physical agent's choice of action at time \(t\) can depend <em>only</em> on its built-in prior knowledge and its percept sequence observed so far — never on unperceived future states.</li>
+<li><strong>Agent Function (\(f: P^* \to A\)):</strong> An abstract mathematical specification — conceptually an infinite idealized table mapping every finite percept history to an action \(a \in A\). Serves as the <em>external behavioral specification</em> of the agent.</li>
+<li><strong>Agent Program:</strong> The concrete software algorithm that takes the <em>current</em> percept from sensors (managing any needed history in memory) and returns an action to actuators, running on a computing <strong>Architecture</strong> (CPU/GPU/microcontroller, sensor interfaces, mechanical actuators). Notice architecture must supply appropriate sensors and actuators matching what the program demands!</li>
+</ul>
+
+<div class="deepwalk"><h3>Worked Trace — Two-State Vacuum Cleaner Agent Function Tabulation vs Compact Program</h3>
+<div class="step"><strong>Domain Setup:</strong> Environment has two tiles \(A\) and \(B\). Percept format is <code>[Location, Status]</code> with \(|P| = 2 \times 2 = 4\) distinct percepts: <code>[A,Clean], [A,Dirty], [B,Clean], [B,Dirty]</code>. Actions \(A = \{\text{Left}, \text{Right}, \text{Suck}, \text{NoOp}\}\). Performance awards \(+1\) per clean square per time step over lifetime \(T\).</div>
+<div class="step"><strong>Tabulated Agent Function Snippet:</strong>
+<br><code>[A, Clean] -> Right</code> &nbsp;|&nbsp; <code>[A, Dirty] -> Suck</code>
+<br><code>[B, Clean] -> Left</code> &nbsp;|&nbsp; <code>[B, Dirty] -> Suck</code>
+<br><code>([A, Dirty], [A, Clean]) -> Right</code> &nbsp;|&nbsp; <code>([A, Clean], [B, Clean]) -> Left</code> (or <code>NoOp</code> with memory!).</div>
+<div class="step"><strong>Combinatorial Growth Proof:</strong> Over just \(T = 4\) steps, the number of distinct non-empty percept histories is \(\sum_{t=1}^{4} 4^t = 4 + 16 + 64 + 256 = 340\). Over a realistic \(T = 1000\) time steps, the table exceeds \(4^{1000} &gt; 10^{602}\) rows — vastly more than the \(\sim 10^{80}\) atoms in the observable universe!</div>
+<div class="result"><strong>Program Solution:</strong> Replacing that exponential table with a tiny <code>if status == 'Dirty': return 'Suck' elif location == 'A': return 'Right' ...</code> agent program computes the exact identical optimal behavior in \(O(1)\) memory!</div>
+</div>
+
+<div class="pyq"><div class="meta">PYQ &middot; MSRIT SEE 2025 Q1c &amp; Feb 2024 &middot; ai-q05</div>
+<h4>With a suitable diagram and concrete example, describe how an agent interacts with its environment, and clearly distinguish between an Agent Function and an Agent Program.</h4>
+<p><strong>Model Answer:</strong></p>
+<p>Draw Figure 1.3 showing the closed perception-action feedback cycle: physical <em>Environment</em> -> <em>Sensors</em> emit percept \(p_t\) -> internal <em>Agent Program</em> (on hardware Architecture) maps percept history to chosen action \(a_t\) -> <em>Actuators</em> affect the Environment -> updated world produces next percept \(p_{t+1}\).</p>
+<ul>
+<li><strong>Agent Function (\(f: P^* \to A\)):</strong> An abstract mathematical black-box characterization listing the exact action for every possible percept sequence from start to present. It cannot be stored verbatim for large lifetimes because history grows as \(O(|P|^T)\).</li>
+<li><strong>Agent Program:</strong> A finite, executable implementation residing on a computing architecture (\(\text{Agent} = \text{Architecture} + \text{Program}\)) that approximates or realizes \(f\) concisely in software (e.g., 4 conditional rules for the 2-state Vacuum Cleaner rather than an exponential table).</li>
+</ul>
+<div class="answer"><strong>Verification:</strong> Both the sense-think-act loop diagram and the \(\text{Agent} = \text{Architecture} + \text{Program}\) decomposition must be stated clearly.</div>
+</div>
+</section>
+      <section class="note-section" id="rationality-autonomy">
+<div class="kicker">Section 05 &middot; Performance, Omniscience &amp; Learning</div>
+<h2 class="section-title">5. Concept of Rationality, Omniscience, Exploration &amp; Autonomy</h2>
+<p><strong>Formal Textbook Definition of a Rational Agent (Russell &amp; Norvig):</strong> <em>For each possible percept sequence, a rational agent should select an action that is expected to maximize its performance measure, given the evidence provided by the percept sequence and whatever built-in knowledge the agent has.</em></p>
+
+<h3 class="subsection-title">5.1 The Four Factors Governing Rationality</h3>
+<ol>
+<li><strong>Performance Measure (\(P\)):</strong> An objective external criterion defining success in the environment. <em>Golden Design Rule:</em> Design performance measures according to what outcome one actually wants in the environment (e.g., persistently clean floors with low electrical draw), NOT according to subjective guesses about how the agent ought to move — rewarding "number of dirt pellets sucked" encourages a clever agent to dump dirt and suck it repeatedly!</li>
+<li><strong>Prior Knowledge:</strong> Designer-supplied facts about physics, map topology, legal constraints, or hazard locations known prior to deployment.</li>
+<li><strong>Permissible Actions:</strong> The exact repertoire of actuator commands the agent can legally execute.</li>
+<li><strong>Percept Sequence to Date:</strong> Complete sensor evidence acquired from time \(0\) through current time \(t\).</li>
+</ol>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Critical Conceptual Contrast</th><th>Precise Definition</th><th>Canonical Textbook Example</th></tr></thead>
+<tbody>
+<tr><td><strong>Rationality vs Omniscience</strong></td><td><strong>Omniscience</strong> knows the <em>actual</em> future outcome of every action (physically impossible in stochastic/partial worlds). <strong>Rationality</strong> maximizes <em>expected</em> outcome given available evidence at decision time.</td><td>Looking left and right before crossing a quiet street is 100% rational. If an unpredictable loose panel drops from an overhead aircraft at that instant, an omniscient agent would have stayed on the curb, whereas rationality could not predict that unperceived event.</td></tr>
+<tr><td><strong>Rationality vs Perfection</strong></td><td><strong>Perfection</strong> maximizes actual realized outcome in hindsight; <strong>rationality</strong> maximizes ex-ante expected outcome. Identical ONLY in fully observable deterministic worlds.</td><td>A medical diagnosis agent ordering the statistically highest-yield blood test behaves rationally even if a 1-in-10,000 genetic anomaly later appears.</td></tr>
+<tr><td><strong>Information Gathering (Epistemic Actions)</strong></td><td>Performing deliberate exploratory actions specifically to alter and enrich <em>future percepts</em> rather than assuming present knowledge suffices.</td><td>Slowing down at an occluded blind curve, glancing both ways at an intersection, or testing soil moisture before turning on sprinklers.</td></tr>
+<tr><td><strong>Autonomy &amp; Experience Learning</strong></td><td>An agent is <strong>autonomous</strong> to the extent its behavior depends on its <em>own earned experience</em> rather than exclusively on hardcoded designer priors.</td><td>A sphex wasp blindly repeats an instinctive prey-inspection loop indefinitely if interrupted (zero autonomy); a machine-learned vacuum adapts cleaning schedules automatically to kitchen foot-traffic hours (high autonomy).</td></tr>
+</tbody></table></div>
+
+<div class="callout good"><strong>Autonomous Design Principle:</strong> An agent injected into an unfamiliar task domain initially leans heavily on designer prior knowledge just to survive, then progressively collects experience via exploration and updates its internal model/policy — achieving genuine autonomy across changing environments.</div>
+
+<div class="pyq"><div class="meta">PYQ &middot; MSRIT CIE-1 Q1b &amp; SEE Core &middot; ai-q02</div>
+<h4>Define Rationality. List the four factors that rationality depends on, and carefully distinguish Rationality from Omniscience and Autonomy with examples.</h4>
+<p><strong>Model Answer:</strong> Define a rational agent as selecting the action expected to maximize its performance measure for every percept history given built-in knowledge. Enumerate all 4 determinants: (1) Performance measure, (2) Prior knowledge of environment, (3) Actions agent can perform, (4) Percept sequence to date. Contrast <em>Rationality</em> (expected performance from current percepts, e.g., looking before crossing) vs <em>Omniscience</em> (knowing actual unperceived future outcomes, e.g., overhead debris), emphasize <em>information gathering</em> (epistemic exploration), and define <em>Autonomy</em> as behavioral dependence on learned experience rather than brittle designer defaults.</p>
+<div class="answer"><strong>Verification:</strong> Cover all four concepts — Rationality definition, 4 factors, Information gathering, and Omniscience/Autonomy contrast.</div>
+</div>
+</section>
+      <section class="note-section" id="peas-framework">
+<div class="kicker">Section 06 &middot; Task Environment Specification</div>
+<h2 class="section-title">6. Specifying Task Environments: The Quantitative PEAS Framework</h2>
+<p>Before selecting algorithms or neural/symbolic architectures, Russell and Norvig mandate defining the <strong>task environment</strong> (the "problem" for which the rational agent is the "solution") using the <strong>PEAS</strong> tuple: <strong>P</strong>erformance Measure, <strong>E</strong>nvironment, <strong>A</strong>ctuators, and <strong>S</strong>ensors.</p>
+<figure class="visual-figure"><div class="visual-frame"><svg viewBox="0 0 780 340" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="PEAS Framework Breakdown for Intelligent Systems">
+  <!-- Background Canvas -->
+  <rect x="5" y="5" width="770" height="330" rx="14" fill="#f8efe7" stroke="#b88d78" stroke-width="1.5" />
+  <text style="font-size:13px;font-size:13px;" x="25" y="32" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#482c2d" letter-spacing="0.5">PEAS SPECIFICATION ARCHITECTURE (RAMAIAH CIE-1 Q3.a)</text>
+
+  <!-- Left Card: Smart Traffic Control System -->
+  <g transform="translate(25, 55)">
+    <rect width="350" height="260" rx="12" fill="#efe0d4" stroke="#b88d78" stroke-width="1.5" />
+    <rect width="350" height="38" rx="12" fill="#f8efe7" stroke="#b88d78" stroke-width="1" />
+    <text style="font-size:12.5px;font-size:12.5px;" x="175" y="25" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="800" fill="#702d3c" text-anchor="middle">SYSTEM 1: SMART TRAFFIC CONTROL (CIE-1 Q3.a.i)</text>
+
+    <!-- P -->
+    <text style="font-size:11px;font-size:11px;" x="20" y="65" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="800" fill="#2f7a53">[P] Performance:</text>
+    <text style="font-size:10.5px;font-size:10.5px;" x="20" y="82" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#482c2d">Minimize vehicle wait time, eliminate gridlock,</text>
+    <text style="font-size:10.5px;font-size:10.5px;" x="20" y="97" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#482c2d">prioritize emergency vehicles (ambulances), fuel economy.</text>
+
+    <!-- E -->
+    <text style="font-size:11px;font-size:11px;" x="20" y="125" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="800" fill="#702d3c">[E] Environment:</text>
+    <text style="font-size:10.5px;font-size:10.5px;" x="20" y="142" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#482c2d">Urban intersection roads, vehicles, pedestrians,</text>
+    <text style="font-size:10.5px;font-size:10.5px;" x="20" y="157" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#482c2d">weather conditions (rain/fog), time-of-day traffic flow.</text>
+
+    <!-- A -->
+    <text style="font-size:11px;font-size:11px;" x="20" y="185" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="800" fill="#3B82F6">[A] Actuators:</text>
+    <text style="font-size:10.5px;font-size:10.5px;" x="20" y="202" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#482c2d">Signal light controllers (Red/Yellow/Green timers),</text>
+    <text style="font-size:10.5px;font-size:10.5px;" x="20" y="217" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#482c2d">variable electronic sign boards, barrier gates.</text>
+
+    <!-- S -->
+    <text style="font-size:11px;font-size:11px;" x="20" y="245" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="800" fill="#EF4444">[S] Sensors:</text>
+    <text style="font-size:10.5px;font-size:10.5px;" x="20" y="262" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#482c2d">CCTV intersection cameras, inductive road loop sensors,</text>
+    <text style="font-size:10.5px;font-size:10.5px;" x="20" y="277" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#482c2d">infrared pedestrian detectors, GPS fleet telemetry.</text>
+  </g>
+
+  <!-- Right Card: Intelligent Medical Diagnosis System -->
+  <g transform="translate(405, 55)">
+    <rect width="350" height="260" rx="12" fill="#efe0d4" stroke="#b88d78" stroke-width="1.5" />
+    <rect width="350" height="38" rx="12" fill="#f8efe7" stroke="#b88d78" stroke-width="1" />
+    <text style="font-size:12.5px;font-size:12.5px;" x="175" y="25" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="800" fill="#2f7a53" text-anchor="middle">SYSTEM 2: MEDICAL DIAGNOSIS (CIE-1 Q3.a.ii)</text>
+
+    <!-- P -->
+    <text style="font-size:11px;font-size:11px;" x="20" y="65" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="800" fill="#2f7a53">[P] Performance:</text>
+    <text style="font-size:10.5px;font-size:10.5px;" x="20" y="82" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#482c2d">Diagnostic accuracy, near-zero false negatives,</text>
+    <text style="font-size:10.5px;font-size:10.5px;" x="20" y="97" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#482c2d">minimal testing cost, patient survival rate, quick triage.</text>
+
+    <!-- E -->
+    <text style="font-size:11px;font-size:11px;" x="20" y="125" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="800" fill="#702d3c">[E] Environment:</text>
+    <text style="font-size:10.5px;font-size:10.5px;" x="20" y="142" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#482c2d">Hospital ward / clinic, patients, medical staff,</text>
+    <text style="font-size:10.5px;font-size:10.5px;" x="20" y="157" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#482c2d">symptom histories, laboratory testing equipment.</text>
+
+    <!-- A -->
+    <text style="font-size:11px;font-size:11px;" x="20" y="185" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="800" fill="#3B82F6">[A] Actuators:</text>
+    <text style="font-size:10.5px;font-size:10.5px;" x="20" y="202" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#482c2d">Screen display of diagnosis report, treatment plan,</text>
+    <text style="font-size:10.5px;font-size:10.5px;" x="20" y="217" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#482c2d">prescription recommendations, follow-up test orders.</text>
+
+    <!-- S -->
+    <text style="font-size:11px;font-size:11px;" x="20" y="245" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="800" fill="#EF4444">[S] Sensors:</text>
+    <text style="font-size:10.5px;font-size:10.5px;" x="20" y="262" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#482c2d">Keyboard entry of symptoms, vitals monitors (ECG/BP),</text>
+    <text style="font-size:10.5px;font-size:10.5px;" x="20" y="277" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#482c2d">digital lab test feeds (blood/urine), radiology DICOM scans.</text>
+  </g>
+</svg></div><figcaption>Figure 1.4: PEAS Task Environment Specification connecting Environment, Sensors, Agent Program, Actuators, and Performance Evaluation.</figcaption></figure>
+<div class="table-wrap"><table>
+<thead><tr><th>Agent System</th><th>Performance Measure (P)</th><th>Environment (E)</th><th>Actuators (A)</th><th>Sensors (S)</th></tr></thead>
+<tbody>
+<tr><td><strong>Automated Taxi Driver</strong></td><td>Safe trip, fast transit time, legal adherence, passenger smoothness/comfort, fuel economy, profit maximization.</td><td>City highways/streets, traffic, cyclists, pedestrians, weather (rain/fog), passengers, traffic laws.</td><td>Steering servo, accelerator, brake actuators, turn indicators, horn, route/display screen, voice alert.</td><td>Stereo RGB cameras, 3D LIDAR, radar/sonar, GPS, speedometer, wheel odometry, IMU, microphone.</td></tr>
+<tr><td><strong>Medical Diagnosis System</strong></td><td>Healthy patient recovery, diagnostic sensitivity &amp; specificity, minimal test invasiveness/cost, low latency.</td><td>Patient physiology, electronic health records (EHR), diagnostic labs, hospital ward clinicians.</td><td>Display terminal rendering differential diagnoses, recommended lab tests, treatment &amp; dosage alerts.</td><td>Keyboard/symptom entry UI, EHR vital monitors (ECG, SpO2, BP), lab biochemistry assays, radiology scans.</td></tr>
+<tr><td><strong>Part-Picking Robot</strong></td><td>Percentage of correct parts sorted into right bins per minute, zero dropped/crushed parts, uptime.</td><td>Moving factory conveyor belt, mixed component trays, target bins, variable ambient lighting.</td><td>6-DOF jointed robotic arm joints, pneumatic/servo gripper fingers, conveyor speed controller.</td><td>Overhead RGB-D vision camera, infrared proximity sensor, tactile wrist force-torque sensors, encoders.</td></tr>
+<tr><td><strong>Playing Soccer (RoboCup)</strong></td><td>Goals scored minus conceded, ball possession rate, pass completion accuracy, zero collisions/fouls, battery life.</td><td>Artificial turf pitch, goalposts, ball, 10 teammates, 11 opponents, referee whistle, turf slip/wind.</td><td>Omnidirectional wheel drive or bipedal servos, electromagnetic kicker, camera gimbal, Wi-Fi teammate comms.</td><td>360-deg vision camera, IMU/gyroscope balance sensor, ultrasonic obstacle range, motor encoders, audio mic.</td></tr>
+<tr><td><strong>Playing Tennis Match</strong></td><td>Points/games/sets won, shot placement accuracy inside lines, unforced error minimization, stamina efficiency.</td><td>Regulation court, net, opponent strokes, aerodynamic fast spinning ball, court surface bounce, sunlight/wind.</td><td>Articulated racquet swing arm (angle, velocity, topspin), agile base locomotion wheels/legs.</td><td>High-FPS stereo trajectory cameras (3D spin/velocity estimation), boundary line detectors, joint encoders.</td></tr>
+<tr><td><strong>Agricultural Spraying Drone</strong></td><td>Weed/pest eradication accuracy, chemical volume savings, zero drift onto nontarget crops, collision-free flight time.</td><td>Agricultural crop canopy rows, terrain slope, crosswind gusts, trees/power lines, insects, soil patches.</td><td>Brushless quadcopter rotors (pitch/roll/yaw/thrust), variable-nozzle chemical sprayer valves, gimbal.</td><td>Multispectral/NDVI &amp; RGB cameras, RTK-GPS, barometric altimeter, optical flow, ultrasonic obstacle sonar, anemometer.</td></tr>
+<tr><td><strong>Interactive Language Tutor</strong></td><td>Student mastery score improvement on assessments, engagement retention, pronunciation gains, minimal frustration.</td><td>Diverse individual students, curriculum syllabus DB, noisy home rooms, adaptive exercises.</td><td>Interactive display highlighting grammar corrections, synthesized TTS pronunciation voice, progress charts.</td><td>Keyboard/touch responses, speech recognition microphone, webcam attention/gaze sensor.</td></tr>
+</tbody></table></div>
+
+<div class="deepwalk"><h3>Exam Technique — Avoiding Common PEAS Deductions in 6–8 Mark Questions</h3>
+<div class="step"><strong>Pitfall 1 — Vague Performance Measures:</strong> Writing "play well" or "reach safely" loses marks. Always write measurable engineering trade-offs (e.g., <em>Goals scored minus conceded, fouls minimized, battery energy conserved</em>).</div>
+<div class="step"><strong>Pitfall 2 — Mixing Up Environment vs Actuators:</strong> The <em>Environment</em> includes physical constraints and external actors (court, opponent, weather, pedestrians — NEVER the agent's own arms/cameras!). Notice also that a touchscreen acts as <em>both</em> tactile Sensor and visual Actuator when cleanly differentiated.</div>
+<div class="result"><strong>Golden Check:</strong> Verify every item in <strong>P</strong> answers "how do we grade success?", <strong>E</strong> answers "what external world interacts with it?", <strong>A</strong> lists "hardware/UI that changes the world", and <strong>S</strong> lists "devices reading signals".</div>
+</div>
+
+<div class="pyq"><div class="meta">PYQ &middot; MSRIT SEE 2025 (21/22 Batch) Q1a &amp; CIE-1 Q3a &middot; ai-q03</div>
+<h4>Give a complete PEAS description of the task environment for: (i) Playing soccer, (ii) Playing a tennis match, and (iii) an Automated Taxi Driver.</h4>
+<p><strong>Model Answer:</strong> Present explicit tabular entries covering <strong>Performance Measure (P)</strong>, <strong>Environment (E)</strong>, <strong>Actuators (A)</strong>, and <strong>Sensors (S)</strong> for all three domains exactly as structured in rows 1, 4, and 5 of the PEAS table above — quantifying win/safety/cost criteria under P, dynamic agents and physical court/road obstacles under E, physical effectors under A, and exteroceptive/proprioceptive sensors under S.</p>
+<div class="answer"><strong>Verification:</strong> Ensure 4 explicit items (P, E, A, S) appear separately for each requested domain.</div>
+</div>
+</section>
+      <section class="note-section" id="env-properties">
+<div class="kicker">Section 07 &middot; Environmental Dimensions</div>
+<h2 class="section-title">7. Properties of Task Environments (Seven Conceptual Axes)</h2>
+<p>Once PEAS is established, categorizing the task environment across <strong>seven orthogonal axes</strong> determines almost completely which agent architecture, search algorithm, or probabilistic engine can solve it reliably:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Dimension</th><th>Simpler Class</th><th>Complex Class</th><th>Design Consequence</th></tr></thead>
+<tbody>
+<tr><td><strong>1. Observability</strong></td><td><strong>Fully Observable:</strong> Sensors inspect the complete state relevant to action selection at every instant.</td><td><strong>Partially Observable:</strong> Sensor noise, occlusion, or hidden state obscures true state.</td><td>Partial observability requires internal memory (Model-Based or belief states).</td></tr>
+<tr><td><strong>2. Agents</strong></td><td><strong>Single-Agent:</strong> No other strategic entity alters utility (nature/objects are treated passively).</td><td><strong>Multi-Agent:</strong> Cooperative (autonomous fleet collision avoidance) or Competitive (Chess, Poker).</td><td>Competitive domains require Minimax/Game Theory; cooperative need comms.</td></tr>
+<tr><td><strong>3. Determinism</strong></td><td><strong>Deterministic:</strong> Next state is uniquely decided by current state and agent action.</td><td><strong>Stochastic:</strong> Random transitions/uncertain outcomes govern dynamics (nondeterministic if unranked).</td><td>Stochastic tasks mandate probabilities &amp; Expected Utility rather than fixed open-loop sequences.</td></tr>
+<tr><td><strong>4. Episodic Structure</strong></td><td><strong>Episodic:</strong> Lifetime divides into independent atomic episodes; current choice leaves zero impact on future inputs.</td><td><strong>Sequential:</strong> Short-term decision alters all long-term reachable states and payoffs.</td><td>Sequential environments require lookahead search, planning, or RL credit assignment.</td></tr>
+<tr><td><strong>5. Temporal Dynamics</strong></td><td><strong>Static:</strong> Environment stays frozen while agent computes (Crossword, 8-Puzzle).</td><td><strong>Dynamic:</strong> World changes continuously during deliberation (Taxi). <em>Semidynamic:</em> state frozen, score/timer decays (Timed Chess).</td><td>Dynamic tasks penalize slow search and require anytime / reactive architectures.</td></tr>
+<tr><td><strong>6. Continuity</strong></td><td><strong>Discrete:</strong> Distinct finite/countable states, percepts, and moves (Chess, Grid).</td><td><strong>Continuous:</strong> Real-valued coordinates, forces, steering angles, time (Driving, Robotics).</td><td>Continuous spaces demand discretization, PID control, or continuous approximators.</td></tr>
+<tr><td><strong>7. Rule Knowledge</strong></td><td><strong>Known:</strong> Agent knows exact transition/reward laws of environment (even if unseen, e.g., Solitaire).</td><td><strong>Unknown:</strong> Agent must explore systematically to learn laws of the world.</td><td>Unknown worlds mandate exploration-exploitation learning algorithms.</td></tr>
+</tbody></table></div>
+
+<h3 class="subsection-title">7.1 Master Classification Matrix Across Classic Benchmarks</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Task Environment</th><th>Observable</th><th>Agents</th><th>Deterministic</th><th>Episodic</th><th>Static</th><th>Discrete</th><th>Known</th></tr></thead>
+<tbody>
+<tr><td><strong>Crossword Puzzle</strong></td><td>Fully</td><td>Single</td><td>Deterministic</td><td>Sequential</td><td>Static</td><td>Discrete</td><td>Known</td></tr>
+<tr><td><strong>Chess with a Clock</strong></td><td>Fully</td><td>Multi (Competitive)</td><td>Deterministic</td><td>Sequential</td><td>Semidynamic</td><td>Discrete</td><td>Known</td></tr>
+<tr><td><strong>Poker</strong></td><td>Partially</td><td>Multi (Competitive)</td><td>Stochastic</td><td>Sequential</td><td>Static</td><td>Discrete</td><td>Known</td></tr>
+<tr><td><strong>Backgammon</strong></td><td>Fully</td><td>Multi (Competitive)</td><td>Stochastic</td><td>Sequential</td><td>Static</td><td>Discrete</td><td>Known</td></tr>
+<tr><td><strong>Image Defect Inspection</strong></td><td>Fully</td><td>Single</td><td>Deterministic</td><td>Episodic</td><td>Semidynamic</td><td>Continuous</td><td>Known</td></tr>
+<tr><td><strong>Part-Picking Robot</strong></td><td>Partially</td><td>Single</td><td>Stochastic</td><td>Episodic</td><td>Dynamic</td><td>Continuous</td><td>Known</td></tr>
+<tr><td><strong>Medical Diagnosis</strong></td><td>Partially</td><td>Single (patient = env)</td><td>Stochastic</td><td>Sequential</td><td>Dynamic</td><td>Continuous</td><td>Unknown/Known</td></tr>
+<tr><td><strong>Automated Taxi Driving</strong></td><td>Partially</td><td>Multi (Mixed Coop/Comp)</td><td>Stochastic</td><td>Sequential</td><td>Dynamic</td><td>Continuous</td><td>Known (mostly)</td></tr>
+</tbody></table></div>
+
+<div class="callout alert"><strong>Crucial Exam Trap — Known vs Observable AND Strategic Multi-Agent Rule:</strong> First, <em>Known</em> concerns knowledge of rules/physics (Solitaire &amp; Poker are 100% <strong>Known</strong> rules, yet <strong>Partially Observable</strong> due to face-down cards!). Second, an adversary trying to minimize our utility (Chess, Soccer defender) makes an environment <strong>Multi-Agent</strong>, whereas inanimate cars/rain in Taxi driving can still be modeled dynamically — and note a world that is technically deterministic at atomic scale but unpredictable (taxi traffic, tire blowouts) MUST be modeled as <strong>Stochastic</strong>!</div>
+
+<div class="pyq"><div class="meta">PYQ &middot; MSRIT SEE May 2023 Q1c, 2025 Q2c &amp; Jan 2026 &middot; ai-q04</div>
+<h4>Explain and differentiate the following task environment dimensions with two clear examples each: (i) Fully Observable vs Partially Observable, (ii) Deterministic vs Stochastic, (iii) Episodic vs Sequential, (iv) Single-Agent vs Multi-Agent.</h4>
+<p><strong>Model Answer:</strong> Define each dichotomy cleanly and provide concrete contrasting benchmarks: (i) <em>Fully vs Partially Observable</em> (Chess board vs Poker hidden cards / Autonomous taxi blind spots); (ii) <em>Deterministic vs Stochastic</em> (Vacuum world without wheel slip vs Backgammon dice / Autonomous driving on wet roads); (iii) <em>Episodic vs Sequential</em> (Assembly-line visual defect inspection where item \(t\) is independent of \(t+1\) vs Chess/Taxi where early blunders persist); (iv) <em>Single vs Multi-Agent</em> (Crossword puzzle vs Cooperative fleet routing or Competitive Chess/Soccer where adversary treats our performance as its cost).</p>
+<div class="answer"><strong>Verification:</strong> Note clearly why an unpredictable complex environment like Driving is treated as <em>Stochastic</em> rather than deterministic!</div>
+</div>
+</section>
+      <section class="note-section" id="agent-architectures-12">
+<div class="kicker">Section 08 &middot; Reflex &amp; Internal State Architectures</div>
+<h2 class="section-title">8. Structure of Agents (Part I): Simple Reflex &amp; Model-Based Reflex Agents</h2>
+<p>To prevent exponential lookup tables, Russell and Norvig organize agent programs into five clean canonical architectures, each inheriting from simpler perception-action wiring while adding internal state, goal lookahead, continuous preference optimization, or experiential learning.</p>
+
+<h3 class="subsection-title">8.1 Simple Reflex Agent</h3>
+<p>Selects actions based <strong>exclusively on the current percept</strong>, discarding all percept history. Condition-action rules (<code>if condition then action</code>, or production rules) fire immediately when input abstraction matches rule premise. Simple Reflex agents are blindingly fast (\(O(1)\)) and tiny, yet work reliably <em>only in fully observable environments</em>. If sensors omit even one essential bit (e.g., vacuum location unknown or brakelight-off failure), simple reflex agents enter infinite oscillation loops unless randomized!</p>
+<figure class="visual-figure"><div class="visual-frame"><svg viewBox="0 0 760 250" role="img" aria-label="Simple Reflex Agent Schematic">
+  <title>Simple Reflex Agent Internal Schematic</title>
+  <desc>Architecture showing interaction between Agent and Environment: Sensors, What the world is like now, Condition-Action rules, and Actuators.</desc>
+  <defs>
+    <marker id="aiu1-sra_ai-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="var(--accent, #3b82f6)"/>
+    </marker>
+  </defs>
+
+  <rect x="30" y="20" width="500" height="210" rx="10" fill="var(--surface-hover, #f1f5f9)" stroke="var(--accent, #3b82f6)" stroke-width="2.5"/>
+  <text style="font-size:15px;font-size:15px;" x="50" y="45" font-family="sans-serif" font-size="15" font-weight="800" fill="var(--accent, #3b82f6)">AGENT</text>
+
+  <rect x="580" y="20" width="150" height="210" rx="10" fill="var(--surface-card, #ffffff)" stroke="var(--border-color, #cbd5e1)" stroke-width="2"/>
+  <text style="font-size:15px;font-size:15px;" x="655" y="125" text-anchor="middle" font-family="sans-serif" font-size="15" font-weight="800" fill="var(--text-primary, #0f172a)">ENVIRONMENT</text>
+
+  <rect x="350" y="60" width="150" height="40" rx="6" fill="var(--surface-card, #ffffff)" stroke="var(--border-color, #cbd5e1)" stroke-width="1.8"/>
+  <text style="font-size:13px;font-size:13px;" x="425" y="85" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="var(--text-primary, #0f172a)">Sensors</text>
+
+  <rect x="100" y="60" width="200" height="45" rx="6" fill="var(--surface-card, #ffffff)" stroke="var(--border-color, #cbd5e1)" stroke-width="1.8"/>
+  <text style="font-size:12px;font-size:12px;" x="200" y="87" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="var(--text-primary, #0f172a)">What the world is like now</text>
+
+  <rect x="100" y="145" width="200" height="45" rx="6" fill="var(--green-tint, #ecfdf5)" stroke="var(--green, #10b981)" stroke-width="2"/>
+  <text style="font-size:12px;font-size:12px;" x="200" y="167" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="800" fill="var(--green-tint-ink, #065f46)">Condition-Action Rules</text>
+  <text style="font-size:10.5px;font-size:10.5px;" x="200" y="182" text-anchor="middle" font-family="sans-serif" font-size="10.5" fill="var(--green-tint-ink, #065f46)">(If state == S then action A)</text>
+
+  <rect x="350" y="145" width="150" height="40" rx="6" fill="var(--surface-card, #ffffff)" stroke="var(--border-color, #cbd5e1)" stroke-width="1.8"/>
+  <text style="font-size:13px;font-size:13px;" x="425" y="170" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="var(--text-primary, #0f172a)">Actuators</text>
+
+  <line x1="580" y1="80" x2="505" y2="80" stroke="var(--accent, #3b82f6)" stroke-width="2.2" marker-end="url(#aiu1-sra_ai-arr)"/>
+  <text style="font-size:11px;font-size:11px;" x="542" y="70" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="var(--accent, #3b82f6)">Percepts</text>
+
+  <line x1="350" y1="80" x2="305" y2="80" stroke="var(--accent, #3b82f6)" stroke-width="2" marker-end="url(#aiu1-sra_ai-arr)"/>
+  <line x1="200" y1="105" x2="200" y2="140" stroke="var(--accent, #3b82f6)" stroke-width="2" marker-end="url(#aiu1-sra_ai-arr)"/>
+  <line x1="300" y1="165" x2="345" y2="165" stroke="var(--accent, #3b82f6)" stroke-width="2" marker-end="url(#aiu1-sra_ai-arr)"/>
+
+  <line x1="500" y1="165" x2="575" y2="165" stroke="var(--accent, #3b82f6)" stroke-width="2.2" marker-end="url(#aiu1-sra_ai-arr)"/>
+  <text style="font-size:11px;font-size:11px;" x="540" y="155" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="var(--accent, #3b82f6)">Actions</text>
+</svg></div><figcaption>Figure 1.5: Simple Reflex Agent schematic applying Condition-Action rules directly to the current percept.</figcaption></figure>
+<pre><code>function SIMPLE-REFLEX-AGENT(percept) returns an action
+    persistent: rules, a set of condition-action rules
+    state  &lt;- INTERPRET-INPUT(percept)
+    rule   &lt;- RULE-MATCH(state, rules)
+    action &lt;- rule.ACTION
+    return action
+
+// Example Two-State Vacuum Specialization (REFLEX-VACUUM-AGENT([location, status]))
+if status == Dirty then return Suck
+else if location == A then return Right
+else if location == B then return Left</code></pre>
+
+<h3 class="subsection-title">8.2 Model-Based Reflex Agent</h3>
+<p>Handles <strong>partial observability</strong> by maintaining an explicit internal <strong>State</strong> updated continuously across time using two declarative world models:</p>
+<ul>
+<li><strong>Transition Model ("How the world evolves"):</strong> Captures both external dynamics (adjacent vehicles decelerating, dirt reappearing) and causal consequences of the agent's own previous action <code>action</code> ("turning steering wheel right turns taxi clockwise").</li>
+<li><strong>Sensor Model ("How my actions/state affect sensors"):</strong> Connects hidden internal states to observable percept fragments (e.g., red taillights appearing in image mean car ahead is braking; dirt sensor reading Clean after <code>Suck</code> confirms room is clean).</li>
+</ul>
+<figure class="visual-figure"><div class="visual-frame"><svg viewBox="0 0 780 340" role="img" aria-label="Model-Based Reflex Agent Internal Architecture">
+  <defs>
+    <marker id="aiu1-mba_agent-arr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#702d3c" />
+    </marker>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect x="5" y="5" width="770" height="330" rx="14" fill="#f8efe7" stroke="#b88d78" stroke-width="1.5" />
+  <text style="font-size:13px;font-size:13px;" x="25" y="32" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#482c2d" letter-spacing="0.5">MODEL-BASED REFLEX AGENT ARCHITECTURE (RAMAIAH CIE-1 Q2.a)</text>
+
+  <!-- Environment Box on Left -->
+  <g transform="translate(30, 70)">
+    <rect width="130" height="235" rx="12" fill="#efe0d4" stroke="#b88d78" stroke-width="2" />
+    <text style="font-size:14px;font-size:14px;" x="65" y="40" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="800" fill="#482c2d" text-anchor="middle">ENVIRONMENT</text>
+    <text style="font-size:10px;font-size:10px;" x="65" y="60" font-family="'JetBrains Mono', monospace" font-size="10" fill="#6e574d" text-anchor="middle">(Physical World)</text>
+    <!-- Sensory Stream Icon -->
+    <circle cx="65" cy="115" r="22" fill="#b88d78" />
+    <text style="font-size:16px;font-size:16px;" x="65" y="120" font-size="16" text-anchor="middle">&#x1f441;&#xfe0f;</text>
+    <text style="font-size:10px;font-size:10px;" x="65" y="150" font-family="'JetBrains Mono', monospace" font-size="10" fill="#6e574d" text-anchor="middle">Sensory Percepts</text>
+    <!-- Actuator effect Icon -->
+    <circle cx="65" cy="195" r="22" fill="#f8e9e5" />
+    <text style="font-size:16px;font-size:16px;" x="65" y="200" font-size="16" text-anchor="middle">&#x2699;&#xfe0f;</text>
+    <text style="font-size:10px;font-size:10px;" x="65" y="230" font-family="'JetBrains Mono', monospace" font-size="10" fill="#702d3c" text-anchor="middle">Action Effects</text>
+  </g>
+
+  <!-- Percept Arrow: Environment to Sensors -->
+  <line x1="160" y1="120" x2="230" y2="120" stroke="#702d3c" stroke-width="2" marker-end="url(#aiu1-mba_agent-arr)" />
+  <text style="font-size:10px;font-size:10px;" x="195" y="112" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="600" fill="#702d3c" text-anchor="middle">Percepts</text>
+
+  <!-- Agent Outer Boundary -->
+  <rect x="235" y="55" width="510" height="260" rx="14" fill="#f8efe7" stroke="#702d3c" stroke-width="2" stroke-dasharray="6 3" />
+  <text style="font-size:11px;font-size:11px;" x="255" y="78" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="800" fill="#702d3c">INTERNAL AGENT BOUNDARY</text>
+
+  <!-- Sensors Box -->
+  <g transform="translate(250, 100)">
+    <rect width="90" height="42" rx="8" fill="#f8e9e5" stroke="#702d3c" stroke-width="1.5" />
+    <text style="font-size:12px;font-size:12px;" x="45" y="26" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#702d3c" text-anchor="middle">SENSORS</text>
+  </g>
+
+  <!-- State Component (What the world is like now) -->
+  <g transform="translate(380, 85)">
+    <rect width="180" height="50" rx="8" fill="#efe0d4" stroke="#b88d78" stroke-width="1.5" />
+    <text style="font-size:11.5px;font-size:11.5px;" x="90" y="22" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#482c2d" text-anchor="middle">STATE</text>
+    <text style="font-size:9px;font-size:9px;" x="90" y="38" font-family="'JetBrains Mono', monospace" font-size="9" fill="#6e574d" text-anchor="middle">Internal Memory of World</text>
+  </g>
+
+  <line x1="340" y1="121" x2="380" y2="110" stroke="#6e574d" stroke-width="1.5" marker-end="url(#aiu1-mba_agent-arr)" />
+
+  <!-- Transition Model Knowledge Components on Right -->
+  <g transform="translate(590, 75)">
+    <rect width="140" height="42" rx="6" fill="#efe0d4" stroke="#b88d78" stroke-width="1" />
+    <text style="font-size:9.5px;font-size:9.5px;" x="70" y="18" font-family="'JetBrains Mono', monospace" font-size="9.5" font-weight="700" fill="#482c2d" text-anchor="middle">How world evolves</text>
+    <text style="font-size:8.5px;font-size:8.5px;" x="70" y="32" font-family="'JetBrains Mono', monospace" font-size="8.5" fill="#6e574d" text-anchor="middle">(Physics / dynamics)</text>
+  </g>
+  <line x1="560" y1="98" x2="590" y2="96" stroke="#6e574d" stroke-width="1.2" />
+
+  <g transform="translate(590, 125)">
+    <rect width="140" height="42" rx="6" fill="#efe0d4" stroke="#b88d78" stroke-width="1" />
+    <text style="font-size:9.5px;font-size:9.5px;" x="70" y="18" font-family="'JetBrains Mono', monospace" font-size="9.5" font-weight="700" fill="#482c2d" text-anchor="middle">What my actions do</text>
+    <text style="font-size:8.5px;font-size:8.5px;" x="70" y="32" font-family="'JetBrains Mono', monospace" font-size="8.5" fill="#6e574d" text-anchor="middle">(Transition model)</text>
+  </g>
+  <line x1="560" y1="122" x2="590" y2="136" stroke="#6e574d" stroke-width="1.2" />
+
+  <!-- Condition-Action Rules Box -->
+  <g transform="translate(380, 160)">
+    <rect width="180" height="50" rx="8" fill="#efe0d4" stroke="#b88d78" stroke-width="1.5" />
+    <text style="font-size:11.5px;font-size:11.5px;" x="90" y="22" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#482c2d" text-anchor="middle">Condition-Action Rules</text>
+    <text style="font-size:9px;font-size:9px;" x="90" y="38" font-family="'JetBrains Mono', monospace" font-size="9" fill="#6e574d" text-anchor="middle">"If state = S then Action A"</text>
+  </g>
+  <line x1="470" y1="135" x2="470" y2="160" stroke="#702d3c" stroke-width="1.8" marker-end="url(#aiu1-mba_agent-arr)" />
+
+  <!-- Action Selector Box -->
+  <g transform="translate(380, 235)">
+    <rect width="180" height="45" rx="8" fill="#d7e6dc" stroke="#2f7a53" stroke-width="1.8" />
+    <text style="font-size:11.5px;font-size:11.5px;" x="90" y="20" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#2f7a53" text-anchor="middle">What action I should do</text>
+    <text style="font-size:9px;font-size:9px;" x="90" y="35" font-family="'JetBrains Mono', monospace" font-size="9" fill="#2f7a53" text-anchor="middle">Selected Action a</text>
+  </g>
+  <line x1="470" y1="210" x2="470" y2="235" stroke="#702d3c" stroke-width="1.8" marker-end="url(#aiu1-mba_agent-arr)" />
+
+  <!-- Actuators Box -->
+  <g transform="translate(250, 235)">
+    <rect width="90" height="45" rx="8" fill="#f8e9e5" stroke="#702d3c" stroke-width="1.5" />
+    <text style="font-size:12px;font-size:12px;" x="45" y="28" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#702d3c" text-anchor="middle">ACTUATORS</text>
+  </g>
+  <line x1="380" y1="257" x2="340" y2="257" stroke="#702d3c" stroke-width="2" marker-end="url(#aiu1-mba_agent-arr)" />
+
+  <!-- Action Arrow: Actuators to Environment -->
+  <line x1="250" y1="257" x2="160" y2="257" stroke="#702d3c" stroke-width="2" marker-end="url(#aiu1-mba_agent-arr)" />
+  <text style="font-size:10px;font-size:10px;" x="205" y="250" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="600" fill="#702d3c" text-anchor="middle">Action</text>
+</svg></div><figcaption>Figure 1.6: Model-Based Reflex Agent fusing Internal State, Transition Model, and Sensor Model to handle partial observability.</figcaption></figure>
+<pre><code>function MODEL-BASED-REFLEX-AGENT(percept) returns an action
+    persistent: state,            agent's current estimate of world state
+                transition_model, how next state depends on current state + action
+                sensor_model,     how current world state manifests in percepts
+                rules,            condition-action rules
+                action,           most recent action executed (initially None)
+
+    state  &lt;- UPDATE-STATE(state, action, percept, transition_model, sensor_model)
+    rule   &lt;- RULE-MATCH(state, rules)
+    action &lt;- rule.ACTION
+    return action</code></pre>
+
+<div class="deepwalk"><h3>Worked Trace — Sensor-Deprived Two-State Vacuum Cleaner Infinite Loop Trap &amp; Fix</h3>
+<div class="step"><strong>Simple Reflex Failure:</strong> Remove the location sensor so percept contains only <code>[Status]</code> (Clean or Dirty). Suppose both Square A and Square B are Clean. If rules map <code>[Clean] -> Right</code> deterministically, agent enters B, sees Clean, emits Right indefinitely against wall! If randomized (50% Left / 50% Right), expected time to clean rises arbitrarily.</div>
+<div class="step"><strong>Model-Based Reflex Fix:</strong> Persistent internal state tracks boolean flags <code>state = {pos: A, cleanA: False, cleanB: False}</code>. At step 1 in A: <code>Suck -> cleanA=True</code>; step 2 emits <code>Right</code> -> transition model updates internal <code>pos=B</code>; step 3 sees Clean in B -> updates <code>cleanB=True</code>; next rule checks <code>if cleanA and cleanB: return NoOp</code>, stopping rationally forever!</div>
+<div class="result"><strong>Lesson:</strong> Transition Model + Sensor Model convert a clueless partially observable oscillator into an optimal stopping controller.</div>
+</div>
+
+<div class="pyq"><div class="meta">PYQ &middot; MSRIT SEE May 2023 Q2a &amp; 2025 Q2a &middot; ai-q08, ai-q11</div>
+<h4>(a) Illustrate with a schematic diagram the working principle of a Simple Reflex Agent considering the two-state vacuum cleaner environment. (6M)<br>(b) With a neat schematic diagram and pseudocode, explain how a Model-Based Reflex Agent overcomes partial observability. (10M)</h4>
+<p><strong>Model Answer:</strong> Present Figure 1.5 + <code>REFLEX-VACUUM-AGENT</code> condition-action trace for (a); then draw Figure 1.6 for (b), write full <code>MODEL-BASED-REFLEX-AGENT(percept)</code> pseudocode, define both explicit components of <code>UPDATE-STATE</code> (<em>Transition Model</em>: how the world evolves independently and under agent actions; <em>Sensor Model</em>: how hidden state affects sensor percepts), and demonstrate how persistent state stops the sensorless-vacuum infinite-loop pathology.</p>
+<div class="answer"><strong>Verification:</strong> Never confuse Sensor Model and Transition Model when labeling Figure 1.6!</div>
+</div>
+</section>
+      <section class="note-section" id="agent-architectures-345">
+<div class="kicker">Section 09 &middot; Deliberative, Decision-Theoretic &amp; Learning Agents</div>
+<h2 class="section-title">9. Goal-Based, Utility-Based &amp; Four-Module Learning Agents</h2>
+
+<h3 class="subsection-title">9.1 Goal-Based Agent</h3>
+<p>Knowing the current world state alone is insufficient whenever optimal action depends on where the agent wants to arrive. At a highway junction, a taxi can turn left, turn right, or drive straight — all physically safe reflexes — yet which turn is rational depends strictly on its destination! A <strong>Goal-Based Agent</strong> combines its world-state model with explicit <strong>Goal</strong> descriptions (target states or desired properties) and uses <strong>Search &amp; Planning</strong> ("what will happen if I execute action sequences \(a_1, a_2, \dots\)?") to choose moves reaching the goal. Crucially, Goal-Based knowledge is explicit and declarative: retargeting the taxi to a new airport takes changing ONE goal variable instead of rewriting thousands of fragile <code>if-else</code> rules.</p>
+<figure class="visual-figure"><div class="visual-frame"><svg viewBox="0 0 780 350" role="img" aria-label="Goal-Based Intelligent Agent Architecture">
+  <defs>
+    <marker id="aiu1g-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#6b443d"/>
+    </marker>
+    <marker id="aiu1g-grn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2f7a53"/>
+    </marker>
+  </defs>
+  <rect x="24" y="18" width="510" height="314" rx="12" fill="#fbf6ee" stroke="#6b443d" stroke-width="2" stroke-dasharray="6,4"/>
+  <text style="font-size:13px;" x="42" y="42" class="vleft" font-size="13" font-weight="700">GOAL-BASED AGENT PROGRAM</text>
+  <rect x="570" y="18" width="186" height="314" rx="12" fill="#f8e9e5" stroke="#702d3c" stroke-width="2"/>
+  <text style="font-size:13px;" x="663" y="46" class="vdark" font-size="13" font-weight="700" fill="#702d3c">ENVIRONMENT</text>
+
+  <rect x="350" y="64" width="150" height="44" rx="8" fill="#d7e6dc" stroke="#2f7a53" stroke-width="2"/>
+  <text style="font-size:13px;" x="425" y="90" class="vdark" font-size="13" font-weight="700">Sensors</text>
+
+  <rect x="46" y="64" width="210" height="52" rx="8" fill="#fffdf9" stroke="#6b443d" stroke-width="1.6"/>
+  <text style="font-size:12px;" x="151" y="86" class="vdark" font-size="12" font-weight="700">Current State Model</text>
+  <text x="151" y="104" class="vnote">What the world is like now</text>
+
+  <rect x="46" y="138" width="210" height="52" rx="8" fill="#fffdf9" stroke="#6b443d" stroke-width="1.6"/>
+  <text style="font-size:12px;" x="151" y="160" class="vdark" font-size="12" font-weight="700">Transition &amp; Action Model</text>
+  <text x="151" y="178" class="vnote">What happens if I do action A</text>
+
+  <rect x="300" y="138" width="205" height="56" rx="8" fill="#fff5e9" stroke="#9e6232" stroke-width="1.8"/>
+  <text style="font-size:12px;" x="402" y="162" class="vdark" font-size="12" font-weight="700">Goals (Target States)</text>
+  <text x="402" y="180" class="vnote">Desired destination / objective</text>
+
+  <rect x="90" y="216" width="380" height="46" rx="8" fill="#fffdf9" stroke="#702d3c" stroke-width="2"/>
+  <text style="font-size:12px;" x="280" y="236" class="vdark" font-size="12" font-weight="700">Search / Planning Evaluator</text>
+  <text x="280" y="253" class="vnote">Evaluates future states against Goal Test</text>
+
+  <rect x="130" y="278" width="160" height="42" rx="8" fill="#fffdf9" stroke="#6b443d" stroke-width="1.6"/>
+  <text style="font-size:12px;" x="210" y="303" class="vdark" font-size="12" font-weight="700">Action Selection</text>
+
+  <rect x="350" y="276" width="150" height="44" rx="8" fill="#f8e9e5" stroke="#702d3c" stroke-width="2"/>
+  <text style="font-size:13px;" x="425" y="302" class="vdark" font-size="13" font-weight="700">Actuators</text>
+
+  <line x1="570" y1="86" x2="506" y2="86" stroke="#2f7a53" stroke-width="2.2" marker-end="url(#aiu1g-grn)"/>
+  <text x="538" y="76" class="vlabel" fill="#2f7a53">Percepts</text>
+  <line x1="350" y1="86" x2="262" y2="86" stroke="#6b443d" stroke-width="1.8" marker-end="url(#aiu1g-arr)"/>
+  <line x1="151" y1="116" x2="151" y2="132" stroke="#6b443d" stroke-width="1.8" marker-end="url(#aiu1g-arr)"/>
+  <line x1="151" y1="190" x2="151" y2="210" stroke="#6b443d" stroke-width="1.8" marker-end="url(#aiu1g-arr)"/>
+  <line x1="402" y1="194" x2="402" y2="210" stroke="#6b443d" stroke-width="1.8" marker-end="url(#aiu1g-arr)"/>
+  <line x1="210" y1="262" x2="210" y2="272" stroke="#6b443d" stroke-width="1.8" marker-end="url(#aiu1g-arr)"/>
+  <line x1="290" y1="299" x2="344" y2="299" stroke="#6b443d" stroke-width="1.8" marker-end="url(#aiu1g-arr)"/>
+  <line x1="500" y1="298" x2="564" y2="298" stroke="#702d3c" stroke-width="2.2" marker-end="url(#aiu1g-arr)"/>
+  <text x="532" y="286" class="vlabel" fill="#702d3c">Actions</text>
+</svg></div><figcaption>Figure 1.7: Goal-Based Agent predicting future action consequences and searching/planning toward explicit Goal targets.</figcaption></figure>
+
+<h3 class="subsection-title">9.2 Utility-Based Agent</h3>
+<p>Goals capture only a coarse binary distinction (<em>Satisfied vs Unsatisfied</em>). In realistic engineering, multiple action sequences satisfy the goal with drastically different speed, fuel, safety, or financial cost — or multiple goals conflict (e.g., arrive fast vs minimize tire wear vs keep passenger comfortable). Worse, under stochastic uncertainty, no plan guarantees 100% success! A <strong>Utility-Based Agent</strong> replaces binary goal tests with a continuous scalar <strong>Utility Function</strong> \(U(s) \in \mathbb{R}\) quantifying how desirable any predicted state \(s\) is ("degree of happiness"). Under uncertainty, it maximizes <strong>Maximum Expected Utility (MEU)</strong>:</p>
+<div class="formula math-equation"><div class="equation-heading">Maximum Expected Utility (MEU) Principle</div><div class="math-render">\[a^* = \arg\max_{a \in \text{Actions}(s)} \sum_{s'} P(s' \mid s, a)\, U(s')\]</div></div>
+<figure class="visual-figure"><div class="visual-frame"><svg viewBox="0 0 780 360" role="img" aria-label="Utility-Based Agent Architecture">
+  <defs>
+    <marker id="aiu1u-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#6b443d"/>
+    </marker>
+    <marker id="aiu1u-grn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2f7a53"/>
+    </marker>
+  </defs>
+  <rect x="24" y="16" width="510" height="328" rx="12" fill="#fbf6ee" stroke="#6b443d" stroke-width="2" stroke-dasharray="6,4"/>
+  <text style="font-size:13px;" x="42" y="40" class="vleft" font-size="13" font-weight="700">UTILITY-BASED AGENT PROGRAM</text>
+  <rect x="570" y="16" width="186" height="328" rx="12" fill="#f8e9e5" stroke="#702d3c" stroke-width="2"/>
+  <text style="font-size:13px;" x="663" y="46" class="vdark" font-size="13" font-weight="700" fill="#702d3c">ENVIRONMENT</text>
+
+  <rect x="350" y="60" width="150" height="44" rx="8" fill="#d7e6dc" stroke="#2f7a53" stroke-width="2"/>
+  <text style="font-size:13px;" x="425" y="86" class="vdark" font-size="13" font-weight="700">Sensors</text>
+
+  <rect x="46" y="60" width="215" height="50" rx="8" fill="#fffdf9" stroke="#6b443d" stroke-width="1.6"/>
+  <text style="font-size:12px;" x="153" y="81" class="vdark" font-size="12" font-weight="700">World State Model</text>
+  <text x="153" y="99" class="vnote">Believed state / probabilities</text>
+
+  <rect x="46" y="132" width="215" height="52" rx="8" fill="#fffdf9" stroke="#6b443d" stroke-width="1.6"/>
+  <text style="font-size:12px;" x="153" y="154" class="vdark" font-size="12" font-weight="700">Predictive Transition Model</text>
+  <text x="153" y="172" class="vnote">Outcome distribution P(s' | s, a)</text>
+
+  <rect x="296" y="132" width="214" height="58" rx="8" fill="#f8e9e5" stroke="#702d3c" stroke-width="2"/>
+  <text style="font-size:12px;" x="403" y="155" class="vdark" font-size="12" font-weight="700" fill="#702d3c">Utility Function U(s')</text>
+  <text x="403" y="174" class="vnote">Maps state to real score / happiness</text>
+
+  <rect x="86" y="212" width="388" height="48" rx="8" fill="#fffdf9" stroke="#702d3c" stroke-width="2"/>
+  <text style="font-size:12px;" x="280" y="232" class="vdark" font-size="12" font-weight="700">Maximum Expected Utility (MEU) Optimizer</text>
+  <text x="280" y="249" class="vnote">Selects argmax_a sum_s' P(s'|s,a) * U(s')</text>
+
+  <rect x="130" y="284" width="160" height="42" rx="8" fill="#fffdf9" stroke="#6b443d" stroke-width="1.6"/>
+  <text style="font-size:12px;" x="210" y="309" class="vdark" font-size="12" font-weight="700">Optimal Action a*</text>
+
+  <rect x="350" y="282" width="150" height="44" rx="8" fill="#f8e9e5" stroke="#702d3c" stroke-width="2"/>
+  <text style="font-size:13px;" x="425" y="308" class="vdark" font-size="13" font-weight="700">Actuators</text>
+
+  <line x1="570" y1="82" x2="506" y2="82" stroke="#2f7a53" stroke-width="2.2" marker-end="url(#aiu1u-grn)"/>
+  <text x="538" y="72" class="vlabel" fill="#2f7a53">Percepts</text>
+  <line x1="350" y1="82" x2="267" y2="82" stroke="#6b443d" stroke-width="1.8" marker-end="url(#aiu1u-arr)"/>
+  <line x1="153" y1="110" x2="153" y2="126" stroke="#6b443d" stroke-width="1.8" marker-end="url(#aiu1u-arr)"/>
+  <line x1="153" y1="184" x2="153" y2="206" stroke="#6b443d" stroke-width="1.8" marker-end="url(#aiu1u-arr)"/>
+  <line x1="403" y1="190" x2="403" y2="206" stroke="#6b443d" stroke-width="1.8" marker-end="url(#aiu1u-arr)"/>
+  <line x1="210" y1="260" x2="210" y2="278" stroke="#6b443d" stroke-width="1.8" marker-end="url(#aiu1u-arr)"/>
+  <line x1="290" y1="305" x2="344" y2="305" stroke="#6b443d" stroke-width="1.8" marker-end="url(#aiu1u-arr)"/>
+  <line x1="500" y1="304" x2="564" y2="304" stroke="#702d3c" stroke-width="2.2" marker-end="url(#aiu1u-arr)"/>
+  <text x="532" y="292" class="vlabel" fill="#702d3c">Actions</text>
+</svg></div><figcaption>Figure 1.8: Utility-Based Agent ranking competing outcomes under uncertainty via Maximum Expected Utility.</figcaption></figure>
+
+<h3 class="subsection-title">9.3 Learning Agent (Four Canonical Modules)</h3>
+<p>Hand-coding every environmental nuance is brittle and non-autonomous. Russell &amp; Norvig factor any adaptive <strong>Learning Agent</strong> into four tightly coupled modules:</p>
+<ol>
+<li><strong>Learning Element:</strong> Responsible for making improvements to any internal knowledge structure (rules, transition models, Q-values, neural weights) using feedback from the Critic.</li>
+<li><strong>Performance Element:</strong> Takes external sensor percepts in and chooses external actions out — this module encompasses the entire Simple Reflex / Model-Based / Goal / Utility agent described above!</li>
+<li><strong>Critic:</strong> Evaluates incoming percepts against a fixed external <strong>Performance Standard</strong> (e.g., trip safety, game win/loss, passenger feedback) and sends error/reward feedback to the Learning Element. <em>Important Design Constraint:</em> The Performance Standard MUST remain strictly external to the agent so the agent cannot modify its own scoring metric to declare constant victory without doing work!</li>
+<li><strong>Problem Generator:</strong> Deliberately proposes informative <em>exploratory</em> actions that uncover novel regions or improved trajectories, preventing premature stagnation in suboptimal local habits (drives the exploration-exploitation balance).</li>
+</ol>
+<figure class="visual-figure"><div class="visual-frame"><svg viewBox="0 0 780 355" role="img" aria-label="Learning Agent Four-Component Architecture">
+  <defs>
+    <marker id="aiu1l-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#6b443d"/>
+    </marker>
+    <marker id="aiu1l-grn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2f7a53"/>
+    </marker>
+  </defs>
+  <rect x="24" y="16" width="516" height="322" rx="12" fill="#fbf6ee" stroke="#6b443d" stroke-width="2" stroke-dasharray="6,4"/>
+  <text style="font-size:13px;" x="42" y="40" class="vleft" font-size="13" font-weight="700">LEARNING AGENT (4 CORE ELEMENTS)</text>
+  <rect x="576" y="16" width="180" height="322" rx="12" fill="#f8e9e5" stroke="#702d3c" stroke-width="2"/>
+  <text style="font-size:13px;" x="666" y="46" class="vdark" font-size="13" font-weight="700" fill="#702d3c">ENVIRONMENT</text>
+
+  <rect x="50" y="56" width="184" height="58" rx="8" fill="#d7e6dc" stroke="#2f7a53" stroke-width="2"/>
+  <text style="font-size:12px;" x="142" y="80" class="vdark" font-size="12" font-weight="700">1. Critic</text>
+  <text x="142" y="98" class="vnote">Evaluates vs perf. standard</text>
+
+  <rect x="295" y="56" width="205" height="50" rx="8" fill="#d7e6dc" stroke="#2f7a53" stroke-width="2"/>
+  <text style="font-size:13px;" x="397" y="86" class="vdark" font-size="13" font-weight="700">Sensors</text>
+
+  <rect x="50" y="150" width="196" height="62" rx="8" fill="#fff5e9" stroke="#9e6232" stroke-width="2"/>
+  <text style="font-size:12px;" x="148" y="176" class="vdark" font-size="12" font-weight="700">2. Learning Element</text>
+  <text x="148" y="195" class="vnote">Modifies knowledge &amp; policy</text>
+
+  <rect x="50" y="252" width="196" height="62" rx="8" fill="#fffdf9" stroke="#6b443d" stroke-width="1.8"/>
+  <text style="font-size:12px;" x="148" y="278" class="vdark" font-size="12" font-weight="700">4. Problem Generator</text>
+  <text x="148" y="297" class="vnote">Suggests exploratory actions</text>
+
+  <rect x="302" y="170" width="212" height="68" rx="8" fill="#fffdf9" stroke="#702d3c" stroke-width="2"/>
+  <text style="font-size:12px;" x="408" y="197" class="vdark" font-size="12" font-weight="700">3. Performance Element</text>
+  <text x="408" y="216" class="vnote">Maps percepts to external actions</text>
+
+  <rect x="315" y="266" width="185" height="48" rx="8" fill="#f8e9e5" stroke="#702d3c" stroke-width="2"/>
+  <text style="font-size:13px;" x="407" y="295" class="vdark" font-size="13" font-weight="700">Actuators</text>
+
+  <line x1="576" y1="81" x2="506" y2="81" stroke="#2f7a53" stroke-width="2.2" marker-end="url(#aiu1l-grn)"/>
+  <line x1="295" y1="81" x2="240" y2="81" stroke="#2f7a53" stroke-width="1.8" marker-end="url(#aiu1l-grn)"/>
+  <line x1="407" y1="106" x2="407" y2="164" stroke="#6b443d" stroke-width="1.8" marker-end="url(#aiu1l-arr)"/>
+  <line x1="142" y1="114" x2="142" y2="144" stroke="#6b443d" stroke-width="1.8" marker-end="url(#aiu1l-arr)"/>
+  <text x="102" y="133" class="vlabel">Feedback</text>
+  <line x1="246" y1="184" x2="296" y2="196" stroke="#6b443d" stroke-width="1.8" marker-end="url(#aiu1l-arr)"/>
+  <text x="271" y="176" class="vlabel">Changes</text>
+  <line x1="148" y1="212" x2="148" y2="246" stroke="#6b443d" stroke-width="1.8" marker-end="url(#aiu1l-arr)"/>
+  <text x="98" y="233" class="vlabel">Learning goals</text>
+  <line x1="246" y1="274" x2="322" y2="242" stroke="#6b443d" stroke-width="1.8" marker-end="url(#aiu1l-arr)"/>
+  <text x="284" y="274" class="vlabel">Experiments</text>
+  <line x1="407" y1="238" x2="407" y2="260" stroke="#702d3c" stroke-width="1.8" marker-end="url(#aiu1l-arr)"/>
+  <line x1="500" y1="290" x2="570" y2="290" stroke="#702d3c" stroke-width="2.2" marker-end="url(#aiu1l-arr)"/>
+  <text x="536" y="278" class="vlabel" fill="#702d3c">Actions</text>
+</svg></div><figcaption>Figure 1.9: Four-component Learning Agent separating Performance Element execution from Critic feedback, Learning Element, and Problem Generator.</figcaption></figure>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Agent Architecture</th><th>Decision Mechanism</th><th>Partial Obs?</th><th>Trade-offs &amp; Uncertainty?</th><th>Self-Improving?</th></tr></thead>
+<tbody>
+<tr><td><strong>Simple Reflex</strong></td><td><code>if percept-cond then action</code></td><td>No (infinite loops)</td><td>No</td><td>No</td></tr>
+<tr><td><strong>Model-Based Reflex</strong></td><td>Persistent internal state + Transition/Sensor models + rules</td><td>Yes</td><td>No</td><td>No</td></tr>
+<tr><td><strong>Goal-Based</strong></td><td>Search / Planning over future action chains to Goals</td><td>Yes</td><td>Binary goal only</td><td>No</td></tr>
+<tr><td><strong>Utility-Based</strong></td><td>Continuous \(U(s)\) maximizing \(\mathbb{E}[U]\)</td><td>Yes</td><td>Yes (MEU Principle)</td><td>No</td></tr>
+<tr><td><strong>Learning Agent</strong></td><td>Performance + Critic + Learning + Problem Gen.</td><td>Yes</td><td>Yes</td><td><strong>Yes (Autonomous!)</strong></td></tr>
+</tbody></table></div>
+
+<div class="deepwalk"><h3>Worked Synthesis — Automated Taxi Example Across All Five Agent Architectures</h3>
+<div class="step"><strong>Simple Reflex:</strong> Sees brake light ahead -> presses brake pedal immediately. Breaks cleanly on highway jams, yet fails fatally when changing lanes in blind spots or navigating tunnels without visibility.</div>
+<div class="step"><strong>Model-Based Reflex:</strong> Maintains internal occupancy model keeping track of vehicles in blind spots even during momentary occlusion -> safe lane changes. Cannot decide whether to exit left or right to airport!</div>
+<div class="step"><strong>Goal-Based:</strong> Queries GPS transition road network to find turn sequences reaching Terminal 2. Yet treats a dangerous reckless 15-min speedway dash identically to a smooth 18-min safe boulevard route!</div>
+<div class="step"><strong>Utility-Based:</strong> Maximizes \(U = w_{\text{safe}} - w_{\text{time}}\cdot t - w_{\text{jerk}}\cdot a^2\), quantitatively trading speed for rain-slick stopping margins via expected utility.</div>
+<div class="step"><strong>Learning Agent (Critic + Learning + Problem Gen):</strong> Critic detects sharp braking penalty and passenger discomfort; Learning Element tunes braking distance curves smoother on wet asphalt; Problem Generator periodically tries alternate off-peak arterial detour to discover 20% faster timings!</div>
+<div class="result"><strong>Exam Takeaway:</strong> Higher architectures <em>subsume</em> lower ones — an autonomous self-driving stack wraps fast reflex emergency stops inside a learned utility-maximizing planner!</div>
+</div>
+
+<div class="pyq"><div class="meta">PYQ &middot; MSRIT SEE May 2023 Q1a, Feb 2024 &amp; Jan 2026 &middot; ai-q09, ai-q10</div>
+<h4>(a) Discuss Utility-Based Agents with a neat schematic diagram and explain why goals alone are insufficient. (6M)<br>(b) With a block diagram, describe the four components of a Learning Agent, detailing how Critic, Learning Element, Performance Element, and Problem Generator interact. (8M)</h4>
+<p><strong>Model Answer:</strong> For (a), draw Figure 1.8, explain two fundamental failures of binary goals (multiple valid goal paths of unequal safety/cost + conflicting uncertain goals), write the MEU equation \(a^* = \arg\max_a \sum_{s'} P(s'\mid s,a) U(s')\), and illustrate with route selection under traffic uncertainty. For (b), draw Figure 1.9 and trace percept flow through both Performance Element and Critic -> fixed Performance Standard -> feedback signal to Learning Element -> parameter updates to Performance Element + Problem Generator exploratory experiments.</p>
+<div class="answer"><strong>Verification:</strong> Always emphasize that the fixed Performance Standard lives <em>outside</em> the agent so the agent cannot hack its own reward!</div>
+</div>
+</section>
+      <section class="note-section" id="unit1-pyq-map">
+<div class="kicker">Section 10 &middot; Exam Readiness Index</div>
+<h2 class="section-title">10. Unit I Complete PYQ &amp; Study Checklist (MSRIT CIE &amp; SEE)</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>PYQ Code / Exam Source</th><th>Exact Exam Prompt</th><th>Marks</th><th>Solved In</th></tr></thead>
+<tbody>
+<tr><td><code>ai-q01</code> / SEE 2025 Q1b &amp; CIE-1</td><td>Acting Rationally vs Thinking Humanly + 4 Approaches + Total Turing Test</td><td>6M–8M</td><td><a href="#ai-approaches">Section 01</a></td></tr>
+<tr><td><code>ai-fac-u1</code> / CIE-1 Theory</td><td>8 Interdisciplinary Foundations &amp; AI/ML/DL vs Traditional Programming + ANI/AGI/ASI</td><td>6M</td><td><a href="#ai-ml-dl-types">Sections 02–03</a></td></tr>
+<tr><td><code>ai-q05</code> / SEE Feb 2024 &amp; 2025 Q1c</td><td>Agent-Environment interaction diagram, Percept Sequence \(f: P^*\to A\), Program vs Function</td><td>8M</td><td><a href="#agents-percepts">Section 04</a></td></tr>
+<tr><td><code>ai-q02</code> / CIE-1 Q1b</td><td>Definition of Rationality (4 factors), Rationality vs Omniscience, Exploration &amp; Autonomy</td><td>6M</td><td><a href="#rationality-autonomy">Section 05</a></td></tr>
+<tr><td><code>ai-q03</code> / SEE 2025 Q1a &amp; CIE-1 Q3a</td><td>PEAS descriptions (Soccer, Tennis, Automated Taxi, Medical Diagnosis, Agri-Drone, Traffic)</td><td>6M–8M</td><td><a href="#peas-framework">Section 06</a></td></tr>
+<tr><td><code>ai-q04</code> / SEE May 2023 Q1c &amp; 2025 Q2c</td><td>7 Environment Classification Dimensions + Benchmark Matrix + Known vs Observable trap</td><td>6M</td><td><a href="#env-properties">Section 07</a></td></tr>
+<tr><td><code>ai-q08, ai-q11</code> / SEE May 2023 Q2a &amp; 2025 Q2a</td><td>Simple Reflex (Two-State Vacuum schematic) &amp; Model-Based Reflex Agent schematic + pseudocode</td><td>6M–10M</td><td><a href="#agent-architectures-12">Section 08</a></td></tr>
+<tr><td><code>ai-q09, ai-q10</code> / SEE May 2023 Q1a &amp; Jan 2026</td><td>Goal-Based, Utility-Based (MEU equation) &amp; 4-Component Learning Agent schematics</td><td>6M–10M</td><td><a href="#agent-architectures-345">Section 09</a></td></tr>
+</tbody></table></div>
 </section>
 
       <footer class="unit-nav-footer">

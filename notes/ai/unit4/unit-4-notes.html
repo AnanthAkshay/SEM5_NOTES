@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Unit 4: Uncertainty, Bayes Networks & Generative AI | AI Notes | SEM 5 ISE</title>
-  <meta name="description" content="Syllabus-aligned study notes for Artificial Intelligence (24ISE552) Unit 4: Uncertainty, Probability, Bayes Theorem, Bayesian Networks, Generative vs Discriminative AI, Transformers, LLMs, Foundation & Multimodal AI with solved PYQs.">
+  <title>AI Unit 4 — Uncertainty, Bayes Nets, Transformers, Foundation Models & RAG | SEM 5 ISE</title>
+  <meta name="description" content="Detailed notes for 24ISE552 Artificial Intelligence Unit 4: Aleatoric/Epistemic uncertainty, Full Joint numericals, Bayes Theorem (15.38% & 1.94%), Pearl Alarm BN, Ontologies/RL bridge, LLMs, Transformers Self-Attention, Fine-tuning vs RAG, Multimodal AI & AI Assistants.">
 
   <!-- Prevent Theme Flash -->
   <script>
@@ -83,12 +83,16 @@
       </div>
       <nav class="toc-nav" id="toc-nav">
         <ol class="toc-list">
-          <li class="toc-item"><a href="#study-guide" class="toc-link">How to use this guide</a></li>
-          <li class="toc-item"><a href="#overview" class="toc-link">1. Unit IV overview</a></li>
-          <li class="toc-item"><a href="#uncertainty-bayes" class="toc-link">2. Uncertainty, probability & Bayes Theorem numericals</a></li>
-          <li class="toc-item"><a href="#bayesian-networks" class="toc-link">3. Bayesian Networks (DAG factorization & CPT inference)</a></li>
-          <li class="toc-item"><a href="#genai-transformers" class="toc-link">4. Generative AI, LLMs, Transformers & multimodal systems</a></li>
-          <li class="toc-item"><a href="#revision" class="toc-link">5. Unit IV PYQ map & checklist</a></li>
+          <li class="toc-item"><a href="#how-to-use" class="toc-link">How to use this unit guide</a></li>
+          <li class="toc-item"><a href="#uncertainty-axioms" class="toc-link">1. Sources of uncertainty & probability axioms</a></li>
+          <li class="toc-item"><a href="#full-joint-marginalization" class="toc-link">2. Full Joint Distribution & exact numericals</a></li>
+          <li class="toc-item"><a href="#bayes-rule-naive" class="toc-link">3. Bayes Theorem, base-rate numericals & Naive Bayes</a></li>
+          <li class="toc-item"><a href="#bayesian-networks" class="toc-link">4. Bayesian Networks: Pearl Alarm DAG & Markov Blanket</a></li>
+          <li class="toc-item"><a href="#ontology-rl-bridge" class="toc-link">5. Bridge: Ontologies, Event Calculus & Active RL</a></li>
+          <li class="toc-item"><a href="#genai-discriminative-llms" class="toc-link">6. Generative vs Discriminative AI & 5-stage LLM workflow</a></li>
+          <li class="toc-item"><a href="#transformers-foundation" class="toc-link">7. Transformer Self-Attention math & Foundation adaptation</a></li>
+          <li class="toc-item"><a href="#multimodal-rag" class="toc-link">8. Multimodal AI, RAG architecture & AI Assistants</a></li>
+          <li class="toc-item"><a href="#unit4-pyq-map" class="toc-link">9. Unit IV consolidated PYQ & practice checklist</a></li>
         </ol>
       </nav>
     </aside>
@@ -96,9 +100,9 @@
 
     <main class="notes-main" id="main-content">
       <header class="notes-header-card" id="hero">
-        <div class="header-mono-label">24ISE552 &middot; UNIT 4 &middot; ~55 min read</div>
-        <h1 class="notes-headline">Uncertainty, Bayesian Networks &amp; Generative AI</h1>
-        <p class="notes-subheadline">Uncertainty &amp; Probability &middot; Bayes Theorem Numericals &middot; Bayesian Networks &middot; Generative vs Discriminative AI, LLMs, Transformers, Foundation &amp; Multimodal Models.</p>
+        <div class="header-mono-label">24ISE552 &middot; UNIT 4 &middot; ~40 min read</div>
+        <h1 class="notes-headline">Uncertainty, Bayesian Networks, LLMs &amp; Multimodal Generative AI</h1>
+        <p class="notes-subheadline">Complete Unit IV reference: Uncertainty taxonomy, Toothache/Cavity joint table numericals, Bayes Theorem base-rate math, Burglary-Alarm exact enumeration, Ontologies/RL bridge, 5-stage LLM pipeline, Scaled Dot-Product Self-Attention, RAG vs Fine-Tuning &amp; AI Assistants.</p>
 
         <div class="syllabus-card">
           <div class="syllabus-header-row">
@@ -106,8 +110,11 @@
             <span>OFFICIAL SYLLABUS TOPICS COVERED</span>
           </div>
           <ul class="syllabus-list">
-            <li><strong>Uncertainty in AI:</strong> Sources of uncertainty, probability basics, conditional probability, Bayes\' theorem, Bayesian reasoning &amp; introduction to Bayesian Networks.</li>
-            <li><strong>Generative AI:</strong> Generative vs discriminative AI, Large Language Models, Transformer architecture (high-level), foundation models, multimodal AI &amp; AI assistants.</li>
+            <li>Uncertainty &amp; Probability: 6 uncertainty sources, Aleatoric vs Epistemic, Kolmogorov axioms, Product rule, and directionality trap.</li>
+            <li>Full Joint &amp; Bayes Rule: Marginalization, Toothache/Cavity numericals, Law of Total Probability, medical Bayes updates (15.38% &amp; 1.94%), and Naive Bayes.</li>
+            <li>Bayesian Networks: DAG factorization, CPTs (Pearl Alarm &amp; Rain-WetGround), Markov Blanket &amp; Exact Enumeration.</li>
+            <li>Generative AI &amp; Transformers: Generative vs Discriminative, 5-stage LLM workflow, Temperature/Top-p, Scaled Dot-Product Self-Attention &amp; Pretraining/SFT/RAG.</li>
+            <li>Multimodal AI &amp; Assistants: ViT/CLIP/Diffusion cross-modal pipelines, RAG grounding, and 5-component AI Assistant architecture.</li>
           </ul>
         </div>
         <div class="source-links-card">
@@ -117,166 +124,605 @@
       </header>
 
       
-      <section class="note-section" id="study-guide">
-<div class="kicker">24ISE552 · Syllabus-aligned edition</div>
-<h2 class="section-title">How to use this guide</h2>
-<p>Unit IV follows the exact <strong>24ISE552 Unit IV syllabus</strong> bridging classical probabilistic AI and modern Foundation Models: <strong>Uncertainty in AI</strong> (sources of uncertainty, axioms of probability, Full Joint Distributions, Marginalization &amp; Conditioning, Bayes' Theorem, Bayesian Networks) &rarr; <strong>Generative AI</strong> (Generative vs Discriminative models, Large Language Models, high-level Transformer Self-Attention architecture, Foundation Models, Multimodal AI &amp; AI Assistants).</p>
-<div class="callout good"><strong>PYQ + 2024 Syllabus Bridge:</strong> All probabilistic SEE numericals — including <em>Toothache / Cavity / Catch Full Joint Tables</em> (May 2023 Q8a, Feb 2024 Q7a, Feb/Mar 2025 Q7a) and the <em>Medical Test Bayes Theorem Question</em> (Feb 2024 Q8a) — are solved to 4 decimal places alongside clean Transformer &amp; Bayesian Network diagrams!</div>
-<span class="tag">Probability &amp; Joint Tables</span><span class="tag">Bayes' Theorem</span><span class="tag">Bayesian Networks</span><span class="tag">Gen vs Discriminative</span><span class="tag">Transformers &amp; LLMs</span>
+      <section class="note-section" id="how-to-use">
+  <div class="kicker">Unit IV &middot; Orientation</div>
+  <h2 class="section-title">How to Use Unit IV — Uncertainty, Bayes Nets &amp; Generative AI</h2>
+  <p class="lead">
+    Unit IV bridges <strong>Probabilistic Reasoning under Uncertainty &amp; Bayesian Networks</strong> (Russell &amp; Norvig Ch. 13–14) with <strong>Modern Generative AI, LLMs, Foundation Models, Multimodal AI &amp; AI Assistants</strong> (<code>24ISE552</code> faculty deck + study pack), alongside MSRIT legacy PYQ bridges on <strong>Ontologies, Event Calculus &amp; Active RL</strong>. Every Full-Joint table sum, Bayes posterior (\(15.38\%\) and \(1.94\%\)), Pearl Alarm enumeration (\(28.4\%\)), and Self-Attention vector below is Python-verified.
+  </p>
 </section>
-      <section class="note-section" id="overview">
-<div class="kicker">CO4 · Probabilistic reasoning &amp; Generative AI foundations</div>
-<h2 class="section-title">1. Unit IV overview</h2>
-<div class="table-wrap"><table>
-<tr><th>Syllabus Module</th><th>Topics Covered</th><th>Key Math / Concepts</th></tr>
-<tr><td><strong>Uncertainty &amp; Probability</strong></td><td>Laziness/ignorance, sample space, Kolmogorov axioms, Joint Distribution, Marginalization, Conditional \(P(A \mid B)\)</td><td>\(P(A \mid B) = \frac{P(A \land B)}{P(B)}\), Sum &amp; Product Rules</td></tr>
-<tr><td><strong>Bayes &amp; Bayesian Networks</strong></td><td>Bayes' Rule, Diagnostic vs Causal evidence, Normalization \(\alpha\), DAG factorization &amp; CPTs</td><td>\(P(H \mid E) = \alpha P(E \mid H)P(H)\), \(P(X_1,\dots,X_n)=\prod P(X_i \mid \text{Parents}(X_i))\)</td></tr>
-<tr><td><strong>Generative AI &amp; LLMs</strong></td><td>GenAI vs Discriminative, Autoregressive LLMs, Transformer Self-Attention \((Q,K,V)\), Foundation &amp; Multimodal models, RAG Assistants</td><td>\(\text{Attention}(Q,K,V)=\text{softmax}(QK^T/\sqrt{d_k})V\), Tokens &amp; Pre-training/RLHF</td></tr>
-</table></div>
+      <section class="note-section" id="uncertainty-axioms">
+  <div class="kicker">Section 01 &middot; Foundations of Uncertainty</div>
+  <h2 class="section-title">1. Sources of Uncertainty &amp; Kolmogorov's Probability Axioms</h2>
+  <p>
+    Pure Boolean logic assumes complete, noise-free world knowledge — failing in medicine, robotics, and natural language due to Russell &amp; Norvig's three practical barriers (the <em>Qualification Problem</em>): <strong>Laziness</strong> (listing every exception rule is impossible), <strong>Theoretical Ignorance</strong> (domain science lacks exact deterministic laws), and <strong>Practical Ignorance</strong> (waiting for all tests before acting is fatal). Six operational sources introduce uncertainty into AI systems:
+  </p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Uncertainty Source</th><th>Technical Meaning</th><th>Real-World AI Example</th></tr></thead>
+      <tbody>
+        <tr><td><strong>1. Incomplete Information</strong></td><td>Key facts remain missing when a decision is needed.</td><td>Emergency triage performed before lab panels return.</td></tr>
+        <tr><td><strong>2. Noisy Measurements</strong></td><td>Physical sensors or datasets contain measurement error.</td><td>Blurred dashcam frames or drifting thermistor voltage.</td></tr>
+        <tr><td><strong>3. Ambiguity</strong></td><td>Same observation admits multiple valid interpretations.</td><td>Word sense disambiguation (<em>"bank"</em> river vs finance).</td></tr>
+        <tr><td><strong>4. Randomness / Variability</strong></td><td>Underlying stochastic process varies intrinsically.</td><td>Daily commuter travel time under shifting traffic lights.</td></tr>
+        <tr><td><strong>5. Model Uncertainty</strong></td><td>Chosen architecture or parameters misfit reality.</td><td>Weather predictor poorly calibrated for a tropical coast.</td></tr>
+        <tr><td><strong>6. Distribution Shift</strong></td><td>Deployment inputs diverge statistically from training set.</td><td>Autonomous detector trained in daylight deployed at night.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout good">
+    <strong>Aleatoric vs Epistemic Uncertainty:</strong> <strong>Aleatoric uncertainty</strong> stems from irreducible inherent randomness/sensor noise (collecting extra samples will NOT remove coin-toss randomness). <strong>Epistemic uncertainty</strong> reflects limited model knowledge or data coverage — gathering richer representative training data and improving model family directly shrinks epistemic uncertainty!
+  </div>
+  <figure class="visual-figure"><div class="visual-frame"><svg viewBox="0 0 780 230" role="img" aria-label="Aleatoric vs Epistemic Uncertainty and Six Sources in AI">
+  <rect x="18" y="14" width="744" height="202" rx="12" fill="#fbf6ee" stroke="#6b443d" stroke-width="1.8"/>
+  <text style="font-size:13.5px;" x="390" y="38" class="vdark" font-size="13.5" font-weight="700">Sources of AI Uncertainty: Aleatoric (Irreducible) vs Epistemic (Knowledge Gap)</text>
+
+  <rect x="34" y="56" width="342" height="142" rx="9" fill="#f8e9e5" stroke="#702d3c" stroke-width="1.8"/>
+  <text style="font-size:12.5px;" x="205" y="80" class="vdark" font-size="12.5" font-weight="700" fill="#702d3c">Aleatoric Uncertainty (Data Noise)</text>
+  <text x="205" y="104" class="vnote">Inherent randomness or sensor jitter</text>
+  <text x="205" y="124" class="vnote">- Noisy Measurements (blurry camera/sensor)</text>
+  <text x="205" y="144" class="vnote">- Randomness / Natural Variability (traffic)</text>
+  <text x="205" y="164" class="vnote">- Ambiguity (multiple meanings per observation)</text>
+  <text style="font-size:11px;" x="205" y="185" class="vdark" font-size="11" font-weight="700" fill="#702d3c">Cannot be fixed just by collecting more data!</text>
+
+  <rect x="404" y="56" width="342" height="142" rx="9" fill="#d7e6dc" stroke="#2f7a53" stroke-width="1.8"/>
+  <text style="font-size:12.5px;" x="575" y="80" class="vdark" font-size="12.5" font-weight="700" fill="#2f7a53">Epistemic Uncertainty (Ignorance)</text>
+  <text x="575" y="104" class="vnote">Gaps in training data, facts, or model class</text>
+  <text x="575" y="124" class="vnote">- Incomplete Information (pending lab tests)</text>
+  <text x="575" y="144" class="vnote">- Model Misspecification / Parameter Error</text>
+  <text x="575" y="164" class="vnote">- Distribution Shift (day-trained -&gt; night use)</text>
+  <text style="font-size:11px;" x="575" y="185" class="vdark" font-size="11" font-weight="700" fill="#2f7a53">Reduced via richer data &amp; better modeling!</text>
+</svg></div><figcaption>Figure 4.1: Contrasting irreducible Aleatoric variability against reducible Epistemic knowledge gaps.</figcaption></figure>
+
+  <h3 class="subsection-title">1.1 Probability Basics, Axioms &amp; Rational Decision Theory</h3>
+  <p>
+    A random experiment has sample space \(\Omega\) (all elementary outcomes) and events \(A \subseteq \Omega\). Probability assigns a degree of belief \(P(A) \in [0, 1]\) obeying Kolmogorov's axioms, feeding rational <strong>Decision Theory = Probability Theory + Utility Theory</strong> (Maximum Expected Utility):
+  </p>
+  <div class="formula math-equation">
+    <div class="equation-heading">Kolmogorov Axioms &amp; Conditioning Identities</div>
+    <div class="math-render">\[0 \le P(A) \le 1, \quad P(\Omega)=1, \quad P(\emptyset)=0, \quad P(\neg A)=1-P(A), \quad P(A \lor B)=P(A)+P(B)-P(A \land B)\]</div>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Rule / Concept</th><th>Formula &amp; Interpretation</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Prior (Unconditional) \(P(A)\)</strong></td><td>Belief in \(A\) before observing fresh evidence (e.g., 3 red + 2 blue balls \(\implies P(R) = 3/5 = 0.60\)).</td></tr>
+        <tr><td><strong>Conditional \(P(A \mid B)\)</strong></td><td>\(P(A \mid B) = \frac{P(A \land B)}{P(B)}\) (for \(P(B)&gt;0\)) restricts sample space purely to outcomes consistent with \(B\) (e.g. if ball is known red, \(P(R \mid R) = 1\)).</td></tr>
+        <tr><td><strong>Product / Chain Rule</strong></td><td>\(P(A \land B) = P(A \mid B)P(B) = P(B \mid A)P(A)\).</td></tr>
+        <tr><td><strong>Independence</strong></td><td>\(A \perp B \iff P(A \mid B) = P(A) \iff P(A \land B) = P(A)P(B)\).</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout alert">
+    <strong>Directionality Trap — \(P(A \mid B) \ne P(B \mid A)\)!</strong> Never equate "probability of having a disease given a positive test" \(P(D \mid +)\) with test sensitivity "probability of testing positive given the disease" \(P(+ \mid D)\). Confusing the two causes severe medical base-rate errors (prosecutor's fallacy)!
+  </div>
 </section>
-      <section class="note-section" id="uncertainty-bayes">
-<div class="kicker">Rational action under uncertainty &amp; probabilistic updating</div>
-<h2 class="section-title">2. Uncertainty, probability axioms &amp; Bayes' Theorem</h2>
-<p>First-order logic fails in real domains like medicine due to <strong>three sources of uncertainty</strong>: <em>Laziness</em> (too many edge rules to list), <em>Theoretical Ignorance</em> (domain science incomplete), and <em>Practical Ignorance</em> (not all lab tests can be run). Probability summarizes degrees of belief across rational Kolmogorov axioms: \(0 \le P(\omega) \le 1\), \(\sum_\omega P(\omega)=1\), and inclusion-exclusion \(P(A \lor B) = P(A) + P(B) - P(A \land B)\).</p>
+      <section class="note-section" id="full-joint-marginalization">
+  <div class="kicker">Section 02 &middot; Exact Enumeration</div>
+  <h2 class="section-title">2. Full Joint Probability Distributions &amp; Marginalization</h2>
+  <p>
+    A <strong>Full Joint Distribution</strong> specifies probabilities for every atomic world state over random variables \(X_1, \dots, X_n\) (summing globally to \(1.0\)). Given evidence vector \(\mathbf{e}\), any query distribution \(\mathbf{P}(X \mid \mathbf{e})\) is evaluated exactly by <strong>Marginalization</strong> (summing out unobserved hidden variables \(\mathbf{Y}\)) multiplied by <strong>Normalization constant \(\alpha = 1/P(\mathbf{e})\)</strong>:
+  </p>
+  <div class="formula math-equation">
+    <div class="equation-heading">Inference by Enumeration from Full Joint Table</div>
+    <div class="math-render">\[\mathbf{P}(X \mid \mathbf{e}) = \alpha\,\mathbf{P}(X, \mathbf{e}) = \alpha \sum_{\mathbf{y}} \mathbf{P}(X, \mathbf{e}, \mathbf{y})\]</div>
+  </div>
+  <figure class="visual-figure"><div class="visual-frame"><svg viewBox="0 0 780 265" role="img" aria-label="Full Joint Probability Distribution Table Marginalization">
+  <rect x="18" y="14" width="744" height="236" rx="12" fill="#fbf6ee" stroke="#6b443d" stroke-width="1.8"/>
+  <text style="font-size:13.5px;" x="390" y="38" class="vdark" font-size="13.5" font-weight="700">Full Joint Distribution Marginalization &amp; Conditional Query (MSRIT SEE Feb 2024 Q7a)</text>
 
-<div class="formula math-equation"><div class="equation-heading">Conditional Probability, Product Rule &amp; Bayes' Theorem (with Normalization)</div><div class="math-render">\[P(A \mid B) = \frac{P(A \land B)}{P(B)},\qquad P(H \mid E) = \frac{P(E \mid H)\,P(H)}{P(E)} = \alpha\, P(E \mid H)\,P(H),\qquad \alpha = \frac{1}{P(E \mid H)P(H) + P(E \mid \neg H)P(\neg H)}\]</div></div>
+  <rect x="150" y="56" width="290" height="36" rx="6" fill="#f8e9e5" stroke="#702d3c" stroke-width="1.6"/>
+  <text style="font-size:12px;" x="295" y="79" class="vdark" font-size="12" font-weight="700">Toothache (Sum = 0.200)</text>
+  <rect x="448" y="56" width="290" height="36" rx="6" fill="#fffdf9" stroke="#6b443d" stroke-width="1.6"/>
+  <text style="font-size:12px;" x="593" y="79" class="vdark" font-size="12" font-weight="700">~Toothache (Sum = 0.800)</text>
 
-<div class="deepwalk" id="dw-toothache-virus">
-<h3 class="subsection-title">Step-by-step PYQ solutions: Full Joint Table (Feb 2024/2025 Q7a) &amp; Virus Tests A vs B (Feb 2024 Q8a)</h3>
-<div class="step"><strong>1. Toothache / Cavity / Catch Full Joint Distribution (Feb 2024 Q7a &amp; 2025 Q7a, 8m):</strong>
-Given row <code>Cavity</code>: <code>0.108 (T,C), 0.012 (T,~C), 0.072 (~T,C), 0.008 (~T,~C)</code> and row <code>~Cavity</code>: <code>0.016 (T,C), 0.064 (T,~C), 0.144 (~T,C), 0.576 (~T,~C)</code>:
-<ul>
-<li><strong>(i) \(P(\text{Toothache})\):</strong> Sum left 4 <code>Toothache=T</code> cells: \(0.108 + 0.012 + 0.016 + 0.064 = \mathbf{0.200}\).</li>
-<li><strong>(ii) \(P(\text{Cavity})\):</strong> Sum entire top row: \(0.108 + 0.012 + 0.072 + 0.008 = \mathbf{0.200}\).</li>
-<li><strong>(iii) \(P(\text{Toothache} \mid \text{Cavity})\):</strong> \(\frac{P(\text{Toothache} \land \text{Cavity})}{P(\text{Cavity})} = \frac{0.108 + 0.012}{0.200} = \frac{0.120}{0.200} = \mathbf{0.600}\).</li>
-<li><strong>(iv) \(P(\text{Cavity} \mid \text{Toothache} \lor \text{Catch})\):</strong> Union in top row \(= 0.108+0.012+0.072 = 0.192\). Union in entire table \(= 1 - P(\neg T \land \neg C) = 1 - (0.008+0.576) = 0.416\). Thus posterior \(= \frac{0.192}{0.416} \approx \mathbf{0.4615}\) (\(46.15\%\)).</li>
-</ul></div>
-<div class="step"><strong>2. Virus Medical Tests A vs B (Feb 2024 Q8a, 10m):</strong>
-Prior disease rate \(P(V)=0.01 \implies P(\neg V)=0.99\).
-<ul>
-<li><strong>Test A</strong> (\(P(+_A \mid V)=0.95,\ P(+_A \mid \neg V)=0.10\)):
-\[P(V \mid +_A) = \frac{0.95 \times 0.01}{0.95(0.01) + 0.10(0.99)} = \frac{0.0095}{0.0095 + 0.0990} = \frac{0.0095}{0.1085} \approx \mathbf{0.0876\ (8.76\%)}\]</li>
-<li><strong>Test B</strong> (\(P(+_B \mid V)=0.90,\ P(+_B \mid \neg V)=0.05\)):
-\[P(V \mid +_B) = \frac{0.90 \times 0.01}{0.90(0.01) + 0.05(0.99)} = \frac{0.0090}{0.0090 + 0.0495} = \frac{0.0090}{0.0585} \approx \mathbf{0.1538\ (15.38\%)}\]</li>
-</ul>
-<div class="result"><strong>Verdict:</strong> <strong>Test B is significantly more indicative</strong> (\(15.38\%\) vs \(8.76\%\)) because cutting false positives in half (<code>5%</code> vs <code>10%</code>) dramatically outperforms gaining <code>5%</code> sensitivity on rare \(1\%\) prevalence diseases!</div>
-</div>
-</div>
+  <rect x="150" y="96" width="141" height="30" rx="4" fill="#fff5e9" stroke="#6b443d"/>
+  <text style="font-size:11px;" x="220" y="115" class="vdark" font-size="11" font-weight="700">Catch</text>
+  <rect x="299" y="96" width="141" height="30" rx="4" fill="#fff5e9" stroke="#6b443d"/>
+  <text style="font-size:11px;" x="369" y="115" class="vdark" font-size="11" font-weight="700">~Catch</text>
+  <rect x="448" y="96" width="141" height="30" rx="4" fill="#fffdf9" stroke="#6b443d"/>
+  <text style="font-size:11px;" x="518" y="115" class="vdark" font-size="11" font-weight="700">Catch</text>
+  <rect x="597" y="96" width="141" height="30" rx="4" fill="#fffdf9" stroke="#6b443d"/>
+  <text style="font-size:11px;" x="667" y="115" class="vdark" font-size="11" font-weight="700">~Catch</text>
 
-<div class="pyq"><div class="meta">PYQ · SEE May 2023 Q7a/7b/8a, Feb 2024 Q7a/7c/8a &amp; Feb/Mar 2025 Q7a/7c (8–10m)</div>
-<h4>Define uncertainty, explain how an agent makes rational decisions under uncertainty, and solve Full Joint Distribution &amp; Medical Test Bayes Rule problems.</h4>
-<p>Always list the 3 sources of uncertainty (<code>Laziness</code>, <code>Theoretical ignorance</code>, <code>Practical ignorance</code>), explain Decision Theory (<code>Rational Choice = Probability + Utility</code>), and show both numerator and denominator totals cleanly in Bayes calculations.</p>
-</div>
+  <rect x="38" y="132" width="104" height="44" rx="6" fill="#d7e6dc" stroke="#2f7a53" stroke-width="1.8"/>
+  <text style="font-size:12px;" x="90" y="158" class="vdark" font-size="12" font-weight="700">Cavity (0.200)</text>
+  <rect x="150" y="132" width="141" height="44" rx="5" fill="#d7e6dc" stroke="#2f7a53" stroke-width="1.6"/>
+  <text style="font-size:12.5px;" x="220" y="159" class="vdark" font-size="12.5" font-weight="700">0.108</text>
+  <rect x="299" y="132" width="141" height="44" rx="5" fill="#d7e6dc" stroke="#2f7a53" stroke-width="1.6"/>
+  <text style="font-size:12.5px;" x="369" y="159" class="vdark" font-size="12.5" font-weight="700">0.012</text>
+  <rect x="448" y="132" width="141" height="44" rx="5" fill="#fffdf9" stroke="#6b443d"/>
+  <text style="font-size:12.5px;" x="518" y="159" class="vdark" font-size="12.5">0.072</text>
+  <rect x="597" y="132" width="141" height="44" rx="5" fill="#fffdf9" stroke="#6b443d"/>
+  <text style="font-size:12.5px;" x="667" y="159" class="vdark" font-size="12.5">0.008</text>
+
+  <rect x="38" y="182" width="104" height="44" rx="6" fill="#fffdf9" stroke="#6b443d" stroke-width="1.6"/>
+  <text style="font-size:12px;" x="90" y="208" class="vdark" font-size="12" font-weight="700">~Cavity (0.800)</text>
+  <rect x="150" y="182" width="141" height="44" rx="5" fill="#f8e9e5" stroke="#702d3c"/>
+  <text style="font-size:12.5px;" x="220" y="209" class="vdark" font-size="12.5">0.016</text>
+  <rect x="299" y="182" width="141" height="44" rx="5" fill="#f8e9e5" stroke="#702d3c"/>
+  <text style="font-size:12.5px;" x="369" y="209" class="vdark" font-size="12.5">0.064</text>
+  <rect x="448" y="182" width="141" height="44" rx="5" fill="#fffdf9" stroke="#6b443d"/>
+  <text style="font-size:12.5px;" x="518" y="209" class="vdark" font-size="12.5">0.144</text>
+  <rect x="597" y="182" width="141" height="44" rx="5" fill="#fffdf9" stroke="#6b443d"/>
+  <text style="font-size:12.5px;" x="667" y="209" class="vdark" font-size="12.5">0.576</text>
+</svg></div><figcaption>Figure 4.2: Complete 2x2x2 Full Joint Distribution over Cavity, Toothache, and Catch.</figcaption></figure>
+  <div class="deepwalk">
+    <h3>Worked Numerical — Complete 5-Part Full Joint Evaluation (MSRIT SEE Feb 2024 Q7a &amp; May 2023 Q8a)</h3>
+    <div class="step"><strong>Given Table (Figure 4.2):</strong> \(\mathbf{P}(\text{Cavity}, \text{Toothache}, \text{Catch})\) spanning all \(2^3 = 8\) atomic cells summing to \(1.000\).</div>
+    <div class="step"><strong>1. \(P(\text{toothache})\):</strong> Sum all 4 Toothache cells:<br>
+    \(0.108 + 0.012 + 0.016 + 0.064 = \mathbf{0.200}\).</div>
+    <div class="step"><strong>2. \(P(\text{Cavity})\):</strong> Sum Cavity row:<br>
+    \(0.108 + 0.012 + 0.072 + 0.008 = \mathbf{0.200}\) (so vector \(\mathbf{P}(\text{Cavity}) = \langle 0.200, 0.800 \rangle\)).</div>
+    <div class="step"><strong>3. \(P(\text{Toothache} \mid \text{Cavity})\):</strong><br>
+    \(\frac{P(T \land C)}{P(C)} = \frac{0.108 + 0.012}{0.200} = \frac{0.120}{0.200} = \mathbf{0.600}\).</div>
+    <div class="step"><strong>4. \(\mathbf{P}(\text{Cavity} \mid \text{toothache} \lor \text{catch})\):</strong> Evidence \((T \lor \text{Catch})\) excludes only the 2 \(\neg T \land \neg\text{Catch}\) cells:<br>
+    \(P(C \land (T \lor \text{Catch})) = 0.108 + 0.012 + 0.072 = 0.192\); \(P(\neg C \land (T \lor \text{Catch})) = 0.016 + 0.064 + 0.144 = 0.224\).<br>
+    Total \(P(T \lor \text{Catch}) = 0.192 + 0.224 = 0.416\). Dividing by \(0.416\) gives \(\langle \mathbf{0.4615}, \mathbf{0.5385} \rangle\) (i.e. \(\frac{6}{13} \approx 0.4615\)).</div>
+    <div class="step"><strong>5. SEE May 2023 Q8a Variant — \(P(\text{Cavity} \lor \text{toothache})\):</strong><br>
+    Sum 6 union cells: \(0.200 + 0.016 + 0.064 = \mathbf{0.280}\) (verifies Inclusion–Exclusion: \(0.200 + 0.200 - 0.120 = 0.280\)).</div>
+    <div class="result">All 5 marginal and conditional queries derived cleanly via atomic cell summation!</div>
+  </div>
+  <div class="pyq">
+    <div class="meta">PYQ &middot; MSRIT SEE Feb 2024 Q7a &amp; May 2023 Q8a &middot; Unit IV (08 Marks)</div>
+    <h4>Given the Cavity / Toothache / Catch Full Joint Distribution table, compute (i) P(toothache), (ii) P(Cavity), (iii) P(Toothache|Cavity), (iv) P(Cavity|toothache v catch), and P(Cavity v toothache).</h4>
+    <p><strong>Model Answer:</strong> Enumerate matching atomic cells for each event explicitly, marginalize out hidden variables, and normalize conditionals via \(\alpha = 1/P(\mathbf{e})\) showing \(0.200\), \(0.200\), \(0.600\), \(0.4615\), and \(0.280\).</p>
+    <div class="answer">Always check that your conditioning numerator sums to a subset of your evidence denominator!</div>
+  </div>
+</section>
+      <section class="note-section" id="bayes-rule-naive">
+  <div class="kicker">Section 03 &middot; Belief Revision</div>
+  <h2 class="section-title">3. Law of Total Probability, Bayes' Theorem &amp; Naive Bayes</h2>
+  <p>
+    Because storing \(2^n - 1\) joint entries explodes past \(n=30\) variables, practical probabilistic systems exploit <strong>Conditional Independence</strong> given a cause \(C\): \(P(E_1, E_2 \mid C) = P(E_1 \mid C) P(E_2 \mid C)\) (Toothache and Catch are independent once Cavity is known!). Combining Conditional Independence with the Law of Total Probability produces <strong>Bayes' Theorem</strong>:
+  </p>
+  <div class="formula math-equation">
+    <div class="equation-heading">Bayes' Theorem &amp; Naive Bayes Model</div>
+    <div class="math-render">\[P(H \mid E) = \frac{P(E \mid H)\,P(H)}{P(E)}, \qquad P(E) = \sum_{i} P(E \mid H_i)P(H_i) \qquad\Big|\qquad \mathbf{P}(C \mid e_1,\dots,e_n) = \alpha\,\mathbf{P}(C)\prod_{i=1}^n \mathbf{P}(e_i \mid C)\]</div>
+  </div>
+  <ul>
+    <li><strong>Four Roles in Bayes Update:</strong> <strong>Prior \(P(H)\)</strong> (initial belief before evidence), <strong>Likelihood \(P(E \mid H)\)</strong> (how expected evidence is if \(H\) holds), <strong>Evidence \(P(E)\)</strong> (normalizer across all hypotheses), and <strong>Posterior \(P(H \mid E)\)</strong> (updated belief guiding decisions).</li>
+    <li><strong>Why Reverse Causal Knowledge?</strong> Causal quantities like \(P(\text{Symptom} \mid \text{Disease})\) stay invariant across regions/clinics, whereas diagnostic queries \(P(\text{Disease} \mid \text{Symptom})\) depend heavily on local epidemic prevalence \(P(\text{Disease})\).</li>
+  </ul>
+  <figure class="visual-figure"><div class="visual-frame"><svg viewBox="0 0 780 215" role="img" aria-label="Iterative Bayesian Belief Update Cycle">
+  <defs>
+    <marker id="aiu4c-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#6b443d"/>
+    </marker>
+    <marker id="aiu4c-grn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2f7a53"/>
+    </marker>
+  </defs>
+  <rect x="18" y="14" width="744" height="186" rx="12" fill="#fbf6ee" stroke="#6b443d" stroke-width="1.8"/>
+  <text style="font-size:13.5px;" x="390" y="38" class="vdark" font-size="13.5" font-weight="700">Iterative Bayesian Belief-Updating Loop (Prior -&gt; Posterior -&gt; Action)</text>
+
+  <rect x="34" y="64" width="124" height="72" rx="8" fill="#fffdf9" stroke="#6b443d" stroke-width="1.6"/>
+  <text style="font-size:12px;" x="96" y="88" class="vdark" font-size="12" font-weight="700">1. Prior P(H)</text>
+  <text x="96" y="110" class="vnote">Initial belief</text>
+  <text x="96" y="126" class="vnote">e.g. Rain=30%</text>
+
+  <rect x="180" y="64" width="124" height="72" rx="8" fill="#fff5e9" stroke="#9e6232" stroke-width="1.8"/>
+  <text style="font-size:12px;" x="242" y="88" class="vdark" font-size="12" font-weight="700">2. Evidence E</text>
+  <text x="242" y="110" class="vnote">Observe sensor/</text>
+  <text x="242" y="126" class="vnote">test result</text>
+
+  <rect x="326" y="64" width="128" height="72" rx="8" fill="#fff5e9" stroke="#9e6232" stroke-width="1.8"/>
+  <text style="font-size:12px;" x="390" y="88" class="vdark" font-size="12" font-weight="700">3. Likelihood</text>
+  <text x="390" y="110" class="vnote">Model P(E | H)</text>
+  <text x="390" y="126" class="vnote">&amp; P(E | ~H)</text>
+
+  <rect x="476" y="64" width="132" height="72" rx="8" fill="#d7e6dc" stroke="#2f7a53" stroke-width="2"/>
+  <text style="font-size:12px;" x="542" y="88" class="vdark" font-size="12" font-weight="700" fill="#2f7a53">4. Posterior</text>
+  <text x="542" y="110" class="vnote">Bayes Update</text>
+  <text x="542" y="126" class="vnote">P(H | E)</text>
+
+  <rect x="630" y="64" width="114" height="72" rx="8" fill="#f8e9e5" stroke="#702d3c" stroke-width="1.8"/>
+  <text style="font-size:12px;" x="687" y="88" class="vdark" font-size="12" font-weight="700" fill="#702d3c">5. Decision</text>
+  <text x="687" y="110" class="vnote">Act if above</text>
+  <text x="687" y="126" class="vnote">MEU threshold</text>
+
+  <line x1="158" y1="100" x2="174" y2="100" stroke="#6b443d" stroke-width="1.8" marker-end="url(#aiu4c-arr)"/>
+  <line x1="304" y1="100" x2="320" y2="100" stroke="#6b443d" stroke-width="1.8" marker-end="url(#aiu4c-arr)"/>
+  <line x1="454" y1="100" x2="470" y2="100" stroke="#6b443d" stroke-width="1.8" marker-end="url(#aiu4c-arr)"/>
+  <line x1="608" y1="100" x2="624" y2="100" stroke="#6b443d" stroke-width="1.8" marker-end="url(#aiu4c-arr)"/>
+
+  <path d="M 542 136 L 542 174 L 96 174 L 96 142" fill="none" stroke="#2f7a53" stroke-width="1.8" marker-end="url(#aiu4c-grn)"/>
+  <text x="319" y="166" class="vlabel" fill="#2f7a53">Today's Posterior becomes tomorrow's Prior as fresh evidence arrives</text>
+</svg></div><figcaption>Figure 4.3: Five-stage iterative Bayesian belief-updating cycle connecting Prior, Evidence, Likelihood, Posterior, and Action.</figcaption></figure>
+
+  <div class="deepwalk">
+    <h3>Worked Numericals — Two Classic Medical Base-Rate Paradox Calculations</h3>
+    <div class="step"><strong>Case A (Faculty Bayes Slides):</strong> Prior disease prevalence \(P(D) = 1\% = 0.01\), True Positive sensitivity \(P(+ \mid D) = 90\% = 0.90\), False Positive rate \(P(+ \mid \neg D) = 5\% = 0.05\).<br>
+    1. Law of Total Probability: \(P(+) = (0.90 \times 0.01) + (0.05 \times 0.99) = 0.0090 + 0.0495 = \mathbf{0.0585}\).<br>
+    2. Bayes' Theorem: \(P(D \mid +) = \frac{0.0090}{0.0585} = \mathbf{0.1538 \;(15.38\%)}\).</div>
+    <div class="step"><strong>Case B (Ultra-Rare Screening, 1 in 1,000):</strong> Suppose \(P(D) = 0.001\), sensitivity \(P(+ \mid D) = 0.99\), false-positive rate \(P(+ \mid \neg D) = 0.05\).<br>
+    1. \(P(+) = (0.99)(0.001) + (0.05)(0.999) = 0.00099 + 0.04995 = 0.05094\).<br>
+    2. \(P(D \mid +) = \frac{0.00099}{0.05094} = \mathbf{0.0194 \;(1.94\%)}\).</div>
+    <div class="result">Takeaway: Even a 90–99% accurate test leaves 85%–98% of initial positive alarms as false positives when disease prevalence is small — hence iterative follow-up tests use today's posterior as the next prior!</div>
+  </div>
+
+  <div class="pyq">
+    <div class="meta">PYQ &middot; MSRIT SEE May 2023 Q7a/b &amp; 2025 Q7c &middot; Unit IV (08 Marks)</div>
+    <h4>(a) Derive Bayes' Theorem, define prior/likelihood/evidence/posterior, and show why a positive screening test can yield a surprisingly low posterior probability. (b) State the Maximum Expected Utility (MEU) decision principle.</h4>
+    <p><strong>Model Answer:</strong> Derive Bayes' rule by equating two forms of the Product Rule \(P(H \mid E)P(E) = P(E \mid H)P(H)\), walk through Case A (\(15.38\%\)) or Case B (\(1.94\%\)) demonstrating false-positive dominance over rare priors, and conclude with \(\text{action}^* = \arg\max_a \sum_{s'} P(\text{Result}(a)=s' \mid a, \mathbf{e}) U(s')\).</p>
+    <div class="answer">Also mention Naive Bayes applications: spam filtering, multi-symptom medical diagnosis, and sentiment text classification.</div>
+  </div>
 </section>
       <section class="note-section" id="bayesian-networks">
-<div class="kicker">Compact conditional independence &amp; graphical inference</div>
-<h2 class="section-title">3. Bayesian Networks (Belief Networks)</h2>
-<p>Storing a full joint table for \(n\) binary variables takes \(O(2^n)\) entries (<code>1,048,576</code> numbers for 20 variables!). A <strong>Bayesian Network</strong> exploits local <em>conditional independence</em> using a Directed Acyclic Graph (DAG) where each node stores only its local <strong>Conditional Probability Table (CPT)</strong> given its immediate parents, factoring the full joint distribution as:</p>
+  <div class="kicker">Section 04 &middot; Graphical Models</div>
+  <h2 class="section-title">4. Bayesian Networks: DAG Factorization, Markov Blanket &amp; Inference</h2>
+  <p>
+    A <strong>Bayesian Network (Belief Network)</strong> encodes complex joint distributions concisely as a <strong>Directed Acyclic Graph (DAG)</strong>:
+  </p>
+  <ul>
+    <li><strong>Nodes:</strong> Random variables (e.g., <code>Burglary</code>, <code>Alarm</code>, or <code>Rain</code>, <code>WetGround</code>, <code>OutdoorActivity</code>).</li>
+    <li><strong>Directed Edges:</strong> Direct probabilistic influence from parents to children (note: arrows express modeled conditional dependency, which does not automatically prove physical causation unless causally validated, and cycles are forbidden!).</li>
+    <li><strong>Conditional Probability Tables (CPTs):</strong> Every node \(X_i\) stores \(\mathbf{P}(X_i \mid \text{Parents}(X_i))\) (root nodes store priors like \(P(\text{Rain}=\text{Yes}) = 0.30\); child nodes store local conditionals like \(P(\text{WetGround}=\text{Yes} \mid \text{Rain}=\text{Yes}) = 0.90\) vs \(0.10\) if \(\text{No}\)).</li>
+  </ul>
+  <div class="formula math-equation">
+    <div class="equation-heading">Chain Factorization &amp; Parameter Compression</div>
+    <div class="math-render">\[P(X_1, X_2, \dots, X_n) = \prod_{i=1}^n P(X_i \mid \text{Parents}(X_i))\]</div>
+  </div>
+  <figure class="visual-figure"><div class="visual-frame"><svg viewBox="0 0 780 305" role="img" aria-label="Burglary Earthquake Alarm Bayesian Network DAG and CPTs">
+  <defs>
+    <marker id="aiu4b-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#6b443d"/>
+    </marker>
+  </defs>
+  <rect x="18" y="14" width="744" height="276" rx="12" fill="#fbf6ee" stroke="#6b443d" stroke-width="1.8"/>
+  <text style="font-size:13.5px;" x="390" y="38" class="vdark" font-size="13.5" font-weight="700">Bayesian Network DAG: Pearl's Alarm Network (Left) &amp; Rain–WetGround Model (Right)</text>
 
-<div class="formula math-equation"><div class="equation-heading">Bayesian Network Chain Factorization Law</div><div class="math-render">\[P(X_1, X_2, \dots, X_n) = \prod_{i=1}^{n} P\!\left(X_i \mid \mathrm{Parents}(X_i)\right)\]</div></div>
+  <!-- Left: Pearl Alarm Network -->
+  <rect x="85" y="54" width="146" height="48" rx="8" fill="#fff5e9" stroke="#9e6232" stroke-width="1.8"/>
+  <text style="font-size:11.5px;" x="158" y="74" class="vdark" font-size="11.5" font-weight="700">Burglary (B)</text>
+  <text x="158" y="91" class="vnote">P(B=T) = 0.001</text>
 
-<figure class="visual-figure" role="group" aria-label="Russell & Norvig Burglary-Earthquake-Alarm Bayesian Network DAG"><div class="visual-frame"><svg viewBox="0 0 840 195" role="img" aria-label="Burglary and Earthquake cause Alarm which causes JohnCalls and MaryCalls reducing full joint from 31 parameters to 10">
-<defs><marker id="bnarr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#986b60"/></marker></defs>
-<g fill="#702d3c" stroke="#4b2028" stroke-width="1.4">
-<rect x="65" y="20" width="145" height="44" rx="9"/><rect x="275" y="20" width="155" height="44" rx="9"/>
-<rect x="170" y="92" width="150" height="44" rx="9" fill="#55715e" stroke="#364b3d"/>
-<rect x="65" y="142" width="145" height="40" rx="8"/><rect x="275" y="142" width="155" height="40" rx="8"/>
-</g>
-<g class="vtext" font-size="11.5" font-weight="bold">
-<text x="137" y="46">Burglary (B)</text><text x="352" y="46">Earthquake (E)</text>
-<text x="245" y="118">Alarm (A)</text>
-<text x="137" y="166">JohnCalls (J)</text><text x="352" y="166">MaryCalls (M)</text>
-</g>
-<g class="vedge" marker-end="url(#bnarr)">
-<path d="M165 64 L220 90"/><path d="M325 64 L270 90"/>
-<path d="M210 136 L160 142"/><path d="M280 136 L330 142"/>
-</g>
-<rect x="465" y="22" width="350" height="155" rx="11" fill="#eadbd1" stroke="#b88d78" stroke-width="1.4"/>
-<text x="640" y="47" class="vdark" font-size="12.5" font-weight="bold">Exact CPT Parameters (10 vs 31)</text>
-<text x="640" y="74" class="vdark" font-size="11.2">P(B=T) = 0.001   |   P(E=T) = 0.002</text>
-<text x="640" y="96" class="vdark" font-size="11.2">P(A | B,E): (T,T)=0.95, (T,F)=0.94,</text>
-<text x="640" y="116" class="vdark" font-size="11.2">(F,T)=0.29, (F,F)=0.001</text>
-<text x="640" y="139" class="vdark" font-size="11.2">P(J|A): T-&gt;0.90, F-&gt;0.05 | P(M|A): T-&gt;0.70, F-&gt;0.01</text>
-<text x="640" y="162" class="vdark" font-size="10.8" font-weight="bold">Indep: JohnCalls _|_ MaryCalls | Alarm</text>
-</svg></div><figcaption>Classic 5-node Alarm Bayesian Network demonstrating conditional independence (<code>JohnCalls</code> independent of <code>Burglary</code> and <code>MaryCalls</code> given <code>Alarm</code>) and parameter compression.</figcaption></figure>
+  <rect x="275" y="54" width="146" height="48" rx="8" fill="#fff5e9" stroke="#9e6232" stroke-width="1.8"/>
+  <text style="font-size:11.5px;" x="348" y="74" class="vdark" font-size="11.5" font-weight="700">Earthquake (E)</text>
+  <text x="348" y="91" class="vnote">P(E=T) = 0.002</text>
 
-<div class="deepwalk" id="dw-bayes-net">
-<h3 class="subsection-title">Step-by-step worked numerical: Joint Event Probability in the Alarm Bayesian Network</h3>
-<p>Compute \(P(J=T, M=T, A=T, B=F, E=F)\) — both neighbors call when the alarm triggers by false alarm (no burglary, no earthquake):</p>
-<div class="step"><strong>Step 1 — Write DAG Product Rule:</strong> \(P(j,m,a,\neg b,\neg e) = P(j \mid a)\, P(m \mid a)\, P(a \mid \neg b,\neg e)\, P(\neg b)\, P(\neg e)\).</div>
-<div class="step"><strong>Step 2 — Substitute CPT values:</strong> \(0.90 \times 0.70 \times 0.001 \times (1 - 0.001) \times (1 - 0.002) = 0.63 \times 0.001 \times 0.999 \times 0.998 \approx \mathbf{0.000628}\).</div>
-<div class="result"><strong>Inference Insight:</strong> Exact Bayesian inference queries like \(P(B \mid j, m)\) marginalize out hidden variables (<code>A, E</code>) via Variable Elimination; large BNs use approximate MCMC / Gibbs Sampling!</div>
-</div>
+  <rect x="155" y="128" width="196" height="68" rx="8" fill="#f8e9e5" stroke="#702d3c" stroke-width="2"/>
+  <text style="font-size:12px;" x="253" y="148" class="vdark" font-size="12" font-weight="700" fill="#702d3c">Alarm (A)</text>
+  <text x="253" y="165" class="vnote">TT: 0.95 | TF: 0.94</text>
+  <text x="253" y="182" class="vnote">FT: 0.29 | FF: 0.001</text>
 
-<div class="pyq"><div class="meta">PYQ · SEE 24ISE552 Model U4 &amp; R&amp;N Ch. 13 Bank (6–8m)</div>
-<h4>Define a Bayesian Network, list its syntactic &amp; semantic components, and compute a factored joint probability using CPTs.</h4>
-<p>State the two BN components (DAG edges encoding causal influence + local CPT per node), highlight parameter reduction from \(2^n-1\) to linear in \(n\) for sparse graphs, and solve a concrete 4-node or 5-node joint probability product.</p>
-</div>
+  <rect x="65" y="226" width="166" height="48" rx="8" fill="#d7e6dc" stroke="#2f7a53" stroke-width="1.8"/>
+  <text style="font-size:11.5px;" x="148" y="246" class="vdark" font-size="11.5" font-weight="700">JohnCalls (J)</text>
+  <text x="148" y="264" class="vnote">P(J|A)=0.90, ~A:0.05</text>
+
+  <rect x="275" y="226" width="166" height="48" rx="8" fill="#d7e6dc" stroke="#2f7a53" stroke-width="1.8"/>
+  <text style="font-size:11.5px;" x="358" y="246" class="vdark" font-size="11.5" font-weight="700">MaryCalls (M)</text>
+  <text x="358" y="264" class="vnote">P(M|A)=0.70, ~A:0.01</text>
+
+  <line x1="175" y1="102" x2="215" y2="124" stroke="#6b443d" stroke-width="1.8" marker-end="url(#aiu4b-arr)"/>
+  <line x1="330" y1="102" x2="290" y2="124" stroke="#6b443d" stroke-width="1.8" marker-end="url(#aiu4b-arr)"/>
+  <line x1="215" y1="196" x2="165" y2="222" stroke="#6b443d" stroke-width="1.8" marker-end="url(#aiu4b-arr)"/>
+  <line x1="290" y1="196" x2="340" y2="222" stroke="#6b443d" stroke-width="1.8" marker-end="url(#aiu4b-arr)"/>
+
+  <line x1="486" y1="54" x2="486" y2="274" stroke="#6b443d" stroke-dasharray="4 4" stroke-width="1.4"/>
+
+  <!-- Right: Rain -> Wet Ground & Outdoor Activity -->
+  <rect x="556" y="64" width="150" height="48" rx="8" fill="#fff5e9" stroke="#9e6232" stroke-width="1.8"/>
+  <text style="font-size:12px;" x="631" y="84" class="vdark" font-size="12" font-weight="700">Rain (R)</text>
+  <text x="631" y="102" class="vnote">Prior P(R=Yes)=0.30</text>
+
+  <rect x="512" y="156" width="110" height="62" rx="7" fill="#d7e6dc" stroke="#2f7a53" stroke-width="1.8"/>
+  <text style="font-size:11px;" x="567" y="177" class="vdark" font-size="11" font-weight="700">Wet Ground</text>
+  <text x="567" y="195" class="vnote">R=Y: 0.90</text>
+  <text x="567" y="210" class="vnote">R=N: 0.10</text>
+
+  <rect x="636" y="156" width="110" height="62" rx="7" fill="#f8e9e5" stroke="#702d3c" stroke-width="1.8"/>
+  <text style="font-size:11px;" x="691" y="177" class="vdark" font-size="11" font-weight="700">Outdoor Act.</text>
+  <text x="691" y="195" class="vnote">Conditionally</text>
+  <text x="691" y="210" class="vnote">Indep. | Rain</text>
+
+  <line x1="605" y1="112" x2="575" y2="152" stroke="#6b443d" stroke-width="1.8" marker-end="url(#aiu4b-arr)"/>
+  <line x1="657" y1="112" x2="685" y2="152" stroke="#6b443d" stroke-width="1.8" marker-end="url(#aiu4b-arr)"/>
+  <text x="631" y="250" class="vnote">Joint: P(R) P(W|R) P(O|R)</text>
+</svg></div><figcaption>Figure 4.4: Judea Pearl Alarm Network reducing 32 joint rows to 10 CPT entries alongside the Rain–WetGround–OutdoorActivity BN.</figcaption></figure>
+  <ul>
+    <li><strong>Exponential Space Savings:</strong> A 30-variable binary system with at most \(k=5\) parents per node shrinks from \(2^{30}-1 \approx 10^9\) joint entries down to at most \(30 \times 2^5 = 960\) CPT numbers!</li>
+    <li><strong>Markov Blanket Property:</strong> Node \(X\) is conditionally independent of EVERY other node in the DAG given its <strong>Markov Blanket</strong>: (1) its Parents, (2) its Children, and (3) its Children's other Parents (which trigger <em>explaining away</em> interactions!).</li>
+  </ul>
+
+  <div class="deepwalk">
+    <h3>Worked Trace — Exact Joint &amp; Conditional Query \(P(B \mid j, m)\) on Pearl's Alarm Network</h3>
+    <div class="step"><strong>1. Single Atomic Event \(P(j, m, a, \neg b, \neg e)\):</strong> Multiply one factor per node along DAG topology:<br>
+    \(P(j\mid a)\,P(m\mid a)\,P(a\mid \neg b,\neg e)\,P(\neg b)\,P(\neg e) = 0.90 \times 0.70 \times 0.001 \times 0.999 \times 0.998 = \mathbf{0.0006281}\).</div>
+    <div class="step"><strong>2. Exact Enumeration \(\mathbf{P}(B \mid j, m)\):</strong> Sum out hidden Earthquake \(E\) and Alarm \(A\):<br>
+    \(P(b, j, m) = P(b)\sum_e P(e)\sum_a P(a\mid b,e)P(j\mid a)P(m\mid a) = 0.001 \times [0.002(0.95\cdot 0.63 + 0.05\cdot 0.0005) + 0.998(0.94\cdot 0.63 + 0.06\cdot 0.0005)] \approx \mathbf{0.0005922}\).<br>
+    Repeating cleanly for \(\neg b\) gives \(P(\neg b, j, m) \approx \mathbf{0.0014919}\) (mostly occasional false alarms without burglary).</div>
+    <div class="result">Normalizing: \(\mathbf{P}(B \mid j, m) = \alpha \langle 0.0005922, 0.0014919 \rangle \approx \langle \mathbf{0.284}, \mathbf{0.716} \rangle\) — both neighbors calling leaps Burglary probability 284&times; from \(0.1\%\) to \(28.4\%\)!</div>
+  </div>
+  <p>
+    <strong>Real-World Bayesian Network Applications:</strong> Spam email filtering (scoring words/links/senders), multi-symptom medical diagnosis, weather forecasting with live radar, fault root-cause detection in networks, robotic SLAM localization, and quantitative risk analysis.
+  </p>
+
+  <div class="deepwalk">
+    <h3>Worked BN Diagnostic Inversion — Faculty <code>Rain &rarr; WetGround</code> Model</h3>
+    <div class="step"><strong>Model CPTs:</strong> Root prior \(P(\text{Rain}=\text{Yes}) = 0.30\), \(P(\text{Rain}=\text{No}) = 0.70\). Child CPT: \(P(\text{Wet}=\text{Yes} \mid \text{Rain}=\text{Yes}) = 0.90\), \(P(\text{Wet}=\text{Yes} \mid \text{Rain}=\text{No}) = 0.10\).</div>
+    <div class="step"><strong>Total Probability of Observing Wet Ground:</strong><br>
+    \(P(\text{Wet}=\text{Yes}) = (0.90)(0.30) + (0.10)(0.70) = 0.270 + 0.070 = \mathbf{0.340}\).</div>
+    <div class="result"><strong>Posterior Given Dark Wet Ground:</strong> \(P(\text{Rain}=\text{Yes} \mid \text{Wet}=\text{Yes}) = \frac{0.270}{0.340} = \mathbf{0.7941\;(79.41\%)}\) — once above an umbrella threshold (e.g., \(0.70\)), the rational decision-theoretic agent triggers action <code>CarryUmbrella</code>!</div>
+  </div>
+
+  <div class="pyq">
+    <div class="meta">PYQ &middot; MSRIT <code>24ISE552</code> &amp; Study Pack Q4 &middot; Unit IV (08 Marks)</div>
+    <h4>Define a Bayesian Network cleanly explaining its DAG components, joint factorization theorem, and Markov Blanket property. Trace exact enumeration for Burglary given calls from John and Mary.</h4>
+    <p><strong>Model Answer:</strong> Define Nodes (variables), Directed Edges (conditional dependencies without directed cycles), and local CPTs; write \(P(X_1,\dots,X_n) = \prod_i P(X_i \mid \text{Parents}(X_i))\) highlighting exponential compression (\(O(2^n) \to O(n 2^k)\)); specify Markov Blanket (Parents + Children + Children's other Parents); and execute exact elimination of \(E\) and \(A\) over Pearl's Alarm Network showing \(\mathbf{P}(B \mid j,m) = \langle 0.284, 0.716\rangle\).</p>
+    <div class="answer">Important distinction: Bayes' Theorem is the formula, Bayesian Reasoning is the belief-update cycle, and a Bayesian Network is the graphical model uniting variables!</div>
+  </div>
 </section>
-      <section class="note-section" id="genai-transformers">
-<div class="kicker">Discriminative vs Generative, Self-Attention &amp; Foundation Models</div>
-<h2 class="section-title">4. Generative AI, Transformers, LLMs &amp; foundation models</h2>
-<p>While <strong>Discriminative AI</strong> learns decision boundaries modeling posterior probability \(P(Y \mid X)\) (Logistic Regression, ResNet image classifiers), <strong>Generative AI</strong> learns the underlying data distribution \(P(X)\) or joint \(P(X,Y)\) to synthesize realistic text, code, images, and audio.</p>
-
-<div class="formula math-equation"><div class="equation-heading">Autoregressive Next-Token Likelihood &amp; Scaled Dot-Product Self-Attention (Transformers)</div><div class="math-render">\[P(w_1,\dots,w_T) = \prod_{t=1}^{T} P(w_t \mid w_1,\dots,w_{t-1}),\qquad \mathrm{Attention}(Q,K,V) = \mathrm{softmax}\!\left(\frac{Q K^T}{\sqrt{d_k}}\right)V\]</div></div>
-
-<figure class="visual-figure" role="group" aria-label="High-level Decoder-Only Transformer LLM pipeline"><div class="visual-frame"><svg viewBox="0 0 840 190" role="img" aria-label="Tokenize prompt -> Token + Positional Embeddings -> N Transformer Layers (Causal Self-Attention + FFN) -> Softmax Next Token">
-<defs><marker id="trarr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#986b60"/></marker></defs>
-<g fill="#702d3c" stroke="#4b2028" stroke-width="1.4">
-<rect x="20" y="42" width="135" height="82" rx="9"/><rect x="180" y="42" width="150" height="82" rx="9"/>
-<rect x="355" y="34" width="225" height="98" rx="10" fill="#55715e" stroke="#364b3d"/>
-<rect x="605" y="42" width="110" height="82" rx="9"/><rect x="735" y="42" width="85" height="82" rx="9" fill="#eadbd1" stroke="#b88d78"/>
-</g>
-<g class="vtext" font-size="11.2">
-<text x="87" y="72" font-weight="bold">1. Tokenizer</text><text x="87" y="92">BPE subwords</text><text x="87" y="110">(IDs t_1..t_n)</text>
-<text x="255" y="72" font-weight="bold">2. Embeddings</text><text x="255" y="92">Token Vector +</text><text x="255" y="110">Positional Enc.</text>
-<text x="467" y="60" font-weight="bold">3. Nx Transformer Blocks</text>
-<text x="467" y="80">Multi-Head Self-Attention (Q,K,V)</text>
-<text x="467" y="98">+ LayerNorm + Residual + FFN</text>
-<text x="467" y="116">(Parallel across context!)</text>
-<text x="660" y="72" font-weight="bold">4. LM Head</text><text x="660" y="92">Linear + Softmax</text><text x="660" y="110">over vocab V</text>
-</g>
-<text x="777" y="76" class="vdark" font-size="11.5" font-weight="bold">Sampled</text><text x="777" y="96" class="vdark" font-size="11.5" font-weight="bold">Token w_t</text>
-<g class="vedge" marker-end="url(#trarr)"><path d="M155 83 H177"/><path d="M330 83 H352"/><path d="M580 83 H602"/><path d="M715 83 H732"/></g>
-<text x="420" y="164" class="vnote" font-size="11">Lifecycle: Self-Supervised Pre-training (Next-Token Loss) -&gt; Supervised Fine-Tuning (SFT) -&gt; RLHF / Alignment -&gt; RAG Assistant.</text>
-</svg></div><figcaption>High-level Transformer LLM inference loop: parallel Multi-Head Self-Attention weights every context token's relevance via Query-Key dot products.</figcaption></figure>
-
-<div class="table-wrap"><table>
-<tr><th>Concept</th><th>Technical Definition</th><th>Representative Models / Role</th></tr>
-<tr><td><strong>Generative vs Discriminative</strong></td><td>Generative models joint/prior \(P(X,Y)\) to sample new data; Discriminative fits boundary \(P(Y \mid X)\)</td><td>GPT / Diffusion vs SVM / ResNet / Logistic Regression</td></tr>
-<tr><td><strong>Transformer Architecture</strong></td><td>Replaces sequential RNN recurrence with parallel Multi-Head Self-Attention (<code>O(n^2)</code> context) + FFN</td><td>Encoder (BERT), Decoder-only (GPT/Llama/Claude), Enc-Dec (T5)</td></tr>
-<tr><td><strong>Foundation Models</strong></td><td>Billion-parameter models pre-trained on internet-scale unlabeled corpora, adapted to myriad downstream tasks</td><td>GPT-4, Gemini, Claude, Llama 3 via zero/few-shot or LoRA fine-tuning</td></tr>
-<tr><td><strong>Multimodal AI &amp; Assistants</strong></td><td>Projects text, image patches (<code>ViT</code>), audio, and code into shared latent space + integrates external tools/RAG</td><td>Vision-Language models, voice assistants, coding copilots with search</td></tr>
-</table></div>
-
-<div class="deepwalk" id="dw-attention-softmax">
-<h3 class="subsection-title">Step-by-step worked numerical: Scaled Dot-Product Self-Attention &amp; Softmax Temperature</h3>
-<div class="step"><strong>1. Attention Score Calculation (<code>d_k = 4</code>, so \(\sqrt{d_k} = 2\)):</strong>
-Suppose Query vector \(q_{\text{it}} = [2, 0, 1, 0]\) attends to two Keys: \(k_{\text{robot}} = [2, 1, 2, 0]\) and \(k_{\text{pizza}} = [0, 1, 0, 2]\).
-Dot products: \(q \cdot k_{\text{robot}} = 4 + 0 + 2 + 0 = 6 \implies 6/\sqrt{4} = \mathbf{3.0}\); \(q \cdot k_{\text{pizza}} = 0 \implies \mathbf{0.0}\).
-Softmax attention weights: \(w_{\text{robot}} = \frac{e^3}{e^3 + e^0} = \frac{20.09}{21.09} \approx \mathbf{0.953}\), \(w_{\text{pizza}} \approx \mathbf{0.047}\) — strongly resolving <code>"it"</code> to <code>"robot"</code>!</div>
-<div class="step"><strong>2. Decoding Temperature \(T\) Effect:</strong> Next-token logits are divided by \(T\) inside softmax: \(P_i = \frac{e^{z_i/T}}{\sum_j e^{z_j/T}}\). Low temperature (\(T \approx 0.1\)) gives deterministic, factual code/SQL; high temperature (\(T \approx 1.0\)) flattens probabilities for creative brainstorming.</div>
-</div>
-
-<div class="pyq"><div class="meta">PYQ · 24ISE552 Unit IV Core Syllabus &amp; GenAI Assessment Questions (6–10m)</div>
-<h4>Contrast Generative vs Discriminative AI, explain Transformer Self-Attention at a high level, and define Foundation Models, Multimodal AI, and LLM Assistants.</h4>
-<p>Diagram the token-to-attention-to-softmax pipeline, explain why Self-Attention eliminates RNN sequential bottlenecks via \(Q,K,V\) projections + positional encoding, and show how RAG grounds AI Assistants with live documents.</p>
-</div>
+      <section class="note-section" id="ontology-rl-bridge">
+  <div class="kicker">Section 05 &middot; MSRIT Legacy PYQ Bridge</div>
+  <h2 class="section-title">5. Legacy PYQ Bridge: Ontologies, Event Calculus &amp; Reinforcement Learning</h2>
+  <p>
+    MSRIT <code>23IS52 / IS52</code> SEE papers (2023–2025) occasionally examine Ontological Categories, Event Calculus, and Reinforcement Learning under Unit IV. Keep these crisp exam-ready formulations at hand:
+  </p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Legacy PYQ Topic &amp; Year</th><th>Core Formalism &amp; High-Scoring Exam Points</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Categories, Objects &amp; Upper Ontology</strong><br>(Feb 2024 Q7b, Q8a)</td><td>Organizes general world categories in an <strong>Upper Ontology</strong> tree (<code>Thing &rarr; PhysicalObjects &rarr; LivingThings &amp; Events</code>). Encode categories either as unary predicates (<code>Basketball(b)</code>) or <strong>Reified Objects</strong> (<code>Member(BB9, Basketballs)</code>, <code>Subset(Basketballs, Balls)</code>), supporting property inheritance, <code>Disjoint</code>, exhaustive <code>Partition</code>, transitive <code>PartOf</code>, and physical <code>Measures</code> (<code>Diameter(BB9) = Inches(9.5)</code>).</td></tr>
+        <tr><td><strong>Event Calculus &amp; Fluents</strong><br>(Feb 2024 Q8b)</td><td>Handles continuous time intervals and concurrent actions cleanly where discrete Situation Calculus struggles! Predicates: <code>T(f, t)</code> (fluent \(f\) true at time \(t\)), <code>Happens(e, t)</code>, <code>Initiates(e, f, t)</code>, <code>Terminates(e, f, t)</code>, and <code>Clipped(f, t1, t2)</code> (fluent persistence axiom holding until explicitly terminated).</td></tr>
+        <tr><td><strong>Passive vs Active RL &amp; Q-Learning</strong><br>(May 2023 Q7c, Q8c)</td><td><strong>Passive RL</strong> learns utility table \(U^\pi(s)\) while following a <em>fixed policy</em> \(\pi(s)\). <strong>Active RL</strong> learns optimal actions freely balancing exploration vs exploitation via TD Q-Learning: \(Q(s,a) \leftarrow Q(s,a) + \alpha\big[r + \gamma \max_{a'} Q(s',a') - Q(s,a)\big]\).</td></tr>
+      </tbody>
+    </table>
+  </div>
 </section>
-      <section class="note-section" id="revision">
-<h2 class="section-title">5. Unit IV PYQ map and final checklist</h2>
-<div class="table-wrap"><table>
-<tr><th>Topic / Exam Paper</th><th>Concept Checked</th><th>Must-Include Equation / Diagram</th></tr>
-<tr><td>May 2023 Q8a; Feb 2024 Q7a; 2025 Q7a</td><td>Full Joint Distribution (<code>Toothache/Cavity/Catch</code>)</td><td>Marginals + Conditional ratios \(P(C \mid T \lor \text{Catch}) = 0.4615\)</td></tr>
-<tr><td>May 2023 Q7a; Feb 2024 Q8a</td><td>Bayes' Theorem (<code>Medical Test A vs B</code> &amp; Prior vs Posterior)</td><td>Normalization \(\alpha\) accounting for false positive base rate</td></tr>
-<tr><td>24ISE552 Syllabus Part 1 &amp; 2</td><td>Bayesian Networks + GenAI, Transformers, Foundation &amp; Multimodal AI</td><td>5-node Alarm BN DAG + Self-Attention \(QK^T/\sqrt{d_k}\) pipeline</td></tr>
-</table></div>
-<h3 class="subsection-title">Final self-check</h3>
-<ol>
-<li>Compute marginal and conditional probabilities from an 8-cell full joint distribution table and solve Bayes updates with false-positive rates.</li>
-<li>Draw the Burglary-Alarm Bayesian Network DAG and write its factored joint product over CPTs.</li>
-<li>Contrast Generative vs Discriminative models and trace tokenization, positional encoding, Self-Attention, Foundation training, and Multimodal assistants.</li>
-</ol>
+      <section class="note-section" id="genai-discriminative-llms">
+  <div class="kicker">Section 06 &middot; Generative AI &amp; LLMs</div>
+  <h2 class="section-title">6. Generative vs Discriminative AI &amp; Autoregressive LLMs</h2>
+  <p>
+    Transitioning into the core <code>24ISE552</code> syllabus, <strong>Generative AI</strong> covers models that learn training-data patterns and underlying probability manifolds to synthesize brand-new plausible content — text, source code, images, audio, video, or structured JSON. Crucially, generated outputs arise from <em>learned statistical correlations</em> rather than verified retrieval from an authoritative truth database.
+  </p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Dimension</th><th>Generative AI Models</th><th>Discriminative AI Models</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Modeling Objective</strong></td><td>Learn joint \(P(X,Y)\) or marginal \(P(X)\) density to generate new examples.</td><td>Learn conditional decision boundary \(P(Y \mid X)\) mapping inputs to targets.</td></tr>
+        <tr><td><strong>Core Question</strong></td><td><em>"What does a realistic new example look like?"</em></td><td><em>"Which class label or numerical score best fits this input?"</em></td></tr>
+        <tr><td><strong>Output Type</strong></td><td>Novel text paragraphs, images, speech waveforms, code files.</td><td>Class label, scalar regression score, calibrated class probability.</td></tr>
+        <tr><td><strong>Representative Models</strong></td><td>Autoregressive Transformers (LLMs), Diffusion models, GANs, VAEs, Naive Bayes.</td><td>Logistic Regression, Decision Trees, Random Forests, SVMs, standard CNN classifiers.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure class="visual-figure"><div class="visual-frame"><svg viewBox="0 0 780 220" role="img" aria-label="Discriminative vs Generative Model Probability Boundary">
+  <rect x="18" y="14" width="744" height="192" rx="12" fill="#fbf6ee" stroke="#6b443d" stroke-width="1.8"/>
+  <text style="font-size:13.5px;" x="390" y="38" class="vdark" font-size="13.5" font-weight="700">Discriminative P(Y|X) Decision Boundary vs Generative P(X,Y) Density Estimation</text>
+
+  <rect x="40" y="56" width="335" height="132" rx="9" fill="#fffdf9" stroke="#6b443d" stroke-width="1.8"/>
+  <text style="font-size:12.5px;" x="207" y="79" class="vdark" font-size="12.5" font-weight="700">Discriminative: Learn P(Y | X)</text>
+  <text x="207" y="102" class="vnote">Predicts target class/score from input features</text>
+  <text x="207" y="124" class="vnote">Models: Logistic Reg, Decision Trees, SVM, CNNs</text>
+  <text x="207" y="146" class="vnote">Cannot synthesize new realistic samples X</text>
+  <text x="207" y="168" class="vnote" fill="#2f7a53">Ex: Spam classifier, Disease-risk scorer</text>
+
+  <rect x="405" y="56" width="335" height="132" rx="9" fill="#d7e6dc" stroke="#2f7a53" stroke-width="2"/>
+  <text style="font-size:12.5px;" x="572" y="79" class="vdark" font-size="12.5" font-weight="700" fill="#2f7a53">Generative: Learn P(X, Y) or P(X)</text>
+  <text x="572" y="102" class="vnote">Models data distribution to create novel examples</text>
+  <text x="572" y="124" class="vnote">Models: Autoregressive LLMs, Diffusion, GANs, VAEs</text>
+  <text x="572" y="146" class="vnote">Generates unseen paragraphs, images, code, audio</text>
+  <text x="572" y="168" class="vnote" fill="#702d3c">Ex: Predict next token P(x_t | x_&lt;t)</text>
+</svg></div><figcaption>Figure 4.5: Fundamental statistical distinction between Discriminative decision boundaries and Generative data synthesis.</figcaption></figure>
+
+  <h3 class="subsection-title">6.1 Five-Stage LLM Inference Workflow, Context Window &amp; Decoding Controls</h3>
+  <p>
+    A <strong>Large Language Model (LLM)</strong> is typically a deep Transformer trained across massive text/code corpora to predict sequences of subword <strong>tokens</strong> (words, subword pieces, or punctuation computed via <strong>Byte-Pair Encoding, BPE</strong>). Every LLM reply passes through a 5-stage pipeline constrained by the model's fixed <strong>Context Window</strong> (maximum token span visible per forward pass):
+  </p>
+  <ol>
+    <li><strong>Tokenization:</strong> Convert input prompt text into integer subword token IDs.</li>
+    <li><strong>Embedding Lookup + Positional Signal:</strong> Map token IDs to continuous dense vectors plus positional encodings.</li>
+    <li><strong>Contextual Processing (Transformer Stack):</strong> Multi-head self-attention + feed-forward blocks mix context across all visible tokens in the context window.</li>
+    <li><strong>Next-Token Probability Prediction:</strong> Linear LM head outputs logits \(\mathbf{z}\) across vocabulary \(V\), converted via softmax into \(P(x_t \mid x_1, \dots, x_{t-1})\).</li>
+    <li><strong>Decoding Strategy:</strong> Pick next token via greedy search, <strong>Temperature scaling (\(\tau\))</strong> \(P_i \propto \exp(z_i/\tau)\) (low \(\tau \to 0\) deterministic factual output; \(\tau \in [0.7,1.2]\) creative diversity), or <strong>Top-\(k\) / Top-\(p\) (Nucleus)</strong> cutoff, append token, and repeat until stop token!</li>
+  </ol>
+  <div class="formula math-equation">
+    <div class="equation-heading">Autoregressive Sequence Chain Factorization</div>
+    <div class="math-render">\[P(x_1, x_2, \dots, x_T) = \prod_{t=1}^T P(x_t \mid x_1, \dots, x_{t-1}; \theta)\]</div>
+  </div>
+  <div class="deepwalk">
+    <h3>Worked Decoding Numerical — How Temperature \(\tau\) Reshapes Token Probabilities</h3>
+    <div class="step"><strong>Given Logits for 3 Candidate Next Tokens:</strong> \(\mathbf{z} = [3.0,\; 2.0,\; 0.5]\) for <code>["Paris", "Lyon", "Banana"]</code>.</div>
+    <div class="step"><strong>Cold Decoding (\(\tau = 0.5\), factual code/JSON):</strong> Scaled logits \(\mathbf{z}/0.5 = [6.0, 4.0, 1.0]\); exponentials \([403.429, 54.598, 2.718]\), sum \(= 460.745\). Probabilities: <strong>\([0.8756,\; 0.1185,\; 0.0059]\)</strong> — concentrates \(87.6\%\) mass sharply onto <code>"Paris"</code>!</div>
+    <div class="step"><strong>Warm Decoding (\(\tau = 1.5\), creative brainstorming):</strong> Scaled logits \(\mathbf{z}/1.5 = [2.0, 1.333, 0.333]\); exponentials \([7.389, 3.794, 1.396]\), sum \(= 12.579\). Probabilities: <strong>\([0.5874,\; 0.3016,\; 0.1110]\)</strong> — flattens distribution dramatically, raising off-topic <code>"Banana"</code> nearly 19&times;!</div>
+    <div class="result">Combine low \(\tau\) with Top-\(p\) Nucleus filtering (\(p=0.90\)) so unlikely tail tokens (like <code>"Banana"</code>) are clipped cleanly before sampling!</div>
+  </div>
+  <div class="callout warn">
+    <strong>Fluent Text \(\ne\) Truth Guarantee:</strong> Next-token statistical fluency does NOT verify database lookup or deductive entailment — an LLM happily generates plausible-sounding false facts unless grounded via retrieved documents or external verification tools.
+  </div>
+</section>
+      <section class="note-section" id="transformers-foundation">
+  <div class="kicker">Section 07 &middot; Transformers &amp; Adaptation</div>
+  <h2 class="section-title">7. Transformer Self-Attention &amp; Foundation Model Adaptation</h2>
+  <p>
+    Vaswani et al. (2017) replaced slow token-by-token RNN recurrence with parallel <strong>Scaled Dot-Product Self-Attention</strong>. Every token representation projects into three learned spaces — <strong>Query (\(Q\))</strong>, <strong>Key (\(K\))</strong>, and <strong>Value (\(V\))</strong>:
+  </p>
+  <div class="formula math-equation">
+    <div class="equation-heading">Scaled Dot-Product Attention Formula</div>
+    <div class="math-render">\[\text{Attention}(Q, K, V) = \text{softmax}\!\left(\frac{QK^T}{\sqrt{d_k}}\right) V\]</div>
+  </div>
+  <p>
+    Scaling by \(1/\sqrt{d_k}\) stops large key dimensions from pushing dot products into tiny zero-gradient softmax tails. <strong>Multi-Head Attention</strong> executes \(h\) parallel attention projections simultaneously so distinct heads track syntax, coreference pronouns, and semantics in parallel.
+  </p>
+  <figure class="visual-figure"><div class="visual-frame"><svg viewBox="0 0 780 285" role="img" aria-label="Five-Stage LLM Workflow and Transformer Self-Attention">
+  <defs>
+    <marker id="aiu4t-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#6b443d"/>
+    </marker>
+  </defs>
+  <rect x="18" y="14" width="744" height="256" rx="12" fill="#fbf6ee" stroke="#6b443d" stroke-width="1.8"/>
+  <text style="font-size:13.5px;" x="390" y="38" class="vdark" font-size="13.5" font-weight="700">Five-Stage LLM Generation Workflow &amp; Transformer Scaled Self-Attention</text>
+
+  <rect x="34" y="56" width="128" height="60" rx="8" fill="#fffdf9" stroke="#6b443d" stroke-width="1.6"/>
+  <text style="font-size:11.5px;" x="98" y="78" class="vdark" font-size="11.5" font-weight="700">1. Tokenization</text>
+  <text x="98" y="96" class="vnote">BPE Subwords -&gt; IDs</text>
+
+  <rect x="182" y="56" width="126" height="60" rx="8" fill="#fff5e9" stroke="#9e6232" stroke-width="1.8"/>
+  <text style="font-size:11.5px;" x="245" y="78" class="vdark" font-size="11.5" font-weight="700">2. Embeddings</text>
+  <text x="245" y="96" class="vnote">IDs -&gt; Vectors + Pos</text>
+
+  <rect x="328" y="56" width="154" height="60" rx="8" fill="#f8e9e5" stroke="#702d3c" stroke-width="1.8"/>
+  <text style="font-size:11.5px;" x="405" y="78" class="vdark" font-size="11.5" font-weight="700">3. Self-Attention</text>
+  <text x="405" y="96" class="vnote">softmax(QK^T/sqrt(d_k))V</text>
+
+  <rect x="502" y="56" width="114" height="60" rx="8" fill="#d7e6dc" stroke="#2f7a53" stroke-width="1.8"/>
+  <text style="font-size:11.5px;" x="559" y="78" class="vdark" font-size="11.5" font-weight="700">4. Prediction</text>
+  <text x="559" y="96" class="vnote">Next-token logits</text>
+
+  <rect x="636" y="56" width="110" height="60" rx="8" fill="#fffdf9" stroke="#6b443d" stroke-width="1.6"/>
+  <text style="font-size:11.5px;" x="691" y="78" class="vdark" font-size="11.5" font-weight="700">5. Decoding</text>
+  <text x="691" y="96" class="vnote">Temp/Top-p -&gt; loop</text>
+
+  <line x1="162" y1="86" x2="176" y2="86" stroke="#6b443d" stroke-width="1.6" marker-end="url(#aiu4t-arr)"/>
+  <line x1="308" y1="86" x2="322" y2="86" stroke="#6b443d" stroke-width="1.6" marker-end="url(#aiu4t-arr)"/>
+  <line x1="482" y1="86" x2="496" y2="86" stroke="#6b443d" stroke-width="1.6" marker-end="url(#aiu4t-arr)"/>
+  <line x1="616" y1="86" x2="630" y2="86" stroke="#6b443d" stroke-width="1.6" marker-end="url(#aiu4t-arr)"/>
+
+  <text style="font-size:12.5px;" x="390" y="150" class="vdark" font-size="12.5" font-weight="700">Foundation Model Adaptation Spectrum (Weights Modified vs Context-Only)</text>
+
+  <rect x="34" y="168" width="166" height="84" rx="8" fill="#fffdf9" stroke="#6b443d" stroke-width="1.6"/>
+  <text style="font-size:11.5px;" x="117" y="190" class="vdark" font-size="11.5" font-weight="700">Pre-Training</text>
+  <text x="117" y="210" class="vnote">Self-supervised corpus</text>
+  <text x="117" y="228" class="vnote">Updates ALL weights</text>
+
+  <rect x="216" y="168" width="166" height="84" rx="8" fill="#fff5e9" stroke="#9e6232" stroke-width="1.8"/>
+  <text style="font-size:11.5px;" x="299" y="190" class="vdark" font-size="11.5" font-weight="700">Fine-Tuning / SFT</text>
+  <text x="299" y="210" class="vnote">Task/Instruction pairs</text>
+  <text x="299" y="228" class="vnote">Updates weights (LoRA)</text>
+
+  <rect x="398" y="168" width="166" height="84" rx="8" fill="#d7e6dc" stroke="#2f7a53" stroke-width="1.8"/>
+  <text style="font-size:11.5px;" x="481" y="190" class="vdark" font-size="11.5" font-weight="700">RLHF / DPO Align</text>
+  <text x="481" y="210" class="vnote">Human safety/helpfulness</text>
+  <text x="481" y="228" class="vnote">Policy weight alignment</text>
+
+  <rect x="580" y="168" width="166" height="84" rx="8" fill="#f8e9e5" stroke="#702d3c" stroke-width="2"/>
+  <text style="font-size:11.5px;" x="663" y="190" class="vdark" font-size="11.5" font-weight="700" fill="#702d3c">Prompting &amp; RAG</text>
+  <text x="663" y="210" class="vnote">Live context injection</text>
+  <text x="663" y="228" class="vnote" fill="#702d3c">ZERO weight updates</text>
+</svg></div><figcaption>Figure 4.6: Five-stage LLM forward/decoding workflow (top) and Foundation Model adaptation mechanisms (bottom).</figcaption></figure>
+
+  <div class="deepwalk">
+    <h3>Worked Matrix Numerical — Single-Head Scaled Dot-Product Self-Attention (\(d_k = 4\))</h3>
+    <div class="step"><strong>Inputs:</strong> Query \(Q_1 = [1, 0, 1, 0]\), two Keys \(K_1 = [1, 0, 1, 0]\), \(K_2 = [0, 1, 1, 0]\), Values \(V_1 = [1, 2]\), \(V_2 = [3, 0]\), scale \(\sqrt{d_k} = \sqrt{4} = 2\).</div>
+    <div class="step"><strong>1. Scaled Dot Products:</strong> \(s_{11} = \frac{1\cdot 1 + 0 + 1\cdot 1 + 0}{2} = \mathbf{1.0}\), &nbsp; \(s_{12} = \frac{0 + 0 + 1\cdot 1 + 0}{2} = \mathbf{0.5}\).</div>
+    <div class="step"><strong>2. Softmax Attention Weights:</strong> \(e^{1.0} \approx 2.7183\), \(e^{0.5} \approx 1.6487\), sum \(= 4.3670\).<br>
+    \(\alpha_{11} = 2.7183 / 4.3670 = \mathbf{0.6225}\), &nbsp; \(\alpha_{12} = 1.6487 / 4.3670 = \mathbf{0.3775}\).</div>
+    <div class="result">Output Vector: \(Z_1 = 0.6225\,[1, 2] + 0.3775\,[3, 0] = \mathbf{[1.755,\; 1.245]}\).</div>
+  </div>
+
+  <h3 class="subsection-title">7.1 Foundation Models: Pretraining vs Fine-Tuning vs RAG vs Prompting</h3>
+  <p>
+    A <strong>Foundation Model</strong> is trained once at broad scale on diverse self-supervised data and subsequently adapted across downstream tasks through five distinct mechanisms:
+  </p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Adaptation Method</th><th>Weights Updated?</th><th>Mechanism &amp; Concrete Exam Example</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Pretraining</strong></td><td>Yes (Full)</td><td>Self-supervised next-token/masked prediction on trillions of tokens \(\to\) base completion model.</td></tr>
+        <tr><td><strong>Fine-Tuning</strong></td><td>Yes (Full or LoRA)</td><td>Continue supervised training on narrower domain data (e.g., legal contract QA adaptation).</td></tr>
+        <tr><td><strong>Instruction Tuning / RLHF</strong></td><td>Yes</td><td>Train on curated prompt–response pairs + preference reward alignment (SFT + PPO/DPO) to obey instructions safely.</td></tr>
+        <tr><td><strong>Retrieval-Augmented Gen. (RAG)</strong></td><td><strong>No</strong> (Frozen weights)</td><td>Retrieve fresh policy/handbook excerpts dynamically at query time and inject into context window!</td></tr>
+        <tr><td><strong>Prompting</strong></td><td><strong>No</strong> (Frozen weights)</td><td>Guide output structure/tone purely via inference-time text instructions (e.g., request JSON table).</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+      <section class="note-section" id="multimodal-rag">
+  <div class="kicker">Section 08 &middot; Multimodal, RAG &amp; Assistants</div>
+  <h2 class="section-title">8. Multimodal AI, RAG Grounding &amp; AI Assistant Architecture</h2>
+  <p>
+    <strong>Multimodal AI</strong> processes, connects, or generates across multiple data modalities — typically following a unified four-stage pipeline: <strong>Encode each modality into embeddings &rarr; Align/Fuse cross-modal vectors &rarr; Reason over joint context &rarr; Decode target output</strong> (challenges: misaligned clocks, missing/noisy sensors, privacy, benchmark evaluation).
+  </p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Modality</th><th>Representative Architectures &amp; Inputs</th><th>Core Multimodal Tasks</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Text</strong></td><td>Transformer LLMs over queries, documents, logs.</td><td>Summarization, translation, reasoning &amp; SQL generation.</td></tr>
+        <tr><td><strong>Image</strong></td><td><strong>Vision Transformers (ViT)</strong> (16&times;16 visual patches) &amp; <strong>Diffusion UNet/DiT</strong> denoising.</td><td>Image captioning, Visual QA (VQA), OCR chart parsing, synthesis.</td></tr>
+        <tr><td><strong>Audio</strong></td><td>Spectrogram / waveform Transformer encoders (Whisper).</td><td>Automatic speech recognition (ASR), acoustic event understanding.</td></tr>
+        <tr><td><strong>Video</strong></td><td>Spatio-temporal frame encoders + synchronized audio stream.</td><td>Action recognition, video summarization, surveillance event alerts.</td></tr>
+        <tr><td><strong>Mixed Cross-Modal</strong></td><td><strong>CLIP</strong> contrastive text–image alignment &amp; VLM fusion.</td><td>Zero-shot retrieval &amp; answering grounded questions over images + text.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure class="visual-figure"><div class="visual-frame"><svg viewBox="0 0 780 250" role="img" aria-label="Retrieval-Augmented Generation RAG Architecture">
+  <defs>
+    <marker id="aiu4r-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#6b443d"/>
+    </marker>
+    <marker id="aiu4r-grn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2f7a53"/>
+    </marker>
+  </defs>
+  <rect x="18" y="14" width="744" height="222" rx="12" fill="#fbf6ee" stroke="#6b443d" stroke-width="1.8"/>
+  <text style="font-size:13.5px;" x="390" y="38" class="vdark" font-size="13.5" font-weight="700">Retrieval-Augmented Generation (RAG) &amp; AI Assistant Safety Loop</text>
+
+  <rect x="34" y="64" width="142" height="58" rx="8" fill="#fffdf9" stroke="#6b443d" stroke-width="1.6"/>
+  <text style="font-size:12px;" x="105" y="88" class="vdark" font-size="12" font-weight="700">User Query q</text>
+  <text x="105" y="106" class="vnote">"Policy / Syllabus..."</text>
+
+  <rect x="204" y="64" width="160" height="58" rx="8" fill="#fff5e9" stroke="#9e6232" stroke-width="1.8"/>
+  <text style="font-size:12px;" x="284" y="88" class="vdark" font-size="12" font-weight="700">Dense Embedder</text>
+  <text x="284" y="106" class="vnote">Vector e(q) in R^d</text>
+
+  <rect x="204" y="152" width="160" height="66" rx="8" fill="#d7e6dc" stroke="#2f7a53" stroke-width="2"/>
+  <text style="font-size:12px;" x="284" y="176" class="vdark" font-size="12" font-weight="700">Vector Database</text>
+  <text x="284" y="194" class="vnote">Cosine ANN search -&gt;</text>
+  <text x="284" y="209" class="vnote">Top-k cited chunks C_k</text>
+
+  <rect x="394" y="64" width="166" height="154" rx="8" fill="#f8e9e5" stroke="#702d3c" stroke-width="2"/>
+  <text style="font-size:12px;" x="477" y="92" class="vdark" font-size="12" font-weight="700" fill="#702d3c">Augmented Prompt</text>
+  <text x="477" y="122" class="vnote">[System Rules]</text>
+  <text x="477" y="144" class="vnote">+ Retrieved Context C_k</text>
+  <text x="477" y="166" class="vnote">+ Original Query q</text>
+  <text x="477" y="196" class="vnote" fill="#2f7a53">Grounded at inference!</text>
+
+  <rect x="590" y="92" width="154" height="96" rx="8" fill="#fffdf9" stroke="#2f7a53" stroke-width="2"/>
+  <text style="font-size:12.5px;" x="667" y="122" class="vdark" font-size="12.5" font-weight="700" fill="#2f7a53">AI Assistant + LLM</text>
+  <text x="667" y="144" class="vnote">Authorized tool calls +</text>
+  <text x="667" y="162" class="vnote">Safety check + Reply</text>
+
+  <line x1="176" y1="93" x2="198" y2="93" stroke="#6b443d" stroke-width="1.8" marker-end="url(#aiu4r-arr)"/>
+  <line x1="284" y1="122" x2="284" y2="146" stroke="#6b443d" stroke-width="1.8" marker-end="url(#aiu4r-arr)"/>
+  <line x1="364" y1="185" x2="390" y2="155" stroke="#2f7a53" stroke-width="2" marker-end="url(#aiu4r-grn)"/>
+  <line x1="560" y1="140" x2="584" y2="140" stroke="#6b443d" stroke-width="2" marker-end="url(#aiu4r-arr)"/>
+</svg></div><figcaption>Figure 4.7: Non-parametric RAG vector grounding coupled with permissioned AI Assistant tool execution.</figcaption></figure>
+
+  <h3 class="subsection-title">8.1 Retrieval-Augmented Generation (RAG) &amp; Five-Part AI Assistants</h3>
+  <p>
+    Notice the clean boundary between <strong>Foundation Model</strong> (general pretrained base), <strong>LLM</strong> (language specialization), and an <strong>AI Assistant</strong> (complete software application pairing an LLM with instructions, tools, data grounding, and safety controls):
+  </p>
+  <ul>
+    <li><strong>RAG Workflow:</strong> Embed user query \(q \to e(q)\), search a vector store via cosine similarity for top-\(k\) authoritative chunks \(C_k\), and inject \(C_k\) into the prompt so answers stay up-to-date and verifiable without retraining model weights.</li>
+    <li><strong>Five AI Assistant Building Blocks &amp; Execution Loop:</strong> (1) <em>User Interface</em> (collects prompt, displays citations), (2) <em>System Instructions &amp; Context</em> (role, rules, session history), (3) <em>Foundation LLM</em> (plans answer or tool invocation), (4) <em>Connected Tools &amp; RAG Store</em> (calculators, SQL, APIs), and (5) <em>Safety &amp; Oversight</em> (least-privilege tool permissions, PII redaction, human confirmation for impactful writes!).</li>
+  </ul>
+  <div class="pyq">
+    <div class="meta">PYQ &middot; MSRIT <code>24ISE552</code> &amp; Study Pack Q5–Q9 &middot; Unit IV (10 Marks)</div>
+    <h4>(a) Distinguish Generative vs Discriminative models and Foundation Models vs LLMs vs AI Assistants. (5M) (b) Contrast Fine-Tuning against RAG, and explain how Transformers process text and Multimodal AI aligns multiple inputs. (5M)</h4>
+    <p><strong>Model Answer:</strong> Contrast \(P(X,Y)\) synthesis vs \(P(Y\mid X)\) boundary discrimination; clarify hierarchy (Foundation Model = general pretrained base; LLM = language specialist; AI Assistant = end-user app pairing LLM + context + tools + oversight); show that Fine-Tuning updates weights via task optimization whereas RAG injects retrieved vector-DB context at inference time leaving weights frozen; trace the 5-stage LLM pipeline + Scaled Dot-Product Self-Attention \(\text{softmax}(QK^T/\sqrt{d_k})V\); and outline Multimodal Encode &rarr; Align &rarr; Fuse &rarr; Reason stages across ViT, CLIP, and Diffusion.</p>
+    <div class="answer">Never confuse Fine-Tuning with RAG in 2-mark/5-mark comparisons: RAG solves fresh/private factual grounding without parameter updates, whereas Fine-Tuning adapts style, schema, or domain syntax via gradient steps.</div>
+  </div>
+</section>
+      <section class="note-section" id="unit4-pyq-map">
+  <div class="kicker">Section 09 &middot; Revision Checklist</div>
+  <h2 class="section-title">9. Unit IV Consolidated PYQ &amp; Study Pack Checklist</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Source / Question</th><th>Exact Core Prompt &amp; Deliverable</th><th>Marks</th><th>Solved In</th></tr></thead>
+      <tbody>
+        <tr><td>Study Pack Q1–Q2</td><td>6 Uncertainty sources, Aleatoric vs Epistemic, Probability rules &amp; \(P(A\mid B) \ne P(B\mid A)\)</td><td>6M–8M</td><td><a href="#uncertainty-axioms">Section 01</a></td></tr>
+        <tr><td>SEE Feb 2024 Q7a / May 2023 Q8a</td><td>Full Joint Distribution (<code>Toothache/Cavity/Catch</code>) 5-part exact probability numerical</td><td>6M–8M</td><td><a href="#full-joint-marginalization">Section 02</a></td></tr>
+        <tr><td>SEE May 2023 Q7a/b, 2025 Q7c &amp; Pack Q3</td><td>Law of Total Probability, Bayes' Theorem (\(15.38\%\) &amp; \(1.94\%\) traps), Naive Bayes &amp; MEU</td><td>7M–8M</td><td><a href="#bayes-rule-naive">Section 03</a></td></tr>
+        <tr><td><code>24ISE552</code> &amp; Study Pack Q4</td><td>Bayesian Network nodes/edges/CPTs (Pearl Alarm \(P(B\mid j,m)=0.284\) &amp; Rain BN) + Markov Blanket</td><td>8M–10M</td><td><a href="#bayesian-networks">Section 04</a></td></tr>
+        <tr><td>SEE Feb 2024 Q7b/Q8a/b &amp; May 2023 Q8c</td><td>Upper Ontologies, Reification, Event Calculus fluents &amp; Active Q-Learning vs Passive RL</td><td>5M–10M</td><td><a href="#ontology-rl-bridge">Section 05</a></td></tr>
+        <tr><td><code>24ISE552</code> &amp; Study Pack Q5–Q6</td><td>Generative vs Discriminative, 5-stage LLM workflow, context window, Temperature &amp; Top-p</td><td>6M–8M</td><td><a href="#genai-discriminative-llms">Section 06</a></td></tr>
+        <tr><td><code>24ISE552</code> &amp; Study Pack Q7</td><td>Scaled Dot-Product Self-Attention numerical (\([1.755, 1.245]\)), Pretraining vs Fine-Tuning vs RAG vs Prompting</td><td>8M–10M</td><td><a href="#transformers-foundation">Section 07</a></td></tr>
+        <tr><td>Study Pack Q8–Q9</td><td>Multimodal AI 4-step pipeline (ViT/CLIP/Diffusion), RAG grounding &amp; 5-part AI Assistant loop</td><td>6M–8M</td><td><a href="#multimodal-rag">Section 08</a></td></tr>
+      </tbody>
+    </table>
+  </div>
 </section>
 
       <footer class="unit-nav-footer">

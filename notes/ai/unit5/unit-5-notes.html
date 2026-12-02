@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Unit 5: Prompt Engineering, Ethics & Applications | AI Notes | SEM 5 ISE</title>
-  <meta name="description" content="Syllabus-aligned study notes for Artificial Intelligence (24ISE552) Unit 5: Zero/Few-shot/Role/Structured Prompting, Hallucinations, Responsible AI (Bias/Fairness/XAI/Security/IP/Oversight), and 8 AI application domains with solved PYQs.">
+  <title>AI Unit 5 — Prompt Engineering, Responsible AI, Robotics & 8 Domains | SEM 5 ISE</title>
+  <meta name="description" content="Detailed notes for 24ISE552 Artificial Intelligence Unit 5: 6-part prompt anatomy, Zero/Few-shot, Role/JSON/CoT/ReAct/CrewAI, Evaluation rubric, 7 GenAI limits & hallucination defense, 9 Responsible AI principles, Weak/Strong AI, Robotics & 8 applied domains.">
 
   <!-- Prevent Theme Flash -->
   <script>
@@ -83,12 +83,14 @@
       </div>
       <nav class="toc-nav" id="toc-nav">
         <ol class="toc-list">
-          <li class="toc-item"><a href="#study-guide" class="toc-link">How to use this guide</a></li>
-          <li class="toc-item"><a href="#overview" class="toc-link">1. Unit V overview</a></li>
-          <li class="toc-item"><a href="#prompt-engineering" class="toc-link">2. Prompt engineering, evaluation & hallucinations</a></li>
-          <li class="toc-item"><a href="#responsible-ai" class="toc-link">3. Responsible & ethical AI, bias, XAI, security & IP</a></li>
-          <li class="toc-item"><a href="#ai-applications" class="toc-link">4. AI applications across 8 engineering & societal domains</a></li>
-          <li class="toc-item"><a href="#revision" class="toc-link">5. Unit V PYQ map & checklist</a></li>
+          <li class="toc-item"><a href="#how-to-use" class="toc-link">How to use this unit guide</a></li>
+          <li class="toc-item"><a href="#prompt-engineering" class="toc-link">1. Prompt anatomy, Zero/Few-Shot, Role, Structured, CoT & ReAct</a></li>
+          <li class="toc-item"><a href="#eval-limitations" class="toc-link">2. Prompt evaluation, 7 GenAI limits & hallucination defense</a></li>
+          <li class="toc-item"><a href="#responsible-ai-ethics" class="toc-link">3. Responsible AI: 9 principles, Fairness math, XAI & EU AI Act</a></li>
+          <li class="toc-item"><a href="#weak-strong-philosophy" class="toc-link">4. Weak vs Strong AI, Chinese Room & Metareasoning</a></li>
+          <li class="toc-item"><a href="#domains-robotics" class="toc-link">5. Applied AI (1-4): Robotics 3-layer stack, Health, Cyber & Finance</a></li>
+          <li class="toc-item"><a href="#domains-cities-edu-mfg-swe" class="toc-link">6. Applied AI (5-8): Smart Cities, Edu, Mfg, SWE & Deployment</a></li>
+          <li class="toc-item"><a href="#unit5-pyq-map" class="toc-link">7. Unit V consolidated PYQ & practice checklist</a></li>
         </ol>
       </nav>
     </aside>
@@ -96,9 +98,9 @@
 
     <main class="notes-main" id="main-content">
       <header class="notes-header-card" id="hero">
-        <div class="header-mono-label">24ISE552 &middot; UNIT 5 &middot; ~50 min read</div>
-        <h1 class="notes-headline">Prompt Engineering, Responsible AI &amp; Applications</h1>
-        <p class="notes-subheadline">Zero/Few-Shot &amp; Structured Prompting &middot; Hallucinations &amp; RAG &middot; Fairness, XAI, Privacy, Security &amp; IP &middot; Healthcare, Cybersec, Finance, Cities, Robotics &amp; SE.</p>
+        <div class="header-mono-label">24ISE552 &middot; UNIT 5 &middot; ~38 min read</div>
+        <h1 class="notes-headline">Prompt Engineering, Responsible AI &amp; Applied AI Domains</h1>
+        <p class="notes-subheadline">Complete Unit V reference: 6-part Prompt Anatomy, ReAct &amp; CrewAI, Prompt Evaluation &amp; 7 GenAI Limitations, 9 Responsible AI Pillars (Fairness math, SHAP/LIME, EU AI Act), Weak/Strong AI &amp; Chinese Room, Robotics 3-Layer Stack &amp; 8 Applied Domains.</p>
 
         <div class="syllabus-card">
           <div class="syllabus-header-row">
@@ -106,9 +108,11 @@
             <span>OFFICIAL SYLLABUS TOPICS COVERED</span>
           </div>
           <ul class="syllabus-list">
-            <li><strong>Prompt Engineering:</strong> Zero-shot, few-shot, role prompting, structured prompting, prompt evaluation, hallucinations &amp; limitations of Generative AI.</li>
-            <li><strong>Responsible &amp; Ethical AI:</strong> AI bias, fairness, transparency, Explainability (XAI), privacy, security, copyright &amp; IP, human oversight &amp; responsible GenAI.</li>
-            <li><strong>AI Applications:</strong> Healthcare, cybersecurity, finance, smart cities, robotics, education, manufacturing &amp; software engineering.</li>
+            <li>Prompt Engineering: 6-part prompt structure, Zero-Shot, Few-Shot, Role, Structured JSON, Chain-of-Thought, ReAct &amp; CrewAI multi-agent workflows.</li>
+            <li>Evaluation &amp; Hallucinations: 6-step prompt evaluation &amp; 1-5 rubric, RAG Faithfulness / pass@k, 7 GenAI limitations &amp; 4-layer defense stack.</li>
+            <li>Responsible AI: All 9 governance principles, Demographic Parity &amp; 4/5 Rule math, Equalized Odds, SHAP/LIME, Differential Privacy &amp; EU AI Act tiers.</li>
+            <li>Philosophy &amp; Bounded Control: Weak AI vs Strong AI, Searle Chinese Room argument, Anytime Algorithms &amp; Decision-Theoretic Metareasoning.</li>
+            <li>8 Applied Domains: Robotics 3-layer stack + sensors + 5 uncertainty causes, plus Healthcare, Cyber, Finance, Smart Cities, Education, Manufacturing &amp; SWE.</li>
           </ul>
         </div>
         <div class="source-links-card">
@@ -118,163 +122,477 @@
       </header>
 
       
-      <section class="note-section" id="study-guide">
-<div class="kicker">24ISE552 · Syllabus-aligned edition</div>
-<h2 class="section-title">How to use this guide</h2>
-<p>Unit V follows the exact <strong>24ISE552 Unit V syllabus</strong>: <strong>Prompt Engineering</strong> (Zero-shot, Few-shot, Role prompting, Structured outputs, Prompt evaluation metrics, Hallucinations &amp; limitations of GenAI) &rarr; <strong>Responsible and Ethical AI</strong> (Algorithmic bias, demographic/equalized fairness, Transparency &amp; Explainability/XAI, Privacy &amp; prompt-injection Security, Copyright &amp; IP, Human oversight &amp; philosophical Weak vs Strong AI context) &rarr; <strong>AI Applications across 8 Domains</strong> (Healthcare, Cybersecurity, Finance, Smart Cities, Robotics, Education, Manufacturing, Software Engineering).</p>
-<div class="callout good"><strong>Exam scoring strategy:</strong> Unit V tests applied system design — know exact prompt templates (zero-shot vs few-shot vs structured JSON), quantitative fairness &amp; evaluation formulas (<code>Statistical Parity</code>, <code>pass@k</code>, <code>F1</code>), defense layers against hallucinations &amp; prompt injection, and crisp PEAS/architecture sketches across all 8 application sectors!</div>
-<span class="tag">Zero/Few-Shot &amp; Role Prompts</span><span class="tag">Hallucinations &amp; RAG</span><span class="tag">Bias, XAI &amp; Security</span><span class="tag">Copyright &amp; Oversight</span><span class="tag">8 AI Application Sectors</span>
-</section>
-      <section class="note-section" id="overview">
-<div class="kicker">CO5 · Applied GenAI engineering, governance &amp; sector deployment</div>
-<h2 class="section-title">1. Unit V overview</h2>
-<div class="table-wrap"><table>
-<tr><th>Syllabus Module</th><th>Topics Covered</th><th>Key Metrics / Controls</th></tr>
-<tr><td><strong>Prompt Engineering</strong></td><td>Zero-shot, Few-shot (<code>k</code> examples), Role/System prompting, Structured prompting (JSON/XML/CoT), Evaluation, Hallucinations</td><td>Exact Match, F1, <code>pass@k</code>, Faithfulness &amp; RAG citation grounding</td></tr>
-<tr><td><strong>Responsible &amp; Ethical AI</strong></td><td>Bias &amp; Fairness, Transparency &amp; XAI (SHAP/LIME), Privacy &amp; Security (Prompt Injection/PII), Copyright/IP, Human Oversight, Weak vs Strong AI</td><td>Demographic Parity \(\Delta DP\), Equalized Odds, HITL escalation gates</td></tr>
-<tr><td><strong>8 AI Application Domains</strong></td><td>Healthcare, Cybersecurity, Finance, Smart Cities, Robotics (Sensors &amp; 3-layer stack), Education, Manufacturing, Software Engineering</td><td>Specific algorithms, sensors/inputs &amp; safety safeguards per sector</td></tr>
-</table></div>
+      <section class="note-section" id="how-to-use">
+  <div class="kicker">Unit V &middot; Orientation</div>
+  <h2 class="section-title">How to Use Unit V — Prompt Engineering, Responsible AI &amp; Applied Systems</h2>
+  <p class="lead">
+    Unit V synthesizes everything across Units I–IV into deployable production AI systems: <strong>Prompt Anatomy, Prompting Techniques &amp; Multi-Agent Orchestration (ReAct + CrewAI)</strong>, <strong>Systematic Prompt Evaluation, Metrics &amp; Hallucination Mitigation</strong>, <strong>Responsible &amp; Ethical AI Governance</strong> (all 9 principles, Demographic Parity / Four-Fifths audit math, SHAP/LIME, Prompt Injection, Differential Privacy, EU AI Act), <strong>Weak vs Strong AI Philosophy &amp; Metareasoning</strong> (SEE May 2023 / Jan 2026), and <strong>All 8 Engineering Application Domains</strong> (Robotics 3-layer stack + Healthcare, Cyber, Finance, Smart Cities, Education, Manufacturing, Software Engineering).
+  </p>
 </section>
       <section class="note-section" id="prompt-engineering">
-<div class="kicker">In-context learning, structured outputs &amp; grounding GenAI</div>
-<h2 class="section-title">2. Prompt engineering, evaluation &amp; hallucination mitigation</h2>
-<p><strong>Prompt Engineering</strong> shapes a frozen Foundation Model's conditional output distribution \(P(\text{Response} \mid \text{Prompt})\) without updating weights, by structuring task instructions, persona constraints, output schemas, and demonstrations.</p>
+  <div class="kicker">Section 01 &middot; Prompt Engineering &amp; Agents</div>
+  <h2 class="section-title">1. Prompt Anatomy, Prompting Techniques, ReAct &amp; CrewAI</h2>
+  <p>
+    A <strong>prompt</strong> is the instruction and context passed to a generative model; <strong>Prompt Engineering</strong> is the systematic design and iterative refinement of prompts so frozen model weights emit relevant, accurate, safe, and machine-readable outputs without retraining parameters.
+  </p>
 
-<div class="table-wrap"><table>
-<tr><th>Technique</th><th>How It Works</th><th>Best Use Case &amp; Example Snippet</th></tr>
-<tr><td><strong>Zero-Shot Prompting</strong></td><td>Task instruction alone (<code>0</code> examples), relying strictly on pre-training knowledge</td><td>General summarization / sentiment classification (<code>"Classify review sentiment as Pos/Neg."</code>)</td></tr>
-<tr><td><strong>Few-Shot Prompting</strong></td><td>Provides \(k = 2..8\) <code>(input -&gt; output)</code> demonstrations inside context for in-context pattern induction</td><td>Consistent custom entity extraction or ticket tagging format (`Input: ... -> Tag: P1`)</td></tr>
-<tr><td><strong>Role / System Prompting</strong></td><td>Assigns explicit persona, domain constraints &amp; refusal boundaries (<code>"You are a HIPAA security auditor..."</code>)</td><td>Tone control, safety guardrails, domain specificity</td></tr>
-<tr><td><strong>Structured Prompting &amp; CoT</strong></td><td>Enforces XML/JSON delimiters, strict JSON Schema keys &amp; Chain-of-Thought <code>"Think step-by-step"</code></td><td>Backend API pipelines, math word problems, automated grading parsers</td></tr>
-</table></div>
+  <h3 class="subsection-title">1.1 Six-Element Prompt Structure</h3>
+  <figure class="visual-figure"><div class="visual-frame"><svg viewBox="0 0 780 225" role="img" aria-label="Six-Component Structured Prompt Anatomy">
+  <rect x="18" y="14" width="744" height="196" rx="12" fill="#fbf6ee" stroke="#6b443d" stroke-width="1.8"/>
+  <text style="font-size:13.5px;" x="390" y="38" class="vdark" font-size="13.5" font-weight="700">Six-Element Prompt Anatomy for High-Reliability Model Conditioning</text>
 
-<figure class="visual-figure" role="group" aria-label="Prompt Engineering and RAG grounding architecture reducing hallucinations"><div class="visual-frame"><svg viewBox="0 0 840 175" role="img" aria-label="User Query combines with Vector DB RAG documents + Role + Few-shot + JSON Schema inside LLM with Citation Verifier and Human Eval">
-<defs><marker id="prarr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#986b60"/></marker></defs>
-<g fill="#702d3c" stroke="#4b2028" stroke-width="1.3">
-<rect x="20" y="34" width="165" height="92" rx="9"/><rect x="215" y="34" width="195" height="92" rx="9"/>
-<rect x="440" y="34" width="165" height="92" rx="9" fill="#55715e" stroke="#364b3d"/>
-<rect x="635" y="34" width="185" height="92" rx="9" fill="#eadbd1" stroke="#b88d78"/>
-</g>
-<g class="vtext" font-size="11.2">
-<text x="102" y="62" font-weight="bold">1. Retrieve Context</text><text x="102" y="82">Vector DB (RAG)</text><text x="102" y="100">Trusted source docs</text>
-<text x="312" y="62" font-weight="bold">2. Prompt Template</text><text x="312" y="82">Role + Few-Shot +</text><text x="312" y="100">CoT + JSON Schema</text>
-<text x="522" y="62" font-weight="bold">3. Foundation LLM</text><text x="522" y="82">Low Temp (T=0.1)</text><text x="522" y="100">Constrained decode</text>
-</g>
-<text x="727" y="62" class="vdark" font-size="11.2" font-weight="bold">4. Eval &amp; Guardrail</text>
-<text x="727" y="82" class="vdark" font-size="10.8">Schema + Faithfulness</text>
-<text x="727" y="100" class="vdark" font-size="10.8">check -&gt; Valid Output</text>
-<g class="vedge" marker-end="url(#prarr)"><path d="M185 80 H212"/><path d="M410 80 H437"/><path d="M605 80 H632"/></g>
-</svg></div><figcaption>Production Prompt Engineering + RAG grounding pipeline eliminating parametric confabulations and unparseable responses.</figcaption></figure>
+  <rect x="34" y="56" width="228" height="66" rx="8" fill="#d7e6dc" stroke="#2f7a53" stroke-width="1.8"/>
+  <text style="font-size:11.5px;" x="148" y="77" class="vdark" font-size="11.5" font-weight="700">1. Role / Perspective</text>
+  <text x="148" y="95" class="vnote">Sets tone &amp; domain lens</text>
+  <text x="148" y="111" class="vnote">"Act as a DB instructor..."</text>
 
-<div class="deepwalk" id="dw-prompt-eval">
-<h3 class="subsection-title">Step-by-step worked example: Prompt Evaluation Metrics &amp; Solving Hallucinations</h3>
-<div class="step"><strong>1. Quantitative Prompt Evaluation Suite:</strong>
-<ul>
-<li><strong>Classification / Extraction:</strong> Precision, Recall, Exact Match, and Macro-F1 across golden test cases (<code>n &gt;= 100</code>).</li>
-<li><strong>Code Generation (<code>pass@k</code>):</strong> \( \mathrm{pass}@k = \mathbb{E}\!\left[1 - \frac{\binom{n-c}{k}}{\binom{n}{k}}\right] \) where \(c\) of \(n\) samples pass unit tests. Suppose \(n=5\) completions yield \(c=2\) passing programs for <code>pass@1</code>: \(1 - \frac{3}{5} = \mathbf{0.40\ (40\%)}\).</li>
-<li><strong>RAG Faithfulness Score:</strong> Fraction of generated atomic claims explicitly verified in retrieved source passages (<code>supported_claims / total_claims</code>).</li>
-</ul></div>
-<div class="step"><strong>2. Why GenAI Hallucinates &amp; Four Limitations:</strong> LLMs optimize next-token statistical plausibility, NOT ground-truth truth tables! Key limitations: (i) <em>Confabulation</em> (fabricating fake legal citations/APIs), (ii) <em>Stale Parametric Cutoff</em>, (iii) <em>Sycophancy</em> (agreeing with user's false premise), and (iv) <em>Context Window Lost-in-the-Middle</em> degradation. Mitigation combines <strong>RAG + Citation Enforcement + <code>"Say I don't know if missing from context"</code> + Schema Validation</strong>.</div>
-</div>
+  <rect x="276" y="56" width="228" height="66" rx="8" fill="#fff5e9" stroke="#9e6232" stroke-width="1.8"/>
+  <text style="font-size:11.5px;" x="390" y="77" class="vdark" font-size="11.5" font-weight="700">2. Exact Task</text>
+  <text x="390" y="95" class="vnote">Unambiguous verb &amp; target</text>
+  <text x="390" y="111" class="vnote">"Explain binary search..."</text>
 
-<div class="pyq"><div class="meta">PYQ · 24ISE552 Unit V Prompt Engineering &amp; GenAI Limitations Bank (6–8m)</div>
-<h4>Compare Zero-Shot, Few-Shot, Role, and Structured prompting with examples; define Hallucinations in LLMs and explain prompt evaluation methods.</h4>
-<p>Always give a concrete system + user + JSON schema prompt block, show how few-shot exemplars stabilize output structure without retraining weights, and list both automated metrics (<code>Exact Match</code>, <code>pass@k</code>, <code>Faithfulness</code>) and RAG/low-temperature mitigations.</p>
-</div>
+  <rect x="518" y="56" width="228" height="66" rx="8" fill="#fffdf9" stroke="#6b443d" stroke-width="1.6"/>
+  <text style="font-size:11.5px;" x="632" y="77" class="vdark" font-size="11.5" font-weight="700">3. Background Context</text>
+  <text x="632" y="95" class="vnote">Audience level &amp; source docs</text>
+  <text x="632" y="111" class="vnote">"Knows arrays, not recursion"</text>
+
+  <rect x="34" y="132" width="228" height="66" rx="8" fill="#f8e9e5" stroke="#702d3c" stroke-width="1.8"/>
+  <text style="font-size:11.5px;" x="148" y="153" class="vdark" font-size="11.5" font-weight="700">4. Scope &amp; Constraints</text>
+  <text x="148" y="171" class="vnote">Limits, exclusions, fallback</text>
+  <text x="148" y="187" class="vnote">"Do not invent; small array"</text>
+
+  <rect x="276" y="132" width="228" height="66" rx="8" fill="#fffdf9" stroke="#6b443d" stroke-width="1.6"/>
+  <text style="font-size:11.5px;" x="390" y="153" class="vdark" font-size="11.5" font-weight="700">5. Output Format Schema</text>
+  <text x="390" y="171" class="vnote">JSON / Markdown table keys</text>
+  <text x="390" y="187" class="vnote">{issue, evidence, severity}</text>
+
+  <rect x="518" y="132" width="228" height="66" rx="8" fill="#d7e6dc" stroke="#2f7a53" stroke-width="1.8"/>
+  <text style="font-size:11.5px;" x="632" y="153" class="vdark" font-size="11.5" font-weight="700">6. Few-Shot Examples</text>
+  <text x="632" y="171" class="vnote">Input -&gt; Output exemplars</text>
+  <text x="632" y="187" class="vnote">Fixes label/style ambiguity</text>
+</svg></div><figcaption>Figure 5.1: Six structural components of a production-grade prompt specification.</figcaption></figure>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Prompt Element</th><th>Purpose &amp; Engineering Role</th><th>Concrete Example Snippet</th></tr></thead>
+      <tbody>
+        <tr><td><strong>1. Role / Perspective</strong></td><td>Sets expertise lens, pedagogy level &amp; tone (caveat: a role does NOT grant real credentials or guarantee truth!).</td><td><em>"Act as a patient database instructor teaching second-year engineering students."</em></td></tr>
+        <tr><td><strong>2. Task</strong></td><td>Specifies exact primary verb and deliverable.</td><td><em>"Explain primary keys vs foreign keys."</em></td></tr>
+        <tr><td><strong>3. Context</strong></td><td>Supplies facts, prerequisites, audience background &amp; retrieved text.</td><td><em>"Learner knows arrays but not recursion."</em></td></tr>
+        <tr><td><strong>4. Constraints</strong></td><td>Sets length limits, scope boundaries &amp; missing-data fallbacks.</td><td><em>"Use one small college DB example; say 'Not stated' if data is absent."</em></td></tr>
+        <tr><td><strong>5. Output Format</strong></td><td>Enforces Markdown tables, ordered steps, or strict JSON schema.</td><td><em>"Return exactly <code>{issue, evidence, severity, recommended_action}</code>."</em></td></tr>
+        <tr><td><strong>6. Examples (Few-Shot)</strong></td><td>Provides curated <code>(Input &rarr; Output)</code> demonstrations shaping edge-case style.</td><td>3 labeled sentiment pairs clarifying <code>Neutral</code> vs mixed sentiment.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="subsection-title">1.2 Prompting Techniques, Selection Trade-offs &amp; Multi-Agent Workflows</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Technique</th><th>Worked Illustration</th><th>Use When / Watch Out For</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Zero-Shot Prompting</strong></td><td><em>"Classify review as Positive, Negative, or Neutral. Return label only: 'Delivery was late, but product works well.'"</em></td><td><strong>Use:</strong> Clear standard task. <strong>Watch out:</strong> Ambiguous edge cases drift format.</td></tr>
+        <tr><td><strong>Few-Shot Prompting</strong></td><td><code>'Fantastic.' &rarr; Pos | 'Broken.' &rarr; Neg | 'Arrived today.' &rarr; Neu</code>, then query <em>"'Useful, but expensive.'"</em></td><td><strong>Use:</strong> Custom label taxonomy or hard-to-describe style. <strong>Watch out:</strong> Poor examples bias outputs!</td></tr>
+        <tr><td><strong>Role Prompting</strong></td><td><em>"Act as a DBMS professor explaining 3NF with one college schema..."</em></td><td><strong>Use:</strong> Audience adaptation matters. <strong>Watch out:</strong> Still prone to confident hallucinations.</td></tr>
+        <tr><td><strong>Structured / JSON Prompting</strong></td><td><em>"Extract defect &amp; return JSON <code>{issue, evidence, severity, recommended_action}</code>; do not invent facts."</em></td><td><strong>Use:</strong> Downstream code parsing. <strong>Watch out:</strong> Validate JSON programmatically afterward!</td></tr>
+        <tr><td><strong>Chain-of-Thought (CoT)</strong></td><td>Append <em>"Verify every arithmetic condition step-by-step before concluding."</em></td><td><strong>Use:</strong> Multi-step math, logic syllogisms, code debugging (consumes extra output tokens).</td></tr>
+        <tr><td><strong>ReAct &amp; CrewAI Multi-Agent</strong></td><td>Interleaved <code>Thought &rarr; Tool Call &rarr; Observation</code> loop, or CrewAI roles (<em>Research Analyst + Stock Reporter</em> sharing tools cleanly).</td><td><strong>Use:</strong> Live financial/code workflows needing live web search, calculators, and division of labor.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure class="visual-figure"><div class="visual-frame"><svg viewBox="0 0 780 250" role="img" aria-label="Prompt Engineering Evolution and ReAct Agent Loop">
+  <defs>
+    <marker id="aiu5p-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#6b443d"/>
+    </marker>
+    <marker id="aiu5p-grn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2f7a53"/>
+    </marker>
+  </defs>
+  <rect x="18" y="14" width="744" height="222" rx="12" fill="#fbf6ee" stroke="#6b443d" stroke-width="1.8"/>
+  <text style="font-size:13.5px;" x="390" y="38" class="vdark" font-size="13.5" font-weight="700">ReAct Tool Loop &amp; Multi-Agent Orchestration (CrewAI Stock Workflow)</text>
+
+  <rect x="34" y="56" width="235" height="36" rx="6" fill="#fffdf9" stroke="#6b443d" stroke-width="1.5"/>
+  <text style="font-size:11.5px;" x="151" y="79" class="vdark" font-size="11.5" font-weight="700">Zero-Shot / Few-Shot (k pairs)</text>
+  <rect x="34" y="104" width="235" height="36" rx="6" fill="#fff5e9" stroke="#9e6232" stroke-width="1.6"/>
+  <text style="font-size:11.5px;" x="151" y="127" class="vdark" font-size="11.5" font-weight="700">Role + Structured JSON Schema</text>
+  <rect x="34" y="152" width="235" height="58" rx="6" fill="#d7e6dc" stroke="#2f7a53" stroke-width="1.8"/>
+  <text style="font-size:11.5px;" x="151" y="175" class="vdark" font-size="11.5" font-weight="700">Chain-of-Thought + CrewAI</text>
+  <text x="151" y="195" class="vnote">Stepwise trace + specialized agents</text>
+
+  <rect x="315" y="56" width="428" height="154" rx="10" fill="#fffdf9" stroke="#702d3c" stroke-width="1.8"/>
+  <text style="font-size:12.5px;" x="529" y="78" class="vdark" font-size="12.5" font-weight="700" fill="#702d3c">Interleaved ReAct Agent Execution Cycle</text>
+
+  <rect x="332" y="96" width="118" height="52" rx="7" fill="#d7e6dc" stroke="#2f7a53" stroke-width="1.8"/>
+  <text style="font-size:12px;" x="391" y="118" class="vdark" font-size="12" font-weight="700">1. Thought</text>
+  <text x="391" y="136" class="vnote">Decompose subgoal</text>
+
+  <rect x="470" y="96" width="118" height="52" rx="7" fill="#fff5e9" stroke="#9e6232" stroke-width="1.8"/>
+  <text style="font-size:12px;" x="529" y="118" class="vdark" font-size="12" font-weight="700">2. Action</text>
+  <text x="529" y="136" class="vnote">Call Search/SQL/Py</text>
+
+  <rect x="608" y="96" width="118" height="52" rx="7" fill="#f8e9e5" stroke="#702d3c" stroke-width="1.8"/>
+  <text style="font-size:12px;" x="667" y="118" class="vdark" font-size="12" font-weight="700">3. Observation</text>
+  <text x="667" y="136" class="vnote">Grounded tool result</text>
+
+  <line x1="450" y1="122" x2="464" y2="122" stroke="#6b443d" stroke-width="1.8" marker-end="url(#aiu5p-arr)"/>
+  <line x1="588" y1="122" x2="602" y2="122" stroke="#6b443d" stroke-width="1.8" marker-end="url(#aiu5p-arr)"/>
+  <path d="M 667 148 L 667 186 L 391 186 L 391 154" fill="none" stroke="#2f7a53" stroke-width="1.8" marker-end="url(#aiu5p-grn)"/>
+  <text x="529" y="178" class="vnote" fill="#2f7a53">Repeat Thought -&gt; Action -&gt; Observation</text>
+</svg></div><figcaption>Figure 5.2: Prompting capability progression culminating in ReAct tool execution and multi-agent CrewAI workflows.</figcaption></figure>
+
+  <div class="deepwalk">
+    <h3>Worked Prompt Upgrade &amp; CrewAI Multi-Agent Workflow (GEN-AI-1 &amp; Study Pack)</h3>
+    <div class="step"><strong>Before (Weak Underspecified Prompt):</strong> <em>"Analyze this lab bug report and tell me what's wrong."</em> &mdash; yields conversational prose, misses severity tags, invents unverified root causes.</div>
+    <div class="step"><strong>After (6-Element Production Prompt):</strong> <em>Role:</em> Site Reliability Engineer. <em>Task:</em> Extract defect summary. <em>Context:</em> Attached Kubernetes crash log. <em>Constraints:</em> Use strictly supplied logs; write <code>"Not stated"</code> if evidence is absent; never invent stack frames. <em>Format:</em> Exact JSON object <code>{issue, evidence, severity, recommended_action}</code>. <em>Validation:</em> Parse response via Pydantic schema before ticketing!</div>
+    <div class="step"><strong>Multi-Agent CrewAI Pattern (Stock Analysis Deck):</strong> Instead of overloading one giant prompt, decompose into specialized CrewAI roles sharing scoped tools: (1) <strong>Financial Research Analyst</strong> (uses web search + SEC filing RAG to gather EPS, debt, revenue), (2) <strong>Quantitative Risk Scorer</strong> (runs deterministic Python ratio scripts), and (3) <strong>Executive Report Writer</strong> (formats grounded metrics with citations for human sign-off).</div>
+    <div class="result">Adding explicit <code>"Not stated"</code> constraints + JSON keys + specialized role decomposition eliminates format drift and tool misuse cleanly!</div>
+  </div>
+
+  <div class="pyq">
+    <div class="meta">PYQ &middot; MSRIT <code>24ISE552</code> &amp; Study Pack Q1–Q5 &middot; Unit V (08 Marks)</div>
+    <h4>(a) Define Prompt Engineering, draw the 6-element prompt anatomy, and differentiate Zero-Shot, Few-Shot, Role, Structured, CoT, and ReAct prompting with examples. (b) Explain systematic prompt evaluation and hallucination mitigation.</h4>
+    <p><strong>Model Answer:</strong> Define in-context prompt conditioning without gradient updates; list all 6 elements (Role, Task, Context, Constraints, Output Format, Few-Shot Examples); illustrate Zero-Shot vs Few-Shot classification, Role DB prompting, Structured JSON extraction, CoT arithmetic traces, and interleaved ReAct <code>Thought &rarr; Action &rarr; Observation</code> loops; then detail the 6-step ablation cycle (1–5 rubric) and 4-layer Hallucination Defense Stack (Prevention, Constraint, Verification, HITL Governance).</p>
+    <div class="answer">Also mention CrewAI multi-agent delegation cleanly whenever tasks split across research, calculation, and synthesis tools!</div>
+  </div>
 </section>
-      <section class="note-section" id="responsible-ai">
-<div class="kicker">Fairness math, Explainable AI, privacy/security &amp; governance</div>
-<h2 class="section-title">3. Responsible &amp; ethical AI: fairness, XAI, security &amp; IP</h2>
+      <section class="note-section" id="eval-limitations">
+  <div class="kicker">Section 02 &middot; Evaluation &amp; Safeguards</div>
+  <h2 class="section-title">2. Prompt Evaluation, Generative AI Limitations &amp; Hallucinations</h2>
+  <p>
+    Never judge a prompt from a single lucky reply! Reliable engineering defines quantitative success metrics, tests prompts over both nominal inputs and tricky edge cases, and varies ONE prompt variable at a time (prompt ablation).
+  </p>
 
-<div class="formula math-equation"><div class="equation-heading">Statistical (Demographic) Parity Gap &amp; Equal Opportunity Criterion</div><div class="math-render">\[\Delta_{\mathrm{DP}} = \bigl| P(\hat{Y}=1 \mid A=0) - P(\hat{Y}=1 \mid A=1) \bigr|,\qquad \text{Equal Opportunity: } P(\hat{Y}=1 \mid Y=1, A=0) = P(\hat{Y}=1 \mid Y=1, A=1)\]</div></div>
+  <h3 class="subsection-title">2.1 Evaluation Criteria, Quantitative Metrics &amp; Six-Step Refinement Cycle</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Criterion / Metric</th><th>Audit Question / Mathematical Definition</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Relevance &amp; Completeness</strong></td><td>Does the reply answer every sub-part of the actual query accurately?</td></tr>
+        <tr><td><strong>Groundedness / RAG Faithfulness</strong></td><td>Fraction of output claims strictly entailed by retrieved documents (zero ungrounded inventions).</td></tr>
+        <tr><td><strong>Exact Match (EM) &amp; <code>pass@k</code></strong></td><td>EM = exact ground-truth match; <code>pass@k</code> = probability \(\ge 1\) of \(k\) generated programs passes all unit tests.</td></tr>
+        <tr><td><strong>Format Adherence &amp; Consistency</strong></td><td>Follows requested JSON schema/length cleanly across paraphrased runs; safe and PII-clean.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="deepwalk">
+    <h3>Worked Methodology — Six-Step Prompt Evaluation Cycle &amp; 1–5 Rubric</h3>
+    <div class="step"><strong>Steps 1–3 (Baseline Setup):</strong> Define success criteria &rarr; assemble a small representative test suite mixing normal + edge cases &rarr; run baseline prompt and save outputs.</div>
+    <div class="step"><strong>Steps 4–6 (Controlled Ablation):</strong> Modify ONE element at a time (e.g., add few-shot pairs or JSON guard) &rarr; score outputs with the standardized <strong>1–5 Rubric</strong> (<code>1</code>=unusable, <code>2</code>=major omissions/errors, <code>3</code>=partly right/needs edits, <code>4</code>=useful/minor fix, <code>5</code>=fully meets task + schema) &rarr; adopt winner, document failure boundaries, and audit post-deployment!</div>
+    <div class="step"><strong>Metric Trace (RAG Faithfulness):</strong> Suppose a RAG answer has 5 factual sentences: 4 follow directly from retrieved syllabus snippets while 1 invents an unverified deadline. Faithfulness \(= 4 / 5 = \mathbf{0.80}\).</div>
+    <div class="result">Enforce low temperature (\(\tau \in [0.0, 0.2]\)), inline citations, fallback rule ("say Not stated"), and NLI verification to push Faithfulness toward \(1.00\).</div>
+  </div>
 
-<div class="table-wrap"><table>
-<tr><th>Ethical / Responsible Pillar</th><th>Core Risk / Threat</th><th>Concrete Engineering Safeguard</th></tr>
-<tr><td><strong>AI Bias &amp; Fairness</strong></td><td>Historical skewed hiring/credit logs cause discriminatory reject rates across protected groups</td><td>Bias audits (\(\Delta_{\mathrm{DP}}, \text{Equalized Odds}\)), stratified reweighting, adversarial debiasing</td></tr>
-<tr><td><strong>Transparency &amp; XAI</strong></td><td>Opaque neural "black-box" loan/medical rejections erode trust &amp; fail legal audits</td><td>Model cards + local post-hoc attributions (<strong>LIME</strong> surrogate weights, <strong>SHAP</strong> Shapley values)</td></tr>
-<tr><td><strong>Privacy &amp; Security</strong></td><td>Training memorizes SSNs/keys; <em>Prompt Injection</em> hijacks agent tools via untrusted text</td><td>PII redaction, Differential Privacy (\(\varepsilon\)-DP), strict privilege isolation between untrusted RAG data &amp; tool calls</td></tr>
-<tr><td><strong>Copyright &amp; IP</strong></td><td>GenAI reproducing copyrighted images, code snippets, or trademarked styles verbatim</td><td>Dataset licensing provenance, output deduplication filters, watermarking &amp; indemnification policies</td></tr>
-<tr><td><strong>Human Oversight (HITL)</strong></td><td>Over-automation bias in lethal defense, ICU triage, or autonomous bail sentencing</td><td>Confidence threshold routing, mandatory clinician/engineer sign-off, immutable audit trails</td></tr>
-</table></div>
+  <h3 class="subsection-title">2.2 Seven Core Limitations of Generative AI &amp; Hallucination Defense</h3>
+  <p>
+    A <strong>hallucination</strong> occurs when a model outputs fluent, authoritative falsehoods — fabricated citations, court cases, URLs, statistics, or API calls (<em>Intrinsic</em>: contradicts user-provided context; <em>Extrinsic</em>: unverifiable fabrication from parametric guesses).
+  </p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Generative AI Limitation</th><th>Failure Mode in Production</th><th>Mandatory Engineering Mitigation</th></tr></thead>
+      <tbody>
+        <tr><td><strong>1. Hallucination</strong></td><td>Plausible-sounding fake theorems, fake references, arithmetic slips.</td><td>RAG grounding, deterministic calculator/Python tools, mandatory verification.</td></tr>
+        <tr><td><strong>2. Training-Data Bias</strong></td><td>Amplifies historical stereotypes or performs poorly on underrepresented groups.</td><td>Diverse balanced datasets &amp; subgroup fairness audits before launch.</td></tr>
+        <tr><td><strong>3. Knowledge Freshness Limits</strong></td><td>Pretrained cutoffs miss breaking regulations, laws, or API versions.</td><td>Attach live RAG retrieval / authorized search tools + cite publication dates.</td></tr>
+        <tr><td><strong>4. Context Window / Lost-in-Middle</strong></td><td>Buries or drops constraints inside huge 50-page prompts.</td><td>Prioritize key rules upfront/end, summarize cleanly, validate outputs via assertions.</td></tr>
+        <tr><td><strong>5. Prompt Sensitivity</strong></td><td>Minor phrasing shifts alter JSON keys or classification decisions.</td><td>Test prompt ensembles across rephrased edge cases; use grammar/Pydantic constraints.</td></tr>
+        <tr><td><strong>6. Privacy Leakage</strong></td><td>Sensitive PII entered in prompts or memorized from training corpora leaks outward.</td><td>Data minimization, PII redaction filters, access control &amp; no unauthorized tools.</td></tr>
+        <tr><td><strong>7. Prompt Injection Attacks</strong></td><td>Untrusted external web/doc text hijacks agent tools (<em>"Ignore previous rules..."</em>).</td><td>Separate untrusted data cleanly from developer instructions; sandbox least-privilege tools.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure class="visual-figure"><div class="visual-frame"><svg viewBox="0 0 780 235" role="img" aria-label="Hallucination Taxonomy and Four-Layer Mitigation Stack">
+  <rect x="18" y="14" width="744" height="206" rx="12" fill="#fbf6ee" stroke="#6b443d" stroke-width="1.8"/>
+  <text style="font-size:13.5px;" x="390" y="38" class="vdark" font-size="13.5" font-weight="700">LLM Hallucination Root Causes &amp; Four-Layer Engineering Defense Stack</text>
 
-<div class="deepwalk" id="dw-fairness-chinese-room">
-<h3 class="subsection-title">Step-by-step worked numerical: Fairness Audit &amp; Philosophical Context (Weak vs Strong AI)</h3>
-<div class="step"><strong>1. Demographic Parity Numerical Audit (Loan Approval Model):</strong>
-Group \(A=0\) gets <code>420</code> approvals out of <code>600</code> applicants (\(P=0.70\)); Group \(A=1\) gets <code>240</code> approvals out of <code>400</code> (\(P=0.60\)).
-\[\Delta_{\mathrm{DP}} = |0.70 - 0.60| = \mathbf{0.10\ (10\%)},\qquad \text{Disparate Impact Ratio} = \frac{0.60}{0.70} \approx \mathbf{0.857} \ge 0.80\ (\text{passes 4/5ths rule!})\]</div>
-<div class="step"><strong>2. Philosophical Context (Jan 2026 Q9a/10c Legacy Question — "Can Machines Really Think?"):</strong>
-<ul>
-<li><strong>Weak AI Hypothesis:</strong> Machines can <em>act as if</em> they are intelligent via probabilistic reasoning, search, and transformers — undeniably true and powers modern LLMs.</li>
-<li><strong>Strong AI Hypothesis (John Searle's Chinese Room Counterargument):</strong> Syntax symbol manipulation alone does not create true human consciousness/semantics (<em>qualia</em> &amp; intentionality), reminding engineers why LLMs lack genuine moral accountability and why <strong>Human Oversight</strong> remains indispensable!</li>
-</ul></div>
-</div>
+  <rect x="36" y="58" width="166" height="142" rx="8" fill="#f8e9e5" stroke="#702d3c" stroke-width="1.8"/>
+  <text style="font-size:12px;" x="119" y="82" class="vdark" font-size="12" font-weight="700" fill="#702d3c">1. Prevention</text>
+  <text x="119" y="106" class="vnote">RAG citations +</text>
+  <text x="119" y="124" class="vnote">Low temp (0.0-0.2) +</text>
+  <text x="119" y="142" class="vnote">Instruct: "Say Not stated</text>
+  <text x="119" y="160" class="vnote">when context omits it"</text>
 
-<div class="pyq"><div class="meta">PYQ · SEE May 2023 Q9b/10a, Jan 2026 Q9a/10b/10c &amp; 24ISE552 Responsible AI Bank (8–10m)</div>
-<h4>Analyze Responsible AI pillars (Bias/Fairness, XAI, Privacy/Security, Copyright/IP, Human Oversight) and critically examine "Can machines really think?" (Weak vs Strong AI).</h4>
-<p>Present explicit fairness metrics (\(\Delta_{\mathrm{DP}}\) and Disparate Impact \(80\%\) rule), XAI tools (<code>SHAP</code>, <code>LIME</code>), Prompt Injection vs PII leakage defenses, and connect Searle's Chinese Room to why human accountability governs high-stakes AI deployment.</p>
-</div>
+  <rect x="218" y="58" width="166" height="142" rx="8" fill="#fff5e9" stroke="#9e6232" stroke-width="1.8"/>
+  <text style="font-size:12px;" x="301" y="82" class="vdark" font-size="12" font-weight="700">2. Constraint</text>
+  <text x="301" y="106" class="vnote">JSON Schema +</text>
+  <text x="301" y="124" class="vnote">Grammar decoding +</text>
+  <text x="301" y="142" class="vnote">Deterministic Tool</text>
+  <text x="301" y="160" class="vnote">Calculators (ReAct)</text>
+
+  <rect x="400" y="58" width="166" height="142" rx="8" fill="#d7e6dc" stroke="#2f7a53" stroke-width="1.8"/>
+  <text style="font-size:12px;" x="483" y="82" class="vdark" font-size="12" font-weight="700">3. Verification</text>
+  <text x="483" y="106" class="vnote">NLI Faithfulness +</text>
+  <text x="483" y="124" class="vnote">6-Step Ablation eval +</text>
+  <text x="483" y="142" class="vnote">Unit tests &amp; 1-5 Rubric</text>
+  <text x="483" y="160" class="vnote">edge-case checks</text>
+
+  <rect x="582" y="58" width="162" height="142" rx="8" fill="#fffdf9" stroke="#6b443d" stroke-width="1.8"/>
+  <text style="font-size:12px;" x="663" y="82" class="vdark" font-size="12" font-weight="700">4. Governance</text>
+  <text x="663" y="106" class="vnote">Human-in-the-Loop</text>
+  <text x="663" y="124" class="vnote">(HITL) clinician/legal</text>
+  <text x="663" y="142" class="vnote">review &amp; incident logs</text>
+</svg></div><figcaption>Figure 5.3: Four-layer engineering defense mitigating LLM hallucinations, prompt sensitivity, and tool hijack.</figcaption></figure>
 </section>
-      <section class="note-section" id="ai-applications">
-<div class="kicker">From clinical triage to autonomous robotics &amp; DevSecOps</div>
-<h2 class="section-title">4. AI applications across 8 core sectors (plus robotics stack)</h2>
-<p>Modern AI transforms critical societal infrastructure when paired with domain constraints, real-time sensor fusion, and human-in-the-loop governance:</p>
+      <section class="note-section" id="responsible-ai-ethics">
+  <div class="kicker">Section 03 &middot; Responsible &amp; Ethical AI</div>
+  <h2 class="section-title">3. Responsible AI: Nine Principles, Fairness Math, XAI &amp; EU AI Act</h2>
+  <p>
+    <strong>Prompt engineering</strong> governs <em>how we instruct a model</em>; <strong>Responsible AI</strong> governs <em>whether and how the socio-technical system should be designed, audited, deployed, and held accountable</em>.
+  </p>
+  <figure class="visual-figure"><div class="visual-frame"><svg viewBox="0 0 780 250" role="img" aria-label="Responsible AI Governance, Fairness, XAI and Security Framework">
+  <rect x="18" y="14" width="744" height="222" rx="12" fill="#fbf6ee" stroke="#6b443d" stroke-width="1.8"/>
+  <text style="font-size:13.5px;" x="390" y="38" class="vdark" font-size="13.5" font-weight="700">Responsible AI Engineering Pillars &amp; EU AI Act Risk-Tiered Governance</text>
 
-<figure class="visual-figure" role="group" aria-label="Three-layer robotic software architecture and 8 AI domain applications"><div class="visual-frame"><svg viewBox="0 0 840 190" role="img" aria-label="Robotics 3-layer architecture (Reactive Feedback -&gt; Sequencing -&gt; Deliberative Planner) alongside 8 societal AI domains">
-<defs><marker id="r3arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#986b60"/></marker></defs>
-<rect x="20" y="20" width="380" height="152" rx="11" fill="#eadbd1" stroke="#b88d78" stroke-width="1.4"/>
-<text x="210" y="42" class="vdark" font-size="12.5" font-weight="bold">Robotics 3-Layer Software Architecture</text>
-<rect x="45" y="54" width="330" height="32" rx="6" fill="#55715e"/><text x="210" y="75" class="vtext" font-size="11.2" font-weight="bold">Deliberative Layer (Slow: Global A* / PDDL Plan)</text>
-<rect x="45" y="92" width="330" height="32" rx="6" fill="#702d3c"/><text x="210" y="113" class="vtext" font-size="11.2" font-weight="bold">Sequencing Layer (Executive Task FSM / Goals)</text>
-<rect x="45" y="130" width="330" height="32" rx="6" fill="#702d3c"/><text x="210" y="151" class="vtext" font-size="11.2" font-weight="bold">Reactive Layer (Fast ms: PID Motor + LiDAR Reflex)</text>
+  <rect x="34" y="58" width="168" height="156" rx="8" fill="#d7e6dc" stroke="#2f7a53" stroke-width="1.8"/>
+  <text style="font-size:12px;" x="118" y="82" class="vdark" font-size="12" font-weight="700">Fairness &amp; Bias</text>
+  <text x="118" y="106" class="vnote">Demographic Parity</text>
+  <text x="118" y="126" class="vnote">Equalized Odds</text>
+  <text x="118" y="146" class="vnote">(TPR &amp; FPR parity)</text>
+  <text x="118" y="168" class="vnote">4/5 Adverse Impact</text>
+  <text x="118" y="188" class="vnote">Rule (&gt;= 0.80 ratio)</text>
 
-<rect x="425" y="20" width="395" height="152" rx="11" fill="#702d3c" stroke="#4b2028" stroke-width="1.4"/>
-<text x="622" y="42" class="vtext" font-size="12.5" font-weight="bold">Eight 24ISE552 Application Domains</text>
-<text x="622" y="68" class="vtext" font-size="11.2">1. Healthcare: Vision triage &amp; AlphaFold drug design</text>
-<text x="622" y="86" class="vtext" font-size="11.2">2. Cybersecurity: Anomaly IDS &amp; automated SOC</text>
-<text x="622" y="104" class="vtext" font-size="11.2">3. Finance: Fraud scoring, AML &amp; credit risk</text>
-<text x="622" y="122" class="vtext" font-size="11.2">4. Smart Cities: Adaptive signals &amp; smart grid load</text>
-<text x="622" y="140" class="vtext" font-size="11.2">5. Robotics &amp; 6. Edu: Cobots &amp; adaptive ITS tutors</text>
-<text x="622" y="158" class="vtext" font-size="11.2">7. Mfg &amp; 8. Software Eng: Vision QA &amp; AI copilots</text>
-</svg></div><figcaption>Hybrid 3-Layer Robotics Control Architecture (Feb 2024 Q9b) paired with the 8 syllabus application sectors.</figcaption></figure>
+  <rect x="216" y="58" width="168" height="156" rx="8" fill="#fff5e9" stroke="#9e6232" stroke-width="1.8"/>
+  <text style="font-size:12px;" x="300" y="82" class="vdark" font-size="12" font-weight="700">Transparency &amp; XAI</text>
+  <text x="300" y="106" class="vnote">Disclose AI usage</text>
+  <text x="300" y="126" class="vnote">Glass-Box Trees/GAMs</text>
+  <text x="300" y="146" class="vnote">Post-Hoc Local XAI:</text>
+  <text x="300" y="168" class="vnote">SHAP (Shapley values)</text>
+  <text x="300" y="188" class="vnote">&amp; LIME perturbations</text>
 
-<div class="table-wrap"><table>
-<tr><th>Sector</th><th>Concrete AI Task &amp; Model</th><th>Primary Impact &amp; Human-Oversight Constraint</th></tr>
-<tr><td><strong>1. Healthcare</strong></td><td>CNN radiology/MRI segmentation, EHR early sepsis prediction, protein folding</td><td>Reduces false negatives; clinician final diagnosis sign-off required</td></tr>
-<tr><td><strong>2. Cybersecurity</strong></td><td>Graph/anomaly SIEM intrusion detection, phishing NLP classifiers</td><td>Real-time zero-day alert prioritization with low false-alarm fatigue</td></tr>
-<tr><td><strong>3. Finance</strong></td><td>XGBoost/GNN real-time UPI fraud detection, credit scoring, algorithmic hedging</td><td>Sub-50 ms scoring + GDPR/RBI right-to-explanation (XAI)</td></tr>
-<tr><td><strong>4. Smart Cities</strong></td><td>RL adaptive traffic intersection control, smart-grid demand forecasting</td><td>Cuts commuter idle fuel emissions and balances solar/wind surges</td></tr>
-<tr><td><strong>5. Robotics</strong></td><td>SLAM + LiDAR/IMU sensor fusion + 3-layer reactive/deliberative planning</td><td>Safe obstacle avoidance under motor &amp; localization uncertainty</td></tr>
-<tr><td><strong>6. Education</strong></td><td>LLM adaptive Intelligent Tutoring Systems (ITS), personalized formative quizzes</td><td>Socratic scaffolding without generating verbatim exam answers</td></tr>
-<tr><td><strong>7. Manufacturing</strong></td><td>Edge-vision PCB defect inspection, vibration LSTM predictive maintenance</td><td>Prevents unplanned assembly-line downtime via RUL estimation</td></tr>
-<tr><td><strong>8. Software Engineering</strong></td><td>IDE LLM code completion, automated unit-test synthesis, PR security review</td><td>Developer owns architecture verification, security tests &amp; merge approval</td></tr>
-</table></div>
+  <rect x="398" y="58" width="168" height="156" rx="8" fill="#f8e9e5" stroke="#702d3c" stroke-width="1.8"/>
+  <text style="font-size:12px;" x="482" y="82" class="vdark" font-size="12" font-weight="700" fill="#702d3c">Security &amp; Privacy</text>
+  <text x="482" y="106" class="vnote">Direct/Indirect</text>
+  <text x="482" y="126" class="vnote">Prompt Injection</text>
+  <text x="482" y="146" class="vnote">PII Minimization &amp;</text>
+  <text x="482" y="168" class="vnote">Diff. Privacy (eps, d)</text>
+  <text x="482" y="188" class="vnote">Data Poisoning checks</text>
 
-<div class="deepwalk" id="dw-app-design">
-<h3 class="subsection-title">Step-by-step architecture walkthrough: Designing a Real-World Healthcare vs Robotics Pipeline</h3>
-<div class="step"><strong>1. Robotics Sensor Uncertainty &amp; 3-Layer Stack (Feb 2024 Q9b/10a, Feb/Mar 2025 Q9b/10b):</strong>
-Mobile warehouse robots handle noisy proprioceptive (encoders, IMU) and exteroceptive (LiDAR, RGB-D, ultrasonic) measurements using Kalman/Particle Filters (<code>Bayes update</code>), combining fast ms-level obstacle reflex at the bottom layer with slow global A* routing at the top deliberative layer.</div>
-<div class="step"><strong>2. Healthcare Clinical Decision Assistant Checklist:</strong> Input DICOM/EHR data &rarr; De-identify PII &rarr; Run calibrated classifier (<code>AUC &gt; 0.95</code>) + SHAP overlay highlighting lesion pixels &rarr; Surface top-3 RAG guidelines &rarr; Require physician confirmation before EHR prescription order!</div>
-</div>
+  <rect x="580" y="58" width="166" height="156" rx="8" fill="#fffdf9" stroke="#6b443d" stroke-width="1.8"/>
+  <text style="font-size:12px;" x="663" y="82" class="vdark" font-size="12" font-weight="700">Oversight &amp; EU Tiers</text>
+  <text x="663" y="106" class="vnote" fill="#702d3c">1. Unacceptable: Banned</text>
+  <text x="663" y="126" class="vnote">2. High Risk: Audits+HITL</text>
+  <text x="663" y="146" class="vnote">3. Limited: Disclosure</text>
+  <text x="663" y="168" class="vnote">4. Minimal + Copyright/IP</text>
+  <text x="663" y="188" class="vnote">Owner Accountability</text>
+</svg></div><figcaption>Figure 5.4: Responsible AI engineering taxonomy spanning fairness math, XAI, security/privacy, and EU AI Act tiers.</figcaption></figure>
 
-<div class="pyq"><div class="meta">PYQ · SEE Feb 2024 Q9b/9c/10a, Feb/Mar 2025 Q9b/9c/10a &amp; 24ISE552 Unit V Case Studies (6–10m)</div>
-<h4>Describe the 3-layer robotics architecture &amp; robot sensor types, and discuss AI applications across Healthcare, Finance, Cybersecurity, Smart Cities, Education, Manufacturing &amp; SE.</h4>
-<p>Present clear domain-specific inputs/models/safety constraints per sector, draw the 3-layer robotics hierarchy (<code>Reactive &lt;-&gt; Sequencing &lt;-&gt; Deliberative</code>), and note why sensor uncertainty demands continuous Bayesian state filtering.</p>
-</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Responsible AI Principle</th><th>Operational Meaning</th><th>Concrete Engineering Safeguard</th></tr></thead>
+      <tbody>
+        <tr><td><strong>1. Bias Awareness</strong></td><td>Systematic skew from unbalanced sampling or proxy variables (e.g., ZIP code proxying ethnicity).</td><td>Inspect label distribution &amp; stratified validation error across demographic subgroups.</td></tr>
+        <tr><td><strong>2. Fairness</strong></td><td>Comparable individuals receive unjustifiably disparate outcomes.</td><td>Enforce Demographic Parity, Four-Fifths Ratio (&ge; 0.80), and Equalized Odds checks.</td></tr>
+        <tr><td><strong>3. Transparency</strong></td><td>Affected users know when AI is acting and what its uncertainty/limits are.</td><td>Disclose AI-generated outputs cleanly and publish system cards / confidence bounds.</td></tr>
+        <tr><td><strong>4. Explainability (XAI)</strong></td><td>Stakeholders inspect human-understandable reasons for decisions.</td><td>Prefer Glass-Box trees/GAMs or post-hoc <strong>SHAP</strong> (Shapley attribution) &amp; <strong>LIME</strong> surrogates.</td></tr>
+        <tr><td><strong>5. Privacy</strong></td><td>Collect strictly necessary permitted data without re-identification leakage.</td><td>Anonymize/redact PII, restrict retention, apply Federated Learning &amp; \((\epsilon, \delta)\)-<strong>DP-SGD</strong>.</td></tr>
+        <tr><td><strong>6. Security</strong></td><td>Harden weights, prompts, and connected APIs against adversaries.</td><td>Auth/RBAC gates, indirect prompt-injection isolation, evasion/poisoning adversarial testing.</td></tr>
+        <tr><td><strong>7. Copyright &amp; IP</strong></td><td>Respect licensing in training datasets, prompts &amp; generated media/code.</td><td>Audit dataset licenses, avoid verbatim regurgitated GPL/proprietary blobs, provenance C2PA tags.</td></tr>
+        <tr><td><strong>8. Human Oversight (HITL)</strong></td><td>Accountable experts review and retain veto authority over high-stakes acts.</td><td>Mandatory Human-in-the-Loop sign-off for clinical, lending, hiring &amp; legal rulings.</td></tr>
+        <tr><td><strong>9. Accountability</strong></td><td>Named organizational owners monitor drift, log incidents &amp; redress harm.</td><td>Immutable audit logs, continuous drift alerts, designated incident owner &amp; appeals channel.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="deepwalk">
+    <h3>Worked Fairness &amp; Regulatory Audit — Demographic Parity vs Four-Fifths Rule</h3>
+    <div class="step"><strong>Scenario:</strong> An automated hiring screener advances <strong>60 of 100</strong> Group A candidates (\(P(\hat{Y}=1\mid A)=0.60\)) vs <strong>45 of 100</strong> equally qualified Group B candidates (\(P(\hat{Y}=1\mid B)=0.45\)).</div>
+    <div class="step"><strong>1. Demographic Parity Difference:</strong> \(|0.60 - 0.45| = \mathbf{0.15}\).</div>
+    <div class="step"><strong>2. EEOC Four-Fifths Adverse Impact Ratio:</strong> \(\frac{0.45}{0.60} = \mathbf{0.75 &lt; 0.80}\) (violates standard legal \(0.80\) disparity threshold!).</div>
+    <div class="step"><strong>3. Equalized Odds Contrast:</strong> Checks equality of BOTH True Positive Rate (TPR) and False Positive Rate (FPR) across groups (recall Chouldechova's impossibility theorem: whenever base rates differ across groups, perfect calibration, Demographic Parity, and Equalized Odds cannot hold simultaneously!).</div>
+    <div class="result">Under the <strong>EU AI Act Risk Tiers</strong>, hiring &amp; credit scorers rank as <strong>High Risk</strong> — requiring conformity assessments, immutable audit logging, and Human-in-the-Loop override (whereas social scoring sits under banned <em>Unacceptable Risk</em>, chatbots under transparency <em>Limited Risk</em>, and spam filters under <em>Minimal Risk</em>).</div>
+  </div>
+
+  <div class="callout good">
+    <strong>Pre-Deployment Responsible AI Sign-Off Checklist:</strong> Before production launch confirm all nine gates: (1) Is AI genuinely justified? (2) Are affected users notified? (3) Is training/prompt data lawful and minimized? (4) Were bias, TPR/FPR, and calibration audited across subgroups? (5) Are confidence limits communicated? (6) Do claims cite verifiable sources? (7) Are agent tools sandboxed at least privilege? (8) Can a qualified human veto high-stakes outcomes? (9) Do named owners track drift and incidents?
+  </div>
+
+  <div class="pyq">
+    <div class="meta">PYQ &middot; MSRIT <code>24ISE552</code> &amp; Study Pack Q6–Q7 &middot; Unit V (08 Marks)</div>
+    <h4>Explain Algorithmic Bias, Fairness metrics (Demographic Parity, Four-Fifths Rule, Equalized Odds), Explainable AI (SHAP vs LIME), Direct vs Indirect Prompt Injection, Differential Privacy, and EU AI Act risk tiers.</h4>
+    <p><strong>Model Answer:</strong> Define bias vs fairness quantitatively using the 60/100 vs 45/100 Four-Fifths adverse impact violation (\(0.75 &lt; 0.80\)) and TPR/FPR equality; contrast Glass-Box models against local perturbation LIME and Shapley-value SHAP; explain how Indirect Prompt Injection hides instructions inside retrieved web/RAG documents alongside \((\epsilon,\delta)\)-DP-SGD privacy bounds; and summarize the 4 EU AI Act tiers anchoring High-Risk HITL oversight.</p>
+    <div class="answer">Note Chouldechova's impossibility theorem cleanly: fairness requires choosing which metric fits clinical, lending, or hiring impact rather than assuming all parity equations hold together!</div>
+  </div>
 </section>
-      <section class="note-section" id="revision">
-<h2 class="section-title">5. Unit V PYQ map and final checklist</h2>
-<div class="table-wrap"><table>
-<tr><th>Syllabus Topic</th><th>Core Equations / Templates</th><th>Key Exam Deliverable</th></tr>
-<tr><td><strong>Prompt Engineering</strong></td><td>Zero/Few-shot, Role, CoT, JSON Schema, <code>pass@k</code></td><td>Design RAG + structured prompt preventing hallucinations</td></tr>
-<tr><td><strong>Responsible &amp; Ethical AI</strong></td><td>\(\Delta_{\mathrm{DP}}\), Disparate Impact, SHAP/LIME, Prompt Injection, IP</td><td>Contrast Weak vs Strong AI (Chinese Room) &amp; audit fairness numbers</td></tr>
-<tr><td><strong>AI Applications</strong></td><td>8 Sectors + 3-Layer Robotics Stack (Deliberative/Seq/Reactive)</td><td>Give end-to-end inputs, AI technique &amp; risk safeguard per domain</td></tr>
-</table></div>
-<h3 class="subsection-title">Final self-check</h3>
-<ol>
-<li>Compare Zero-shot, Few-shot, Role, and Structured prompting, explain hallucinations, and compute <code>pass@k</code>.</li>
-<li>Audit an AI model using Demographic Parity, explain SHAP/LIME XAI, list Prompt Injection &amp; IP defenses, and state Weak vs Strong AI.</li>
-<li>Explain concrete AI pipelines and safeguards across all 8 domains (Healthcare through Software Engineering).</li>
-</ol>
+      <section class="note-section" id="weak-strong-philosophy">
+  <div class="kicker">Section 04 &middot; AI Philosophy &amp; Metareasoning</div>
+  <h2 class="section-title">4. Weak AI vs Strong AI, Chinese Room &amp; Bounded Metareasoning</h2>
+  <p>
+    MSRIT SEE examinations (<code>Jan 2026 Q9a</code>, <code>May 2023 Q9b / Q10a / Q10b</code>) explicitly test Russell &amp; Norvig Chapters 26–27 on philosophical foundations and real-time bounded rationality:
+  </p>
+  <ul>
+    <li><strong>Weak AI Hypothesis:</strong> Contends machines can be engineered to act <em>as if</em> they are intelligent — solving narrow problems rationally (medical diagnosis, chess engines, translation) without claiming genuine conscious minds or phenomenal experience.</li>
+    <li><strong>Strong AI Hypothesis:</strong> Contends an appropriately programmed digital computer running the right cognitive software does not merely simulate a mind — it <em>actually possesses consciousness, genuine understanding, and mental states</em> indistinguishable from human cognition.</li>
+    <li><strong>John Searle's Chinese Room Argument (1980):</strong> Thought experiment challenging Strong AI: a person who knows zero Chinese sits locked inside a room following an exhaustive English lookup rulebook to manipulate incoming Chinese squiggles and slip fluent Chinese replies back out. External speakers conclude the room passes the Turing Test! Yet the occupant understands nothing — proving <em>"Syntax (formal symbol shuffling) is NOT sufficient for Semantics (meaning/understanding)"</em>. Standard AI counter-reply: the <strong>Systems Reply</strong> argues understanding belongs to the entire dynamic room+book+person system just as individual biological neurons understand no English.</li>
+    <li><strong>Bounded Optimality &amp; Metareasoning Architectures (SEE May 2023 Q10b):</strong>
+      <ul>
+        <li><strong>Anytime Algorithms:</strong> Algorithms guaranteed to return a valid fallback solution immediately if interrupted early, monotonically improving solution quality as more computation time is granted (e.g., Iterative Deepening Alpha-Beta chess, Anytime A*).</li>
+        <li><strong>Decision-Theoretic Metareasoning:</strong> Treating internal thinking steps themselves as utility-governed actions — continuing computation only while the expected <em>Value of Computation (VOC)</em> exceeds the cost of delaying physical action!</li>
+        <li><strong>Reflective Architecture:</strong> Dual-tier control embedding an object-level domain reasoner monitored and dynamically reconfigured by a higher meta-level executive.</li>
+      </ul>
+    </li>
+  </ul>
+  <div class="pyq">
+    <div class="meta">PYQ &middot; MSRIT SEE May 2023 Q9b/Q10a/Q10b &amp; Jan 2026 Q9a &middot; Unit V (10 Marks)</div>
+    <h4>(a) Contrast Weak AI vs Strong AI hypotheses and discuss Searle's Chinese Room counterargument. (6M) (b) Write concise technical notes on Anytime Algorithms and Decision-Theoretic Metareasoning. (4M)</h4>
+    <p><strong>Model Answer:</strong> Distinguish pragmatic Weak AI engineering from philosophical Strong AI consciousness claims; detail Searle's Chinese Room ("syntax alone is insufficient for semantics") plus the Systems Reply rebuttal; and explain how Anytime Algorithms + VOC metareasoning deliver bounded-optimal performance under strict real-time deadlines.</p>
+    <div class="answer">Exam cue: contrast Searle's Biological Naturalism ("mental intentionality requires causal brain properties") against Functionalism ("right computational organization suffices").</div>
+  </div>
+</section>
+      <section class="note-section" id="domains-robotics">
+  <div class="kicker">Section 05 &middot; Applied AI Part I</div>
+  <h2 class="section-title">5. Applied AI Engineering (1–4): Robotics, Healthcare, Cyber &amp; Finance</h2>
+  <p>
+    Exam Tip: Structure every application essay cleanly along the 5-step rubric: <strong>Domain Problem &rarr; AI Technique / Architecture &rarr; Expected Benefit &rarr; Risk / Failure Mode &rarr; Mandatory Safeguard / Human Oversight</strong>.
+  </p>
+
+  <h3 class="subsection-title">5.1 Domain 1: Robotics — Categories, Sensors, Three-Layer Architecture &amp; Uncertainty</h3>
+  <p>
+    Robots are physically embodied agents perceiving continuous dynamic environments through sensors and exerting torque/motion via <strong>actuators/effectors</strong> (electric brushless motors, pneumatic grippers, hydraulic pistons). Platforms fall into <strong>Manipulators</strong> (anchored surgical/assembly arms), <strong>Mobile Robots</strong> (UGVs, UAV drones, AUVs), and <strong>Mobile Manipulators / Humanoids</strong>.
+  </p>
+  <figure class="visual-figure"><div class="visual-frame"><svg viewBox="0 0 780 265" role="img" aria-label="Three-Layer Hybrid Robotic Software Architecture">
+  <defs>
+    <marker id="aiu5r-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#6b443d"/>
+    </marker>
+  </defs>
+  <rect x="18" y="14" width="744" height="236" rx="12" fill="#fbf6ee" stroke="#6b443d" stroke-width="1.8"/>
+  <text style="font-size:13.5px;" x="390" y="38" class="vdark" font-size="13.5" font-weight="700">Three-Layer Hybrid Robotic Software Architecture (R&amp;N Ch. 26)</text>
+
+  <rect x="65" y="58" width="420" height="52" rx="8" fill="#fff5e9" stroke="#9e6232" stroke-width="1.8"/>
+  <text style="font-size:12.5px;" x="275" y="80" class="vdark" font-size="12.5" font-weight="700">Layer 3: Deliberative Planner (Low Freq ~1 Hz)</text>
+  <text x="275" y="98" class="vnote">Global route planning (A*, PDDL task plan, Mission goals)</text>
+
+  <rect x="65" y="124" width="420" height="52" rx="8" fill="#d7e6dc" stroke="#2f7a53" stroke-width="1.8"/>
+  <text style="font-size:12.5px;" x="275" y="146" class="vdark" font-size="12.5" font-weight="700">Layer 2: Executive / Sequencer (~10 Hz)</text>
+  <text x="275" y="164" class="vnote">Executes subtasks, selects behaviors, monitors failures/replanning</text>
+
+  <rect x="65" y="190" width="420" height="48" rx="8" fill="#f8e9e5" stroke="#702d3c" stroke-width="2"/>
+  <text style="font-size:12.5px;" x="275" y="210" class="vdark" font-size="12.5" font-weight="700" fill="#702d3c">Layer 1: Reactive Control Loop (~100 Hz)</text>
+  <text x="275" y="227" class="vnote">Fast collision reflexes, PID motor torque, LIDAR emergency stop</text>
+
+  <rect x="530" y="64" width="208" height="168" rx="8" fill="#fffdf9" stroke="#6b443d" stroke-width="1.8"/>
+  <text style="font-size:12px;" x="634" y="88" class="vdark" font-size="12" font-weight="700">Robot Hardware &amp; Noise</text>
+  <text x="634" y="114" class="vnote">Range Sensors: LIDAR, Radar</text>
+  <text x="634" y="134" class="vnote">Proprioceptive: IMU, Encoders</text>
+  <text x="634" y="154" class="vnote">Actuators: Electric, Hydraulic</text>
+  <text x="634" y="176" class="vnote" fill="#702d3c">Localization Uncertainty:</text>
+  <text x="634" y="196" class="vnote">Kalman / Particle SLAM</text>
+  <text x="634" y="216" class="vnote">+ H-infinity Robust Control</text>
+
+  <line x1="275" y1="110" x2="275" y2="120" stroke="#6b443d" stroke-width="1.8" marker-end="url(#aiu5r-arr)"/>
+  <line x1="275" y1="176" x2="275" y2="186" stroke="#6b443d" stroke-width="1.8" marker-end="url(#aiu5r-arr)"/>
+  <line x1="485" y1="214" x2="524" y2="214" stroke="#702d3c" stroke-width="2" marker-end="url(#aiu5r-arr)"/>
+  <line x1="530" y1="150" x2="491" y2="150" stroke="#2f7a53" stroke-width="2" marker-end="url(#aiu5r-arr)"/>
+</svg></div><figcaption>Figure 5.5: Three-Layer Hybrid Robotic Software Architecture coupling 100 Hz safety loops with planning.</figcaption></figure>
+  <ul>
+    <li><strong>Robot Sensor Taxonomy:</strong> <strong>Range Sensors</strong> (LIDAR laser time-of-flight, Stereo cameras, Sonar/Radar), <strong>Proprioceptive Sensors</strong> (wheel encoders measuring internal joint angles/displacement), and <strong>Inertial / Tactile Sensors</strong> (IMUs measuring acceleration/orientation, force-torque wrist sensors).</li>
+    <li><strong>Five Causes of Uncertainty in Robotics &amp; Countermeasures (SEE 2025 Q10b):</strong> (1) Sensor noise/occlusion (fog/glare corrupting LIDAR), (2) Dynamic unmodeled obstacles (pedestrians, wind gusts), (3) Actuator drift &amp; floor slippage, (4) Incomplete kinematic environment maps, and (5) Continuous infinite state dimensionality. Solved cleanly via <strong>Kalman Filters &amp; Particle Filters (Monte Carlo SLAM)</strong>, <strong>POMDP / Robust Control</strong>, and Layer-1 100 Hz collision braking reflexes!</li>
+  </ul>
+
+  <h3 class="subsection-title">5.2 Domains 2–4: Healthcare, Cybersecurity &amp; Finance</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Domain</th><th>AI Techniques &amp; Use Cases</th><th>Operational Benefit vs Risks &amp; Mandatory Safeguards</th></tr></thead>
+      <tbody>
+        <tr><td><strong>2. Healthcare</strong></td><td>3D CNNs/ViT (radiology imaging), Clinical LLM Assistants + RAG (note drafting, patient triage), Survival Nets.</td><td><strong>Benefit:</strong> Earlier tumor/sepsis alerts &amp; faster clinician documentation. <strong>Risks/Safeguards:</strong> Hallucinated triage, bias, HIPAA/DP privacy &rarr; require clinical validation trials, SHAP saliency, and qualified doctor sign-off (never replace diagnosis!).</td></tr>
+        <tr><td><strong>3. Cybersecurity</strong></td><td>Autoencoder anomaly detectors, Graph Neural Nets (lateral intrusion graphs), LLM SOC triage &amp; phishing analyzers.</td><td><strong>Benefit:</strong> Millisecond zero-day containment across massive logs. <strong>Risks/Safeguards:</strong> False positives/negatives, adversarial evasion &amp; indirect prompt injection hidden inside attacker logs &rarr; sandbox tools &amp; require human approval for destructive firewall drops.</td></tr>
+        <tr><td><strong>4. Finance</strong></td><td>XGBoost/LightGBM tabulators, Temporal Transformers, GNN fraud rings, KYC NLP document extraction.</td><td><strong>Benefit:</strong> Real-time credit card fraud scoring &amp; forecasting. <strong>Risks/Safeguards:</strong> Unfair lending bias, model drift, black-box denials &rarr; audit Four-Fifths parity, emit SHAP adverse-action codes, &amp; enforce regulatory compliance review.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="pyq">
+    <div class="meta">PYQ &middot; MSRIT SEE 2025 Q9b, Q9c, Q10a, Q10b &amp; Feb 2024 &middot; Unit V (10 Marks)</div>
+    <h4>(a) Discuss the Three-Layer Hybrid Robotic software architecture and classify robot sensors. (6M) (b) Explain five sources of uncertainty in robotic control and mitigation methods. (4M)</h4>
+    <p><strong>Model Answer:</strong> Draw Figure 5.5 showing 100 Hz Layer-1 reactive stops, 10 Hz Layer-2 sequencer, and 1 Hz Layer-3 deliberative planning; classify Range, Proprioceptive, and Inertial/Force sensors; and detail the 5 uncertainty sources mitigated via Kalman/Particle Filter SLAM and bounded robust control.</p>
+    <div class="answer">Also mention hardware failsafe interlocks (emergency e-stop relays) isolating safety from slow Layer-3 planners.</div>
+  </div>
+</section>
+      <section class="note-section" id="domains-cities-edu-mfg-swe">
+  <div class="kicker">Section 06 &middot; Applied AI Part II</div>
+  <h2 class="section-title">6. Applied AI (5–8): Smart Cities, Education, Manufacturing &amp; SWE + Workflow</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Domain</th><th>AI Techniques &amp; Use Cases</th><th>Operational Benefit vs Risks &amp; Mandatory Safeguards</th></tr></thead>
+      <tbody>
+        <tr><td><strong>5. Smart Cities &amp; Mobility</strong></td><td>Multi-Agent RL (MARL) traffic signal sync, Spatio-Temporal GNNs (smart grid energy &amp; waste routing), vision pothole monitors.</td><td><strong>Benefit:</strong> Reduced commute congestion &amp; peak-grid losses. <strong>Risks/Safeguards:</strong> Mass camera surveillance &amp; unequal neighborhood allocation &rarr; privacy-preserving edge counting &amp; public governance oversight.</td></tr>
+        <tr><td><strong>6. Education</strong></td><td>Deep Knowledge Tracing (DKT), curriculum-grounded RAG tutors, adaptive quiz generators &amp; accessibility translation.</td><td><strong>Benefit:</strong> Personalized feedback at scale. <strong>Risks/Safeguards:</strong> Hallucinated explanations, student privacy, epistemic cheating &rarr; Socratic hint prompting, FERPA/minor data safety &amp; teacher review.</td></tr>
+        <tr><td><strong>7. Manufacturing (Industry 4.0)</strong></td><td>Acoustic/vibration anomaly nets (predictive bearing maintenance), optical PCB defect vision, Digital Twins &amp; robotic assembly.</td><td><strong>Benefit:</strong> Zero unplanned downtime &amp; higher yield. <strong>Risks/Safeguards:</strong> Sensor faults &amp; worker injury near cobots &rarr; safety certification light-curtains overriding ML predictions cleanly.</td></tr>
+        <tr><td><strong>8. Software Engineering</strong></td><td>Repository coding LLMs, AST/SAST analyzers, automated unit-test synthesis, CI root-cause repair agents.</td><td><strong>Benefit:</strong> Accelerated PR velocity &amp; documentation coverage. <strong>Risks/Safeguards:</strong> Subtle security vulnerabilities, hardcoded secret leaks, GPL license contamination &rarr; sandboxed test execution, SAST scanners &amp; mandatory human PR approval!</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="subsection-title">6.1 Putting It Together: Six-Stage Responsible AI Deployment Workflow</h3>
+  <figure class="visual-figure"><div class="visual-frame"><svg viewBox="0 0 780 205" role="img" aria-label="Six-Stage Responsible AI Engineering Lifecycle">
+  <defs>
+    <marker id="aiu5w-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#6b443d"/>
+    </marker>
+  </defs>
+  <rect x="18" y="14" width="744" height="176" rx="12" fill="#fbf6ee" stroke="#6b443d" stroke-width="1.8"/>
+  <text style="font-size:13.5px;" x="390" y="38" class="vdark" font-size="13.5" font-weight="700">Six-Stage End-to-End Responsible AI Engineering Lifecycle</text>
+
+  <rect x="30" y="64" width="108" height="92" rx="7" fill="#fffdf9" stroke="#6b443d" stroke-width="1.6"/>
+  <text style="font-size:11px;" x="84" y="88" class="vdark" font-size="11" font-weight="700">1. Problem Fit</text>
+  <text x="84" y="108" class="vnote">Decide if AI is</text>
+  <text x="84" y="124" class="vnote">appropriate</text>
+
+  <rect x="152" y="64" width="108" height="92" rx="7" fill="#fff5e9" stroke="#9e6232" stroke-width="1.6"/>
+  <text style="font-size:11px;" x="206" y="88" class="vdark" font-size="11" font-weight="700">2. Harm Audit</text>
+  <text x="206" y="108" class="vnote">Stakeholders,</text>
+  <text x="206" y="124" class="vnote">data &amp; bias check</text>
+
+  <rect x="274" y="64" width="108" height="92" rx="7" fill="#d7e6dc" stroke="#2f7a53" stroke-width="1.6"/>
+  <text style="font-size:11px;" x="328" y="88" class="vdark" font-size="11" font-weight="700">3. Prompt/RAG</text>
+  <text x="328" y="108" class="vnote">Select model +</text>
+  <text x="328" y="124" class="vnote">grounded retrieval</text>
+
+  <rect x="396" y="64" width="108" height="92" rx="7" fill="#f8e9e5" stroke="#702d3c" stroke-width="1.6"/>
+  <text style="font-size:11px;" x="450" y="88" class="vdark" font-size="11" font-weight="700">4. Stress Test</text>
+  <text x="450" y="108" class="vnote">Accuracy, privacy,</text>
+  <text x="450" y="124" class="vnote">format, security</text>
+
+  <rect x="518" y="64" width="108" height="92" rx="7" fill="#fff5e9" stroke="#9e6232" stroke-width="1.6"/>
+  <text style="font-size:11px;" x="572" y="88" class="vdark" font-size="11" font-weight="700">5. HITL Gate</text>
+  <text x="572" y="108" class="vnote">Human sign-off</text>
+  <text x="572" y="124" class="vnote">on critical acts</text>
+
+  <rect x="640" y="64" width="108" height="92" rx="7" fill="#d7e6dc" stroke="#2f7a53" stroke-width="1.6"/>
+  <text style="font-size:11px;" x="694" y="88" class="vdark" font-size="11" font-weight="700">6. Monitor</text>
+  <text x="694" y="108" class="vnote">Log drift &amp; handle</text>
+  <text x="694" y="124" class="vnote">incidents live</text>
+
+  <line x1="138" y1="110" x2="148" y2="110" stroke="#6b443d" stroke-width="1.5" marker-end="url(#aiu5w-arr)"/>
+  <line x1="260" y1="110" x2="270" y2="110" stroke="#6b443d" stroke-width="1.5" marker-end="url(#aiu5w-arr)"/>
+  <line x1="382" y1="110" x2="392" y2="110" stroke="#6b443d" stroke-width="1.5" marker-end="url(#aiu5w-arr)"/>
+  <line x1="504" y1="110" x2="514" y2="110" stroke="#6b443d" stroke-width="1.5" marker-end="url(#aiu5w-arr)"/>
+  <line x1="626" y1="110" x2="636" y2="110" stroke="#6b443d" stroke-width="1.5" marker-end="url(#aiu5w-arr)"/>
+</svg></div><figcaption>Figure 5.6: Six-stage Responsible AI lifecycle connecting scoping, risk audits, testing, HITL gates, and live monitoring.</figcaption></figure>
+  <ol>
+    <li><strong>Problem Fit:</strong> Define user problem clearly and confirm AI is necessary (deterministic code beats overkill LLMs!).</li>
+    <li><strong>Stakeholder &amp; Harm Assessment:</strong> Identify affected populations, data governance rules, and plausible failure harms.</li>
+    <li><strong>Architecture &amp; Grounding Selection:</strong> Pick prompt strategy, RAG store, or fine-tuned model matched cleanly to constraints.</li>
+    <li><strong>Pre-Launch Stress Testing:</strong> Audit accuracy, format adherence, subgroup fairness, PII leakage, and prompt-injection defense.</li>
+    <li><strong>Human-in-the-Loop Gateways:</strong> Mandate qualified human confirmation before irreversible financial, clinical, or safety acts.</li>
+    <li><strong>Continuous Post-Deployment Monitoring:</strong> Track live distribution drift, publish documented limits, and respond cleanly to incidents.</li>
+  </ol>
+</section>
+      <section class="note-section" id="unit5-pyq-map">
+  <div class="kicker">Section 07 &middot; Revision Checklist</div>
+  <h2 class="section-title">7. Unit V Consolidated PYQ &amp; Study Pack Checklist</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Source / Question</th><th>Exact Core Prompt &amp; Deliverable</th><th>Marks</th><th>Solved In</th></tr></thead>
+      <tbody>
+        <tr><td>Study Pack Q1–Q3 &amp; <code>GEN-AI-1</code></td><td>6-part Prompt Anatomy, Zero/Few-Shot, Role vs Structured JSON, CoT, ReAct &amp; CrewAI workflows</td><td>6M–8M</td><td><a href="#prompt-engineering">Section 01</a></td></tr>
+        <tr><td>Study Pack Q4–Q5</td><td>6-step prompt evaluation &amp; 1–5 rubric, <code>EM / pass@k / Faithfulness</code>, 7 GenAI limits &amp; Hallucination mitigation</td><td>6M–8M</td><td><a href="#eval-limitations">Section 02</a></td></tr>
+        <tr><td>Study Pack Q6–Q7 &amp; <code>24ISE552</code></td><td>9 Responsible AI principles, Demographic Parity &amp; Four-Fifths math (0.75 &lt; 0.80), SHAP/LIME, Diff. Privacy &amp; EU AI Act</td><td>8M–10M</td><td><a href="#responsible-ai-ethics">Section 03</a></td></tr>
+        <tr><td>SEE May 2023 Q9b/Q10a/b &amp; Jan 2026 Q9a</td><td>Weak vs Strong AI, Searle's Chinese Room, Anytime Algorithms &amp; Decision-Theoretic Metareasoning</td><td>8M–10M</td><td><a href="#weak-strong-philosophy">Section 04</a></td></tr>
+        <tr><td>SEE 2025 Q9b–10b, Feb 2024 &amp; Pack Q8</td><td>Robotics 3-layer stack, Sensors, 5 uncertainty causes + Healthcare, Cyber &amp; Finance tables</td><td>8M–10M</td><td><a href="#domains-robotics">Section 05</a></td></tr>
+        <tr><td>Study Pack Q8–Q9</td><td>Smart Cities, Education, Manufacturing &amp; SWE domain safeguards + 6-stage Responsible AI lifecycle</td><td>6M–8M</td><td><a href="#domains-cities-edu-mfg-swe">Section 06</a></td></tr>
+      </tbody>
+    </table>
+  </div>
 </section>
 
       <footer class="unit-nav-footer">

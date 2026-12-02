@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Unit 3: Knowledge Representation, Logic & Chaining | AI Notes | SEM 5 ISE</title>
-  <meta name="description" content="Syllabus-aligned study notes for Artificial Intelligence (24ISE552) Unit 3: Knowledge-based agents, Wumpus world, Propositional Logic & Resolution, First-Order Logic & CNF Skolemization, Unification, Forward & Backward Chaining with solved PYQs.">
+  <title>AI Unit 3 — KB Agents, Wumpus, Propositional/FOL Logic, Unification, Chaining & PDDL | SEM 5 ISE</title>
+  <meta name="description" content="Detailed notes for 24ISE552 Artificial Intelligence Unit 3: Knowledge-based agents, 6 KR forms, Wumpus world, Propositional/Smart Campus/DPLL/Resolution, FOL, Unification, 7-step Skolemization, Forward/Backward Chaining, Rule-based systems & PDDL GraphPlan.">
 
   <!-- Prevent Theme Flash -->
   <script>
@@ -83,13 +83,16 @@
       </div>
       <nav class="toc-nav" id="toc-nav">
         <ol class="toc-list">
-          <li class="toc-item"><a href="#study-guide" class="toc-link">How to use this guide</a></li>
-          <li class="toc-item"><a href="#overview" class="toc-link">1. Unit III overview</a></li>
-          <li class="toc-item"><a href="#kb-wumpus" class="toc-link">2. Knowledge-based agents & Wumpus World</a></li>
-          <li class="toc-item"><a href="#prop-logic" class="toc-link">3. Propositional logic, CNF & resolution refutation</a></li>
-          <li class="toc-item"><a href="#fol-unification" class="toc-link">4. First-Order Logic (FOL), Unification & CNF Skolemization</a></li>
-          <li class="toc-item"><a href="#chaining" class="toc-link">5. Forward & backward chaining in FOL</a></li>
-          <li class="toc-item"><a href="#revision" class="toc-link">6. Unit III PYQ map & checklist</a></li>
+          <li class="toc-item"><a href="#how-to-use" class="toc-link">How to use this unit guide</a></li>
+          <li class="toc-item"><a href="#kb-agents-kr" class="toc-link">1. KB Agents, TELL/ASK cycle & 6 KR formalisms</a></li>
+          <li class="toc-item"><a href="#wumpus-world" class="toc-link">2. Wumpus World: PEAS, cave physics & deductions</a></li>
+          <li class="toc-item"><a href="#prop-logic-dpll-res" class="toc-link">3. Propositional Logic, Smart Campus, Resolution & DPLL</a></li>
+          <li class="toc-item"><a href="#fol-syntax-translation" class="toc-link">4. First-Order Logic, quantifiers, duality & translations</a></li>
+          <li class="toc-item"><a href="#unification-lifting" class="toc-link">5. Propositionalization trap, Unification (MGU) & Lifting</a></li>
+          <li class="toc-item"><a href="#fol-cnf-resolution" class="toc-link">6. 7-Step FOL CNF Skolemization & FOL Resolution</a></li>
+          <li class="toc-item"><a href="#chaining-rules" class="toc-link">7. Forward/Backward Chaining, Rule Systems & KE steps</a></li>
+          <li class="toc-item"><a href="#pddl-graphplan-bridge" class="toc-link">8. Classical Planning Bridge (PDDL & GRAPHPLAN)</a></li>
+          <li class="toc-item"><a href="#unit3-pyq-map" class="toc-link">9. Unit III consolidated PYQ & practice checklist</a></li>
         </ol>
       </nav>
     </aside>
@@ -97,9 +100,9 @@
 
     <main class="notes-main" id="main-content">
       <header class="notes-header-card" id="hero">
-        <div class="header-mono-label">24ISE552 &middot; UNIT 3 &middot; ~55 min read</div>
-        <h1 class="notes-headline">Knowledge Representation, Logic &amp; Reasoning</h1>
-        <p class="notes-subheadline">Knowledge-Based Agents &amp; Wumpus World &middot; Propositional Logic &amp; Resolution &middot; First-Order Logic &amp; CNF Skolemization &middot; Unification, Forward &amp; Backward Chaining.</p>
+        <div class="header-mono-label">24ISE552 &middot; UNIT 3 &middot; ~40 min read</div>
+        <h1 class="notes-headline">Knowledge-Based Agents, Propositional/FOL Logic &amp; Automated Planning</h1>
+        <p class="notes-subheadline">Complete Unit III reference: KB TELL/ASK &amp; 6 KR formalisms, 4x4 Wumpus World, Smart Campus &amp; DPLL/Resolution, FOL translations, UNIFY (MGU), 7-step Skolem CNF, Asha &amp; Colonel West Forward/Backward Chaining, Rule Systems &amp; PDDL/GRAPHPLAN.</p>
 
         <div class="syllabus-card">
           <div class="syllabus-header-row">
@@ -107,9 +110,11 @@
             <span>OFFICIAL SYLLABUS TOPICS COVERED</span>
           </div>
           <ul class="syllabus-list">
-            <li><strong>Knowledge-Based Agents:</strong> Knowledge &amp; intelligence, knowledge representation, KB architecture &amp; logical entailment.</li>
-            <li><strong>Propositional Logic:</strong> Propositions, logical connectives, truth tables, equivalence, inference &amp; Resolution refutation.</li>
-            <li><strong>First-Order Logic &amp; Reasoning:</strong> Predicates, terms/functions, quantifiers, CNF Skolemization, Unification, Forward Chaining, Backward Chaining &amp; rule-based reasoning.</li>
+            <li>Knowledge-Based Agents &amp; KR: TELL/ASK execution cycle, Syntax vs Semantics, Entailment, Soundness/Completeness, and 6 KR formalisms.</li>
+            <li>Wumpus World &amp; Propositional Logic: 4x4 PEAS, Breeze/Stench logic, 5 connectives, Equivalence laws, Smart Campus CNF/Resolution &amp; DPLL.</li>
+            <li>First-Order Logic (FOL) &amp; Unification: Terms, predicates, quantifier duality, common traps, Herbrand explosion vs UNIFY (MGU) + Occurs Check.</li>
+            <li>Skolemization &amp; Chaining: 7-step FOL CNF (Animal/Loves), Forward/Backward Chaining (Asha Admission &amp; Colonel West), Rete &amp; Rule-Based Systems.</li>
+            <li>Knowledge Engineering &amp; Planning Bridge: 7 KE steps plus PDDL Progression Search and GRAPHPLAN monotonic &amp; mutex properties.</li>
           </ul>
         </div>
         <div class="source-links-card">
@@ -119,232 +124,793 @@
       </header>
 
       
-      <section class="note-section" id="study-guide">
-<div class="kicker">24ISE552 · Syllabus-aligned edition</div>
-<h2 class="section-title">How to use this guide</h2>
-<p>Unit III follows the exact <strong>24ISE552 Unit III syllabus</strong>: <strong>Knowledge-Based Agents</strong> (knowledge representation, <code>TELL</code>/<code>ASK</code> inference loop, Wumpus World environment &amp; entailment) &rarr; <strong>Propositional Logic</strong> (connectives, truth tables, equivalence, Modus Ponens, CNF &amp; Resolution Refutation) &rarr; <strong>First-Order Logic (FOL)</strong> (predicates, terms/functions, variables/constants, universal &amp; existential quantifiers, English-to-FOL translation &amp; CNF Skolemization) &rarr; <strong>Rule-Based Reasoning</strong> (Unification/MGU, Generalized Modus Ponens, Forward Chaining vs Backward Chaining).</p>
-<div class="callout good"><strong>PYQ hotspot checklist:</strong> Wumpus World Propositional KB &amp; Entailment (Feb 2024 Q3b/3c, Feb/Mar 2025 Q3a, Jan 2026 Q5a/6b), FOL-to-CNF conversion (Feb 2024 Q6b), Unification &amp; Lifting (May 2023 Q5a, Jan 2026 Q8a), and Forward Chaining proof for <em>Colonel West is a Criminal</em> (May 2023 Q5b) are all worked step by step below!</div>
-<span class="tag">Wumpus &amp; KB Agents</span><span class="tag">Propositional Resolution</span><span class="tag">First-Order Logic &amp; CNF</span><span class="tag">Unification (MGU)</span><span class="tag">Forward &amp; Backward Chaining</span>
+      <section class="note-section" id="how-to-use">
+  <div class="kicker">Unit III &middot; Orientation</div>
+  <h2 class="section-title">How to Use Unit III — Knowledge Representation, Logic &amp; Reasoning</h2>
+  <p class="lead">
+    Unit III upgrades AI agents from search over atomic states to explicit symbolic reasoning using <strong>Knowledge-Based Agents</strong> (Russell &amp; Norvig Ch. 7–9 + faculty Study Pack), <strong>Wumpus World deduction</strong>, <strong>Propositional Logic &amp; DPLL/Resolution</strong>, <strong>First-Order Logic (FOL)</strong>, <strong>Unification (MGU) &amp; 7-Step Skolem CNF</strong>, <strong>Forward/Backward Chaining &amp; Rule-Based Systems</strong>, and the <strong>PDDL / GRAPHPLAN Classical Planning Bridge</strong> tested across MSRIT <code>24ISE552 / 23IS52</code> exam papers.
+  </p>
+  <div class="callout good">
+    <strong>Exam Focus Map:</strong> Guarantee full marks by drilling five high-yield derivations below: (1) Wumpus World Breeze/Stench propositional axioms, (2) Smart Campus Access CNF &amp; Resolution alongside DPLL's three pruning heuristics, (3) English-to-FOL translations escaping the <code>&forall;x (A(x) &and; B(x))</code> quantifier trap, (4) 7-step FOL Skolemization (<em>Animal/Loves</em>), and (5) Forward vs Backward Chaining traces (<em>Asha Course Admission</em> &amp; <em>Colonel West</em>).
+  </div>
 </section>
-      <section class="note-section" id="overview">
-<div class="kicker">CO3 · Logical representation &amp; automated deduction</div>
-<h2 class="section-title">1. Unit III overview</h2>
-<div class="table-wrap"><table>
-<tr><th>Syllabus Module</th><th>Key Constructs &amp; Algorithms</th><th>Exam Deliverables</th></tr>
-<tr><td><strong>Knowledge-Based Agents</strong></td><td>Knowledge Base (KB), Inference Engine, <code>TELL</code> &amp; <code>ASK</code>, Wumpus World PEAS &amp; Safe exploration</td><td>Translate Wumpus percepts (Breeze/Stench/Glitter) &amp; prove safe squares via entailment</td></tr>
-<tr><td><strong>Propositional Logic</strong></td><td>Atomic propositions, connectives (\(\neg,\land,\lor,\Rightarrow,\Leftrightarrow\)), Truth Tables, CNF, Resolution Rule</td><td>Prove entailment \(\text{KB} \models \alpha\) via Resolution by Contradiction (\(\text{KB} \land \neg\alpha \vdash \square\))</td></tr>
-<tr><td><strong>First-Order Logic (FOL)</strong></td><td>Objects, Predicates \(P(x,y)\), Functions \(f(x)\), Quantifiers \(\forall, \exists\), De Morgan laws</td><td>Convert English statements into FOL &amp; run 7-step CNF Skolemization</td></tr>
-<tr><td><strong>FOL Reasoning &amp; Chaining</strong></td><td><code>UNIFY(p, q)</code> (Most General Unifier \(\theta\)), Forward Chaining (data-driven), Backward Chaining (goal-driven)</td><td>Draw Colonel West proof tree &amp; compare Forward vs Backward Chaining</td></tr>
-</table></div>
+      <section class="note-section" id="kb-agents-kr">
+  <div class="kicker">Section 01 &middot; Declarative Agents</div>
+  <h2 class="section-title">1. Knowledge, Knowledge-Based Agents &amp; KR Formalisms</h2>
+  <p>
+    Problem-solving search agents in Unit II maintain state purely inside implicit code structures or coordinates, lacking any general-purpose representation of domain rules. A <strong>Knowledge-Based Agent (KB-Agent)</strong> separates <em>what it knows</em> from <em>how it reasons</em>:
+  </p>
+  <ul>
+    <li><strong>Knowledge vs Intelligence:</strong> <em>Knowledge</em> is structured, machine-usable information encompassing world facts, causal relationships, production rules, constraints, and models. <em>Intelligence</em> is the agent's rational capacity to interpret novel percepts, apply stored knowledge through sound inference, update beliefs, learn, and select goal-satisfying actions.</li>
+    <li><strong>Knowledge Base (KB):</strong> An explicit repository storing formal sentences encoded in a <em>Knowledge Representation (KR) language</em> — split between persistent background domain axioms and transient runtime observations.</li>
+    <li><strong>Inference Engine:</strong> A domain-independent algorithmic mechanism deriving newly entailed sentences from existing KB axioms via two standardized interface primitives:
+      <ul>
+        <li><code>TELL(KB, sentence)</code> — injects observed sensor percepts or completed actions into the Knowledge Base.</li>
+        <li><code>ASK(KB, query)</code> — requests logically justified truths or optimal actions derivable from the current KB.</li>
+      </ul>
+    </li>
+  </ul>
+  <figure class="visual-figure"><div class="visual-frame"><svg viewBox="0 0 780 270" role="img" aria-label="Knowledge-Based Agent TELL ASK Architecture">
+  <defs>
+    <marker id="aiu3k-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#6b443d"/>
+    </marker>
+    <marker id="aiu3k-grn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2f7a53"/>
+    </marker>
+  </defs>
+  <rect x="18" y="14" width="744" height="242" rx="12" fill="#fbf6ee" stroke="#6b443d" stroke-width="1.8"/>
+  <text style="font-size:13.5px;" x="390" y="38" class="vdark" font-size="13.5" font-weight="700">Knowledge-Based Agent Architecture (KB + Inference Engine TELL/ASK Loop)</text>
+
+  <rect x="42" y="72" width="166" height="122" rx="10" fill="#f8e9e5" stroke="#702d3c" stroke-width="2"/>
+  <text style="font-size:13px;" x="125" y="108" class="vdark" font-size="13" font-weight="700" fill="#702d3c">ENVIRONMENT</text>
+  <text x="125" y="130" class="vnote">External World, Sensors,</text>
+  <text x="125" y="148" class="vnote">Wumpus/Pits, Doors &amp;</text>
+  <text x="125" y="166" class="vnote">Physical Actuators</text>
+
+  <rect x="262" y="64" width="214" height="62" rx="8" fill="#d7e6dc" stroke="#2f7a53" stroke-width="2"/>
+  <text style="font-size:12px;" x="369" y="88" class="vdark" font-size="12" font-weight="700">Inference Engine</text>
+  <text x="369" y="108" class="vnote">Domain-general derivation: KB |- alpha</text>
+
+  <rect x="262" y="154" width="214" height="72" rx="8" fill="#fff5e9" stroke="#9e6232" stroke-width="2"/>
+  <text style="font-size:12.5px;" x="369" y="180" class="vdark" font-size="12.5" font-weight="700">Knowledge Base (KB)</text>
+  <text x="369" y="200" class="vnote">Asserted facts + formal axioms</text>
+  <text x="369" y="216" class="vnote">in KR language (Prop / FOL)</text>
+
+  <rect x="526" y="64" width="216" height="162" rx="8" fill="#fffdf9" stroke="#6b443d" stroke-width="1.8"/>
+  <text style="font-size:12px;" x="634" y="88" class="vdark" font-size="12" font-weight="700">KB-AGENT Cycle (Step t)</text>
+  <text style="font-size:11px;" x="542" y="114" class="vleft" font-size="11">1. TELL(KB, MAKE-PERCEPT(p, t))</text>
+  <text style="font-size:11px;" x="542" y="138" class="vleft" font-size="11">2. a &lt;- ASK(KB, MAKE-QUERY(t))</text>
+  <text style="font-size:11px;" x="542" y="162" class="vleft" font-size="11">3. TELL(KB, MAKE-ACTION(a, t))</text>
+  <text style="font-size:11px;" x="542" y="186" class="vleft" font-size="11">4. t &lt;- t + 1; execute action a</text>
+  <text style="font-size:10.5px;" x="542" y="210" class="vleft" font-size="10.5" fill="#2f7a53">Declarative separation of logic &amp; data</text>
+
+  <line x1="208" y1="92" x2="256" y2="92" stroke="#2f7a53" stroke-width="2" marker-end="url(#aiu3k-grn)"/>
+  <text x="232" y="83" class="vlabel" fill="#2f7a53">Percept</text>
+  <line x1="262" y1="186" x2="214" y2="172" stroke="#702d3c" stroke-width="2" marker-end="url(#aiu3k-arr)"/>
+  <text x="235" y="198" class="vlabel" fill="#702d3c">Action</text>
+
+  <line x1="335" y1="126" x2="335" y2="148" stroke="#6b443d" stroke-width="1.8" marker-end="url(#aiu3k-arr)"/>
+  <text x="306" y="141" class="vlabel">TELL</text>
+  <line x1="398" y1="154" x2="398" y2="132" stroke="#6b443d" stroke-width="1.8" marker-end="url(#aiu3k-arr)"/>
+  <text x="426" y="141" class="vlabel">ASK</text>
+  <line x1="476" y1="92" x2="520" y2="92" stroke="#6b443d" stroke-width="1.8" marker-end="url(#aiu3k-arr)"/>
+</svg></div><figcaption>Figure 3.1: Knowledge-Based Agent TELL/ASK cycle decoupling the declarative Knowledge Base from the Inference Engine.</figcaption></figure>
+  <h3 class="subsection-title">1.1 Four-Step KB-Agent Execution Cycle</h3>
+  <ol>
+    <li><strong>Perceive Environment:</strong> Collect external observations via sensors (camera frame, medical test, user prompt, card scan).</li>
+    <li><strong><code>TELL(KB, MAKE-PERCEPT-SENTENCE(percept, t))</code>:</strong> Encode and store the timestamped percept into KB.</li>
+    <li><strong><code>action &larr; ASK(KB, MAKE-ACTION-QUERY(t))</code>:</strong> Invoke the Inference Engine to infer which action is provably safe, legal, or highest utility at time step \(t\).</li>
+    <li><strong><code>TELL(KB, MAKE-ACTION-SENTENCE(action, t))</code> &amp; Execute:</strong> Record the committed decision so future cycles remember past acts, then trigger actuators.</li>
+  </ol>
+
+  <h3 class="subsection-title">1.2 Six Classical Forms of Knowledge Representation</h3>
+  <p>
+    Every KR scheme trades off <em>expressive power</em> against <em>computational tractability</em> of inference:
+  </p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>KR Formalism</th><th>Structural Mechanism</th><th>Illustrative Example &amp; Trade-Off</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Propositional Logic</strong></td><td>Atomic True/False symbols linked via Boolean connectives (\(\neg, \land, \lor, \implies, \iff\)).</td><td><code>Rain =&gt; WetRoad</code>. Decidable (NP-complete SAT), but cannot quantify across objects/relations.</td></tr>
+        <tr><td><strong>First-Order Logic (FOL)</strong></td><td>Objects, predicates, functions, variables &amp; quantifiers (\(\forall, \exists\)).</td><td>\(\forall x \, (\text{Human}(x) \implies \text{Mortal}(x))\). Expressive universal rules; semi-decidable entailment.</td></tr>
+        <tr><td><strong>Production Rules</strong></td><td>Condition–action <code>IF antecedent THEN consequent</code> rule pairs + Working Memory.</td><td><code>IF fever AND cough THEN check_infection</code>. Transparent diagnosis; hard to maintain at 10,000+ rules.</td></tr>
+        <tr><td><strong>Semantic Networks</strong></td><td>Directed labeled graph where nodes are concepts/instances and edges denote relations.</td><td><code>Canary --is-a--&gt; Bird --has--&gt; Wings</code>. Visual property inheritance; non-monotonic exceptions need defaults.</td></tr>
+        <tr><td><strong>Frames / Schemas</strong></td><td>Record-like stereotypical object structures holding named slots, facets, &amp; defaults.</td><td><code>Car: {make: Honda, wheels: 4, fuel: Petrol}</code>. Mirrors OOP classes; fast slot lookup.</td></tr>
+        <tr><td><strong>Domain Ontologies</strong></td><td>Shared formal vocabulary of classes, taxonomic hierarchies, properties &amp; integrity axioms.</td><td><code>Student</code>, <code>Course</code>, <code>EnrolledIn(s, c)</code>. Prevents semantic mismatch across agents.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure class="visual-figure"><div class="visual-frame"><svg viewBox="0 0 780 260" role="img" aria-label="Six Forms of Knowledge Representation in AI">
+  <rect x="18" y="14" width="744" height="232" rx="12" fill="#fbf6ee" stroke="#6b443d" stroke-width="1.8"/>
+  <text style="font-size:13.5px;" x="390" y="38" class="vdark" font-size="13.5" font-weight="700">Six Classic Knowledge Representation (KR) Formalisms in AI</text>
+
+  <rect x="34" y="56" width="226" height="82" rx="8" fill="#d7e6dc" stroke="#2f7a53" stroke-width="1.8"/>
+  <text style="font-size:12px;" x="147" y="78" class="vdark" font-size="12" font-weight="700">1. Propositional Logic</text>
+  <text x="147" y="98" class="vnote">Atomic T/F facts + connectives</text>
+  <text x="147" y="116" class="vnote">Rain -&gt; WetRoad</text>
+  <text x="147" y="131" class="vnote" fill="#2f7a53">Decidable, no quantifiers</text>
+
+  <rect x="277" y="56" width="226" height="82" rx="8" fill="#fff5e9" stroke="#9e6232" stroke-width="1.8"/>
+  <text style="font-size:12px;" x="390" y="78" class="vdark" font-size="12" font-weight="700">2. First-Order Logic (FOL)</text>
+  <text x="390" y="98" class="vnote">Objects, relations, functions, forall/exists</text>
+  <text x="390" y="116" class="vnote">forall x Human(x) -&gt; Mortal(x)</text>
+  <text x="390" y="131" class="vnote" fill="#702d3c">Expressive universal quantification</text>
+
+  <rect x="520" y="56" width="226" height="82" rx="8" fill="#f8e9e5" stroke="#702d3c" stroke-width="1.8"/>
+  <text style="font-size:12px;" x="633" y="78" class="vdark" font-size="12" font-weight="700">3. Production Rules</text>
+  <text x="633" y="98" class="vnote">IF condition THEN conclusion/action</text>
+  <text x="633" y="116" class="vnote">IF fever &amp; cough THEN testFlu</text>
+  <text x="633" y="131" class="vnote">Modular expert systems</text>
+
+  <rect x="34" y="152" width="226" height="80" rx="8" fill="#fffdf9" stroke="#6b443d" stroke-width="1.6"/>
+  <text style="font-size:12px;" x="147" y="174" class="vdark" font-size="12" font-weight="700">4. Semantic Networks</text>
+  <text x="147" y="194" class="vnote">Concept nodes + labeled links</text>
+  <text x="147" y="212" class="vnote">Canary --(is-a)--&gt; Bird</text>
+
+  <rect x="277" y="152" width="226" height="80" rx="8" fill="#fffdf9" stroke="#6b443d" stroke-width="1.6"/>
+  <text style="font-size:12px;" x="390" y="174" class="vdark" font-size="12" font-weight="700">5. Frames / Schemas</text>
+  <text x="390" y="194" class="vnote">Structured slots &amp; default values</text>
+  <text x="390" y="212" class="vnote">Car: {make, model, colour}</text>
+
+  <rect x="520" y="152" width="226" height="80" rx="8" fill="#fffdf9" stroke="#6b443d" stroke-width="1.6"/>
+  <text style="font-size:12px;" x="633" y="174" class="vdark" font-size="12" font-weight="700">6. Domain Ontologies</text>
+  <text x="633" y="194" class="vnote">Shared taxonomy + axiom vocabulary</text>
+  <text x="633" y="212" class="vnote">Student, Course, EnrolledIn</text>
+</svg></div><figcaption>Figure 3.2: Taxonomy of six Knowledge Representation schemes balancing expressiveness and inference cost.</figcaption></figure>
+
+  <h3 class="subsection-title">1.3 Syntax, Semantics, Entailment, Soundness &amp; Completeness</h3>
+  <p>
+    Formal logic strictly distinguishes form from truth:
+  </p>
+  <div class="formula math-equation">
+    <div class="equation-heading">Logical Entailment vs Algorithmic Derivation</div>
+    <div class="math-render">\[\text{KB} \models \alpha \iff M(\text{KB}) \subseteq M(\alpha) \qquad\text{vs}\qquad \text{KB} \vdash_i \alpha\]</div>
+  </div>
+  <ul>
+    <li><strong>Syntax:</strong> Grammar defining well-formed expressions (e.g., <code>x + 2 &gt;= y</code> is valid syntax; <code>x2+ &gt; =</code> is ill-formed).</li>
+    <li><strong>Semantics &amp; Models:</strong> Assigns truth values (<code>True</code> or <code>False</code>) to every sentence in each possible mathematical world called a <strong>Model \(m\)</strong>. Notation \(m \models \alpha\) reads "\(m\) satisfies \(\alpha\)".</li>
+    <li><strong>Entailment (\(\text{KB} \models \alpha\)):</strong> Semantic relation meaning <em>in every model where all KB sentences are true, \(\alpha\) must also be true</em> — zero exceptions allowed.</li>
+    <li><strong>Inference (\(\text{KB} \vdash_i \alpha\)):</strong> Syntactic derivation produced by running inference algorithm \(i\) step-by-step on stored sentences.</li>
+    <li><strong>Soundness (Truth-Preserving):</strong> Algorithm \(i\) is <em>sound</em> if whenever \(\text{KB} \vdash_i \alpha\), it guarantees \(\text{KB} \models \alpha\) (never hallucinates false claims).</li>
+    <li><strong>Completeness:</strong> Algorithm \(i\) is <em>complete</em> if whenever \(\text{KB} \models \alpha\), algorithm \(i\) can derive \(\alpha\) in finite steps (never misses a true consequence).</li>
+  </ul>
 </section>
-      <section class="note-section" id="kb-wumpus">
-<div class="kicker">TELL/ASK cycle, entailment &amp; Wumpus deduction</div>
-<h2 class="section-title">2. Knowledge-based agents &amp; Wumpus World</h2>
-<p>A <strong>Knowledge-Based Agent</strong> separates what it knows (<strong>Knowledge Base, KB</strong> — a set of formal sentences in a knowledge representation language) from how it reasons (domain-independent <strong>Inference Engine</strong>). Every perceive-act cycle calls: (1) <code>TELL(KB, MAKE-PERCEPT-SENTENCE(percept, t))</code>, (2) <code>action = ASK(KB, MAKE-ACTION-QUERY(t))</code>, and (3) <code>TELL(KB, MAKE-ACTION-SENTENCE(action, t))</code>.</p>
+      <section class="note-section" id="wumpus-world">
+  <div class="kicker">Section 02 &middot; Benchmark Environment</div>
+  <h2 class="section-title">2. The Wumpus World: PEAS, Physics Axioms &amp; Logical Elimination</h2>
+  <p>
+    Russell &amp; Norvig's <strong>4&times;4 Wumpus World</strong> cave benchmark illustrates how a logical agent survives partial observability without guessing. One stationary monster (the Wumpus), hidden bottomless pits, and a heap of Gold populate a 16-room grid rooted at <code>[1,1]</code>. Let propositional atoms \(P_{x,y}\), \(W_{x,y}\), \(B_{x,y}\), \(S_{x,y}\), and \(G_{x,y}\) assert Pit, Wumpus, Breeze, Stench, and Glitter in square \((x,y)\).
+  </p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>PEAS / Task Axis</th><th>Exact Wumpus World Specification</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Performance (P)</strong></td><td>\(+1000\) climb out holding Gold; \(-1000\) step into Pit or living Wumpus; \(-1\) per action taken; \(-10\) for firing the single arrow.</td></tr>
+        <tr><td><strong>Environment (E)</strong></td><td>4&times;4 grid cave; start at <code>[1,1]</code> (always safe); each other room hosts a Pit with probability \(0.2\); 1 Wumpus; 1 Gold pile.</td></tr>
+        <tr><td><strong>Actuators (A)</strong></td><td><code>Forward</code>, <code>TurnLeft(90&deg;)</code>, <code>TurnRight(90&deg;)</code>, <code>Grab</code>, <code>Shoot</code> (straight until hitting wall or Wumpus), <code>Climb</code>.</td></tr>
+        <tr><td><strong>Sensors (S)</strong></td><td>5-bit percept tuple <code>[Stench, Breeze, Glitter, Bump, Scream]</code> giving strictly local current-square clues.</td></tr>
+        <tr><td><strong>7 Task Properties</strong></td><td><strong>Partially Observable</strong>, <strong>Deterministic</strong>, <strong>Sequential</strong>, <strong>Static</strong> (Wumpus never walks), <strong>Discrete</strong>, <strong>Single-Agent</strong>, <strong>Known Physics</strong>.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure class="visual-figure"><div class="visual-frame"><svg viewBox="0 0 780 325" role="img" aria-label="4x4 Wumpus World Exploration Inference Grid">
+  <rect x="18" y="14" width="744" height="296" rx="12" fill="#fbf6ee" stroke="#6b443d" stroke-width="1.8"/>
+  <text style="font-size:13.5px;" x="390" y="38" class="vdark" font-size="13.5" font-weight="700">4x4 Wumpus World Exploration Trace (Propositional Deductions from [1,1] -&gt; [2,1] -&gt; [1,2])</text>
 
-<figure class="visual-figure" role="group" aria-label="Knowledge-Based Agent architecture and Wumpus World 4x4 grid inference"><div class="visual-frame"><svg viewBox="0 0 840 210" role="img" aria-label="4x4 Wumpus grid deduction showing OK squares (1,1), (2,1), (1,2) and deduced Pit in (3,1) or Wumpus in (1,3)">
-<defs><marker id="kbarr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#986b60"/></marker></defs>
-<rect x="25" y="25" width="320" height="158" rx="10" fill="#eadbd1" stroke="#b88d78" stroke-width="1.4"/>
-<text x="185" y="48" class="vdark" font-size="12.5" font-weight="bold">Wumpus World 2x2 Start Corner Inference</text>
-<rect x="45" y="108" width="90" height="58" fill="#d7e6dc" stroke="#55715e"/><text x="90" y="132" class="vdark" font-size="11.5" font-weight="bold">(1,1) Start</text><text x="90" y="150" class="vdark" font-size="10.5">No B, No S =&gt; OK</text>
-<rect x="135" y="108" width="90" height="58" fill="#f9e6b8" stroke="#8a6d1f"/><text x="180" y="132" class="vdark" font-size="11.5" font-weight="bold">(2,1) B=T</text><text x="180" y="150" class="vdark" font-size="10.5">OK; Pit in (2,2)/(3,1)</text>
-<rect x="45" y="56" width="90" height="52" fill="#f9e6b8" stroke="#8a6d1f"/><text x="90" y="79" class="vdark" font-size="11.5" font-weight="bold">(1,2) S=T</text><text x="90" y="96" class="vdark" font-size="10.5">Wumpus nearby</text>
-<rect x="135" y="56" width="90" height="52" fill="#d7e6dc" stroke="#55715e"/><text x="180" y="79" class="vdark" font-size="11.5" font-weight="bold">(2,2) SAFE!</text><text x="180" y="96" class="vdark" font-size="10.5">No Pit, No W!</text>
-<rect x="235" y="56" width="95" height="52" fill="#f5e3e3" stroke="#b24343"/><text x="282" y="79" class="vdark" font-size="11" font-weight="bold">! Deduced W/P</text><text x="282" y="96" class="vdark" font-size="10">(1,3)=W | (3,1)=P</text>
-<rect x="235" y="108" width="95" height="58" fill="#f5e3e3" stroke="#b24343"/><text x="282" y="133" class="vdark" font-size="11" font-weight="bold">Pit (3,1)?</text><text x="282" y="150" class="vdark" font-size="10">From Breeze(2,1)</text>
+  <!-- Row 4 (top y=54) -->
+  <rect x="38" y="54" width="102" height="58" fill="#fffdf9" stroke="#6b443d" stroke-width="1.5"/>
+  <text x="89" y="75" class="vnote">[1,4] Unknown</text>
+  <rect x="140" y="54" width="102" height="58" fill="#fffdf9" stroke="#6b443d" stroke-width="1.5"/>
+  <text x="191" y="75" class="vnote">[2,4] Glitter+OK</text>
+  <rect x="242" y="54" width="102" height="58" fill="#fffdf9" stroke="#6b443d" stroke-width="1.5"/>
+  <text x="293" y="75" class="vnote">[3,4]</text>
+  <rect x="344" y="54" width="102" height="58" fill="#f8e9e5" stroke="#702d3c" stroke-width="1.5"/>
+  <text style="font-size:11px;" x="395" y="75" class="vdark" font-size="11" font-weight="700">[4,4] PIT</text>
 
-<rect x="375" y="25" width="440" height="158" rx="11" fill="#702d3c" stroke="#4b2028" stroke-width="1.4"/>
-<text x="595" y="52" class="vtext" font-size="13" font-weight="bold">Knowledge-Based Agent Architecture</text>
-<rect x="400" y="68" width="175" height="92" rx="8" fill="#55715e" stroke="#364b3d"/>
-<text x="487" y="98" class="vtext" font-size="12" font-weight="bold">Inference Engine</text>
-<text x="487" y="118" class="vtext" font-size="10.8">Domain-independent</text>
-<text x="487" y="136" class="vtext" font-size="10.8">Sound &amp; Complete rules</text>
-<rect x="615" y="68" width="175" height="92" rx="8" fill="#eadbd1" stroke="#b88d78"/>
-<text x="702" y="98" class="vdark" font-size="12" font-weight="bold">Knowledge Base (KB)</text>
-<text x="702" y="118" class="vdark" font-size="10.8">Background Rules +</text>
-<text x="702" y="136" class="vdark" font-size="10.8">Percept Sentences</text>
-<g class="vedge" marker-end="url(#kbarr)"><path d="M575 98 H612"/><path d="M612 132 H575"/></g>
-</svg></div><figcaption>Wumpus World deductive reasoning from Breeze/Stench rules paired with the TELL/ASK Knowledge-Based Agent architecture.</figcaption></figure>
+  <!-- Row 3 (y=112) -->
+  <rect x="38" y="112" width="102" height="58" fill="#f8e9e5" stroke="#702d3c" stroke-width="2"/>
+  <text style="font-size:11px;" x="89" y="136" class="vdark" font-size="11" font-weight="700" fill="#702d3c">[1,3] WUMPUS!</text>
+  <text x="89" y="153" class="vnote">Stench[1,2] &amp; ~W[2,2]</text>
+  <rect x="140" y="112" width="102" height="58" fill="#fff5e9" stroke="#9e6232" stroke-width="1.8"/>
+  <text style="font-size:11px;" x="191" y="136" class="vdark" font-size="11" font-weight="700">[2,3] GOLD?</text>
+  <text x="191" y="153" class="vnote">Breeze / Glitter</text>
+  <rect x="242" y="112" width="102" height="58" fill="#f8e9e5" stroke="#702d3c" stroke-width="1.8"/>
+  <text style="font-size:11px;" x="293" y="136" class="vdark" font-size="11" font-weight="700">[3,3] PIT?</text>
+  <text x="293" y="153" class="vnote">Glitter+Stench</text>
+  <rect x="344" y="112" width="102" height="58" fill="#fffdf9" stroke="#6b443d" stroke-width="1.5"/>
+  <text x="395" y="136" class="vnote">[4,3]</text>
 
-<div class="deepwalk" id="dw-wumpus-infer">
-<h3 class="subsection-title">Step-by-step PYQ solution: Wumpus Knowledge Base &amp; Entailment (Jan 2026 Q5a/6b &amp; 2025 Q3a)</h3>
-<div class="step"><strong>1. Propositional Symbols &amp; Physics Axioms:</strong> \(B_{x,y}\) (Breeze at \((x,y)\)), \(S_{x,y}\) (Stench), \(G_{x,y}\) (Glitter), \(P_{x,y}\) (Pit), \(W_{x,y}\) (Wumpus).
-<ul>
-<li>Breeze axiom at \((1,2)\): \(B_{1,2} \Leftrightarrow (P_{1,1} \lor P_{2,2} \lor P_{1,3})\).</li>
-<li>Stench axiom at \((2,1)\): No stench \(\implies \neg S_{2,1}\).</li>
-<li>Glitter &amp; Stench at \((3,3)\): \(G_{3,3} \land S_{3,3}\) (Gold present in <code>(3,3)</code> and Wumpus in one of <code>{ (2,3), (4,3), (3,2), (3,4) }</code>!).</li>
-</ul></div>
-<div class="step"><strong>2. Jan 2026 Q6b Inference Trace:</strong> Given \(\neg B_{1,1}, \neg S_{1,1}, B_{1,2}, B_{2,1}, \neg S_{1,2}\) and "exactly one Wumpus":
-<ul>
-<li>\(\neg B_{1,1} \land \neg S_{1,1} \models \neg P_{1,2} \land \neg P_{2,1} \land \neg W_{1,2} \land \neg W_{2,1}\) (adjacent squares <code>(1,2)</code> and <code>(2,1)</code> are <strong>100% SAFE</strong>).</li>
-<li>From \(\neg S_{1,2}\) we know \(\neg W_{1,1} \land \neg W_{2,2} \land \neg W_{1,3}\). Combined with \(B_{1,2} \Leftrightarrow (P_{1,1}\lor P_{2,2}\lor P_{1,3})\) and \(B_{2,1} \Leftrightarrow (P_{1,1}\lor P_{2,2}\lor P_{3,1})\), since <code>(1,1)</code> is safe, we entail \((P_{2,2} \lor P_{1,3}) \land (P_{2,2} \lor P_{3,1})\) — either <code>(2,2)</code> has a Pit OR both <code>(1,3)</code> and <code>(3,1)</code> have Pits — while <code>(2,2)</code> is guaranteed free of Wumpus (\(\neg W_{2,2}\))!</li>
-</ul></div>
-</div>
+  <!-- Row 2 (y=170) -->
+  <rect x="38" y="170" width="102" height="58" fill="#d7e6dc" stroke="#2f7a53" stroke-width="2"/>
+  <text style="font-size:11px;" x="89" y="192" class="vdark" font-size="11" font-weight="700">[1,2] Stench</text>
+  <text x="89" y="209" class="vnote">Safe! (~P, ~W)</text>
+  <rect x="140" y="170" width="102" height="58" fill="#d7e6dc" stroke="#2f7a53" stroke-width="2"/>
+  <text style="font-size:11px;" x="191" y="192" class="vdark" font-size="11" font-weight="700">[2,2] OK (Safe)</text>
+  <text x="191" y="209" class="vnote">~P[2,2] &amp; ~W[2,2]</text>
+  <rect x="242" y="170" width="102" height="58" fill="#fffdf9" stroke="#6b443d" stroke-width="1.5"/>
+  <text x="293" y="192" class="vnote">[3,2]</text>
+  <rect x="344" y="170" width="102" height="58" fill="#fffdf9" stroke="#6b443d" stroke-width="1.5"/>
+  <text x="395" y="192" class="vnote">[4,2]</text>
 
-<div class="pyq"><div class="meta">PYQ · SEE Feb 2024 Q3b/4b, Feb/Mar 2025 Q3a/4b &amp; Jan 2026 Q5a/5b/6b (6–10m)</div>
-<h4>Define Entailment (\(\models\)), formulate Wumpus World PEAS, write propositional formulas for given percepts, and deduce safe squares from a Wumpus KB.</h4>
-<p>Always state <strong>PEAS</strong> for Wumpus World (+1000 Gold, -1000 Pit/Wumpus death, -1/step, -10 Arrow; 4&times;4 grid; Forward/Turn/Grab/Shoot/Climb; Stench/Breeze/Glitter/Bump/Scream), write biconditionals (\(\Leftrightarrow\)) relating percepts to hazards, and show each step of elimination.</p>
-</div>
+  <!-- Row 1 (bottom y=228) -->
+  <rect x="38" y="228" width="102" height="58" fill="#d7e6dc" stroke="#2f7a53" stroke-width="2.2"/>
+  <text style="font-size:11.5px;" x="89" y="250" class="vdark" font-size="11.5" font-weight="700">[1,1] START</text>
+  <text x="89" y="268" class="vnote">OK (None)</text>
+  <rect x="140" y="228" width="102" height="58" fill="#fff5e9" stroke="#9e6232" stroke-width="2"/>
+  <text style="font-size:11px;" x="191" y="250" class="vdark" font-size="11" font-weight="700">[2,1] Breeze</text>
+  <text x="191" y="268" class="vnote">P[3,1] | P[2,2]</text>
+  <rect x="242" y="228" width="102" height="58" fill="#f8e9e5" stroke="#702d3c" stroke-width="2"/>
+  <text style="font-size:11px;" x="293" y="250" class="vdark" font-size="11" font-weight="700" fill="#702d3c">[3,1] PIT!</text>
+  <text x="293" y="268" class="vnote">B[2,1] &amp; ~P[2,2]</text>
+  <rect x="344" y="228" width="102" height="58" fill="#fffdf9" stroke="#6b443d" stroke-width="1.5"/>
+  <text x="395" y="250" class="vnote">[4,1]</text>
+
+  <!-- Right inference legend panel -->
+  <rect x="466" y="54" width="276" height="232" rx="8" fill="#fffdf9" stroke="#6b443d" stroke-width="1.6"/>
+  <text style="font-size:12px;" x="480" y="78" class="vleft" font-size="12" font-weight="700">Stepwise Logical Deductions:</text>
+  <text style="font-size:11px;" x="480" y="102" class="vleft" font-size="11">1. At [1,1]: ~B &amp; ~S =&gt; [1,2],[2,1] OK</text>
+  <text style="font-size:11px;" x="480" y="126" class="vleft" font-size="11">2. Visit [2,1]: Breeze, ~Stench</text>
+  <text style="font-size:11px;" x="480" y="145" class="vleft" font-size="11">   =&gt; Pit in [3,1] OR [2,2]; ~W in adj</text>
+  <text style="font-size:11px;" x="480" y="170" class="vleft" font-size="11">3. Visit [1,2]: Stench, ~Breeze</text>
+  <text style="font-size:11px;" x="480" y="189" class="vleft" font-size="11">   =&gt; ~P[2,2]! Hence Pit MUST be [3,1]</text>
+  <text style="font-size:11px;" x="480" y="208" class="vleft" font-size="11">   =&gt; ~W[2,2]! Hence Wumpus at [1,3]</text>
+  <text style="font-size:11px;" x="480" y="232" class="vleft" font-size="11" font-weight="700" fill="#2f7a53">4. Safe next move: Enter [2,2]!</text>
+  <text style="font-size:10.5px;" x="480" y="258" class="vleft" font-size="10.5">PEAS: Goal +1000 Gold, -1000 Death,</text>
+  <text style="font-size:10.5px;" x="480" y="274" class="vleft" font-size="10.5">-1/step, -10 Shoot single arrow</text>
+</svg></div><figcaption>Figure 3.3: Stepwise Wumpus World grid elimination deducing Pit [3,1], Wumpus [1,3], and Safe square [2,2].</figcaption></figure>
+  <div class="formula math-equation">
+    <div class="equation-heading">Local Cave Physics Biconditionals</div>
+    <div class="math-render">\[B_{x,y} \iff \bigvee_{(x',y') \in \text{Adj}(x,y)} P_{x',y'} \qquad\qquad S_{x,y} \iff \bigvee_{(x',y') \in \text{Adj}(x,y)} W_{x',y'}\]</div>
+  </div>
+  <div class="deepwalk">
+    <h3>Worked Trace — Deductions Eliminating Unsafe Rooms in Wumpus World</h3>
+    <div class="step"><strong>Move 0 — Room <code>[1,1]</code>:</strong> Percept is <code>[None, None, None, None, None]</code>, so \(\neg B_{1,1}\) and \(\neg S_{1,1}\). Applying biconditional \(B_{1,1} \iff (P_{1,2} \lor P_{2,1})\) forces \(\neg P_{1,2} \land \neg P_{2,1} \land \neg W_{1,2} \land \neg W_{2,1}\). Both <code>[1,2]</code> and <code>[2,1]</code> are 100% safe!</div>
+    <div class="step"><strong>Move 1 — Enter <code>[2,1]</code>:</strong> Agent senses <code>Breeze</code> and no stench (\(B_{2,1} \land \neg S_{2,1}\)). Thus a pit exists in <code>[3,1]</code> OR <code>[2,2]</code> (or both), while \(\neg W_{2,2} \land \neg W_{3,1}\). Entering either unverified room risks \(-1000\), so the rational agent retreats through <code>[1,1]</code> to visit <code>[1,2]</code>.</div>
+    <div class="step"><strong>Move 2 — Enter <code>[1,2]</code>:</strong> Agent senses <code>Stench</code> and NO Breeze (\(S_{1,2} \land \neg B_{1,2}\)). Absence of Breeze proves \(\neg P_{2,2}\) and \(\neg P_{1,3}\). Combining \(\neg P_{2,2}\) with Move 1's disjunction \((P_{3,1} \lor P_{2,2})\) by Disjunctive Syllogism proves <strong>\(P_{3,1} = \text{True}\) (Pit in <code>[3,1]</code>)</strong>! Meanwhile, Stench in <code>[1,2]</code> demands Wumpus in <code>[1,3]</code> or <code>[2,2]</code>, and Move 1 proved \(\neg W_{2,2}\) — forcing <strong>\(W_{1,3} = \text{True}\) (Wumpus in <code>[1,3]</code>)</strong>!</div>
+    <div class="result">Conclusion: Room <code>[2,2]</code> holds neither Pit nor Wumpus (\(\neg P_{2,2} \land \neg W_{2,2}\)) and is provably SAFE to explore next!</div>
+  </div>
+
+  <div class="pyq">
+    <div class="meta">PYQ &middot; MSRIT SEE Jan 2026 Q5a/5b &amp; 2025 Q3a &middot; Unit III (08 Marks)</div>
+    <h4>Write and interpret propositional logic sentences representing these Wumpus World observations: (i) Square (1,2) is breezy. (ii) No stench in square (2,1). (iii) Glitter in (2,4) but not in (2,3). (iv) Stench in (1,3) and no stench in (1,2).</h4>
+    <p><strong>Model Answer:</strong></p>
+    <ul>
+      <li><strong>(i) Square (1,2) is breezy:</strong> Assert percept \(B_{1,2}\). Adjacent cave physics yields \(B_{1,2} \iff (P_{1,1} \lor P_{2,2} \lor P_{1,3})\), proving at least one orthogonal neighbor holds a Pit.</li>
+      <li><strong>(ii) No stench in square (2,1):</strong> Assert \(\neg S_{2,1}\). By contrapositive of the stench biconditional, \(\neg S_{2,1} \implies (\neg W_{1,1} \land \neg W_{2,2} \land \neg W_{3,1})\), clearing all three adjacent squares of a live Wumpus.</li>
+      <li><strong>(iii) Glitter in (2,4) but not in (2,3):</strong> Write \(G_{2,4} \land \neg G_{2,3}\). Since Glitter acts strictly within the gold's own room, KB infers \(\text{Gold}_{2,4} \land \neg \text{Gold}_{2,3}\) — grab Gold at \((2,4)\)!</li>
+      <li><strong>(iv) Stench in (1,3) and no stench in (1,2):</strong> Write \(S_{1,3} \land \neg S_{1,2}\). Stench at \((1,3)\) locates Wumpus in \(\{(1,2), (2,3), (1,4)\}\), while \(\neg S_{1,2}\) eliminates \((1,1), (2,2), (1,3)\); note \((1,2)\) is safe to visit or deduce from other rules, narrowing remaining Wumpus candidates cleanly.</li>
+    </ul>
+    <div class="answer">Always state both the atomic percept fact (e.g. \(B_{1,2}\)) AND its physics implication sentence so examiners award full 8 marks.</div>
+  </div>
 </section>
-      <section class="note-section" id="prop-logic">
-<div class="kicker">Syntax, semantics, truth tables, CNF &amp; resolution rule</div>
-<h2 class="section-title">3. Propositional logic, equivalence &amp; resolution</h2>
+      <section class="note-section" id="prop-logic-dpll-res">
+  <div class="kicker">Section 03 &middot; Boolean Reasoning</div>
+  <h2 class="section-title">3. Propositional Logic: Connectives, Equivalences, Resolution &amp; DPLL</h2>
+  <p>
+    A <strong>proposition</strong> is a declarative sentence holding a single truth value — <code>True</code> (T) or <code>False</code> (F) — such as <em>"Bengaluru is in Karnataka"</em>. Questions (<em>"Are you ready?"</em>), commands (<em>"Close the door!"</em>), and open vague statements are NOT propositions because they lack a truth value.
+  </p>
 
-<div class="formula math-equation"><div class="equation-heading">Inference via Refutation &amp; Binary Propositional Resolution Rule</div><div class="math-render">\[\text{KB} \models \alpha \iff (\text{KB} \land \neg\alpha)\ \text{is unsatisfiable } (\vdash \square),\qquad \frac{\ell_1 \lor \dots \lor \ell_k,\quad m_1 \lor \dots \lor m_n}{\ell_1 \lor \dots \lor \ell_{i-1} \lor \ell_{i+1} \lor \dots \lor \ell_k \lor m_1 \lor \dots \lor m_n}\ (\text{where } \ell_i \equiv \neg m_j)\]</div></div>
+  <h3 class="subsection-title">3.1 Five Logical Connectives, Material Implication &amp; Truth-Table Construction</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Symbol &amp; Syntax</th><th>Connective Name</th><th>English Reading &amp; Semantics</th><th>Precedence</th></tr></thead>
+      <tbody>
+        <tr><td>\(\neg P\)</td><td><strong>Negation</strong></td><td><code>NOT P</code> — True iff \(P\) is False.</td><td>1 (Highest)</td></tr>
+        <tr><td>\(P \land Q\)</td><td><strong>Conjunction</strong></td><td><code>P AND Q</code> — True iff BOTH \(P\) and \(Q\) are True.</td><td>2</td></tr>
+        <tr><td>\(P \lor Q\)</td><td><strong>Disjunction (Inclusive OR)</strong></td><td><code>P OR Q</code> — True when at least one (or both!) is True.</td><td>3</td></tr>
+        <tr><td>\(P \implies Q\)</td><td><strong>Material Implication</strong></td><td><code>If P, then Q</code> — False ONLY when \(P=T\) and \(Q=F\); vacuously True when \(P=F\).</td><td>4</td></tr>
+        <tr><td>\(P \iff Q\)</td><td><strong>Biconditional</strong></td><td><code>P iff Q</code> — True whenever \(P\) and \(Q\) share identical truth values.</td><td>5 (Lowest)</td></tr>
+      </tbody>
+    </table>
+  </div>
 
-<p><strong>Syntax</strong> specifies legal formulas built from atomic propositions and five connectives (\(\neg, \land, \lor, \Rightarrow, \Leftrightarrow\)). <strong>Semantics</strong> assigns each atomic proposition a truth value \(\{\text{True}, \text{False}\}\) in a model \(m\); a sentence is <em>valid (tautology)</em> if true in all models, <em>satisfiable</em> if true in some model, and <em>unsatisfiable</em> if false in all models. Note Soundness (all derived theorems are true: \(\text{KB} \vdash_i \alpha \implies \text{KB} \models \alpha\)) and Completeness (every true entailment can be derived).</p>
+  <div class="callout warn">
+    <strong>Why Is \(F \implies T\) and \(F \implies F\) Always True?</strong> Material implication \(P \implies Q\) translates to a promise: <em>"Whenever \(P\) ('I study') holds, \(Q\) ('I pass') must hold."</em> If you do NOT study (\(P = F\)), whether you happen to pass or fail, you did NOT violate the promise! Only \(P = T, Q = F\) (studied yet failed) violates \(P \implies Q\). Remember also that truth-functional \(\implies\) expresses constraint, not physical causation.
+  </div>
 
-<div class="table-wrap"><table>
-<tr><th>Equivalence Law</th><th>Identity</th><th>CNF Conversion Role</th></tr>
-<tr><td><strong>Biconditional Elimination</strong></td><td>\((\alpha \Leftrightarrow \beta) \equiv (\alpha \Rightarrow \beta) \land (\beta \Rightarrow \alpha)\)</td><td>Step 1: Remove \(\Leftrightarrow\)</td></tr>
-<tr><td><strong>Implication Elimination</strong></td><td>\((\alpha \Rightarrow \beta) \equiv (\neg\alpha \lor \beta)\)</td><td>Step 2: Remove \(\Rightarrow\)</td></tr>
-<tr><td><strong>De Morgan &amp; Double Neg</strong></td><td>\(\neg(\alpha \land \beta) \equiv \neg\alpha \lor \neg\beta,\quad \neg(\alpha \lor \beta) \equiv \neg\alpha \land \neg\beta,\quad \neg\neg\alpha \equiv \alpha\)</td><td>Step 3: Push \(\neg\) inward to literals</td></tr>
-<tr><td><strong>Distributivity</strong></td><td>\(\alpha \lor (\beta \land \gamma) \equiv (\alpha \lor \beta) \land (\alpha \lor \gamma)\)</td><td>Step 4: Distribute \(\lor\) over \(\land\) &rarr; CNF!</td></tr>
-</table></div>
+  <p>
+    To construct a systematic truth table for a compound sentence containing \(n\) distinct propositional symbols: (1) create \(2^n\) rows covering every combination (4 rows for 2 symbols, 8 for 3), (2) insert intermediate columns for inner subexpressions, (3) compute the main column, and (4) classify the formula: <strong>Valid / Tautology</strong> (all T rows, e.g., \((P \land Q) \implies P\)), <strong>Unsatisfiable / Contradiction</strong> (all F rows), or <strong>Contingent</strong> (mix of T and F).
+  </p>
 
-<div class="deepwalk" id="dw-prop-res">
-<h3 class="subsection-title">Step-by-step worked proof: Propositional CNF &amp; Resolution Refutation on Wumpus Breeze</h3>
-<p>Suppose KB contains: (1) \(\neg P_{1,1}\), (2) \(B_{1,1} \Leftrightarrow (P_{1,2} \lor P_{2,1})\), and (3) \(\neg B_{1,1}\). Prove query \(\alpha = \neg P_{1,2}\) using Resolution!</p>
-<div class="step"><strong>Step 1 — Convert <code>(2)</code> to CNF clauses:</strong> \((\neg B_{1,1} \lor P_{1,2} \lor P_{2,1}) \land (\neg P_{1,2} \lor B_{1,1}) \land (\neg P_{2,1} \lor B_{1,1})\).</div>
-<div class="step"><strong>Step 2 — Add Negated Goal \(\neg\alpha = \neg(\neg P_{1,2}) = P_{1,2}\):</strong> Clause pool includes <code>C1: (~P_12 | B_11)</code>, <code>C2: (~B_11)</code>, <code>C3: (P_12)</code>.</div>
-<div class="step"><strong>Step 3 — Resolve Complementary Literals:</strong>
-Resolve <code>C3 (P_12)</code> with <code>C1 (~P_12 | B_11)</code> \(\implies\) derives <code>(B_11)</code>. Next resolve <code>(B_11)</code> with <code>C2 (~B_11)</code> \(\implies\) derives **empty clause \(\square\) (contradiction)**!</div>
-<div class="result"><strong>Conclusion:</strong> Because \(\text{KB} \land \neg(\neg P_{1,2})\) leads to contradiction \(\square\), Resolution proves \(\text{KB} \models \neg P_{1,2}\) (<code>Square (1,2) has NO Pit</code>) cleanly without needing exponential \(2^n\) truth tables!</div>
-</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Logical Equivalence Law</th><th>Standard Identity Used in Algebraic &amp; CNF Proofs</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Implication &amp; Biconditional Elim.</strong></td><td>\((\alpha \implies \beta) \equiv (\neg\alpha \lor \beta) \qquad;\qquad (\alpha \iff \beta) \equiv ((\alpha \implies \beta) \land (\beta \implies \alpha))\)</td></tr>
+        <tr><td><strong>De Morgan's Laws</strong></td><td>\(\neg(\alpha \land \beta) \equiv (\neg\alpha \lor \neg\beta) \qquad;\qquad \neg(\alpha \lor \beta) \equiv (\neg\alpha \land \neg\beta)\)</td></tr>
+        <tr><td><strong>Distributivity</strong></td><td>\(\alpha \lor (\beta \land \gamma) \equiv (\alpha \lor \beta) \land (\alpha \lor \gamma) \quad\text{and}\quad \alpha \land (\beta \lor \gamma) \equiv (\alpha \land \beta) \lor (\alpha \land \gamma)\)</td></tr>
+        <tr><td><strong>Contraposition &amp; Commutativity</strong></td><td>\((\alpha \implies \beta) \equiv (\neg\beta \implies \neg\alpha) \qquad;\qquad \alpha \land \beta \equiv \beta \land \alpha\)</td></tr>
+      </tbody>
+    </table>
+  </div>
 
-<div class="pyq"><div class="meta">PYQ · SEE May 2023 Q3a/4b, Feb 2024 Q3c/5a, Feb/Mar 2025 Q3b/6c &amp; Jan 2026 Q6a</div>
-<h4>Explain Syntax &amp; Semantics of Propositional Logic, describe DPLL improvements over truth-table search, and show conversion to CNF + Resolution.</h4>
-<p>List precedence (<code>not &gt; and &gt; or &gt; implies &gt; iff</code>), show the truth table of all 5 connectives, summarize DPLL's 3 upgrades (<em>Early Termination</em>, <em>Pure Symbol Heuristic</em>, <em>Unit Clause Heuristic</em>), and demonstrate the 4-step CNF pipeline with a complete Resolution refutation derivation.</p>
-</div>
+  <h3 class="subsection-title">3.2 Sound Inference Rules, Model Checking &amp; Resolution Refutation</h3>
+  <ul>
+    <li><strong>Modus Ponens:</strong> From \(\alpha \implies \beta\) and \(\alpha\), infer \(\beta\) (e.g., \(\text{Rain} \implies \text{WetRoad}\) and \(\text{Rain}\) yield \(\text{WetRoad}\)).</li>
+    <li><strong>And-Elimination:</strong> From \(\alpha \land \beta\), infer \(\alpha\) (or \(\beta\)) individually.</li>
+    <li><strong>Truth-Table Enumeration (<code>TT-ENTAILS?</code>):</strong> Recursively evaluates all \(2^n\) models over \(n\) symbols via DFS: check that every model making KB true also makes \(\alpha\) true. Sound and Complete, yet costs exponential \(O(2^n)\) time.</li>
+    <li><strong>Conjunctive Normal Form (CNF) &amp; Resolution Refutation:</strong> A sentence in <strong>CNF</strong> is a conjunction (\(\land\)) of disjunctions (\(\lor\)) of literals (positive or negated symbols). Binary Resolution uses one refutation-complete rule:
+      \[\frac{l_1 \lor \dots \lor l_k, \qquad m_1 \lor \dots \lor m_r}{l_1 \lor \dots \lor l_{i-1} \lor l_{i+1} \lor \dots \lor l_k \lor m_1 \lor \dots \lor m_{j-1} \lor m_{j+1} \lor \dots \lor m_r} \quad (l_i = \neg m_j)\]
+      To prove \(\text{KB} \models \alpha\), prove unsatisfiability of \(\text{KB} \land \neg\alpha\) by resolving clauses until the <strong>empty clause <code>[]</code></strong> (contradiction!) appears.</li>
+  </ul>
+  <figure class="visual-figure"><div class="visual-frame"><svg viewBox="0 0 780 280" role="img" aria-label="Propositional Resolution Refutation Proof Tree">
+  <defs>
+    <marker id="aiu3r-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#6b443d"/>
+    </marker>
+    <marker id="aiu3r-grn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#702d3c"/>
+    </marker>
+  </defs>
+  <rect x="18" y="14" width="744" height="252" rx="12" fill="#fbf6ee" stroke="#6b443d" stroke-width="1.8"/>
+  <text style="font-size:13.5px;" x="390" y="38" class="vdark" font-size="13.5" font-weight="700">Resolution Refutation: Wumpus ~P[1,2] (Left) &amp; Smart Campus Access A (Right)</text>
+
+  <!-- Left tree: Wumpus ~P[1,2] -->
+  <rect x="34" y="58" width="150" height="44" rx="7" fill="#fffdf9" stroke="#6b443d" stroke-width="1.5"/>
+  <text style="font-size:11px;" x="109" y="77" class="vdark" font-size="11" font-weight="700">~P[1,2] | B[1,1]</text>
+  <text x="109" y="92" class="vnote">(CNF Rule P12 =&gt; B11)</text>
+
+  <rect x="198" y="58" width="120" height="44" rx="7" fill="#fff5e9" stroke="#9e6232" stroke-width="1.6"/>
+  <text style="font-size:11px;" x="258" y="77" class="vdark" font-size="11" font-weight="700">~Goal: P[1,2]</text>
+  <text x="258" y="92" class="vnote">Negate ~P[1,2]</text>
+
+  <rect x="106" y="128" width="144" height="42" rx="7" fill="#d7e6dc" stroke="#2f7a53" stroke-width="1.8"/>
+  <text style="font-size:11px;" x="178" y="147" class="vdark" font-size="11" font-weight="700">Resolvent: B[1,1]</text>
+  <text x="178" y="162" class="vnote">+ C2: ~B[1,1] =&gt; []</text>
+
+  <rect x="92" y="198" width="172" height="46" rx="8" fill="#f8e9e5" stroke="#702d3c" stroke-width="2"/>
+  <text style="font-size:12px;" x="178" y="218" class="vdark" font-size="12" font-weight="700" fill="#702d3c">EMPTY CLAUSE []</text>
+  <text x="178" y="235" class="vnote">KB |= ~P[1,2] Proved</text>
+
+  <line x1="109" y1="102" x2="148" y2="124" stroke="#6b443d" stroke-width="1.6" marker-end="url(#aiu3r-arr)"/>
+  <line x1="258" y1="102" x2="210" y2="124" stroke="#6b443d" stroke-width="1.6" marker-end="url(#aiu3r-arr)"/>
+  <line x1="178" y1="170" x2="178" y2="192" stroke="#702d3c" stroke-width="2" marker-end="url(#aiu3r-grn)"/>
+
+  <line x1="365" y1="54" x2="365" y2="250" stroke="#6b443d" stroke-dasharray="4 4" stroke-width="1.4"/>
+
+  <!-- Right tree: Smart Campus Access (P & Q) => A -->
+  <rect x="394" y="58" width="172" height="44" rx="7" fill="#fffdf9" stroke="#6b443d" stroke-width="1.5"/>
+  <text style="font-size:11px;" x="480" y="77" class="vdark" font-size="11" font-weight="700">CNF: ~P | ~Q | A</text>
+  <text x="480" y="92" class="vnote">(from (P &amp; Q) =&gt; A)</text>
+
+  <rect x="582" y="58" width="156" height="44" rx="7" fill="#fff5e9" stroke="#9e6232" stroke-width="1.6"/>
+  <text style="font-size:11px;" x="660" y="77" class="vdark" font-size="11" font-weight="700">Negated Goal: ~A</text>
+  <text x="660" y="92" class="vnote">Prove Access Granted A</text>
+
+  <rect x="430" y="128" width="154" height="42" rx="7" fill="#d7e6dc" stroke="#2f7a53" stroke-width="1.8"/>
+  <text style="font-size:11px;" x="507" y="147" class="vdark" font-size="11" font-weight="700">Resolvent: ~P | ~Q</text>
+  <text x="507" y="162" class="vnote">Resolve + P =&gt; ~Q</text>
+
+  <rect x="606" y="128" width="132" height="42" rx="7" fill="#fffdf9" stroke="#6b443d" stroke-width="1.5"/>
+  <text style="font-size:11px;" x="672" y="147" class="vdark" font-size="11" font-weight="700">Facts: P=T, Q=T</text>
+  <text x="672" y="162" class="vnote">(ValidID &amp; Reg)</text>
+
+  <rect x="498" y="198" width="186" height="46" rx="8" fill="#f8e9e5" stroke="#702d3c" stroke-width="2"/>
+  <text style="font-size:12px;" x="591" y="218" class="vdark" font-size="12" font-weight="700" fill="#702d3c">EMPTY CLAUSE []</text>
+  <text x="591" y="235" class="vnote">Access A = True Unlocked!</text>
+
+  <line x1="480" y1="102" x2="492" y2="124" stroke="#6b443d" stroke-width="1.6" marker-end="url(#aiu3r-arr)"/>
+  <line x1="660" y1="102" x2="540" y2="124" stroke="#6b443d" stroke-width="1.6" marker-end="url(#aiu3r-arr)"/>
+  <line x1="507" y1="170" x2="555" y2="194" stroke="#702d3c" stroke-width="2" marker-end="url(#aiu3r-grn)"/>
+  <line x1="672" y1="170" x2="625" y2="194" stroke="#702d3c" stroke-width="2" marker-end="url(#aiu3r-grn)"/>
+</svg></div><figcaption>Figure 3.4: Binary Resolution Refutation deriving the empty clause [] for both Wumpus ~P[1,2] and Smart Campus Access A.</figcaption></figure>
+
+  <div class="deepwalk">
+    <h3>Worked Example — Smart Campus Door Access Controller (Truth Table, Modus Ponens &amp; Resolution)</h3>
+    <div class="step"><strong>Problem Definition (Faculty Pack):</strong> Define propositions \(P = \text{"Valid campus ID"}\), \(Q = \text{"Registered active user"}\), and \(A = \text{"Door unlocked (access granted)"}\). KB holds rule \((P \land Q) \implies A\) plus scanner percepts \(P = T, Q = T\). Notice if \(P=T, Q=F\), conjunction \(P \land Q\) is False so rule never fires!</div>
+    <div class="step"><strong>Truth Table for \(A \equiv P \land Q\):</strong> Row \((F,F)\to F\); \((F,T)\to F\); \((T,F)\to F\); \((T,T)\to \mathbf{T}\).</div>
+    <div class="step"><strong>Method A — Modus Ponens Derivation:</strong> From \(P = T\) and \(Q = T\), conjoin to \(P \land Q\). Apply Modus Ponens with \((P \land Q) \implies A\) to immediately infer \(A = \text{True}\) (unlock door!).</div>
+    <div class="step"><strong>Method B — CNF + Resolution Refutation:</strong> Convert \((P \land Q) \implies A\) via Implication Elimination and De Morgan: \(\neg(P \land Q) \lor A \equiv (\neg P \lor \neg Q \lor A)\). Assert negated query \(\neg A\). Resolve \((\neg P \lor \neg Q \lor A)\) with \(\neg A \implies (\neg P \lor \neg Q)\). Resolve \((\neg P \lor \neg Q)\) with unit fact \(P \implies \neg Q\). Finally resolve \(\neg Q\) with unit fact \(Q \implies \mathbf{[]}\) (Contradiction!).</div>
+    <div class="result">Both Modus Ponens and Resolution Refutation rigorously prove \(\text{KB} \models A\)!</div>
+  </div>
+
+  <h3 class="subsection-title">3.3 DPLL Algorithm: Three Heuristics Crushing Exponential Search</h3>
+  <p>
+    Practical SAT solvers replace blind \(2^n\) enumeration with the recursive backtracking <strong>Davis–Putnam–Logemann–Loveland (DPLL)</strong> satisfiability tester over CNF formulas, powered by three pruning heuristics:
+  </p>
+  <ol>
+    <li><strong>Early Termination:</strong> A clause evaluates True as soon as ANY one literal in it is True, and False if ALL its literals are assigned False. DPLL halts the subtree immediately when every clause has a True literal (satisfiable without assigning leftover symbols!) or any single clause turns False (immediate prune!).</li>
+    <li><strong>Pure Symbol Heuristic:</strong> A symbol appearing with <em>only one polarity</em> (always positive \(X\) or always negated \(\neg X\)) across remaining unsatisfied clauses can safely be assigned to make all occurrences True without ever losing satisfiability.</li>
+    <li><strong>Unit Clause Heuristic (Unit Propagation):</strong> Any unsatisfied clause having only <em>one unassigned literal</em> (e.g., \((C)\) or \((F \lor B)\) after \(F=False\)) forces that literal True deterministically, triggering a rapid propagation cascade across the formula.</li>
+  </ol>
+
+  <div class="pyq">
+    <div class="meta">PYQ &middot; MSRIT SEE May 2023 Q4b &amp; Jan 2026 Q6a &middot; Unit III (08 Marks)</div>
+    <h4>(a) Explain Truth-Table Enumeration (TT-ENTAILS?) and the 4 CNF conversion steps. (b) Describe the three algorithmic heuristics that make DPLL faster than basic backtracking.</h4>
+    <p><strong>Model Answer:</strong> Show that <code>TT-CHECK-ALL(KB, alpha, symbols, model)</code> verifies that in every complete assignment making KB True, \(\alpha\) holds True, requiring \(O(2^n)\) time and \(O(n)\) stack space. State the 4 CNF steps: (1) Eliminate \(\iff\), (2) Eliminate \(\implies\), (3) Push \(\neg\) inward via De Morgan &amp; double-negation, (4) Distribute \(\lor\) over \(\land\). Conclude with DPLL's three speedups: <em>Early Termination</em> (partial truth test), <em>Pure Symbol Assignment</em>, and <em>Unit Propagation</em> cascade.</p>
+    <div class="answer">Note: CNF conversion preserves satisfiability (and tautological equivalence in Propositional Logic), making Resolution refutation-complete for any propositional KB.</div>
+  </div>
 </section>
-      <section class="note-section" id="fol-unification">
-<div class="kicker">Predicates, quantifiers, Skolemization &amp; Most General Unifier</div>
-<h2 class="section-title">4. First-Order Logic (FOL), Unification &amp; CNF</h2>
-<p>Propositional logic treats every atomic sentence independently (<code>Pit_1_1</code>, <code>Pit_1_2</code>...), causing combinatorial explosion (<code>"All kings are greedy"</code> needs infinite rules!). <strong>First-Order Logic (FOL)</strong> assumes the world contains <strong>Objects</strong>, <strong>Relations (Predicates)</strong>, and <strong>Functions</strong>, quantified via <strong>Universal (\(\forall\))</strong> and <strong>Existential (\(\exists\))</strong> quantifiers.</p>
+      <section class="note-section" id="fol-syntax-translation">
+  <div class="kicker">Section 04 &middot; Predicate Logic</div>
+  <h2 class="section-title">4. First-Order Logic (FOL): Objects, Quantifiers &amp; Translations</h2>
+  <p>
+    Propositional logic lacks internal object structure — encoding Wumpus physics requires duplicating separate propositional rules for all 16 squares (\([1,1]\dots[4,4]\)), and it cannot assert universal statements like <em>"All humans are mortal"</em> or <em>"Some student studies AI"</em> concisely. <strong>First-Order Logic (FOL)</strong> adopts an explicit ontology of <strong>Objects</strong> linked by <strong>Relations (Predicates)</strong> and <strong>Functions</strong>.
+  </p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>FOL Building Block</th><th>Formal Role &amp; Return Type</th><th>Concrete Domain Examples</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Constant</strong></td><td>Names one specific fixed domain object.</td><td><code>Socrates, Ravi, Asha, Joan, Kevin, Bengaluru</code></td></tr>
+        <tr><td><strong>Variable</strong></td><td>Placeholder ranging over arbitrary domain objects.</td><td>\(x, y, z, d, c\)</td></tr>
+        <tr><td><strong>Function Symbol</strong></td><td>Deterministic mapping from \(k\) tuple terms \(\to\) a single Object term.</td><td><code>FatherOf(John)</code>, <code>LeftLeg(x)</code>, <code>AgeOf(Asha)</code></td></tr>
+        <tr><td><strong>Predicate Symbol</strong></td><td>Expresses property or relation over terms \(\to\) evaluates True / False.</td><td><code>Human(x)</code>, <code>Likes(Ravi, AI)</code>, <code>Parent(p, q)</code></td></tr>
+        <tr><td><strong>Quantifiers &amp; Equality</strong></td><td>Universal (\(\forall\)), Existential (\(\exists\)), plus identity relation <code>=</code>.</td><td>\(\forall x\), \(\exists y\), <code>FatherOf(John) = Henry</code></td></tr>
+      </tbody>
+    </table>
+  </div>
 
-<figure class="visual-figure" role="group" aria-label="First-Order Logic syntax elements and 7-step CNF conversion pipeline"><div class="visual-frame"><svg viewBox="0 0 840 175" role="img" aria-label="FOL building blocks and 7-step FOL-to-CNF pipeline ending in Skolemization and CNF clauses">
-<defs><marker id="folarr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#986b60"/></marker></defs>
-<g fill="#702d3c" stroke="#4b2028" stroke-width="1.3">
-<rect x="20" y="34" width="110" height="62" rx="8"/><rect x="145" y="34" width="110" height="62" rx="8"/>
-<rect x="270" y="34" width="115" height="62" rx="8"/><rect x="400" y="34" width="125" height="62" rx="8"/>
-<rect x="540" y="34" width="135" height="62" rx="8" fill="#55715e" stroke="#364b3d"/>
-<rect x="690" y="34" width="130" height="62" rx="8" fill="#55715e" stroke="#364b3d"/>
-</g>
-<g class="vtext" font-size="11">
-<text x="75" y="58" font-weight="bold">1-2. Elim =&gt;</text><text x="75" y="76">a=&gt;b -&gt; ~a|b</text>
-<text x="200" y="58" font-weight="bold">3. Move ~ In</text><text x="200" y="76">~(Ax P)-&gt;Ex ~P</text>
-<text x="327" y="58" font-weight="bold">4. Standardize</text><text x="327" y="76">Rename x, y, z</text>
-<text x="462" y="58" font-weight="bold">5. Skolemize</text><text x="462" y="76">Ex -&gt; SK(y)</text>
-<text x="607" y="58" font-weight="bold">6. Drop Forall</text><text x="607" y="76">Implicit all var</text>
-<text x="755" y="58" font-weight="bold">7. Distribute</text><text x="755" y="76">| over &amp; =&gt; CNF</text>
-</g>
-<g class="vedge" marker-end="url(#folarr)"><path d="M130 65 H142"/><path d="M255 65 H267"/><path d="M385 65 H397"/><path d="M525 65 H537"/><path d="M675 65 H687"/></g>
-<text x="420" y="138" class="vnote" font-size="11.5">Quantifier Translation Rule: Universal Forall ALWAYS pairs with Implication (=&gt;); Existential Exists pairs with Conjunction (&amp;).</text>
-</svg></div><figcaption>Complete 7-step FOL-to-CNF pipeline including variable standardization and Skolemization of existential quantifiers.</figcaption></figure>
+  <h3 class="subsection-title">4.1 Quantifiers, Variable Scope &amp; The Classic Translation Trap</h3>
+  <ul>
+    <li><strong>Scope, Bound &amp; Free Variables:</strong> The subformula governed by a quantifier is its <em>scope</em>. Any occurrence of \(x\) inside \(\forall x\) or \(\exists x\) is <strong>bound</strong>; occurrences outside are <strong>free</strong>. A closed valid FOL <em>sentence</em> contains zero free variables.</li>
+    <li><strong>Universal Quantifier (\(\forall x \, P(x)\)):</strong> Means \(P(x)\) holds for <em>every</em> object in the domain. Almost always pairs with implication (\(\implies\)) as a domain guard: \(\forall x \, (\text{Student}(x) \implies \text{Human}(x))\).</li>
+    <li><strong>Existential Quantifier (\(\exists x \, P(x)\)):</strong> Means \(P(x)\) holds for <em>at least one</em> domain object. Almost always pairs with conjunction (\(\land\)): \(\exists x \, (\text{Student}(x) \land \text{Likes}(x, \text{AI}))\).</li>
+    <li><strong>De Morgan Quantifier Negation Identities:</strong>
+      \[\neg\forall x \, P(x) \equiv \exists x \, \neg P(x) \quad(\text{"Not all"} \equiv \text{"Some exception exists"}) \qquad\qquad \neg\exists x \, P(x) \equiv \forall x \, \neg P(x) \quad(\text{"None exists"} \equiv \text{"All fail"})\]</li>
+  </ul>
 
-<div class="deepwalk" id="dw-fol-cnf-unify">
-<h3 class="subsection-title">Step-by-step PYQ solutions: FOL Translation, Feb 2024 Q6b CNF &amp; Unification (MGU)</h3>
-<div class="step"><strong>1. English-to-FOL Translation (May 2023 Q3c, 7m):</strong> Given <code>Parent(p,q)</code> and <code>Female(p)</code>:
-<ul>
-<li><em>"Joan has a daughter"</em>: \(\exists d\ \text{Parent}(\text{Joan}, d) \land \text{Female}(d)\).</li>
-<li><em>"Joan has exactly one daughter"</em>: \(\exists d\ \text{Parent}(\text{Joan}, d) \land \text{Female}(d) \land \forall y\ [(\text{Parent}(\text{Joan}, y) \land \text{Female}(y)) \Rightarrow (y = d)]\).</li>
-<li><em>"Joan has a child with Kevin and no one else"</em>: \([\exists c\ \text{Parent}(\text{Joan},c) \land \text{Parent}(\text{Kevin},c)] \land \forall c, z\ [(\text{Parent}(\text{Joan},c) \land \text{Parent}(z,c) \land z \ne \text{Joan}) \Rightarrow (z = \text{Kevin})]\).</li>
-</ul></div>
-<div class="step"><strong>2. Convert to CNF — Exact Feb 2024 Q6b (7m):</strong> \(\forall x\ [\forall y\ \text{Animal}(y) \Rightarrow \text{Loves}(x, y)] \Rightarrow [\exists y\ \text{Loves}(y, x)]\).
-<ol>
-<li>Eliminate implications: \(\forall x\ [\neg(\forall y\ (\neg\text{Animal}(y) \lor \text{Loves}(x,y))) \lor (\exists y\ \text{Loves}(y,x))]\).</li>
-<li>Move \(\neg\) inward (<code>~(forall y P)</code> becomes <code>exists y ~P</code>): \(\forall x\ [\exists y\ (\text{Animal}(y) \land \neg\text{Loves}(x,y))] \lor [\exists y\ \text{Loves}(y,x)]\).</li>
-<li>Standardize apart (<code>y</code> vs <code>z</code>): \(\forall x\ [\exists y\ (\text{Animal}(y) \land \neg\text{Loves}(x,y))] \lor [\exists z\ \text{Loves}(z,x)]\).</li>
-<li>Skolemize (<code>y</code> inside <code>forall x</code> becomes Skolem function \(F(x)\); <code>z</code> becomes \(G(x)\)): \((\text{Animal}(F(x)) \land \neg\text{Loves}(x, F(x))) \lor \text{Loves}(G(x), x)\).</li>
-<li>Drop \(\forall x\) &amp; distribute \(\lor\) over \(\land\) &rArr; <strong>2 CNF clauses:</strong>
-\[\bigl(\text{Animal}(F(x)) \lor \text{Loves}(G(x), x)\bigr)\quad \land\quad \bigl(\neg\text{Loves}(x, F(x)) \lor \text{Loves}(G(x), x)\bigr)\]</li>
-</ol></div>
-<div class="step"><strong>3. Unification (MGU) Examples (May 2023 Q5a, Feb/Mar 2025 Q5a, Jan 2026 Q8a):</strong> <code>UNIFY(Knows(John, x), Knows(y, Bill))</code> \(\implies \theta = \{y/\text{John},\ x/\text{Bill}\}\). Note <code>UNIFY(Knows(John, x), Knows(x, Elizabeth))</code> <em>fails</em> without variable standardization (<code>x</code> cannot simultaneously be <code>John</code> and <code>Elizabeth</code>!); renaming the second to <code>Knows(z, Elizabeth)</code> gives <code>{x/Elizabeth, z/John}</code>.</div>
-</div>
+  <div class="callout alert">
+    <strong>Classic Exam Trap — Wrong Connective Inside Quantifiers!</strong> Never write \(\forall x \, (\text{Cat}(x) \land \text{Animal}(x))\) for <em>"All cats are animals"</em> — that asserts every object in the entire universe (including rocks and stars!) is a cat! Conversely, never write \(\exists x \, (\text{Student}(x) \implies \text{Likes}(x, \text{AI}))\) for <em>"Some student likes AI"</em> — picking ANY non-student rock makes \(\text{Student}(\text{rock}) = \text{False}\), vacuously satisfying the implication! Pair <strong>\(\forall\) with \(\implies\)</strong> and <strong>\(\exists\) with \(\land\)</strong>.
+  </div>
 
-<div class="pyq"><div class="meta">PYQ · SEE May 2023 Q3c/4c/5a, Feb 2024 Q5b/6b, Feb/Mar 2025 Q5a/6c &amp; Jan 2026 Q7a/8a/8b (7–10m)</div>
-<h4>Differentiate Propositional Logic vs FOL, trace Knowledge Engineering (7 steps), compute MGU unifiers, and convert FOL sentences to CNF.</h4>
-<p>Explain why Propositionalization blows up combinatorially on domains with \(n\) objects, contrast it with <em>Lifting</em> via Unification + Generalized Modus Ponens, and summarize the 7 Knowledge Engineering steps (Identify task &rarr; Assemble knowledge &rarr; Decide vocabulary &rarr; Encode general knowledge &rarr; Encode problem instance &rarr; Query &rarr; Debug).</p>
-</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>English Sentence</th><th>Exact FOL Translation</th></tr></thead>
+      <tbody>
+        <tr><td>All humans are mortal; Socrates is a human.</td><td>\(\forall x \, (\text{Human}(x) \implies \text{Mortal}(x)) \;\land\; \text{Human}(\text{Socrates})\)</td></tr>
+        <tr><td>No cat is a dog.</td><td>\(\forall x \, (\text{Cat}(x) \implies \neg\text{Dog}(x))\) &nbsp;(equivalently \(\neg\exists x \, (\text{Cat}(x) \land \text{Dog}(x))\))</td></tr>
+        <tr><td>Every student takes at least one course.</td><td>\(\forall x \, (\text{Student}(x) \implies \exists y \, (\text{Course}(y) \land \text{Takes}(x, y)))\)</td></tr>
+        <tr><td>Every teacher teaches some course.</td><td>\(\forall x \, (\text{Teacher}(x) \implies \exists y \, (\text{Course}(y) \land \text{Teaches}(x, y)))\)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="deepwalk">
+    <h3>Worked Translations — Complex Quantifiers &amp; Equality (MSRIT SEE May 2023 Q3c Pattern)</h3>
+    <div class="step"><strong>Vocabulary:</strong> Predicate <code>Parent(p, q)</code> ("\(p\) is parent of \(q\)"), unary <code>Female(p)</code>, and constants <code>Joan</code>, <code>Kevin</code>.</div>
+    <div class="step"><strong>(i) Joan has a daughter (possibly more than one, and possibly sons too):</strong><br>
+    \(\exists d \, (\text{Parent}(\text{Joan}, d) \land \text{Female}(d))\)</div>
+    <div class="step"><strong>(ii) Joan has <em>exactly one</em> daughter (may have sons):</strong><br>
+    \(\exists d \, \big(\text{Parent}(\text{Joan}, d) \land \text{Female}(d) \land \forall y \, ((\text{Parent}(\text{Joan}, y) \land \text{Female}(y)) \implies y = d)\big)\)</div>
+    <div class="step"><strong>(iii) Joan has at least one child with Kevin, and NO children with anyone else:</strong><br>
+    \(\exists c \, (\text{Parent}(\text{Joan}, c) \land \text{Parent}(\text{Kevin}, c)) \;\land\; \forall x \forall p \, \big((\text{Parent}(\text{Joan}, x) \land \text{Parent}(p, x) \land p \ne \text{Joan}) \implies p = \text{Kevin}\big)\)</div>
+    <div class="result">Notice how equality <code>y = d</code> expresses "at most one" uniqueness cleanly alongside existence!</div>
+  </div>
 </section>
-      <section class="note-section" id="chaining">
-<div class="kicker">Data-driven vs goal-driven rule-based inference</div>
-<h2 class="section-title">5. Forward chaining, backward chaining &amp; rule-based reasoning</h2>
+      <section class="note-section" id="unification-lifting">
+  <div class="kicker">Section 05 &middot; Lifted FOL Inference</div>
+  <h2 class="section-title">5. Propositionalization Trap, Unification (MGU) &amp; Lifted Inference</h2>
+  <p>
+    How do we derive conclusions from quantified FOL formulas? Two classical rules instantiate quantifiers directly:
+  </p>
+  <ul>
+    <li><strong>Universal Instantiation (UI):</strong> From \(\forall x \, P(x)\), infer \(P(g)\) for ANY ground term \(g\) (e.g., from \(\forall x \, (\text{Human}(x) \implies \text{Mortal}(x))\), substitute \(\{x/\text{Socrates}\}\) to get \(\text{Human}(\text{Socrates}) \implies \text{Mortal}(\text{Socrates})\), then apply Modus Ponens with \(\text{Human}(\text{Socrates})\) to infer \(\text{Mortal}(\text{Socrates})\)).</li>
+    <li><strong>Existential Instantiation (EI):</strong> From \(\exists x \, P(x)\), infer \(P(k)\) where \(k\) is a brand-new <strong>Skolem constant</strong> absent from the existing KB (never reuse an existing constant name!).</li>
+  </ul>
+  <p>
+    Naive <strong>Propositionalization</strong> eliminates quantifiers upfront via exhaustive UI/EI grounding across all domain constants, feeding the resulting giant CNF into DPLL/Resolution. Why does Propositionalization fail catastrophically? Whenever even ONE function symbol appears (such as <code>FatherOf(x)</code>), <strong>Herbrand's Universe becomes infinite</strong> (<code>John, FatherOf(John), FatherOf(FatherOf(John)), ...</code>)! Even without functions, a 3-ary predicate over 1,000 objects balloons into \(10^9\) largely useless ground clauses.
+  </p>
 
-<div class="formula math-equation"><div class="equation-heading">Generalized Modus Ponens (Lifted Inference Rule)</div><div class="math-render">\[\frac{p_1',\, p_2',\, \dots,\, p_n',\quad (p_1 \land p_2 \land \dots \land p_n \Rightarrow q)}{\mathrm{SUBST}(\theta,\ q)}\qquad \text{where } \forall i,\ \mathrm{SUBST}(\theta, p_i') = \mathrm{SUBST}(\theta, p_i)\]</div></div>
+  <h3 class="subsection-title">5.1 Generalized Modus Ponens &amp; Unification (MGU)</h3>
+  <p>
+    Instead of blind grounding, <strong>Lifted Inference</strong> applies rules directly to ungrounded quantified axioms on demand using <strong>Unification</strong>: finding the <strong>Most General Unifier (MGU)</strong> substitution \(\theta\) (minimum commitment!) making two expressions identical:
+  </p>
+  <div class="formula math-equation">
+    <div class="equation-heading">Unification &amp; Lifted Substitution</div>
+    <div class="math-render">\[\text{UNIFY}(p, q) = \theta \quad\text{such that}\quad \text{SUBST}(\theta, p) = \text{SUBST}(\theta, q)\]</div>
+  </div>
+  <ul>
+    <li><strong>Standardizing Apart:</strong> Rename variables to fresh disjoint names before unifying two clauses so identically named local variables never accidentally collide.</li>
+    <li><strong>Occurs Check Safety Guard:</strong> Before binding variable \(x\) to compound term \(t\), verify \(x\) does NOT occur inside \(t\); otherwise \(\text{UNIFY}(P(x), P(F(x)))\) would generate an invalid infinite recursive term \(x = F(F(F(\dots)))\) and MUST return failure!</li>
+  </ul>
 
-<div class="table-wrap"><table>
-<tr><th>Property</th><th>Forward Chaining (Data-Driven)</th><th>Backward Chaining (Goal-Driven)</th></tr>
-<tr><td><strong>Starting Point</strong></td><td>Starts from known atomic facts in KB and fires matching Definite Clauses</td><td>Starts from query goal \(q\) and finds rules whose consequent unifies with \(q\)</td></tr>
-<tr><td><strong>Direction</strong></td><td>Bottom-up (<code>Facts -&gt; New Inferences -&gt; Goal</code>)</td><td>Top-down DFS AND/OR proof search (<code>Goal -&gt; Subgoals -&gt; Facts</code>)</td></tr>
-<tr><td><strong>Best Suited For</strong></td><td>Monitoring, sensor streams, incremental DB triggers (<code>RETE</code> optimization)</td><td>Prolog logic programming, medical/fault diagnosis, targeted queries</td></tr>
-<tr><td><strong>Drawback</strong></td><td>May derive many irrelevant facts unless filtered incrementally</td><td>Repeats subgoals or infinite loops without visited-goal cycle checks</td></tr>
-</table></div>
+  <div class="deepwalk">
+    <h3>Worked Trace — UNIFY(p, q) Substitution Table</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Clause \(p\)</th><th>Clause \(q\)</th><th>MGU \(\theta\) / Verdict</th></tr></thead>
+        <tbody>
+          <tr><td><code>Student(x)</code></td><td><code>Student(Asha)</code></td><td>\(\{x / \text{Asha}\}\)</td></tr>
+          <tr><td><code>Teaches(x, y)</code></td><td><code>Teaches(Ravi, AI)</code></td><td>\(\{x / \text{Ravi},\; y / \text{AI}\}\)</td></tr>
+          <tr><td><code>Knows(John, x)</code></td><td><code>Knows(y, Bill)</code></td><td>\(\{x / \text{Bill},\; y / \text{John}\}\)</td></tr>
+          <tr><td><code>Knows(John, x)</code></td><td><code>Knows(y, Mother(y))</code></td><td>\(y \to \text{John}\) forces \(x \to \text{Mother}(\text{John})\): \(\{y/\text{John}, x/\text{Mother}(\text{John})\}\)</td></tr>
+          <tr><td><code>Knows(John, x)</code></td><td><code>Knows(x, Elizabeth)</code></td><td><strong>FAIL</strong> without standardizing apart (\(x\) cannot bind both <code>John</code> and <code>Elizabeth</code>)!</td></tr>
+          <tr><td><code>Knows(John, x)</code></td><td><code>Knows(z_1, Elizabeth)</code></td><td>After standardizing apart: \(\{z_1 / \text{John},\; x / \text{Elizabeth}\}\)</td></tr>
+          <tr><td><code>Older(x, SonOf(x))</code></td><td><code>Older(u, u)</code></td><td><strong>FAIL (Occurs Check)</strong>: \(u = x\) demands \(x = \text{SonOf}(x)\)!</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="result">Notice how MGU avoids instantiating unused constants while binding variables only as tightly as required!</div>
+  </div>
 
-<figure class="visual-figure" role="group" aria-label="Forward Chaining proof tree proving Criminal(West)"><div class="visual-frame"><svg viewBox="0 0 840 190" role="img" aria-label="Bottom-up AND/OR deduction proving Criminal(West) in 2 forward-chaining iterations">
-<defs><marker id="fcarr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#986b60"/></marker></defs>
-<g fill="#eadbd1" stroke="#b88d78" stroke-width="1.3">
-<rect x="20" y="128" width="125" height="44" rx="8"/><rect x="160" y="128" width="135" height="44" rx="8"/>
-<rect x="315" y="128" width="145" height="44" rx="8"/><rect x="480" y="128" width="145" height="44" rx="8"/>
-<rect x="645" y="128" width="175" height="44" rx="8"/>
-</g>
-<g class="vdark" font-size="11" font-weight="bold">
-<text x="82" y="155">American(West)</text><text x="227" y="155">Missile(M1)</text>
-<text x="387" y="155">Owns(Nono, M1)</text><text x="552" y="155">Enemy(Nono, America)</text>
-<text x="732" y="147">M(x)^O(Nono,x)=&gt;</text><text x="732" y="164">Sells(West, M1, Nono)</text>
-</g>
-<g fill="#702d3c" stroke="#4b2028" stroke-width="1.4">
-<rect x="235" y="62" width="145" height="42" rx="8"/><rect x="480" y="62" width="145" height="42" rx="8"/>
-<rect x="345" y="12" width="190" height="40" rx="9" fill="#55715e" stroke="#364b3d"/>
-</g>
-<g class="vtext" font-size="11.5" font-weight="bold">
-<text x="307" y="88">Weapon(M1) {x/M1}</text><text x="552" y="88">Hostile(Nono)</text>
-<text x="440" y="36">PROVEN: Criminal(West)!</text>
-</g>
-<g class="vedge" marker-end="url(#fcarr)">
-<path d="M227 128 L295 106"/><path d="M552 128 V106"/>
-<path d="M82 128 L385 54"/><path d="M307 62 L410 54"/><path d="M552 62 L470 54"/><path d="M732 128 L495 54"/>
-</g>
-</svg></div><figcaption>Exact May 2023 Q5b Forward Chaining deduction proof tree proving <code>Criminal(West)</code> in two fixed-point iterations.</figcaption></figure>
-
-<div class="deepwalk" id="dw-colonel-west">
-<h3 class="subsection-title">Step-by-step PYQ solution: Prove "West is a Criminal" (May 2023 Q5b) + Backward Chaining</h3>
-<div class="step"><strong>1. Initial KB Definite Clauses:</strong>
-(R1) \(\text{American}(x) \land \text{Weapon}(y) \land \text{Sells}(x,y,z) \land \text{Hostile}(z) \Rightarrow \text{Criminal}(x)\).
-(R2) \(\text{Missile}(x) \land \text{Owns}(\text{Nono},x) \Rightarrow \text{Sells}(\text{West},x,\text{Nono})\).
-(R3) \(\text{Missile}(x) \Rightarrow \text{Weapon}(x)\).
-(R4) \(\text{Enemy}(x,\text{America}) \Rightarrow \text{Hostile}(x)\).
-Atomic Facts: <code>American(West)</code>, <code>Missile(M1)</code>, <code>Owns(Nono, M1)</code>, <code>Enemy(Nono, America)</code>.</div>
-<div class="step"><strong>2. Forward Chaining Iteration 1 (match rules against atomic facts):</strong>
-<ul>
-<li>R3 with <code>{x/M1}</code> adds <code>Weapon(M1)</code>.</li>
-<li>R2 with <code>{x/M1}</code> adds <code>Sells(West, M1, Nono)</code>.</li>
-<li>R4 with <code>{x/Nono}</code> adds <code>Hostile(Nono)</code>.</li>
-</ul></div>
-<div class="step"><strong>3. Forward Chaining Iteration 2 (and why Incremental Chaining helps):</strong>
-Now all 4 conjuncts of R1 match under \(\theta = \{x/\text{West},\ y/\text{M1},\ z/\text{Nono}\}\), adding <code>Criminal(West)</code>! <strong>Incremental Forward Chaining</strong> tracks only newly added facts at each step (e.g. via RETE networks) so rules aren't needlessly re-checked against old unchanged facts!</div>
-<div class="step"><strong>4. Same Problem via Backward Chaining (<code>FOL-BC-ASK(KB, Criminal(West))</code>):</strong> Query <code>Criminal(West)</code> triggers rule R1 subgoals <code>[American(West), Weapon(y), Sells(West,y,z), Hostile(z)]</code> in DFS left-to-right order: <code>American(West)</code> matches fact directly; <code>Weapon(y)</code> calls R3 &rarr; <code>Missile(M1)</code> (<code>y/M1</code>); <code>Sells(West,M1,z)</code> calls R2 (<code>z/Nono</code>); <code>Hostile(Nono)</code> calls R4 &rarr; <code>Enemy(Nono,America)</code> succeeds &rArr; returns <code>{y/M1, z/Nono}</code>!</div>
-</div>
-
-<div class="pyq"><div class="meta">PYQ · SEE May 2023 Q5b/6a, Feb 2024 Q6a, Feb/Mar 2025 Q5b/6a &amp; Jan 2026 Q7b (6–10m)</div>
-<h4>Differentiate Forward &amp; Backward Chaining, explain Incremental Forward Chaining, and trace the Forward Chaining proof tree for "West is a criminal".</h4>
-<p>Contrast data-driven bottom-up FC vs goal-driven top-down DFS BC in a table, draw the full DAG proof tree for <code>Criminal(West)</code> labeling every variable substitution \(\theta\), and explain RETE/incremental matching.</p>
-</div>
+  <div class="pyq">
+    <div class="meta">PYQ &middot; MSRIT SEE May 2023 Q5a &amp; 2025 Q5a &middot; Unit III (08 Marks)</div>
+    <h4>Why is Propositionalization inefficient for FOL reasoning? Explain how Unification (MGU) and Lifting overcome this bottleneck with worked examples.</h4>
+    <p><strong>Model Answer:</strong> Contrast infinite Herbrand term generation under function symbols and \(O(n^k)\) irrelevant ground explosion against on-demand Lifted Generalized Modus Ponens. Define <code>UNIFY(p, q)</code>, emphasize <em>Most General Unifier</em>, <em>Standardizing Apart</em>, and the <em>Occurs Check</em>, and trace both <code>Teaches(x, y) / Teaches(Ravi, AI)</code> and <code>Knows(John, x) / Knows(y, Mother(y))</code>.</p>
+    <div class="answer">Always show why unifying without standardizing apart fails on shared variable names like <code>Knows(John, x)</code> vs <code>Knows(x, Elizabeth)</code>.</div>
+  </div>
 </section>
-      <section class="note-section" id="revision">
-<h2 class="section-title">6. Unit III PYQ map and final checklist</h2>
-<div class="table-wrap"><table>
-<tr><th>Exam Paper &amp; Question</th><th>Topic Covered</th><th>Key Artifact to Deliver</th></tr>
-<tr><td>Feb 2024 Q3b,4b; 2025 Q3a,4b; Jan 2026 Q5a,5b,6b</td><td>KB Agents, Wumpus PEAS, Safe Deduction via Entailment</td><td>Biconditionals + cell-by-cell proof <code>(1,2)</code> and <code>(2,1)</code></td></tr>
-<tr><td>May 2023 Q3a,4b; Feb 2024 Q3c,5a; 2025 Q3b; Jan 2026 Q6a</td><td>Propositional Logic Syntax/Semantics, DPLL, CNF &amp; Resolution</td><td>4-step CNF conversion + \(\square\) refutation proof</td></tr>
-<tr><td>May 2023 Q3c,5a,5b,6a; Feb 2024 Q5b,6a,6b; Jan 2026 Q7a,b,8a,b</td><td>FOL Syntax, Skolemization CNF, Unification (MGU), FC &amp; BC</td><td><code>Criminal(West)</code> proof tree + exact Feb 2024 Q6b CNF derivation</td></tr>
-</table></div>
-<h3 class="subsection-title">Final self-check</h3>
-<ol>
-<li>Formulate Wumpus World PEAS and deduce safe vs hazardous squares from given Breeze/Stench facts.</li>
-<li>Convert both Propositional and First-Order Logic sentences cleanly into Conjunctive Normal Form (with Skolemization).</li>
-<li>Compute MGU unifiers via <code>UNIFY</code> and trace both Forward Chaining and Backward Chaining rule deduction.</li>
-</ol>
+      <section class="note-section" id="fol-cnf-resolution">
+  <div class="kicker">Section 06 &middot; Skolemization &amp; Proofs</div>
+  <h2 class="section-title">6. Seven-Step FOL CNF Skolemization &amp; FOL Resolution</h2>
+  <p>
+    Just as propositional resolution operates strictly on CNF disjunctions, <strong>First-Order Binary Resolution</strong> resolves two quantifier-free clauses \(l_1 \lor \dots \lor l_k\) and \(m_1 \lor \dots \lor m_r\) whenever \(\theta = \text{UNIFY}(l_i, \neg m_j)\) succeeds, emitting \(\text{SUBST}(\theta, l_1 \lor \dots \lor l_k \lor m_1 \lor \dots \lor m_r \setminus \{l_i, m_j\})\). Converting arbitrary FOL axioms into quantifier-free CNF requires executing these <strong>7 mandatory steps in exact order</strong>:
+  </p>
+  <ol>
+    <li><strong>Eliminate biconditionals &amp; implications:</strong> Rewrite \(\alpha \iff \beta\) as \((\alpha \implies \beta) \land (\beta \implies \alpha)\), then \(\alpha \implies \beta\) as \(\neg\alpha \lor \beta\).</li>
+    <li><strong>Move negations (\(\neg\)) inward:</strong> Apply De Morgan laws plus quantifier flips: \(\neg\forall x \, P \equiv \exists x \, \neg P\) and \(\neg\exists x \, P \equiv \forall x \, \neg P\).</li>
+    <li><strong>Standardize variables apart:</strong> Rename variables so every quantifier binds a globally unique variable symbol across the formula.</li>
+    <li><strong>Skolemize (Eliminate Existentials \(\exists\)):</strong> Replace each \(\exists v\) with either a fresh <strong>Skolem constant \(K\)</strong> (if zero enclosing \(\forall\) surround \(\exists v\)) or a <strong>Skolem function \(F(u_1, \dots, u_m)\)</strong> parameterized by ALL universal variables \(\forall u_1 \dots \forall u_m\) currently enclosing \(\exists v\)!</li>
+    <li><strong>Drop universal quantifiers (\(\forall\)):</strong> Remaining variables are implicitly universally quantified.</li>
+    <li><strong>Distribute \(\lor\) over \(\land\):</strong> Turn inner conjunctions into a product-of-sums CNF conjunction of disjunctions.</li>
+    <li><strong>Flatten into separate clauses</strong> and standardize variable names cleanly per clause.</li>
+  </ol>
+
+  <div class="deepwalk">
+    <h3>Worked Trace — Full 7-Step Skolem CNF Conversion ("Everyone Who Loves All Animals Is Loved by Someone", SEE Feb 2024 Q6b)</h3>
+    <div class="step"><strong>Input FOL Sentence:</strong> \(\forall x \, \big[\forall y \, (\text{Animal}(y) \implies \text{Loves}(x, y))\big] \implies \big[\exists y \, \text{Loves}(y, x)\big]\)</div>
+    <div class="step"><strong>Step 1 — Eliminate Implications:</strong> Inner implication gives \(\neg\text{Animal}(y) \lor \text{Loves}(x, y)\); outer implication gives:<br>
+    \(\forall x \, \big[\neg \forall y \, (\neg\text{Animal}(y) \lor \text{Loves}(x, y)) \;\lor\; \exists y \, \text{Loves}(y, x)\big]\)</div>
+    <div class="step"><strong>Step 2 — Push Negations Inward:</strong> \(\neg\forall y\) flips to \(\exists y\), and De Morgan flips \(\lor\) to \(\land\):<br>
+    \(\forall x \, \big[\exists y \, (\text{Animal}(y) \land \neg\text{Loves}(x, y)) \;\lor\; \exists y \, \text{Loves}(y, x)\big]\)</div>
+    <div class="step"><strong>Step 3 — Standardize Apart:</strong> Rename the second \(y\) to \(z\):<br>
+    \(\forall x \, \big[\exists y \, (\text{Animal}(y) \land \neg\text{Loves}(x, y)) \;\lor\; \exists z \, \text{Loves}(z, x)\big]\)</div>
+    <div class="step"><strong>Step 4 — Skolemize \(\exists y\) and \(\exists z\):</strong> Since BOTH sit inside \(\forall x\)'s scope, they must depend on \(x\)! Replace \(y \to F(x)\) and \(z \to G(x)\):<br>
+    \(\forall x \, \big[(\text{Animal}(F(x)) \land \neg\text{Loves}(x, F(x))) \;\lor\; \text{Loves}(G(x), x)\big]\)</div>
+    <div class="step"><strong>Steps 5–7 — Drop \(\forall x\), Distribute \(\lor\) over \(\land\), Split Clauses:</strong></div>
+    <div class="result">Final CNF Clauses:<br>
+    <strong>C1:</strong> \(\text{Animal}(F(x_1)) \lor \text{Loves}(G(x_1), x_1)\)<br>
+    <strong>C2:</strong> \(\neg\text{Loves}(x_2, F(x_2)) \lor \text{Loves}(G(x_2), x_2)\)</div>
+  </div>
+
+  <div class="pyq">
+    <div class="meta">PYQ &middot; MSRIT SEE Feb 2024 Q6b, 2025 Q6c &amp; May 2023 Q6c &middot; Unit III (08 Marks)</div>
+    <h4>Explain the 7-step procedure for converting FOL formulas into Conjunctive Normal Form (CNF), highlighting Skolemization, and write the FOL Binary Resolution rule.</h4>
+    <p><strong>Model Answer:</strong> List all 7 steps strictly before dropping \(\forall\) (because Skolem function arguments \(F(x)\) come exclusively from enclosing \(\forall\) quantifiers!), present the complete <em>Animal/Loves</em> derivation yielding Clauses C1 and C2, and state Binary Resolution with Unification \(\theta = \text{UNIFY}(l_i, \neg m_j)\).</p>
+    <div class="answer">Crucial exam check: never reuse the same Skolem function \(F(x)\) for both \(\exists y\) and \(\exists z\) — each existential needs a distinct Skolem symbol \(F(x), G(x)\).</div>
+  </div>
+</section>
+      <section class="note-section" id="chaining-rules">
+  <div class="kicker">Section 07 &middot; Rule-Based Reasoning</div>
+  <h2 class="section-title">7. Forward &amp; Backward Chaining, Rule-Based Systems &amp; Knowledge Engineering</h2>
+  <p>
+    Restricting axioms to <strong>First-Order Definite Clauses</strong> (conjunction of positive atomic premises implying one positive conclusion: \(P_1 \land \dots \land P_n \implies Q\), called Horn clauses) unlocks deterministic polynomial-time inference using two complementary chaining algorithms plus production rule architectures.
+  </p>
+
+  <h3 class="subsection-title">7.1 Rule-Based System Architecture (Five Core Components)</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Component</th><th>Engineering Responsibility</th><th>Operational Caution</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Rule Base</strong></td><td>Stores domain <code>IF condition THEN conclusion/action</code> production rules.</td><td>Massive 10,000+ rule bases create rule overlap and maintenance friction.</td></tr>
+        <tr><td><strong>Working Memory</strong></td><td>Holds active ground facts, sensor percepts &amp; intermediate derived conclusions.</td><td>Must detect duplicate facts cleanly to avoid infinite redundant firing.</td></tr>
+        <tr><td><strong>Inference Engine</strong></td><td>Matches rule antecedents against Working Memory via Forward or Backward Chaining.</td><td>Supports <em>Incremental Chaining (Rete)</em> so unchanged rules aren't re-evaluated.</td></tr>
+        <tr><td><strong>Conflict Resolution</strong></td><td>Chooses a single winning rule when multiple rule instantiations trigger simultaneously.</td><td>Strategies: Specificity (most premises), Recency (newest facts), Rule Priority.</td></tr>
+        <tr><td><strong>Explanation Facility</strong></td><td>Traces fired rules and matched facts backward to justify why a conclusion holds.</td><td>Core clinical/legal audit advantage over opaque neural models!</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure class="visual-figure"><div class="visual-frame"><svg viewBox="0 0 780 265" role="img" aria-label="Forward Chaining vs Backward Chaining and Rule-Based Architecture">
+  <defs>
+    <marker id="aiu3f-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2f7a53"/>
+    </marker>
+    <marker id="aiu3b-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#702d3c"/>
+    </marker>
+  </defs>
+  <rect x="18" y="14" width="744" height="236" rx="12" fill="#fbf6ee" stroke="#6b443d" stroke-width="1.8"/>
+  <text style="font-size:13.5px;" x="390" y="38" class="vdark" font-size="13.5" font-weight="700">Course Admission Inference Trace: Forward Chaining (Left) vs Backward Chaining (Right)</text>
+
+  <!-- Left: Forward chaining -->
+  <rect x="36" y="56" width="334" height="176" rx="9" fill="#fffdf9" stroke="#2f7a53" stroke-width="1.8"/>
+  <text style="font-size:12px;" x="203" y="78" class="vdark" font-size="12" font-weight="700" fill="#2f7a53">Forward Chaining (Data-Driven Bottom-Up)</text>
+  <rect x="52" y="92" width="142" height="32" rx="6" fill="#d7e6dc" stroke="#2f7a53"/>
+  <text style="font-size:10.5px;" x="123" y="112" class="vdark" font-size="10.5" font-weight="700">Registered(Asha)</text>
+  <rect x="210" y="92" width="142" height="32" rx="6" fill="#d7e6dc" stroke="#2f7a53"/>
+  <text style="font-size:10.5px;" x="281" y="112" class="vdark" font-size="10.5" font-weight="700">FeePaid(Asha)</text>
+  <rect x="108" y="142" width="190" height="32" rx="6" fill="#fff5e9" stroke="#9e6232"/>
+  <text style="font-size:10.5px;" x="203" y="162" class="vdark" font-size="10.5" font-weight="700">R1 -&gt; Eligible(Asha)</text>
+  <rect x="108" y="190" width="190" height="32" rx="6" fill="#f8e9e5" stroke="#702d3c" stroke-width="1.8"/>
+  <text style="font-size:11px;" x="203" y="210" class="vdark" font-size="11" font-weight="700" fill="#702d3c">R2 -&gt; Admit(Asha)</text>
+  <line x1="123" y1="124" x2="170" y2="138" stroke="#2f7a53" stroke-width="1.6" marker-end="url(#aiu3f-arr)"/>
+  <line x1="281" y1="124" x2="236" y2="138" stroke="#2f7a53" stroke-width="1.6" marker-end="url(#aiu3f-arr)"/>
+  <line x1="203" y1="174" x2="203" y2="186" stroke="#2f7a53" stroke-width="1.8" marker-end="url(#aiu3f-arr)"/>
+
+  <!-- Right: Backward chaining -->
+  <rect x="410" y="56" width="334" height="176" rx="9" fill="#fffdf9" stroke="#702d3c" stroke-width="1.8"/>
+  <text style="font-size:12px;" x="577" y="78" class="vdark" font-size="12" font-weight="700" fill="#702d3c">Backward Chaining (Goal-Driven Top-Down)</text>
+  <rect x="482" y="92" width="190" height="32" rx="6" fill="#f8e9e5" stroke="#702d3c" stroke-width="1.8"/>
+  <text style="font-size:11px;" x="577" y="112" class="vdark" font-size="11" font-weight="700" fill="#702d3c">Query: Admit(Asha)?</text>
+  <rect x="482" y="142" width="190" height="32" rx="6" fill="#fff5e9" stroke="#9e6232"/>
+  <text style="font-size:10.5px;" x="577" y="162" class="vdark" font-size="10.5" font-weight="700">Subgoal: Eligible(Asha)?</text>
+  <rect x="426" y="190" width="142" height="32" rx="6" fill="#d7e6dc" stroke="#2f7a53"/>
+  <text style="font-size:10.5px;" x="497" y="210" class="vdark" font-size="10.5" font-weight="700">Match Registered</text>
+  <rect x="584" y="190" width="142" height="32" rx="6" fill="#d7e6dc" stroke="#2f7a53"/>
+  <text style="font-size:10.5px;" x="655" y="210" class="vdark" font-size="10.5" font-weight="700">Match FeePaid</text>
+  <line x1="577" y1="124" x2="577" y2="138" stroke="#702d3c" stroke-width="1.8" marker-end="url(#aiu3b-arr)"/>
+  <line x1="545" y1="174" x2="505" y2="186" stroke="#702d3c" stroke-width="1.6" marker-end="url(#aiu3b-arr)"/>
+  <line x1="609" y1="174" x2="648" y2="186" stroke="#702d3c" stroke-width="1.6" marker-end="url(#aiu3b-arr)"/>
+</svg></div><figcaption>Figure 3.5: Course Admission trace contrasting Bottom-Up Forward Chaining against Top-Down Backward Chaining.</figcaption></figure>
+
+  <div class="deepwalk">
+    <h3>Worked Trace 1 — Course Admission Example in Both Forward &amp; Backward Chaining (Faculty Pack)</h3>
+    <div class="step"><strong>Knowledge Base:</strong> Facts \(F_1\): <code>Registered(Asha)</code>, \(F_2\): <code>FeePaid(Asha)</code>. Rules \(R_1\): <code>Registered(x) &amp; FeePaid(x) =&gt; Eligible(x)</code>, \(R_2\): <code>Eligible(x) =&gt; Admit(x)</code>. Query: <code>Admit(Asha)</code>.</div>
+    <div class="step"><strong>Forward Chaining (Data-Driven):</strong> Initialize Working Memory \(= \{F_1, F_2\}\). Iteration 1 matches \(R_1\) using \(\{x/\text{Asha}\}\) against \(F_1, F_2\) \(\implies\) adds <code>Eligible(Asha)</code>. Iteration 2 matches \(R_2\) against new fact <code>Eligible(Asha)</code> \(\implies\) adds goal <strong><code>Admit(Asha)</code></strong> and returns True!</div>
+    <div class="step"><strong>Backward Chaining (Goal-Driven):</strong> Begin at Query <code>Admit(Asha)</code>. Unify head of \(R_2\) (\(\{x/\text{Asha}\}\)) \(\implies\) spawns subgoal <code>Eligible(Asha)</code>. Unify head of \(R_1\) \(\implies\) spawns two conjunctive subgoals: <code>Registered(Asha)</code> (matches \(F_1\)) and <code>FeePaid(Asha)</code> (matches \(F_2\)). Both succeed \(\implies\) Query succeeds!</div>
+    <div class="result">Forward Chaining pushes facts bottom-up (best for live monitoring/events); Backward Chaining pulls subgoals top-down (best for targeted diagnosis &amp; Prolog).</div>
+  </div>
+
+  <figure class="visual-figure"><div class="visual-frame"><svg viewBox="0 0 780 305" role="img" aria-label="Forward Chaining Proof Graph for Criminal West">
+  <defs>
+    <marker id="aiu3w-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2f7a53"/>
+    </marker>
+  </defs>
+  <rect x="18" y="14" width="744" height="278" rx="12" fill="#fbf6ee" stroke="#6b443d" stroke-width="1.8"/>
+  <text style="font-size:13.5px;" x="390" y="38" class="vdark" font-size="13.5" font-weight="700">Forward Chaining Proof DAG: Proving Criminal(West) (R&amp;N Ch. 9)</text>
+
+  <rect x="30" y="56" width="128" height="40" rx="7" fill="#fffdf9" stroke="#6b443d" stroke-width="1.6"/>
+  <text style="font-size:11px;" x="94" y="80" class="vdark" font-size="11" font-weight="700">American(West)</text>
+
+  <rect x="172" y="56" width="114" height="40" rx="7" fill="#fffdf9" stroke="#6b443d" stroke-width="1.6"/>
+  <text style="font-size:11px;" x="229" y="80" class="vdark" font-size="11" font-weight="700">Missile(M1)</text>
+
+  <rect x="300" y="56" width="142" height="40" rx="7" fill="#fffdf9" stroke="#6b443d" stroke-width="1.6"/>
+  <text style="font-size:11px;" x="371" y="80" class="vdark" font-size="11" font-weight="700">Owns(Nono, M1)</text>
+
+  <rect x="466" y="56" width="166" height="40" rx="7" fill="#fffdf9" stroke="#6b443d" stroke-width="1.6"/>
+  <text style="font-size:11px;" x="549" y="80" class="vdark" font-size="11" font-weight="700">Enemy(Nono, America)</text>
+
+  <rect x="148" y="138" width="136" height="44" rx="8" fill="#d7e6dc" stroke="#2f7a53" stroke-width="1.8"/>
+  <text style="font-size:11px;" x="216" y="158" class="vdark" font-size="11" font-weight="700">Weapon(M1)</text>
+  <text x="216" y="173" class="vnote">{x/M1}</text>
+
+  <rect x="302" y="138" width="168" height="44" rx="8" fill="#d7e6dc" stroke="#2f7a53" stroke-width="1.8"/>
+  <text style="font-size:11px;" x="386" y="158" class="vdark" font-size="11" font-weight="700">Sells(West, M1, Nono)</text>
+  <text x="386" y="173" class="vnote">{x/M1}</text>
+
+  <rect x="488" y="138" width="146" height="44" rx="8" fill="#d7e6dc" stroke="#2f7a53" stroke-width="1.8"/>
+  <text style="font-size:11px;" x="561" y="158" class="vdark" font-size="11" font-weight="700">Hostile(Nono)</text>
+  <text x="561" y="173" class="vnote">{x/Nono}</text>
+
+  <rect x="275" y="222" width="230" height="48" rx="8" fill="#f8e9e5" stroke="#702d3c" stroke-width="2.4"/>
+  <text style="font-size:13px;" x="390" y="244" class="vdark" font-size="13" font-weight="700" fill="#702d3c">Criminal(West) PROVED</text>
+  <text x="390" y="261" class="vnote">MGU {x/West, y/M1, z/Nono}</text>
+
+  <line x1="229" y1="96" x2="216" y2="132" stroke="#2f7a53" stroke-width="1.8" marker-end="url(#aiu3w-arr)"/>
+  <line x1="250" y1="96" x2="345" y2="132" stroke="#2f7a53" stroke-width="1.8" marker-end="url(#aiu3w-arr)"/>
+  <line x1="371" y1="96" x2="405" y2="132" stroke="#2f7a53" stroke-width="1.8" marker-end="url(#aiu3w-arr)"/>
+  <line x1="549" y1="96" x2="561" y2="132" stroke="#2f7a53" stroke-width="1.8" marker-end="url(#aiu3w-arr)"/>
+
+  <line x1="94" y1="96" x2="300" y2="220" stroke="#2f7a53" stroke-width="1.8" marker-end="url(#aiu3w-arr)"/>
+  <line x1="216" y1="182" x2="335" y2="218" stroke="#2f7a53" stroke-width="1.8" marker-end="url(#aiu3w-arr)"/>
+  <line x1="386" y1="182" x2="390" y2="216" stroke="#2f7a53" stroke-width="1.8" marker-end="url(#aiu3w-arr)"/>
+  <line x1="561" y1="182" x2="465" y2="218" stroke="#2f7a53" stroke-width="1.8" marker-end="url(#aiu3w-arr)"/>
+</svg></div><figcaption>Figure 3.6: Complete 2-iteration Forward Chaining proof DAG establishing Criminal(West).</figcaption></figure>
+
+  <div class="deepwalk">
+    <h3>Worked Trace 2 — Colonel West Proof DAG via <code>FOL-FC-ASK</code> (MSRIT SEE May 2023 Q5b)</h3>
+    <div class="step"><strong>Axioms:</strong> (1) <code>American(x) &amp; Weapon(y) &amp; Sells(x,y,z) &amp; Hostile(z) =&gt; Criminal(x)</code>, (2) <code>Missile(x) &amp; Owns(Nono, x) =&gt; Sells(West, x, Nono)</code>, (3) <code>Missile(x) =&gt; Weapon(x)</code>, (4) <code>Enemy(x, America) =&gt; Hostile(x)</code>, plus ground facts <code>American(West), Owns(Nono, M1), Missile(M1), Enemy(Nono, America)</code>.</div>
+    <div class="step"><strong>Iteration 1:</strong> Rule (3) matches <code>Missile(M1)</code> \(\implies\) adds <code>Weapon(M1)</code>. Rule (2) matches <code>Missile(M1) &amp; Owns(Nono, M1)</code> \(\implies\) adds <code>Sells(West, M1, Nono)</code>. Rule (4) matches <code>Enemy(Nono, America)</code> \(\implies\) adds <code>Hostile(Nono)</code>.</div>
+    <div class="step"><strong>Iteration 2:</strong> Rule (1) unifies ALL 4 premises cleanly under \(\{x/\text{West}, y/\text{M1}, z/\text{Nono}\}\) \(\implies\) derives <strong><code>Criminal(West)</code></strong> and halts!</div>
+    <div class="result">Notice Incremental Forward Chaining (Rete) indexes newly added facts so only Rules touching <code>Weapon</code>, <code>Sells</code>, or <code>Hostile</code> re-check in Iteration 2!</div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Dimension</th><th>Forward Chaining (<code>FOL-FC-ASK</code>)</th><th>Backward Chaining (<code>FOL-BC-ASK</code>)</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Control Direction</strong></td><td>Data-driven (Facts \(\to\) Conclusions, bottom-up).</td><td>Goal-driven (Query \(\to\) Required Premises, top-down AND-OR search).</td></tr>
+        <tr><td><strong>Efficiency &amp; Memory</strong></td><td>Derives every consequence — fast via <strong>Incremental Rete Matching</strong> when fresh percepts flood in, but explores irrelevant rules outside goal cone.</td><td>Touches strictly goal-relevant proof branches (basis of <strong>Prolog</strong>); needs loop/depth bounds on cyclic axioms.</td></tr>
+        <tr><td><strong>Termination</strong></td><td>Stops when goal unifies OR fixed-point reached (zero new facts added).</td><td>Stops when all subgoals ground to known facts OR every branch fails.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="subsection-title">7.2 Seven-Step Knowledge Engineering Process in FOL</h3>
+  <ol>
+    <li><strong>Identify the Task:</strong> Bound scope and competency queries the KB must answer.</li>
+    <li><strong>Assemble Relevant Knowledge:</strong> Interview domain experts and collect technical references.</li>
+    <li><strong>Decide Vocabulary (Ontology):</strong> Choose constants, predicates, and functions cleanly.</li>
+    <li><strong>Encode General Domain Axioms:</strong> Formalize general laws spanning all vocabulary symbols.</li>
+    <li><strong>Encode Problem Instance:</strong> Assert concrete initial facts and sensor percepts.</li>
+    <li><strong>Pose Queries to Inference Procedure:</strong> Run <code>ASK(KB, query)</code> and inspect proof traces.</li>
+    <li><strong>Debug the Knowledge Base:</strong> Detect missing axioms, inconsistent clauses, or buggy quantifier scopes.</li>
+  </ol>
+
+  <div class="pyq">
+    <div class="meta">PYQ &middot; MSRIT SEE May 2023 Q5b, Q6a &amp; 2025 Q5b, Q6a &middot; Unit III (08 Marks)</div>
+    <h4>(a) Prove "West is a Criminal" via Forward Chaining. (b) Compare Forward vs Backward Chaining, explain Incremental Chaining (Rete) &amp; Rule-Based System components, and list the 7 Knowledge Engineering steps.</h4>
+    <p><strong>Model Answer:</strong> Draw Figure 3.6 showing Iteration 1 facts (<code>Weapon(M1)</code>, <code>Sells(West, M1, Nono)</code>, <code>Hostile(Nono)</code>) uniting into Iteration 2 conclusion <code>Criminal(West)</code>; tabulate FC vs BC across direction, stopping criteria, and Prolog relevance; justify Incremental Chaining (only match rules touching newly inferred Working Memory deltas); list the 5 rule-based components (Rule Base, Working Memory, Inference Engine, Conflict Resolution, Explanation Facility) and 7 KE steps.</p>
+    <div class="answer">Also mention rule-system limitations: poor auto-learning without ML, maintenance overhead on conflicting rules, and cycle prevention checks.</div>
+  </div>
+</section>
+      <section class="note-section" id="pddl-graphplan-bridge">
+  <div class="kicker">Section 08 &middot; Classical Planning Bridge</div>
+  <h2 class="section-title">8. Classical Planning Bridge: PDDL, Progression Search &amp; GRAPHPLAN</h2>
+  <p>
+    Several MSRIT <code>23IS52 / IS52</code> PYQ papers examine Classical Automated Planning right after FOL inference. In <strong>PDDL (Planning Domain Definition Language)</strong>, a state is a conjunction of ground positive fluents interpreted under the <strong>Closed-World Assumption</strong> (unmentioned literals are assumed False), while an action schema specifies typed <code>Parameters</code>, conjunction <code>PRECOND</code>, and <code>EFFECT</code> (positive <em>Add-list</em> literals and negated <em>Delete-list</em> literals).
+  </p>
+  <ul>
+    <li><strong>Forward (Progression) State-Space Search:</strong> Initializes closed/open search at initial state \(s_0\), enumerates all ground actions whose <code>PRECOND</code> holds in current state \(s\), transitions to successor \(s' = (s \setminus \text{Del}(a)) \cup \text{Add}(a)\), and terminates when Goal literals hold. Without tight domain-independent heuristics (e.g., ignore-delete-lists or Planning Graph costs), irrelevant ground actions overwhelm search.</li>
+  </ul>
+  <figure class="visual-figure"><div class="visual-frame"><svg viewBox="0 0 780 265" role="img" aria-label="PDDL GraphPlan State and Action Levels">
+  <defs>
+    <marker id="aiu3p-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#6b443d"/>
+    </marker>
+  </defs>
+  <rect x="18" y="14" width="744" height="236" rx="12" fill="#fbf6ee" stroke="#6b443d" stroke-width="1.8"/>
+  <text style="font-size:13.5px;" x="390" y="38" class="vdark" font-size="13.5" font-weight="700">GRAPHPLAN Planning Graph: Alternating Levels S0 -&gt; A0 -&gt; S1 with Mutex Arcs</text>
+
+  <rect x="44" y="64" width="165" height="150" rx="8" fill="#d7e6dc" stroke="#2f7a53" stroke-width="1.8"/>
+  <text style="font-size:12px;" x="126" y="86" class="vdark" font-size="12" font-weight="700">Level S0 (Init)</text>
+  <text x="126" y="114" class="vnote">Have(Cake)</text>
+  <text x="126" y="144" class="vnote">~Eaten(Cake)</text>
+
+  <rect x="292" y="64" width="180" height="150" rx="8" fill="#fff5e9" stroke="#9e6232" stroke-width="1.8"/>
+  <text style="font-size:12px;" x="382" y="86" class="vdark" font-size="12" font-weight="700">Level A0 (Actions)</text>
+  <rect x="310" y="100" width="144" height="28" rx="5" fill="#fffdf9" stroke="#6b443d"/>
+  <text x="382" y="118" class="vnote" font-weight="700">Eat(Cake)</text>
+  <rect x="310" y="138" width="144" height="28" rx="5" fill="#fffdf9" stroke="#6b443d"/>
+  <text x="382" y="156" class="vnote">NoOp(Have(Cake))</text>
+  <rect x="310" y="176" width="144" height="28" rx="5" fill="#fffdf9" stroke="#6b443d"/>
+  <text x="382" y="194" class="vnote">NoOp(~Eaten(Cake))</text>
+
+  <rect x="556" y="64" width="176" height="150" rx="8" fill="#f8e9e5" stroke="#702d3c" stroke-width="1.8"/>
+  <text style="font-size:12px;" x="644" y="86" class="vdark" font-size="12" font-weight="700">Level S1 (Reachable)</text>
+  <text x="644" y="114" class="vnote">Have(Cake) [mutex ~Have]</text>
+  <text x="644" y="140" class="vnote">~Have(Cake)</text>
+  <text x="644" y="166" class="vnote">Eaten(Cake) [Goal]</text>
+  <text x="644" y="192" class="vnote">~Eaten(Cake)</text>
+
+  <line x1="209" y1="110" x2="306" y2="114" stroke="#6b443d" stroke-width="1.6" marker-end="url(#aiu3p-arr)"/>
+  <line x1="209" y1="142" x2="306" y2="188" stroke="#6b443d" stroke-width="1.6" marker-end="url(#aiu3p-arr)"/>
+  <line x1="454" y1="114" x2="552" y2="162" stroke="#702d3c" stroke-width="1.8" marker-end="url(#aiu3p-arr)"/>
+  <line x1="454" y1="152" x2="552" y2="114" stroke="#2f7a53" stroke-width="1.6" marker-end="url(#aiu3p-arr)"/>
+</svg></div><figcaption>Figure 3.7: Alternating Planning Graph levels S0 -> A0 -> S1 illustrating persistence NoOps and mutex links.</figcaption></figure>
+  <h3 class="subsection-title">8.1 GRAPHPLAN Monotonic Laws, Mutex Conditions &amp; Admissible Heuristics</h3>
+  <ol>
+    <li><strong>Monotonic Evolution Laws Across Levels \(S_0 \to A_0 \to S_1 \dots\):</strong>
+      <ul>
+        <li><strong>Literals &amp; Actions Increase Monotonically:</strong> Once literal \(l\) or action \(a\) enters \(S_i / A_i\), trivial <strong>persistence <code>NoOp</code> actions</strong> carry every fluent forward into \(S_{i+1}, S_{i+2}, \dots\), guaranteeing \(S_i \subseteq S_{i+1}\) and \(A_i \subseteq A_{i+1}\).</li>
+        <li><strong>Mutex Links Decrease Monotonically:</strong> Two actions/literals blocked at an early level can become non-mutex at deeper levels as alternative conflict-free paths emerge, so \(\text{Mutex}(S_{i+1}) \subseteq \text{Mutex}(S_i)\) until the graph <strong>levels off</strong> (\(S_k = S_{k-1}\) with identical mutex sets).</li>
+      </ul>
+    </li>
+    <li><strong>Three Action–Action Mutex Conditions:</strong> (i) <em>Inconsistent Effects</em> (one negates other's effect literal), (ii) <em>Interference</em> (one deletes a precondition of the other), and (iii) <em>Competing Needs</em> (their preconditions are mutex in \(S_i\)).</li>
+    <li><strong><code>GRAPHPLAN(problem)</code> Execution:</strong> Calls <code>EXPAND-GRAPH</code> layer by layer until every Goal literal appears in \(S_i\) and NO pair of Goals is mutex; then runs backward DFS <code>EXTRACT-SOLUTION</code> picking conflict-free actions in \(A_{i-1}\) (memoizing failing goal subsets in a <em>nogood table</em> to guarantee termination when no valid plan exists!).</li>
+    <li><strong>Planning-Graph Heuristic Estimators:</strong> Single-literal level cost \(\text{level}(g)\) tracks earliest emergence; for goal conjunction \(G\), <strong><code>max-level</code></strong> (\(\max_{g \in G} \text{level}(g)\)) is <strong>admissible</strong>, and <strong><code>set-level</code></strong> (first level \(S_i\) where ALL goals appear pairwise non-mutex) is BOTH <strong>admissible</strong> and vastly more accurate!</li>
+  </ol>
+
+  <div class="pyq">
+    <div class="meta">PYQ &middot; MSRIT SEE May 2023 Q5c, Q6b &amp; 2025 Q5c, Q6b &middot; Unit III Bridge (10 Marks)</div>
+    <h4>(a) Describe properties of planning graphs that increase or decrease monotonically, and show how planning graphs yield admissible heuristics. (6M) (b) Outline Forward Search and GRAPHPLAN pseudocode. (6M)</h4>
+    <p><strong>Model Answer:</strong> Prove why <em>Literals &amp; Actions increase monotonically</em> (via persistence NoOp propagation) while <em>Mutex links decrease monotonically</em> until reaching level-off convergence; define <code>level(g)</code>, <code>max-level</code>, and admissible <code>set-level(G)</code>; explain the 3 action-mutex rules; and write <code>GRAPHPLAN</code> interleaving <code>EXPAND-GRAPH</code> with backward <code>EXTRACT-SOLUTION</code> nogood memoization.</p>
+    <div class="answer">Also contrast why Forward Progression Search struggles without heuristics vs Backward Regression Search only considering goal-relevant actions.</div>
+  </div>
+</section>
+      <section class="note-section" id="unit3-pyq-map">
+  <div class="kicker">Section 09 &middot; Revision Checklist</div>
+  <h2 class="section-title">9. Unit III Consolidated PYQ &amp; Study Pack Checklist</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Source / Question</th><th>Exact Core Prompt &amp; Deliverable</th><th>Marks</th><th>Solved In</th></tr></thead>
+      <tbody>
+        <tr><td>Faculty Study Pack Q1–Q2</td><td>KB-Agent TELL/ASK architecture cycle + compare Prop Logic, FOL, Rules, Semantic Nets, Frames &amp; Ontologies</td><td>8M</td><td><a href="#kb-agents-kr">Section 01</a></td></tr>
+        <tr><td>SEE Jan 2026 Q5a/5b &amp; 2025 Q3a</td><td>Wumpus World PEAS, 7 properties &amp; Breeze/Stench/Glitter formal axioms</td><td>6M–10M</td><td><a href="#wumpus-world">Section 02</a></td></tr>
+        <tr><td>SEE May 2023 Q4b, Jan 2026 Q6a &amp; Study Pack</td><td>Connectives, Implication trap, Smart Campus Access \((P \land Q) \implies A\), CNF, Resolution &amp; DPLL 3 heuristics</td><td>6M–8M</td><td><a href="#prop-logic-dpll-res">Section 03</a></td></tr>
+        <tr><td>SEE May 2023 Q3c &amp; Study Pack Q3–Q5</td><td>English \(\to\) FOL (<code>Joan/Kevin</code>, <code>Student/Course</code>), scope, bound vs free &amp; quantifier duality</td><td>7M</td><td><a href="#fol-syntax-translation">Section 04</a></td></tr>
+        <tr><td>SEE May 2023 Q5a &amp; 2025 Q5a</td><td>Propositionalization Herbrand trap vs <code>UNIFY(MGU)</code> + Occurs Check &amp; Lifted Modus Ponens</td><td>5M–8M</td><td><a href="#unification-lifting">Section 05</a></td></tr>
+        <tr><td>SEE Feb 2024 Q6b, 2025 Q6c &amp; May 2023 Q6c</td><td>7-Step FOL CNF Skolemization (<em>Animal/Loves</em>) &amp; FOL Binary Resolution</td><td>6M–8M</td><td><a href="#fol-cnf-resolution">Section 06</a></td></tr>
+        <tr><td>SEE May 2023 Q5b/Q6a, 2025 Q5b/Q6a &amp; Pack Q6–Q8</td><td>Course Admission &amp; Colonel West FC/BC proofs, Rete Incremental Chaining, 5 Rule-System parts &amp; 7 KE steps</td><td>8M–10M</td><td><a href="#chaining-rules">Section 07</a></td></tr>
+        <tr><td>SEE May 2023 Q5c/Q6b &amp; 2025 Q5c/Q6b</td><td>PDDL Forward Progression, GRAPHPLAN monotonic laws, mutexes &amp; <code>set-level</code> heuristic</td><td>6M–10M</td><td><a href="#pddl-graphplan-bridge">Section 08</a></td></tr>
+      </tbody>
+    </table>
+  </div>
 </section>
 
       <footer class="unit-nav-footer">

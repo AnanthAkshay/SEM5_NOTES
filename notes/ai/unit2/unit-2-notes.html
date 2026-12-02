@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Unit 2: Problem-Solving, Search & Game Playing | AI Notes | SEM 5 ISE</title>
-  <meta name="description" content="Syllabus-aligned study notes for Artificial Intelligence (24ISE552) Unit 2: Problem formulation, BFS/DFS/UCS/DLS/IDS, Greedy & A* search, Admissible/Consistent heuristics, Hill Climbing, Simulated Annealing, Minimax & Alpha-Beta pruning with solved PYQs.">
+  <title>Unit 2: Problem Solving, Uninformed, A*, Local & Adversarial Search | AI Notes | SEM 5 ISE</title>
+  <meta name="description" content="Detailed notes for 24ISE552 Artificial Intelligence Unit 2: 5-tuple problem formulation, BFS/UCS/DFS/DLS/IDDFS/Bidirectional, A* admissibility and consistency, Hill Climbing, Simulated Annealing, Genetic Algorithms, Minimax and Alpha-Beta pruning.">
 
   <!-- Prevent Theme Flash -->
   <script>
@@ -84,11 +84,15 @@
       <nav class="toc-nav" id="toc-nav">
         <ol class="toc-list">
           <li class="toc-item"><a href="#study-guide" class="toc-link">How to use this guide</a></li>
-          <li class="toc-item"><a href="#overview" class="toc-link">1. Unit II overview</a></li>
-          <li class="toc-item"><a href="#problem-formulation" class="toc-link">2. Problem formulation & uninformed search (BFS, DFS, UCS, IDS)</a></li>
-          <li class="toc-item"><a href="#informed-search" class="toc-link">3. Informed search, heuristics & A* optimality</a></li>
-          <li class="toc-item"><a href="#local-adversarial" class="toc-link">4. Local search, Minimax & Alpha-Beta pruning</a></li>
-          <li class="toc-item"><a href="#revision" class="toc-link">5. Unit II PYQ map & checklist</a></li>
+          <li class="toc-item"><a href="#problem-formulation" class="toc-link">1. Problem-Solving Agents, 5-Tuple & Standardized Domains</a></li>
+          <li class="toc-item"><a href="#tree-graph-frontier" class="toc-link">2. Search Trees vs State Graphs, Frontier & 4 Evaluation Metrics</a></li>
+          <li class="toc-item"><a href="#uninformed-search" class="toc-link">3. Uninformed Search: BFS, UCS, DFS, DLS, IDDFS & Bidirectional</a></li>
+          <li class="toc-item"><a href="#informed-astar" class="toc-link">4. Informed Search (GBFS, A*), Optimality Proofs & 8-Puzzle Heuristics</a></li>
+          <li class="toc-item"><a href="#local-search-hc-sa" class="toc-link">5. Local Search: Landscapes, Hill Climbing, Simulated Annealing & Beam</a></li>
+          <li class="toc-item"><a href="#genetic-algorithms" class="toc-link">6. Genetic Algorithms (Encoding, Selection, Crossover & Mutation)</a></li>
+          <li class="toc-item"><a href="#minimax-games" class="toc-link">7. Adversarial Search: Formal Games, Minimax & Tic-Tac-Toe Tree</a></li>
+          <li class="toc-item"><a href="#alphabeta-pruning" class="toc-link">8. Alpha-Beta Pruning Algorithm, Cutoffs & Move Ordering Speedup</a></li>
+          <li class="toc-item"><a href="#unit2-pyq-map" class="toc-link">9. Unit II Consolidated PYQ Master Checklist</a></li>
         </ol>
       </nav>
     </aside>
@@ -96,9 +100,9 @@
 
     <main class="notes-main" id="main-content">
       <header class="notes-header-card" id="hero">
-        <div class="header-mono-label">24ISE552 &middot; UNIT 2 &middot; ~55 min read</div>
-        <h1 class="notes-headline">Problem-Solving, Search &amp; Adversarial Games</h1>
-        <p class="notes-subheadline">Problem Formulation &middot; Uninformed (BFS/DFS/UCS/IDS) &middot; Informed (A* / Heuristics) &middot; Hill Climbing &amp; Simulated Annealing &middot; Minimax &amp; Alpha-Beta Pruning.</p>
+        <div class="header-mono-label">24ISE552 &middot; UNIT 2 &middot; ~42 min read</div>
+        <h1 class="notes-headline">Problem Solving, Search Algorithms &amp; Adversarial Games</h1>
+        <p class="notes-subheadline">Five-Tuple Formulation &amp; Toy Domains &middot; BFS, UCS, DFS, IDDFS &amp; Bidirectional Search &middot; Greedy Best-First, A* Optimality Proofs &amp; 8-Puzzle Trace &middot; Hill Climbing, Simulated Annealing &amp; GA &middot; Minimax &amp; Alpha-Beta Pruning.</p>
 
         <div class="syllabus-card">
           <div class="syllabus-header-row">
@@ -106,9 +110,11 @@
             <span>OFFICIAL SYLLABUS TOPICS COVERED</span>
           </div>
           <ul class="syllabus-list">
-            <li><strong>Problem-Solving &amp; Uninformed Search:</strong> Problem formulation (5-tuple), state-space representation, BFS, DFS, Uniform Cost Search, Depth-Limited &amp; Iterative Deepening Search.</li>
-            <li><strong>Informed &amp; Local Search:</strong> Heuristic functions, Greedy Best-First, A* Search, admissible &amp; consistent heuristics, Hill Climbing, Simulated Annealing &amp; applications.</li>
-            <li><strong>Adversarial Search:</strong> Game formulation, Minimax algorithm, Alpha-Beta pruning &amp; evaluation functions.</li>
+            <li><strong>Problem Solving:</strong> 4-phase process, Open- vs Closed-loop, 5-tuple formalism &amp; state spaces (Vacuum World, 8-Puzzle, 8-Queens, TSP, Route-finding).</li>
+            <li><strong>Uninformed Search:</strong> BFS, UCS (goal test on POP), DFS, DLS, IDDFS \(O(b^d)\) linear-space derivation, Bidirectional Search \(O(b^{d/2})\) &amp; comparison table.</li>
+            <li><strong>Informed Search:</strong> Greedy Best-First vs A* (\(f=g+h\)), Admissibility &amp; Consistency theorems, Misplaced Tiles \(h_1\) vs Manhattan Distance \(h_2\) dominance.</li>
+            <li><strong>Local &amp; Evolutionary Search:</strong> Landscapes (Local Maxima, Plateaux, Ridges), Hill Climbing variants, Simulated Annealing (\(e^{\Delta E/T}\)), Beam Search &amp; Genetic Algorithms.</li>
+            <li><strong>Adversarial Search:</strong> Zero-sum 6-component games, Minimax \(O(b^m)\), Tic-Tac-Toe game tree, Alpha-Beta pruning cutoffs (\(\beta \le \alpha\)) &amp; \(O(b^{m/2})\) bound.</li>
           </ul>
         </div>
         <div class="source-links-card">
@@ -119,187 +125,840 @@
 
       
       <section class="note-section" id="study-guide">
-<div class="kicker">24ISE552 · Syllabus-aligned edition</div>
+<div class="kicker">24ISE552 &middot; Search, Optimization &amp; Adversarial Games</div>
 <h2 class="section-title">How to use this guide</h2>
-<p>Unit II follows the exact <strong>24ISE552 Unit II syllabus</strong>: <strong>Problem-Solving Agents</strong> (5-tuple formulation &amp; state space) &rarr; <strong>Uninformed Search</strong> (BFS, DFS, UCS, Depth-Limited, Iterative Deepening, Bidirectional) &rarr; <strong>Informed Search</strong> (Heuristic functions, Greedy Best-First, A* Search, Admissibility &amp; Consistency) &rarr; <strong>Local Search</strong> (Hill Climbing pitfalls, Simulated Annealing) &rarr; <strong>Adversarial Search</strong> (Game formulation, Minimax, Alpha-Beta Pruning, evaluation functions).</p>
-<div class="callout good"><strong>High-yield numerical guarantee:</strong> Virtually every SEE paper asks a step-by-step <strong>8-puzzle A* search</strong>, <strong>BFS/DFS/UCS graph traversal</strong>, and an <strong>Alpha-Beta Pruning game tree</strong>. Every section below walks through exact exam numericals step by step!</div>
-<span class="tag">BFS / DFS / UCS / IDS</span><span class="tag">A* Search &amp; Heuristics</span><span class="tag">Hill Climbing &amp; SA</span><span class="tag">Minimax &amp; Alpha-Beta</span><span class="tag">2023–2026 PYQs</span>
-</section>
-      <section class="note-section" id="overview">
-<div class="kicker">CO2 · Classical, heuristic, local &amp; adversarial search</div>
-<h2 class="section-title">1. Unit II overview</h2>
-<div class="table-wrap"><table>
-<tr><th>Syllabus Module</th><th>Algorithms &amp; Concepts</th><th>Core Formulas &amp; Proofs</th></tr>
-<tr><td><strong>Problem Formulation</strong></td><td>Initial state, Actions, Transition model \(RESULT(s,a)\), Goal test, Path cost \(c(s,a,s')\)</td><td>Vacuum World (8 states) &amp; 8-Puzzle state spaces</td></tr>
-<tr><td><strong>Uninformed Search</strong></td><td>BFS (FIFO queue), DFS (LIFO stack), UCS (priority \(g(n)\)), DLS (\(l\)), IDS, Bidirectional Search</td><td>Complexity \(O(b^d)\), \(O(b^m)\), \(O(b^{1+\lfloor C^*/\varepsilon\rfloor})\), completeness &amp; optimality</td></tr>
-<tr><td><strong>Informed Search</strong></td><td>Greedy Best-First \(f(n)=h(n)\), A* Search \(f(n)=g(n)+h(n)\), \(h_1\) misplaced &amp; \(h_2\) Manhattan</td><td>Admissibility \(h(n) \le h^*(n)\), Consistency \(h(n) \le c(n,a,n') + h(n')\)</td></tr>
-<tr><td><strong>Local &amp; Adversarial</strong></td><td>Hill Climbing (Maxima/Ridges/Plateaux), Simulated Annealing (\(e^{-\Delta E/T}\)), Minimax &amp; Alpha-Beta pruning</td><td>Cutoffs \(\alpha \ge \beta\) reducing game tree search from \(O(b^m)\) to \(O(b^{m/2})\)</td></tr>
-</table></div>
+<p>Unit II translates Unit I's Goal-Based Agent into concrete algorithmic engines across Russell &amp; Norvig Chapters 3, 4, and 5: <strong>Problem Formulation</strong> &rarr; <strong>Uninformed Search (BFS, UCS, DFS, DLS, IDDFS, Bidirectional)</strong> &rarr; <strong>Informed Search (Greedy Best-First, \(A^*\) &amp; Optimality Proofs, \(h_1/h_2\) Heuristics)</strong> &rarr; <strong>Local Search (Hill Climbing, Simulated Annealing, Beam, Genetic Algorithms)</strong> &rarr; <strong>Adversarial Search (Minimax, Tic-Tac-Toe, Alpha-Beta Pruning)</strong>.</p>
+<div class="callout good"><strong>MSRIT SEE &amp; CIE scoring rubric:</strong> Unit II dominates exam numericals! Always write the explicit priority queue / stack frontier at every node pop, distinguish <em>tree search admissibility</em> (\(h(n) \le h^*(n)\)) from <em>graph search consistency</em> (\(h(n) \le c(n,a,n') + h(n')\)), and mark pruned leaves on game trees with exact \(\alpha, \beta\) inequalities.</div>
+<span class="tag">5-Tuple State Spaces</span><span class="tag">BFS / UCS / DFS / IDDFS</span><span class="tag">A* Optimality</span><span class="tag">SA &amp; Genetic Algos</span><span class="tag">Minimax &amp; Alpha-Beta</span>
 </section>
       <section class="note-section" id="problem-formulation">
-<div class="kicker">5-tuple state space &amp; blind search complexity comparison</div>
-<h2 class="section-title">2. Problem-solving formulation &amp; uninformed search</h2>
-<p>A <strong>Problem-Solving Agent</strong> executes four steps — <em>Goal formulation &rarr; Problem formulation &rarr; Search &rarr; Execution</em> — defined formally by a <strong>5-tuple</strong>: (1) Initial state \(s_0\), (2) Actions \(\text{ACTIONS}(s)\), (3) Transition model \(\text{RESULT}(s,a)\), (4) Goal test, and (5) Additive Path cost \(c(s,a,s')\). <strong>Uninformed (Blind) Search</strong> uses only the problem definition without domain-specific distance hints.</p>
+<div class="kicker">Section 01 &middot; State-Space Modeling</div>
+<h2 class="section-title">1. Problem-Solving Agents, 5-Tuple Formalism &amp; Canonical Domains</h2>
+<p>A <strong>problem-solving agent</strong> plans an entire sequence of actions before taking the first physical step whenever atomic reflexes cannot look far enough ahead (e.g., driving Arad &rarr; Bucharest). Assuming a deterministic, observable, static, discrete world, the agent executes four sequential phases: (1) <strong>Goal Formulation</strong>, (2) <strong>Problem Formulation</strong>, (3) <strong>Offline Search</strong>, and (4) <strong>Open-Loop Execution</strong> (executing actions unconditionally with eyes closed; contrast <em>Closed-Loop Online Search</em> which re-perceives after every step to handle dynamic road obstacles).</p>
+<figure class="visual-figure"><div class="visual-frame"><svg viewBox="0 0 780 260" role="img" aria-label="Four-Phase Problem-Solving Agent Pipeline">
+  <defs>
+    <marker id="aiu2p-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#6b443d"/>
+    </marker>
+  </defs>
+  <rect x="18" y="18" width="744" height="224" rx="12" fill="#fbf6ee" stroke="#6b443d" stroke-width="1.8"/>
+  <text style="font-size:13.5px;" x="390" y="44" class="vdark" font-size="13.5" font-weight="700">Four-Phase Problem-Solving Agent (Open-Loop vs Online Closed-Loop)</text>
 
-<figure class="visual-figure" role="group" aria-label="State space tree and queue ordering across BFS, DFS, and UCS"><div class="visual-frame"><svg viewBox="0 0 840 205" role="img" aria-label="Sample tree rooted at A leading to goal G comparing FIFO BFS, LIFO DFS, and Priority UCS traversal">
-<g class="vedge">
-<line x1="200" y1="45" x2="115" y2="105"/><line x1="200" y1="45" x2="285" y2="105"/>
-<line x1="115" y1="105" x2="65" y2="165"/><line x1="115" y1="105" x2="165" y2="165"/>
-<line x1="285" y1="105" x2="285" y2="165"/>
-</g>
-<text x="148" y="68" class="vlabel" font-size="11">2</text><text x="252" y="68" class="vlabel" font-size="11">1</text>
-<text x="80" y="132" class="vlabel" font-size="11">3</text><text x="148" y="132" class="vlabel" font-size="11">1</text>
-<text x="298" y="138" class="vlabel" font-size="11">2 (Goal)</text>
-<g fill="#702d3c" stroke="#4b2028" stroke-width="1.5">
-<circle cx="200" cy="45" r="20"/><circle cx="115" cy="105" r="19"/><circle cx="285" cy="105" r="19"/>
-<circle cx="65" cy="165" r="18"/><circle cx="165" cy="165" r="18"/>
-<circle cx="285" cy="165" r="20" fill="#55715e" stroke="#364b3d"/>
-</g>
-<g class="vtext" font-size="12.5" font-weight="bold">
-<text x="200" y="50">A</text><text x="115" y="110">B</text><text x="285" y="110">C</text>
-<text x="65" y="170">D</text><text x="165" y="170">E</text><text x="285" y="170">G</text>
-</g>
+  <rect x="34" y="76" width="156" height="72" rx="8" fill="#d7e6dc" stroke="#2f7a53" stroke-width="2"/>
+  <text style="font-size:12px;" x="112" y="102" class="vdark" font-size="12" font-weight="700">1. Goal Formulation</text>
+  <text x="112" y="121" class="vnote">Organize behavior by</text>
+  <text x="112" y="136" class="vnote">target states (Goal Set)</text>
 
-<rect x="375" y="25" width="440" height="162" rx="12" fill="#eadbd1" stroke="#b88d78" stroke-width="1.4"/>
-<text x="595" y="50" class="vdark" font-size="13" font-weight="bold">Frontier Order Comparison to Reach Goal G</text>
-<text x="595" y="78" class="vdark" font-size="11.8">BFS (FIFO, level-by-level): A -&gt; B -&gt; C -&gt; D -&gt; E -&gt; G (shallowest)</text>
-<text x="595" y="102" class="vdark" font-size="11.8">DFS (LIFO, deepest left): A -&gt; B -&gt; D -&gt; E -&gt; C -&gt; G (risks loops)</text>
-<text x="595" y="126" class="vdark" font-size="11.8">UCS (Min g(n)): A(0) -&gt; C(1) -&gt; B(2) -&gt; G(1+2=3) (lowest path cost!)</text>
-<text x="595" y="152" class="vdark" font-size="11.5">IDS: Repeats DLS for l = 0,1,2... =&gt; O(bd) space + Optimal &amp; Complete!</text>
-<text x="595" y="173" class="vdark" font-size="11.2">Bidirectional: O(b^(d/2)) from Start &amp; Goal until frontiers intersect.</text>
-</svg></div><figcaption>Traversal comparison across BFS, DFS, UCS (with edge weights), Iterative Deepening Search (IDS), and Bidirectional Search.</figcaption></figure>
+  <rect x="216" y="76" width="164" height="72" rx="8" fill="#fffdf9" stroke="#6b443d" stroke-width="1.8"/>
+  <text style="font-size:12px;" x="298" y="102" class="vdark" font-size="12" font-weight="700">2. Problem Formulation</text>
+  <text x="298" y="121" class="vnote">States, Actions, Result,</text>
+  <text x="298" y="136" class="vnote">GoalTest, StepCost</text>
 
-<div class="table-wrap"><table>
-<tr><th>Criterion (\(b\): branching, \(d\): goal depth, \(m\): max depth)</th><th>BFS</th><th>UCS</th><th>DFS</th><th>DLS (limit \(l\))</th><th>IDS</th><th>Bidirectional</th></tr>
-<tr><td><strong>Complete?</strong></td><td>Yes (finite \(b\))</td><td>Yes (\(\text{step} \ge \varepsilon &gt; 0\))</td><td>No (infinite cycles)</td><td>No (if \(l &lt; d\))</td><td><strong>Yes</strong></td><td>Yes</td></tr>
-<tr><td><strong>Optimal?</strong></td><td>Yes (unit step costs)</td><td><strong>Yes</strong> (any \(\ge 0\) costs)</td><td>No</td><td>No</td><td>Yes (unit costs)</td><td>Yes (BFS both sides)</td></tr>
-<tr><td><strong>Time Complexity</strong></td><td>\(O(b^d)\)</td><td>\(O(b^{1+\lfloor C^*/\varepsilon\rfloor})\)</td><td>\(O(b^m)\)</td><td>\(O(b^l)\)</td><td>\(O(b^d)\)</td><td><strong>\(O(b^{d/2})\)</strong></td></tr>
-<tr><td><strong>Space Complexity</strong></td><td>\(O(b^d)\) (bottle-neck!)</td><td>\(O(b^{1+\lfloor C^*/\varepsilon\rfloor})\)</td><td><strong>\(O(bm)\)</strong></td><td>\(O(bl)\)</td><td><strong>\(O(bd)\)</strong></td><td>\(O(b^{d/2})\)</td></tr>
-</table></div>
+  <rect x="406" y="76" width="158" height="72" rx="8" fill="#fff5e9" stroke="#9e6232" stroke-width="2"/>
+  <text style="font-size:12px;" x="485" y="102" class="vdark" font-size="12" font-weight="700">3. Offline Search</text>
+  <text x="485" y="121" class="vnote">Simulate action paths</text>
+  <text x="485" y="136" class="vnote">to output plan [a1..ak]</text>
 
-<div class="deepwalk" id="dw-vacuum-ucs">
-<h3 class="subsection-title">Step-by-step worked examples: Vacuum World 5-Tuple &amp; UCS Graph Trace (Jan 2026 Q3b/3c/4a)</h3>
-<div class="step"><strong>1. Vacuum Cleaner Problem Formulation (Jan 2026 Q3b, 8m):</strong>
-<strong>States:</strong> \(2 \times 2^2 = 8\) discrete states <code>(RobotLoc in {L,R}, L_dirty?, R_dirty?)</code>. <strong>Initial state:</strong> Any of the 8 states, e.g. <code>(L, Dirty, Dirty)</code>. <strong>Actions:</strong> <code>Left</code>, <code>Right</code>, <code>Suck</code>. <strong>Transition Model:</strong> <code>Suck</code> clears current square's dirt; <code>Left</code>/<code>Right</code> shifts robot unless already at boundary. <strong>Goal Test:</strong> Both squares clean (<code>(_, Clean, Clean)</code>). <strong>Path Cost:</strong> 1 per action step.</div>
-<div class="step"><strong>2. UCS Optimal Path Trace (above graph):</strong>
-Priority Queue initialized <code>[A: 0]</code>. Pop <code>A(0)</code> &rarr; push <code>C(1), B(2)</code>. Pop lowest <code>C(1)</code> &rarr; push <code>G(1+2=3)</code>. Next pop <code>B(2)</code> &rarr; push <code>E(2+1=3), D(2+3=5)</code>. Next pop <code>G(3)</code> &rarr; Goal Test succeeds with minimal cost \(C^* = \mathbf{3}\) via path <code>A -&gt; C -&gt; G</code>!</div>
-<div class="step"><strong>3. Why IDS Overhead is Tiny &amp; Bidirectional Beats BFS:</strong> On depth \(d=4, b=10\), BFS stores \(10^4 = 10{,}000\) nodes whereas Bidirectional BFS checks only \(2 \times 10^2 = 200\) nodes (\(50\times\) faster), and IDS visits only ~\(11\%\) more nodes than BFS while shrinking RAM from \(O(b^d)\) to \(O(bd)\)!</div>
-</div>
+  <rect x="590" y="76" width="156" height="72" rx="8" fill="#f8e9e5" stroke="#702d3c" stroke-width="2"/>
+  <text style="font-size:12px;" x="668" y="102" class="vdark" font-size="12" font-weight="700">4. Execution Phase</text>
+  <text x="668" y="121" class="vnote">Execute recommended</text>
+  <text x="668" y="136" class="vnote">action a1, a2, ... ak</text>
 
-<div class="pyq"><div class="meta">PYQ · SEE Jan 2026 Q3a/3b/3c/4a/4c &amp; Question Bank U2 (5–8m)</div>
-<h4>Formulate the Vacuum World as a search problem, trace BFS/DFS/UCS on a graph, and analyze Iterative Deepening &amp; Bidirectional Search efficiencies.</h4>
-<p>Present the exact 5-tuple for Vacuum World (explicitly noting 8 states), trace the FIFO/LIFO/Min-Heap frontier step by step, state exact big-O complexity comparisons, and contrast \(O(b^d)\) vs \(O(b^{d/2})\).</p>
-</div>
-</section>
-      <section class="note-section" id="informed-search">
-<div class="kicker">Evaluation functions, admissibility, consistency &amp; 8-puzzle A*</div>
-<h2 class="section-title">3. Informed search: Greedy Best-First &amp; A* algorithm</h2>
+  <line x1="190" y1="112" x2="210" y2="112" stroke="#6b443d" stroke-width="2" marker-end="url(#aiu2p-arr)"/>
+  <line x1="380" y1="112" x2="400" y2="112" stroke="#6b443d" stroke-width="2" marker-end="url(#aiu2p-arr)"/>
+  <line x1="564" y1="112" x2="584" y2="112" stroke="#6b443d" stroke-width="2" marker-end="url(#aiu2p-arr)"/>
 
-<div class="formula math-equation"><div class="equation-heading">A* Evaluation Function, Admissibility &amp; Consistency (Monotonicity)</div><div class="math-render">\[f(n) = g(n) + h(n),\qquad\text{Admissible: } 0 \le h(n) \le h^*(n),\qquad\text{Consistent: } h(n) \le c(n,a,n') + h(n')\]</div></div>
+  <rect x="85" y="172" width="610" height="50" rx="8" fill="#fffdf9" stroke="#2f7a53" stroke-width="1.6" stroke-dasharray="5,3"/>
+  <text style="font-size:12px;" x="390" y="193" class="vdark" font-size="12" font-weight="700" fill="#2f7a53">Open-Loop vs Closed-Loop Execution</text>
+  <text x="390" y="211" class="vnote">Open-Loop ignores percepts while acting (deterministic worlds); Closed-Loop re-perceives &amp; replans dynamically.</text>
+</svg></div><figcaption>Figure 2.1: Four-phase Problem-Solving pipeline and contrast between Open-Loop and Closed-Loop execution.</figcaption></figure>
 
-<p><strong>Greedy Best-First Search</strong> expands the node minimizing \(f(n) = h(n)\) (estimated distance to goal) — fast, yet incomplete and non-optimal because it ignores cost already paid. <strong>A* Search</strong> minimizes \(f(n) = g(n) + h(n)\) (actual path cost from start + admissible estimate to goal). Every <em>consistent</em> heuristic (satisfying the triangle inequality) is automatically <em>admissible</em>; furthermore, with a consistent \(h(n)\), A* values along any path are non-decreasing so the first time A* pops a goal node from the priority queue, its path is guaranteed optimal!</p>
-
-<figure class="visual-figure" role="group" aria-label="8-Puzzle A* search state space tree showing f(n) = g(n) + h(n)"><div class="visual-frame"><svg viewBox="0 0 840 215" role="img" aria-label="8-Puzzle A-star tree solving Start [1 2 3 / 4 _ 6 / 7 5 8] or [1 2 3 / 4 6 _ / 7 5 8] with f=g+h values">
-<defs><marker id="asarr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#986b60"/></marker></defs>
-<g fill="#702d3c" stroke="#4b2028" stroke-width="1.4">
-<rect x="25" y="45" width="165" height="90" rx="10"/><rect x="235" y="20" width="170" height="72" rx="10" fill="#55715e" stroke="#364b3d"/>
-<rect x="235" y="112" width="170" height="72" rx="10"/><rect x="445" y="20" width="170" height="72" rx="10" fill="#55715e" stroke="#364b3d"/>
-<rect x="655" y="20" width="160" height="72" rx="10" fill="#2b593f" stroke="#1d3c2b"/>
-</g>
-<g class="vtext" font-size="11.2">
-<text x="107" y="69" font-weight="bold">Start State (g=0)</text><text x="107" y="88">[1,2,3 | 4,6,_ | 7,5,8]</text><text x="107" y="106">h1 = 3 =&gt; f = 3</text>
-<text x="320" y="44" font-weight="bold">Move _ Left (g=1)</text><text x="320" y="62">[1,2,3 | 4,_,6 | 7,5,8]</text><text x="320" y="79">h1=2 =&gt; f = 1+2 = 3</text>
-<text x="320" y="136" font-weight="bold">Move _ Up/Down (g=1)</text><text x="320" y="154">h1 = 4</text><text x="320" y="171">f = 1+4 = 5 (pruned)</text>
-<text x="530" y="44" font-weight="bold">Move _ Down (g=2)</text><text x="530" y="62">[1,2,3 | 4,5,6 | 7,_,8]</text><text x="530" y="79">h1=1 =&gt; f = 2+1 = 3</text>
-<text x="735" y="44" font-weight="bold">GOAL (g=3)</text><text x="735" y="62">[1,2,3 | 4,5,6 | 7,8,_]</text><text x="735" y="79">h1=0 =&gt; f = 3+0 = 3!</text>
-</g>
-<g class="vedge" marker-end="url(#asarr)"><path d="M190 75 L232 56"/><path d="M190 105 L232 145"/><path d="M405 56 H442"/><path d="M615 56 H652"/></g>
-</svg></div><figcaption>Exact Feb 2024 Q2c / Feb-Mar 2025 Q2b / Jan 2026 Q4b 8-Puzzle A* search tree using misplaced tiles heuristic \(h_1(n)\).</figcaption></figure>
-
-<div class="deepwalk" id="dw-astar-proof">
-<h3 class="subsection-title">Step-by-step worked trace: Feb 2024 / 2025 8-Puzzle A* + Sub-optimality Proof by Contradiction</h3>
-<div class="step"><strong>1. Admissible Heuristics for 8-Puzzle:</strong>
-<ul>
-<li>\(h_1(n) = \) number of misplaced tiles (ignoring blank <code>_</code>). For <code>Start = [1,2,3 / 4,6,_ / 7,5,8]</code>, tiles <code>6, 5, 8</code> are displaced \(\implies h_1 = 3\).</li>
-<li>\(h_2(n) = \sum |x_i - x_i^{\text{goal}}| + |y_i - y_i^{\text{goal}}|\) (Manhattan distance). Note \(h_2(n) \ge h_1(n)\) <em>dominates</em> \(h_1\) while remaining admissible, expanding strictly fewer nodes!</li>
-</ul></div>
-<div class="step"><strong>2. Step-by-Step A* Expansion (Start &rarr; Goal in 3 moves):</strong>
-At <code>g=0</code>, \(f=0+3=3\). Sliding <code>_</code> <em>Left</em> swaps with <code>6</code> (<code>[1,2,3 / 4,_,6 / 7,5,8]</code>), leaving only <code>5, 8</code> misplaced (\(h_1=2, f=1+2=3\)); sliding <code>_</code> Up or Down leaves 4 misplaced tiles (\(f=1+4=5\)). Next expand minimum \(f=3\): slide <code>_</code> <em>Down</em> swaps with <code>5</code> (\(h_1=1, f=2+1=3\)). Finally slide <code>_</code> <em>Right</em> swaps with <code>8</code> \(\implies\) Goal reached at optimal cost \(f = g = \mathbf{3}\)!</div>
-<div class="step"><strong>3. Why Admissible A* Tree Search is Always Optimal (Proof Sketch):</strong> Suppose A* pops suboptimal goal \(G_2\) with \(g(G_2) &gt; C^*\) before optimal goal \(G^*\). Since optimal goal \(G^*\) hasn't been expanded, some ancestor \(n\) on the optimal path sits in the OPEN fringe. Because \(h\) is admissible, \(f(n) = g(n) + h(n) \le g(n) + h^*(n) = C^* &lt; g(G_2) = f(G_2)\). Thus A* must pop \(n\) before \(G_2\) — contradiction!</div>
-</div>
-
-<div class="pyq"><div class="meta">PYQ · SEE May 2023 Q2b, Feb 2024 Q2b/2c, Feb/Mar 2025 Q2b &amp; Jan 2026 Q4b (6–10m)</div>
-<h4>Explain how A* search minimizes total estimated cost, prove optimality when \(h(n)\) is admissible, and solve the 8-puzzle problem showing the full solution space tree.</h4>
-<p>Always write the formula \(f(n) = g(n) + h(n)\) at every node of the 8-puzzle tree, explicitly state which nodes stay in the OPEN fringe vs get pruned, and write the 3-line optimality proof by contradiction.</p>
-</div>
-</section>
-      <section class="note-section" id="local-adversarial">
-<div class="kicker">Hill climbing, Simulated Annealing, Minimax &amp; Alpha-Beta cutoffs</div>
-<h2 class="section-title">4. Local search &amp; adversarial game playing</h2>
-<p>When path sequence doesn't matter and only the final optimal state matters (8-Queens, VLSI layout, TSP), <strong>Local Search</strong> uses \(O(1)\) memory tracking only a current state. Conversely, in two-player zero-sum games (Chess, Tic-Tac-Toe), <strong>Adversarial Search</strong> models an opponent trying to minimize your utility.</p>
-
-<div class="formula math-equation"><div class="equation-heading">Simulated Annealing Acceptance Probability, Minimax Recursion &amp; Alpha-Beta Pruning Condition</div><div class="math-render">\[P(\text{accept worse move}) = e^{\Delta E / T}\quad (\Delta E &lt; 0),\qquad \text{MINIMAX}(s) = \begin{cases}\max_{a} \text{MINIMAX}(RESULT(s,a)) &amp; \text{MAX turn}\\ \min_{a} \text{MINIMAX}(RESULT(s,a)) &amp; \text{MIN turn}\end{cases},\qquad \text{Prune when } \alpha \ge \beta\]</div></div>
-
-<figure class="visual-figure" role="group" aria-label="Alpha-Beta Pruning game tree showing alpha-beta bounds and pruned subtrees"><div class="visual-frame"><svg viewBox="0 0 840 220" role="img" aria-label="Max root A=3 with Min children B=3 and C<=2 triggering beta cutoff on remaining children of C">
-<g class="vedge">
-<line x1="420" y1="38" x2="210" y2="105"/><line x1="420" y1="38" x2="630" y2="105"/>
-<line x1="210" y1="105" x2="105" y2="178"/><line x1="210" y1="105" x2="210" y2="178"/><line x1="210" y1="105" x2="315" y2="178"/>
-<line x1="630" y1="105" x2="525" y2="178"/>
-<line x1="630" y1="105" x2="630" y2="178" stroke-dasharray="5,4"/>
-<line x1="630" y1="105" x2="735" y2="178" stroke-dasharray="5,4"/>
-</g>
-<g fill="#702d3c" stroke="#4b2028" stroke-width="1.4">
-<rect x="360" y="16" width="120" height="42" rx="9" fill="#55715e" stroke="#364b3d"/>
-<rect x="150" y="84" width="120" height="42" rx="9"/>
-<rect x="570" y="84" width="120" height="42" rx="9"/>
-</g>
-<g fill="#eadbd1" stroke="#b88d78" stroke-width="1.4">
-<circle cx="105" cy="182" r="18"/><circle cx="210" cy="182" r="18"/><circle cx="315" cy="182" r="18"/>
-<circle cx="525" cy="182" r="18"/><circle cx="630" cy="182" r="18" fill="#f5e3e3" stroke="#b24343"/><circle cx="735" cy="182" r="18" fill="#f5e3e3" stroke="#b24343"/>
-</g>
-<g class="vtext" font-size="11.5" font-weight="bold">
-<text x="420" y="34">MAX Root A = 3</text><text x="420" y="50" font-size="10">alpha=3, beta=+inf</text>
-<text x="210" y="102">MIN B = 3</text><text x="210" y="118" font-size="10">min(3,12,8) = 3</text>
-<text x="630" y="102">MIN C &lt;= 2</text><text x="630" y="118" font-size="10">beta=2 &lt;= alpha=3!</text>
-</g>
-<g class="vdark" font-size="12" font-weight="bold">
-<text x="105" y="187">3</text><text x="210" y="187">12</text><text x="315" y="187">8</text>
-<text x="525" y="187">2</text><text x="630" y="187">X (4)</text><text x="735" y="187">X (6)</text>
-</g>
-<text x="682" y="155" class="vnote" font-size="11">PRUNED (alpha &gt;= beta)</text>
-</svg></div><figcaption>Classic Russell &amp; Norvig Alpha-Beta Pruning trace: once MIN node C sees leaf 2, C cannot exceed 2 while MAX root A already guarantees 3 (\(\alpha=3 \ge \beta=2\)), safely pruning leaves 4 and 6.</figcaption></figure>
-
-<div class="deepwalk" id="dw-hill-minimax">
-<h3 class="subsection-title">Step-by-step worked trace: Hill Climbing Pitfalls, Simulated Annealing &amp; Minimax PYQ</h3>
-<div class="step"><strong>1. Three Hill-Climbing Failures + Fixes:</strong> (i) <em>Local Maxima</em> (peak lower than global max &rarr; Random-Restart Hill Climbing); (ii) <em>Ridges</em> (steep narrow sequence unreachable via axis-aligned single moves &rarr; multi-step directions); (iii) <em>Plateaux / Shoulders</em> (flat zero-gradient region &rarr; bounded sideways moves). <strong>Simulated Annealing</strong> escapes traps by accepting downhill moves (\(\Delta E &lt; 0\)) with Boltzmann probability \(e^{\Delta E/T}\) while cooling schedule \(T \to 0\).</div>
-<div class="step"><strong>2. Minimax Numerical (Question Bank PYQ):</strong> Max Root <code>A</code> has Min children <code>B</code> and <code>C</code>. <code>B</code> has Max children <code>D(3,5)</code> and <code>E(6,9)</code>. <code>C</code> has Max children <code>F(1,2)</code> and <code>G(0,-1)</code>:
-<ul>
-<li>Leaf Max layer: \(D=\max(3,5)=5\), \(E=\max(6,9)=9\), \(F=\max(1,2)=2\), \(G=\max(0,-1)=0\).</li>
-<li>Middle Min layer: \(B=\min(5,9)=5\), \(C=\min(2,0)=0\).</li>
-<li>Root Max decision: \(A=\max(B=5, C=0) = \mathbf{5}\) &rArr; MAX chooses branch **B**!</li>
-</ul></div>
-<div class="step"><strong>3. Why Alpha-Beta Pruning Matters:</strong> With good move ordering, Alpha-Beta examines \(O(b^{m/2})\) nodes instead of Minimax's \(O(b^m)\) — effectively <strong>doubling reachable search depth</strong> for Chess/Tic-Tac-Toe! When full search is intractable, a heuristic <strong>Evaluation Function</strong> \(\mathrm{Eval}(s) = \sum w_i f_i(s)\) cuts off search at ply \(d\).</div>
-</div>
-
-<div class="pyq"><div class="meta">PYQ · SEE May 2023 Q1b, Feb 2024 Q3a/4a, Feb/Mar 2025 Q4a/4c &amp; Jan 2026 Q5c/6c (6–10m)</div>
-<h4>Explain Hill Climbing pitfalls + Simulated Annealing, compute Minimax values on a tree, and show Alpha-Beta pruning with exact \(\alpha, \beta\) updates and justification.</h4>
-<p>Always define \(\alpha\) (best MAX option found so far on current path, initialized \(-\infty\)) and \(\beta\) (best MIN option found so far, initialized \(+\infty\)), update them top-down/bottom-up at each visited node, and explicitly circle/cross out pruned branches with the condition \(\alpha \ge \beta\).</p>
-</div>
-</section>
-      <section class="note-section" id="revision">
-<h2 class="section-title">5. Unit II PYQ map and final checklist</h2>
-<div class="table-wrap"><table>
-<tr><th>Exam Paper &amp; Question</th><th>Topic Covered</th><th>Must-Include Element</th></tr>
-<tr><td>Jan 2026 Q3a,3b,3c,4a,4c</td><td>Problem Formulation (Vacuum), BFS/DFS/UCS, Bidirectional &amp; IDS</td><td>5-tuple def + big-O table + step-by-step queue/stack trace</td></tr>
-<tr><td>May 2023 Q2b; Feb 2024 Q2b,2c; 2025 Q2b; Jan 2026 Q4b</td><td>A* Search, 8-Puzzle Tree, Admissible/Consistent Heuristics</td><td>Full \(f=g+h\) values at each node + contradiction optimality proof</td></tr>
-<tr><td>May 2023 Q1b; Feb 2024 Q3a,4a; 2025 Q4a,4c; Jan 2026 Q5c,6c</td><td>Minimax, Alpha-Beta Pruning, Tic-Tac-Toe, Hill Climbing &amp; SA</td><td>Trace \(\alpha, \beta\) intervals explicitly &amp; mark pruned subtrees</td></tr>
-</table></div>
-<h3 class="subsection-title">Final self-check</h3>
+<h3 class="subsection-title">1.1 Five Formal Components of a Search Problem</h3>
 <ol>
-<li>Compare BFS, DFS, UCS, DLS, IDS, and Bidirectional Search across Completeness, Optimality, Time, and Space.</li>
-<li>Solve any 8-puzzle instance using A* (<code>h1</code> misplaced tiles or <code>h2</code> Manhattan) and prove A* optimality under admissibility.</li>
-<li>Distinguish Hill Climbing traps vs Simulated Annealing and execute complete Minimax and Alpha-Beta cutoffs on game trees.</li>
+<li><strong>Initial State (\(s_0\)):</strong> Starting configuration of agent and environment (e.g., <code>In(Arad)</code> or initial 3x3 tile arrangement).</li>
+<li><strong>Actions (\(\text{Actions}(s)\)):</strong> Finite set of legal operations executable from state \(s\) (e.g., <code>{Up, Down, Left, Right}</code>).</li>
+<li><strong>Transition Model (\(\text{Result}(s, a)\)):</strong> Returns successor state \(s'\) generated by taking action \(a\) in \(s\). Jointly, \(s_0\), Actions, and Result define the implicit directed <strong>State-Space Graph</strong>.</li>
+<li><strong>Goal Test:</strong> Predicate checking whether state \(s\) matches a goal configuration (either an explicit enumerated goal state or an abstract condition such as Checkmate or zero non-attacking queen conflicts).</li>
+<li><strong>Path Cost Function (\(c(s, a, s')\)):</strong> Non-negative scalar step cost summed along a path. A <strong>solution</strong> is any valid path from \(s_0\) to a goal state; an <strong>optimal solution</strong> achieves global minimal path cost \(C^*\).</li>
 </ol>
+<figure class="visual-figure"><div class="visual-frame"><svg viewBox="0 0 780 285" role="img" aria-label="8-State Vacuum World Transition Graph">
+  <defs>
+    <marker id="aiu2v-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#6b443d"/>
+    </marker>
+    <marker id="aiu2v-grn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2f7a53"/>
+    </marker>
+  </defs>
+  <rect x="18" y="16" width="744" height="252" rx="12" fill="#fbf6ee" stroke="#6b443d" stroke-width="1.8"/>
+  <text style="font-size:13.5px;" x="390" y="40" class="vdark" font-size="13.5" font-weight="700">Two-Square Vacuum World Complete State Space (8 States, Actions: L, R, Suck)</text>
+
+  <rect x="44" y="64" width="130" height="44" rx="7" fill="#fffdf9" stroke="#6b443d" stroke-width="1.6"/>
+  <text style="font-size:11.5px;" x="109" y="84" class="vdark" font-size="11.5" font-weight="700">S1: [A*, B*] @ A</text>
+  <text x="109" y="99" class="vnote">A=Dirty, B=Dirty</text>
+
+  <rect x="234" y="64" width="130" height="44" rx="7" fill="#fffdf9" stroke="#6b443d" stroke-width="1.6"/>
+  <text style="font-size:11.5px;" x="299" y="84" class="vdark" font-size="11.5" font-weight="700">S2: [A*, B*] @ B</text>
+  <text x="299" y="99" class="vnote">A=Dirty, B=Dirty</text>
+
+  <rect x="424" y="64" width="130" height="44" rx="7" fill="#fff5e9" stroke="#9e6232" stroke-width="1.6"/>
+  <text style="font-size:11.5px;" x="489" y="84" class="vdark" font-size="11.5" font-weight="700">S3: [A, B*] @ A</text>
+  <text x="489" y="99" class="vnote">A=Clean, B=Dirty</text>
+
+  <rect x="614" y="64" width="130" height="44" rx="7" fill="#fff5e9" stroke="#9e6232" stroke-width="1.6"/>
+  <text style="font-size:11.5px;" x="679" y="84" class="vdark" font-size="11.5" font-weight="700">S4: [A, B*] @ B</text>
+  <text x="679" y="99" class="vnote">A=Clean, B=Dirty</text>
+
+  <rect x="44" y="168" width="130" height="44" rx="7" fill="#fff5e9" stroke="#9e6232" stroke-width="1.6"/>
+  <text style="font-size:11.5px;" x="109" y="188" class="vdark" font-size="11.5" font-weight="700">S5: [A*, B] @ A</text>
+  <text x="109" y="203" class="vnote">A=Dirty, B=Clean</text>
+
+  <rect x="234" y="168" width="130" height="44" rx="7" fill="#fff5e9" stroke="#9e6232" stroke-width="1.6"/>
+  <text style="font-size:11.5px;" x="299" y="188" class="vdark" font-size="11.5" font-weight="700">S6: [A*, B] @ B</text>
+  <text x="299" y="203" class="vnote">A=Dirty, B=Clean</text>
+
+  <rect x="424" y="168" width="130" height="44" rx="7" fill="#d7e6dc" stroke="#2f7a53" stroke-width="2.2"/>
+  <text style="font-size:11.5px;" x="489" y="188" class="vdark" font-size="11.5" font-weight="700" fill="#2f7a53">S7: [A, B] @ A</text>
+  <text x="489" y="203" class="vnote">GOAL (All Clean)</text>
+
+  <rect x="614" y="168" width="130" height="44" rx="7" fill="#d7e6dc" stroke="#2f7a53" stroke-width="2.2"/>
+  <text style="font-size:11.5px;" x="679" y="188" class="vdark" font-size="11.5" font-weight="700" fill="#2f7a53">S8: [A, B] @ B</text>
+  <text x="679" y="203" class="vnote">GOAL (All Clean)</text>
+
+  <line x1="174" y1="78" x2="228" y2="78" stroke="#6b443d" stroke-width="1.6" marker-end="url(#aiu2v-arr)"/>
+  <line x1="234" y1="94" x2="180" y2="94" stroke="#6b443d" stroke-width="1.6" marker-end="url(#aiu2v-arr)"/>
+  <text x="204" y="72" class="vlabel">R / L</text>
+
+  <line x1="554" y1="78" x2="608" y2="78" stroke="#6b443d" stroke-width="1.6" marker-end="url(#aiu2v-arr)"/>
+  <line x1="614" y1="94" x2="560" y2="94" stroke="#6b443d" stroke-width="1.6" marker-end="url(#aiu2v-arr)"/>
+  <text x="584" y="72" class="vlabel">R / L</text>
+
+  <line x1="174" y1="182" x2="228" y2="182" stroke="#6b443d" stroke-width="1.6" marker-end="url(#aiu2v-arr)"/>
+  <line x1="234" y1="198" x2="180" y2="198" stroke="#6b443d" stroke-width="1.6" marker-end="url(#aiu2v-arr)"/>
+  <text x="204" y="176" class="vlabel">R / L</text>
+
+  <line x1="554" y1="182" x2="608" y2="182" stroke="#2f7a53" stroke-width="1.6" marker-end="url(#aiu2v-grn)"/>
+  <line x1="614" y1="198" x2="560" y2="198" stroke="#2f7a53" stroke-width="1.6" marker-end="url(#aiu2v-grn)"/>
+  <text x="584" y="176" class="vlabel" fill="#2f7a53">R / L</text>
+
+  <path d="M 109 64 C 180 42, 420 42, 489 64" fill="none" stroke="#9e6232" stroke-width="1.7" marker-end="url(#aiu2v-arr)"/>
+  <text x="299" y="49" class="vlabel" fill="#9e6232">Suck at A (S1 -&gt; S3)</text>
+
+  <path d="M 299 108 C 299 140, 299 140, 299 162" fill="none" stroke="#9e6232" stroke-width="1.7" marker-end="url(#aiu2v-arr)"/>
+  <text x="344" y="142" class="vlabel" fill="#9e6232">Suck at B (S2 -&gt; S6)</text>
+
+  <line x1="679" y1="108" x2="679" y2="162" stroke="#2f7a53" stroke-width="1.9" marker-end="url(#aiu2v-grn)"/>
+  <text x="638" y="142" class="vlabel" fill="#2f7a53">Suck (S4-&gt;S8)</text>
+
+  <path d="M 109 212 C 180 245, 420 245, 489 216" fill="none" stroke="#2f7a53" stroke-width="1.9" marker-end="url(#aiu2v-grn)"/>
+  <text x="299" y="253" class="vlabel" fill="#2f7a53">Suck at A (S5 -&gt; S7 Goal!)</text>
+</svg></div><figcaption>Figure 2.2: Exact 8-state finite transition graph of the Two-Square Vacuum World (S1..S6 non-goal, S7/S8 absorbing Goal states).</figcaption></figure>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Benchmark Problem</th><th>Abstract State</th><th>Legal Actions &amp; Cost</th><th>State Space Size &amp; Optimal Notes</th></tr></thead>
+<tbody>
+<tr><td><strong>Two-Square Vacuum</strong></td><td><code>(AgentPos, DirtA, DirtB)</code></td><td><code>Left, Right, Suck</code> (cost 1)</td><td>\(2 \times 2^2 = 8\) states (Figure 2.2); Goal = <code>{S7, S8}</code></td></tr>
+<tr><td><strong>8-Puzzle (Sliding Tiles)</strong></td><td>Location of tiles 1–8 + blank in 3x3 array</td><td>Slide Blank L/R/U/D (cost 1)</td><td>\(9! = 362,880\) total; \(9!/2 = 181,440\) reachable states (parity invariant!)</td></tr>
+<tr><td><strong>8-Queens (Incremental)</strong></td><td>Queens in leftmost \(0\dots 8\) columns with zero attacks</td><td>Place queen in column \(k+1\) safely</td><td>Naive: \(\binom{64}{8} \approx 4.43\times 10^9\); Permuted columns: \(8!=40,320\); Conflict-free pruning leaves only <strong>2,057 states</strong>!</td></tr>
+<tr><td><strong>Route-Finding (Romania)</strong></td><td>City name vertex \(v \in V\)</td><td>Drive along adjacent highway edge</td><td>Weighted road distance km; goal = <code>In(Bucharest)</code></td></tr>
+<tr><td><strong>Travelling Salesperson (TSP)</strong></td><td><code>(CurrentCity, VisitedMask)</code></td><td>Fly to each unvisited city</td><td>\(O((N-1)!)\) Hamilton cycles — NP-hard route cost minimization</td></tr>
+</tbody></table></div>
+
+<div class="callout warn"><strong>Importance of Valid &amp; Useful Abstraction:</strong> A real-world road trip involves infinitely many physical details (music track, tire temperature, weather clouds, engine RPM). Problem formulation succeeds only by stripping irrelevant clutter into a discrete road graph. An abstraction is <em>valid</em> if any abstract path expands into a concrete action sequence, and <em>useful</em> if solving the abstract problem is dramatically easier than acting directly in continuous reality.</div>
+</section>
+      <section class="note-section" id="tree-graph-frontier">
+<div class="kicker">Section 02 &middot; Search Infrastructure</div>
+<h2 class="section-title">2. Search Trees vs State Graphs, Frontier Structures &amp; Metrics</h2>
+<p>While a physical state space may contain only 20 vertices (nodes), unrolling possible action paths into a <strong>Search Tree</strong> creates distinct tree nodes per path history: revisiting cyclic edges like <code>Arad -> Sibiu -> Arad -> Sibiu...</code> generates infinitely many nodes inside naive <strong>Tree-Search</strong> unless cycles are blocked via an explicit Closed List in <strong>Graph-Search</strong>!</p>
+<ul>
+<li><strong>Four Fields of a Search Node Data Structure:</strong> Every search node stores <code>n.STATE</code> (world state), <code>n.PARENT</code> (predecessor node pointer for path reconstruction), <code>n.ACTION</code> (move applied from parent), and <code>n.PATH-COST g(n)</code> (exact cumulative cost from root).</li>
+<li><strong>Frontier (Open List):</strong> Stores all generated leaf nodes awaiting expansion (FIFO queue in BFS, LIFO stack in DFS, Min-Heap Priority Queue in UCS/A*).</li>
+<li><strong>Explored Set (Closed List):</strong> Hash set used exclusively by <em>Graph-Search</em> recording every expanded state so identical states reached later via costlier cyclic routes are discarded immediately.</li>
+</ul>
+<h3 class="subsection-title">2.1 Four Standard Algorithm Evaluation Metrics</h3>
+<ul>
+<li><strong>Completeness:</strong> Guaranteed to find at least one valid solution when any solution exists?</li>
+<li><strong>Optimality:</strong> Guaranteed to discover the lowest path-cost solution \(C^*\)?</li>
+<li><strong>Time Complexity:</strong> Total nodes generated/expanded measured via maximum branching factor \(b\), shallowest goal depth \(d\), and maximum tree depth \(m\).</li>
+<li><strong>Space Complexity:</strong> Peak number of nodes kept simultaneously in memory during execution.</li>
+</ul>
+</section>
+      <section class="note-section" id="uninformed-search">
+<div class="kicker">Section 03 &middot; Blind Search Algorithms</div>
+<h2 class="section-title">3. Uninformed (Blind) Search Strategies</h2>
+<p>Uninformed strategies rely strictly on the 5-tuple problem definition: they can test Goal satisfaction and expand successors, yet possess no distance estimator guiding which non-goal branch looks more promising.</p>
+<figure class="visual-figure"><div class="visual-frame"><svg viewBox="0 0 780 265" role="img" aria-label="BFS Level-Order vs DFS Stack Traversal Order">
+  <defs>
+    <marker id="aiu2bdo-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#6b443d"/>
+    </marker>
+  </defs>
+  <rect x="18" y="14" width="744" height="236" rx="12" fill="#fbf6ee" stroke="#6b443d" stroke-width="1.8"/>
+  <text style="font-size:13.5px;" x="390" y="38" class="vdark" font-size="13.5" font-weight="700">Uninformed Search Frontier Order: BFS (FIFO Queue) vs DFS (LIFO Stack)</text>
+
+  <!-- Tree Left -->
+  <circle cx="205" cy="76" r="18" fill="#d7e6dc" stroke="#2f7a53" stroke-width="2"/>
+  <text style="font-size:12px;" x="205" y="81" class="vdark" font-size="12" font-weight="700">A</text>
+
+  <circle cx="115" cy="144" r="18" fill="#fffdf9" stroke="#6b443d" stroke-width="1.8"/>
+  <text style="font-size:12px;" x="115" y="149" class="vdark" font-size="12" font-weight="700">B</text>
+  <circle cx="295" cy="144" r="18" fill="#fffdf9" stroke="#6b443d" stroke-width="1.8"/>
+  <text style="font-size:12px;" x="295" y="149" class="vdark" font-size="12" font-weight="700">C</text>
+
+  <circle cx="65" cy="212" r="18" fill="#fffdf9" stroke="#6b443d" stroke-width="1.6"/>
+  <text style="font-size:12px;" x="65" y="217" class="vdark" font-size="12" font-weight="700">D</text>
+  <circle cx="165" cy="212" r="18" fill="#f8e9e5" stroke="#702d3c" stroke-width="2"/>
+  <text style="font-size:12px;" x="165" y="217" class="vdark" font-size="12" font-weight="700">E*</text>
+  <circle cx="250" cy="212" r="18" fill="#fffdf9" stroke="#6b443d" stroke-width="1.6"/>
+  <text style="font-size:12px;" x="250" y="217" class="vdark" font-size="12" font-weight="700">F</text>
+  <circle cx="340" cy="212" r="18" fill="#fffdf9" stroke="#6b443d" stroke-width="1.6"/>
+  <text style="font-size:12px;" x="340" y="217" class="vdark" font-size="12" font-weight="700">G</text>
+
+  <line x1="191" y1="88" x2="129" y2="132" stroke="#6b443d" stroke-width="1.8" marker-end="url(#aiu2bdo-arr)"/>
+  <line x1="219" y1="88" x2="281" y2="132" stroke="#6b443d" stroke-width="1.8" marker-end="url(#aiu2bdo-arr)"/>
+  <line x1="103" y1="158" x2="77" y2="196" stroke="#6b443d" stroke-width="1.6" marker-end="url(#aiu2bdo-arr)"/>
+  <line x1="127" y1="158" x2="153" y2="196" stroke="#6b443d" stroke-width="1.6" marker-end="url(#aiu2bdo-arr)"/>
+  <line x1="283" y1="158" x2="262" y2="196" stroke="#6b443d" stroke-width="1.6" marker-end="url(#aiu2bdo-arr)"/>
+  <line x1="307" y1="158" x2="328" y2="196" stroke="#6b443d" stroke-width="1.6" marker-end="url(#aiu2bdo-arr)"/>
+
+  <!-- Right Panel Comparison -->
+  <rect x="405" y="58" width="335" height="80" rx="8" fill="#d7e6dc" stroke="#2f7a53" stroke-width="1.8"/>
+  <text style="font-size:12px;" x="420" y="80" class="vleft" font-size="12" font-weight="700" fill="#2f7a53">BFS (Level-by-Level FIFO Queue):</text>
+  <text style="font-size:11.5px;" x="420" y="102" class="vleft" font-size="11.5">Visit: A -&gt; B -&gt; C -&gt; D -&gt; E* (Stops!)</text>
+  <text style="font-size:11px;" x="420" y="122" class="vleft" font-size="11">Space: O(b^d) exponential frontier bottleneck</text>
+
+  <rect x="405" y="152" width="335" height="82" rx="8" fill="#fff5e9" stroke="#9e6232" stroke-width="1.8"/>
+  <text style="font-size:12px;" x="420" y="174" class="vleft" font-size="12" font-weight="700">DFS (Deepest-First LIFO Stack):</text>
+  <text style="font-size:11.5px;" x="420" y="196" class="vleft" font-size="11.5">Visit: A -&gt; B -&gt; D (Backtrack) -&gt; E*</text>
+  <text style="font-size:11px;" x="420" y="216" class="vleft" font-size="11">Space: O(bm) linear! Non-optimal if E at B vs C</text>
+</svg></div><figcaption>Figure 2.3: Contrast between FIFO BFS level-order expansion and LIFO DFS deep backtracking.</figcaption></figure>
+<ol>
+<li><strong>Breadth-First Search (BFS):</strong> Expands shallowest nodes via a <strong>FIFO queue</strong>. Applies the goal test early when generating children (optimal only when all step costs are equal, e.g., constant \(c=1\)). Stores all generated nodes up to depth \(d\): both Time and Space are exponential \(O(b^d)\). <em>Space exhaustion crashes BFS within minutes long before CPU time runs out!</em></li>
+<li><strong>Uniform-Cost Search (UCS / Dijkstra):</strong> Expands the frontier node minimizing cumulative path cost \(g(n)\) using a Min-Priority Queue. <strong>Critical Rule:</strong> UCS applies its goal test <em>ONLY when a node is popped for expansion</em> (never on initial generation!), guaranteeing optimality across arbitrary step costs \(c(s,a,s') \ge \epsilon &gt; 0\). Complexity is \(O(b^{1 + \lfloor C^*/\epsilon\rfloor})\).</li>
+<li><strong>Depth-First Search (DFS):</strong> Expands deepest leaf nodes via a <strong>LIFO stack</strong>. Enjoys tiny <strong>linear space \(O(bm)\)</strong> (retains only active path + unexpanded siblings), yet suffers from being <strong>non-optimal</strong> and <strong>incomplete</strong> in infinite-depth branches or cyclic spaces without cycle checks.</li>
+<li><strong>Depth-Limited Search (DLS):</strong> Caps DFS recursion at fixed horizon limit \(l\), preventing infinite dives cleanly at space \(O(bl)\) and time \(O(b^l)\), but becomes incomplete whenever shallowest goal lies at \(d &gt; l\).</li>
+<li><strong>Iterative Deepening DFS (IDDFS):</strong> Runs DLS repeatedly across increasing limits \(l = 0, 1, 2, \dots\) until the goal emerges. Combines <strong>BFS Completeness &amp; Unit-Cost Optimality</strong> with <strong>DFS \(O(bd)\) linear memory</strong>!</li>
+<li><strong>Bidirectional Search:</strong> Launches simultaneous forward BFS from \(s_0\) and backward BFS from known explicit Goal until both frontiers intersect in \(O(1)\) hash lookup.</li>
+</ol>
+<figure class="visual-figure"><div class="visual-frame"><svg viewBox="0 0 780 250" role="img" aria-label="Bidirectional Search Meet-in-the-Middle Wavefronts">
+  <rect x="18" y="16" width="744" height="218" rx="12" fill="#fbf6ee" stroke="#6b443d" stroke-width="1.8"/>
+  <text style="font-size:13.5px;" x="390" y="40" class="vdark" font-size="13.5" font-weight="700">Bidirectional Search: Two Half-Depth Frontiers Meeting at Depth d/2</text>
+
+  <circle cx="215" cy="138" r="80" fill="#f8e9e5" fill-opacity="0.7" stroke="#702d3c" stroke-width="2" stroke-dasharray="5,4"/>
+  <circle cx="565" cy="138" r="80" fill="#d7e6dc" fill-opacity="0.7" stroke="#2f7a53" stroke-width="2" stroke-dasharray="5,4"/>
+
+  <ellipse cx="390" cy="138" rx="100" ry="62" fill="#fff5e9" stroke="#9e6232" stroke-width="2.2"/>
+  <text style="font-size:12px;" x="390" y="128" class="vdark" font-size="12" font-weight="700">Intersection Check</text>
+  <text x="390" y="146" class="vnote">Frontier_F intersect Explored_B</text>
+  <text x="390" y="164" class="vnote">Total nodes: O(b^(d/2))</text>
+
+  <circle cx="155" cy="138" r="24" fill="#fffdf9" stroke="#702d3c" stroke-width="2"/>
+  <text style="font-size:12px;" x="155" y="143" class="vdark" font-size="12" font-weight="700" fill="#702d3c">Start</text>
+  <text x="155" y="182" class="vnote">Forward BFS depth d/2</text>
+
+  <circle cx="625" cy="138" r="24" fill="#fffdf9" stroke="#2f7a53" stroke-width="2"/>
+  <text style="font-size:12px;" x="625" y="143" class="vdark" font-size="12" font-weight="700" fill="#2f7a53">Goal</text>
+  <text x="625" y="182" class="vnote">Backward BFS depth d/2</text>
+</svg></div><figcaption>Figure 2.4: Bidirectional Search cutting state exploration from O(b^d) down to O(b^(d/2)) via dual frontiers.</figcaption></figure>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Criterion</th><th>BFS</th><th>UCS</th><th>DFS</th><th>DLS</th><th>IDDFS</th><th>Bidirectional</th></tr></thead>
+<tbody>
+<tr><td><strong>Frontier Structure</strong></td><td>FIFO Queue</td><td>Min-Heap (\(g\))</td><td>LIFO Stack</td><td>LIFO Stack + limit \(l\)</td><td>Iterated DLS</td><td>Dual Hash Frontiers</td></tr>
+<tr><td><strong>Complete?</strong></td><td>Yes (finite \(b\))</td><td>Yes (\(c \ge \epsilon &gt; 0\))</td><td>No (loops/\(\infty\))</td><td>No (if \(l &lt; d\))</td><td>Yes (finite \(b\))</td><td>Yes (BFS both sides)</td></tr>
+<tr><td><strong>Optimal?</strong></td><td>Yes (unit costs)</td><td><strong>Yes (general \(\ge 0\))</strong></td><td>No</td><td>No</td><td>Yes (unit costs)</td><td>Yes (unit costs)</td></tr>
+<tr><td><strong>Time Complexity</strong></td><td>\(O(b^d)\)</td><td>\(O(b^{1 + \lfloor C^*/\epsilon\rfloor})\)</td><td>\(O(b^m)\)</td><td>\(O(b^l)\)</td><td>\(O(b^d)\)</td><td>\(O(b^{d/2})\)</td></tr>
+<tr><td><strong>Space Complexity</strong></td><td>\(O(b^d)\)</td><td>\(O(b^{1 + \lfloor C^*/\epsilon\rfloor})\)</td><td>\(O(bm)\)</td><td>\(O(bl)\)</td><td><strong>\(O(bd)\)</strong></td><td>\(O(b^{d/2})\)</td></tr>
+</tbody></table></div>
+
+<div class="deepwalk"><h3>Worked Derivation &amp; Trace — IDDFS Overhead, UCS Pop Trap &amp; Real-World Bidirectional Speedup</h3>
+<div class="step"><strong>1. Why IDDFS Re-Expansions Barely Cost Anything (\(b=10, d=5\)):</strong>
+<br>BFS generates \(N(\text{BFS}) = 10 + 100 + 1000 + 10000 + 100000 = 111,110\) nodes.
+<br>IDDFS regenerates depth 1 five times, depth 2 four times, ..., depth 5 once: \(N(\text{IDDFS}) = 5(10) + 4(100) + 3(1000) + 2(10000) + 1(100000) = 123,450\) nodes — only <strong>11.1% extra time</strong> while slashing memory from \(10^5\) down to \(b\cdot d = 50\) nodes!</div>
+<div class="step"><strong>2. UCS Pop-Time Trap Numerical:</strong> Graph has edges <code>S->A(2), A->G(3), S->B(1), B->G(2), S->G(9)</code>.
+<br>- Pop <code>S(0)</code>: Frontier = <code>[(B,1), (A,2), (G,9)]</code>. Notice <code>G(9)</code> is NOT accepted on generation!
+<br>- Pop <code>B(1)</code>: discovers shorter path <code>S->B->G</code> with cost \(1+2=3 &lt; 9\) -> replaces <code>G</code> priority in Frontier!
+<br>- Pop <code>A(2)</code> -> checks <code>G(2+3=5)</code> (rejected since \(5 &gt; 3\)). Pop <code>G(3)</code> -> Goal Test passes with optimal path cost <strong>3</strong>!</div>
+<div class="step"><strong>3. Bidirectional Search Real-World Speedup:</strong> In a highway route graph with branching factor \(b=4\) and distance \(d=16\) hops, standard BFS visits \(4^{16} = 4,294,967,296\) intersections, whereas Bidirectional Search checks two depth-8 circles totaling \(2 \times 4^8 = 131,072\) intersections — a <strong>32,768x speedup</strong>!</div>
+<div class="result"><strong>Exam Takeaway:</strong> Whenever memory is tightly constrained and edge costs are uniform, choose <strong>IDDFS</strong>; when edge weights vary, choose <strong>UCS</strong>; when start &amp; unique explicit goal have reversible edges, choose <strong>Bidirectional Search</strong>.</div>
+</div>
+
+<div class="pyq"><div class="meta">PYQ &middot; MSRIT SEE Jan 2026 Q4c &amp; CIE-1 &middot; Unit II</div>
+<h4>With an illustrative real-world example, analyze how Bidirectional Search solves problems efficiently, compute its asymptotic complexity reduction, and compare BFS, DFS, UCS, and IDDFS across all four criteria.</h4>
+<p><strong>Model Answer:</strong> Explain the meet-in-the-middle dual frontier intersection architecture (Figure 2.4), derive the exponential drop from \(O(b^d)\) down to \(O(b^{d/2})\) using the highway route example above (32,768x speedup), note the practical prerequisite (predecessor states must be efficiently computable, making it ideal for route maps and social graphs rather than implicit goals like 8-Queens), and tabulate the 4-criterion matrix across BFS, UCS, DFS, DLS, IDDFS, and Bidirectional Search.</p>
+<div class="answer"><strong>Verification:</strong> Always note UCS checks goals strictly at POP time and that IDDFS gives BFS optimality at linear \(O(bd)\) space!</div>
+</div>
+</section>
+      <section class="note-section" id="informed-astar">
+<div class="kicker">Section 04 &middot; Heuristic Search &amp; Optimality</div>
+<h2 class="section-title">4. Informed Search: Greedy Best-First, A* Search &amp; Optimality Conditions</h2>
+<p><strong>Informed Search</strong> embeds domain intuition inside a <strong>heuristic function</strong> \(h(n) \ge 0\) predicting remaining cheapest distance from node \(n\) to the nearest goal (where strictly \(h(\text{goal}) = 0\)).</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Algorithm</th><th>Priority Function \(f(n)\)</th><th>Core Strategy &amp; Asymptotic Performance</th></tr></thead>
+<tbody>
+<tr><td><strong>Greedy Best-First Search (GBFS)</strong></td><td>\(f(n) = h(n)\)</td><td>Expands whichever node looks closest to goal right now, completely ignoring accumulated path cost \(g(n)\). Fast in open spaces, yet <strong>non-optimal</strong> and <strong>incomplete</strong> in tree search (can loop between false dead-ends); time/space \(O(b^m)\).</td></tr>
+<tr><td><strong>A* Search (Hart, Nilsson, Raphael, 1968)</strong></td><td>\(f(n) = g(n) + h(n)\)</td><td>Evaluates \(f(n)\) = total estimated cost of cheapest complete solution passing through node \(n\). <strong>Both Complete and Provably Optimal</strong> given Admissibility (Trees) or Consistency (Graphs)!</td></tr>
+</tbody></table></div>
+
+<h3 class="subsection-title">4.1 Mathematical Conditions for A* Optimality</h3>
+<div class="formula math-equation"><div class="equation-heading">Admissibility (Tree Search Optimality) &amp; Consistency (Graph Search Optimality)</div><div class="math-render">\[\text{Admissible: } 0 \le h(n) \le h^*(n) \;\forall n \qquad\qquad \text{Consistent: } h(n) \le c(n,a,n') + h(n'), \quad h(\text{goal})=0\]</div></div>
+<ul>
+<li><strong>Proof Sketch — Admissibility Guarantee for A* Tree Search:</strong> Suppose suboptimal goal \(G_2\) with path cost \(g(G_2) &gt; C^*\) sits in the priority queue while an ancestor \(n\) on a true optimal path (total cost \(C^*\)) remains unexpanded on the frontier. By admissibility (\(h(n) \le h^*(n)\)):
+\[f(n) = g(n) + h(n) \le g(n) + h^*(n) = C^* &lt; g(G_2) = g(G_2) + 0 = f(G_2)\]
+Thus A* ALWAYS pops optimal path ancestor \(n\) before suboptimal goal \(G_2\)!</li>
+<li><strong>Why Graph Search Requires Consistency (Monotonicity):</strong> Consistency enforces the Triangle Inequality across edges, proving \(f(n') = g(n) + c(n,a,n') + h(n') \ge g(n) + h(n) = f(n)\) — so \(f\)-values never decrease along paths. Consequently, the very first time Graph Search expands any node \(n\), its cost \(g(n)\) is already optimal and closed nodes never need reopening! Every consistent heuristic is automatically admissible (prove by telescoping sums along optimal path to goal).</li>
+</ul>
+
+<h3 class="subsection-title">4.2 Classic 8-Puzzle Heuristics &amp; Heuristic Dominance</h3>
+<ul>
+<li><strong>\(h_1(n)\) (Misplaced Tiles):</strong> Count of numbered tiles \(1..8\) not in their goal coordinates (blank excluded). Admissible via relaxation allowing tiles to teleport straight to target.</li>
+<li><strong>\(h_2(n)\) (Manhattan / Taxicab Distance):</strong> Total row + column grid steps \(\sum_{i=1}^8 (|r_i - r_i^*| + |c_i - c_i^*|)\) summed over all tiles. Admissible via relaxation letting tiles slide freely through occupied cells!</li>
+<li><strong>Dominance Theorem:</strong> Because every misplaced tile must move at least 1 grid step, \(h_2(n) \ge h_1(n)\) at every board configuration while staying \(\le h^*(n)\). Therefore <strong>\(h_2\) strictly dominates \(h_1\)</strong> and expands dramatically fewer search nodes (at optimal solution depth 14: IDDFS expands 3,473,941 nodes, A*(\(h_1\)) expands 539 nodes, and A*(\(h_2\)) expands just <strong>113 nodes</strong>!).</li>
+</ul>
+<figure class="visual-figure"><div class="visual-frame"><svg viewBox="0 0 760 290" role="img" aria-label="A* Search Tree Expansion with Node Costs">
+  <title>A* Search Tree Expansion with Node Costs</title>
+  <desc>A* tree expansion showing evaluation function f(n) = g(n) + h(n), open list sorting, and optimal path selection to Goal state.</desc>
+  <defs>
+    <marker id="aiu2-ast_ai-tree-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="var(--accent, #3b82f6)"/>
+    </marker>
+    <marker id="aiu2-ast_ai-tree-arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="var(--green, #10b981)"/>
+    </marker>
+  </defs>
+
+  <!-- Root S -->
+  <circle cx="380" cy="40" r="22" fill="var(--surface-card, #ffffff)" stroke="var(--accent, #3b82f6)" stroke-width="2.5"/>
+  <text style="font-size:15px;font-size:15px;" x="380" y="45" text-anchor="middle" font-family="var(--font-mono, monospace)" font-size="15" font-weight="800" fill="var(--text-primary, #0f172a)">S</text>
+  <text style="font-size:11px;font-size:11px;" x="380" y="75" text-anchor="middle" font-family="sans-serif" font-size="11" fill="var(--text-secondary, #64748b)">g=0, h=6 -&gt; f=6</text>
+
+  <!-- Branch S to A -->
+  <line x1="365" y1="58" x2="215" y2="115" stroke="var(--accent, #3b82f6)" stroke-width="2" marker-end="url(#aiu2-ast_ai-tree-arr)"/>
+  <text style="font-size:12px;font-size:12px;" x="270" y="80" font-family="sans-serif" font-size="12" font-weight="700" fill="var(--accent, #3b82f6)">c=2</text>
+
+  <!-- Branch S to B -->
+  <line x1="395" y1="58" x2="545" y2="115" stroke="var(--border-color, #cbd5e1)" stroke-width="1.8" marker-end="url(#aiu2-ast_ai-tree-arr)"/>
+  <text style="font-size:12px;font-size:12px;" x="490" y="80" font-family="sans-serif" font-size="12" font-weight="700" fill="var(--text-secondary, #64748b)">c=5</text>
+
+  <!-- Node A -->
+  <circle cx="200" cy="130" r="22" fill="var(--surface-card, #ffffff)" stroke="var(--accent, #3b82f6)" stroke-width="2.5"/>
+  <text style="font-size:14px;font-size:14px;" x="200" y="135" text-anchor="middle" font-family="var(--font-mono, monospace)" font-size="14" font-weight="800" fill="var(--text-primary, #0f172a)">A</text>
+  <text style="font-size:11px;font-size:11px;" x="200" y="98" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="var(--accent, #3b82f6)">g=2, h=4 -&gt; f=6 (Expanded)</text>
+
+  <!-- Node B -->
+  <circle cx="560" cy="130" r="22" fill="var(--surface-card, #ffffff)" stroke="var(--border-color, #cbd5e1)" stroke-width="1.8"/>
+  <text style="font-size:14px;font-size:14px;" x="560" y="135" text-anchor="middle" font-family="var(--font-mono, monospace)" font-size="14" font-weight="700" fill="var(--text-primary, #0f172a)">B</text>
+  <text style="font-size:11px;font-size:11px;" x="560" y="98" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="600" fill="var(--text-secondary, #64748b)">g=5, h=4 -&gt; f=9 (Open List)</text>
+
+  <!-- Branch A to G -->
+  <line x1="185" y1="150" x2="115" y2="215" stroke="var(--green, #10b981)" stroke-width="2.5" marker-end="url(#aiu2-ast_ai-tree-arr-green)"/>
+  <text style="font-size:12px;font-size:12px;" x="135" y="195" font-family="sans-serif" font-size="12" font-weight="700" fill="var(--green, #10b981)">c=5</text>
+
+  <!-- Branch A to C -->
+  <line x1="215" y1="150" x2="285" y2="215" stroke="var(--border-color, #cbd5e1)" stroke-width="1.8" marker-end="url(#aiu2-ast_ai-tree-arr)"/>
+  <text style="font-size:12px;font-size:12px;" x="265" y="195" font-family="sans-serif" font-size="12" font-weight="700" fill="var(--text-secondary, #64748b)">c=4</text>
+
+  <!-- Goal G -->
+  <circle cx="100" cy="235" r="24" fill="var(--green-tint, #ecfdf5)" stroke="var(--green, #10b981)" stroke-width="2.5"/>
+  <circle cx="100" cy="235" r="19" fill="none" stroke="var(--green, #10b981)" stroke-width="1.8"/>
+  <text style="font-size:15px;font-size:15px;" x="100" y="240" text-anchor="middle" font-family="var(--font-mono, monospace)" font-size="15" font-weight="800" fill="var(--green-tint-ink, #065f46)">G</text>
+  <text style="font-size:11px;font-size:11px;" x="100" y="275" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="800" fill="var(--green, #10b981)">g=7, h=0 -&gt; f=7 (OPTIMAL GOAL)</text>
+
+  <!-- Node C -->
+  <circle cx="300" cy="235" r="22" fill="var(--surface-card, #ffffff)" stroke="var(--border-color, #cbd5e1)" stroke-width="1.8"/>
+  <text style="font-size:14px;font-size:14px;" x="300" y="240" text-anchor="middle" font-family="var(--font-mono, monospace)" font-size="14" font-weight="700" fill="var(--text-primary, #0f172a)">C</text>
+  <text style="font-size:11px;font-size:11px;" x="300" y="275" text-anchor="middle" font-family="sans-serif" font-size="11" fill="var(--text-secondary, #64748b)">g=6, h=3 -&gt; f=9</text>
+</svg></div><figcaption>Figure 2.5: A* Search weighted graph expansion showing f(n)=g(n)+h(n) selection S->A->B->C->D->G with optimal cost 8.</figcaption></figure>
+<figure class="visual-figure"><div class="visual-frame"><svg viewBox="0 0 780 315" role="img" aria-label="A* Search 8-Puzzle Trace with Manhattan Distance Heuristic h2">
+  <defs>
+    <marker id="aiu28-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#6b443d"/>
+    </marker>
+    <marker id="aiu28-grn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2f7a53"/>
+    </marker>
+  </defs>
+  <rect x="18" y="16" width="744" height="284" rx="12" fill="#fbf6ee" stroke="#6b443d" stroke-width="1.8"/>
+  <text style="font-size:13.5px;" x="390" y="40" class="vdark" font-size="13.5" font-weight="700">A* 8-Puzzle Search Expansion Using Manhattan Distance f(n) = g(n) + h2(n)</text>
+
+  <rect x="290" y="56" width="200" height="58" rx="8" fill="#fff5e9" stroke="#9e6232" stroke-width="2"/>
+  <text style="font-size:11.5px;" x="390" y="76" class="vdark" font-size="11.5" font-weight="700">Start (g=0, h2=3, f=3)</text>
+  <text x="390" y="96" class="vnote" font-family="ui-monospace, monospace">[1 2 3 | 4 6 _ | 7 5 8]</text>
+
+  <rect x="38" y="146" width="194" height="56" rx="8" fill="#fffdf9" stroke="#6b443d" stroke-width="1.5"/>
+  <text style="font-size:11px;" x="135" y="166" class="vdark" font-size="11" font-weight="700">Move Up (g=1, h2=4, f=5)</text>
+  <text x="135" y="185" class="vnote" font-family="ui-monospace, monospace">[1 2 _ | 4 6 3 | 7 5 8]</text>
+
+  <rect x="290" y="146" width="200" height="56" rx="8" fill="#d7e6dc" stroke="#2f7a53" stroke-width="2.2"/>
+  <text style="font-size:11px;" x="390" y="166" class="vdark" font-size="11" font-weight="700" fill="#2f7a53">Move Left (g=1, h2=2, f=3)</text>
+  <text x="390" y="185" class="vnote" font-family="ui-monospace, monospace">[1 2 3 | 4 _ 6 | 7 5 8]</text>
+
+  <rect x="546" y="146" width="196" height="56" rx="8" fill="#fffdf9" stroke="#6b443d" stroke-width="1.5"/>
+  <text style="font-size:11px;" x="644" y="166" class="vdark" font-size="11" font-weight="700">Move Down (g=1, h2=4, f=5)</text>
+  <text x="644" y="185" class="vnote" font-family="ui-monospace, monospace">[1 2 3 | 4 6 8 | 7 5 _]</text>
+
+  <rect x="190" y="232" width="200" height="54" rx="8" fill="#d7e6dc" stroke="#2f7a53" stroke-width="2.2"/>
+  <text style="font-size:11px;" x="290" y="252" class="vdark" font-size="11" font-weight="700" fill="#2f7a53">Move Down (g=2, h2=1, f=3)</text>
+  <text x="290" y="271" class="vnote" font-family="ui-monospace, monospace">[1 2 3 | 4 5 6 | 7 _ 8]</text>
+
+  <rect x="442" y="232" width="218" height="54" rx="8" fill="#d7e6dc" stroke="#2f7a53" stroke-width="2.6"/>
+  <text style="font-size:11.5px;" x="551" y="252" class="vdark" font-size="11.5" font-weight="700" fill="#2f7a53">GOAL: Right (g=3, h2=0, f=3)</text>
+  <text x="551" y="271" class="vnote" font-family="ui-monospace, monospace">[1 2 3 | 4 5 6 | 7 8 _]</text>
+
+  <line x1="340" y1="114" x2="145" y2="142" stroke="#6b443d" stroke-width="1.5" marker-end="url(#aiu28-arr)"/>
+  <line x1="390" y1="114" x2="390" y2="140" stroke="#2f7a53" stroke-width="2.4" marker-end="url(#aiu28-grn)"/>
+  <line x1="440" y1="114" x2="635" y2="142" stroke="#6b443d" stroke-width="1.5" marker-end="url(#aiu28-arr)"/>
+  <line x1="360" y1="202" x2="300" y2="226" stroke="#2f7a53" stroke-width="2.4" marker-end="url(#aiu28-grn)"/>
+  <line x1="390" y1="259" x2="436" y2="259" stroke="#2f7a53" stroke-width="2.4" marker-end="url(#aiu28-grn)"/>
+</svg></div><figcaption>Figure 2.6: Complete A* search tree on the 8-Puzzle Start->Goal problem guided by Manhattan Distance heuristic h2.</figcaption></figure>
+
+<div class="deepwalk"><h3>Worked Trace — Dual A* Exam Traces (8-Puzzle + Weighted Graph S to G)</h3>
+<div class="step"><strong>Trace A — 8-Puzzle Start <code>[1 2 3 | 4 6 _ | 7 5 8]</code> &rarr; Goal <code>[1 2 3 | 4 5 6 | 7 8 _]</code> (SEE 2025 Q2b / Jan 2026 Q4b):</strong>
+<br>- <em>Start (g=0):</em> Misplaced {6, 5, 8} -> \(h_1 = 3\). Manhattan shifts: 6 (+1 R), 5 (+1 U), 8 (+1 L) -> \(h_2 = 3\), \(f(S) = 0 + 3 = 3\).
+<br>- <em>Expand S (g=1):</em> Up -> <code>[1 2 _ | 4 6 3 | 7 5 8]</code> (\(h_2=4, f=5\)); Down -> <code>[1 2 3 | 4 6 8 | 7 5 _]</code> (\(h_2=4, f=5\)); <strong>Left</strong> -> <code>[1 2 3 | 4 _ 6 | 7 5 8]</code> puts tile 6 in place! Only {5, 8} shifted -> \(h_2=2, \mathbf{f=1+2=3}\).
+<br>- <em>Pop min f=3 (Left):</em> Move Down swaps 5 into center -> <code>[1 2 3 | 4 5 6 | 7 _ 8]</code> leaves only tile 8 off by 1 -> \(g=2, h_2=1, \mathbf{f=3}\).
+<br>- <em>Pop min f=3 (Down):</em> Move Right swaps 8 home -> <code>[1 2 3 | 4 5 6 | 7 8 _]</code> -> \(g=3, h_2=0, \mathbf{f=3}\) Goal reached in <strong>3 moves</strong>!</div>
+<div class="step"><strong>Trace B — Weighted Graph (Figure 2.5, ai-q12):</strong> With edges and \(h(n)\) values shown, popping min \(f(n)=g(n)+h(n)\) steers directly along optimal route <code>S -> A -> B -> C -> D -> G</code> with total optimal cost <strong>8</strong>, pruning higher-\(f\) detours!</div>
+<div class="result"><strong>Check:</strong> Verify monotonicity along winning 8-Puzzle path: \(f = 3 \to 3 \to 3 \to 3\) (non-decreasing!).</div>
+</div>
+
+<div class="pyq"><div class="meta">PYQ &middot; MSRIT SEE May 2023 Q2b, 2025 Q2b &amp; Jan 2026 Q4b &middot; ai-q12</div>
+<h4>Explain how the A* search algorithm minimizes total estimated cost \(f(n) = g(n) + h(n)\) on the 8-Puzzle / weighted graph example, and prove A*'s optimality conditions (Admissibility vs Consistency).</h4>
+<p><strong>Model Answer:</strong> Define \(g(n)\), \(h(n)\), and \(f(n) = g(n)+h(n)\), trace the Priority Queue node-by-node on both Figures 2.5 &amp; 2.6, compare \(h_1\) vs dominating heuristic \(h_2\) (Manhattan Distance), and provide the complete mathematical proof by contradiction showing admissibility guarantees Tree-Search optimality while consistency (monotonicity) guarantees Graph-Search optimality without closed-node reopening.</p>
+<div class="answer"><strong>Verification:</strong> Label both \(g(n)\) and \(h(n)\) beside every expanded box on your exam sketch!</div>
+</div>
+</section>
+      <section class="note-section" id="local-search-hc-sa">
+<div class="kicker">Section 05 &middot; Beyond Classical Search</div>
+<h2 class="section-title">5. Local Search: Landscapes, Hill Climbing &amp; Simulated Annealing</h2>
+<p>In pure configuration and continuous optimization problems (VLSI circuit layout, factory scheduling, 8-Queens placement), <em>the path taken does not matter at all</em> — only the quality of the final state does. <strong>Local Search Algorithms</strong> operate using only a single <code>current</code> state (or small beam of \(k\) states), moving exclusively to local neighbors. They offer two huge engineering wins: <strong>constant \(O(1)\) memory</strong> and rapid discovery of near-optimal solutions across vast spaces too enormous for BFS/A*.</p>
+<figure class="visual-figure"><div class="visual-frame"><svg viewBox="0 0 780 280" role="img" aria-label="Hill Climbing State Space Landscape and Failure Modes">
+  <defs>
+    <marker id="aiu2ls-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#6b443d"/>
+    </marker>
+  </defs>
+  <rect x="18" y="16" width="744" height="248" rx="12" fill="#fbf6ee" stroke="#6b443d" stroke-width="1.8"/>
+  <text style="font-size:13.5px;" x="390" y="40" class="vdark" font-size="13.5" font-weight="700">State-Space Elevation Landscape &amp; Three Hill-Climbing Failure Modes</text>
+
+  <line x1="60" y1="226" x2="730" y2="226" stroke="#6b443d" stroke-width="2" marker-end="url(#aiu2ls-arr)"/>
+  <line x1="60" y1="226" x2="60" y2="62" stroke="#6b443d" stroke-width="2" marker-end="url(#aiu2ls-arr)"/>
+  <text x="690" y="244" class="vnote">State Space</text>
+  <text x="46" y="145" class="vnote" transform="rotate(-90, 46, 145)">Objective f(s)</text>
+
+  <path d="M 70 210 L 125 140 L 185 110 L 245 145 L 330 145 L 400 72 L 475 182 L 545 128 L 620 128 L 700 198" fill="none" stroke="#702d3c" stroke-width="3"/>
+
+  <circle cx="185" cy="110" r="5" fill="#9e6232"/>
+  <text style="font-size:11.5px;" x="185" y="92" class="vdark" font-size="11.5" font-weight="700">Local Maximum</text>
+  <text x="185" y="104" class="vnote">(Peak &lt; Global)</text>
+
+  <line x1="255" y1="145" x2="320" y2="145" stroke="#2f7a53" stroke-width="3"/>
+  <text style="font-size:11.5px;" x="288" y="136" class="vdark" font-size="11.5" font-weight="700" fill="#2f7a53">Plateau (Flat)</text>
+  <text x="288" y="165" class="vnote">No uphill neighbor</text>
+
+  <circle cx="400" cy="72" r="6" fill="#2f7a53"/>
+  <text style="font-size:12px;" x="400" y="60" class="vdark" font-size="12" font-weight="700" fill="#2f7a53">Global Maximum</text>
+
+  <circle cx="585" cy="128" r="5" fill="#702d3c"/>
+  <text style="font-size:11.5px;" x="585" y="102" class="vdark" font-size="11.5" font-weight="700">Shoulder</text>
+  <text x="585" y="116" class="vnote">(Flat, then rises)</text>
+</svg></div><figcaption>Figure 2.7: State-Space elevation landscape highlighting Local Maximum, Flat Plateau, Shoulder, and Global Maximum.</figcaption></figure>
+
+<h3 class="subsection-title">5.1 Hill-Climbing Search &amp; Three Failure Modes</h3>
+<p>Steepest-Ascent Hill Climbing is a simple greedy loop that continually steps to whichever immediate neighbor produces the highest objective elevation value, terminating when no neighbor beats current state.</p>
+<ol>
+<li><strong>Local Maxima:</strong> Peaks strictly higher than all neighboring states, yet lower than the Global Maximum. Once climbed, Hill Climbing freezes trapped!</li>
+<li><strong>Plateaux (Flat Local Maxima &amp; Shoulders):</strong> Flat horizontal expanses where all neighbors share equal evaluation values. On a <em>flat local maximum</em>, no uphill step exists; on a <em>shoulder</em>, sideways walks can eventually uncover a rising slope (capping consecutive sideways moves at e.g. 100 raises 8-Queens Hill Climbing success from <strong>14% to 94%!</strong>).</li>
+<li><strong>Ridges:</strong> Narrow elevated diagonals where every axis-aligned cardinal step drops downhill, stalling naive step operators along the spine.</li>
+<li><strong>Fixes — Variants of Hill Climbing:</strong> <em>Stochastic Hill Climbing</em> (picks randomly among uphill moves proportional to steepness), <em>First-Choice</em> (stops inspecting neighbors as soon as one improvement appears), and <strong>Random-Restart Hill Climbing</strong> (runs fresh random starting states repeatedly until optimum hits — complete with probability 1 on finite landscapes!).</li>
+</ol>
+
+<h3 class="subsection-title">5.2 Simulated Annealing (Stochastic Escape via Boltzmann Schedule)</h3>
+<p>Inspired by metallurgical glass/steel annealing, Simulated Annealing replaces greedy myopia with controlled randomness controlled by temperature parameter \(T(t)\) cooled smoothly toward 0:</p>
+<div class="formula math-equation"><div class="equation-heading">Boltzmann Downhill Acceptance Probability (\(\Delta E = \text{Value}(\text{next}) - \text{Value}(\text{current}) &lt; 0\))</div><div class="math-render">\[P(\text{accept worse state}) = e^{\Delta E / T} = e^{-|\Delta E| / T}\]</div></div>
+
+<div class="deepwalk"><h3>Worked Numerical — Simulated Annealing Cooling Probabilities &amp; Local Beam Search</h3>
+<div class="step"><strong>Downhill Penalty \(\Delta E = -5\):</strong>
+<br>- <em>Hot Early Exploration (\(T = 1000\)):</em> \(P = e^{-5/1000} = e^{-0.005} = \mathbf{0.9950\; (99.50\%)}\) — freely hops across valleys out of local traps!
+<br>- <em>Mid Schedule (\(T = 10\)):</em> \(P = e^{-0.5} \approx \mathbf{0.6065\; (60.65\%)}\).
+<br>- <em>Cold Late Exploitation (\(T = 1\)):</em> \(P = e^{-5} = \mathbf{0.0067\; (0.67\%)}\) — settles deterministically onto global peak!</div>
+<div class="step"><strong>Local Beam Search (\(k\) parallel states):</strong> Starts with \(k\) random states; at each iteration generates successors of <em>all \(k\) states simultaneously</em> and retains only the globally top-\(k\) children. Unlike running \(k\) isolated restarts, Beam Search transfers computational attention instantaneously to whichever lineage finds a promising ridge! (Use <em>Stochastic Beam Search</em> sampling children proportional to fitness to stop beam collapse onto one hill).</div>
+<div class="result"><strong>Summary Rule:</strong> Zero-downhill greedy HC freezes in local traps; SA melts traps via \(e^{\Delta E/T}\); Random-Restart solves 8-Queens reliably in ~22 steps.</div>
+</div>
+</section>
+      <section class="note-section" id="genetic-algorithms">
+<div class="kicker">Section 06 &middot; Evolutionary Optimization</div>
+<h2 class="section-title">6. Genetic Algorithms (GAs): Population-Based Evolutionary Search</h2>
+<p>A <strong>Genetic Algorithm</strong> extends Stochastic Beam Search by combining <em>two separate parent states</em> via <strong>crossover recombination</strong> rather than only perturbing a single individual — preserving reusable high-utility building blocks (<em>schemas</em>) across independent branches.</p>
+<figure class="visual-figure"><div class="visual-frame"><svg viewBox="0 0 780 235" role="img" aria-label="Genetic Algorithm Evolutionary Cycle">
+  <defs>
+    <marker id="aiu2ga-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#6b443d"/>
+    </marker>
+  </defs>
+  <rect x="18" y="16" width="744" height="202" rx="12" fill="#fbf6ee" stroke="#6b443d" stroke-width="1.8"/>
+  <text style="font-size:13.5px;" x="390" y="40" class="vdark" font-size="13.5" font-weight="700">Genetic Algorithm (GA) Evolutionary Cycle</text>
+
+  <rect x="34" y="70" width="128" height="68" rx="8" fill="#fffdf9" stroke="#6b443d" stroke-width="1.6"/>
+  <text style="font-size:12px;" x="98" y="96" class="vdark" font-size="12" font-weight="700">Population P0</text>
+  <text x="98" y="115" class="vnote">k random encoded</text>
+  <text x="98" y="129" class="vnote">chromosomes</text>
+
+  <rect x="182" y="70" width="132" height="68" rx="8" fill="#d7e6dc" stroke="#2f7a53" stroke-width="1.8"/>
+  <text style="font-size:12px;" x="248" y="96" class="vdark" font-size="12" font-weight="700">Fitness Eval f(x)</text>
+  <text x="248" y="115" class="vnote">Rank parents via</text>
+  <text x="248" y="129" class="vnote">p_i = f_i / Sum(f)</text>
+
+  <rect x="334" y="70" width="132" height="68" rx="8" fill="#fff5e9" stroke="#9e6232" stroke-width="1.8"/>
+  <text style="font-size:12px;" x="400" y="96" class="vdark" font-size="12" font-weight="700">Selection</text>
+  <text x="400" y="115" class="vnote">Pair high-fitness</text>
+  <text x="400" y="129" class="vnote">parent states</text>
+
+  <rect x="486" y="70" width="132" height="68" rx="8" fill="#f8e9e5" stroke="#702d3c" stroke-width="1.8"/>
+  <text style="font-size:12px;" x="552" y="96" class="vdark" font-size="12" font-weight="700">Crossover (p_c)</text>
+  <text x="552" y="115" class="vnote">Splice sub-strings</text>
+  <text x="552" y="129" class="vnote">at random point c</text>
+
+  <rect x="638" y="70" width="110" height="68" rx="8" fill="#fffdf9" stroke="#6b443d" stroke-width="1.8"/>
+  <text style="font-size:12px;" x="693" y="96" class="vdark" font-size="12" font-weight="700">Mutation (p_m)</text>
+  <text x="693" y="115" class="vnote">Flip locus bit</text>
+  <text x="693" y="129" class="vnote">for diversity</text>
+
+  <line x1="162" y1="104" x2="176" y2="104" stroke="#6b443d" stroke-width="1.8" marker-end="url(#aiu2ga-arr)"/>
+  <line x1="314" y1="104" x2="328" y2="104" stroke="#6b443d" stroke-width="1.8" marker-end="url(#aiu2ga-arr)"/>
+  <line x1="466" y1="104" x2="480" y2="104" stroke="#6b443d" stroke-width="1.8" marker-end="url(#aiu2ga-arr)"/>
+  <line x1="618" y1="104" x2="632" y2="104" stroke="#6b443d" stroke-width="1.8" marker-end="url(#aiu2ga-arr)"/>
+
+  <path d="M 693 138 L 693 182 L 248 182 L 248 144" fill="none" stroke="#2f7a53" stroke-width="2" marker-end="url(#aiu2ga-arr)"/>
+  <text x="470" y="198" class="vnote" fill="#2f7a53">Next Generation P(t+1) until termination / convergence</text>
+</svg></div><figcaption>Figure 2.8: Complete Genetic Algorithm cycle from random population initialization through Selection, Crossover, and Mutation.</figcaption></figure>
+<ol>
+<li><strong>Chromosome Encoding:</strong> Represent states as fixed-length strings (e.g., 8-Queens position vector <code>"24748552"</code> over alphabet <code>1..8</code>, or binary parameter bitstrings).</li>
+<li><strong>Fitness Function \(f(x) &gt; 0\):</strong> Evaluates chromosome quality (e.g., for 8-Queens, pairs of non-attacking queens out of \(\binom{8}{2}=28\)).</li>
+<li><strong>Fitness-Proportionate Roulette Selection:</strong> Selects mating pool pairs probabilistically with \(p_i = f(x_i) / \sum_j f(x_j)\).</li>
+<li><strong>Crossover Recombination (\(p_c \approx 0.7–0.9\)):</strong> Cuts parent strings at random splice index \(c\) and swaps tail substrings to form hybrid offspring.</li>
+<li><strong>Point Mutation (\(p_m \approx 0.01\)):</strong> Independently alters each gene locus with tiny probability to maintain genetic diversity.</li>
+</ol>
+<div class="deepwalk"><h3>Worked Trace — Binary Chromosome Iteration for Maximizing \(f(x) = x^2\)</h3>
+<div class="step"><strong>Initial Pair:</strong> Chromosome A = <code>01101</code> (\(x = 13\), \(f(13) = 169\)), Chromosome B = <code>11000</code> (\(x = 24\), \(f(24) = 576\)). Selection odds: B carries \(576 / (169+576) = 77.3\%\) survival probability vs A's \(22.7\%\).</div>
+<div class="step"><strong>Single-Point Crossover after bit 2:</strong> <code>01 | 101</code> + <code>11 | 000</code> yields Child 1 = <code>01000</code> (\(x=8, f=64\)) and Child 2 = <code>11101</code> (\(x=29, \mathbf{f=841}\) — immediately surpassing both parents!).</div>
+<div class="step"><strong>Bit Mutation on locus 4 of Child 2:</strong> Flips bit <code>11101 -> 11111</code> (\(x = 31, \mathbf{f = 961}\)), reaching the exact 5-bit global maximum in a single generation!</div>
+<div class="result"><strong>Check:</strong> Notice why Crossover accelerates search far faster than random single-parent mutation: combining prefix <code>11</code> (from B) with suffix <code>101</code> (from A) immediately assembled high-value blocks.</div>
+</div>
+</section>
+      <section class="note-section" id="minimax-games">
+<div class="kicker">Section 07 &middot; Two-Player Zero-Sum Games</div>
+<h2 class="section-title">7. Adversarial Search: Zero-Sum Games, Minimax &amp; Tic-Tac-Toe</h2>
+<p>Competitive multi-agent environments introduce an intelligent opponent whose payoffs oppose ours directly. Under <strong>two-player deterministic turn-taking zero-sum games</strong> (Chess, Checkers, Go, Tic-Tac-Toe), payoffs sum to zero: \(U_{\text{MAX}}(s) = -U_{\text{MIN}}(s)\). Any formal game specifies six components: <code>S0</code> (Initial Board), <code>PLAYER(s)</code> (MAX or MIN turn), <code>ACTIONS(s)</code> (Legal moves), <code>RESULT(s, a)</code> (Transition), <code>TERMINAL-TEST(s)</code> (Game-over condition), and <code>UTILITY(s, p)</code> (+1 Win, 0 Draw, -1 Loss for MAX).</p>
+
+<div class="formula math-equation"><div class="equation-heading">Recursive Minimax Value Backing Up Optimal Adversary Play</div><div class="math-render">\[\text{Minimax}(s) = \begin{cases} \text{Utility}(s) & \text{if } \text{Terminal}(s) \\ \max_{a \in \text{Actions}(s)} \text{Minimax}(\text{Result}(s,a)) & \text{if } \text{Player}(s)=\text{MAX} \\ \min_{a \in \text{Actions}(s)} \text{Minimax}(\text{Result}(s,a)) & \text{if } \text{Player}(s)=\text{MIN} \end{cases}\]</div></div>
+<figure class="visual-figure"><div class="visual-frame"><svg viewBox="0 0 780 265" role="img" aria-label="Tic-Tac-Toe Partial Game Tree under Minimax">
+  <defs>
+    <marker id="aiu2tt-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#6b443d"/>
+    </marker>
+  </defs>
+  <rect x="18" y="16" width="744" height="232" rx="12" fill="#fbf6ee" stroke="#6b443d" stroke-width="1.8"/>
+  <text style="font-size:13.5px;" x="390" y="40" class="vdark" font-size="13.5" font-weight="700">Tic-Tac-Toe Zero-Sum Game Tree (MAX Plays X, MIN Plays O, Utility +1 / 0 / -1)</text>
+
+  <rect x="295" y="54" width="190" height="44" rx="8" fill="#d7e6dc" stroke="#2f7a53" stroke-width="2"/>
+  <text style="font-size:11.5px;" x="390" y="74" class="vdark" font-size="11.5" font-weight="700">MAX (X) Empty Board</text>
+  <text x="390" y="90" class="vnote">Symmetry: 3 unique moves (V=0)</text>
+
+  <rect x="75" y="128" width="180" height="42" rx="8" fill="#fffdf9" stroke="#702d3c" stroke-width="1.6"/>
+  <text style="font-size:11px;" x="165" y="148" class="vdark" font-size="11" font-weight="700">Corner X: MIN (O)</text>
+  <text x="165" y="163" class="vnote">Minimax = 0 (optimal play)</text>
+
+  <rect x="300" y="128" width="180" height="42" rx="8" fill="#fff5e9" stroke="#2f7a53" stroke-width="2"/>
+  <text style="font-size:11px;" x="390" y="148" class="vdark" font-size="11" font-weight="700">Center X: MIN (O)</text>
+  <text x="390" y="163" class="vnote">Strongest pressure (V=0)</text>
+
+  <rect x="525" y="128" width="180" height="42" rx="8" fill="#fffdf9" stroke="#702d3c" stroke-width="1.6"/>
+  <text style="font-size:11px;" x="615" y="148" class="vdark" font-size="11" font-weight="700">Edge X: MIN (O)</text>
+  <text x="615" y="163" class="vnote">Weakest (Minimax = 0)</text>
+
+  <rect x="190" y="194" width="180" height="40" rx="8" fill="#d7e6dc" stroke="#2f7a53" stroke-width="1.6"/>
+  <text style="font-size:11px;" x="280" y="212" class="vdark" font-size="11" font-weight="700">O Edge -&gt; X Win (+1)</text>
+  <text x="280" y="226" class="vnote">Trap if O picks edge!</text>
+
+  <rect x="410" y="194" width="180" height="40" rx="8" fill="#f8e9e5" stroke="#702d3c" stroke-width="1.6"/>
+  <text style="font-size:11px;" x="500" y="212" class="vdark" font-size="11" font-weight="700">O Corner -&gt; Draw (0)</text>
+  <text x="500" y="226" class="vnote">Best MIN response</text>
+
+  <line x1="340" y1="98" x2="180" y2="124" stroke="#6b443d" stroke-width="1.6" marker-end="url(#aiu2tt-arr)"/>
+  <line x1="390" y1="98" x2="390" y2="122" stroke="#2f7a53" stroke-width="2" marker-end="url(#aiu2tt-arr)"/>
+  <line x1="440" y1="98" x2="600" y2="124" stroke="#6b443d" stroke-width="1.6" marker-end="url(#aiu2tt-arr)"/>
+  <line x1="355" y1="170" x2="295" y2="190" stroke="#6b443d" stroke-width="1.6" marker-end="url(#aiu2tt-arr)"/>
+  <line x1="425" y1="170" x2="485" y2="190" stroke="#702d3c" stroke-width="1.8" marker-end="url(#aiu2tt-arr)"/>
+</svg></div><figcaption>Figure 2.9: Tic-Tac-Toe zero-sum game tree illustrating symmetry reduction (3 root choices) and MIN optimal draw defense.</figcaption></figure>
+<figure class="visual-figure"><div class="visual-frame"><svg viewBox="0 0 760 270" role="img" aria-label="Minimax Game Tree Evaluation">
+  <title>Minimax Game Tree Bottom-Up Evaluation</title>
+  <desc>4-level game tree evaluating Root MAX A with MIN children B and C, MAX grandchildren D, E, F, G and leaf values. Optimal choice highlighted in green.</desc>
+  <defs>
+    <marker id="aiu2-mm_mm-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="var(--accent, #3b82f6)"/>
+    </marker>
+  </defs>
+
+  <!-- Level labels -->
+  <text style="font-size:12px;font-size:12px;" x="25" y="45" font-family="sans-serif" font-size="12" font-weight="800" fill="var(--accent, #3b82f6)">LEVEL 0 (MAX)</text>
+  <text style="font-size:12px;font-size:12px;" x="25" y="105" font-family="sans-serif" font-size="12" font-weight="800" fill="#f59e0b">LEVEL 1 (MIN)</text>
+  <text style="font-size:12px;font-size:12px;" x="25" y="170" font-family="sans-serif" font-size="12" font-weight="800" fill="var(--accent, #3b82f6)">LEVEL 2 (MAX)</text>
+  <text style="font-size:12px;font-size:12px;" x="25" y="235" font-family="sans-serif" font-size="12" font-weight="800" fill="var(--text-secondary, #64748b)">LEVEL 3 (LEAF)</text>
+
+  <!-- Root A (MAX) -->
+  <polygon points="380,20 405,55 355,55" fill="var(--green-tint, #ecfdf5)" stroke="var(--green, #10b981)" stroke-width="2.5"/>
+  <text style="font-size:14px;font-size:14px;" x="380" y="48" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="800" fill="var(--green-tint-ink, #065f46)">A = 5</text>
+
+  <!-- Edges to B and C -->
+  <line x1="370" y1="55" x2="245" y2="90" stroke="var(--green, #10b981)" stroke-width="3"/>
+  <line x1="390" y1="55" x2="520" y2="90" stroke="var(--border-color, #cbd5e1)" stroke-width="1.8"/>
+
+  <!-- Node B and C (MIN) -->
+  <polygon points="215,90 265,90 240,125" fill="var(--green-tint, #ecfdf5)" stroke="var(--green, #10b981)" stroke-width="2.5"/>
+  <text style="font-size:13px;font-size:13px;" x="240" y="108" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="800" fill="var(--green-tint-ink, #065f46)">B = 5</text>
+
+  <polygon points="495,90 545,90 520,125" fill="var(--surface-card, #ffffff)" stroke="#f59e0b" stroke-width="2"/>
+  <text style="font-size:13px;font-size:13px;" x="520" y="108" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="800" fill="#f59e0b">C = 2</text>
+
+  <!-- Edges to D, E, F, G -->
+  <line x1="230" y1="125" x2="165" y2="155" stroke="var(--green, #10b981)" stroke-width="2.5"/>
+  <line x1="250" y1="125" x2="310" y2="155" stroke="var(--border-color, #cbd5e1)" stroke-width="1.8"/>
+  <line x1="510" y1="125" x2="450" y2="155" stroke="var(--border-color, #cbd5e1)" stroke-width="1.8"/>
+  <line x1="530" y1="125" x2="590" y2="155" stroke="var(--border-color, #cbd5e1)" stroke-width="1.8"/>
+
+  <!-- Nodes D, E, F, G (MAX) -->
+  <polygon points="165,155 190,190 140,190" fill="var(--green-tint, #ecfdf5)" stroke="var(--green, #10b981)" stroke-width="2"/>
+  <text style="font-size:12px;font-size:12px;" x="165" y="182" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="800" fill="var(--green-tint-ink, #065f46)">D = 5</text>
+
+  <polygon points="310,155 335,190 285,190" fill="var(--surface-card, #ffffff)" stroke="var(--accent, #3b82f6)" stroke-width="1.8"/>
+  <text style="font-size:12px;font-size:12px;" x="310" y="182" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="800" fill="var(--text-primary, #0f172a)">E = 9</text>
+
+  <polygon points="450,155 475,190 425,190" fill="var(--surface-card, #ffffff)" stroke="var(--accent, #3b82f6)" stroke-width="1.8"/>
+  <text style="font-size:12px;font-size:12px;" x="450" y="182" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="800" fill="var(--text-primary, #0f172a)">F = 2</text>
+
+  <polygon points="590,155 615,190 565,190" fill="var(--surface-card, #ffffff)" stroke="var(--accent, #3b82f6)" stroke-width="1.8"/>
+  <text style="font-size:12px;font-size:12px;" x="590" y="182" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="800" fill="var(--text-primary, #0f172a)">G = 9</text>
+
+  <!-- Leaf nodes -->
+  <line x1="150" y1="190" x2="135" y2="218" stroke="var(--border-color, #cbd5e1)" stroke-width="1.5"/>
+  <line x1="175" y1="190" x2="190" y2="218" stroke="var(--green, #10b981)" stroke-width="2.5"/>
+  <rect x="120" y="220" width="30" height="24" rx="4" fill="var(--surface-card, #ffffff)" stroke="var(--border-color, #cbd5e1)" stroke-width="1"/>
+  <text style="font-size:12px;font-size:12px;" x="135" y="236" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="var(--text-primary, #0f172a)">3</text>
+  <rect x="175" y="220" width="30" height="24" rx="4" fill="var(--green-tint, #ecfdf5)" stroke="var(--green, #10b981)" stroke-width="1.8"/>
+  <text style="font-size:12px;font-size:12px;" x="190" y="236" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="800" fill="var(--green, #10b981)">5*</text>
+
+  <line x1="295" y1="190" x2="280" y2="218" stroke="var(--border-color, #cbd5e1)" stroke-width="1.5"/>
+  <line x1="320" y1="190" x2="335" y2="218" stroke="var(--border-color, #cbd5e1)" stroke-width="1.5"/>
+  <rect x="265" y="220" width="30" height="24" rx="4" fill="var(--surface-card, #ffffff)" stroke="var(--border-color, #cbd5e1)" stroke-width="1"/>
+  <text style="font-size:12px;font-size:12px;" x="280" y="236" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="var(--text-primary, #0f172a)">6</text>
+  <rect x="320" y="220" width="30" height="24" rx="4" fill="var(--surface-card, #ffffff)" stroke="var(--border-color, #cbd5e1)" stroke-width="1"/>
+  <text style="font-size:12px;font-size:12px;" x="335" y="236" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="var(--text-primary, #0f172a)">9</text>
+
+  <line x1="435" y1="190" x2="420" y2="218" stroke="var(--border-color, #cbd5e1)" stroke-width="1.5"/>
+  <line x1="460" y1="190" x2="475" y2="218" stroke="var(--border-color, #cbd5e1)" stroke-width="1.5"/>
+  <rect x="405" y="220" width="30" height="24" rx="4" fill="var(--surface-card, #ffffff)" stroke="var(--border-color, #cbd5e1)" stroke-width="1"/>
+  <text style="font-size:12px;font-size:12px;" x="420" y="236" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="var(--text-primary, #0f172a)">1</text>
+  <rect x="460" y="220" width="30" height="24" rx="4" fill="var(--surface-card, #ffffff)" stroke="var(--border-color, #cbd5e1)" stroke-width="1"/>
+  <text style="font-size:12px;font-size:12px;" x="475" y="236" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="var(--text-primary, #0f172a)">2</text>
+
+  <line x1="575" y1="190" x2="560" y2="218" stroke="var(--border-color, #cbd5e1)" stroke-width="1.5"/>
+  <line x1="600" y1="190" x2="615" y2="218" stroke="var(--border-color, #cbd5e1)" stroke-width="1.5"/>
+  <rect x="545" y="220" width="30" height="24" rx="4" fill="var(--surface-card, #ffffff)" stroke="var(--border-color, #cbd5e1)" stroke-width="1"/>
+  <text style="font-size:12px;font-size:12px;" x="560" y="236" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="var(--text-primary, #0f172a)">9</text>
+  <rect x="600" y="220" width="30" height="24" rx="4" fill="var(--surface-card, #ffffff)" stroke="var(--border-color, #cbd5e1)" stroke-width="1"/>
+  <text style="font-size:12px;font-size:12px;" x="615" y="236" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="var(--text-primary, #0f172a)">-1</text>
+</svg></div><figcaption>Figure 2.10: Bottom-up Minimax evaluation propagating terminal payoffs cleanly through MIN and MAX plies.</figcaption></figure>
+
+<h3 class="subsection-title">7.1 Properties &amp; Limitations of Pure Minimax</h3>
+<ul>
+<li><strong>Completeness &amp; Optimality:</strong> Complete on finite trees; Optimal against a rational optimal adversary (and automatically exploits suboptimal opponent blunders!).</li>
+<li><strong>Fatal Complexity Limitation:</strong> Performs full DFS to every terminal leaf taking <strong>Time \(O(b^m)\)</strong> (Space \(O(bm)\)). For Chess (\(b \approx 35, m \approx 80\)), exploring \(35^{80} \approx 10^{123}\) nodes exceeds the atoms in the observable universe — impossible in real time without heuristic depth cutoffs and Alpha-Beta Pruning!</li>
+</ul>
+
+<div class="pyq"><div class="meta">PYQ &middot; MSRIT SEE 2025 Q4c &amp; Jan 2026 Q5c &middot; Unit II</div>
+<h4>Explain how Artificial Intelligence solves Tic-Tac-Toe using the Minimax algorithm and a partial game tree, and state the main limitation of pure Minimax search.</h4>
+<p><strong>Model Answer:</strong> Formalize Tic-Tac-Toe using its 6 game components (\(S_0\) = empty 3x3 board, MAX = X, MIN = O, terminal payoffs \(+1, 0, -1\)). Draw Figure 2.9 exploiting rotational/reflectional board symmetry to narrow ply-1 choices to just 3 moves (Corner, Center, Edge), trace bottom-up Minimax propagation showing that optimal MIN response O forces a draw (\(V=0\)) across strong openings while any suboptimal edge move allows MAX to win (\(+1\)). Explain the exponential \(O(b^m)\) leaf-visitation limitation motivated next by Alpha-Beta pruning.</p>
+<div class="answer"><strong>Verification:</strong> Explicitly mark MAX levels with \(\max\) and MIN levels with \(\min\) on your game tree sketch!</div>
+</div>
+</section>
+      <section class="note-section" id="alphabeta-pruning">
+<div class="kicker">Section 08 &middot; Branch Pruning &amp; Speedup</div>
+<h2 class="section-title">8. Alpha-Beta Pruning: Bounding Cutoffs &amp; Double Search Depth</h2>
+<p><strong>Alpha-Beta Pruning</strong> computes the <strong>exact identical optimal decision</strong> as full Minimax while discarding entire subtrees proved incapable of altering root utility. It tracks two bounding variables down DFS recursion:</p>
+<ul>
+<li><strong>\(\alpha\) (Alpha — MAX's Lower Floor):</strong> Value of the best (highest-utility) guaranteed choice found so far for MAX anywhere on the path above (initialized to \(-\infty\), monotonically increases only at MAX nodes).</li>
+<li><strong>\(\beta\) (Beta — MIN's Upper Ceiling):</strong> Value of the best (lowest-utility) guaranteed choice found so far for MIN anywhere on the path above (initialized to \(+\infty\), monotonically decreases only at MIN nodes).</li>
+<li><strong>Cutoff Rule:</strong> Prune all remaining unexplored children immediately whenever <strong>\(\beta \le \alpha\)</strong> (equivalently \(v \ge \beta\) inside <code>MAX-VALUE</code> giving a <em>beta cutoff</em>, or \(v \le \alpha\) inside <code>MIN-VALUE</code> giving an <em>alpha cutoff</em>)!</li>
+</ul>
+<figure class="visual-figure"><div class="visual-frame"><svg viewBox="0 0 780 340" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Minimax Game Tree with Alpha-Beta Pruning Cutoffs">
+  <defs>
+    <marker id="aiu2-ab_mb-arr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#6e574d" />
+    </marker>
+    <marker id="aiu2-ab_mb-arr-opt" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#2f7a53" />
+    </marker>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect x="5" y="5" width="770" height="330" rx="14" fill="#f8efe7" stroke="#b88d78" stroke-width="1.5" />
+  <text style="font-size:13px;font-size:13px;" x="25" y="32" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#482c2d" letter-spacing="0.5">MINIMAX WITH &alpha;-&beta; PRUNING * ROOT MAX = 3 * &beta; &lt;= &alpha; PRUNING CUTOFFS (RAMAIAH CIE-1 Q1.c, Q2.c)</text>
+
+  <!-- Tree Layers Annotations on Left -->
+  <text style="font-size:11px;font-size:11px;" x="35" y="70" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="800" fill="#702d3c">PLY 0: MAX (Delta)</text>
+  <text style="font-size:11px;font-size:11px;" x="35" y="150" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="800" fill="#2f7a53">PLY 1: MIN (&nabla;)</text>
+  <text style="font-size:11px;font-size:11px;" x="35" y="240" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="800" fill="#6e574d">LEAF UTILITIES</text>
+
+  <!-- Level 0: Root MAX Node A -->
+  <g transform="translate(390, 65)">
+    <!-- Upward triangle for MAX -->
+    <polygon points="0,-18 20,18 -20,18" fill="#f8e9e5" stroke="#702d3c" stroke-width="2" />
+    <text style="font-size:11px;font-size:11px;" x="0" y="12" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="800" fill="#702d3c" text-anchor="middle">3</text>
+    <text style="font-size:10px;font-size:10px;" x="32" y="5" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700" fill="#482c2d">A [&alpha;=3, &beta;=&infin;]</text>
+  </g>
+
+  <!-- Branches from Root A to B, C, D -->
+  <line x1="380" y1="85" x2="160" y2="135" stroke="#2f7a53" stroke-width="2.5" />
+  <line x1="390" y1="85" x2="390" y2="135" stroke="#6e574d" stroke-width="1.5" />
+  <line x1="400" y1="85" x2="620" y2="135" stroke="#6e574d" stroke-width="1.5" />
+
+  <!-- Level 1: MIN Node B (Left Subtree) -->
+  <g transform="translate(160, 150)">
+    <!-- Downward triangle for MIN -->
+    <polygon points="0,18 20,-18 -20,-18" fill="#d7e6dc" stroke="#2f7a53" stroke-width="2" />
+    <text style="font-size:11px;font-size:11px;" x="0" y="-3" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="800" fill="#2f7a53" text-anchor="middle">3</text>
+    <text style="font-size:10px;font-size:10px;" x="-40" y="-5" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700" fill="#482c2d">B</text>
+  </g>
+
+  <!-- Leaves under B: 3, 12, 8 -->
+  <line x1="150" y1="170" x2="90" y2="225" stroke="#2f7a53" stroke-width="2" />
+  <line x1="160" y1="170" x2="160" y2="225" stroke="#6e574d" stroke-width="1.2" />
+  <line x1="170" y1="170" x2="230" y2="225" stroke="#6e574d" stroke-width="1.2" />
+
+  <!-- Leaf 3 -->
+  <circle cx="90" cy="235" r="14" fill="#efe0d4" stroke="#2f7a53" stroke-width="2" />
+  <text style="font-size:11px;font-size:11px;" x="90" y="239" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="800" fill="#2f7a53" text-anchor="middle">3</text>
+
+  <!-- Leaf 12 -->
+  <circle cx="160" cy="235" r="14" fill="#efe0d4" stroke="#b88d78" stroke-width="1.5" />
+  <text style="font-size:11px;font-size:11px;" x="160" y="239" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="600" fill="#6e574d" text-anchor="middle">12</text>
+
+  <!-- Leaf 8 -->
+  <circle cx="230" cy="235" r="14" fill="#efe0d4" stroke="#b88d78" stroke-width="1.5" />
+  <text style="font-size:11px;font-size:11px;" x="230" y="239" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="600" fill="#6e574d" text-anchor="middle">8</text>
+
+  <!-- Level 1: MIN Node C (Middle Subtree - PRUNED!) -->
+  <g transform="translate(390, 150)">
+    <polygon points="0,18 20,-18 -20,-18" fill="#efe0d4" stroke="#b88d78" stroke-width="2" />
+    <text style="font-size:11px;font-size:11px;" x="0" y="-3" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700" fill="#482c2d" text-anchor="middle">2</text>
+    <text style="font-size:10px;font-size:10px;" x="-38" y="-5" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700" fill="#482c2d">C [&beta;=2]</text>
+  </g>
+
+  <!-- Leaves under C: 2, 4 (pruned), 6 (pruned) -->
+  <line x1="380" y1="170" x2="320" y2="225" stroke="#6e574d" stroke-width="1.5" />
+  <line x1="390" y1="170" x2="390" y2="225" stroke="#EF4444" stroke-width="1.5" stroke-dasharray="4 2" />
+  <line x1="400" y1="170" x2="460" y2="225" stroke="#EF4444" stroke-width="1.5" stroke-dasharray="4 2" />
+
+  <!-- Leaf 2 -->
+  <circle cx="320" cy="235" r="14" fill="#efe0d4" stroke="#b88d78" stroke-width="1.5" />
+  <text style="font-size:11px;font-size:11px;" x="320" y="239" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700" fill="#482c2d" text-anchor="middle">2</text>
+
+  <!-- Pruned Leaf 4 -->
+  <circle cx="390" cy="235" r="14" fill="#efe0d4" stroke="#EF4444" stroke-width="1.2" stroke-dasharray="2 2" />
+  <text style="font-size:11px;font-size:11px;" x="390" y="239" font-family="'JetBrains Mono', monospace" font-size="11" fill="#EF4444" text-anchor="middle">4</text>
+  <line x1="375" y1="220" x2="405" y2="250" stroke="#EF4444" stroke-width="2" />
+
+  <!-- Pruned Leaf 6 -->
+  <circle cx="460" cy="235" r="14" fill="#efe0d4" stroke="#EF4444" stroke-width="1.2" stroke-dasharray="2 2" />
+  <text style="font-size:11px;font-size:11px;" x="460" y="239" font-family="'JetBrains Mono', monospace" font-size="11" fill="#EF4444" text-anchor="middle">6</text>
+  <line x1="445" y1="220" x2="475" y2="250" stroke="#EF4444" stroke-width="2" />
+
+  <!-- Cutoff Callout on C -->
+  <rect x="410" y="160" width="105" height="24" rx="4" fill="#FEF2F2" stroke="#EF4444" stroke-width="1" />
+  <text style="font-size:9px;font-size:9px;" x="462" y="176" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="700" fill="#EF4444" text-anchor="middle">&beta;=2 &lt;= &alpha;=3 -&gt; CUTOFF</text>
+
+  <!-- Level 1: MIN Node D (Right Subtree) -->
+  <g transform="translate(620, 150)">
+    <polygon points="0,18 20,-18 -20,-18" fill="#efe0d4" stroke="#b88d78" stroke-width="2" />
+    <text style="font-size:11px;font-size:11px;" x="0" y="-3" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700" fill="#482c2d" text-anchor="middle">2</text>
+    <text style="font-size:10px;font-size:10px;" x="32" y="-5" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700" fill="#482c2d">D [&beta;=2]</text>
+  </g>
+
+  <!-- Leaves under D: 14, 5, 2 -->
+  <line x1="610" y1="170" x2="550" y2="225" stroke="#6e574d" stroke-width="1.2" />
+  <line x1="620" y1="170" x2="620" y2="225" stroke="#6e574d" stroke-width="1.2" />
+  <line x1="630" y1="170" x2="690" y2="225" stroke="#6e574d" stroke-width="1.2" />
+
+  <!-- Leaf 14 -->
+  <circle cx="550" cy="235" r="14" fill="#efe0d4" stroke="#b88d78" stroke-width="1.5" />
+  <text style="font-size:11px;font-size:11px;" x="550" y="239" font-family="'JetBrains Mono', monospace" font-size="11" fill="#6e574d" text-anchor="middle">14</text>
+
+  <!-- Leaf 5 -->
+  <circle cx="620" cy="235" r="14" fill="#efe0d4" stroke="#b88d78" stroke-width="1.5" />
+  <text style="font-size:11px;font-size:11px;" x="620" y="239" font-family="'JetBrains Mono', monospace" font-size="11" fill="#6e574d" text-anchor="middle">5</text>
+
+  <!-- Leaf 2 -->
+  <circle cx="690" cy="235" r="14" fill="#efe0d4" stroke="#b88d78" stroke-width="1.5" />
+  <text style="font-size:11px;font-size:11px;" x="690" y="239" font-family="'JetBrains Mono', monospace" font-size="11" fill="#6e574d" text-anchor="middle">2</text>
+
+  <!-- Bottom Explanatory Banner -->
+  <g transform="translate(35, 275)">
+    <rect width="710" height="42" rx="8" fill="#efe0d4" stroke="#b88d78" stroke-width="1" />
+    <text style="font-size:11.5px;font-size:11.5px;" x="355" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#482c2d" text-anchor="middle">Root MAX chooses move to B with value 3 * &alpha; acts as best MAX value; &beta; acts as best MIN value.</text>
+    <text style="font-size:10px;font-size:10px;" x="355" y="32" font-family="'JetBrains Mono', monospace" font-size="10" fill="#2f7a53" text-anchor="middle">Cutoff occurs at Node C because &beta;=2 &lt;= &alpha;=3, pruning 2 terminal leaf evaluations.</text>
+  </g>
+</svg></div><figcaption>Figure 2.11: Complete Alpha-Beta Pruning trace (B=[3,12,8], C=[2,4,6], D=[14,5,2]) showing beta=2 <= alpha=3 pruning leaves 4 and 6.</figcaption></figure>
+<pre><code>function ALPHA-BETA-SEARCH(state) returns an action
+    v &lt;- MAX-VALUE(state, -inf, +inf)
+    return the action in ACTIONS(state) with value v
+
+function MAX-VALUE(state, alpha, beta) returns a utility value
+    if TERMINAL-TEST(state) then return UTILITY(state)
+    v &lt;- -inf
+    for each a in ACTIONS(state) do
+        v &lt;- max(v, MIN-VALUE(RESULT(state, a), alpha, beta))
+        if v &gt;= beta then return v     // Beta Cutoff: parent MIN will reject branch
+        alpha &lt;- max(alpha, v)
+    return v
+
+function MIN-VALUE(state, alpha, beta) returns a utility value
+    if TERMINAL-TEST(state) then return UTILITY(state)
+    v &lt;- +inf
+    for each a in ACTIONS(state) do
+        v &lt;- min(v, MAX-VALUE(RESULT(state, a), alpha, beta))
+        if v &lt;= alpha then return v    // Alpha Cutoff: parent MAX won't enter branch
+        beta &lt;- min(beta, v)
+    return v</code></pre>
+
+<div class="deepwalk"><h3>Worked Trace — Alpha-Beta Cutoffs &amp; Move Ordering Speedup on Figure 2.11</h3>
+<div class="step"><strong>Step 1 — Root (MAX) calls B (MIN) with \([-\infty, +\infty]\):</strong> B evaluates leaves 3, 12, 8 -> returns \(\min(3, 12, 8) = \mathbf{3}\). Root MAX updates \(\alpha = \max(-\infty, 3) = \mathbf{3}\). Window passed onward: \([3, +\infty]\).</div>
+<div class="step"><strong>Step 2 — Root calls C (MIN) with \([\alpha=3, \beta=+\infty]\):</strong> C checks leaf <code>2</code> -> \(\beta = \min(+\infty, 2) = \mathbf{2}\). Now check cutoff: <strong>\(v = 2 \le \alpha = 3\) TRUE!</strong> Since MIN at C can enforce score \(\le 2\) while MAX already owns guaranteed 3 via B, MAX will NEVER enter C -> <strong>Leaves 4 and 6 are PRUNED immediately!</strong></div>
+<div class="step"><strong>Step 3 — Root calls D (MIN) with \([3, +\infty]\):</strong> Evaluates leaves 14 (\(\beta=14 &gt; 3\)), 5 (\(\beta=5 &gt; 3\)), 2 (\(\beta=2 \le 3\)) -> returns 2. Root MAX chooses <strong>Branch B with Minimax Value 3</strong>!</div>
+<div class="step"><strong>Asymptotic Effect of Move Ordering:</strong> Notice D evaluated all 3 leaves only because <code>14, 5, 2</code> appeared worst-first! If D had examined <code>2</code> first, <code>14</code> and <code>5</code> would also have been pruned! With <strong>perfect move ordering</strong> (strongest moves searched first via iterative deepening / killer heuristics), time collapses from \(O(b^m)\) down to <strong>\(O(b^{m/2})\)</strong> — halving the exponent or equivalently <strong>doubling maximum reachable search depth</strong> in identical runtime!</div>
+<div class="result"><strong>Summary Numbers:</strong> Worst ordering = \(O(b^m)\); Random ordering = \(O(b^{3m/4})\); Optimal ordering = \(O(b^{m/2})\).</div>
+</div>
+
+<div class="pyq"><div class="meta">PYQ &middot; MSRIT SEE May 2023 Q1b &amp; 2025 Q4a &middot; ai-q14</div>
+<h4>Identify the limitation of the Minimax algorithm. Write the Alpha-Beta pruning algorithm, explain how it overcomes Minimax's exponential bottleneck, and trace the tree in Figure 2.11 indicating every pruned branch clearly.</h4>
+<p><strong>Model Answer:</strong> Highlight Minimax's \(O(b^m)\) exhaustive search bottleneck, write exact <code>MAX-VALUE(s, alpha, beta)</code> and <code>MIN-VALUE(s, alpha, beta)</code> functions containing both cutoff checks, step carefully left-to-right across B, C, and D in Figure 2.11 displaying updating \([\alpha, \beta]\) windows and crossing out pruned leaves <code>4</code> and <code>6</code> under node C at \(\beta=2 \le \alpha=3\), and derive the \(O(b^{m/2})\) effective branching speedup under optimal move ordering.</p>
+<div class="answer"><strong>Verification:</strong> Double check pruning inequality direction: at a MIN node prune when \(v \le \alpha\); at a MAX node prune when \(v \ge \beta\)!</div>
+</div>
+</section>
+      <section class="note-section" id="unit2-pyq-map">
+<div class="kicker">Section 09 &middot; Exam Readiness Index</div>
+<h2 class="section-title">9. Unit II Complete PYQ Master Checklist</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>PYQ Source / Code</th><th>Topic &amp; Required Deliverable</th><th>Marks</th><th>Solved In</th></tr></thead>
+<tbody>
+<tr><td>CIE-1 &amp; Faculty Unit 2</td><td>4-Phase Problem Solving, Open vs Closed-Loop, 5-Tuple, Vacuum 8-State &amp; 8-Queens</td><td>6M–8M</td><td><a href="#problem-formulation">Sections 01–02</a></td></tr>
+<tr><td>SEE Jan 2026 Q4c &amp; CIE-1</td><td>BFS, UCS (Goal-on-Pop trace), DFS, DLS, IDDFS derivation &amp; Bidirectional \(O(b^{d/2})\)</td><td>7M–10M</td><td><a href="#uninformed-search">Section 03</a></td></tr>
+<tr><td><code>ai-q12</code> / SEE 2025 Q2b &amp; Jan 2026 Q4b</td><td>8-Puzzle &amp; Weighted Graph A* trace (\(h_1, h_2\)), Admissibility &amp; Consistency proofs</td><td>8M–10M</td><td><a href="#informed-astar">Section 04</a></td></tr>
+<tr><td>CIE-1 Unit 2 &amp; Local Search</td><td>Hill Climbing (Local Maxima, Plateaux, Ridges) &amp; Simulated Annealing Boltzmann numericals</td><td>6M–8M</td><td><a href="#local-search-hc-sa">Section 05</a></td></tr>
+<tr><td>CIE-1 / Text Theory</td><td>Genetic Algorithm Roulette Selection, Crossover &amp; Mutation 5-bit binary trace</td><td>6M</td><td><a href="#genetic-algorithms">Section 06</a></td></tr>
+<tr><td>SEE 2025 Q4c &amp; Jan 2026 Q5c</td><td>Minimax Recursive Formula, Chess Intractability &amp; Tic-Tac-Toe Game Tree</td><td>6M–8M</td><td><a href="#minimax-games">Section 07</a></td></tr>
+<tr><td><code>ai-q14</code> / SEE May 2023 Q1b &amp; 2025 Q4a</td><td>Alpha-Beta Pruning pseudocode, \([\alpha, \beta]\) cutoffs &amp; \(O(b^{m/2})\) move-ordering speedup</td><td>8M</td><td><a href="#alphabeta-pruning">Section 08</a></td></tr>
+</tbody></table></div>
 </section>
 
       <footer class="unit-nav-footer">
