@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Unit 5: Hooks, Styling, .env & Netlify Deployment | ReactJS | SEM 5 ISE</title>
-  <meta name="description" content="Syllabus-aligned study notes for ReactJS (24ISAEC594) Unit 5: Hooks (useState, useEffect, useRef), CSS Modules/Inline/CSS-in-JS, .env environment setup, Production Build & Netlify deployment with JAN 2026 solved PYQs.">
+  <title>ReactJS Unit 5 — Styling, Hooks (useState/useEffect/useRef), .env & Netlify | SEM 5</title>
+  <meta name="description" content="Detailed notes for 24ISAEC594 React JS Unit 5: CSS Modules, Inline styles & styled-components, Rules of Hooks, useState Guessing Game, useEffect Digital Clock cleanup, useRef WordCount, .env setup, npm run build & Netlify SPA deployment.">
 
   <!-- Prevent Theme Flash -->
   <script>
@@ -33,7 +33,7 @@
   <header class="notes-topbar">
     <div class="notes-topbar-inner">
       <div class="topbar-left">
-        <a href="../../../index.html#subject/reactjs" class="back-btn" title="Return to Frontend Dev with ReactJS Page">
+        <a href="../../../index.html#subject/reactjs" class="back-btn" title="Return to Frontend Development using React JS Page">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
           <span>ReactJS Overview</span>
         </a>
@@ -41,7 +41,7 @@
           <span class="breadcrumb-sep">/</span>
           <a href="../../../index.html">Semester V</a>
           <span class="breadcrumb-sep">/</span>
-          <a href="../../../index.html#subject/reactjs">Frontend Dev with ReactJS</a>
+          <a href="../../../index.html#subject/reactjs">Frontend Development using React JS</a>
           <span class="breadcrumb-sep">/</span>
           <span class="breadcrumb-current">Unit 5</span>
         </nav>
@@ -84,10 +84,10 @@
       <nav class="toc-nav" id="toc-nav">
         <ol class="toc-list">
           <li class="toc-item"><a href="#study-guide" class="toc-link">How to use this guide</a></li>
-          <li class="toc-item"><a href="#overview" class="toc-link">1. Unit V overview</a></li>
-          <li class="toc-item"><a href="#hooks-deepdive" class="toc-link">2. Hooks: useState (objects/arrays), useEffect (clock) & useRef</a></li>
-          <li class="toc-item"><a href="#styling-env-deploy" class="toc-link">3. Styling (CSS Modules), .env setup & Netlify deployment</a></li>
-          <li class="toc-item"><a href="#revision" class="toc-link">4. Unit V PYQ map & checklist</a></li>
+          <li class="toc-item"><a href="#styling-strategies" class="toc-link">1. Styling: Global CSS, Inline, CSS Modules & CSS-in-JS</a></li>
+          <li class="toc-item"><a href="#hooks-deepdive" class="toc-link">2. Hooks deep dive: Rules, useState, useEffect & useRef</a></li>
+          <li class="toc-item"><a href="#env-build-netlify" class="toc-link">3. .env config, Production build & Netlify SPA deployment</a></li>
+          <li class="toc-item"><a href="#revision" class="toc-link">4. Unit V consolidated PYQ checklist</a></li>
         </ol>
       </nav>
     </aside>
@@ -95,9 +95,9 @@
 
     <main class="notes-main" id="main-content">
       <header class="notes-header-card" id="hero">
-        <div class="header-mono-label">24ISAEC594 &middot; UNIT 5 &middot; ~45 min read</div>
-        <h1 class="notes-headline">Hooks, Styling, Environment &amp; Deployment</h1>
-        <p class="notes-subheadline">`useState`, `useEffect` &amp; `useRef` &middot; CSS Modules &amp; Styling &middot; `.env` Config (`REACT_APP_` / `VITE_`) &middot; Production Build &amp; Netlify SPA Deployment.</p>
+        <div class="header-mono-label">24ISAEC594 &middot; UNIT 5 &middot; ~36 min read</div>
+        <h1 class="notes-headline">Styling, React Hooks Deep Dive &amp; Netlify Deployment</h1>
+        <p class="notes-subheadline">CSS Modules &amp; `styled-components` &middot; Two Rules of Hooks &middot; `useState` Guessing Game, `useEffect` Clock Cleanup &amp; `useRef` WordCount &middot; `.env`, `npm run build` &amp; Netlify CI/CD.</p>
 
         <div class="syllabus-card">
           <div class="syllabus-header-row">
@@ -105,9 +105,9 @@
             <span>OFFICIAL SYLLABUS TOPICS COVERED</span>
           </div>
           <ul class="syllabus-list">
-            <li><strong>React Hooks:</strong> `useState`, `useEffect`, `useRef` &amp; immutable object/array state updates.</li>
-            <li><strong>Styling &amp; Env:</strong> CSS Modules, Inline Styles, CSS-in-JS overview &amp; Environment Variables (`.env` setup).</li>
-            <li><strong>Build &amp; Deployment:</strong> Production build process, Netlify hosting overview, SPA routing redirects &amp; full project integration.</li>
+            <li>Styling in React: Global CSS (`%PUBLIC_URL%`), Inline style objects, Scoped CSS Modules (`*.module.css` ICSS hashing) &amp; `styled-components`.</li>
+            <li>React Hooks: 2 Rules of Hooks (`call-order slots`), `useState` (`NumberGuessing` + functional updater), `useEffect` (deps &amp; cleanup), and `useRef` (`WordCount`).</li>
+            <li>Configuration &amp; Deployment: `.env` (`REACT_APP_` / `VITE_`), `npm run build` (`1045 KB -&gt; 132 KB`), Netlify CI/CD &amp; SPA `/* /index.html 200` fallback.</li>
           </ul>
         </div>
         <div class="source-links-card">
@@ -118,145 +118,257 @@
 
       
       <section class="note-section" id="study-guide">
-<div class="kicker">24ISAEC594 · Syllabus-aligned edition</div>
-<h2 class="section-title">How to use this guide</h2>
-<p>Unit V follows the exact <strong>24ISAEC594 Unit V syllabus</strong>: <strong>React Hooks</strong> (<code>useState</code> immutable objects/arrays, <code>useEffect</code> dependency arrays + cleanup, <code>useRef</code> DOM refs &amp; mutable storage + 2 Rules of Hooks) &rarr; <strong>Styling in React</strong> (Global CSS vs Inline Styles vs <strong>CSS Modules</strong> scoped styling vs CSS-in-JS overview) &rarr; <strong>Environment Variables (<code>.env</code>)</strong> &rarr; <strong>Production Build &amp; Netlify Deployment</strong> (<code>vite build</code> / <code>npm run build</code> bundling, minification &amp; Netlify SPA <code>_redirects</code> hosting).</p>
-<div class="callout good"><strong>JAN 2026 Exam Coverage:</strong> Solves Part-A <strong>Q9 &amp; Q10</strong> (<code>REACT_APP_</code> env variable prefix &amp; <code>Production build</code>), plus Part-B <strong>Q9a</strong> (<code>.env purpose &amp; usage</code>), <strong>Q9b</strong> (<code>Card layout: Global + CSS Modules</code>), <strong>Q10a</strong> (<code>Immutable Object/Array updates in useState</code>), and <strong>Q10b</strong> (<code>1-second Digital Clock with useEffect + clearInterval cleanup</code>)!</div>
-<span class="tag">useState / useEffect / useRef</span><span class="tag">CSS Modules</span><span class="tag">.env Config</span><span class="tag">Production Build</span><span class="tag">Netlify Deploy</span>
+  <div class="kicker">24ISAEC594 &middot; Unit V Orientation</div>
+  <h2 class="section-title">How to Use Unit V — Styling, Hooks, <code>.env</code> &amp; Netlify Deployment</h2>
+  <p class="lead">
+    Unit V covers every slide from the uploaded <strong>Unit-5 ReactJS deck (<code>71 slides</code>)</strong> plus <strong>MSRIT SEE Jan 2026 &amp; CIE-1</strong> solutions: <strong>Styling Approaches (<code>Global CSS</code>, <code>Inline Style Objects</code>, <code>CSS Modules</code> ICSS scoping, <code>styled-components</code>)</strong> &rarr; <strong>Hooks Deep Dive (<code>Why Hooks replaced HOCs/Render Props</code>, <code>2 Rules of Hooks</code>, <code>10 Built-In Hooks</code>, <code>useState</code> Guessing Game, <code>useEffect</code> Digital Clock Cleanup, <code>useRef</code> WordCount)</strong> &rarr; <strong>Environment Config (<code>.env</code> <code>REACT_APP_</code> / <code>VITE_</code>), Production Build (<code>1045 KB &rarr; 132 KB</code>, <code>npm run build</code>), &amp; Netlify CI/CD Hosting (<code>_redirects</code>)</strong>.
+  </p>
 </section>
-      <section class="note-section" id="overview">
-<div class="kicker">CO5 · Hooks, scoped styling, configuration &amp; cloud deployment</div>
-<h2 class="section-title">1. Unit V overview</h2>
-<div class="table-wrap"><table>
-<tr><th>Syllabus Module</th><th>APIs / Concepts</th><th>Exam Focus</th></tr>
-<tr><td><strong>1. Core Hooks &amp; Rules</strong></td><td><code>useState</code> (spread immutability), <code>useEffect</code> (<code>[], [dep], cleanup</code>), <code>useRef</code> (<code>.current</code> focus without re-render)</td><td>Immutable object/array state (Q10a), 1-sec <code>useEffect</code> clock (Q10b), 2 Hook rules</td></tr>
-<tr><td><strong>2. React Styling Approaches</strong></td><td>Global CSS, Inline Style objects (<code>{{}}</code>), <strong>CSS Modules</strong> (<code>*.module.css</code>), CSS-in-JS (<code>styled-components</code>)</td><td>Card layout pairing global top styles + scoped CSS Module (Q9b)</td></tr>
-<tr><td><strong>3. <code>.env</code> &amp; Netlify Build</strong></td><td><code>.env</code> (<code>REACT_APP_*</code> / <code>VITE_*</code>), <code>npm run build</code> tree-shaking/minification, Netlify <code>dist/</code> &amp; <code>_redirects</code></td><td>Explain <code>.env</code> purpose (Q9a, MCQ Q9) &amp; production deploy flow (MCQ Q10)</td></tr>
-</table></div>
+      <section class="note-section" id="styling-strategies">
+  <div class="kicker">Section 01 &middot; Component Styling Architecture</div>
+  <h2 class="section-title">1. Styling in React: Global CSS, Inline Styles, CSS Modules &amp; CSS-in-JS</h2>
+  <p>
+    Consistent CSS drives layout (<code>margin, flexbox, grid</code>), accessibility, print stylesheets, responsive breakpoints, and interactive <code>:hover/:focus</code> states. React supports four styling approaches differing strictly on global collision safety:
+  </p>
+  <figure class="visual-figure"><div class="visual-frame"><svg viewBox="0 0 780 215" role="img" aria-label="Four React Styling Strategies Compared">
+  <rect x="18" y="14" width="744" height="186" rx="12" fill="#fbf6ee" stroke="#6b443d" stroke-width="1.8"/>
+  <text style="font-size:13.5px;" x="390" y="38" class="vdark" font-size="13.5" font-weight="700">Four React Styling Strategies: Scoping Isolation vs Runtime Overhead</text>
+
+  <rect x="30" y="56" width="168" height="126" rx="8" fill="#f8e9e5" stroke="#702d3c" stroke-width="1.6"/>
+  <text style="font-size:11.5px;" x="114" y="78" class="vdark" font-size="11.5" font-weight="700" fill="#702d3c">1. Global CSS</text>
+  <text x="114" y="100" class="vnote">public/css/style.css</text>
+  <text x="114" y="118" class="vnote">or import './App.css'</text>
+  <text x="114" y="138" class="vnote">Risk: Global class name</text>
+  <text x="114" y="156" class="vnote">collisions across widgets!</text>
+
+  <rect x="212" y="56" width="168" height="126" rx="8" fill="#fff5e9" stroke="#9e6232" stroke-width="1.6"/>
+  <text style="font-size:11.5px;" x="296" y="78" class="vdark" font-size="11.5" font-weight="700">2. Inline Objects</text>
+  <text x="296" y="100" class="vnote">style={warningStyle}</text>
+  <text x="296" y="118" class="vnote">(camelCase JS objects)</text>
+  <text x="296" y="138" class="vnote">Switch status themes ok;</text>
+  <text x="296" y="156" class="vnote">no :hover / @media support</text>
+
+  <rect x="394" y="56" width="176" height="126" rx="8" fill="#d7e6dc" stroke="#2f7a53" stroke-width="2"/>
+  <text style="font-size:11.5px;" x="482" y="78" class="vdark" font-size="11.5" font-weight="700" fill="#2f7a53">3. CSS Modules</text>
+  <text x="482" y="100" class="vnote">*.module.css + ICSS</text>
+  <text x="482" y="118" class="vnote">styles.bigText compiles</text>
+  <text x="482" y="138" class="vnote">to unique hashed class!</text>
+  <text style="font-size:10.5px;" x="482" y="156" class="vdark" font-size="10.5" fill="#2f7a53">Zero collision + Zero JS cost</text>
+
+  <rect x="584" y="56" width="164" height="126" rx="8" fill="#fffdf9" stroke="#6b443d" stroke-width="1.6"/>
+  <text style="font-size:11.5px;" x="666" y="78" class="vdark" font-size="11.5" font-weight="700">4. CSS-in-JS</text>
+  <text x="666" y="100" class="vnote">styled-components</text>
+  <text x="666" y="118" class="vnote">styled.h1`color:...`</text>
+  <text x="666" y="138" class="vnote">Tagged template literals;</text>
+  <text x="666" y="156" class="vnote">dynamic props styling!</text>
+</svg></div><figcaption>Figure 5.1: Comparison across Global CSS, Inline Style Objects, Scoped CSS Modules, and styled-components.</figcaption></figure>
+
+  <div class="deepwalk">
+    <h3>Code Examples Across All Four Styling Strategies (Unit-5 Slides 4–28)</h3>
+    <div class="step"><strong>1. Scoped CSS Modules (<code>my-component.module.css</code>):</strong> During build compilation, ICSS rewrites class tokens into unique hashed JS object keys (<code>DisplayMessage_bigText__3x8a</code>) preventing sibling clashes cleanly:
+    <pre><code>/* my-component.module.css */
+.bigText { font-size: 4em; }
+.redText { color: #ff0000; }
+
+/* DisplayMessage.jsx */
+import styles from './my-component.module.css';
+export default function DisplayMessage() {
+  return &lt;p className={`${styles.bigText} ${styles.redText}`}&gt;Scoped!&lt;/p&gt;;
+}</code></pre></div>
+    <div class="step"><strong>2. Reusable Style Object Library &amp; CSS-in-JS (<code>styled-components</code>):</strong>
+    <pre><code>// Styled Components (npm install styled-components)
+import styled from 'styled-components';
+const Heading = styled.h1` width: 50%; margin: 0 auto; font-size: 2.2em; color: #333300; `;
+// Renders cleanly as &lt;Heading&gt;Styled Header&lt;/Heading&gt; with zero manual className boilerplate!</code></pre></div>
+  </div>
 </section>
       <section class="note-section" id="hooks-deepdive">
-<div class="kicker">Side effects, immutable state updates &amp; non-rendering refs</div>
-<h2 class="section-title">2. React Hooks (<code>useState</code>, <code>useEffect</code>, <code>useRef</code>) &amp; Hook Rules</h2>
-<p><strong>Hooks</strong> unlock state and lifecycle capabilities directly inside Functional Components, governed by two unbreakable <strong>Rules of Hooks</strong>: (1) <em>Only call Hooks at the top level</em> (never inside <code>if</code>, <code>for</code>, or nested functions, so React's hook call order stays identical every render), and (2) <em>Only call Hooks from React functions</em> or custom <code>use*</code> hooks.</p>
+  <div class="kicker">Section 02 &middot; Rules of Hooks &amp; Built-In APIs</div>
+  <h2 class="section-title">2. Hooks Deep Dive: Rules, <code>useState</code>, <code>useEffect</code> &amp; <code>useRef</code></h2>
+  <p>
+    Before React 16.8, reusing stateful logic forced deep wrapper nesting via <strong>Higher-Order Components (HOCs)</strong> and <strong>Render Props</strong> (<code>"wrapper hell"</code>). <strong>Hooks</strong> let function components directly access state, side-effect lifecycles, refs, and memoization cleanly — governed by <strong>two non-negotiable rules</strong> (<code>react-q17</code>):
+  </p>
+  <div class="callout alert">
+    <strong>Two Rules of Hooks (Slot Array Preservation):</strong> React identifies hooks strictly by their exact <strong>call-order index (<code>slot 0, slot 1, ...</code>)</strong> across renders — NEVER variable names! Therefore: (1) <strong>Call Hooks ONLY at the top level</strong> (NEVER inside <code>if</code>, <code>for</code>, or nested functions — conditional skipping shifts slots and corrupts state!), and (2) <strong>Call Hooks ONLY inside React function components or custom hooks (<code>use*</code>)</strong>.
+  </div>
+  <figure class="visual-figure"><div class="visual-frame"><svg viewBox="0 0 780 215" role="img" aria-label="Rules of Hooks Slot Array and useState/useEffect/useRef Comparison">
+  <rect x="18" y="14" width="744" height="186" rx="12" fill="#fbf6ee" stroke="#6b443d" stroke-width="1.8"/>
+  <text style="font-size:13.5px;" x="390" y="38" class="vdark" font-size="13.5" font-weight="700">Rules of Hooks (Ordered Internal State Slots) &amp; Core Hooks Architecture</text>
 
-<div class="table-wrap"><table>
-<tr><th>Hook</th><th>Triggers Re-render?</th><th>Dependency / Key Signature</th><th>Primary Use Case</th></tr>
-<tr><td><code>useState(init)</code></td><td><strong>Yes</strong> (on new ref/value)</td><td><code>const [state, setState] = useState(init)</code></td><td>UI state, form fields, immutable arrays/objects (<strong>JAN 2026 Q10a</strong>)</td></tr>
-<tr><td><code>useEffect(fn, deps)</code></td><td>Runs <em>after</em> commit</td><td><code>[]</code> Mount only; <code>[x]</code> On change; <code>return () =&gt; cleanup()</code></td><td>Timers, <code>fetch()</code> APIs, subscriptions (<strong>JAN 2026 Q10b</strong>)</td></tr>
-<tr><td><code>useRef(init)</code></td><td><strong>No!</strong> (silent mutation)</td><td><code>const ref = useRef(null); ref.current</code></td><td>Focusing <code>&lt;input&gt;</code> DOM nodes or keeping mutable timer IDs</td></tr>
-</table></div>
+  <rect x="30" y="56" width="224" height="126" rx="8" fill="#d7e6dc" stroke="#2f7a53" stroke-width="1.8"/>
+  <text style="font-size:11.5px;" x="142" y="78" class="vdark" font-size="11.5" font-weight="700" fill="#2f7a53">useState (Stateful Memory)</text>
+  <text x="142" y="98" class="vnote">Triggers UI re-render</text>
+  <text x="142" y="116" class="vnote">on setter call.</text>
+  <text x="142" y="136" class="vnote">Slot 0: score = 0</text>
+  <text x="142" y="156" class="vnote">Ex: NumberGuessing Game</text>
 
-<div class="deepwalk" id="dw-hooks-pyqs">
-<h3 class="subsection-title">Step-by-step PYQ code: Immutable Object/Array <code>useState</code> (Q10a) &amp; 1-Sec <code>useEffect</code> Clock (Q10b)</h3>
-<div class="step"><strong>1. Updating Objects &amp; Arrays Immutably in <code>useState</code> (JAN 2026 Q10a, 4m):</strong> Never run <code>user.city = 'BLR'</code> or <code>tasks.push(x)</code> (mutating in-place keeps same memory reference so React skips re-rendering!). Always allocate fresh copies via spread <code>...</code> / <code>.filter()</code>:
-<pre><code>const [profile, setProfile] = useState({ name: 'Arjun', sem: 5 });
-const [skills, setSkills] = useState(['React', 'Node']);
+  <rect x="276" y="56" width="228" height="126" rx="8" fill="#fff5e9" stroke="#9e6232" stroke-width="1.8"/>
+  <text style="font-size:11.5px;" x="390" y="78" class="vdark" font-size="11.5" font-weight="700">useEffect (Side Effects)</text>
+  <text x="390" y="98" class="vnote">Sync timers, fetches, DOM</text>
+  <text x="390" y="116" class="vnote">[] = run once on mount;</text>
+  <text x="390" y="136" class="vnote">[dep] = run on dep change;</text>
+  <text style="font-size:10.5px;" x="390" y="156" class="vdark" font-size="10.5">return () =&gt; cleanup()</text>
 
-// Update object key cleanly:
-const promote = () =&gt; setProfile(prev =&gt; ({ ...prev, sem: 6 }));
-// Add &amp; remove array items cleanly:
-const addSkill = (s) =&gt; setSkills(prev =&gt; [...prev, s]);
-const removeSkill = (target) =&gt; setSkills(prev =&gt; prev.filter(item =&gt; item !== target));</code></pre></div>
+  <rect x="526" y="56" width="224" height="126" rx="8" fill="#f8e9e5" stroke="#702d3c" stroke-width="1.8"/>
+  <text style="font-size:11.5px;" x="638" y="78" class="vdark" font-size="11.5" font-weight="700" fill="#702d3c">useRef (Mutable Box)</text>
+  <text x="638" y="98" class="vnote">{ current: null }</text>
+  <text x="638" y="116" class="vnote">Does NOT trigger re-render</text>
+  <text x="638" y="136" class="vnote">Direct DOM textarea.value</text>
+  <text x="638" y="156" class="vnote">Ex: Uncontrolled WordCount</text>
+</svg></div><figcaption>Figure 5.2: Architectural separation among useState (render-triggering memory), useEffect (lifecycle effects), and useRef (silent mutable DOM/box).</figcaption></figure>
 
-<div class="step"><strong>2. Live 1-Second Digital Clock with <code>useEffect</code> + Cleanup + <code>useRef</code> Focus (JAN 2026 Q10b, 4m):</strong>
-<pre><code>import { useState, useEffect, useRef } from 'react';
-export function LiveClockWithFocus() {
-  const [now, setNow] = useState(() =&gt; new Date().toLocaleTimeString());
-  const noteRef = useRef(null);
+  <p>
+    <strong>Ten Built-in React Hooks:</strong> Basic (<code>useState</code>, <code>useEffect</code>, <code>useContext</code>) + Additional (<code>useReducer</code>, <code>useCallback</code>, <code>useMemo</code>, <code>useRef</code>, <code>useImperativeHandle</code>, <code>useLayoutEffect</code>, <code>useDebugValue</code>).
+  </p>
 
+  <div class="deepwalk">
+    <h3>Three Complete Slide &amp; PYQ Programs — <code>useState</code>, <code>useEffect</code> Cleanup &amp; <code>useRef</code></h3>
+    <div class="step"><strong>1. <code>useState</code> Number Guessing Game (Unit-5 Slides 36–43):</strong> Demonstrates numeric coercion (<code>Number(guess)</code> because <code>&lt;input&gt;</code> values arrive as strings!) and functional updater <code>prev =&gt; prev + 1</code>:
+    <pre><code>import { useState } from 'react';
+function NumberGuessing() {
+  const [score, setScore] = useState(0);
+  const [guess, setGuess] = useState('');
+  const checkNumber = () =&gt; {
+    const target = Math.floor(Math.random() * 10) + 1;
+    if (Number(guess) === target) setScore(prev =&gt; prev + 1);
+  };
+  return (
+    &lt;&gt;
+      &lt;input type="number" min="1" max="10" value={guess} onChange={e =&gt; setGuess(e.target.value)} /&gt;
+      &lt;button onClick={checkNumber}&gt;Guess!&lt;/button&gt;
+      &lt;p&gt;Score: {score}&lt;/p&gt;
+    &lt;/&gt;
+  );
+}</code></pre></div>
+
+    <div class="step"><strong>2. <code>useEffect</code> Live Digital Clock with Timer Cleanup (<code>SEE Jan 2026 react-q16</code> &amp; Slides 46–51):</strong> Dependency <code>[]</code> runs once on mount; returned function clears <code>setInterval</code> on unmount preventing zombie memory leaks:
+    <pre><code>import { useState, useEffect } from 'react';
+function DigitalClock() {
+  const [time, setTime] = useState(new Date().toLocaleTimeString());
   useEffect(() =&gt; {
-    const id = setInterval(() =&gt; setNow(new Date().toLocaleTimeString()), 1000);
-    return () =&gt; clearInterval(id); // Cleanup avoids timer leak on unmount!
-  }, []); // Empty deps -&gt; start interval once on mount
+    const id = setInterval(() =&gt; setTime(new Date().toLocaleTimeString()), 1000);
+    return () =&gt; clearInterval(id); // Mandatory cleanup on unmount!
+  }, []); // Empty [] =&gt; mount once; no array =&gt; every render; [dep] =&gt; when dep changes
+  return &lt;div&gt;Live Time: {time}&lt;/div&gt;;
+}</code></pre></div>
 
+    <div class="step"><strong>3. <code>useRef</code> Imperative DOM Access — Uncontrolled <code>WordCount</code> (Unit-5 Slides 52–54):</strong> Reading <code>textAreaRef.current.value</code> directly without keystroke re-renders:
+    <pre><code>import { useState, useRef } from 'react';
+function WordCount() {
+  const textAreaRef = useRef(null);
+  const [wordCount, setWordCount] = useState(0);
+  const countWords = () =&gt; {
+    const text = textAreaRef.current.value.trim();
+    setWordCount(text ? text.split(/\s+/).length : 0);
+  };
   return (
-    &lt;div&gt;
-      &lt;h3&gt;Current Time: {now}&lt;/h3&gt;
-      &lt;input ref={noteRef} placeholder="Quick note" /&gt;
-      &lt;button onClick={() =&gt; noteRef.current.focus()}&gt;Focus Input&lt;/button&gt;
-    &lt;/div&gt;
+    &lt;&gt;
+      &lt;textarea ref={textAreaRef} /&gt;&lt;br /&gt;
+      &lt;button onClick={countWords}&gt;Count Words&lt;/button&gt;
+      &lt;p&gt;{wordCount} words.&lt;/p&gt;
+    &lt;/&gt;
   );
 }</code></pre></div>
-</div>
+  </div>
 
-<div class="pyq"><div class="meta">PYQ · SEE JAN 2026 Part-B Q10a &amp; Q10b (4+4m) + Rules of Hooks Q</div>
-<h4>Explain <code>useState</code> updates on objects &amp; arrays with examples, build a live 1-second clock component using <code>useEffect</code>, and explain <code>useRef</code> + the Rules of Hooks.</h4>
-<p>Contrast why direct mutation (<code>arr.push()</code>) fails React's <code>Object.is</code> reference check vs spread/filter copies (<code>{...obj}</code>, <code>[...arr]</code>), always write the <code>return () =&gt; clearInterval(id)</code> cleanup inside <code>useEffect</code>, and explain why <code>useRef</code> updates don't cause infinite re-render loops.</p>
-</div>
+  <div class="pyq">
+    <div class="meta">PYQ &middot; MSRIT SEE Jan 2026 &amp; CIE-1 (<code>react-q16</code>, <code>react-q17</code>) &middot; Unit V (08 Marks)</div>
+    <h4>(a) State the two Rules of Hooks and explain why conditional hook calls crash React state. (b) Build a live Digital Clock using <code>useEffect</code> cleanup and contrast <code>useState</code> vs <code>useRef</code>.</h4>
+    <p><strong>Model Answer:</strong> Explain React's ordered hook slot list (<code>top-level only, React functions only</code>), contrast <code>useState</code> (triggers re-render on update) vs <code>useRef</code> (mutable <code>.current</code> persists across renders silently without re-render), and write <code>DigitalClock</code> with <code>[]</code> mount dependency + <code>return () =&gt; clearInterval(id)</code> cleanup.</p>
+    <div class="answer">Also mention: forgetting the <code>[]</code> dependency array on an effect calling <code>setState</code> triggers an infinite render–effect loop!</div>
+  </div>
 </section>
-      <section class="note-section" id="styling-env-deploy">
-<div class="kicker">Scoped stylesheets, build configuration &amp; cloud CI/CD</div>
-<h2 class="section-title">3. Styling (CSS Modules), <code>.env</code> config &amp; Netlify deployment</h2>
-<p>Large React teams avoid CSS global class collisions using scoped styling techniques. Comparing the 3 core approaches: (1) <strong>Inline Styles</strong> (<code>style={{ padding: '12px' }}</code> dynamic JS objects, no media queries/pseudo-classes), (2) <strong>CSS Modules</strong> (<code>Card.module.css</code> automatically hashes <code>.title</code> into <code>.Card_title__x9k2</code> preventing global clash!), and (3) <strong>CSS-in-JS</strong> (<code>styled-components</code> / Emotion bundling dynamic styles tied to props inside JS).</p>
+      <section class="note-section" id="env-build-netlify">
+  <div class="kicker">Section 03 &middot; Configuration &amp; Production Deployment</div>
+  <h2 class="section-title">3. Environment Variables (<code>.env</code>), Production Build &amp; Netlify Hosting</h2>
+  <p>
+    Moving a React application from local <code>localhost:3000</code> development to public users requires stripping debug checks, bundling modular assets, injecting public runtime configuration safely, and configuring Single-Page Application fallback rules on static CDNs like <strong>Netlify</strong> or Vercel.
+  </p>
+  <figure class="visual-figure"><div class="visual-frame"><svg viewBox="0 0 780 215" role="img" aria-label="Production Build Process and Netlify CI Deployment Pipeline">
+  <defs>
+    <marker id="rju5n-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#6b443d"/>
+    </marker>
+    <marker id="rju5n-grn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2f7a53"/>
+    </marker>
+  </defs>
+  <rect x="18" y="14" width="744" height="186" rx="12" fill="#fbf6ee" stroke="#6b443d" stroke-width="1.8"/>
+  <text style="font-size:13.5px;" x="390" y="38" class="vdark" font-size="13.5" font-weight="700">Production Build (.env Injection + Minification) -&gt; Netlify CDN &amp; SPA Fallback</text>
 
-<figure class="visual-figure" role="group" aria-label="Production Build and Netlify SPA Deployment Pipeline"><div class="visual-frame"><svg viewBox="0 0 840 165" role="img" aria-label="Source + .env vars -&gt; npm run build / vite build -&gt; Minified Tree-Shaken dist/ bundle -&gt; Netlify CDN + _redirects SPA fallback">
-<defs><marker id="dparr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#986b60"/></marker></defs>
-<g fill="#702d3c" stroke="#4b2028" stroke-width="1.3">
-<rect x="20" y="34" width="175" height="72" rx="9"/><rect x="225" y="34" width="185" height="72" rx="9"/>
-<rect x="440" y="34" width="185" height="72" rx="9" fill="#55715e" stroke="#364b3d"/>
-<rect x="655" y="34" width="165" height="72" rx="9" fill="#eadbd1" stroke="#b88d78"/>
-</g>
-<g class="vtext" font-size="11">
-<text x="107" y="60" font-weight="bold">1. Source + .env</text><text x="107" y="80">JSX + CSS Modules</text><text x="107" y="96">REACT_APP_ / VITE_</text>
-<text x="317" y="60" font-weight="bold">2. Production Build</text><text x="317" y="80">Bundle, Transpile JSX</text><text x="317" y="96">Minify + Tree-Shake</text>
-<text x="532" y="60" font-weight="bold">3. Static dist/ Assets</text><text x="532" y="80">index.html + hashed JS</text><text x="532" y="96">+ CSS + _redirects</text>
-</g>
-<text x="737" y="60" class="vdark" font-size="11" font-weight="bold">4. Netlify CDN</text>
-<text x="737" y="80" class="vdark" font-size="10.8">Git push -&gt; Auto HTTPS</text>
-<text x="737" y="96" class="vdark" font-size="10.8">&amp; /* -&gt; /index.html 200</text>
-<g class="vedge" marker-end="url(#dparr)"><path d="M195 70 H222"/><path d="M410 70 H437"/><path d="M625 70 H652"/></g>
-</svg></div><figcaption>React build-time <code>.env</code> injection, production asset optimization (<code>JAN 2026 MCQ Q10</code>), and Netlify CDN deployment pipeline.</figcaption></figure>
+  <rect x="30" y="58" width="166" height="86" rx="8" fill="#fffdf9" stroke="#6b443d" stroke-width="1.6"/>
+  <text style="font-size:11.5px;" x="113" y="80" class="vdark" font-size="11.5" font-weight="700">1. Git Push + .env</text>
+  <text x="113" y="100" class="vnote">REACT_APP_API_URL</text>
+  <text x="113" y="118" class="vnote">or VITE_API_URL</text>
+  <text x="113" y="134" class="vnote">(inlined at build time)</text>
 
-<div class="deepwalk" id="dw-cssmod-env">
-<h3 class="subsection-title">Step-by-step PYQ solutions: Global + CSS Module Card (<code>Q9b</code>) &amp; <code>.env</code> Variables (<code>Q9a</code>)</h3>
-<div class="step"><strong>1. Card Layout Combining Global Base + Scoped CSS Module (JAN 2026 Q9b, 4m):</strong>
-<pre><code>/* index.css (Global top-level styles) */
-body { font-family: Inter, sans-serif; background: #141414; margin: 0; }
+  <rect x="218" y="58" width="174" height="86" rx="8" fill="#fff5e9" stroke="#9e6232" stroke-width="1.8"/>
+  <text style="font-size:11.5px;" x="305" y="80" class="vdark" font-size="11.5" font-weight="700">2. npm run build</text>
+  <text x="305" y="100" class="vnote">Transpile + Tree-shake</text>
+  <text x="305" y="118" class="vnote">~1045 KB -&gt; ~132 KB</text>
+  <text x="305" y="134" class="vnote">build/index.html + .map</text>
 
-/* Card.module.css (Scoped to Card component only!) */
-.card { border: 1px solid #333; padding: 16px; border-radius: 10px; }
-.title { color: #f6e9cf; font-weight: 700; }
+  <rect x="414" y="58" width="164" height="86" rx="8" fill="#d7e6dc" stroke="#2f7a53" stroke-width="1.8"/>
+  <text style="font-size:11.5px;" x="496" y="80" class="vdark" font-size="11.5" font-weight="700" fill="#2f7a53">3. Netlify Edge CDN</text>
+  <text x="496" y="100" class="vnote">Serves build/ globally</text>
+  <text x="496" y="118" class="vnote">Auto HTTPS SSL +</text>
+  <text x="496" y="134" class="vnote">Instant Git rollbacks</text>
 
-/* Card.jsx */
-import styles from './Card.module.css';
-export default function Card({ heading, body }) {
-  return (
-    &lt;div className={styles.card}&gt;
-      &lt;h3 className={styles.title}&gt;{heading}&lt;/h3&gt;
-      &lt;p&gt;{body}&lt;/p&gt;
-    &lt;/div&gt;
-  );
-}</code></pre></div>
+  <rect x="598" y="58" width="150" height="86" rx="8" fill="#f8e9e5" stroke="#702d3c" stroke-width="1.8"/>
+  <text style="font-size:11.5px;" x="673" y="80" class="vdark" font-size="11.5" font-weight="700" fill="#702d3c">4. SPA _redirects</text>
+  <text x="673" y="100" class="vnote">/* /index.html 200</text>
+  <text x="673" y="118" class="vnote">Fixes 404 on deep</text>
+  <text x="673" y="134" class="vnote">BrowserRouter refresh!</text>
 
-<div class="step"><strong>2. Environment Variables (<code>.env</code>) Usage &amp; Prefixes (JAN 2026 Q9a &amp; MCQ Q9):</strong>
-<code>.env</code> stores environment-specific API endpoints/feature flags outside source code (kept out of <code>.git</code> via <code>.gitignore</code>!).
-<ul>
-<li>In Create React App (exams default): variables <strong>MUST</strong> start with <code>REACT_APP_</code> (<code>REACT_APP_API_URL=https://api.prod.com</code>) &rarr; read via <code>process.env.REACT_APP_API_URL</code> (<strong>JAN 2026 MCQ Q9</strong>).</li>
-<li>In Vite projects: variables start with <code>VITE_</code> &rarr; read via <code>import.meta.env.VITE_API_URL</code>. <em>Security warning:</em> Frontend env vars are embedded visibly into public client bundles — NEVER store private DB passwords inside client React <code>.env</code> files!</li>
-</ul></div>
+  <line x1="196" y1="101" x2="212" y2="101" stroke="#6b443d" stroke-width="1.8" marker-end="url(#rju5n-arr)"/>
+  <line x1="392" y1="101" x2="408" y2="101" stroke="#2f7a53" stroke-width="1.8" marker-end="url(#rju5n-grn)"/>
+  <line x1="578" y1="101" x2="592" y2="101" stroke="#6b443d" stroke-width="1.8" marker-end="url(#rju5n-arr)"/>
+  <text x="390" y="176" class="vnote" fill="#2f7a53">Dev icon Red -&gt; Prod icon Blue | Needs HTTP server (never open built index.html via file://!)</text>
+</svg></div><figcaption>Figure 5.3: Production minification pipeline, .env inlining, Netlify CDN deployment, and SPA _redirects routing.</figcaption></figure>
 
-<div class="step"><strong>3. Netlify Deployment Steps:</strong> Connect GitHub repo in Netlify &rarr; Set Build Command (<code>npm run build</code>) &amp; Publish Directory (<code>dist</code> for Vite or <code>build</code> for CRA) &rarr; Add <code>.env</code> vars in Netlify Site Environment settings &rarr; Add <code>public/_redirects</code> containing <code>/* /index.html 200</code> so direct refreshes on React Router URLs (<code>/services</code>) serve the SPA instead of a 404!</div>
-</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Artifact / Aspect</th><th>Development (<code>npm start</code> / <code>dev</code>)</th><th>Production (<code>npm run build</code>)</th></tr></thead>
+      <tbody>
+        <tr><td><strong>React + ReactDOM Size</strong></td><td>~<strong>1,045 KB</strong> (unminified + warnings)</td><td>~<strong>132 KB</strong> (tree-shaken + minified JS/CSS!)</td></tr>
+        <tr><td><strong>DevTools Extension Badge</strong></td><td>Red icon (Development mode)</td><td>Blue icon (Optimized Production mode)</td></tr>
+        <tr><td><strong>Build Folder (<code>build/</code> or <code>dist/</code>)</strong></td><td>Served live from memory</td><td>Static <code>index.html</code>, <code>static/js/*.js</code>, <code>static/css/*.css</code>, <code>.map</code> sourcemaps, <code>asset-manifest.json</code>.</td></tr>
+        <tr><td><strong><code>.env</code> Variable Prefixes</strong></td><td>CRA: <code>REACT_APP_API_URL</code> (<code>process.env.REACT_APP_...</code>)</td><td>Vite: <code>VITE_API_URL</code> (<code>import.meta.env.VITE_...</code>) — inlined at build time!</td></tr>
+      </tbody>
+    </table>
+  </div>
 
-<div class="pyq"><div class="meta">PYQ · SEE JAN 2026 Part-A Q9/Q10 &amp; Part-B Q9a/9b (1+1+4+4m)</div>
-<h4>Explain <code>.env</code> purpose &amp; naming prefix (<code>REACT_APP_</code>), design a Card layout combining global styles with CSS Modules, and outline Production Build &amp; Netlify Hosting.</h4>
-<p>Present <code>.module.css</code> object import syntax (<code>styles.card</code>), distinguish <code>.env</code> prefix rules (<code>REACT_APP_</code> vs <code>VITE_</code>), clarify public bundle visibility vs server secrets, and mention tree-shaking/minification + <code>_redirects</code> SPA fallback during Netlify deployment.</p>
-</div>
+  <div class="callout warn">
+    <strong>Client <code>.env</code> Security Warning &amp; <code>file://</code> Pitfall:</strong> Everything prefixed with <code>REACT_APP_</code> or <code>VITE_</code> is embedded verbatim inside client JavaScript bundles visible in browser DevTools — NEVER place private DB passwords or Stripe secret keys in frontend <code>.env</code>! Also, never double-click <code>build/index.html</code> over <code>file://</code>; serve over HTTP/HTTPS (<code>Netlify, Vercel, Nginx</code>) or root <code>/static/...</code> asset fetches fail!
+  </div>
+
+  <h3 class="subsection-title">3.1 Deploying React on Netlify (<code>Drag-and-Drop</code> vs <code>GitHub CI/CD</code> &amp; <code>_redirects</code>)</h3>
+  <ol>
+    <li><strong>Method 1 — Drag-and-Drop (Quick Demos):</strong> Run <code>npm run build</code> locally and drag the <code>build/</code> (<code>or dist/</code>) folder onto the Netlify Sites dropzone.</li>
+    <li><strong>Method 2 — Continuous Git Integration (Recommended):</strong> Link GitHub repository &rarr; configure <strong>Build command:</strong> <code>npm run build</code> and <strong>Publish directory:</strong> <code>build</code> (<code>dist</code> for Vite) &rarr; set <code>REACT_APP_*</code> vars in Netlify UI &rarr; every <code>git push origin main</code> auto-deploys over global CDN + free HTTPS SSL with one-click rollbacks!</li>
+    <li><strong>Fixing <code>404</code> on Deep SPA Routes (<code>public/_redirects</code>):</strong> Refreshing <code>/blog/55</code> asks the static server for a non-existent folder <code>/blog/55/index.html</code>. Add one line inside <code>public/_redirects</code>: <code>/* /index.html 200</code> so Netlify forwards every client route smoothly back to React Router!</li>
+  </ol>
+
+  <div class="pyq">
+    <div class="meta">PYQ &middot; MSRIT <code>24ISAEC594</code> End-Sem Pattern &amp; Unit-5 Slides &middot; Unit V (08 Marks)</div>
+    <h4>Explain <code>.env</code> handling (<code>REACT_APP_</code> vs <code>VITE_</code>), trace what <code>npm run build</code> produces (<code>1045 KB -&gt; 132 KB</code>), and write the step-by-step Netlify CI/CD deployment process including SPA <code>_redirects</code>.</h4>
+    <p><strong>Model Answer:</strong> Contrast Development (<code>npm start</code>, 1045 KB, Red DevTools badge) vs Production (<code>npm run build</code>, 132 KB, Blue badge, <code>index.html + static/ + asset-manifest.json + .map</code>), explain client-side <code>.env</code> prefix exposure (<code>no secrets!</code>), walk through Git-connected Netlify CI/CD (<code>Build: npm run build, Publish: build</code>), and show <code>/* /index.html 200</code> preventing 404 errors on BrowserRouter refreshes.</p>
+    <div class="answer">Also mention <code>.gitignore</code> MUST ignore <code>.env.local</code> so local developer keys never enter version control!</div>
+  </div>
 </section>
       <section class="note-section" id="revision">
-<h2 class="section-title">4. Unit V PYQ map and final checklist</h2>
-<div class="table-wrap"><table>
-<tr><th>Exam Paper &amp; Question</th><th>Topic Covered</th><th>Key Deliverable</th></tr>
-<tr><td>JAN 2026 Q10a, Q10b</td><td><code>useState</code> Objects/Arrays immutably, <code>useEffect</code> 1-s Clock + <code>useRef</code></td><td>Spread <code>[...arr]</code> + <code>return () =&gt; clearInterval(id)</code></td></tr>
-<tr><td>JAN 2026 Q9b</td><td>CSS Modules + Global Styles Card, Inline vs CSS-in-JS</td><td><code>import styles from './Card.module.css'</code></td></tr>
-<tr><td>JAN 2026 Q9a, MCQ Q9, Q10</td><td><code>.env</code> Setup (<code>REACT_APP_</code> / <code>VITE_</code>), Production Build &amp; Netlify</td><td>Minify/tree-shake build steps + Netlify <code>_redirects</code> SPA fix</td></tr>
-</table></div>
-<h3 class="subsection-title">Final self-check</h3>
-<ol>
-<li>Update nested objects/arrays immutably in <code>useState</code>, prevent memory leaks with <code>useEffect</code> cleanups, and explain <code>useRef</code> + Hook rules.</li>
-<li>Contrast Global CSS, Inline Styles, CSS Modules, and CSS-in-JS, building a scoped Card layout.</li>
-<li>Configure <code>.env</code> variables securely, run a minified Production Build, and deploy a React Router SPA cleanly on Netlify.</li>
-</ol>
+  <div class="kicker">Section 04 &middot; Revision Checklist</div>
+  <h2 class="section-title">4. Unit V Complete PYQ &amp; Slide Checklist</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>PYQ / Slide Source</th><th>Core Topic</th><th>Key Deliverable</th><th>Solved In</th></tr></thead>
+      <tbody>
+        <tr><td>Unit-5 Slides 1–28</td><td>Styling: Global CSS, Inline Library, CSS Modules, <code>styled-components</code></td><td><code>*.module.css</code> ICSS scoping &amp; tagged template literals</td><td><a href="#styling-strategies">Section 01</a></td></tr>
+        <tr><td>SEE Jan 2026 (<code>q16, q17</code>) &amp; Slides 29–54</td><td>2 Rules of Hooks, <code>useState</code> Guessing Game, <code>useEffect</code> Clock, <code>useRef</code> WordCount</td><td>Top-level slot array + <code>clearInterval</code> cleanup + uncontrolled ref</td><td><a href="#hooks-deepdive">Section 02</a></td></tr>
+        <tr><td>Unit-5 Slides 55–71</td><td><code>.env</code> Config, <code>npm run build</code> (<code>build/</code>), Netlify CI/CD &amp; <code>_redirects</code></td><td><code>1045 KB -&gt; 132 KB</code>, <code>REACT_APP_/VITE_</code>, <code>/* /index.html 200</code></td><td><a href="#env-build-netlify">Section 03</a></td></tr>
+      </tbody>
+    </table>
+  </div>
 </section>
 
       <footer class="unit-nav-footer">
@@ -271,7 +383,7 @@ export default function Card({ heading, body }) {
       </footer>
 
       <p class="reference-disclaimer">
-        24ISAEC594 &middot; Frontend Dev with ReactJS &middot; Unit 5 &middot; Aligned with the official MSRIT 24ISAEC594 syllabus, prescribed textbooks &amp; past CIE/SEE papers. Verify any faculty-specific conventions before the exam.
+        24ISAEC594 &middot; Frontend Development using React JS &middot; Unit 5 &middot; Aligned with the official MSRIT 24ISAEC594 syllabus, prescribed textbooks &amp; past CIE/SEE papers. Verify any faculty-specific conventions before the exam.
       </p>
     </main>
   </div>

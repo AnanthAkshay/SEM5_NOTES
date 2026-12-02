@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Unit 3: Events, Controlled Forms & Lifting State Up | ReactJS | SEM 5 ISE</title>
-  <meta name="description" content="Syllabus-aligned study notes for ReactJS (24ISAEC594) Unit 3: SyntheticEvent, Event Bubbling, Arrow/bind, Controlled vs Uncontrolled components, input/textarea/select/checkbox & Lifting State Up with JAN 2026 solved PYQs.">
+  <title>ReactJS Unit 3 — SyntheticEvent, Controlled Forms & Lifting State Up | SEM 5</title>
+  <meta name="description" content="Detailed notes for 24ISAEC594 React JS Unit 3: SyntheticEvent bubbling & stopPropagation, Arrow/bind() handlers, Controlled input/textarea/checkbox/select & Character Counter, Lifting State Up (SearchBox & Temperature Calculator) & useContext.">
 
   <!-- Prevent Theme Flash -->
   <script>
@@ -33,7 +33,7 @@
   <header class="notes-topbar">
     <div class="notes-topbar-inner">
       <div class="topbar-left">
-        <a href="../../../index.html#subject/reactjs" class="back-btn" title="Return to Frontend Dev with ReactJS Page">
+        <a href="../../../index.html#subject/reactjs" class="back-btn" title="Return to Frontend Development using React JS Page">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
           <span>ReactJS Overview</span>
         </a>
@@ -41,7 +41,7 @@
           <span class="breadcrumb-sep">/</span>
           <a href="../../../index.html">Semester V</a>
           <span class="breadcrumb-sep">/</span>
-          <a href="../../../index.html#subject/reactjs">Frontend Dev with ReactJS</a>
+          <a href="../../../index.html#subject/reactjs">Frontend Development using React JS</a>
           <span class="breadcrumb-sep">/</span>
           <span class="breadcrumb-current">Unit 3</span>
         </nav>
@@ -84,11 +84,11 @@
       <nav class="toc-nav" id="toc-nav">
         <ol class="toc-list">
           <li class="toc-item"><a href="#study-guide" class="toc-link">How to use this guide</a></li>
-          <li class="toc-item"><a href="#overview" class="toc-link">1. Unit III overview</a></li>
-          <li class="toc-item"><a href="#events-syntheticevent" class="toc-link">2. SyntheticEvent, event bubbling, arrow functions & bind()</a></li>
-          <li class="toc-item"><a href="#forms-controlled" class="toc-link">3. Controlled vs uncontrolled forms & character counter PYQ</a></li>
-          <li class="toc-item"><a href="#lifting-state" class="toc-link">4. Lifting State Up & Prop Drilling solution</a></li>
-          <li class="toc-item"><a href="#revision" class="toc-link">5. Unit III PYQ map & checklist</a></li>
+          <li class="toc-item"><a href="#events-syntheticevent" class="toc-link">1. Events: SyntheticEvent, bubbling & custom components</a></li>
+          <li class="toc-item"><a href="#handlers-bind-arrow" class="toc-link">2. Arrow functions, bind() & Functional/Class handlers</a></li>
+          <li class="toc-item"><a href="#forms-controlled" class="toc-link">3. Controlled vs Uncontrolled inputs (text, textarea, checkbox)</a></li>
+          <li class="toc-item"><a href="#lifting-state" class="toc-link">4. Lifting State Up, Prop Drilling & useContext</a></li>
+          <li class="toc-item"><a href="#revision" class="toc-link">5. Unit III consolidated PYQ checklist</a></li>
         </ol>
       </nav>
     </aside>
@@ -96,9 +96,9 @@
 
     <main class="notes-main" id="main-content">
       <header class="notes-header-card" id="hero">
-        <div class="header-mono-label">24ISAEC594 &middot; UNIT 3 &middot; ~45 min read</div>
+        <div class="header-mono-label">24ISAEC594 &middot; UNIT 3 &middot; ~36 min read</div>
         <h1 class="notes-headline">Events, Controlled Forms &amp; Lifting State Up</h1>
-        <p class="notes-subheadline">`SyntheticEvent` &amp; Bubbling &middot; Arrow Functions &amp; `bind()` &middot; Controlled vs Uncontrolled Forms (`input/textarea/select/checkbox`) &middot; Lifting State Up.</p>
+        <p class="notes-subheadline">`SyntheticEvent` &amp; Bubbling &middot; Arrow Functions &amp; `.bind(this)` &middot; Controlled vs Uncontrolled Forms (`input`, `textarea`, `checkbox`, `select`) &middot; Lifting State Up &amp; `useContext`.</p>
 
         <div class="syllabus-card">
           <div class="syllabus-header-row">
@@ -106,8 +106,9 @@
             <span>OFFICIAL SYLLABUS TOPICS COVERED</span>
           </div>
           <ul class="syllabus-list">
-            <li><strong>Handling Events:</strong> `SyntheticEvent`, Event bubbling, Arrow functions, `bind()`, Event handling in Functional &amp; Class components.</li>
-            <li><strong>Forms &amp; Shared State:</strong> Controlled vs uncontrolled components, Controlled inputs (`input`, `textarea`, `select`, `checkbox`), Lifting state up.</li>
+            <li>Event Handling: <code>SyntheticEvent</code> wrapper, bubbling vs capture (<code>stopPropagation</code>), custom component prop forwarding, arrow functions &amp; <code>.bind(this)</code>.</li>
+            <li>Forms: Controlled (<code>value/checked + onChange</code>) vs Uncontrolled (<code>useRef</code>, file input), Character Counter, <code>&lt;textarea&gt;</code>, checkbox, <code>&lt;select&gt;</code> &amp; <code>onSubmit</code>.</li>
+            <li>State Sharing: Lifting State Up (<code>SearchBox</code> &amp; Celsius/Fahrenheit Calculator) to closest common ancestor &amp; solving Prop Drilling with <code>useContext</code>.</li>
           </ul>
         </div>
         <div class="source-links-card">
@@ -118,182 +119,280 @@
 
       
       <section class="note-section" id="study-guide">
-<div class="kicker">24ISAEC594 · Syllabus-aligned edition</div>
-<h2 class="section-title">How to use this guide</h2>
-<p>Unit III follows the exact <strong>24ISAEC594 Unit III syllabus</strong>: <strong>Handling Events in React</strong> (<code>SyntheticEvent</code>, Event Bubbling, Arrow Functions, <code>.bind(this)</code>, Functional vs Class event binding) &rarr; <strong>Controlled vs Uncontrolled Components</strong> (Overview, Single Source of Truth vs <code>defaultValue</code>/<code>useRef</code>) &rarr; <strong>Controlled Form Elements</strong> (<code>input</code>, <code>textarea</code>, <code>select</code>, <code>checkbox</code> + live character count PYQ) &rarr; <strong>Lifting State Up</strong> (Sharing state across siblings via nearest common ancestor).</p>
-<div class="callout good"><strong>JAN 2026 Exam Coverage:</strong> Directly solves Part-A <strong>Q5 &amp; Q6</strong> (<code>Inline event handlers</code>, `Controlled component <input value={x} onChange={f} />`) and Part-B <strong>Q5a</strong> (<code>Event Bubbling</code>), <strong>Q5b</strong> (<code>Live Input Character Counter</code>), <strong>Q6a</strong> (<code>Checkbox &amp; Textarea Controlled Handling</code>), and <strong>Q6b</strong> (<code>Lifting State Up</code>)!</div>
-<span class="tag">SyntheticEvent &amp; Bubbling</span><span class="tag">Arrow vs bind()</span><span class="tag">Controlled vs Uncontrolled</span><span class="tag">input/textarea/select</span><span class="tag">Lifting State Up</span>
-</section>
-      <section class="note-section" id="overview">
-<div class="kicker">CO3 · Interactive events, controlled forms &amp; shared state</div>
-<h2 class="section-title">1. Unit III overview</h2>
-<div class="table-wrap"><table>
-<tr><th>Syllabus Module</th><th>APIs &amp; Concepts</th><th>Exam Deliverable</th></tr>
-<tr><td><strong>1. Event Handling</strong></td><td><code>SyntheticEvent</code>, Event Delegation at <code>#root</code>, Event Bubbling (<code>stopPropagation</code>, <code>preventDefault</code>), Arrow fns vs <code>bind(this)</code></td><td>Explain bubbling flow &amp; class <code>this</code> binding pitfalls (Q5a, MCQ Q5)</td></tr>
-<tr><td><strong>2. Controlled Forms</strong></td><td>Controlled (<code>value={x} onChange={f}</code>) vs Uncontrolled (<code>useRef</code>, <code>defaultValue</code>, file inputs), <code>input</code>, <code>checkbox</code>, <code>textarea</code>, <code>select</code></td><td>Write Live Character Counter (Q5b) &amp; Multi-Input Form Handler (Q6a, MCQ Q6)</td></tr>
-<tr><td><strong>3. Lifting State Up</strong></td><td>Sibling synchronization via common Parent state + callback prop (<code>onChangeValue</code>), Prop Drilling intro</td><td>Convert isolated Celsius/Fahrenheit or Search+List siblings to lifted state (Q6b)</td></tr>
-</table></div>
+  <div class="kicker">24ISAEC594 &middot; Unit III Orientation</div>
+  <h2 class="section-title">How to Use Unit III — Events, Controlled Forms &amp; Lifting State Up</h2>
+  <p class="lead">
+    Unit III directly weaves the complete uploaded <strong>Unit-3 ReactJS faculty slides</strong> (<code>57 slides</code>) with <strong>MSRIT SEE Jan 2026 &amp; CIE-1</strong> solutions: <strong>Event Handling (<code>SyntheticEvent</code>, <code>camelCase</code>, <code>stopPropagation()</code>, Custom Component <code>onClick</code> passing)</strong> &rarr; <strong>Arrow Functions vs <code>.bind(this)</code> in Functional &amp; Class Handlers (<code>ScreenDoor</code> &amp; <code>CoffeeMachine</code>)</strong> &rarr; <strong>Controlled vs Uncontrolled Inputs (<code>SignUp</code>, Live Character Counter, <code>textarea</code>, <code>checkbox</code>, <code>select</code>, <code>file</code> exception)</strong> &rarr; <strong>Lifting State Up (<code>SearchBox</code> &amp; Synced Temperature Calculator) &amp; <code>useContext</code></strong>.
+  </p>
 </section>
       <section class="note-section" id="events-syntheticevent">
-<div class="kicker">Cross-browser event wrapper &amp; binding <code>this</code> safely</div>
-<h2 class="section-title">2. Handling events: <code>SyntheticEvent</code>, bubbling, arrow functions &amp; <code>bind()</code></h2>
-<p>React wraps native browser DOM events in a cross-browser wrapper object called <strong><code>SyntheticEvent</code></strong>, normalizing APIs (<code>e.target</code>, <code>e.preventDefault()</code>, <code>e.stopPropagation()</code>) consistently across Chrome, Safari, and Firefox while attaching a single delegated listener at the React root container for lower memory overhead. Like DOM events, React events <strong>bubble</strong> upward from child target elements through ancestor <code>onClick</code> handlers unless stopped with <code>e.stopPropagation()</code> (<code>exceptions: onFocus/onBlur do not bubble in vanilla DOM, though React normalizes focus bubbling too!</code>). Remember camelCase names (<code>onClick</code>, not lowercase HTML <code>onclick</code>) and pass a function reference (<code>onClick={save}</code>), never an immediate invocation (<code>onClick={save()}</code> runs on render!).</p>
+  <div class="kicker">Section 01 &middot; Events &amp; SyntheticEvent</div>
+  <h2 class="section-title">1. Event Handling in React: <code>SyntheticEvent</code>, Bubbling &amp; Custom Props</h2>
+  <p>
+    Traditional HTML inline handlers write lowercase string commands (<code>&lt;button onclick="handle()"&gt;</code>), creating global-scope leakage and inconsistent browser event objects (<code>IE global window.event</code> vs <code>Chrome callback arg</code>). React introduces two strict conventions: (1) <strong>camelCase attributes</strong> (<code>onClick</code>, <code>onSubmit</code>, <code>onChange</code>) and (2) <strong>actual function references inside curly braces</strong> (<code>onClick={handleClick}</code>, NEVER <code>"handleClick()"</code> string or immediate invocation <code>handleClick()</code>!).
+  </p>
+  <figure class="visual-figure"><div class="visual-frame"><svg viewBox="0 0 780 215" role="img" aria-label="SyntheticEvent Wrapper and Event Bubbling vs stopPropagation">
+  <defs>
+    <marker id="rju3b-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#702d3c"/>
+    </marker>
+    <marker id="rju3g-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2f7a53"/>
+    </marker>
+  </defs>
+  <rect x="18" y="14" width="744" height="186" rx="12" fill="#fbf6ee" stroke="#6b443d" stroke-width="1.8"/>
+  <text style="font-size:13.5px;" x="390" y="38" class="vdark" font-size="13.5" font-weight="700">SyntheticEvent Cross-Browser Wrapper &amp; Bubbling Upward Propagation</text>
 
-<figure class="visual-figure" role="group" aria-label="React SyntheticEvent Bubbling and e.stopPropagation path diagram"><div class="visual-frame"><svg viewBox="0 0 840 165" role="img" aria-label="Button click fires Child onClick then bubbles to Card onClick and Page Container unless e.stopPropagation() halts it">
-<defs><marker id="evarr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#986b60"/></marker></defs>
-<g fill="#702d3c" stroke="#4b2028" stroke-width="1.3">
-<rect x="25" y="34" width="215" height="82" rx="9" fill="#55715e" stroke="#364b3d"/>
-<rect x="285" y="34" width="235" height="82" rx="9"/><rect x="565" y="34" width="250" height="82" rx="9" fill="#eadbd1" stroke="#b88d78"/>
-</g>
-<g class="vtext" font-size="11">
-<text x="132" y="60" font-weight="bold">1. Target &lt;button&gt;</text><text x="132" y="80">User clicks child button</text><text x="132" y="98">SyntheticEvent created</text>
-<text x="402" y="60" font-weight="bold">2. Bubbles to Parent &lt;div&gt;</text><text x="402" y="80">Card onClick also triggers</text><text x="402" y="98">unless e.stopPropagation()!</text>
-</g>
-<text x="690" y="60" class="vdark" font-size="11.2" font-weight="bold">3. React Root (#root)</text>
-<text x="690" y="80" class="vdark" font-size="10.8">Delegated root handler</text>
-<text x="690" y="98" class="vdark" font-size="10.8">cleans up pooled metadata</text>
-<g class="vedge" marker-end="url(#evarr)"><path d="M240 75 H282"/><path d="M520 75 H562"/></g>
-</svg></div><figcaption>Event Bubbling across nested JSX components (<code>JAN 2026 Q5a</code>) handled at the React root container via <code>SyntheticEvent</code>.</figcaption></figure>
+  <rect x="34" y="56" width="338" height="130" rx="9" fill="#fff5e9" stroke="#9e6232" stroke-width="1.8"/>
+  <text style="font-size:12px;" x="203" y="78" class="vdark" font-size="12" font-weight="700">Normalizing Browser Events</text>
+  <text x="203" y="100" class="vnote">Native Browser Event (Chrome / Safari / Edge)</text>
+  <text style="font-size:11.5px;" x="203" y="120" class="vdark" font-size="11.5" font-weight="700">-&gt; Wrapped into React SyntheticEvent</text>
+  <text x="203" y="140" class="vnote">Uniform e.target, e.preventDefault(),</text>
+  <text x="203" y="158" class="vnote">and e.stopPropagation() attached via</text>
+  <text x="203" y="174" class="vnote" fill="#2f7a53">root delegation + camelCase handlers!</text>
 
-<div class="deepwalk" id="dw-events-binding">
-<h3 class="subsection-title">Step-by-step code walkthrough: Event Bubbling (<code>Q5a</code>) &amp; Functional vs Class Binding (<code>Arrow</code> vs <code>.bind()</code>)</h3>
-<div class="step"><strong>1. Event Bubbling &amp; Stopping Propagation (JAN 2026 Q5a, 4m):</strong>
-<pre><code>function ToolbarCard() {
-  const handleCard = () =&gt; alert('Card clicked (bubbled!)');
-  const handleDelete = (e) =&gt; {
-    e.stopPropagation(); // Prevents Card alert from firing!
-    alert('Item deleted!');
+  <rect x="404" y="56" width="342" height="130" rx="9" fill="#f8e9e5" stroke="#702d3c" stroke-width="1.8"/>
+  <text style="font-size:12px;" x="575" y="78" class="vdark" font-size="12" font-weight="700" fill="#702d3c">Event Bubbling: Child -&gt; Parent -&gt; Root</text>
+  <rect x="430" y="142" width="130" height="32" rx="6" fill="#d7e6dc" stroke="#2f7a53"/>
+  <text style="font-size:11px;" x="495" y="162" class="vdark" font-size="11" font-weight="700">&lt;button&gt; Target</text>
+  <rect x="598" y="142" width="130" height="32" rx="6" fill="#fffdf9" stroke="#6b443d"/>
+  <text style="font-size:11px;" x="663" y="162" class="vdark" font-size="11" font-weight="700">&lt;div&gt; Parent</text>
+  <line x1="560" y1="158" x2="592" y2="158" stroke="#702d3c" stroke-width="2" marker-end="url(#rju3b-arr)"/>
+  <text x="575" y="104" class="vnote">Default: click triggers BOTH button &amp; div!</text>
+  <text style="font-size:11px;" x="575" y="124" class="vdark" font-size="11" fill="#2f7a53">Call e.stopPropagation() inside child to halt!</text>
+</svg></div><figcaption>Figure 3.1: SyntheticEvent normalization wrapper and Child-to-Parent bubbling halted cleanly with e.stopPropagation().</figcaption></figure>
+
+  <h3 class="subsection-title">1.1 Why <code>SyntheticEvent</code> &amp; Passing Events to Custom Components</h3>
+  <ul>
+    <li><strong>Cross-Browser Normalization:</strong> Every React event handler receives a <code>SyntheticEvent</code> wrapper (<code>SyntheticBaseEvent</code>) standardizing <code>.target</code>, <code>.currentTarget</code>, <code>.preventDefault()</code>, and <code>.stopPropagation()</code> uniformly across Chrome, Firefox, Safari, and Edge while attaching delegated listeners at the React root!</li>
+    <li><strong>Event Phases (Bubbling vs Capture):</strong> By default, React events execute in the <strong>Bubbling phase</strong> (`Child -> Parent -> Document<code>). Add </code>Capture<code> (</code>onClickCapture`) to intercept top-down instead, or call <code>e.stopPropagation()</code> inside a child handler so parent handlers do NOT also trigger!</li>
+    <li><strong>Custom Component Event Gotcha (Unit-3 Slide 12–16):</strong> Writing <code>&lt;MyButton onClick={fn} /&gt;</code> passes <code>onClick</code> strictly as a <em>prop</em> — React does NOT auto-attach DOM listeners to custom component tags! Inside <code>MyButton</code>, you MUST forward <code>props.onClick</code> onto a real HTML tag (<code>&lt;button onClick={props.onClick}&gt;{props.label}&lt;/button&gt;</code>)!</li>
+  </ul>
+
+  <div class="deepwalk">
+    <h3>Worked Code Trace — Event Bubbling + <code>e.stopPropagation()</code> &amp; Link Default Guard (<code>react-q11</code>)</h3>
+    <pre><code>function ActionBox() {
+  const handleParent = () =&gt; alert("Parent div clicked!");
+
+  const handleChild = (event) =&gt; {
+    event.stopPropagation(); // Halts upward bubble to Parent!
+    alert("Child button clicked safely.");
   };
+
+  const handleNavBlock = (event) =&gt; {
+    event.preventDefault();  // Blocks browser anchor navigation jump
+    console.log("Target:", event.target);
+  };
+
   return (
-    &lt;div onClick={handleCard}&gt;
-      &lt;button onClick={handleDelete}&gt;Delete Item&lt;/button&gt;
+    &lt;div onClick={handleParent} style={{ padding: 20, backgroundColor: "#eee" }}&gt;
+      &lt;button onClick={handleChild}&gt;Click Me&lt;/button&gt;
+      &lt;a href="https://example.com" onClick={handleNavBlock}&gt;Blocked Link&lt;/a&gt;
     &lt;/div&gt;
   );
-}</code></pre></div>
-<div class="step"><strong>2. Class Component Binding (<code>bind(this)</code> vs Arrow Method) &amp; Inline Arrow Functions (MCQ Q5):</strong> In JS ES6 classes, <code>onClick={this.handleClick}</code> detaches <code>this</code> (making <code>this</code> <code>undefined</code>!). Fix via constructor binding <code>this.handleClick = this.handleClick.bind(this)</code> OR class field arrow <code>handleClick = () =&gt; { ... }</code>. Inline arrow handlers like <code>onClick={() =&gt; selectRow(id)}</code> are great for small parameterized actions (<code>MCQ Q5 -&gt; b) Good for small actions</code>), though heavy loops prefer memoized handlers.</div>
-</div>
+}</code></pre>
+    <div class="result">Removing <code>event.stopPropagation()</code> fires BOTH <code>"Child button clicked..."</code> followed immediately by <code>"Parent div clicked!"</code>.</div>
+  </div>
 
-<div class="pyq"><div class="meta">PYQ · SEE JAN 2026 Part-A Q5 &amp; Part-B Q5a (1+4m)</div>
-<h4>Describe <code>SyntheticEvent</code>, Event Bubbling in React with an example, and compare Arrow Functions vs <code>.bind()</code> for Class and Functional components.</h4>
-<p>Always contrast native browser events vs <code>SyntheticEvent</code>, show nested parent/child <code>onClick</code> handlers demonstrating bubbling + <code>e.stopPropagation()</code>, and illustrate why class handlers require <code>.bind(this)</code> or arrow properties.</p>
-</div>
+  <div class="pyq">
+    <div class="meta">PYQ &middot; MSRIT SEE Jan 2026 (<code>react-q11</code>) &amp; Unit-3 Slides &middot; Unit III (06 Marks)</div>
+    <h4>What is SyntheticEvent in React? Explain event bubbling and write an example demonstrating <code>stopPropagation()</code> and <code>preventDefault()</code>.</h4>
+    <p><strong>Model Answer:</strong> Define <code>SyntheticEvent</code> as React's cross-browser wrapper around native DOM events providing consistent <code>.target</code>, <code>.preventDefault()</code>, and <code>.stopPropagation()</code>, contrast JSX <code>onClick={fn}</code> against HTML string <code>onclick</code>, present the <code>ActionBox</code> nested bubbling snippet above, and note custom components must manually bind <code>props.onClick</code> to native DOM elements.</p>
+    <div class="answer">Also mention: <code>onClick={fn()}</code> calls <code>fn</code> immediately during render instead of on click — pass <code>onClick={fn}</code> or <code>onClick={() =&gt; fn(arg)}</code>!</div>
+  </div>
+</section>
+      <section class="note-section" id="handlers-bind-arrow">
+  <div class="kicker">Section 02 &middot; Handler Patterns</div>
+  <h2 class="section-title">2. Inline Arrow Functions, <code>.bind()</code>, Functional &amp; Class Handlers</h2>
+  <p>
+    Depending on whether a component is Functional or Class-based and whether extra arguments (<code>id</code>, <code>row</code>) must be passed cleanly, React developers choose among three event handler patterns (Unit-3 Slides 18–27):
+  </p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Handler Style</th><th>Syntax Example</th><th>Key Trade-Off &amp; When to Use</th></tr></thead>
+      <tbody>
+        <tr><td><strong>1. Inline Arrow Handler</strong> (<code>mcq05</code>)</td><td><code>&lt;button onClick={() =&gt; setOpen(o =&gt; !o)}&gt;</code></td><td>Ideal for short 1-line actions or passing row IDs <code>() =&gt; onDelete(id)</code>; creates new closure per render if overused on deep memoized trees.</td></tr>
+        <tr><td><strong>2. Named Functional Handler</strong></td><td><code>const handleSearch = (e) =&gt; setTerm(e.target.value);</code></td><td>Cleaner JSX, supports multi-step validation cleanly without re-creating anonymous inline JSX clutter.</td></tr>
+        <tr><td><strong>3. Class Method + <code>.bind(this)</code> / Arrow Property</strong></td><td><code>this.toggle = this.toggle.bind(this);</code> OR <code>toggle = () =&gt; {...}</code></td><td>Classic JS functions lose lexical <code>this</code> (<code>undefined</code> in strict mode!) unless bound in <code>constructor</code> OR defined as class-field arrow functions!</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <pre><code>// Side-by-Side Functional vs Class Handler (Unit-3 Slides: ScreenDoor &amp; CoffeeMachine)
+class CoffeeMachine extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = { brewing: false };
+    this.toggleBrewing = this.toggleBrewing.bind(this); // preserves `this`!
+  }
+  toggleBrewing() {
+    this.setState(prev =&gt; ({ brewing: !prev.brewing }));
+  }
+  render() {
+    return (
+      &lt;button onClick={this.toggleBrewing}&gt;
+        {this.state.brewing ? 'Stop Brewing' : 'Start Brew'}
+      &lt;/button&gt;
+    );
+  }
+}</code></pre>
 </section>
       <section class="note-section" id="forms-controlled">
-<div class="kicker">Single source of truth across <code>input</code>, <code>textarea</code>, <code>select</code>, <code>checkbox</code></div>
-<h2 class="section-title">3. Controlled vs uncontrolled forms (<code>input</code>, <code>textarea</code>, <code>select</code>)</h2>
-<p>A <strong>Controlled Component</strong> stores the form value in React <code>useState</code> (<code>value={x} onChange={f}</code> — <strong>JAN 2026 MCQ Q6</strong>), guaranteeing React is the single source of truth for instant validation, character limits, and disabling buttons. An <strong>Uncontrolled Component</strong> lets the DOM manage form input state internally via <code>defaultValue</code> and reads values on submit via <code>useRef()</code> (<code>&lt;input type="file" /&gt;</code> is ALWAYS uncontrolled for browser security!).</p>
+  <div class="kicker">Section 03 &middot; Controlled vs Uncontrolled Forms</div>
+  <h2 class="section-title">3. Controlled Forms: <code>input</code>, <code>textarea</code>, <code>checkbox</code>, <code>select</code> &amp; Counter</h2>
+  <p>
+    In plain HTML, inputs hold mutable internal text values inside the DOM. In React, binding <code>value={state}</code> locks the input into a <strong>Controlled Component</strong> — without a matching <code>onChange</code> updating state, typing inside a <code>value={email}</code> input freezes completely read-only! Every controlled change reads <code>e.target.value</code> (or <code>e.target.checked</code> for checkboxes) and updates React state immediately.
+  </p>
+  <figure class="visual-figure"><div class="visual-frame"><svg viewBox="0 0 780 210" role="img" aria-label="Controlled Component vs Uncontrolled DOM Input Architecture">
+  <rect x="18" y="14" width="744" height="182" rx="12" fill="#fbf6ee" stroke="#6b443d" stroke-width="1.8"/>
+  <text style="font-size:13.5px;" x="390" y="38" class="vdark" font-size="13.5" font-weight="700">Controlled Inputs (React Single Source of Truth) vs Uncontrolled DOM Refs</text>
 
-<div class="table-wrap"><table>
-<tr><th>Form Element</th><th>React JSX Prop Used</th><th>Change Reader (<code>onChange</code>)</th></tr>
-<tr><td><code>&lt;input type="text" /&gt;</code></td><td><code>value={text}</code></td><td><code>e =&gt; setText(e.target.value)</code></td></tr>
-<tr><td><code>&lt;textarea /&gt;</code></td><td><code>value={bio}</code> (self-closing, unlike HTML children!)</td><td><code>e =&gt; setBio(e.target.value)</code></td></tr>
-<tr><td><code>&lt;select&gt;...&lt;/select&gt;</code></td><td><code>value={dept}</code> on <code>&lt;select&gt;</code> (no <code>selected</code> on <code>&lt;option&gt;</code>)</td><td><code>e =&gt; setDept(e.target.value)</code></td></tr>
-<tr><td><code>&lt;input type="checkbox" /&gt;</code></td><td><code>checked={agreed}</code> (NOT <code>value</code>!)</td><td><code>e =&gt; setAgreed(e.target.checked)</code></td></tr>
-</table></div>
+  <rect x="34" y="56" width="342" height="126" rx="9" fill="#d7e6dc" stroke="#2f7a53" stroke-width="2"/>
+  <text style="font-size:12px;" x="205" y="78" class="vdark" font-size="12" font-weight="700" fill="#2f7a53">Controlled Component (Recommended)</text>
+  <text x="205" y="100" class="vnote">State Hook owns value: value={email}</text>
+  <text x="205" y="120" class="vnote">onChange={(e) =&gt; setEmail(e.target.value)}</text>
+  <text x="205" y="140" class="vnote">Checkbox uses checked={flag}</text>
+  <text style="font-size:11px;" x="205" y="162" class="vdark" font-size="11" fill="#2f7a53">Enables instant keystroke validation &amp; counters!</text>
 
-<div class="deepwalk" id="dw-char-counter">
-<h3 class="subsection-title">Step-by-step PYQ code: Live Character Counter (<code>Q5b</code>) + Checkbox &amp; Textarea Form (<code>Q6a</code>)</h3>
-<div class="step"><strong>1. Live Character Counter Component (JAN 2026 Q5b, 4m):</strong>
-<pre><code>import { useState } from 'react';
-export function LiveCharCounter() {
+  <rect x="404" y="56" width="342" height="126" rx="9" fill="#fffdf9" stroke="#6b443d" stroke-width="1.6"/>
+  <text style="font-size:12px;" x="575" y="78" class="vdark" font-size="12" font-weight="700">Uncontrolled Component (DOM Owns Value)</text>
+  <text x="575" y="100" class="vnote">No value prop; optional defaultValue="abc"</text>
+  <text x="575" y="120" class="vnote">Read on submit via ref: inputRef.current.value</text>
+  <text x="575" y="140" class="vnote">Mandatory for &lt;input type="file" /&gt; (browser</text>
+  <text style="font-size:11px;" x="575" y="162" class="vdark" font-size="11" fill="#702d3c">security forbids JS setting file paths!)</text>
+</svg></div><figcaption>Figure 3.2: Single-source-of-truth Controlled inputs vs DOM-owned Uncontrolled refs (mandatory for file uploads).</figcaption></figure>
+
+  <div class="deepwalk">
+    <h3>Worked Lab Examples — Live Character Counter (<code>react-q12</code>) &amp; Multi-Input Form (<code>react-q13</code> + Unit-3 Slides)</h3>
+    <div class="step"><strong>1. Live Character Counter (Derived State Pattern — SEE Jan 2026):</strong>
+    <pre><code>import { useState } from 'react';
+
+function CharacterCounter() {
   const [text, setText] = useState('');
   return (
     &lt;div&gt;
-      &lt;input
-        type="text"
-        placeholder="Type message..."
-        value={text}
-        onChange={(e) =&gt; setText(e.target.value)}
-      /&gt;
-      &lt;p&gt;Character count: &lt;strong&gt;{text.length}&lt;/strong&gt;&lt;/p&gt;
+      &lt;input type="text" value={text} onChange={(e) =&gt; setText(e.target.value)} placeholder="Type bio..." /&gt;
+      &lt;p&gt;Live Preview: {text}&lt;/p&gt;
+      &lt;p&gt;Character Count: &lt;strong&gt;{text.length}&lt;/strong&gt;&lt;/p&gt;
     &lt;/div&gt;
   );
 }</code></pre></div>
-<div class="step"><strong>2. Controlled Checkbox + Textarea + Select Form (JAN 2026 Q6a, 4m):</strong>
-<pre><code>function FeedbackForm() {
-  const [notes, setNotes] = useState('');
-  const [role, setRole] = useState('ISE');
-  const [consent, setConsent] = useState(false);
-  const onSubmit = (e) =&gt; { e.preventDefault(); console.log({ notes, role, consent }); };
+    <div class="step"><strong>2. Unified Multi-Input Form (<code>&lt;textarea&gt;</code>, <code>&lt;input type="checkbox"&gt;</code>, <code>&lt;select&gt;</code>, <code>onSubmit</code>):</strong> Notice React replaces HTML child text <code>&lt;textarea&gt;abc&lt;/textarea&gt;</code> with a uniform <code>value={...}</code> attribute!
+    <pre><code>function RegistrationForm() {
+  const [form, setForm] = useState({ name: '', branch: 'ISE', terms: '', agree: false });
+
+  const handleChange = (e) =&gt; {
+    const { name, type, value, checked } = e.target;
+    setForm(prev =&gt; ({ ...prev, [name]: type === 'checkbox' ? checked : value }));
+  };
+
+  const handleSubmit = (e) =&gt; {
+    e.preventDefault(); // Stops full-page form POST reload!
+    alert(`Submitted: ${form.name} (${form.branch}), Agreed: ${form.agree}`);
+  };
+
   return (
-    &lt;form onSubmit={onSubmit}&gt;
-      &lt;textarea value={notes} onChange={e =&gt; setNotes(e.target.value)} /&gt;
-      &lt;select value={role} onChange={e =&gt; setRole(e.target.value)}&gt;
+    &lt;form onSubmit={handleSubmit}&gt;
+      &lt;input name="name" value={form.name} onChange={handleChange} placeholder="Name" /&gt;
+      &lt;select name="branch" value={form.branch} onChange={handleChange}&gt;
         &lt;option value="ISE"&gt;ISE&lt;/option&gt;&lt;option value="CSE"&gt;CSE&lt;/option&gt;
       &lt;/select&gt;
+      &lt;textarea name="terms" value={form.terms} onChange={handleChange} rows="3" /&gt;
       &lt;label&gt;
-        &lt;input type="checkbox" checked={consent} onChange={e =&gt; setConsent(e.target.checked)} /&gt; Agree Terms
+        &lt;input type="checkbox" name="agree" checked={form.agree} onChange={handleChange} /&gt;
+        Accept Honor Code
       &lt;/label&gt;
-      &lt;button type="submit"&gt;Submit&lt;/button&gt;
+      &lt;button type="submit"&gt;Register&lt;/button&gt;
     &lt;/form&gt;
   );
 }</code></pre></div>
-</div>
+    <div class="result">Exception from Unit-3 Slide 47: <code>&lt;input type="file" /&gt;</code> is ALWAYS uncontrolled because browser sandboxes forbid JavaScript from assigning local filesystem strings via <code>value</code>!</div>
+  </div>
 
-<div class="pyq"><div class="meta">PYQ · SEE JAN 2026 Part-A Q6 &amp; Part-B Q5b/6a (1+4+4m)</div>
-<h4>Differentiate Controlled vs Uncontrolled components, build a Live Character Counter input component, and demonstrate controlled <code>checkbox</code>, <code>textarea</code>, and <code>select</code> elements.</h4>
-<p>Explicitly note <code>e.target.checked</code> for checkboxes vs <code>e.target.value</code> for text/textarea/select, include <code>e.preventDefault()</code> on <code>onSubmit</code> to prevent full page reload, and cite <code>&lt;input type="file" /&gt;</code> as inherently uncontrolled.</p>
-</div>
+  <div class="pyq">
+    <div class="meta">PYQ &middot; MSRIT SEE Jan 2026 &amp; CIE-1 (<code>react-q12</code>, <code>react-q13</code>, <code>react-q19</code>, <code>mcq06</code>) &middot; Unit III (10 Marks)</div>
+    <h4>(a) Differentiate Controlled vs Uncontrolled inputs cleanly. (b) Write a live character counter and a controlled form handling <code>&lt;textarea&gt;</code> and <code>&lt;input type="checkbox"&gt;</code> with <code>onSubmit</code>.</h4>
+    <p><strong>Model Answer:</strong> Compare React-state control (<code>value + onChange</code>, real-time validation) against DOM-managed <code>useRef</code> + <code>defaultValue</code> (<code>mcq06</code>), note the <code>type="file"</code> exception, highlight <code>checked={state}</code> (<code>e.target.checked</code>) for checkboxes and <code>value</code> prop for <code>&lt;textarea&gt;</code>, and provide both tested functional components above.</p>
+    <div class="answer">Always call <code>e.preventDefault()</code> inside <code>onSubmit</code>, otherwise the browser refreshes and wipes all React state!</div>
+  </div>
 </section>
       <section class="note-section" id="lifting-state">
-<div class="kicker">Synchronizing sibling components via common parent owner</div>
-<h2 class="section-title">4. Lifting State Up (and Prop Drilling intro)</h2>
-<p>Suppose two sibling components (<code>&lt;SearchBar /&gt;</code> and <code>&lt;ProductList /&gt;</code>, or <code>&lt;CelsiusInput /&gt;</code> and <code>&lt;FahrenheitInput /&gt;</code>) must reflect synchronized live data. Keeping independent <code>useState</code> copies inside both siblings drifts out of sync! <strong>Lifting State Up</strong> removes local state from both children, promotes that single state <code>useState</code> into their <em>closest common ancestor</em>, and passes <code>value</code> + <code>onChange</code> setter down as props.</p>
+  <div class="kicker">Section 04 &middot; Shared State &amp; Context</div>
+  <h2 class="section-title">4. Lifting State Up, Prop Drilling &amp; <code>useContext</code> Preview</h2>
+  <p>
+    Because data flows strictly top-down, two sibling components (<code>SearchInput</code> &amp; <code>SearchResults</code>, or Celsius &amp; Fahrenheit inputs) cannot push state changes horizontally to each other. <strong>Lifting State Up</strong> relocates shared state into their closest common parent ancestor — making the parent the single source of truth passing state down as props and setter callbacks down to inputs!
+  </p>
+  <figure class="visual-figure"><div class="visual-frame"><svg viewBox="0 0 780 220" role="img" aria-label="Lifting State Up from Siblings to Closest Common Parent">
+  <defs>
+    <marker id="rju3l-dwn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2f7a53"/>
+    </marker>
+    <marker id="rju3l-up" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#702d3c"/>
+    </marker>
+  </defs>
+  <rect x="18" y="14" width="744" height="192" rx="12" fill="#fbf6ee" stroke="#6b443d" stroke-width="1.8"/>
+  <text style="font-size:13.5px;" x="390" y="38" class="vdark" font-size="13.5" font-weight="700">Lifting State Up: Synchronizing Siblings via Closest Common Parent Owner</text>
 
-<figure class="visual-figure" role="group" aria-label="Lifting State Up architecture diagram across sibling components"><div class="visual-frame"><svg viewBox="0 0 840 165" role="img" aria-label="Parent Calculator holds temp state and passes controlled temp plus setter callbacks to CelsiusInput and FahrenheitInput siblings">
-<defs><marker id="lsarr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#986b60"/></marker></defs>
-<rect x="270" y="16" width="300" height="52" rx="9" fill="#55715e" stroke="#364b3d"/>
-<text x="420" y="38" class="vtext" font-size="12" font-weight="bold">Common Parent: TempCalculator</text>
-<text x="420" y="56" class="vtext" font-size="10.8">[celsius, setCelsius] (Single Source of Truth)</text>
+  <rect x="235" y="54" width="310" height="58" rx="9" fill="#d7e6dc" stroke="#2f7a53" stroke-width="2"/>
+  <text style="font-size:12px;" x="390" y="78" class="vdark" font-size="12" font-weight="700" fill="#2f7a53">Common Parent (&lt;SearchBox /&gt; / &lt;Calculator /&gt;)</text>
+  <text x="390" y="98" class="vnote">Holds shared state: [searchTerm, setSearchTerm]</text>
 
-<rect x="95" y="102" width="255" height="46" rx="8" fill="#702d3c" stroke="#4b2028"/>
-<text x="222" y="122" class="vtext" font-size="11.5" font-weight="bold">Child A: CelsiusInput</text>
-<text x="222" y="139" class="vtext" font-size="10.5">val={celsius} | onTempChange={setCelsius}</text>
+  <rect x="54" y="138" width="268" height="54" rx="8" fill="#fff5e9" stroke="#9e6232" stroke-width="1.8"/>
+  <text style="font-size:11.5px;" x="188" y="160" class="vdark" font-size="11.5" font-weight="700">Sibling A: &lt;SearchInput /&gt;</text>
+  <text x="188" y="179" class="vnote">Calls props.setSearchTerm(e.target.value)</text>
 
-<rect x="490" y="102" width="255" height="46" rx="8" fill="#702d3c" stroke="#4b2028"/>
-<text x="617" y="122" class="vtext" font-size="11.5" font-weight="bold">Child B: FahrenheitInput</text>
-<text x="617" y="139" class="vtext" font-size="10.5">val={C*9/5+32} | converts back to C</text>
+  <rect x="458" y="138" width="268" height="54" rx="8" fill="#f8e9e5" stroke="#702d3c" stroke-width="1.8"/>
+  <text style="font-size:11.5px;" x="592" y="160" class="vdark" font-size="11.5" font-weight="700">Sibling B: &lt;SearchResults /&gt;</text>
+  <text x="592" y="179" class="vnote">Displays synced props.searchTerm!</text>
 
-<g class="vedge" marker-end="url(#lsarr)"><path d="M340 68 L240 100"/><path d="M500 68 L600 100"/></g>
-</svg></div><figcaption>Lifting State Up guarantees two sibling inputs stay mathematically synchronized through one parent state variable (<code>JAN 2026 Q6b</code>).</figcaption></figure>
+  <line x1="255" y1="138" x2="335" y2="115" stroke="#702d3c" stroke-width="2" marker-end="url(#rju3l-up)"/>
+  <line x1="445" y1="112" x2="545" y2="135" stroke="#2f7a53" stroke-width="2" marker-end="url(#rju3l-dwn)"/>
+  <text x="390" y="168" class="vnote" fill="#702d3c">No sideways sibling sync allowed!</text>
+</svg></div><figcaption>Figure 3.3: Relocating shared state into the common parent so Sibling A updates sync immediately into Sibling B.</figcaption></figure>
 
-<div class="deepwalk" id="dw-lift-prop-drill">
-<h3 class="subsection-title">Step-by-step code: Synced SearchBar + ResultsCount (JAN 2026 Q6b) + Prop Drilling Note</h3>
-<div class="step"><strong>1. Lifting State Code Example (Live Filter + Count Sync):</strong>
-<pre><code>function SearchBox({ query, onQueryChange }) {
-  return &lt;input value={query} onChange={e =&gt; onQueryChange(e.target.value)} /&gt;;
+  <div class="deepwalk">
+    <h3>Worked Sync Implementations — <code>SearchBox</code> (<code>Unit-3 Slides</code>) &amp; Temperature Calculator (<code>react-q14</code>)</h3>
+    <div class="step"><strong>1. Live <code>SearchBox</code> Lifting State Up Pattern (Unit-3 Slides 40–43):</strong>
+    <pre><code>function SearchInput({ setSearchTerm }) {
+  return &lt;input type="text" onChange={(e) =&gt; setSearchTerm(e.target.value)} placeholder="Search..." /&gt;;
 }
-function CourseList({ items, query }) {
-  const filtered = items.filter(c =&gt; c.toLowerCase().includes(query.toLowerCase()));
-  return &lt;p&gt;Showing {filtered.length} matching subjects: {filtered.join(', ')}&lt;/p&gt;;
+function SearchResults({ searchTerm }) {
+  return &lt;p&gt;Showing live matches for: &lt;strong&gt;{searchTerm}&lt;/strong&gt;&lt;/p&gt;;
 }
-function CatalogPage() {
-  const [query, setQuery] = useState(''); // Lifted to nearest common parent!
-  const courses = ['CN', 'TOC', 'SE', 'ML', 'AI', 'ReactJS'];
-  return &lt;&gt;&lt;SearchBox query={query} onQueryChange={setQuery} /&gt;&lt;CourseList items={courses} query={query} /&gt;&lt;/&gt;;
+function SearchBox() {
+  const [searchTerm, setSearchTerm] = useState('');
+  return (
+    &lt;&gt;
+      &lt;SearchInput setSearchTerm={setSearchTerm} /&gt;
+      &lt;SearchResults searchTerm={searchTerm} /&gt;
+    &lt;/&gt;
+  );
 }</code></pre></div>
-<div class="step"><strong>2. Prop Drilling Pitfall &amp; Fix:</strong> When lifted state passes through 4+ intermediate layers that don't use it (<code>App -&gt; Layout -&gt; Sidebar -&gt; ThemeBtn</code>), <strong>Prop Drilling</strong> bloats component APIs — solved via <code>React.createContext()</code> + <code>useContext(ThemeContext)</code>!</div>
-</div>
+    <div class="step"><strong>2. Synchronized Celsius &harr; Fahrenheit Converter (<code>SEE Jan 2026 react-q14</code>):</strong> Parent <code>Calculator</code> stores <code>{ temperature, scale }</code> and passes derived values down to two reusable <code>&lt;TemperatureInput /&gt;</code> siblings — typing <code>100</code> in Celsius instantly updates Fahrenheit to <code>212.0</code> cleanly without infinite sync loops!</div>
+    <div class="step"><strong>3. Beyond Lifting State: Prop Drilling &rarr; <code>useContext</code> (<code>react-q18</code>):</strong> When lifted state must travel through 5+ intermediate wrapper layers that never use it themselves (<em>Prop Drilling</em>), wrap the tree in <code>&lt;ThemeContext.Provider value={theme}&gt;</code> and read directly from any leaf via <code>const theme = useContext(ThemeContext)</code>.</div>
+  </div>
 
-<div class="pyq"><div class="meta">PYQ · SEE JAN 2026 Part-B Q6b (4m) &amp; Prop Drilling U2/U3 Bank</div>
-<h4>Why is Lifting State Up required? Illustrate with a real-time synchronized sibling example, and distinguish it from Prop Drilling.</h4>
-<p>Show how sibling components share data via a single parent <code>useState</code> + downward prop + upward callback (<code>onQueryChange</code> / <code>onTempChange</code>), eliminating stale duplicate state.</p>
-</div>
+  <div class="pyq">
+    <div class="meta">PYQ &middot; MSRIT SEE Jan 2026 &amp; CIE-1 (<code>react-q14</code>, <code>react-q18</code>) &middot; Unit III (08 Marks)</div>
+    <h4>(a) Why is Lifting State Up necessary in React? Illustrate with a two-sibling synced example. (b) Explain Prop Drilling and show how <code>useContext</code> eliminates intermediate prop forwarding.</h4>
+    <p><strong>Model Answer:</strong> Explain one-way data flow blocking sibling-to-sibling state transfers, sketch Figure 3.3 moving state to the Lowest Common Ancestor, write the synced <code>SearchBox</code> (<code>SearchInput</code> + <code>SearchResults</code>) or Celsius/Fahrenheit <code>Calculator</code>, and demonstrate <code>createContext</code> + <code>Provider</code> + <code>useContext</code> bypassing middleman components.</p>
+    <div class="answer">Lifting State Up avoids duplicated out-of-sync local state copies across siblings!</div>
+  </div>
 </section>
       <section class="note-section" id="revision">
-<h2 class="section-title">5. Unit III PYQ map and final checklist</h2>
-<div class="table-wrap"><table>
-<tr><th>Exam Paper &amp; Question</th><th>Topic Covered</th><th>Key Requirement</th></tr>
-<tr><td>JAN 2026 Q5a, MCQ Q5</td><td><code>SyntheticEvent</code>, Event Bubbling, Inline vs <code>.bind(this)</code></td><td><code>e.stopPropagation()</code> demo + <code>class</code> vs functional binding</td></tr>
-<tr><td>JAN 2026 Q5b, Q6a, MCQ Q6</td><td>Controlled Forms (<code>input</code>, <code>textarea</code>, <code>select</code>, <code>checkbox</code>), Live Counter</td><td><code>value={x} onChange={f}</code> + <code>checked={bool}</code> + <code>e.preventDefault()</code></td></tr>
-<tr><td>JAN 2026 Q6b, Bank Q25</td><td>Lifting State Up &amp; Prop Drilling / <code>useContext</code></td><td>Diagram + parent-owned sibling synchronization code</td></tr>
-</table></div>
-<h3 class="subsection-title">Final self-check</h3>
-<ol>
-<li>Explain how <code>SyntheticEvent</code> bubbling works and how arrow functions vs <code>.bind(this)</code> prevent undefined <code>this</code> in Class handlers.</li>
-<li>Build controlled <code>input</code>, <code>textarea</code>, <code>select</code>, and <code>checkbox</code> components and explain why file inputs are uncontrolled.</li>
-<li>Implement Lifting State Up across two siblings and identify when <code>useContext</code> replaces deep Prop Drilling.</li>
-</ol>
+  <div class="kicker">Section 05 &middot; Revision Checklist</div>
+  <h2 class="section-title">5. Unit III Complete PYQ Master Checklist</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>PYQ / Slide Source</th><th>Topic Covered</th><th>Key Deliverable</th><th>Solved In</th></tr></thead>
+      <tbody>
+        <tr><td>SEE Jan 2026 (<code>q11</code>) &amp; U3 Slides 1–17</td><td><code>SyntheticEvent</code>, Event Bubbling, <code>stopPropagation</code>, Custom Props</td><td>ActionBox nested div/button code + <code>MyButton</code> forwarding</td><td><a href="#events-syntheticevent">Section 01</a></td></tr>
+        <tr><td>U3 Slides 18–27 (<code>mcq05</code>)</td><td>Inline Arrows, Named Handlers &amp; Class <code>.bind(this)</code></td><td><code>CoffeeMachine</code> class vs arrow property binding</td><td><a href="#handlers-bind-arrow">Section 02</a></td></tr>
+        <tr><td>SEE Jan 2026 (<code>q12, q13, q19, mcq06</code>)</td><td>Controlled vs Uncontrolled Inputs, <code>textarea</code>, <code>checkbox</code>, <code>select</code></td><td>Live CharacterCounter + RegistrationForm + <code>type="file"</code> note</td><td><a href="#forms-controlled">Section 03</a></td></tr>
+        <tr><td>SEE Jan 2026 (<code>q14, q18</code>) &amp; U3 Slides 38–43</td><td>Lifting State Up, Prop Drilling &amp; <code>useContext</code></td><td><code>SearchBox</code> sibling sync + Temperature Converter + Context</td><td><a href="#lifting-state">Section 04</a></td></tr>
+      </tbody>
+    </table>
+  </div>
 </section>
 
       <footer class="unit-nav-footer">
@@ -312,7 +411,7 @@ function CatalogPage() {
       </footer>
 
       <p class="reference-disclaimer">
-        24ISAEC594 &middot; Frontend Dev with ReactJS &middot; Unit 3 &middot; Aligned with the official MSRIT 24ISAEC594 syllabus, prescribed textbooks &amp; past CIE/SEE papers. Verify any faculty-specific conventions before the exam.
+        24ISAEC594 &middot; Frontend Development using React JS &middot; Unit 3 &middot; Aligned with the official MSRIT 24ISAEC594 syllabus, prescribed textbooks &amp; past CIE/SEE papers. Verify any faculty-specific conventions before the exam.
       </p>
     </main>
   </div>

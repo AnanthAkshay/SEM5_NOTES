@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Unit 2: Components, Props, Fragments & State | ReactJS | SEM 5 ISE</title>
-  <meta name="description" content="Syllabus-aligned study notes for ReactJS (24ISAEC594) Unit 2: Functional & Class components, Lifecycle phases, Props vs State, React Fragments, props.children & useState with JAN 2026 solved PYQs.">
+  <title>ReactJS Unit 2 — Components, Lifecycle, Props, Fragments & useState | SEM 5</title>
+  <meta name="description" content="Detailed notes for 24ISAEC594 React JS Unit 2: Functional vs Class Components, 3 Lifecycle phases mapped to Hooks, Props vs State, props.children composition, React Fragments & immutable useState updates.">
 
   <!-- Prevent Theme Flash -->
   <script>
@@ -33,7 +33,7 @@
   <header class="notes-topbar">
     <div class="notes-topbar-inner">
       <div class="topbar-left">
-        <a href="../../../index.html#subject/reactjs" class="back-btn" title="Return to Frontend Dev with ReactJS Page">
+        <a href="../../../index.html#subject/reactjs" class="back-btn" title="Return to Frontend Development using React JS Page">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
           <span>ReactJS Overview</span>
         </a>
@@ -41,7 +41,7 @@
           <span class="breadcrumb-sep">/</span>
           <a href="../../../index.html">Semester V</a>
           <span class="breadcrumb-sep">/</span>
-          <a href="../../../index.html#subject/reactjs">Frontend Dev with ReactJS</a>
+          <a href="../../../index.html#subject/reactjs">Frontend Development using React JS</a>
           <span class="breadcrumb-sep">/</span>
           <span class="breadcrumb-current">Unit 2</span>
         </nav>
@@ -84,11 +84,10 @@
       <nav class="toc-nav" id="toc-nav">
         <ol class="toc-list">
           <li class="toc-item"><a href="#study-guide" class="toc-link">How to use this guide</a></li>
-          <li class="toc-item"><a href="#overview" class="toc-link">1. Unit II overview</a></li>
-          <li class="toc-item"><a href="#components-lifecycle" class="toc-link">2. Functional vs class components & lifecycle overview</a></li>
-          <li class="toc-item"><a href="#props-fragments-children" class="toc-link">3. Props, React Fragments & props.children composition</a></li>
-          <li class="toc-item"><a href="#state-rerendering" class="toc-link">4. State (useState), Props vs State & re-rendering flow</a></li>
-          <li class="toc-item"><a href="#revision" class="toc-link">5. Unit II PYQ map & checklist</a></li>
+          <li class="toc-item"><a href="#components-lifecycle" class="toc-link">1. Functional vs Class components & 3 lifecycle phases</a></li>
+          <li class="toc-item"><a href="#props-fragments-children" class="toc-link">2. Props, React Fragments & props.children composition</a></li>
+          <li class="toc-item"><a href="#state-useState" class="toc-link">3. State management (useState), Props vs State & immutability</a></li>
+          <li class="toc-item"><a href="#revision" class="toc-link">4. Unit II consolidated PYQ checklist</a></li>
         </ol>
       </nav>
     </aside>
@@ -96,9 +95,9 @@
 
     <main class="notes-main" id="main-content">
       <header class="notes-header-card" id="hero">
-        <div class="header-mono-label">24ISAEC594 &middot; UNIT 2 &middot; ~45 min read</div>
-        <h1 class="notes-headline">Components, Props &amp; State (`useState`)</h1>
-        <p class="notes-subheadline">Functional &amp; Class Components &middot; Passing Props vs State &middot; React Fragments &amp; `this.props.children` &middot; `useState` &amp; One-Way Re-rendering Flow.</p>
+        <div class="header-mono-label">24ISAEC594 &middot; UNIT 2 &middot; ~34 min read</div>
+        <h1 class="notes-headline">Components, Props, Fragments &amp; Local State (`useState`)</h1>
+        <p class="notes-subheadline">Functional vs Class Lifecycles &middot; Read-Only Props &amp; `props.children` Composition &middot; React Fragments &middot; `useState` Functional Updaters &amp; Immutable Updates.</p>
 
         <div class="syllabus-card">
           <div class="syllabus-header-row">
@@ -106,8 +105,9 @@
             <span>OFFICIAL SYLLABUS TOPICS COVERED</span>
           </div>
           <ul class="syllabus-list">
-            <li><strong>Components &amp; Props:</strong> Functional components, overview of class components, creating &amp; rendering components, passing &amp; accessing props, React Fragments, `this.props.children`.</li>
-            <li><strong>State &amp; Re-rendering:</strong> Props vs. State, introduction to state using `useState`, unidirectional state flow &amp; rendering components.</li>
+            <li>Components &amp; Lifecycle: Functional components vs Class 3-phase Lifecycle (`componentDidMount`, `getSnapshotBeforeUpdate`, `WillUnmount`) mapped to Hooks.</li>
+            <li>Props &amp; Composition: Destructuring, read-only immutability, Composition over Inheritance (`props.children`), and React Fragments (`&lt;&gt;`).</li>
+            <li>State Management Basics: `useState` hook, Props vs State table, functional updater queue, and immutable spread updates for objects/arrays.</li>
           </ul>
         </div>
         <div class="source-links-card">
@@ -118,181 +118,222 @@
 
       
       <section class="note-section" id="study-guide">
-<div class="kicker">24ISAEC594 · Syllabus-aligned edition</div>
-<h2 class="section-title">How to use this guide</h2>
-<p>Unit II follows the exact <strong>24ISAEC594 Unit II syllabus</strong>: <strong>Components</strong> (Functional Components, Overview of Class Components &amp; Lifecycle phases, Creating &amp; Rendering) &rarr; <strong>Props &amp; Composition</strong> (Passing &amp; Accessing Props, Props vs State, React Fragments <code>&lt;&gt;...&lt;/&gt;</code>, <code>props.children</code> / <code>this.props.children</code>) &rarr; <strong>State &amp; Re-rendering</strong> (Introduction to State using <code>useState</code>, One-Way State Flow, 3-step Render &amp; Commit Cycle).</p>
-<div class="callout good"><strong>JAN 2026 Exam Coverage:</strong> Solves Part-B <strong>Q3a</strong> (<code>Student Name + Marks -&gt; Grade Functional Component</code>), <strong>Q3b</strong> (<code>props.children vs Normal Props</code>), <strong>Q4a</strong> (<code>Parent -&gt; Child Message Props</code>), <strong>Q4b</strong> (<code>Unidirectional State Flow</code>), and Part-A MCQs <strong>Q3 &amp; Q4</strong> (<code>componentDidMount</code> &amp; <code>getSnapshotBeforeUpdate</code>)!</div>
-<span class="tag">Functional vs Class</span><span class="tag">Props vs State</span><span class="tag">React Fragments</span><span class="tag">props.children</span><span class="tag">useState &amp; Re-render</span>
-</section>
-      <section class="note-section" id="overview">
-<div class="kicker">CO2 · Reusable UI composition, props passing &amp; local state</div>
-<h2 class="section-title">1. Unit II overview</h2>
-<div class="table-wrap"><table>
-<tr><th>Syllabus Module</th><th>Key APIs / Constructs</th><th>Exam Focus</th></tr>
-<tr><td><strong>Functional &amp; Class Components</strong></td><td><code>function Card(props)</code>, <code>class Card extends React.Component</code>, Mounting/Updating/Unmounting lifecycle</td><td>Compare Functional + Hooks vs Class <code>render()</code> + <code>componentDidMount</code></td></tr>
-<tr><td><strong>Props, Fragments &amp; Children</strong></td><td>Destructured <code>{ name, marks }</code>, Immutable Props, <code>&lt;&gt;&lt;/&gt;</code> Fragments, <code>props.children</code> / <code>this.props.children</code></td><td>Write Student Grade card (Q3a), Container <code>children</code> (Q3b), Parent-Child message (Q4a)</td></tr>
-<tr><td><strong>State (<code>useState</code>) &amp; Re-rendering</strong></td><td><code>const [val, setVal] = useState(init)</code>, State triggers re-render, Unidirectional downward flow</td><td>Trace state mutation -&gt; trigger -&gt; render -&gt; DOM commit (Q4b)</td></tr>
-</table></div>
+  <div class="kicker">24ISAEC594 &middot; Unit II Orientation</div>
+  <h2 class="section-title">How to Use Unit II — Components, Props, Fragments &amp; State</h2>
+  <p class="lead">
+    Unit II covers core UI building blocks tested heavily in <strong>MSRIT SEE Jan 2026 &amp; CIE-1</strong>: <strong>Functional vs Class Components &amp; 3-Phase Lifecycle</strong> &rarr; <strong>Props Composition, Destructuring, React Fragments (<code>&lt;&gt;&lt;/&gt;</code>) &amp; <code>props.children</code></strong> &rarr; <strong>Local State Management (<code>useState</code>), Props vs State Matrix, Functional Updaters &amp; Immutable State Updates</strong>.
+  </p>
 </section>
       <section class="note-section" id="components-lifecycle">
-<div class="kicker">Component architecture &amp; 3-phase lifecycle mapping</div>
-<h2 class="section-title">2. Functional &amp; class components + lifecycle overview</h2>
-<p>A React component is simply an isolated UI function/class (PascalCase name) that accepts read-only <code>props</code> and returns JSX. Modern React builds virtually all components as concise <strong>Functional Components</strong> with Hooks, while legacy enterprise codebases still use ES6 <strong>Class Components</strong> extending <code>React.Component</code>.</p>
+  <div class="kicker">Section 01 &middot; Component Types &amp; Lifecycle</div>
+  <h2 class="section-title">1. Functional vs Class Components &amp; Three Lifecycle Phases</h2>
+  <p>
+    A React UI decomposes cleanly into self-contained reusable functions (or legacy ES6 classes) returning JSX trees. Modern React 18+ relies strictly on <strong>Functional Components + Hooks</strong> (<code>concise, zero this-binding confusion, trivial custom hook reuse</code>), though legacy codebases still include <strong>Class Components</strong> extending <code>React.Component</code> with three explicit lifecycle phases:
+  </p>
+  <figure class="visual-figure"><div class="visual-frame"><svg viewBox="0 0 780 225" role="img" aria-label="React Three Component Lifecycle Phases Mapped to Modern Hooks">
+  <defs>
+    <marker id="rju2l-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#6b443d"/>
+    </marker>
+  </defs>
+  <rect x="18" y="14" width="744" height="196" rx="12" fill="#fbf6ee" stroke="#6b443d" stroke-width="1.8"/>
+  <text style="font-size:13.5px;" x="390" y="38" class="vdark" font-size="13.5" font-weight="700">Three Component Lifecycle Phases: Class Methods Mapped to Hook Equivalents</text>
 
-<figure class="visual-figure" role="group" aria-label="Three phases of the React Component Lifecycle: Mounting, Updating, Unmounting"><div class="visual-frame"><svg viewBox="0 0 840 165" role="img" aria-label="Mounting (constructor -&gt; render -&gt; componentDidMount API fetch) -&gt; Updating (props/state -&gt; getSnapshotBeforeUpdate -&gt; componentDidUpdate) -&gt; Unmounting (componentWillUnmount)">
-<defs><marker id="lcarr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#986b60"/></marker></defs>
-<g fill="#702d3c" stroke="#4b2028" stroke-width="1.3">
-<rect x="20" y="28" width="245" height="92" rx="9"/><rect x="295" y="28" width="265" height="92" rx="9" fill="#55715e" stroke="#364b3d"/>
-<rect x="590" y="28" width="230" height="92" rx="9"/>
-</g>
-<g class="vtext" font-size="11">
-<text x="142" y="52" font-weight="bold">1. Mounting Phase</text>
-<text x="142" y="72">constructor() -&gt; render()</text>
-<text x="142" y="90">-&gt; componentDidMount()</text>
-<text x="142" y="108">(Ideal for API calls! Q3)</text>
-<text x="427" y="52" font-weight="bold">2. Updating Phase</text>
-<text x="427" y="72">New props / setState() -&gt; render()</text>
-<text x="427" y="90">-&gt; getSnapshotBeforeUpdate() (Q4)</text>
-<text x="427" y="108">-&gt; componentDidUpdate()</text>
-<text x="705" y="52" font-weight="bold">3. Unmounting Phase</text>
-<text x="705" y="72">DOM removal trigger</text>
-<text x="705" y="90">-&gt; componentWillUnmount()</text>
-<text x="705" y="108">(Clear timers/sockets)</text>
-</g>
-<g class="vedge" marker-end="url(#lcarr)"><path d="M265 74 H292"/><path d="M560 74 H587"/></g>
-<text x="420" y="148" class="vnote" font-size="11">Hook Equivalence: All 3 lifecycle methods (mount, dep update, cleanup return) unify cleanly inside useEffect()!</text>
-</svg></div><figcaption>React Component 3-phase Lifecycle mapping Class methods (<code>componentDidMount</code> Q3, <code>getSnapshotBeforeUpdate</code> Q4) to Hooks.</figcaption></figure>
+  <rect x="34" y="56" width="222" height="136" rx="9" fill="#d7e6dc" stroke="#2f7a53" stroke-width="1.8"/>
+  <text style="font-size:12px;" x="145" y="78" class="vdark" font-size="12" font-weight="700" fill="#2f7a53">1. Mounting (Birth)</text>
+  <text x="145" y="100" class="vnote">constructor() -&gt; render()</text>
+  <text style="font-size:11px;" x="145" y="120" class="vdark" font-size="11" font-weight="700">componentDidMount()</text>
+  <text x="145" y="138" class="vnote">(API fetch, timers, subs)</text>
+  <text style="font-size:11px;" x="145" y="168" class="vdark" font-size="11" fill="#2f7a53">Hook: useEffect(() =&gt; {}, [])</text>
 
-<div class="deepwalk" id="dw-func-vs-class">
-<h3 class="subsection-title">Side-by-side comparison: Functional Component vs Class Component + JAN 2026 Q3a Solution</h3>
-<div class="step"><strong>1. Functional vs Class Syntax for Greeting:</strong>
-<pre><code>// Functional Component (Modern Standard)
-function Greeting({ role }) {
-  return &lt;p&gt;Logged in as {role}&lt;/p&gt;;
-}
+  <rect x="278" y="56" width="224" height="136" rx="9" fill="#fff5e9" stroke="#9e6232" stroke-width="1.8"/>
+  <text style="font-size:12px;" x="390" y="78" class="vdark" font-size="12" font-weight="700">2. Updating (Re-render)</text>
+  <text x="390" y="100" class="vnote">New Props / State change</text>
+  <text style="font-size:11px;" x="390" y="120" class="vdark" font-size="11" font-weight="700">shouldComponentUpdate()</text>
+  <text x="390" y="138" class="vnote">getSnapshotBeforeUpdate -&gt; DidUpdate</text>
+  <text style="font-size:11px;" x="390" y="168" class="vdark" font-size="11">Hook: useEffect(..., [deps])</text>
 
-// Class Component Equivalent
-class GreetingClass extends React.Component {
-  render() {
-    return &lt;p&gt;Logged in as {this.props.role}&lt;/p&gt;;
-  }
-}</code></pre></div>
-<div class="step"><strong>2. JAN 2026 Q3a (4m) — Student Grade Functional Component (<code>name</code> &amp; <code>marks</code> props):</strong>
-<pre><code>function StudentGrade({ name, marks }) {
-  const grade = marks &gt;= 90 ? 'S' : marks &gt;= 75 ? 'A' : marks &gt;= 60 ? 'B' : 'F';
+  <rect x="524" y="56" width="222" height="136" rx="9" fill="#f8e9e5" stroke="#702d3c" stroke-width="1.8"/>
+  <text style="font-size:12px;" x="635" y="78" class="vdark" font-size="12" font-weight="700" fill="#702d3c">3. Unmounting (Removal)</text>
+  <text x="635" y="100" class="vnote">Component leaves DOM tree</text>
+  <text style="font-size:11px;" x="635" y="120" class="vdark" font-size="11" font-weight="700">componentWillUnmount()</text>
+  <text x="635" y="138" class="vnote">(clearInterval, abort fetches)</text>
+  <text style="font-size:11px;" x="635" y="168" class="vdark" font-size="11" fill="#702d3c">Hook: return () =&gt; cleanup()</text>
+
+  <line x1="256" y1="124" x2="272" y2="124" stroke="#6b443d" stroke-width="1.8" marker-end="url(#rju2l-arr)"/>
+  <line x1="502" y1="124" x2="518" y2="124" stroke="#6b443d" stroke-width="1.8" marker-end="url(#rju2l-arr)"/>
+</svg></div><figcaption>Figure 2.1: Mounting, Updating, and Unmounting lifecycle phases mapped directly from Class components to useEffect.</figcaption></figure>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Lifecycle Phase</th><th>Class Component Methods</th><th>Functional Hook Equivalent</th></tr></thead>
+      <tbody>
+        <tr><td><strong>1. Mounting</strong> (Born in DOM)</td><td><code>constructor()</code> &rarr; <code>render()</code> &rarr; <strong><code>componentDidMount()</code></strong> (Best for initial API calls — <code>mcq03</code>!)</td><td>Body + <code>useEffect(() =&gt; { fetchData(); }, [])</code></td></tr>
+        <tr><td><strong>2. Updating</strong> (Props/State change)</td><td><code>shouldComponentUpdate()</code> &rarr; <code>render()</code> &rarr; <strong><code>getSnapshotBeforeUpdate()</code></strong> (<code>mcq04</code>!) &rarr; <code>componentDidUpdate()</code></td><td><code>React.memo</code> + <code>useEffect(() =&gt; {...}, [dep])</code></td></tr>
+        <tr><td><strong>3. Unmounting</strong> (Cleanup)</td><td><strong><code>componentWillUnmount()</code></strong> (cancel timers, WebSocket listeners)</td><td>Cleanup function <code>return () =&gt; clearInterval(id)</code> inside <code>useEffect</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="deepwalk">
+    <h3>Worked Example — Functional Student Grade Card Component (<code>react-q05</code>)</h3>
+    <div class="step"><strong>Task:</strong> Write a functional component accepting <code>name</code> and <code>marks</code> props and displaying letter grade dynamically (<code>&ge;90: S, &ge;80: A, &ge;70: B, else C</code>).</div>
+    <pre><code>import React from 'react';
+
+function StudentCard({ name, marks }) {
+  const grade = marks &gt;= 90 ? 'S' : marks &gt;= 80 ? 'A' : marks &gt;= 70 ? 'B' : 'C';
   return (
-    &lt;div className="grade-card"&gt;
+    &lt;div className="student-card"&gt;
       &lt;h3&gt;{name}&lt;/h3&gt;
-      &lt;p&gt;Marks: {marks} &amp;mdash; Grade: &lt;strong&gt;{grade}&lt;/strong&gt;&lt;/p&gt;
+      &lt;p&gt;Score: {marks}/100 &amp;mdash; Grade: &lt;strong&gt;{grade}&lt;/strong&gt;&lt;/p&gt;
     &lt;/div&gt;
   );
 }
-// Usage: &lt;StudentGrade name="Ananya" marks={88} /&gt;</code></pre></div>
-</div>
+export default StudentCard;</code></pre>
+    <div class="result">Notice destructuring <code>{ name, marks }</code> cleanly inside the function parameter list makes component templates readable!</div>
+  </div>
 
-<div class="pyq"><div class="meta">PYQ · SEE JAN 2026 Part-A Q3/Q4 &amp; Part-B Q3a (1+1+4m) + Lifecycle Bank</div>
-<h4>Write a functional component taking <code>name</code> and <code>marks</code> props to display grade, and explain the 3 React Component Lifecycle phases (<code>componentDidMount</code> vs <code>getSnapshotBeforeUpdate</code>).</h4>
-<p>Present destructured props cleanly (<code>{ name, marks }</code>), identify <strong>componentDidMount</strong> as the standard mounting hook for initial <code>fetch()</code> API calls, and <strong>getSnapshotBeforeUpdate</strong> as the updating-phase lifecycle method capturing pre-commit scroll/DOM coordinates.</p>
-</div>
+  <div class="pyq">
+    <div class="meta">PYQ &middot; MSRIT SEE Jan 2026 &amp; CIE-1 (<code>react-q10</code>, <code>mcq03</code>, <code>mcq04</code>) &middot; Unit II (06 Marks)</div>
+    <h4>Explain the three phases of the React Component Lifecycle and compare Class lifecycle methods against Functional Hooks equivalents.</h4>
+    <p><strong>Model Answer:</strong> Diagram Mounting, Updating, and Unmounting (Figure 2.1); clarify <code>componentDidMount</code> runs ONCE post-mount for API fetches (<code>mcq03</code>), <code>getSnapshotBeforeUpdate</code> runs during the Updating phase (<code>mcq04</code>) right before DOM mutations, and show how <code>useEffect</code> + cleanup function replaces all three phases cleanly.</p>
+    <div class="answer">Also note <code>Error Boundaries</code> (<code>getDerivedStateFromError</code> &amp; <code>componentDidCatch</code>) remain one rare case still implemented via Class components!</div>
+  </div>
 </section>
       <section class="note-section" id="props-fragments-children">
-<div class="kicker">Read-only props, Fragment wrappers &amp; slot composition</div>
-<h2 class="section-title">3. Passing props, React Fragments &amp; <code>props.children</code></h2>
-<p><strong>Props (Properties)</strong> are read-only inputs passed strictly downward from Parent to Child components — a child must <strong>never</strong> mutate its <code>props</code> (<code>pure function guarantee</code>). Meanwhile, <strong>React Fragments</strong> (<code>&lt;React.Fragment&gt;...&lt;/React.Fragment&gt;</code> or shorthand <code>&lt;&gt;...&lt;/&gt;</code>) let a component return sibling JSX elements without injecting redundant <code>&lt;div&gt;</code> nodes that break CSS Flexbox/Grid or <code>&lt;table&gt;&lt;tr&gt;&lt;td&gt;</code> markup (<code>only keyed lists need explicit &lt;Fragment key={id}&gt;</code>)!</p>
+  <div class="kicker">Section 02 &middot; Composition &amp; Slots</div>
+  <h2 class="section-title">2. Props, React Fragments &amp; Composition via <code>props.children</code></h2>
+  <p>
+    <strong>Props (Properties)</strong> are read-only arguments passed downward from a parent JSX call (<code>&lt;Greeting user="Aki" /&gt;</code>) into child components (<code>function Greeting(props)</code>). Attempting to write <code>props.user = "Other"</code> throws a strict <code>TypeError</code> because props are strictly <strong>immutable</strong> inside the child!
+  </p>
 
-<div class="table-wrap"><table>
-<tr><th>Aspect</th><th>Normal Named Props (<code>title</code>, <code>marks</code>)</th><th>Special <code>props.children</code> (<code>this.props.children</code>)</th></tr>
-<tr><td><strong>How Passed</strong></td><td>Explicit JSX attributes: <code>&lt;Modal title="Alert" /&gt;</code></td><td>Whatever JSX nests between opening &amp; closing tags: <code>&lt;Modal&gt;&lt;p&gt;Body&lt;/p&gt;&lt;/Modal&gt;</code></td></tr>
-<tr><td><strong>Design Purpose</strong></td><td>Pass structured primitives, callbacks, and configuration values</td><td>Generic wrapper / slot composition (<code>Layout</code>, <code>Card</code>, <code>Modal</code>, <code>ProtectedRoute</code>)</td></tr>
-<tr><td><strong>Flexibility</strong></td><td>Parent fixed to expected prop names &amp; structure</td><td>Parent injects arbitrary trees, buttons, or sibling components</td></tr>
-</table></div>
+  <h3 class="subsection-title">2.1 Normal Props vs <code>props.children</code> (Composition over Inheritance) &amp; Fragments</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Feature</th><th>Named Normal Props</th><th>Special <code>props.children</code> Slot</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Pass Syntax</strong></td><td>JSX attributes: <code>&lt;Alert title="Error" severity="high" /&gt;</code></td><td>Nested JSX between open/close tags: <code>&lt;Card&gt;&lt;h2&gt;Hi&lt;/h2&gt;&lt;/Card&gt;</code></td></tr>
+        <tr><td><strong>Best Suited For</strong></td><td>Scalar data (<code>strings, numbers, booleans</code>) &amp; callback functions (<code>onClick</code>).</td><td>Reusable layout wrappers, modals, cards, sidebars whose inner content varies freely!</td></tr>
+      </tbody>
+    </table>
+  </div>
 
-<div class="deepwalk" id="dw-props-children-pyq">
-<h3 class="subsection-title">Step-by-step PYQ solutions: Parent-Child Message (JAN 2026 Q4a) &amp; <code>this.props.children</code></h3>
-<div class="step"><strong>1. Parent Passing Message through Props (JAN 2026 Q4a, 4m):</strong>
-<pre><code>function ChildMessage({ message, sender }) {
-  return &lt;blockquote&gt;"{message}" &amp;mdash; {sender}&lt;/blockquote&gt;;
+  <div class="deepwalk">
+    <h3>Worked Composition — <code>Card</code> Wrapper with <code>props.children</code> &amp; Clean Fragment List (<code>react-q06</code>, <code>react-q07</code>)</h3>
+    <div class="step"><strong>1. <code>props.children</code> Slot Composition:</strong>
+    <pre><code>function InfoCard({ title, children }) {
+  return (
+    &lt;section className="panel"&gt;
+      &lt;header&gt;&lt;strong&gt;{title}&lt;/strong&gt;&lt;/header&gt;
+      &lt;div className="panel-body"&gt;{children}&lt;/div&gt;
+    &lt;/section&gt;
+  );
 }
-function ParentDashboard() {
-  return &lt;ChildMessage message="CIE-1 syllabus is now updated" sender="Course Coordinator" /&gt;;
+// Parent usage: passes message prop + arbitrary nested JSX children
+function Dashboard() {
+  const parentMsg = "ISE Sem-5 React Lab Ready";
+  return (
+    &lt;InfoCard title="Announcement"&gt;
+      &lt;p&gt;{parentMsg}&lt;/p&gt;
+      &lt;button&gt;Acknowledge&lt;/button&gt;
+    &lt;/InfoCard&gt;
+  );
 }</code></pre></div>
-<div class="step"><strong>2. React Fragment + <code>props.children</code> / <code>this.props.children</code> Pattern (JAN 2026 Q3b, 4m):</strong>
-<pre><code>// Class wrapper using this.props.children (or { children } in Functional)
-class InfoPanel extends React.Component {
-  render() {
-    return (
-      &lt;&gt;
-        &lt;h3&gt;{this.props.title}&lt;/h3&gt;          {/* Normal named prop */}
-        &lt;div className="panel-body"&gt;{this.props.children}&lt;/div&gt; {/* Slot children */}
-      &lt;/&gt;
-    );
-  }
-}
-// Usage combining normal prop ("Notice") + nested JSX children:
-&lt;InfoPanel title="Notice"&gt;&lt;p&gt;Lab starts at 9:00 AM.&lt;/p&gt;&lt;button&gt;Ack&lt;/button&gt;&lt;/InfoPanel&gt;</code></pre></div>
-</div>
+    <div class="step"><strong>2. React Fragments (<code>&lt;&gt;...&lt;/&gt;</code> vs <code>&lt;React.Fragment key={id}&gt;</code>):</strong> Wrapping adjacent <code>&lt;td&gt;</code> table cells inside <code>&lt;div&gt;</code> breaks valid HTML <code>&lt;tr&gt;</code> rules! Fragments group multiple siblings invisibly into zero real DOM nodes (<code>Note: shorthand &lt;&gt; cannot take a key attribute inside .map() loops — write &lt;React.Fragment key={row.id}&gt;!</code>).</div>
+    <div class="result">Composition (<code>props.children</code>) lets one <code>InfoCard</code> wrap charts, forms, or warnings cleanly without class inheritance (<code>mcq01</code>)!</div>
+  </div>
 
-<div class="pyq"><div class="meta">PYQ · SEE JAN 2026 Q3b &amp; Q4a (4+4m)</div>
-<h4>Differentiate <code>props.children</code> vs normal props with a code example, write a Parent-Child message component, and explain React Fragments.</h4>
-<p>Always highlight immutability of props, explain both <code>&lt;&gt;...&lt;/&gt;</code> and keyed <code>&lt;React.Fragment key={...}&gt;</code>, and show both class (<code>this.props.children</code>) and functional (<code>children</code>) slot composition.</p>
-</div>
+  <div class="pyq">
+    <div class="meta">PYQ &middot; MSRIT SEE Jan 2026 (<code>react-q06</code>, <code>react-q07</code>, <code>mcq01</code>) &middot; Unit II (08 Marks)</div>
+    <h4>Differentiate <code>props.children</code> from regular named props with a Parent–Child code example, and explain React Fragments.</h4>
+    <p><strong>Model Answer:</strong> Explain Composition over Inheritance, contrast named JSX attributes against nested opening/closing tag content (<code>props.children</code>), present the <code>InfoCard</code>/<code>Dashboard</code> parent-child snippet, and show <code>&lt;React.Fragment key={id}&gt;</code> avoiding illegal <code>&lt;div&gt;</code> wrappers inside <code>&lt;tr&gt;</code> tables.</p>
+    <div class="answer">Remember shorthand <code>&lt;&gt;...&lt;/&gt;</code> fails when returning keyed list pairs — always use explicit <code>&lt;Fragment key={...}&gt;</code> inside <code>.map()</code>!</div>
+  </div>
 </section>
-      <section class="note-section" id="state-rerendering">
-<div class="kicker">Mutable component memory &amp; unidirectional update cycle</div>
-<h2 class="section-title">4. Introduction to state (<code>useState</code>), Props vs State &amp; re-rendering</h2>
-<p>While <strong>Props</strong> configure a component externally from its parent, <strong>State</strong> represents internal, time-varying component data managed via the <code>useState</code> Hook. Calling the state setter schedules an asynchronous UI re-render along React's strict <strong>Three-Step Render Pipeline</strong>: (1) <em>Trigger</em> (state setter invoked), (2) <em>Render</em> (React calls component function producing new Virtual DOM JSX), and (3) <em>Commit</em> (ReactDOM applies minimal real DOM changes).</p>
+      <section class="note-section" id="state-useState">
+  <div class="kicker">Section 03 &middot; Local Component State</div>
+  <h2 class="section-title">3. State Management Basics (<code>useState</code>), Immutability &amp; Re-Rendering</h2>
+  <p>
+    Unlike immutable external <code>props</code> controlled by a parent, <strong>State</strong> is private mutable memory owned internally by a component across re-renders via <code>const [state, setState] = useState(initialValue)</code>. Calling <code>setState</code> schedules an asynchronous React re-render — recalculating component JSX with updated state values!
+  </p>
+  <figure class="visual-figure"><div class="visual-frame"><svg viewBox="0 0 780 215" role="img" aria-label="Unidirectional Data Flow Loop Between Parent State and Child Props">
+  <defs>
+    <marker id="rju2u-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2f7a53"/>
+    </marker>
+    <marker id="rju2u-up" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#702d3c"/>
+    </marker>
+  </defs>
+  <rect x="18" y="14" width="744" height="186" rx="12" fill="#fbf6ee" stroke="#6b443d" stroke-width="1.8"/>
+  <text style="font-size:13.5px;" x="390" y="38" class="vdark" font-size="13.5" font-weight="700">React One-Way Data Flow Loop: Props Flow Down, Events Call Up</text>
 
-<div class="table-wrap"><table>
-<tr><th>Comparison Criterion</th><th>Props (<code>props.x</code>)</th><th>State (<code>useState</code>)</th></tr>
-<tr><td><strong>Mutability</strong></td><td>Immutable (read-only inside child)</td><td>Mutable via asynchronous setter (<code>setState</code> / <code>setCount</code>)</td></tr>
-<tr><td><strong>Ownership</strong></td><td>Owned &amp; passed down by Parent component</td><td>Locally owned &amp; encapsulated inside component</td></tr>
-<tr><td><strong>Role in Data Flow</strong></td><td>Read-only inputs configuring presentation</td><td>Tracks UI interactivity (<code>inputs, modals, API results, counters</code>)</td></tr>
-<tr><td><strong>Triggers Re-Render?</strong></td><td>Yes, when Parent passes changed prop values</td><td>Yes, whenever new state fails <code>Object.is(prev, next)</code> equality</td></tr>
-</table></div>
+  <rect x="44" y="64" width="214" height="108" rx="9" fill="#d7e6dc" stroke="#2f7a53" stroke-width="2"/>
+  <text style="font-size:12.5px;" x="151" y="90" class="vdark" font-size="12.5" font-weight="700" fill="#2f7a53">Parent Component</text>
+  <text x="151" y="112" class="vnote">Owns Mutable State:</text>
+  <text x="151" y="130" class="vnote">[user, setUser] = useState(...)</text>
+  <text x="151" y="150" class="vnote">Passes Data + Callbacks</text>
 
-<figure class="visual-figure" role="group" aria-label="React One-Way State Flow and Re-render loop"><div class="visual-frame"><svg viewBox="0 0 840 176" role="img" aria-label="Parent State updates on User Action -&gt; Props flow Down -&gt; Re-render computes new VDOM -&gt; Commit updates UI">
-<defs><marker id="starr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#986b60"/></marker></defs>
-<g fill="#702d3c" stroke="#4b2028" stroke-width="1.3">
-<rect x="25" y="34" width="175" height="72" rx="9"/><rect x="230" y="34" width="180" height="72" rx="9" fill="#55715e" stroke="#364b3d"/>
-<rect x="440" y="34" width="180" height="72" rx="9"/><rect x="650" y="34" width="165" height="72" rx="9" fill="#eadbd1" stroke="#b88d78"/>
-</g>
-<g class="vtext" font-size="11">
-<text x="112" y="60" font-weight="bold">1. Parent State (Owner)</text><text x="112" y="80">[count, setCount]</text>
-<text x="320" y="60" font-weight="bold">2. Top-Down Props</text><text x="320" y="80">&lt;Badge count={count} /&gt;</text>
-<text x="530" y="60" font-weight="bold">3. Child Callback Event</text><text x="530" y="80">onClick -&gt; setCount(c=&gt;c+1)</text>
-</g>
-<text x="732" y="60" class="vdark" font-size="11" font-weight="bold">4. Re-Render</text>
-<text x="732" y="80" class="vdark" font-size="10.8">React diffs &amp; commits DOM</text>
-<g class="vedge" marker-end="url(#starr)"><path d="M200 70 H227"/><path d="M410 70 H437"/><path d="M620 70 H647"/><path d="M732 106 V136 H112 V109"/></g>
-<text x="420" y="156" class="vnote" font-size="10.8">Unidirectional Data Flow: Props pass DOWN; Event Callbacks pass UP!</text>
-</svg></div><figcaption>Unidirectional state flow diagram showing top-down props and bottom-up callback state triggers (<code>JAN 2026 Q4b</code>).</figcaption></figure>
+  <rect x="522" y="64" width="214" height="108" rx="9" fill="#f8e9e5" stroke="#702d3c" stroke-width="2"/>
+  <text style="font-size:12.5px;" x="629" y="90" class="vdark" font-size="12.5" font-weight="700" fill="#702d3c">Child Component</text>
+  <text x="629" y="112" class="vnote">Receives Read-Only Props:</text>
+  <text x="629" y="130" class="vnote">{ name, onUpgrade }</text>
+  <text x="629" y="150" class="vnote">Cannot mutate props directly!</text>
 
-<div class="deepwalk" id="dw-state-batching">
-<h3 class="subsection-title">Step-by-step code &amp; trap trace: <code>useState</code> Stale Closure vs Updater Function</h3>
-<div class="step"><strong>1. Stale Snapshot Trap vs Functional Updater:</strong>
-Calling <code>setCount(count + 1)</code> twice inside one click handler reads the <em>same</em> render snapshot <code>count=0</code>, ending at <code>1</code>! Using functional updater <code>setCount(prev =&gt; prev + 1)</code> twice queues both increments and cleanly commits <code>2</code> on the next render!</div>
-<div class="step"><strong>2. Unidirectional Flow Component Example (JAN 2026 Q4b, 4m):</strong> Parent owns <code>const [steps, setSteps] = useState(0)</code>, passes <code>steps</code> down to <code>&lt;StepMeter /&gt;</code> via props, and passes handler <code>() =&gt; setSteps(s =&gt; s + 1)</code> to <code>&lt;StepButton /&gt;</code>, keeping state single-sourced and predictable.</div>
-</div>
+  <line x1="258" y1="92" x2="514" y2="92" stroke="#2f7a53" stroke-width="2.2" marker-end="url(#rju2u-arr)"/>
+  <text x="390" y="82" class="vnote" fill="#2f7a53">Data Flows Down via Props (Read-Only)</text>
 
-<div class="pyq"><div class="meta">PYQ · SEE JAN 2026 Part-B Q4b (4m) &amp; State Flow Bank</div>
-<h4>Compare Props vs State and explain how state flows inside a React application with a diagram and <code>useState</code> example.</h4>
-<p>Present the 4-row Props vs State comparison table, draw the circular unidirectional cycle (<code>Parent State &darr; Props -&gt; Child Event &uarr; Setter -&gt; Re-render</code>), and emphasize functional updater syntax for consecutive state updates.</p>
-</div>
+  <line x1="522" y1="146" x2="266" y2="146" stroke="#702d3c" stroke-width="2.2" marker-end="url(#rju2u-up)"/>
+  <text x="390" y="166" class="vnote" fill="#702d3c">Events Bubble Up via Callback -&gt; Triggers State Update</text>
+</svg></div><figcaption>Figure 2.2: One-way React state loop passing read-only props down and triggering parent updates via callbacks.</figcaption></figure>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Dimension</th><th>Props (<code>Read-Only</code>)</th><th>State (<code>Mutable via Setter</code>)</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Ownership</strong></td><td>Passed inward by Parent component.</td><td>Declared &amp; owned strictly inside component (<code>useState</code>).</td></tr>
+        <tr><td><strong>Mutability</strong></td><td>Immutable inside receiver component.</td><td>Updated via async setter function (never direct <code>=</code>!).</td></tr>
+        <tr><td><strong>Triggers Re-Render?</strong></td><td>Yes, when Parent passes new prop values.</td><td>Yes (<code>when Object.is(oldState, newState) === false</code>).</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="subsection-title">3.1 Functional State Updaters &amp; Immutable Object / Array Updates (<code>react-q15</code>)</h3>
+  <ul>
+    <li><strong>Stale Closure Bug vs Functional Updater:</strong> Calling <code>setCount(count + 1)</code> three times sequentially reads the SAME snapshot <code>count = 0</code> inside all 3 calls (<code>result = 1</code>!). Passing an updater callback <code>setCount(prev =&gt; prev + 1)</code> queues cleanly on React's latest state (<code>result = 3</code>!).</li>
+    <li><strong>Immutable Reference Rule (<code>Object.is</code>):</strong> Mutating <code>items.push('React')</code> or <code>user.name = 'Aki'</code> alters heap data in-place WITHOUT changing the pointer address — React thinks state didn't change and skips re-rendering! Always allocate fresh copies via spread syntax <code>...</code>:</li>
+  </ul>
+  <pre><code>const [profile, setProfile] = useState({ name: 'Aki', sem: 5 });
+const [tasks, setTasks] = useState(['Learn JSX', 'Build Router']);
+
+// Object update: shallow copy + overwrite specific key
+setProfile(prev =&gt; ({ ...prev, sem: 6 }));
+
+// Array Add / Update / Remove immutably (NEVER .push / .splice!)
+setTasks(prev =&gt; [...prev, 'Deploy Netlify']);                // Add
+setTasks(prev =&gt; prev.filter((_, idx) =&gt; idx !== removeIdx)); // Remove
+setTasks(prev =&gt; prev.map(t =&gt; t === 'Old' ? 'New' : t));     // Replace</code></pre>
+
+  <div class="pyq">
+    <div class="meta">PYQ &middot; MSRIT SEE Jan 2026 (<code>react-q08</code>, <code>react-q15</code>) &middot; Unit II (08 Marks)</div>
+    <h4>Explain how state flows through React components (<code>Props vs State</code>), and write clean <code>useState</code> code updating state objects and arrays without mutation bugs.</h4>
+    <p><strong>Model Answer:</strong> Draw Figure 2.2 (<code>Props down, Callbacks up</code>), tabulate Props vs State across ownership &amp; mutability, justify <code>Object.is</code> reference checks explaining why <code>.push()</code> fails to trigger re-renders, and show spread <code>{ ...prev, key }</code>, <code>[...prev, item]</code>, and <code>.filter()</code> updates + functional updater <code>prev =&gt; prev + 1</code>.</p>
+    <div class="answer">Crucial note: Unlike Class <code>this.setState</code> which auto-merges top-level keys, <code>useState</code>'s setter <em>replaces</em> objects completely unless <code>...prev</code> is spread!</div>
+  </div>
 </section>
       <section class="note-section" id="revision">
-<h2 class="section-title">5. Unit II PYQ map and final checklist</h2>
-<div class="table-wrap"><table>
-<tr><th>Exam Paper &amp; Question</th><th>Topic Covered</th><th>Key Deliverable</th></tr>
-<tr><td>JAN 2026 Q3a, MCQ Q3, Q4</td><td>Functional Components, Grade Calc &amp; Lifecycle Phases</td><td><code>StudentGrade({name, marks})</code> + Mount/Update/Unmount chart</td></tr>
-<tr><td>JAN 2026 Q3b, Q4a</td><td><code>props.children</code> vs Normal Props, Parent-Child Message, Fragments</td><td>Code contrasting named props vs <code>children</code> + <code>&lt;&gt;...&lt;/&gt;</code></td></tr>
-<tr><td>JAN 2026 Q4b</td><td>Props vs State, <code>useState</code>, One-Way State Flow &amp; Re-render</td><td>Unidirectional flow diagram + <code>prev =&gt; prev + 1</code> updater</td></tr>
-</table></div>
-<h3 class="subsection-title">Final self-check</h3>
-<ol>
-<li>Compare Functional vs Class components and map <code>componentDidMount</code>, <code>getSnapshotBeforeUpdate</code>, and <code>componentWillUnmount</code> phases.</li>
-<li>Write reusable components combining destructured props, React Fragments, and <code>props.children</code> / <code>this.props.children</code>.</li>
-<li>Contrast Props vs State and trace React's unidirectional Trigger -&gt; Render -&gt; Commit loop using <code>useState</code>.</li>
-</ol>
+  <div class="kicker">Section 04 &middot; Revision Checklist</div>
+  <h2 class="section-title">4. Unit II Complete PYQ Master Checklist</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>PYQ Source / ID</th><th>Topic Covered</th><th>Key Deliverable</th><th>Solved In</th></tr></thead>
+      <tbody>
+        <tr><td>SEE Jan 2026 &amp; CIE-1 (<code>q05, q10, mcq03, 04</code>)</td><td>Functional vs Class Components &amp; 3-Phase Lifecycle</td><td>StudentCard + DidMount/Snapshot mapped to <code>useEffect</code></td><td><a href="#components-lifecycle">Section 01</a></td></tr>
+        <tr><td>SEE Jan 2026 (<code>q06, q07, mcq01</code>)</td><td>Props Immutability, <code>props.children</code> &amp; React Fragments</td><td><code>InfoCard</code> slot composition &amp; keyed Fragment rules</td><td><a href="#props-fragments-children">Section 02</a></td></tr>
+        <tr><td>SEE Jan 2026 (<code>q08, q15</code>)</td><td><code>useState</code>, Props vs State, Functional Updater &amp; Immutability</td><td>Spread <code>{...prev}</code> &amp; <code>[...prev]</code> patterns vs <code>.push()</code> bug</td><td><a href="#state-useState">Section 03</a></td></tr>
+      </tbody>
+    </table>
+  </div>
 </section>
 
       <footer class="unit-nav-footer">
@@ -311,7 +352,7 @@ Calling <code>setCount(count + 1)</code> twice inside one click handler reads th
       </footer>
 
       <p class="reference-disclaimer">
-        24ISAEC594 &middot; Frontend Dev with ReactJS &middot; Unit 2 &middot; Aligned with the official MSRIT 24ISAEC594 syllabus, prescribed textbooks &amp; past CIE/SEE papers. Verify any faculty-specific conventions before the exam.
+        24ISAEC594 &middot; Frontend Development using React JS &middot; Unit 2 &middot; Aligned with the official MSRIT 24ISAEC594 syllabus, prescribed textbooks &amp; past CIE/SEE papers. Verify any faculty-specific conventions before the exam.
       </p>
     </main>
   </div>

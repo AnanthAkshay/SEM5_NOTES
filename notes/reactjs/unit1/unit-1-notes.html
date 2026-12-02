@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Unit 1: Introduction to React, Virtual DOM & JSX | ReactJS | SEM 5 ISE</title>
-  <meta name="description" content="Syllabus-aligned study notes for ReactJS (24ISAEC594) Unit 1: Features, Declarative/One-Way Philosophy, Virtual DOM, Angular/Vue comparison, Vite Setup, JSX Syntax & Babel compilation with JAN 2026 solved PYQs.">
+  <title>ReactJS Unit 1 — Philosophy, Virtual DOM, Vite & JSX Babel Compilation | SEM 5</title>
+  <meta name="description" content="Detailed notes for 24ISAEC594 React JS Unit 1: Declarative UI, ReactDOM createRoot & Portals, Virtual DOM O(n) diffing & key heuristics, Vite setup, 5 JSX syntax rules & Babel transpilation with SEE Jan 2026 PYQs.">
 
   <!-- Prevent Theme Flash -->
   <script>
@@ -33,7 +33,7 @@
   <header class="notes-topbar">
     <div class="notes-topbar-inner">
       <div class="topbar-left">
-        <a href="../../../index.html#subject/reactjs" class="back-btn" title="Return to Frontend Dev with ReactJS Page">
+        <a href="../../../index.html#subject/reactjs" class="back-btn" title="Return to Frontend Development using React JS Page">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
           <span>ReactJS Overview</span>
         </a>
@@ -41,7 +41,7 @@
           <span class="breadcrumb-sep">/</span>
           <a href="../../../index.html">Semester V</a>
           <span class="breadcrumb-sep">/</span>
-          <a href="../../../index.html#subject/reactjs">Frontend Dev with ReactJS</a>
+          <a href="../../../index.html#subject/reactjs">Frontend Development using React JS</a>
           <span class="breadcrumb-sep">/</span>
           <span class="breadcrumb-current">Unit 1</span>
         </nav>
@@ -84,10 +84,11 @@
       <nav class="toc-nav" id="toc-nav">
         <ol class="toc-list">
           <li class="toc-item"><a href="#study-guide" class="toc-link">How to use this guide</a></li>
-          <li class="toc-item"><a href="#overview" class="toc-link">1. Unit I overview</a></li>
-          <li class="toc-item"><a href="#philosophy-vdom" class="toc-link">2. React features, philosophy, Virtual DOM & comparisons</a></li>
-          <li class="toc-item"><a href="#vite-jsx" class="toc-link">3. Vite setup, project structure & JSX with Babel Transform</a></li>
-          <li class="toc-item"><a href="#revision" class="toc-link">4. Unit I PYQ map & checklist</a></li>
+          <li class="toc-item"><a href="#philosophy-reactdom" class="toc-link">1. React philosophy, ReactDOM & Angular/Vue contrast</a></li>
+          <li class="toc-item"><a href="#vdom-reconciliation" class="toc-link">2. Virtual DOM, Fiber & O(n) reconciliation diffing</a></li>
+          <li class="toc-item"><a href="#vite-jsx-syntax" class="toc-link">3. Vite setup, project structure & 5 JSX syntax rules</a></li>
+          <li class="toc-item"><a href="#babel-ast" class="toc-link">4. Babel transpilation & React.createElement mechanics</a></li>
+          <li class="toc-item"><a href="#revision" class="toc-link">5. Unit I consolidated PYQ checklist</a></li>
         </ol>
       </nav>
     </aside>
@@ -95,9 +96,9 @@
 
     <main class="notes-main" id="main-content">
       <header class="notes-header-card" id="hero">
-        <div class="header-mono-label">24ISAEC594 &middot; UNIT 1 &middot; ~40 min read</div>
+        <div class="header-mono-label">24ISAEC594 &middot; UNIT 1 &middot; ~32 min read</div>
         <h1 class="notes-headline">Introduction to React, Virtual DOM &amp; JSX</h1>
-        <p class="notes-subheadline">Declarative &amp; One-Way Philosophy &middot; Virtual DOM Diffing &middot; Vite Setup &amp; Structure &middot; JSX Rules, Conditional Rendering &amp; Babel Compilation — with JAN 2026 PYQs.</p>
+        <p class="notes-subheadline">Declarative UI &amp; ReactDOM &middot; Virtual DOM &amp; Fiber O(n) Diffing &middot; Vite Project Setup &middot; 5 JSX Rules &amp; Babel Compilation.</p>
 
         <div class="syllabus-card">
           <div class="syllabus-header-row">
@@ -105,8 +106,9 @@
             <span>OFFICIAL SYLLABUS TOPICS COVERED</span>
           </div>
           <ul class="syllabus-list">
-            <li><strong>Introduction to React:</strong> Features, React philosophy (Declarative UI, Component-Based, One-Way Data Flow), Virtual DOM, React vs Angular vs Vue, Node.js/npm/Vite setup &amp; project structure.</li>
-            <li><strong>Introduction to JSX:</strong> JSX syntax rules, embedding expressions, conditional rendering, JSX compilation with Babel &amp; JSX Transform.</li>
+            <li>Introduction to React: Declarative UI (UI=f(state)), Component-Based Architecture, One-Way Data Flow, ReactDOM createRoot/Portals &amp; React vs Angular/Vue.</li>
+            <li>Virtual DOM &amp; Reconciliation: Heuristic O(n) tree diffing (type changes + stable key tracking) avoiding O(n^3) cost.</li>
+            <li>Environment &amp; JSX: Vite project files, 5 JSX syntax rules (single root/Fragments, camelCase, {expressions}, self-closing, style objects) &amp; Babel React.createElement.</li>
           </ul>
         </div>
         <div class="source-links-card">
@@ -117,139 +119,255 @@
 
       
       <section class="note-section" id="study-guide">
-<div class="kicker">24ISAEC594 · Syllabus-aligned edition</div>
-<h2 class="section-title">How to use this guide</h2>
-<p>Unit I follows the exact <strong>24ISAEC594 Front-end Development using ReactJS syllabus</strong>: <strong>Introduction to React</strong> (Features, React Philosophy: Declarative UI, Component-Based Composition, One-Way Data Flow; Virtual DOM &amp; Reconciliation; React vs Angular vs Vue; Node.js, npm &amp; Vite Setup; Project Structure) &rarr; <strong>Introduction to JSX</strong> (JSX Syntax rules, Embedding expressions, Conditional rendering, JSX Compilation with Babel &amp; <code>JSX Transform</code>).</p>
-<div class="callout good"><strong>Textbook &amp; PYQ alignment:</strong> Chris Minnick (<em>Beginning ReactJS Foundations</em>) + JAN 2026 23ISAEC594 SEE Paper &amp; Question Bank. Includes Virtual DOM complexity math \(O(n)\) vs \(O(n^3)\), SVG reconciliation flows, Babel compilation deep-walk, and runnable code blocks.</div>
-<span class="tag">Declarative UI</span><span class="tag">Virtual DOM Diffing</span><span class="tag">Vite Setup</span><span class="tag">JSX &amp; Babel Transform</span><span class="tag">JAN 2026 PYQs</span>
+  <div class="kicker">24ISAEC594 &middot; Unit I Orientation</div>
+  <h2 class="section-title">How to Use Unit I — React Philosophy, Virtual DOM &amp; JSX</h2>
+  <p class="lead">
+    Unit I builds your conceptual foundation in <strong>React 18+</strong> across the exact <strong>24ISAEC594 syllabus</strong> and <strong>MSRIT SEE Jan 2026</strong> questions: <strong>Declarative UI Philosophy, ReactDOM &amp; Framework Comparison</strong> &rarr; <strong>Virtual DOM &amp; \(O(n)\) Fiber Reconciliation</strong> &rarr; <strong>Node.js / Vite Project Setup &amp; JSX Syntax Rules</strong> &rarr; <strong>Babel JSX Compilation (<code>React.createElement</code> vs <code>react/jsx-runtime</code>) &amp; Conditional Rendering</strong>.
+  </p>
 </section>
-      <section class="note-section" id="overview">
-<div class="kicker">CO1 · Modern declarative component interfaces &amp; JSX compilation</div>
-<h2 class="section-title">1. Unit I overview</h2>
-<div class="table-wrap"><table>
-<tr><th>Syllabus Module</th><th>Topics Covered</th><th>Key Exam Deliverables</th></tr>
-<tr><td><strong>React Philosophy &amp; Virtual DOM</strong></td><td>Features, Declarative vs Imperative, Composition &gt; Inheritance, One-Way Data Flow, <code>ReactDOM</code> &amp; Fiber Diffing</td><td>Contrast Declarative vs Imperative DOM code &amp; explain \(O(n)\) Reconciliation</td></tr>
-<tr><td><strong>Setup &amp; Frameworks</strong></td><td>React vs Angular vs Vue, Node.js/npm/Vite installation (<code>create vite@latest</code>), Folder Structure</td><td>Compare library (<code>React</code>) vs framework (<code>Angular</code>) &amp; trace <code>main.jsx</code> -&gt; <code>index.html</code></td></tr>
-<tr><td><strong>JSX &amp; Babel Transform</strong></td><td>JSX syntax rules (<code>className</code>, single root, self-closing), <code>{expr}</code> embedding, Ternary/<code>&amp;&amp;</code> conditionals, Babel JSX Transform</td><td>Convert JSX tag tree into <code>React.createElement()</code> AST calls</td></tr>
-</table></div>
+      <section class="note-section" id="philosophy-reactdom">
+  <div class="kicker">Section 01 &middot; React Core Architecture</div>
+  <h2 class="section-title">1. React Philosophy, ReactDOM &amp; Framework Comparison</h2>
+  <p>
+    Created at Meta (<code>2013</code>), <strong>React</strong> is a lightweight UI library centered on three architectural pillars: (1) <strong>Declarative UI</strong> (\(UI = f(\text{state})\): declare WHAT UI looks like for any state rather than imperatively mutating DOM nodes), (2) <strong>Component-Based Architecture</strong> (reusable encapsulated widgets composed into pages), and (3) <strong>Unidirectional One-Way Data Flow</strong> (props flow downward from Parent to Child, keeping state mutations traceable).
+  </p>
+  <figure class="visual-figure"><div class="visual-frame"><svg viewBox="0 0 780 220" role="img" aria-label="Imperative DOM Manipulation vs Declarative React Philosophy">
+  <rect x="18" y="14" width="744" height="192" rx="12" fill="#fbf6ee" stroke="#6b443d" stroke-width="1.8"/>
+  <text style="font-size:13.5px;" x="390" y="38" class="vdark" font-size="13.5" font-weight="700">Imperative Vanilla JS (HOW step-by-step) vs Declarative React UI = f(state) (WHAT)</text>
+
+  <rect x="34" y="56" width="342" height="134" rx="9" fill="#f8e9e5" stroke="#702d3c" stroke-width="1.8"/>
+  <text style="font-size:12px;" x="205" y="78" class="vdark" font-size="12" font-weight="700" fill="#702d3c">Imperative (Direct DOM Mutation)</text>
+  <text x="205" y="100" class="vnote">1. document.createElement('button')</text>
+  <text x="205" y="120" class="vnote">2. Track mutable let count = 0 manually</text>
+  <text x="205" y="140" class="vnote">3. btn.innerText = 'Count: ' + count</text>
+  <text x="205" y="160" class="vnote">4. document.body.appendChild(btn)</text>
+  <text style="font-size:10.5px;" x="205" y="179" class="vdark" font-size="10.5" fill="#702d3c">Prone to State–DOM desync bugs!</text>
+
+  <rect x="404" y="56" width="342" height="134" rx="9" fill="#d7e6dc" stroke="#2f7a53" stroke-width="2"/>
+  <text style="font-size:12px;" x="575" y="78" class="vdark" font-size="12" font-weight="700" fill="#2f7a53">Declarative React: UI = f(state)</text>
+  <text x="575" y="100" class="vnote">1. const [count, setCount] = useState(0)</text>
+  <text x="575" y="120" class="vnote">2. Declare JSX &lt;button&gt;Count: {count}&lt;/button&gt;</text>
+  <text x="575" y="140" class="vnote">3. Call setCount(count + 1)</text>
+  <text x="575" y="160" class="vnote">4. ReactDOM diffs &amp; commits minimal patch</text>
+  <text style="font-size:10.5px;" x="575" y="179" class="vdark" font-size="10.5" fill="#2f7a53">Predictable, testable pure rendering!</text>
+</svg></div><figcaption>Figure 1.1: Imperative step-by-step Vanilla DOM code vs React declarative UI = f(state) model.</figcaption></figure>
+
+  <h3 class="subsection-title">1.1 Role of ReactDOM (<code>createRoot</code>, <code>render</code>, &amp; <code>createPortal</code>)</h3>
+  <p>
+    React itself is platform-agnostic (<code>react</code> defines components, hooks, and elements — powering Web via <code>react-dom</code>, Mobile via <code>react-native</code>, and 3D/VR). <strong>ReactDOM</strong> serves as the browser rendering bridge:
+  </p>
+  <pre><code>import React from 'react';
+import ReactDOM from 'react-dom/client';
+import App from './App';
+
+// 1. Mount React 18 Concurrent Root onto HTML container &lt;div id="root"&gt;
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(&lt;App /&gt;);
+
+// 2. Render modals/tooltips outside parent overflow clipping via Portals:
+// ReactDOM.createPortal(&lt;Modal /&gt;, document.getElementById('modal-root'));</code></pre>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Feature</th><th>React 18+</th><th>Angular</th><th>Vue 3</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Scope</strong></td><td>Focused UI Library (<code>bring your router/state</code>).</td><td>Batteries-included full enterprise framework.</td><td>Progressive incrementally adoptable framework.</td></tr>
+        <tr><td><strong>DOM Model</strong></td><td>Virtual DOM + Fiber scheduler (<code>O(n)</code>).</td><td>Incremental DOM / Signals (<code>Zone.js</code> legacy).</td><td>Virtual DOM with Proxy fine reactivity.</td></tr>
+        <tr><td><strong>Language / Template</strong></td><td><strong>JSX</strong> (full JS inside markup).</td><td>TypeScript + HTML template directives.</td><td>Single-File Components (<code>.vue</code> HTML/JS/CSS).</td></tr>
+        <tr><td><strong>Data Binding</strong></td><td><strong>Strict One-Way</strong> (explicit <code>onChange</code>).</td><td>Two-Way (<code>[(ngModel)]</code>) supported natively.</td><td>One-Way default + <code>v-model</code> sugar.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="pyq">
+    <div class="meta">PYQ &middot; MSRIT SEE Jan 2026 Q1 &amp; Official React Docs &middot; Unit I (08 Marks)</div>
+    <h4>(a) Explain the role of ReactDOM (<code>createRoot</code> &amp; <code>createPortal</code>) in connecting components with the browser DOM. (b) Compare Declarative React UI against Imperative Vanilla JS with runnable code examples.</h4>
+    <p><strong>Model Answer:</strong> Show <code>ReactDOM.createRoot(domNode).render(&lt;App /&gt;)</code> bridging abstract React trees to concrete browser DOM mutations (<code>createElement</code>, <code>appendChild</code>) plus Portals (<code>createPortal</code>), and contrast imperative <code>addEventListener + innerText</code> manual DOM steps against React's declarative <code>UI = f(state)</code> Counter component.</p>
+    <div class="answer">Note: React favors Composition over Inheritance (<code>mcq01</code>) — build shared wrappers via <code>props.children</code> rather than subclassing components!</div>
+  </div>
 </section>
-      <section class="note-section" id="philosophy-vdom">
-<div class="kicker">Declarative UI, unidirectional flow &amp; \(O(n)\) reconciliation</div>
-<h2 class="section-title">2. React philosophy, Virtual DOM &amp; framework comparison</h2>
-<p><strong>ReactJS</strong> is a declarative JavaScript library created by Meta for building fast user interfaces from isolated, composable widgets called <strong>components</strong>. Its philosophy rests on three pillars: (1) <strong>Declarative UI</strong> (describe <em>what</em> state looks like instead of manual DOM selectors), (2) <strong>Component-Based Composition</strong> (combine small components rather than inheriting rigid class trees — <em>Composition over Inheritance</em>), and (3) <strong>One-Way Data Flow</strong> (parent state flows strictly downward via props, making bugs easy to isolate).</p>
+      <section class="note-section" id="vdom-reconciliation">
+  <div class="kicker">Section 02 &middot; Diffing Engine</div>
+  <h2 class="section-title">2. Virtual DOM, Fiber &amp; \(O(n)\) Reconciliation Diffing</h2>
+  <p>
+    Mutating the real browser DOM directly triggers costly CSS recalculation, Flexbox/Grid layout reflow, and raster repaints. React wraps every screen update through an in-memory lightweight tree of plain JavaScript descriptors — the <strong>Virtual DOM</strong> — reconciled efficiently by <strong>React Fiber</strong>!
+  </p>
+  <figure class="visual-figure"><div class="visual-frame"><svg viewBox="0 0 780 225" role="img" aria-label="Virtual DOM Reconciliation and O(n) Diffing Pipeline">
+  <defs>
+    <marker id="rju1v-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#6b443d"/>
+    </marker>
+    <marker id="rju1v-grn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2f7a53"/>
+    </marker>
+  </defs>
+  <rect x="18" y="14" width="744" height="196" rx="12" fill="#fbf6ee" stroke="#6b443d" stroke-width="1.8"/>
+  <text style="font-size:13.5px;" x="390" y="38" class="vdark" font-size="13.5" font-weight="700">Virtual DOM O(n) Heuristic Reconciliation &amp; Minimal Real-DOM Commit</text>
 
-<div class="formula math-equation"><div class="equation-heading">Virtual DOM Reconciliation Tree Diffing Complexity Reduction</div><div class="math-render">\[\text{General Tree Edit Distance} = O(n^3) \xrightarrow{\text{React Heuristics (Same Type + Keys)}} \text{Reconciliation} = \mathbf{O(n)}\]</div></div>
+  <rect x="30" y="60" width="154" height="80" rx="8" fill="#fffdf9" stroke="#6b443d" stroke-width="1.6"/>
+  <text style="font-size:11.5px;" x="107" y="84" class="vdark" font-size="11.5" font-weight="700">1. State Change</text>
+  <text x="107" y="104" class="vnote">setState / setter</text>
+  <text x="107" y="122" class="vnote">triggers re-render</text>
 
-<figure class="visual-figure" role="group" aria-label="Virtual DOM reconciliation diffing and batched real DOM commit cycle"><div class="visual-frame"><svg viewBox="0 0 840 180" role="img" aria-label="State Update triggers New Virtual DOM, Diff against Previous Virtual DOM, ReactDOM commits minimal patch to Browser DOM">
-<defs><marker id="vdarr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#986b60"/></marker></defs>
-<g fill="#702d3c" stroke="#4b2028" stroke-width="1.3">
-<rect x="20" y="34" width="145" height="82" rx="9"/><rect x="188" y="34" width="165" height="82" rx="9"/>
-<rect x="376" y="34" width="215" height="82" rx="9" fill="#55715e" stroke="#364b3d"/>
-<rect x="614" y="34" width="206" height="82" rx="9" fill="#eadbd1" stroke="#b88d78"/>
-</g>
-<g class="vtext" font-size="10.8">
-<text x="92" y="60" font-weight="bold">1. State Change</text><text x="92" y="80">setState(next)</text><text x="92" y="98">Triggers Re-render</text>
-<text x="270" y="60" font-weight="bold">2. New Virtual DOM</text><text x="270" y="80">Lightweight JS tree</text><text x="270" y="98">created in memory</text>
-<text x="483" y="60" font-weight="bold">3. VDOM Reconciliation</text><text x="483" y="80">Diffs Old vs New tree in</text><text x="483" y="98">O(n) using type &amp; key</text>
-</g>
-<text x="717" y="60" class="vdark" font-size="11" font-weight="bold">4. ReactDOM Commit</text>
-<text x="717" y="80" class="vdark" font-size="10.5">Batched minimal DOM</text>
-<text x="717" y="98" class="vdark" font-size="10.5">patch on changed nodes</text>
-<g class="vedge" marker-end="url(#vdarr)"><path d="M165 75 H185"/><path d="M353 75 H373"/><path d="M591 75 H611"/></g>
-<text x="420" y="148" class="vnote" font-size="11">ReactDOM bridge: createRoot(document.getElementById('root')).render(&lt;App /&gt;) connects React Virtual Elements to Browser DOM.</text>
-</svg></div><figcaption>React Virtual DOM &amp; Reconciliation pipeline: comparing lightweight JS trees avoids costly full-page browser layout reflows.</figcaption></figure>
+  <rect x="206" y="60" width="174" height="80" rx="8" fill="#fff5e9" stroke="#9e6232" stroke-width="1.8"/>
+  <text style="font-size:11.5px;" x="293" y="84" class="vdark" font-size="11.5" font-weight="700">2. New VDOM Tree</text>
+  <text x="293" y="104" class="vnote">Lightweight JS objects</text>
+  <text x="293" y="122" class="vnote">Diff vs prev VDOM O(n)</text>
 
-<div class="table-wrap"><table>
-<tr><th>Feature</th><th>React (Meta)</th><th>Angular (Google)</th><th>Vue.js</th></tr>
-<tr><td><strong>Architecture</strong></td><td>UI Library (bring your own Router/State)</td><td>Full batteries-included MVC/MVW Framework</td><td>Progressive Framework</td></tr>
-<tr><td><strong>DOM Mechanism</strong></td><td>Virtual DOM (<code>Fiber</code> async diffing)</td><td>Real/Incremental DOM + Signals/Zone.js</td><td>Virtual DOM (Compiler-optimized)</td></tr>
-<tr><td><strong>Data Flow &amp; Syntax</strong></td><td>Strict One-Way Data Flow; <strong>JSX</strong></td><td>Two-Way (<code>[(ngModel)]</code>); TypeScript HTML templates</td><td>Two-Way (<code>v-model</code>); Single-File Templates</td></tr>
-</table></div>
+  <rect x="402" y="60" width="166" height="80" rx="8" fill="#d7e6dc" stroke="#2f7a53" stroke-width="1.8"/>
+  <text style="font-size:11.5px;" x="485" y="84" class="vdark" font-size="11.5" font-weight="700" fill="#2f7a53">3. Patch Batch</text>
+  <text x="485" y="104" class="vnote">Minimal dirty nodes</text>
+  <text x="485" y="122" class="vnote">(stable key={id}!)</text>
 
-<div class="deepwalk" id="dw-decl-imp">
-<h3 class="subsection-title">Step-by-step code contrast: Imperative Vanilla DOM vs Declarative React (JAN 2026 Q1b)</h3>
-<div class="step"><strong>1. Imperative DOM (How to mutate step-by-step):</strong>
-<pre><code>const btn = document.getElementById('likeBtn');
-btn.addEventListener('click', () =&gt; {
-  likes++;
-  btn.textContent = `Likes: ${likes}`; // Developer mutates DOM manually
-  if (likes &gt; 10) btn.classList.add('popular');
-});</code></pre></div>
-<div class="step"><strong>2. Declarative React (What the UI looks like for any state):</strong>
-<pre><code>function LikeButton({ likes, onLike }) {
-  return (
-    &lt;button className={likes &gt; 10 ? 'popular' : ''} onClick={onLike}&gt;
-      Likes: {likes}
-    &lt;/button&gt;
-  );
-}</code></pre>
-React automatically updates only the text node &amp; class attribute via <code>ReactDOM</code> whenever <code>likes</code> changes!</div>
-</div>
+  <rect x="590" y="60" width="158" height="80" rx="8" fill="#f8e9e5" stroke="#702d3c" stroke-width="2"/>
+  <text style="font-size:11.5px;" x="669" y="84" class="vdark" font-size="11.5" font-weight="700" fill="#702d3c">4. Real Browser DOM</text>
+  <text x="669" y="104" class="vnote">Single Layout/Paint</text>
+  <text x="669" y="122" class="vnote">via ReactDOM commit</text>
 
-<div class="pyq"><div class="meta">PYQ · SEE JAN 2026 Part-A Q1 &amp; Part-B Q1a/1b (4+4m) + Virtual DOM Q</div>
-<h4>Explain ReactDOM's role, contrast Declarative vs Imperative UI with examples, explain Virtual DOM O(n) reconciliation, and compare React vs Angular vs Vue.</h4>
-<p>Highlight <strong>Composition over Inheritance</strong> (`MCQ Q1 -> Combining reusable components<code>), contrast manual DOM mutation vs declarative JSX return, explain </code>ReactDOM.createRoot()`, and show React's two \(O(n)\) heuristics (<code>different element type tears down subtree; key prop preserves list identity</code>).</p>
-</div>
+  <line x1="184" y1="100" x2="200" y2="100" stroke="#6b443d" stroke-width="1.8" marker-end="url(#rju1v-arr)"/>
+  <line x1="380" y1="100" x2="396" y2="100" stroke="#6b443d" stroke-width="1.8" marker-end="url(#rju1v-arr)"/>
+  <line x1="568" y1="100" x2="584" y2="100" stroke="#2f7a53" stroke-width="2" marker-end="url(#rju1v-grn)"/>
+  <text x="390" y="176" class="vnote" fill="#2f7a53">Heuristic Diffing slashes classical O(n^3) tree-edit distance down to fast linear O(n) passes!</text>
+</svg></div><figcaption>Figure 1.2: Four-stage Virtual DOM O(n) diffing and batched Real-DOM commit pipeline.</figcaption></figure>
+
+  <h3 class="subsection-title">2.1 How React Slashes Tree Diffing from \(O(n^3)\) to \(O(n)\)</h3>
+  <p>
+    Exact general tree-edit distance algorithms require cubic \(O(n^3)\) comparisons (`1,000 nodes -> 1 billion ops!`). React's Reconciliation Diffing applies two heuristic assumptions delivering linear <strong>\(O(n)\)</strong> performance:
+  </p>
+  <ol>
+    <li><strong>Heuristic 1 — Different Element Types Produce Different Trees:</strong> Changing root <code>&lt;div&gt;</code> to <code>&lt;span&gt;</code> tears down the entire old subtree (<code>calling componentWillUnmount</code> / effect cleanup, destroying child state!) and mounts a fresh subtree. When element types match (<code>&lt;div className="a"&gt;</code> &rarr; <code>&lt;div className="b"&gt;</code>), React keeps the underlying DOM node and patches ONLY changed attributes!</li>
+    <li><strong>Heuristic 2 — Unique Stable <code>key</code> Props on Lists:</strong> When inserting <code>&lt;li key="c"&gt;</code> at the <em>start</em> of a list, missing or array-index keys (<code>key={index}</code>) trick React into mutating every single row down the line — whereas unique ID keys (<code>key={item.id}</code>) tell React to shift existing DOM instances in \(O(1)\) preserving input focus &amp; local state!</li>
+  </ol>
+
+  <div class="callout alert">
+    <strong>Why Never Use Array <code>index</code> as <code>key</code> for Reorderable Lists:</strong> Deleting or sorting rows shifts every subsequent array index — causing React to mismatch <code>key={0}</code> state onto the wrong item (<code>corrupting checkboxes &amp; text inputs!</code>). Always use stable database IDs!
+  </div>
+
+  <div class="pyq">
+    <div class="meta">PYQ &middot; MSRIT SEE Jan 2026 &amp; CIE-1 2025 &middot; Unit I (05 Marks)</div>
+    <h4>What is the Virtual DOM in React? Explain the two heuristic assumptions of the Reconciliation Diffing algorithm and why stable <code>key</code> props matter.</h4>
+    <p><strong>Model Answer:</strong> Define Virtual DOM as an in-memory JS representation synced cleanly to browser DOM in batched commits (Figure 1.2), contrast exact \(O(n^3)\) tree diffing against React's \(O(n)\) heuristics (<code>type comparison</code> + <code>key-based list matching</code>), and illustrate the broken index-key prepend scenario.</p>
+    <div class="answer">Also mention Fiber's interruptible cooperative scheduling enabling React 18 Transitions (<code>useTransition</code>) without blocking keystrokes!</div>
+  </div>
 </section>
-      <section class="note-section" id="vite-jsx">
-<div class="kicker">Node.js/npm/Vite tooling, JSX rules &amp; AST compilation</div>
-<h2 class="section-title">3. Environment setup (Vite), project structure &amp; JSX</h2>
-<p>Modern React apps replace slow legacy bundlers with <strong>Vite</strong> (using native ES Modules &amp; esbuild for instant milliseconds HMR). Setting up locally requires Node.js + npm: <code>npm create vite@latest my-app -- --template react</code> &rarr; <code>cd my-app &amp;&amp; npm install &amp;&amp; npm run dev</code>.</p>
+      <section class="note-section" id="vite-jsx-syntax">
+  <div class="kicker">Section 03 &middot; Tooling &amp; JSX Rules</div>
+  <h2 class="section-title">3. Node.js / Vite Project Setup, JSX Syntax Rules &amp; Conditionals</h2>
+  <p>
+    Modern React projects require <strong>Node.js + npm</strong> and scaffold dramatically faster using <strong>Vite</strong> (<code>ES module native dev server, millisecond HMR</code>) compared to legacy Create React App (<code>npm start</code> Webpack bundler):
+  </p>
+  <pre><code>npm create vite@latest my-react-app -- --template react
+cd my-react-app &amp;&amp; npm install &amp;&amp; npm run dev</code></pre>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>File / Folder</th><th>Architectural Purpose in Vite React App</th></tr></thead>
+      <tbody>
+        <tr><td><code>index.html</code></td><td>Root HTML shell hosting <code>&lt;div id="root"&gt;&lt;/div&gt;</code> &amp; loading ES module entry <code>/src/main.jsx</code>.</td></tr>
+        <tr><td><code>src/main.jsx</code></td><td>Calls <code>ReactDOM.createRoot(document.getElementById('root')).render(&lt;App /&gt;)</code>.</td></tr>
+        <tr><td><code>src/App.jsx</code></td><td>Top-level root React component imported into <code>main.jsx</code>.</td></tr>
+        <tr><td><code>package.json</code></td><td>Declares dependencies (<code>react</code>, <code>react-dom</code>) &amp; scripts (<code>dev</code>, <code>build</code>, <code>preview</code>).</td></tr>
+      </tbody>
+    </table>
+  </div>
 
-<div class="table-wrap"><table>
-<tr><th>Project File / Folder</th><th>Responsibility in a Vite React App</th></tr>
-<tr><td><code>package.json</code></td><td>Declares dependencies (<code>react</code>, <code>react-dom</code>, <code>react-router-dom</code>) and scripts (<code>dev</code>, <code>build</code>, <code>preview</code>)</td></tr>
-<tr><td><code>index.html</code></td><td>Single HTML shell hosting <code>&lt;div id="root"&gt;&lt;/div&gt;</code> &amp; <code>&lt;script type="module" src="/src/main.jsx"&gt;</code></td></tr>
-<tr><td><code>src/main.jsx</code></td><td>Entry mount point: <code>ReactDOM.createRoot(document.getElementById('root')).render(&lt;App /&gt;)</code></td></tr>
-<tr><td><code>src/App.jsx</code></td><td>Root UI component housing top-level layout, navigation, and child components</td></tr>
-</table></div>
+  <h3 class="subsection-title">3.1 Five Mandatory JSX Syntax Rules &amp; Conditional Rendering</h3>
+  <ol>
+    <li><strong>Single Parent Element:</strong> Adjacent sibling tags must wrap inside <code>&lt;div&gt;</code> or a zero-DOM Fragment <code>&lt;&gt;...&lt;/&gt;</code>.</li>
+    <li><strong>Close Every Tag Explicitly:</strong> Void tags MUST self-close (<code>&lt;img src="..." /&gt;</code>, <code>&lt;input /&gt;</code>, <code>&lt;br /&gt;</code>).</li>
+    <li><strong><code>camelCase</code> Attribute Naming:</strong> JS reserved keywords shift cleanly: <code>class</code> &rarr; <code>className</code>, <code>for</code> &rarr; <code>htmlFor</code>, <code>tabindex</code> &rarr; <code>tabIndex</code>, <code>onclick</code> &rarr; <code>onClick</code>.</li>
+    <li><strong>JavaScript Expressions inside <code>{ }</code> (No <code>if/for</code> statements directly!):</strong> Embed variables, <code>.map()</code>, ternaries <code>cond ? A : B</code>, or short-circuit <code>isLoggedIn &amp;&amp; &lt;Badge /&gt;</code>.</li>
+    <li><strong>Inline Styles as CamelCase JS Objects:</strong> Pass an object inside outer JSX braces: <code>style={{ backgroundColor: '#1e293b', padding: '10px' }}</code>.</li>
+  </ol>
 
-<p><strong>JSX (JavaScript XML)</strong> lets developers write HTML-like markup directly inside JS. Because browsers do NOT understand JSX natively, <strong>Babel (or Vite's esbuild JSX Transform)</strong> compiles JSX into standard JavaScript calls (<strong>JAN 2026 MCQ Q2: "JSX Transform"</strong>). Follow five mandatory <strong>JSX Syntax Rules</strong>: (1) Single root element (or Fragment <code>&lt;&gt;...&lt;/&gt;</code>), (2) Every tag explicitly closed (<code>&lt;img /&gt;</code>, <code>&lt;input /&gt;</code>), (3) <code>camelCase</code> HTML attributes (<code>className</code>, <code>htmlFor</code>, <code>onClick</code>, <code>tabIndex</code>), (4) JS expressions inside <code>{...}</code> (<code>no if/for statements directly — use ternary or map()</code>), and (5) Inline CSS as JS objects (<code>style={{ color: 'teal' }}</code>).</p>
+  <div class="callout warn">
+    <strong>Short-Circuit <code>0</code> Gotcha in <code>{count &amp;&amp; &lt;Items /&gt;}</code>:</strong> When <code>count === 0</code>, JavaScript short-circuits and React literally renders <code>0</code> on screen! Write explicit boolean coercion <code>{count &gt; 0 &amp;&amp; &lt;Items /&gt;}</code> or a ternary <code>{count ? &lt;Items /&gt; : null}</code> instead!
+  </div>
 
-<div class="deepwalk" id="dw-babel-jsx">
-<h3 class="subsection-title">Step-by-step trace: JSX Syntax Rules, Conditional Rendering &amp; Babel Compilation (JAN 2026 Q2a/2b)</h3>
-<div class="step"><strong>1. Input JSX Component with Expression &amp; Conditional Rendering:</strong>
-<pre><code>function Banner({ user, unread }) {
-  return (
-    &lt;div className="hero-card"&gt;
-      &lt;h2&gt;Welcome, {user ? user.name : 'Guest'}!&lt;/h2&gt;
-      {unread &gt; 0 &amp;&amp; &lt;span className="badge"&gt;{unread} alerts&lt;/span&gt;}
-    &lt;/div&gt;
-  );
-}</code></pre>
-Watch the classic <code>0 &amp;&amp; &lt;span&gt;</code> trap: if <code>unread === 0</code>, <code>{unread &amp;&amp; ...}</code> renders literally <code>0</code>! Always guard with <code>unread &gt; 0 &amp;&amp; ...</code>!</div>
-<div class="step"><strong>2. What Babel Compiles It Into (<code>React.createElement</code> / JSX Transform):</strong>
-<pre><code>// Classic Babel Transform output (React &lt; 17 &amp; conceptual model):
-function Banner({ user, unread }) {
-  return React.createElement(
-    'div',
-    { className: 'hero-card' },
-    React.createElement('h2', null, 'Welcome, ', user ? user.name : 'Guest', '!'),
-    unread &gt; 0 &amp;&amp; React.createElement('span', { className: 'badge' }, unread, ' alerts')
-  );
-}</code></pre>
-Notice how nested JSX becomes nested plain React Element objects (<code>{ type: 'div', props: { className: 'hero-card', children: [...] } }</code>) inside the Virtual DOM!</div>
-</div>
+  <div class="pyq">
+    <div class="meta">PYQ &middot; MSRIT SEE Jan 2026 &middot; Unit I (04 Marks)</div>
+    <h4>List and illustrate the five fundamental rules of JSX syntax with valid code snippets, and explain Vite vs CRA directory setup.</h4>
+    <p><strong>Model Answer:</strong> Cover Single Root / Fragment (<code>&lt;&gt;...&lt;/&gt;</code>), explicit self-closing tags, <code>className</code>/<code>htmlFor</code> camelCase props, <code>{expression}</code> interpolation + conditional ternary/<code>&amp;&amp;</code> pitfall guard, and JS double-brace <code>style={{}}</code> objects.</p>
+    <div class="answer">Also contrast <code>npm run dev</code> (Vite ES modules) vs <code>npm start</code> (CRA Webpack).</div>
+  </div>
+</section>
+      <section class="note-section" id="babel-ast">
+  <div class="kicker">Section 04 &middot; JSX Compiler Mechanics</div>
+  <h2 class="section-title">4. Under the Hood: Babel Transpilation &amp; <code>React.createElement</code></h2>
+  <p>
+    Browsers natively execute ECMAScript — NOT JSX! During bundling (<code>Babel</code> in CRA or <code>esbuild/SWC</code> in Vite), JSX tags compile cleanly into plain JavaScript calls creating immutable element descriptor objects (note: process known as <strong>Transpilation</strong> — <code>mcq02</code>!):
+  </p>
+  <figure class="visual-figure"><div class="visual-frame"><svg viewBox="0 0 780 205" role="img" aria-label="JSX Babel Transpilation to React.createElement and VDOM">
+  <defs>
+    <marker id="rju1b-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#6b443d"/>
+    </marker>
+  </defs>
+  <rect x="18" y="14" width="744" height="176" rx="12" fill="#fbf6ee" stroke="#6b443d" stroke-width="1.8"/>
+  <text style="font-size:13.5px;" x="390" y="38" class="vdark" font-size="13.5" font-weight="700">Under the Hood: JSX -&gt; Babel Compiler -&gt; React.createElement() -&gt; VDOM Object</text>
 
-<div class="pyq"><div class="meta">PYQ · SEE JAN 2026 Part-A Q2 &amp; Part-B Q2a/2b (1+4+4m)</div>
-<h4>Explain how JSX is compiled internally with Babel transformations, list JSX syntax rules with examples, and show conditional rendering patterns.</h4>
-<p>Show the exact JSX snippet side-by-side with its compiled <code>React.createElement(type, props, ...children)</code> JavaScript output, list all 5 JSX syntax rules (<code>single root, className, camelCase, {expr}, self-closing</code>), and contrast ternary (<code>? :</code>) vs short-circuit (<code>&amp;&amp;</code>) conditional rendering.</p>
-</div>
+  <rect x="30" y="56" width="218" height="106" rx="8" fill="#fffdf9" stroke="#6b443d" stroke-width="1.6"/>
+  <text style="font-size:11.5px;" x="139" y="78" class="vdark" font-size="11.5" font-weight="700">1. Developer JSX</text>
+  <text x="139" y="100" class="vnote">&lt;div className="card"&gt;</text>
+  <text x="139" y="118" class="vnote">&lt;h1&gt;Welcome&lt;/h1&gt;</text>
+  <text x="139" y="136" class="vnote">&lt;/div&gt;</text>
+
+  <rect x="276" y="56" width="234" height="106" rx="8" fill="#fff5e9" stroke="#9e6232" stroke-width="1.8"/>
+  <text style="font-size:11.5px;" x="393" y="78" class="vdark" font-size="11.5" font-weight="700">2. Babel Transpiled JS</text>
+  <text x="393" y="100" class="vnote">React.createElement('div',</text>
+  <text x="393" y="118" class="vnote">{ className: 'card' },</text>
+  <text x="393" y="136" class="vnote">React.createElement('h1',...))</text>
+
+  <rect x="538" y="56" width="210" height="106" rx="8" fill="#d7e6dc" stroke="#2f7a53" stroke-width="1.8"/>
+  <text style="font-size:11.5px;" x="643" y="78" class="vdark" font-size="11.5" font-weight="700" fill="#2f7a53">3. Virtual DOM Node</text>
+  <text x="643" y="100" class="vnote">{ type: 'div',</text>
+  <text x="643" y="118" class="vnote">  props: { className: 'card',</text>
+  <text x="643" y="136" class="vnote">  children: [...] } }</text>
+
+  <line x1="248" y1="109" x2="270" y2="109" stroke="#6b443d" stroke-width="1.8" marker-end="url(#rju1b-arr)"/>
+  <line x1="510" y1="109" x2="532" y2="109" stroke="#6b443d" stroke-width="1.8" marker-end="url(#rju1b-arr)"/>
+</svg></div><figcaption>Figure 1.3: Babel compilation transforming nested JSX markup into React.createElement calls and Virtual DOM descriptors.</figcaption></figure>
+
+  <div class="deepwalk">
+    <h3>Step-by-Step JSX Compilation Trace (<code>SEE Jan 2026 Q3</code>)</h3>
+    <div class="step"><strong>1. Input JSX Code:</strong>
+    <pre><code>const card = (
+  &lt;div className="card"&gt;
+    &lt;h1&gt;Welcome&lt;/h1&gt;
+    &lt;p&gt;Hello Student&lt;/p&gt;
+  &lt;/div&gt;
+);</code></pre></div>
+    <div class="step"><strong>2. Classic Babel Output (<code>React.createElement(type, props, ...children)</code>):</strong>
+    <pre><code>const card = React.createElement(
+  'div',
+  { className: 'card' },
+  React.createElement('h1', null, 'Welcome'),
+  React.createElement('p', null, 'Hello Student')
+);</code></pre></div>
+    <div class="step"><strong>3. Modern React 17+ Automatic JSX Transform (<code>react/jsx-runtime</code>):</strong> Compiles straight to <code>_jsxs('div', { className: 'card', children: [_jsx('h1', ...), _jsx('p', ...)] })</code> so files no longer need explicit <code>import React from 'react'</code> solely for JSX!</div>
+    <div class="result">Output is a plain lightweight JS Element Object carrying type tag <code>Symbol.for('react.element')</code>, props, and children — feeding Fiber Diffing immediately!</div>
+  </div>
+
+  <div class="pyq">
+    <div class="meta">PYQ &middot; MSRIT SEE Jan 2026 &amp; Part-A Q2 &middot; Unit I (04 Marks)</div>
+    <h4>Explain how JSX is converted internally using Babel compilation with a concrete nested transformation example.</h4>
+    <p><strong>Model Answer:</strong> Define <em>Transpilation</em> (<code>mcq02</code>), state <code>React.createElement(type, props, ...children)</code> arguments (<code>string HTML tag or component function</code>, <code>attributes object / null</code>, <code>children</code>), show both input JSX &amp; Babel output from Figure 1.3, and note the lightweight React Element descriptor produced.</p>
+    <div class="answer">Also remember component names MUST start with an Uppercase letter (<code>&lt;Card /&gt;</code>), otherwise JSX treats lowercase tags (<code>&lt;card /&gt;</code>) as string DOM tags!</div>
+  </div>
 </section>
       <section class="note-section" id="revision">
-<h2 class="section-title">4. Unit I PYQ map and final checklist</h2>
-<div class="table-wrap"><table>
-<tr><th>Exam Paper &amp; Question</th><th>Topic Covered</th><th>Key Requirement</th></tr>
-<tr><td>JAN 2026 Q1a, Q1b, MCQ Q1</td><td>ReactDOM, Composition &gt; Inheritance, Declarative vs Imperative</td><td><code>createRoot().render()</code> + imperative vs declarative code diff</td></tr>
-<tr><td>JAN 2026 Q2a, Q2b, MCQ Q2</td><td>Babel JSX Transform, JSX Rules, Expressions, Conditional UI</td><td>JSX -&gt; <code>React.createElement()</code> compilation + <code>className</code>/<code>&amp;&amp;</code> rules</td></tr>
-<tr><td>24ISAEC594 Syllabus Bank</td><td>Virtual DOM Diffing, React vs Angular vs Vue, Vite Setup</td><td>\(O(n)\) heuristics + <code>index.html</code>/<code>main.jsx</code>/<code>App.jsx</code> layout</td></tr>
-</table></div>
-<h3 class="subsection-title">Final self-check</h3>
-<ol>
-<li>Explain Declarative UI, Component Composition, One-Way Data Flow, and how Virtual DOM reduces diffing complexity to \(O(n)\).</li>
-<li>Initialize a Vite React project and trace how <code>index.html</code>, <code>main.jsx</code>, <code>ReactDOM</code>, and <code>App.jsx</code> mount the app.</li>
-<li>Compile JSX containing expressions and conditional rendering into <code>React.createElement()</code> calls following all 5 JSX rules.</li>
-</ol>
+  <div class="kicker">Section 05 &middot; Revision Checklist</div>
+  <h2 class="section-title">5. Unit I Complete PYQ Master Checklist</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>PYQ Source / ID</th><th>Topic Covered</th><th>Key Exam Deliverable</th><th>Solved In</th></tr></thead>
+      <tbody>
+        <tr><td>SEE Jan 2026 (<code>react-q01</code>, <code>q02</code>)</td><td>ReactDOM (<code>createRoot</code>, <code>createPortal</code>), Declarative vs Imperative JS</td><td>Counter Vanilla vs React + Portal code</td><td><a href="#philosophy-reactdom">Section 01</a></td></tr>
+        <tr><td>SEE Jan 2026 &amp; CIE-1 (<code>react-q09</code>)</td><td>Virtual DOM \(O(n)\) Diffing &amp; Key Reconciliation</td><td>2 heuristic rules + why index keys break state</td><td><a href="#vdom-reconciliation">Section 02</a></td></tr>
+        <tr><td>SEE Jan 2026 (<code>react-q04</code>)</td><td>Vite Setup, Project Files, 5 JSX Syntax Rules &amp; Conditionals</td><td>Fragment <code>&lt;&gt;</code>, <code>className</code>, <code>0 &amp;&amp;</code> trap guard</td><td><a href="#vite-jsx-syntax">Section 03</a></td></tr>
+        <tr><td>SEE Jan 2026 (<code>react-q03</code>, <code>mcq02</code>)</td><td>Babel JSX Transpilation &amp; <code>React.createElement</code></td><td>Nested JSX &rarr; <code>createElement</code> + Element descriptor</td><td><a href="#babel-ast">Section 04</a></td></tr>
+      </tbody>
+    </table>
+  </div>
 </section>
 
       <footer class="unit-nav-footer">
@@ -264,7 +382,7 @@ Notice how nested JSX becomes nested plain React Element objects (<code>{ type: 
       </footer>
 
       <p class="reference-disclaimer">
-        24ISAEC594 &middot; Frontend Dev with ReactJS &middot; Unit 1 &middot; Aligned with the official MSRIT 24ISAEC594 syllabus, prescribed textbooks &amp; past CIE/SEE papers. Verify any faculty-specific conventions before the exam.
+        24ISAEC594 &middot; Frontend Development using React JS &middot; Unit 1 &middot; Aligned with the official MSRIT 24ISAEC594 syllabus, prescribed textbooks &amp; past CIE/SEE papers. Verify any faculty-specific conventions before the exam.
       </p>
     </main>
   </div>
