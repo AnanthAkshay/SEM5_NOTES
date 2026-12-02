@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Unit 1: Data Communication Fundamentals & Physical Layer | CN Notes | SEM 5 ISE</title>
-  <meta name="description" content="Syllabus-aligned study notes for Computer Networks (24IS53) Unit 1: Data communication, topologies, TCP/IP vs OSI, impairments, Nyquist & Shannon capacity, and line coding schemes with 2024-2026 solved PYQs.">
+  <title>Unit 1: Introduction, Protocol Layering & Transmission Media | CN Notes | SEM 5 ISE</title>
+  <meta name="description" content="Comprehensive textbook-depth notes for Computer Networks (24IS53) Unit 1: Data communications, topologies, LAN/WAN, Circuit vs Packet Switching, Nyquist/Shannon/dB/BDP math, TCP/IP vs OSI layering, and Guided/Unguided transmission media with solved PYQs.">
 
   <!-- Prevent Theme Flash -->
   <script>
@@ -85,11 +85,14 @@
         <ol class="toc-list">
           <li class="toc-item"><a href="#study-guide" class="toc-link">How to use this guide</a></li>
           <li class="toc-item"><a href="#overview" class="toc-link">1. Unit I overview</a></li>
-          <li class="toc-item"><a href="#fundamentals" class="toc-link">2. Data communication fundamentals & network types</a></li>
-          <li class="toc-item"><a href="#layering" class="toc-link">3. Protocol layering, TCP/IP suite & OSI model</a></li>
-          <li class="toc-item"><a href="#signals" class="toc-link">4. Data, signals & transmission impairments</a></li>
-          <li class="toc-item"><a href="#limits-coding" class="toc-link">5. Data rate limits (Nyquist/Shannon) & line coding</a></li>
-          <li class="toc-item"><a href="#revision" class="toc-link">6. Unit I PYQ map & checklist</a></li>
+          <li class="toc-item"><a href="#data-comm" class="toc-link">2. Data communications: components, representation & flow</a></li>
+          <li class="toc-item"><a href="#networks-topologies" class="toc-link">3. Network criteria, physical structures & topologies</a></li>
+          <li class="toc-item"><a href="#network-types-switching" class="toc-link">4. Network types (LAN, MAN, WAN) & switching paradigms</a></li>
+          <li class="toc-item"><a href="#physical-math" class="toc-link">5. Physical-layer math: signals, impairments, Nyquist, Shannon & BDP</a></li>
+          <li class="toc-item"><a href="#protocol-layering" class="toc-link">6. Protocol layering: scenarios, principles & logical connections</a></li>
+          <li class="toc-item"><a href="#tcpip-osi" class="toc-link">7. TCP/IP 5-layer suite, addressing & OSI 7-layer comparison</a></li>
+          <li class="toc-item"><a href="#transmission-media" class="toc-link">8. Physical layer transmission media: Guided & Unguided</a></li>
+          <li class="toc-item"><a href="#revision" class="toc-link">9. Unit I PYQ map & final checklist</a></li>
         </ol>
       </nav>
     </aside>
@@ -97,9 +100,9 @@
 
     <main class="notes-main" id="main-content">
       <header class="notes-header-card" id="hero">
-        <div class="header-mono-label">24IS53 &middot; UNIT 1 &middot; ~50 min read</div>
-        <h1 class="notes-headline">Data Communication Fundamentals &amp; Physical Layer</h1>
-        <p class="notes-subheadline">Components, Flow &amp; Topologies &middot; TCP/IP Suite vs OSI &middot; Impairments &amp; Decibels &middot; Nyquist &amp; Shannon Limits &middot; Digital Line Coding Waveforms.</p>
+        <div class="header-mono-label">24IS53 &middot; UNIT 1 &middot; ~60 min read</div>
+        <h1 class="notes-headline">Introduction, Protocol Layering &amp; Transmission Media</h1>
+        <p class="notes-subheadline">Data Communications &amp; Topologies &middot; LAN/WAN &amp; Switching &middot; Nyquist, Shannon, Decibels &amp; BDP &middot; TCP/IP 5-Layer vs OSI 7-Layer &middot; Guided &amp; Unguided Media.</p>
 
         <div class="syllabus-card">
           <div class="syllabus-header-row">
@@ -107,9 +110,10 @@
             <span>OFFICIAL SYLLABUS TOPICS COVERED</span>
           </div>
           <ul class="syllabus-list">
-            <li><strong>Data Communication Fundamentals:</strong> 5 components, characteristics, flow modes, topologies &amp; LAN/MAN/WAN/Internet.</li>
-            <li><strong>Protocol Layering:</strong> TCP/IP 5-layer suite, OSI 7-layer model, encapsulation &amp; multi-tier addressing.</li>
-            <li><strong>Physical Layer:</strong> Periodic/composite signals, transmission impairments (\(\mathrm{dB}\), \(\mathrm{SNR}_{\mathrm{dB}}\)), Nyquist/Shannon limits &amp; line coding (unipolar, polar, bipolar).</li>
+            <li><strong>Data Communications &amp; Topologies:</strong> 5 components, data representation, Simplex/Half/Full-Duplex flow, network criteria, point-to-point vs multipoint &amp; Mesh/Star/Bus/Ring/Hybrid topologies.</li>
+            <li><strong>Network Types &amp; Switching:</strong> LAN, MAN, WAN, Internetworks, Circuit Switching vs Datagram &amp; Virtual-Circuit Packet Switching &amp; physical-layer math (Nyquist, Shannon, dB, BDP).</li>
+            <li><strong>Protocol Layering, TCP/IP &amp; OSI:</strong> Layering principles, logical connections, 5-layer TCP/IP suite, encapsulation/decapsulation, 4 addressing tiers &amp; 7-layer OSI comparison.</li>
+            <li><strong>Transmission Media:</strong> Guided media (UTP/STP Twisted Pair, Coaxial, Single/Multimode Optical Fiber) &amp; Unguided wireless media (Radio, Microwave, Infrared).</li>
           </ul>
         </div>
         <div class="source-links-card">
@@ -120,190 +124,1131 @@
 
       
       <section class="note-section" id="study-guide">
-<div class="kicker">24IS53 · Syllabus-aligned edition</div>
+<div class="kicker">24IS53 · Complete Unit I Textbook &amp; Exam Guide</div>
 <h2 class="section-title">How to use this guide</h2>
-<p>Unit I follows the prescribed <strong>24IS53 Computer Networks syllabus</strong>: <strong>Data Communication Fundamentals &amp; Network Topologies</strong> &rarr; <strong>Protocol Layering, TCP/IP Suite &amp; OSI Model</strong> &rarr; <strong>Data, Signals &amp; Transmission Impairments</strong> &rarr; <strong>Data Rate Limits (Nyquist &amp; Shannon) &amp; Digital Line Coding Schemes</strong>.</p>
-<div class="callout good"><strong>Textbook &amp; exam alignment:</strong> Strictly aligned with Behrouz A. Forouzan (<em>Data Communications and Networking</em>, 5th Ed., Chapters 1–4) and MSRIT IS53 SEE/CIE papers (Feb 2024, Feb/Mar 2025, Jan 2026). Always verify units cleanly (<code>Hz</code>, <code>bps</code>, <code>dB</code>, <code>m/s</code>) before substituting into Nyquist/Shannon or dB attenuation formulas.</div>
-<span class="tag">Topologies &amp; Layering</span><span class="tag">OSI vs TCP/IP</span><span class="tag">Decibels &amp; Impairments</span><span class="tag">Nyquist &amp; Shannon</span><span class="tag">Line Coding Waveforms</span>
+<p>Unit I establishes the architectural and physical-layer foundations of <strong>24IS53 Computer Networks</strong>, following Behrouz A. Forouzan's <em>Data Communications and Networking</em> (5th Edition, Chapters 1–4 and Chapter 7) in strict syllabus order: <strong>Data Communications &amp; Flow Modes</strong> &rarr; <strong>Network Criteria, Physical Structures &amp; Topologies</strong> &rarr; <strong>LAN/WAN Categories &amp; Switching</strong> &rarr; <strong>Physical-Layer Math (Nyquist, Shannon, Decibels, Latency &amp; BDP)</strong> &rarr; <strong>Protocol Layering, TCP/IP 5-Layer Suite &amp; OSI 7-Layer Comparison</strong> &rarr; <strong>Guided &amp; Unguided Transmission Media</strong>.</p>
+<div class="callout good"><strong>How to maximize CIE &amp; SEE scores:</strong> In MSRIT <code>24IS53</code> exams, Unit I consistently combines structured conceptual diagrams (5 components, Hybrid Star+Bus topologies, TCP/IP vs OSI stacks, Guided/Unguided media cross-sections) with crisp quantitative numericals (mesh link counts, decibel cable loss, Nyquist vs Shannon bit-rate limits, and propagation/transmission latency). Always state the governing formula first, convert prefixes cleanly (<code>Mbps = 10<sup>6</sup> bps</code>, <code>km = 10<sup>3</sup> m</code>, linear SNR vs <code>SNR<sub>dB</sub></code>), and box your final unit!</div>
+<span class="tag">5 Data Comm Components</span><span class="tag">Mesh / Star / Hybrid</span><span class="tag">Circuit vs Packet Switching</span><span class="tag">Nyquist, Shannon &amp; dB</span><span class="tag">TCP/IP vs OSI</span><span class="tag">Guided &amp; Unguided Media</span>
 </section>
       <section class="note-section" id="overview">
-<div class="kicker">CO1 · Physical layer &amp; network architecture</div>
+<div class="kicker">CO1 · Network architecture &amp; physical transmission foundations</div>
 <h2 class="section-title">1. Unit I overview</h2>
+<p>Every modern networked application—from streaming 4K video over fiber-optic trunks to fetching a web page over Wi-Fi—relies on two foundational pillars covered in Unit I: <strong>modular layered software protocols</strong> that standardize communication across heterogeneous hardware, and <strong>physical-layer electromagnetic media</strong> constrained by attenuation, thermal noise, bandwidth, and propagation speed.</p>
 <div class="table-wrap"><table>
-<tr><th>Syllabus Module</th><th>Topics Covered</th><th>Key Exam Calculations / Skills</th></tr>
-<tr><td><strong>Fundamentals &amp; Topologies</strong></td><td>5 components, Simplex/Half/Full duplex, Mesh/Star/Bus/Ring/Hybrid, LAN/WAN/MAN</td><td>Mesh link count \(N(N-1)/2\), ports \(N-1\), single-link failure impact</td></tr>
-<tr><td><strong>Layering, TCP/IP &amp; OSI</strong></td><td>5-layer TCP/IP suite, 7-layer OSI model, encapsulation, 4 addressing tiers</td><td>Map Physical (MAC), Logical (IP), Port &amp; Specific addresses per layer</td></tr>
-<tr><td><strong>Signals &amp; Impairments</strong></td><td>Periodic analog vs digital signals, time/freq domain, attenuation, distortion, noise</td><td>Composite bandwidth \(f_{\max}-f_{\min}\), \(\mathrm{dB}=10\log_{10}(P_2/P_1)\), \(\mathrm{SNR}_{\mathrm{dB}}\)</td></tr>
-<tr><td><strong>Data Limits &amp; Line Coding</strong></td><td>Nyquist noiseless rate, Shannon noisy capacity, Unipolar, Polar (NRZ-L/I, RZ, Manchester) &amp; Bipolar</td><td>Solve combined Shannon + Nyquist \(L\) numericals; plot bit waveforms accurately</td></tr>
+<tr><th>Syllabus Module</th><th>Topics Covered</th><th>Key Formulas &amp; Exam Deliverables</th></tr>
+<tr><td><strong>1. Data Communications</strong></td><td>5 components, 4 criteria (delivery, accuracy, timeliness, jitter), 5 data representations, Simplex / Half-Duplex / Full-Duplex flow</td><td>Draw 5-component diagram; contrast channel directionality and capacity sharing</td></tr>
+<tr><td><strong>2. Networks &amp; Topologies</strong></td><td>Performance, Reliability, Security; Point-to-Point vs Multipoint; Mesh, Star, Bus, Ring &amp; Hybrid topologies</td><td>Mesh links \(n(n-1)/2\), ports \(n-1\); single-link failure consequences; Hybrid Star+Bus sketch</td></tr>
+<tr><td><strong>3. Network Types &amp; Switching</strong></td><td>LAN, MAN, WAN (Point-to-Point &amp; Switched), Internetworks; Circuit Switching vs Datagram &amp; Virtual-Circuit Packet Switching</td><td>End-to-end transfer delay \(T_{\text{setup}} + T_{\text{trans}} + T_{\text{prop}}\); compare resource reservation vs statistical multiplexing</td></tr>
+<tr><td><strong>4. Physical-Layer Math</strong></td><td>Nyquist noiseless limit, Shannon noisy capacity, Decibels (dB), \(\mathrm{SNR}_{\mathrm{dB}}\), Latency breakdown &amp; Bandwidth-Delay Product</td><td>\(C = 2B\log_2 L\), \(C = B\log_2(1+\mathrm{SNR})\), \(\mathrm{dB} = 10\log_{10}(P_2/P_1)\), \(\mathrm{BDP} = R \times T_{\text{prop}}\)</td></tr>
+<tr><td><strong>5. Layering, TCP/IP &amp; OSI</strong></td><td>Protocol layering principles, logical connections, 5-layer TCP/IP suite, encapsulation/decapsulation, 4 addressing levels, 7-layer OSI comparison</td><td>Map PDUs (Message, Segment, Datagram, Frame, Bits) and trace MAC vs IP across L2/L3 devices</td></tr>
+<tr><td><strong>6. Transmission Media</strong></td><td>Guided (UTP/STP Twisted Pair, Coaxial RG-58/59, Optical Fiber TIR) &amp; Unguided (Radio, Terrestrial/Satellite Microwave, Infrared)</td><td>Total Internal Reflection \(\theta_c = \arcsin(n_2/n_1)\); compare bandwidth, attenuation, EMI immunity, and propagation modes</td></tr>
 </table></div>
 </section>
-      <section class="note-section" id="fundamentals">
-<div class="kicker">Core definitions, flow modes &amp; physical topologies</div>
-<h2 class="section-title">2. Data communication fundamentals &amp; network types</h2>
-<p><strong>Data communication</strong> is the exchange of data between two devices via a transmission medium. Effective systems require four characteristics: <strong>Delivery</strong> (correct destination), <strong>Accuracy</strong> (unaltered bits), <strong>Timeliness</strong> (real-time delivery without excessive latency), and <strong>Jitter</strong> (low variation in packet arrival times).</p>
+      <section class="note-section" id="data-comm">
+<div class="kicker">Forouzan Ch. 1.1 · Core concepts &amp; directional flow</div>
+<h2 class="section-title">2. Data communications: components, representation &amp; flow</h2>
+<p><strong>Data communications</strong> is the exchange of data between two or more devices across a physical transmission medium (such as twisted-pair copper, coaxial cable, optical fiber, or wireless radio spectrum). For communication to actually occur, the communicating devices must form part of a coordinated hardware-software system governed by shared rules. Notice the distinction between <em>telecommunications</em> (communication at a distance via telephony, telegraphy, and television) and <em>data communications</em> (exchange of encoded digital or analog information specifically represented as zeroes and ones).</p>
 
-<figure class="visual-figure" role="group" aria-label="Five components of data communication and protocol governance"><div class="visual-frame"><svg viewBox="0 0 820 175" role="img" aria-label="Message, Sender, Medium, Protocol Rules, Receiver">
-<defs><marker id="cn1arr" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto"><path d="M0 0 L8 3.5 L0 7 Z" fill="#986b60"/></marker></defs>
-<g fill="#702d3c" stroke="#4b2028" stroke-width="1.5">
-<rect x="35" y="65" width="165" height="62" rx="10"/><rect x="620" y="65" width="165" height="62" rx="10"/>
-</g>
-<g fill="#eadbd1" stroke="#b88d78" stroke-width="1.4">
-<rect x="235" y="20" width="350" height="36" rx="8"/><rect x="235" y="114" width="350" height="38" rx="8"/>
-</g>
-<text x="117" y="96" class="vtext" font-size="15">1. Sender (Tx)</text>
-<text x="702" y="96" class="vtext" font-size="15">2. Receiver (Rx)</text>
-<text x="410" y="38" class="vdark" font-size="13">3. Message (Payload) &amp; 5. Rules / Protocols</text>
-<text x="410" y="133" class="vdark" font-size="13">4. Transmission Medium (Copper / Fiber / RF)</text>
-<g class="vedge" marker-end="url(#cn1arr)"><path d="M200 96 H616"/></g>
-<text x="410" y="84" class="vlabel" text-anchor="middle">Step 1..N Frame Transmission under Protocol</text>
-</svg></div><figcaption>Five fundamental components of any data communication system (Forouzan Ch. 1): Sender, Receiver, Message, Medium, and Protocol.</figcaption></figure>
+<h3 class="subsection-title">Four fundamental characteristics of effective data communication</h3>
+<p>The effectiveness of any data communication system is evaluated on four non-negotiable operational criteria:</p>
+<ol>
+<li><strong>Delivery:</strong> The system must deliver data strictly to the intended destination device or application user—neither lost in transit nor misrouted to unauthorized hosts.</li>
+<li><strong>Accuracy:</strong> Data must arrive unaltered without corruption. Bits inverted by electromagnetic noise and left uncorrected render payloads unusable.</li>
+<li><strong>Timeliness:</strong> Data must be delivered within an application's acceptable latency budget. For real-time audio and video conferencing, packets arriving seconds late are discarded as useless.</li>
+<li><strong>Jitter:</strong> Jitter measures the <em>variation in packet arrival times</em> (inter-packet delay variance). Even if average delay is low, erratic arrivals (e.g., audio frames arriving at 20 ms, then 85 ms, then 15 ms) produce choppy playback and buffer underflows unless absorbed by a de-jitter playout buffer.</li>
+</ol>
 
-<div class="table-wrap"><table>
-<tr><th>Topology</th><th>Dedicated Links (\(N\) nodes)</th><th>I/O Ports / Node</th><th>Single Link Failure Consequence</th></tr>
-<tr><td><strong>Mesh</strong></td><td>\(\dfrac{N(N-1)}{2}\) (duplex)</td><td>\(N - 1\)</td><td>Network stays operational via alternate paths (highest fault tolerance)</td></tr>
-<tr><td><strong>Star</strong></td><td>\(N\) (to central hub)</td><td>\(1\)</td><td>Only that single endpoint disconnects; hub failure brings down whole star</td></tr>
-<tr><td><strong>Bus</strong></td><td>1 backbone + \(N\) drop lines</td><td>\(1\)</td><td>Backbone break isolates two segments; drop-line failure affects only 1 node</td></tr>
-<tr><td><strong>Ring</strong></td><td>\(N\) (point-to-point loop)</td><td>\(2\)</td><td>Unidirectional ring breaks completely unless dual counter-rotating ring exists</td></tr>
-</table></div>
-
-<p><strong>Network Categories:</strong> <strong>LAN</strong> (Local Area Network: single office/campus, high speed), <strong>MAN</strong> (Metropolitan Area Network: city-wide ISP/cable backbone), <strong>WAN</strong> (Wide Area Network: country/continental switched routers), and the <strong>Internetwork (Internet)</strong> connecting heterogeneous networks.</p>
-
-<div class="deepwalk" id="dw-topo-links">
-<h3 class="subsection-title">Detailed PYQ solution: Link count &amp; fault analysis — Feb 2024 Q1b &amp; Feb/Mar 2025 Q1b (4–6m)</h3>
-<p><strong>Question:</strong> Compare 5-device Mesh, Star, Bus, and Ring topologies in link requirements and single-connection failure behavior.</p>
-<div class="step"><strong>Step 1 — Mesh (\(N=5\)):</strong> Needs \(\frac{5(4)}{2}=10\) duplex cables and \(4\) ports per node. If one cable cuts, the other \(9\) links keep communication intact.</div>
-<div class="step"><strong>Step 2 — Star (\(N=5\)):</strong> Needs \(5\) links to a central switch, \(1\) port per node. If one spoke fails, only 1 host goes offline (hub stays up).</div>
-<div class="step"><strong>Step 3 — Bus &amp; Ring (\(N=5\)):</strong> Bus drop failure isolates 1 host, backbone cut splits network; Ring link break halts unidirectional token circulation entirely.</div>
-<div class="result"><strong>Exam Takeaway:</strong> Mesh trades \(O(N^2)\) cabling cost for high resilience; Star minimizes wiring per node to \(O(N)\) while keeping fault isolation per host.</div>
-</div>
-</section>
-      <section class="note-section" id="layering">
-<div class="kicker">5-layer TCP/IP vs 7-layer OSI architecture</div>
-<h2 class="section-title">3. Protocol layering, TCP/IP suite &amp; OSI model</h2>
-<p><strong>Protocol layering</strong> decomposes complex communication into modular tiers. At the sender, each layer wraps upper-layer payloads with its own control header (<strong>encapsulation</strong>); at the receiver, headers are stripped in reverse order (<strong>decapsulation</strong>) so peer layers exchange logical control info.</p>
-
-<figure class="visual-figure" role="group" aria-label="TCP/IP 5-layer vs OSI 7-layer comparison and encapsulation"><div class="visual-frame"><svg viewBox="0 0 840 235" role="img" aria-label="Mapping OSI 7 layers to TCP/IP 5 layers and addresses">
-<g fill="#702d3c" stroke="#4b2028" stroke-width="1.3">
-<rect x="45" y="20" width="230" height="72" rx="8"/>
-<rect x="45" y="98" width="230" height="28" rx="6"/><rect x="45" y="132" width="230" height="28" rx="6"/>
-<rect x="45" y="166" width="230" height="28" rx="6"/><rect x="45" y="200" width="230" height="28" rx="6"/>
-</g>
-<g fill="#eadbd1" stroke="#b88d78" stroke-width="1.3">
-<rect x="335" y="20" width="230" height="21" rx="4"/><rect x="335" y="45" width="230" height="21" rx="4"/>
-<rect x="335" y="70" width="230" height="21" rx="4"/><rect x="335" y="98" width="230" height="28" rx="6"/>
-<rect x="335" y="132" width="230" height="28" rx="6"/><rect x="335" y="166" width="230" height="28" rx="6"/>
-<rect x="335" y="200" width="230" height="28" rx="6"/>
-</g>
-<g class="vtext" font-size="13">
-<text x="160" y="56">TCP/IP: Application Layer</text><text x="160" y="112">Transport Layer (Segment)</text>
-<text x="160" y="146">Network Layer (Datagram)</text><text x="160" y="180">Data Link Layer (Frame)</text><text x="160" y="214">Physical Layer (Bits)</text>
-</g>
-<g class="vdark" font-size="12">
-<text x="450" y="31">OSI 7: Application</text><text x="450" y="56">OSI 6: Presentation</text><text x="450" y="81">OSI 5: Session</text>
-<text x="450" y="112">OSI 4: Transport</text><text x="450" y="146">OSI 3: Network</text>
-<text x="450" y="180">OSI 2: Data Link</text><text x="450" y="214">OSI 1: Physical</text>
-</g>
-<g fill="#d7e6dc" stroke="#55715e" stroke-width="1.3">
-<rect x="605" y="25" width="200" height="58" rx="8"/><rect x="605" y="98" width="200" height="28" rx="6"/>
-<rect x="605" y="132" width="200" height="28" rx="6"/><rect x="605" y="166" width="200" height="58" rx="8"/>
-</g>
-<g class="vdark" font-size="12">
-<text x="705" y="46" font-weight="bold">Specific Address</text><text x="705" y="66">alice@rit.edu / URL</text>
-<text x="705" y="112">Port Address (16-bit)</text><text x="705" y="146">Logical IP (32/128-bit)</text>
-<text x="705" y="186" font-weight="bold">Link / MAC (48-bit)</text><text x="705" y="206">Hop-to-hop physical</text>
-</g>
-</svg></div><figcaption>TCP/IP 5-layer stack vs OSI 7-layer stack with corresponding protocol data units (PDUs) and addressing tiers.</figcaption></figure>
-
-<div class="deepwalk" id="dw-osi-vs-tcpip">
-<h3 class="subsection-title">Why OSI failed commercially vs TCP/IP (Feb 2024 Q2c, 6m)</h3>
-<div class="step"><strong>1. Timing &amp; Practical Deployment:</strong> TCP/IP was implemented inside BSD UNIX and running across ARPANET years before OSI standards finalized.</div>
-<div class="step"><strong>2. Redundant &amp; Empty Layers:</strong> OSI Session (L5) and Presentation (L6) added implementation complexity with minimal practical adoption, whereas TCP/IP leaves them cleanly to the application.</div>
-<div class="step"><strong>3. Duplicated Functionality:</strong> OSI repeated flow/error control across Data Link, Network, and Transport tiers.</div>
-<div class="result"><strong>Addressing Insight:</strong> While Data Link MAC addresses change at <em>every router hop</em>, Source &amp; Destination IP addresses remain invariant end-to-end (absent NAT).</div>
-</div>
-</section>
-      <section class="note-section" id="signals">
-<div class="kicker">Time/Frequency domain &amp; decibel physics</div>
-<h2 class="section-title">4. Data, signals &amp; transmission impairments</h2>
-<p>A periodic analog sine wave is characterized by peak amplitude \(A\), frequency \(f=1/T\), phase \(\phi\), and wavelength \(\lambda = c/f\). By Fourier analysis, any composite signal decomposes into discrete or continuous sine waves spanning bandwidth \(B = f_{\max} - f_{\min}\).</p>
-
-<div class="formula math-equation"><div class="equation-heading">Transmission loss (decibels) &amp; Signal-to-Noise Ratio (SNR)</div><div class="math-render">\[\mathrm{dB} = 10\log_{10}\!\left(\frac{P_2}{P_1}\right),\qquad \mathrm{SNR} = \frac{\text{Avg Signal Power}}{\text{Avg Noise Power}},\qquad \mathrm{SNR}_{\mathrm{dB}} = 10\log_{10}(\mathrm{SNR})\]</div></div>
-
+<h3 class="subsection-title">The five components of a data communication system</h3>
+<p>Every data communication link—whether a USB keyboard cable or a transoceanic fiber link—consists of exactly five essential components:</p>
 <ul>
-<li><strong>Attenuation:</strong> Energy loss due to medium resistance (compensated by amplifiers/repeaters).</li>
-<li><strong>Distortion:</strong> Phase/propagation speed difference among constituent frequency components shifts composite wave shape at destination.</li>
-<li><strong>Noise:</strong> Unwanted interference including Thermal (electron agitation), Induced (motors/appliances), Crosstalk (adjacent wire coupling), and Impulse (power spikes/lightning).</li>
+<li><strong>1. Message:</strong> The actual information (payload) to be communicated, such as text, numbers, images, audio waveforms, or video streams.</li>
+<li><strong>2. Sender:</strong> The transmitting device that generates, encodes, and injects the message onto the link (workstation, laptop, smartphone, camera, server).</li>
+<li><strong>3. Receiver:</strong> The destination device that captures and decodes the incoming signal back into usable data (workstation, printer, monitor, server).</li>
+<li><strong>4. Transmission Medium:</strong> The physical path or conduit over which electromagnetic energy travels from sender to receiver (UTP copper wire, coaxial cable, optical fiber, or free-space radio/microwave channels).</li>
+<li><strong>5. Protocol:</strong> A formal set of syntactic, semantic, and timing rules agreed upon by both communicating peers. Two hosts physically wired together cannot communicate meaningfully without a shared protocol—just as two people speaking mutually unintelligible languages cannot converse even in the same room.</li>
 </ul>
 
-<div class="deepwalk" id="dw-signal-db">
-<h3 class="subsection-title">Detailed PYQ solutions: Composite Signal Bandwidth (Feb 2024 Q2b) &amp; Cable Loss (Jan 2026 Q2c)</h3>
-<div class="step"><strong>1. Feb 2024 Q2b (4m) — Composite signal frequencies:</strong> Given \(B = 300\text{ kHz}\), middle frequency \(f_c = 120\text{ kHz}\) (Wait: for symmetric spectrum centered at \(120\text{ kHz}\), wait if \(B=300\) kHz then half-width \(150 > 120\), likely paper typo or asymmetric bounds \(f_{\min}..f_{\max}\)! Assuming symmetric with valid \(B=200\text{ kHz}\) around \(120\) gives \(20\text{ kHz}, 220\text{ kHz}\), OR with exact stated \(B=300\text{ kHz}\) and symmetric center \(120\text{ kHz}\), note \(f_{\max}-f_{\min}=300\text{ kHz}\) while middle frequency \((f_{\max}+f_{\min})/2=120\text{ kHz}\) yields \(f_{\min}=-30\text{ kHz}\) folded back to \(30\text{ kHz}\) or \(0\text{–}300\text{ kHz}\)!). Explicitly state: if lower bound clipped at \(f_{\min} = 0\text{ kHz}\), components span \(0, 120, 300\text{ kHz}\) with peak \(10\text{ V}\) and extremes \(3\text{ V}\).</div>
-<div class="step"><strong>2. Jan 2026 Q2c (3m) — Signal power after 10 km at \(-3\text{ dB/km}\):</strong>
-<ul>
-<li>Initial power \(P_1 = 3\text{ mW}\). Total loss over \(10\text{ km}\): \(-3 \times 10 = -30\text{ dB}\).</li>
-<li>Substitute into dB equation: \(-30 = 10\log_{10}(P_2 / 3) \implies -3 = \log_{10}(P_2/3) \implies P_2/3 = 10^{-3} = 0.001\).</li>
-<li>Therefore \(P_2 = 3 \times 0.001 = \mathbf{0.003\text{ mW} = 3\ \mu\text{W}}\).</li>
-</ul></div>
-<div class="result"><strong>Quick mental rule:</strong> Every \(-3\text{ dB}\) halves signal power; \(-10\text{ dB}\) divides power by \(10\); so \(-30\text{ dB}\) divides power by \(10^3 = 1000\)!</div>
-</div>
+<figure class="visual-figure" role="group" aria-label="Five components of a data communication system">
+<div class="visual-frame"><svg viewBox="0 0 760 210" class="diagram-svg" role="img" aria-label="Five Components of Data Communication">
+  <title>Five Components of Data Communication</title>
+  <desc>Sender, Receiver, Transmission Medium, Message, and Protocol Rule sets.</desc>
+  <defs>
+    <marker id="u1_5c_cn-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#702d3c" />
+    </marker>
+  </defs>
 
-<div class="pyq"><div class="meta">PYQ · SEE Feb 2024 Q2a (10m), Feb/Mar 2025 Q2b (9m) &amp; Jan 2026 Q2b (9m)</div>
-<h4>What is transmission impairment? Briefly discuss its three causes with neat diagrams.</h4>
-<p>Define attenuation, distortion, and the 4 types of noise; illustrate original vs attenuated (lower amplitude), distorted (shifted harmonics), and noisy (jagged waveform) plots and write the \(\mathrm{dB}\) and \(\mathrm{SNR}_{\mathrm{dB}}\) equations cleanly.</p>
+  <rect x="30" y="55" width="140" height="90" rx="8" fill="#fffdf9" stroke="#702d3c" stroke-width="2.5"/>
+  <text style="font-size:14px;font-size:14px;" x="100" y="92" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="800" fill="#482c2d">1. SENDER</text>
+  <text style="font-size:11.5px;font-size:11.5px;" x="100" y="115" text-anchor="middle" font-family="sans-serif" font-size="11.5" fill="#6e574d">(Workstation, Host)</text>
+
+  <rect x="590" y="55" width="140" height="90" rx="8" fill="#fffdf9" stroke="#702d3c" stroke-width="2.5"/>
+  <text style="font-size:14px;font-size:14px;" x="660" y="92" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="800" fill="#482c2d">2. RECEIVER</text>
+  <text style="font-size:11.5px;font-size:11.5px;" x="660" y="115" text-anchor="middle" font-family="sans-serif" font-size="11.5" fill="#6e574d">(Server, Terminal)</text>
+
+  <rect x="230" y="70" width="300" height="60" rx="6" fill="#efe0d4" stroke="#b88d78" stroke-width="1.8" stroke-dasharray="6,4"/>
+  <text style="font-size:13px;font-size:13px;" x="380" y="95" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#482c2d">4. TRANSMISSION MEDIUM</text>
+  <text style="font-size:11px;font-size:11px;" x="380" y="115" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#6e574d">(Fiber Optic, Twisted Pair, Wireless Channel)</text>
+
+  <rect x="310" y="20" width="140" height="35" rx="6" fill="#d7e6dc" stroke="#2f7a53" stroke-width="2"/>
+  <text style="font-size:13px;font-size:13px;" x="380" y="42" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="800" fill="#17673a">3. MESSAGE</text>
+
+  <line x1="170" y1="100" x2="225" y2="100" stroke="#702d3c" stroke-width="2.5" marker-end="url(#u1_5c_cn-arr)"/>
+  <line x1="530" y1="100" x2="585" y2="100" stroke="#702d3c" stroke-width="2.5" marker-end="url(#u1_5c_cn-arr)"/>
+
+  <rect x="30" y="165" width="220" height="32" rx="6" fill="#fffdf9" stroke="#b88d78" stroke-width="1.5"/>
+  <text style="font-size:12px;font-size:12px;" x="140" y="186" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#482c2d">5a. Protocol Rule Set</text>
+
+  <rect x="510" y="165" width="220" height="32" rx="6" fill="#fffdf9" stroke="#b88d78" stroke-width="1.5"/>
+  <text style="font-size:12px;font-size:12px;" x="620" y="186" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#482c2d">5b. Protocol Rule Set</text>
+</svg></div>
+<figcaption>Five fundamental components of data communication (Forouzan Ch. 1): Sender, Receiver, Message, Transmission Medium, and peer Protocol rule sets.</figcaption>
+</figure>
+
+<h3 class="subsection-title">Data representation &amp; directional data flow modes</h3>
+<p>Inside computer networks, information arrives in five primary digital forms before conversion into signals: <strong>Text</strong> (bit patterns mapped via 32-bit <em>Unicode</em> / UTF-8, whose first 128 code points match 7-bit <em>ASCII</em>), <strong>Numbers</strong> (directly converted to binary integers or IEEE 754 floating-point values rather than ASCII characters), <strong>Images</strong> (raster pixel matrices using <em>RGB</em> or <em>YCM</em> color depths, or scalable geometric <em>vector</em> equations), <strong>Audio</strong> (continuous acoustic waves sampled and quantized into PCM streams), and <strong>Video</strong> (rapid frame sequences of images combined with synchronized audio).</p>
+
+<div class="table-wrap"><table>
+<tr><th>Data Flow Mode</th><th>Directionality &amp; Channel Usage</th><th>Capacity Allocation</th><th>Standard Real-World Examples</th></tr>
+<tr><td><strong>Simplex</strong></td><td>Strictly unidirectional: one station transmits only; the other receives only.</td><td>100% of channel capacity dedicated permanently to one direction.</td><td>Keyboard to CPU, traditional CRT monitor, FM/TV broadcast.</td></tr>
+<tr><td><strong>Half-Duplex</strong></td><td>Bidirectional, <em>but not simultaneously</em>: when A transmits, B must wait and listen, then roles reverse.</td><td>100% of capacity used in whichever direction currently holds the channel.</td><td>Walkie-talkies, CB radio, legacy shared-hub 10BASE5 coaxial Ethernet.</td></tr>
+<tr><td><strong>Full-Duplex (Duplex)</strong></td><td>Simultaneously bidirectional: both stations transmit and receive concurrently.</td><td>Channel divided into two separate physical paths (e.g., two twisted pairs) or split in frequency/time bands.</td><td>Modern telephone networks, switched Gigabit Ethernet (<code>1000BASE-T</code>), fiber links.</td></tr>
+</table></div>
+
+<figure class="visual-figure" role="group" aria-label="Simplex, Half-Duplex, and Full-Duplex flow modes">
+<div class="visual-frame"><svg viewBox="0 0 820 220" role="img" aria-label="Simplex, Half-Duplex, and Full-Duplex Data Flow Modes">
+  <defs>
+    <marker id="u1fl_arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#702d3c"/>
+    </marker>
+    <marker id="u1fl_arrg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#2f7a53"/>
+    </marker>
+  </defs>
+  <text style="font-size:14px;" x="410" y="24" class="vdark" font-weight="bold" font-size="14">Directional Data Flow Modes (Forouzan Ch. 1)</text>
+
+  <!-- 1. Simplex -->
+  <rect x="30" y="42" width="760" height="48" rx="8" fill="#fbf6ee" stroke="#b88d78" stroke-width="1.3"/>
+  <text style="font-size:13px;" x="115" y="66" class="vdark" font-weight="bold" font-size="13">1. Simplex</text>
+  <rect x="200" y="51" width="110" height="30" rx="6" fill="#702d3c"/>
+  <text style="font-size:12px;" x="255" y="66" class="vtext" font-size="12">Mainframe Tx</text>
+  <line x1="315" y1="66" x2="495" y2="66" stroke="#702d3c" stroke-width="2.4" marker-end="url(#u1fl_arr)"/>
+  <text x="405" y="57" class="vlabel" text-anchor="middle">Unidirectional Only</text>
+  <rect x="505" y="51" width="110" height="30" rx="6" fill="#eadbd1" stroke="#986b60"/>
+  <text style="font-size:12px;" x="560" y="66" class="vdark" font-size="12">Monitor Rx</text>
+  <text style="font-size:11.5px;" x="705" y="66" class="vnote" font-size="11.5">Keyboard, TV</text>
+
+  <!-- 2. Half-Duplex -->
+  <rect x="30" y="100" width="760" height="52" rx="8" fill="#fbf6ee" stroke="#b88d78" stroke-width="1.3"/>
+  <text style="font-size:13px;" x="115" y="126" class="vdark" font-weight="bold" font-size="13">2. Half-Duplex</text>
+  <rect x="200" y="111" width="110" height="30" rx="6" fill="#702d3c"/>
+  <text style="font-size:12px;" x="255" y="126" class="vtext" font-size="12">Station A</text>
+  <line x1="315" y1="119" x2="495" y2="119" stroke="#702d3c" stroke-width="2" marker-end="url(#u1fl_arr)"/>
+  <line x1="498" y1="133" x2="318" y2="133" stroke="#2f7a53" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#u1fl_arrg)"/>
+  <text x="405" y="111" class="vlabel" text-anchor="middle">t1: A -&gt; B | t2: B -&gt; A</text>
+  <rect x="505" y="111" width="110" height="30" rx="6" fill="#eadbd1" stroke="#986b60"/>
+  <text style="font-size:12px;" x="560" y="126" class="vdark" font-size="12">Station B</text>
+  <text style="font-size:11.5px;" x="705" y="126" class="vnote" font-size="11.5">Walkie-Talkie</text>
+
+  <!-- 3. Full-Duplex -->
+  <rect x="30" y="162" width="760" height="48" rx="8" fill="#d7e6dc" stroke="#2f7a53" stroke-width="1.4"/>
+  <text style="font-size:13px;" x="115" y="186" class="vdark" font-weight="bold" font-size="13">3. Full-Duplex</text>
+  <rect x="200" y="171" width="110" height="30" rx="6" fill="#2f7a53"/>
+  <text style="font-size:12px;" x="255" y="186" class="vtext" font-size="12">Host A</text>
+  <line x1="315" y1="180" x2="495" y2="180" stroke="#702d3c" stroke-width="2.2" marker-end="url(#u1fl_arr)"/>
+  <line x1="498" y1="193" x2="318" y2="193" stroke="#2f7a53" stroke-width="2.2" marker-end="url(#u1fl_arrg)"/>
+  <text x="405" y="172" class="vlabel" text-anchor="middle">Simultaneous 2-Way</text>
+  <rect x="505" y="171" width="110" height="30" rx="6" fill="#2f7a53"/>
+  <text style="font-size:12px;" x="560" y="186" class="vtext" font-size="12">Host B</text>
+  <text style="font-size:11.5px;" x="705" y="186" class="vnote" font-size="11.5">Switched LAN, Call</text>
+</svg></div>
+<figcaption>Comparison of Simplex (1-way), Half-Duplex (alternating 2-way), and Full-Duplex (concurrent 2-way) transmission modes.</figcaption>
+</figure>
+
+<div class="pyq"><div class="meta">PYQ &middot; SEE Feb/Mar 2025 Q1a (8m) &amp; SEE Jan 2026 Q1a (6m)</div>
+<h4>Define Data Communication and discuss its fundamental characteristics. With a neat diagram illustrate the five components of data communication.</h4>
+<p><strong>Model Exam Answer:</strong></p>
+<p><strong>1. Definition:</strong> Data communication is the exchange of digital or analog data between two devices over a transmission medium via hardware and software protocol coordination.</p>
+<p><strong>2. Four Characteristics:</strong> (i) <em>Delivery</em> — deliver packets to the exact intended host/process; (ii) <em>Accuracy</em> — preserve bit integrity without undetected corruption; (iii) <em>Timeliness</em> — deliver real-time streams before playout deadlines expire; (iv) <em>Jitter</em> — minimize arrival-time variance across consecutive packets so multimedia playback remains smooth.</p>
+<p><strong>3. Five Components (refer to diagram above):</strong> (i) <em>Message</em> (data payload: text/audio/video), (ii) <em>Sender</em> (source transmitter), (iii) <em>Receiver</em> (sink device), (iv) <em>Transmission Medium</em> (guided cable or wireless air), and (v) <em>Protocol</em> (agreed rules governing syntax, semantics, and timing at both endpoints).</p>
 </div>
 </section>
-      <section class="note-section" id="limits-coding">
-<div class="kicker">Channel capacity theorems &amp; waveform encoding</div>
-<h2 class="section-title">5. Data rate limits &amp; digital line coding schemes</h2>
+      <section class="note-section" id="networks-topologies">
+<div class="kicker">Forouzan Ch. 1.2 · Criteria, connection types &amp; geometric topologies</div>
+<h2 class="section-title">3. Network criteria, physical structures &amp; topologies</h2>
+<p>A <strong>network</strong> is an interconnection of communicating devices (hosts such as laptops/servers and connecting devices such as routers/switches) linked by transmission media. Before designing a network, engineers evaluate three core <strong>network criteria</strong>:</p>
+<ul>
+<li><strong>Performance:</strong> Measured via <em>transit time</em> (time for a message to travel from device A to device B) and <em>response time</em> (elapsed time between inquiry and reply), alongside two competing metrics: <strong>throughput</strong> (higher is better) and <strong>delay</strong> (lower is better). Performance depends on user count, transmission medium type, hardware capabilities, and software protocol efficiency.</li>
+<li><strong>Reliability:</strong> Measured by the frequency of link/device failures, recovery time after an outage, and robustness against catastrophic events (fires, earthquakes, fiber cuts).</li>
+<li><strong>Security:</strong> Protecting transmitted data from unauthorized eavesdropping, tampering, or denial-of-service, and implementing disaster-recovery backups.</li>
+</ul>
 
-<div class="formula math-equation"><div class="equation-heading">Nyquist Bit Rate (Noiseless) &amp; Shannon Capacity (Noisy)</div><div class="math-render">\[\text{Nyquist: } C_{\text{noiseless}} = 2 B \log_2 L \quad (\text{bps}),\qquad\qquad \text{Shannon: } C_{\text{noisy}} = B \log_2(1 + \mathrm{SNR}) \quad (\text{bps})\]</div></div>
+<h3 class="subsection-title">Physical structures: type of connection</h3>
+<p>Devices attach to communication links in two geometric configurations:</p>
+<div class="grid2">
+<div class="callout"><strong>Point-to-Point Connection:</strong> Provides a dedicated link exclusively between exactly two devices. The entire channel capacity is reserved for communication between those two endpoints (e.g., an infrared TV remote link or a dedicated leased fiber line between two core routers).</div>
+<div class="callout"><strong>Multipoint (Multidrop) Connection:</strong> More than two specific devices share a single physical link. Capacity may be shared <em>spatially</em> (multiple devices use the wire concurrently via frequency/code division) or <em>temporally (timeshared)</em> (devices take turns transmitting in separate time slots).</div>
+</div>
 
-<figure class="visual-figure" role="group" aria-label="Line coding waveforms for data 010110111"><div class="visual-frame"><svg viewBox="0 0 840 245" role="img" aria-label="NRZ-L, NRZ-I, Manchester, Differential Manchester and AMI waveforms">
-<text x="80" y="22" class="vlabel">Bits: 0   1   0   1   1   0   1   1</text>
-<g stroke="#d5c9af" stroke-dasharray="3 3" stroke-width="1">
-<line x1="150" y1="30" x2="150" y2="230"/><line x1="230" y1="30" x2="230" y2="230"/><line x1="310" y1="30" x2="310" y2="230"/><line x1="390" y1="30" x2="390" y2="230"/>
-<line x1="470" y1="30" x2="470" y2="230"/><line x1="550" y1="30" x2="550" y2="230"/><line x1="630" y1="30" x2="630" y2="230"/><line x1="710" y1="30" x2="710" y2="230"/><line x1="790" y1="30" x2="790" y2="230"/>
+<h3 class="subsection-title">Physical topologies: Mesh, Star, Bus, Ring &amp; Hybrid</h3>
+<p>The <strong>physical topology</strong> specifies the geometric layout of links and nodes. There are four basic topologies—<strong>Mesh</strong>, <strong>Star</strong>, <strong>Bus</strong>, and <strong>Ring</strong>—plus <strong>Hybrid</strong> combinations widely deployed across enterprise campuses.</p>
+
+<figure class="visual-figure" role="group" aria-label="Four fundamental physical topologies">
+<div class="visual-frame"><svg viewBox="0 0 840 230" role="img" aria-label="Mesh, Star, Bus, and Ring Physical Topologies">
+  <text style="font-size:14px;" x="420" y="22" class="vdark" font-weight="bold" font-size="14">Four Fundamental Physical Topologies (Mesh, Star, Bus, Ring)</text>
+
+  <!-- 1. Mesh -->
+  <g transform="translate(20, 40)">
+    <rect x="0" y="0" width="185" height="175" rx="8" fill="#fbf6ee" stroke="#b88d78" stroke-width="1.3"/>
+    <text style="font-size:13px;" x="92" y="20" class="vdark" font-weight="bold" font-size="13">Mesh (n=5)</text>
+    <g stroke="#986b60" stroke-width="1.4">
+      <line x1="92" y1="44" x2="142" y2="78"/><line x1="142" y1="78" x2="124" y2="132"/>
+      <line x1="124" y1="132" x2="60" y2="132"/><line x1="60" y1="132" x2="42" y2="78"/>
+      <line x1="42" y1="78" x2="92" y2="44"/><line x1="92" y1="44" x2="124" y2="132"/>
+      <line x1="92" y1="44" x2="60" y2="132"/><line x1="42" y1="78" x2="142" y2="78"/>
+      <line x1="42" y1="78" x2="124" y2="132"/><line x1="142" y1="78" x2="60" y2="132"/>
+    </g>
+    <g fill="#702d3c">
+      <circle cx="92" cy="44" r="9"/><circle cx="142" cy="78" r="9"/><circle cx="124" cy="132" r="9"/>
+      <circle cx="60" cy="132" r="9"/><circle cx="42" cy="78" r="9"/>
+    </g>
+    <text style="font-size:11px;" x="92" y="160" class="vnote" font-size="11">n(n-1)/2 = 10 links</text>
+  </g>
+
+  <!-- 2. Star -->
+  <g transform="translate(225, 40)">
+    <rect x="0" y="0" width="185" height="175" rx="8" fill="#fbf6ee" stroke="#b88d78" stroke-width="1.3"/>
+    <text style="font-size:13px;" x="92" y="20" class="vdark" font-weight="bold" font-size="13">Star (n=5)</text>
+    <g stroke="#2f7a53" stroke-width="1.8">
+      <line x1="92" y1="88" x2="92" y2="44"/><line x1="92" y1="88" x2="142" y2="78"/>
+      <line x1="92" y1="88" x2="124" y2="132"/><line x1="92" y1="88" x2="60" y2="132"/>
+      <line x1="92" y1="88" x2="42" y2="78"/>
+    </g>
+    <circle cx="92" cy="88" r="14" fill="#2f7a53"/>
+    <text style="font-size:9.5px;" x="92" y="89" class="vtext" font-size="9.5">Hub</text>
+    <g fill="#702d3c">
+      <circle cx="92" cy="44" r="8"/><circle cx="142" cy="78" r="8"/><circle cx="124" cy="132" r="8"/>
+      <circle cx="60" cy="132" r="8"/><circle cx="42" cy="78" r="8"/>
+    </g>
+    <text style="font-size:11px;" x="92" y="160" class="vnote" font-size="11">n = 5 links, 1 port/node</text>
+  </g>
+
+  <!-- 3. Bus -->
+  <g transform="translate(430, 40)">
+    <rect x="0" y="0" width="185" height="175" rx="8" fill="#fbf6ee" stroke="#b88d78" stroke-width="1.3"/>
+    <text style="font-size:13px;" x="92" y="20" class="vdark" font-weight="bold" font-size="13">Bus (Backbone)</text>
+    <line x1="20" y1="90" x2="165" y2="90" stroke="#482c2d" stroke-width="4"/>
+    <rect x="14" y="82" width="7" height="16" fill="#702d3c"/>
+    <rect x="164" y="82" width="7" height="16" fill="#702d3c"/>
+    <g stroke="#986b60" stroke-width="1.7">
+      <line x1="42" y1="54" x2="42" y2="90"/><line x1="92" y1="54" x2="92" y2="90"/><line x1="142" y1="54" x2="142" y2="90"/>
+      <line x1="67" y1="90" x2="67" y2="126"/><line x1="117" y1="90" x2="117" y2="126"/>
+    </g>
+    <g fill="#702d3c">
+      <circle cx="42" cy="54" r="8"/><circle cx="92" cy="54" r="8"/><circle cx="142" cy="54" r="8"/>
+      <circle cx="67" cy="126" r="8"/><circle cx="117" cy="126" r="8"/>
+    </g>
+    <text style="font-size:11px;" x="92" y="160" class="vnote" font-size="11">1 shared cable + taps</text>
+  </g>
+
+  <!-- 4. Ring -->
+  <g transform="translate(635, 40)">
+    <rect x="0" y="0" width="185" height="175" rx="8" fill="#fbf6ee" stroke="#b88d78" stroke-width="1.3"/>
+    <text style="font-size:13px;" x="92" y="20" class="vdark" font-weight="bold" font-size="13">Ring (n=5)</text>
+    <circle cx="92" cy="88" r="42" fill="none" stroke="#2f7a53" stroke-width="2.4"/>
+    <g fill="#702d3c">
+      <circle cx="92" cy="46" r="9"/><circle cx="132" cy="75" r="9"/><circle cx="117" cy="122" r="9"/>
+      <circle cx="67" cy="122" r="9"/><circle cx="52" cy="75" r="9"/>
+    </g>
+    <text style="font-size:10.5px;" x="92" y="90" class="vlabel" font-size="10.5" text-anchor="middle">Repeaters</text>
+    <text style="font-size:11px;" x="92" y="160" class="vnote" font-size="11">n links, 2 ports/node</text>
+  </g>
+</svg></div>
+<figcaption>Four basic physical topologies for n = 5 devices: Mesh (full redundancy), Star (central switch), Bus (shared backbone with terminators), and Ring (point-to-point loop).</figcaption>
+</figure>
+
+<div class="table-wrap"><table>
+<tr><th>Topology</th><th>Links Needed (\(n\) nodes)</th><th>I/O Ports / Node</th><th>Advantages &amp; Fault Tolerance</th><th>Disadvantages &amp; Single-Link Failure Impact</th></tr>
+<tr><td><strong>Mesh (Full)</strong></td><td>\(\dfrac{n(n-1)}{2}\) duplex links<br>(\(n(n-1)\) simplex)</td><td>\(n - 1\)</td><td>Dedicated bandwidth (zero traffic congestion), highest privacy/security, fault isolation is trivial, network survives multiple link cuts.</td><td>Massive \(O(n^2)\) cabling and I/O port cost; impractical beyond small backbones. <em>Single link cut:</em> only that direct link stops; alternate multi-hop paths keep nodes connected.</td></tr>
+<tr><td><strong>Star</strong></td><td>\(n\) links (each node to hub/switch)</td><td>\(1\) per host<br>(\(n\) on central switch)</td><td>Far cheaper cabling (\(O(n)\)), easy to add/remove stations, built-in fault isolation per spoke.</td><td><strong>Single Point of Failure:</strong> if the central hub/switch fails, the whole LAN dies. <em>Single spoke cut:</em> only that 1 host loses connectivity.</td></tr>
+<tr><td><strong>Bus</strong></td><td>\(1\) backbone cable + \(n\) drop lines + \(2\) terminators</td><td>\(1\) tap / transceiver</td><td>Minimal wiring and lowest upfront cost for small rooms; easy drop additions within cable limits.</td><td>Difficult fault isolation; reflection at unterminated ends; capacity degrades as nodes grow. <em>Backbone cut:</em> splits network into two isolated halves (and creates open reflections); <em>drop cut:</em> isolates 1 node.</td></tr>
+<tr><td><strong>Ring</strong></td><td>\(n\) point-to-point links</td><td>\(2\) (in / out repeaters)</td><td>Predictable deterministic token access, each repeater regenerates weak signals, simple installation.</td><td>Unidirectional traffic limits scalability. <em>Single link cut:</em> breaks the entire unidirectional loop unless a dual counter-rotating backup ring (e.g., FDDI/SONET) is deployed.</td></tr>
+</table></div>
+
+<p><strong>Hybrid Topology:</strong> Real institutional networks fuse multiple topologies to balance cost and resilience—for example, connecting three departmental Bus networks to a central Star switch/hub backbone (frequently asked in Ramaiah CIE-1 / SEE exams!).</p>
+
+<figure class="visual-figure" role="group" aria-label="Hybrid topology with central star backbone and three bus branches">
+<div class="visual-frame"><svg viewBox="0 0 720 280" width="100%" role="img" aria-label="Hybrid Network Topology: Star Backbone with 3 Bus Networks">
+  <title>Hybrid Topology: Star Backbone with 3 Bus Networks (CIE-1 Question)</title>
+  
+
+  <text style="font-size:14px;font-size:14px;" x="360" y="28" fill="#482c2d" font-family="var(--font-body)" font-size="14" font-weight="700" text-anchor="middle">Hybrid Topology: Central Star Backbone with Three Bus Branches</text>
+
+  <!-- Central Star Hub / Switch -->
+  <g transform="translate(360, 85)">
+    <circle cx="0" cy="0" r="32" fill="#efe0d4" stroke="#2f7a53" stroke-width="2.5" />
+    <text style="font-size:12px;font-size:12px;" x="0" y="-4" fill="#482c2d" font-family="var(--font-body)" font-size="12" font-weight="700" text-anchor="middle">Central</text>
+    <text style="font-size:11px;font-size:11px;" x="0" y="12" fill="#2f7a53" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700" text-anchor="middle">Switch/Hub</text>
+  </g>
+
+  <!-- Branch 1: Bus Network 1 (Left) -->
+  <g transform="translate(40, 160)">
+    <!-- Backbone line from switch -->
+    <path d="M 290 -75 L 120 0" stroke="#482c2d" stroke-width="2" stroke-dasharray="4,3" />
+    <!-- Bus backbone -->
+    <line x1="20" y1="20" x2="220" y2="20" stroke="#482c2d" stroke-width="3" />
+    <!-- Terminators -->
+    <rect x="15" y="14" width="6" height="12" fill="#B91C1C" />
+    <rect x="219" y="14" width="6" height="12" fill="#B91C1C" />
+    <text style="font-size:10px;font-size:10px;" x="120" y="12" fill="#6e574d" font-family="var(--font-body)" font-size="10" font-weight="700" text-anchor="middle">Bus 1 (Finance)</text>
+    <!-- Tap lines & PCs -->
+    <line x1="50" y1="20" x2="50" y2="55" stroke="#482c2d" stroke-width="1.5" />
+    <rect x="35" y="55" width="30" height="22" rx="4" fill="#efe0d4" stroke="#b88d78" stroke-width="1.2" />
+    <text style="font-size:9px;font-size:9px;" x="50" y="70" fill="#482c2d" font-family="'JetBrains Mono', monospace" font-size="9" text-anchor="middle">PC 1</text>
+
+    <line x1="120" y1="20" x2="120" y2="55" stroke="#482c2d" stroke-width="1.5" />
+    <rect x="105" y="55" width="30" height="22" rx="4" fill="#efe0d4" stroke="#b88d78" stroke-width="1.2" />
+    <text style="font-size:9px;font-size:9px;" x="120" y="70" fill="#482c2d" font-family="'JetBrains Mono', monospace" font-size="9" text-anchor="middle">PC 2</text>
+
+    <line x1="190" y1="20" x2="190" y2="55" stroke="#482c2d" stroke-width="1.5" />
+    <rect x="175" y="55" width="30" height="22" rx="4" fill="#efe0d4" stroke="#b88d78" stroke-width="1.2" />
+    <text style="font-size:9px;font-size:9px;" x="190" y="70" fill="#482c2d" font-family="'JetBrains Mono', monospace" font-size="9" text-anchor="middle">PC 3</text>
+  </g>
+
+  <!-- Branch 2: Bus Network 2 (Center Bottom) -->
+  <g transform="translate(260, 160)">
+    <!-- Backbone link from central switch -->
+    <line x1="100" y1="-43" x2="100" y2="20" stroke="#482c2d" stroke-width="2" stroke-dasharray="4,3" />
+    <!-- Bus backbone -->
+    <line x1="10" y1="20" x2="190" y2="20" stroke="#482c2d" stroke-width="3" />
+    <!-- Terminators -->
+    <rect x="5" y="14" width="6" height="12" fill="#B91C1C" />
+    <rect x="189" y="14" width="6" height="12" fill="#B91C1C" />
+    <text style="font-size:10px;font-size:10px;" x="100" y="12" fill="#6e574d" font-family="var(--font-body)" font-size="10" font-weight="700" text-anchor="middle">Bus 2 (Engineering)</text>
+    <!-- Tap lines & PCs -->
+    <line x1="40" y1="20" x2="40" y2="55" stroke="#482c2d" stroke-width="1.5" />
+    <rect x="25" y="55" width="30" height="22" rx="4" fill="#efe0d4" stroke="#b88d78" stroke-width="1.2" />
+    <text style="font-size:9px;font-size:9px;" x="40" y="70" fill="#482c2d" font-family="'JetBrains Mono', monospace" font-size="9" text-anchor="middle">PC 4</text>
+
+    <line x1="100" y1="20" x2="100" y2="55" stroke="#482c2d" stroke-width="1.5" />
+    <rect x="85" y="55" width="30" height="22" rx="4" fill="#efe0d4" stroke="#b88d78" stroke-width="1.2" />
+    <text style="font-size:9px;font-size:9px;" x="100" y="70" fill="#482c2d" font-family="'JetBrains Mono', monospace" font-size="9" text-anchor="middle">PC 5</text>
+
+    <line x1="160" y1="20" x2="160" y2="55" stroke="#482c2d" stroke-width="1.5" />
+    <rect x="145" y="55" width="30" height="22" rx="4" fill="#efe0d4" stroke="#b88d78" stroke-width="1.2" />
+    <text style="font-size:9px;font-size:9px;" x="160" y="70" fill="#482c2d" font-family="'JetBrains Mono', monospace" font-size="9" text-anchor="middle">PC 6</text>
+  </g>
+
+  <!-- Branch 3: Bus Network 3 (Right) -->
+  <g transform="translate(480, 160)">
+    <!-- Backbone line from switch -->
+    <path d="M -90 -75 L 80 0" stroke="#482c2d" stroke-width="2" stroke-dasharray="4,3" />
+    <!-- Bus backbone -->
+    <line x1="10" y1="20" x2="210" y2="20" stroke="#482c2d" stroke-width="3" />
+    <!-- Terminators -->
+    <rect x="5" y="14" width="6" height="12" fill="#B91C1C" />
+    <rect x="209" y="14" width="6" height="12" fill="#B91C1C" />
+    <text style="font-size:10px;font-size:10px;" x="110" y="12" fill="#6e574d" font-family="var(--font-body)" font-size="10" font-weight="700" text-anchor="middle">Bus 3 (Admin)</text>
+    <!-- Tap lines & PCs -->
+    <line x1="40" y1="20" x2="40" y2="55" stroke="#482c2d" stroke-width="1.5" />
+    <rect x="25" y="55" width="30" height="22" rx="4" fill="#efe0d4" stroke="#b88d78" stroke-width="1.2" />
+    <text style="font-size:9px;font-size:9px;" x="40" y="70" fill="#482c2d" font-family="'JetBrains Mono', monospace" font-size="9" text-anchor="middle">PC 7</text>
+
+    <line x1="110" y1="20" x2="110" y2="55" stroke="#482c2d" stroke-width="1.5" />
+    <rect x="95" y="55" width="30" height="22" rx="4" fill="#efe0d4" stroke="#b88d78" stroke-width="1.2" />
+    <text style="font-size:9px;font-size:9px;" x="110" y="70" fill="#482c2d" font-family="'JetBrains Mono', monospace" font-size="9" text-anchor="middle">PC 8</text>
+
+    <line x1="180" y1="20" x2="180" y2="55" stroke="#482c2d" stroke-width="1.5" />
+    <rect x="165" y="55" width="30" height="22" rx="4" fill="#efe0d4" stroke="#b88d78" stroke-width="1.2" />
+    <text style="font-size:9px;font-size:9px;" x="180" y="70" fill="#482c2d" font-family="'JetBrains Mono', monospace" font-size="9" text-anchor="middle">PC 9</text>
+  </g>
+
+  <!-- Legend -->
+  <text style="font-size:10px;font-size:10px;" x="360" y="265" fill="#6e574d" font-family="'JetBrains Mono', monospace" font-size="10" text-anchor="middle">Star links (dashed) connect central switch to drop taps; thick solid lines are terminated coaxial/twisted bus backbones.</text>
+</svg></div>
+<figcaption>Hybrid Topology: a central Star switch backbone interconnecting three terminated Bus departmental branches.</figcaption>
+</figure>
+
+<div class="deepwalk" id="dw-topo-calc">
+<h3 class="subsection-title">Step-by-step worked numerical: Mesh vs Star scaling &amp; failure impact</h3>
+<p>Suppose a campus data center connects \(n = 6\) core nodes, and an office LAN connects \(n = 25\) workstations.</p>
+<div class="step"><strong>Step 1 — Core Data Center (<code>n = 6</code> in Full Mesh):</strong>
+<ul>
+<li>Total full-duplex physical cables: \(L = \frac{6(6-1)}{2} = \frac{30}{2} = \mathbf{15\text{ duplex cables}}\) (or \(30\) simplex fiber strands).</li>
+<li>I/O network interface ports required on <em>each</em> node: \(n - 1 = 6 - 1 = \mathbf{5\text{ ports/node}}\) (total \(30\) NIC ports across all 6 nodes).</li>
+<li>If 1 cable is severed, 14 links remain active and routing protocols reroute traffic in milliseconds.</li>
+</ul></div>
+<div class="step"><strong>Step 2 — Office LAN (<code>n = 25</code> in Star vs Mesh):</strong>
+<ul>
+<li>In <strong>Star</strong>: needs only \(25\) UTP drop cables and \(1\) NIC port per PC (plus one 25+ port switch).</li>
+<li>In <strong>Mesh</strong>: would demand \(\frac{25 \times 24}{2} = \mathbf{300\text{ cables}}\) and \(24\) NIC cards inside <em>every single PC</em>—economically impossible!</li>
+</ul></div>
+<div class="result"><strong>Exam Takeaway:</strong> Mesh scales quadratically \(O(n^2)\) and is reserved for small high-availability WAN/core router meshes; Star scales linearly \(O(n)\) and dominates modern switched Ethernet LANs.</div>
+</div>
+
+<div class="pyq"><div class="meta">PYQ &middot; SEE Feb 2024 Q1b (6m), SEE Feb/Mar 2025 Q1b (4m) &amp; Q2a (8m), CIE-1 2025 Q2a</div>
+<h4>Compare mesh topology with star topology for 5 nodes, discuss single-connection failure consequences across Mesh/Star/Bus/Ring, and draw a hybrid topology with a star backbone and three bus networks.</h4>
+<p><strong>Model Exam Answer:</strong></p>
+<p><strong>1. Mesh vs Star (<code>n = 5</code> nodes):</strong> Mesh uses \(5(4)/2 = 10\) dedicated duplex links and \(4\) I/O ports per node; Star uses \(5\) links to a central switch and \(1\) port per host. Mesh provides maximum privacy and zero congestion at high wiring cost, whereas Star reduces cabling and eases troubleshooting while introducing a central hub single point of failure.</p>
+<p><strong>2. Single-Connection Failure (<code>n = 5</code>):</strong> (i) <em>Mesh:</em> Network remains fully operational because alternate paths exist among the remaining 9 links; (ii) <em>Star:</em> Only the single host on the cut drop cable goes offline while the other 4 hosts continue communicating through the hub; (iii) <em>Bus:</em> A drop-line cut isolates 1 host, whereas a backbone break disables the whole bus by removing termination and splitting the segment; (iv) <em>Ring:</em> Because signals circulate unidirectionally, a single broken link disables the entire ring unless a dual redundant ring exists.</p>
+<p><strong>3. Hybrid Diagram:</strong> Present the Star-plus-three-Bus diagram shown above (central Star switch connecting three independent terminated Bus LANs).</p>
+</div>
+</section>
+      <section class="note-section" id="network-types-switching">
+<div class="kicker">Forouzan Ch. 1.3 &amp; Ch. 8 · Network scope &amp; Circuit vs Packet Switching</div>
+<h2 class="section-title">4. Network types (LAN, MAN, WAN) &amp; switching paradigms</h2>
+<p>Networks are categorized primarily by geographic span, ownership, and the switching architecture connecting their nodes:</p>
+<div class="table-wrap"><table>
+<tr><th>Category</th><th>Geographic Span</th><th>Ownership &amp; Typical Infrastructure</th><th>Data Link / Switching Characteristics</th></tr>
+<tr><td><strong>LAN (Local Area Network)</strong></td><td>Single room, building, or campus (&le; few km)</td><td>Privately owned by an organization, university, or household.</td><td>High data rates (100 Mbps – 10+ Gbps), Star switched Ethernet (IEEE 802.3) or Wi-Fi (802.11).</td></tr>
+<tr><td><strong>MAN (Metropolitan Area Network)</strong></td><td>Entire city or metro area (tens of km)</td><td>Owned by telecom operator, cable TV ISP, or municipal consortium.</td><td>Metro Ethernet / DOCSIS cable / SONET rings interconnecting multiple campus LANs.</td></tr>
+<tr><td><strong>WAN (Wide Area Network)</strong></td><td>Countries, continents, or global span</td><td>Leased from public carriers/ISPs; interconnects switches, routers, and modems.</td><td><strong>Point-to-Point WAN</strong> (direct leased link between two devices) vs <strong>Switched WAN</strong> (backbone of interconnected packet switches).</td></tr>
+<tr><td><strong>Internetwork (Internet)</strong></td><td>Global network of networks</td><td>Connected via Tier-1 backbones, Regional Tier-2 ISPs, and local Access Tier-3 ISPs meeting at Peering Points / IXPs.</td><td>Heterogeneous LANs and WANs unified logically by the TCP/IP Internet Protocol (IP).</td></tr>
+</table></div>
+
+<h3 class="subsection-title">Switching: Circuit Switching vs Packet Switching (Datagram &amp; Virtual Circuit)</h3>
+<p>A switched network routes data through intermediate switches rather than running direct wires between every pair of hosts. Forouzan contrasts two major switching philosophies:</p>
+<ul>
+<li><strong>Circuit-Switched Network (Physical Layer):</strong> Creates a <em>dedicated physical circuit</em> (either a physical wire or a dedicated FDM frequency band / TDM time slot) between sender and receiver before any payload bits move. Operates in three mandatory phases: <strong>(1) Connection Setup</strong> (request propagates end-to-end, switches reserve channels, ACK returns), <strong>(2) Data Transfer</strong> (continuous unbuffered bit stream with constant propagation delay and no packet headers needed), and <strong>(3) Teardown</strong> (disconnect signal releases switches). Drawback: bandwidth stays <em>idle and wasted</em> during silence pauses!</li>
+<li><strong>Packet-Switched Network (Network / Data Link Layer):</strong> Breaks messages into bounded packets (typically a few hundred to 1500 bytes) that share link capacity dynamically via <strong>statistical multiplexing</strong> (store-and-forward queuing at switches). Splits into two variants:
+  <ul>
+  <li><strong>Datagram Networks (Connectionless):</strong> Zero setup phase; each packet carries full source/destination addresses and is routed independently. Packets of the same flow may traverse different routes and arrive out of order. Highly resilient if a switch fails.</li>
+  <li><strong>Virtual-Circuit (VC) Networks (Connection-Oriented):</strong> Hybrid model using Setup, Transfer, and Teardown phases to establish forwarding table entries with short <strong>Virtual Circuit Identifiers (VCIs)</strong> at each switch. All packets follow the same path in strict order, yet links are still shared statistically among flows.</li>
+  </ul>
+</li>
+</ul>
+
+<figure class="visual-figure" role="group" aria-label="Circuit switching vs Datagram vs Virtual Circuit timing comparison">
+<div class="visual-frame"><svg viewBox="0 0 820 225" role="img" aria-label="Circuit Switching vs Datagram Packet Switching vs Virtual Circuit Switching">
+  <defs>
+    <marker id="u1sw_arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#702d3c"/>
+    </marker>
+    <marker id="u1sw_arrg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#2f7a53"/>
+    </marker>
+  </defs>
+  <text style="font-size:14px;" x="410" y="22" class="vdark" font-weight="bold" font-size="14">Switching Timing Comparison: Circuit vs Datagram vs Virtual Circuit</text>
+
+  <!-- Panel 1: Circuit Switching -->
+  <rect x="25" y="38" width="245" height="172" rx="8" fill="#fbf6ee" stroke="#b88d78" stroke-width="1.3"/>
+  <text style="font-size:12.5px;" x="147" y="57" class="vdark" font-weight="bold" font-size="12.5">1. Circuit Switching</text>
+  <line x1="65" y1="68" x2="65" y2="188" stroke="#986b60" stroke-width="1.5"/>
+  <line x1="147" y1="68" x2="147" y2="188" stroke="#986b60" stroke-width="1.5"/>
+  <line x1="230" y1="68" x2="230" y2="188" stroke="#986b60" stroke-width="1.5"/>
+  <line x1="65" y1="80" x2="226" y2="105" stroke="#702d3c" stroke-width="1.8" marker-end="url(#u1sw_arr)"/>
+  <line x1="230" y1="108" x2="69" y2="128" stroke="#2f7a53" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#u1sw_arrg)"/>
+  <rect x="75" y="136" width="145" height="24" rx="4" fill="#d7e6dc" stroke="#2f7a53"/>
+  <text style="font-size:10.5px;" x="147" y="148" class="vdark" font-size="10.5">Reserved Pipe Stream</text>
+  <line x1="65" y1="170" x2="226" y2="184" stroke="#702d3c" stroke-width="1.6" marker-end="url(#u1sw_arr)"/>
+  <text style="font-size:10.5px;" x="147" y="201" class="vnote" font-size="10.5">Setup + Transfer + Teardown</text>
+
+  <!-- Panel 2: Datagram Packet Switching -->
+  <rect x="287" y="38" width="245" height="172" rx="8" fill="#fbf6ee" stroke="#b88d78" stroke-width="1.3"/>
+  <text style="font-size:12.5px;" x="410" y="57" class="vdark" font-weight="bold" font-size="12.5">2. Datagram Packet Switching</text>
+  <line x1="327" y1="68" x2="327" y2="188" stroke="#986b60" stroke-width="1.5"/>
+  <line x1="410" y1="68" x2="410" y2="188" stroke="#986b60" stroke-width="1.5"/>
+  <line x1="492" y1="68" x2="492" y2="188" stroke="#986b60" stroke-width="1.5"/>
+  <rect x="333" y="78" width="38" height="16" rx="3" fill="#702d3c"/>
+  <text style="font-size:9px;" x="352" y="86" class="vtext" font-size="9">P1</text>
+  <line x1="371" y1="86" x2="407" y2="104" stroke="#702d3c" stroke-width="1.8" marker-end="url(#u1sw_arr)"/>
+  <line x1="410" y1="112" x2="488" y2="132" stroke="#702d3c" stroke-width="1.8" marker-end="url(#u1sw_arr)"/>
+  <rect x="333" y="102" width="38" height="16" rx="3" fill="#2f7a53"/>
+  <text style="font-size:9px;" x="352" y="110" class="vtext" font-size="9">P2</text>
+  <line x1="371" y1="110" x2="407" y2="128" stroke="#2f7a53" stroke-width="1.8" marker-end="url(#u1sw_arrg)"/>
+  <line x1="410" y1="142" x2="488" y2="162" stroke="#2f7a53" stroke-width="1.8" marker-end="url(#u1sw_arrg)"/>
+  <text style="font-size:10.5px;" x="410" y="201" class="vnote" font-size="10.5">No Setup; Store-and-Forward</text>
+
+  <!-- Panel 3: Virtual Circuit Switching -->
+  <rect x="550" y="38" width="245" height="172" rx="8" fill="#fbf6ee" stroke="#b88d78" stroke-width="1.3"/>
+  <text style="font-size:12.5px;" x="672" y="57" class="vdark" font-weight="bold" font-size="12.5">3. Virtual Circuit Switching</text>
+  <line x1="590" y1="68" x2="590" y2="188" stroke="#986b60" stroke-width="1.5"/>
+  <line x1="672" y1="68" x2="672" y2="188" stroke="#986b60" stroke-width="1.5"/>
+  <line x1="755" y1="68" x2="755" y2="188" stroke="#986b60" stroke-width="1.5"/>
+  <line x1="590" y1="78" x2="751" y2="98" stroke="#702d3c" stroke-width="1.6" marker-end="url(#u1sw_arr)"/>
+  <text style="font-size:9.5px;" x="672" y="80" class="vlabel" font-size="9.5" text-anchor="middle">Setup + VCI Assign</text>
+  <line x1="755" y1="102" x2="594" y2="118" stroke="#2f7a53" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#u1sw_arrg)"/>
+  <line x1="590" y1="130" x2="668" y2="146" stroke="#702d3c" stroke-width="2" marker-end="url(#u1sw_arr)"/>
+  <line x1="672" y1="148" x2="751" y2="164" stroke="#702d3c" stroke-width="2" marker-end="url(#u1sw_arr)"/>
+  <text style="font-size:9.5px;" x="672" y="178" class="vlabel" font-size="9.5" text-anchor="middle">VCI Label Swapping</text>
+  <text style="font-size:10.5px;" x="672" y="201" class="vnote" font-size="10.5">Fixed Path + Stat Mux</text>
+</svg></div>
+<figcaption>Timing and forwarding comparison: Circuit Switching reserves dedicated capacity upfront; Datagram Packet Switching forwards independently without setup; Virtual-Circuit Switching establishes fixed VCI paths.</figcaption>
+</figure>
+
+<h3 class="subsection-title">End-to-end delay derivation: Circuit Switching vs Packet Switching</h3>
+<p>Consider sending a message of \(M\) bits from Host A to Host B across \(k\) links (separated by \(k-1\) intermediate switches), where each link has rate \(R\) bps and propagation delay \(T_{\text{prop}}\) (assuming negligible switch processing and queuing):</p>
+<div class="formula math-equation"><div class="equation-heading">End-to-end message delivery time: Circuit vs Pipelined Packet Switching</div><div class="math-render">\[T_{\text{circuit}} = \underbrace{T_{\text{setup}}}_{\text{1 RTT handshake}} + \frac{M}{R} + k\cdot T_{\text{prop}},\qquad\qquad T_{\text{packet}} = \left(\frac{M}{P} + k - 1\right)\frac{P + H}{R} + k\cdot T_{\text{prop}}\]</div></div>
+<p>Notice the pipelining gain! When the message is split into \(N = M/P\) packets (each carrying payload \(P\) and header \(H\)), the first packet reaches the receiver after \(k\) serial hop transmissions \(k \cdot \frac{P+H}{R}\), and each subsequent packet trails by just one transmission time \(\frac{P+H}{R}\), giving total transmission duration \((N + k - 1)\frac{P+H}{R}\).</p>
+
+<div class="deepwalk" id="dw-switching-delay">
+<h3 class="subsection-title">Step-by-step worked numerical: Circuit vs Packet Switching transfer latency</h3>
+<p>Compare transmitting an \(M = 800\text{ Kbits}\) (\(800{,}000\text{ bits}\)) file across \(k = 4\) links (<code>R = 1 Mbps</code> each, <code>T_prop = 2 ms</code> per link). Circuit Switching requires a <code>50 ms</code> setup handshake (<code>T_setup</code>). Packet Switching fragments the file into packets with \(P = 10{,}000\text{ bits}\) payload and \(H = 200\text{ bits}\) header (<code>10,200 bits/packet</code>).</p>
+<div class="step"><strong>Step 1 — Circuit-Switched Total Time:</strong>
+<ul>
+<li>Message transmission time into dedicated pipe: \(\frac{800{,}000}{10^6} = 0.800\text{ s} = 800\text{ ms}\).</li>
+<li>Total end-to-end propagation across 4 links: \(4 \times 2\text{ ms} = 8\text{ ms}\).</li>
+<li>\(T_{\text{circuit}} = 50\text{ ms} + 800\text{ ms} + 8\text{ ms} = \mathbf{858.0\text{ ms}}\).</li>
+</ul></div>
+<div class="step"><strong>Step 2 — Packet-Switched Pipelined Time:</strong>
+<ul>
+<li>Number of packets: \(N = \frac{800{,}000}{10{,}000} = 80\text{ packets}\).</li>
+<li>Per-packet transmission time: \(t_p = \frac{10{,}000 + 200}{10^6} = 10.2\text{ ms}\).</li>
+<li>Store-and-forward pipelining time: \((N + k - 1) \cdot t_p = (80 + 4 - 1) \times 10.2\text{ ms} = 83 \times 10.2 = 846.6\text{ ms}\).</li>
+<li>Total propagation across 4 links: \(4 \times 2\text{ ms} = 8\text{ ms}\).</li>
+<li>\(T_{\text{packet}} = 846.6\text{ ms} + 8\text{ ms} = \mathbf{854.6\text{ ms}}\).</li>
+</ul></div>
+<div class="result"><strong>Architectural Insight:</strong> Even with \(2\%\) packet header overhead, Packet Switching beats Circuit Switching here (<code>854.6 ms</code> vs <code>858.0 ms</code>) because pipelining avoids waiting for a 50 ms setup handshake—while freeing link capacity during idle bursts!</div>
+</div>
+
+<div class="pyq"><div class="meta">PYQ &middot; Standard Unit I Architecture Comparison (6m–8m)</div>
+<h4>Differentiate between LAN, MAN, and WAN. Contrast Circuit Switching with Packet Switching across setup, bandwidth utilization, delay, and fault tolerance.</h4>
+<p><strong>Model Exam Answer:</strong></p>
+<p><strong>1. LAN vs MAN vs WAN:</strong> A <em>LAN</em> spans a single office/campus with private ownership and multi-Gbps speeds; a <em>MAN</em> spans a metropolitan city linking multiple sites via ISP metro rings; a <em>WAN</em> spans countries/continents using carrier-operated point-to-point or switched router backbones.</p>
+<p><strong>2. Circuit vs Packet Switching:</strong> (i) <em>Setup &amp; Reservation:</em> Circuit switching requires upfront end-to-end setup reserving dedicated channels even when idle; Datagram packet switching injects packets immediately and shares links via statistical multiplexing. (ii) <em>Delay &amp; Jitter:</em> Circuit switching exhibits constant delay after setup; packet switching experiences variable queuing delay at intermediate switches. (iii) <em>Fault Resilience:</em> A failed intermediate switch severs the entire circuit in circuit switching, whereas datagram packet switches dynamically reroute packets around broken links.</p>
+</div>
+</section>
+      <section class="note-section" id="physical-math">
+<div class="kicker">Forouzan Ch. 3 · Signal physics, decibels, channel capacity &amp; latency</div>
+<h2 class="section-title">5. Physical-layer math: impairments, Nyquist, Shannon &amp; BDP</h2>
+<p>Before raw bits traverse copper wires, optical fibers, or wireless bands, they are encoded into electromagnetic signals. A periodic sine wave \(s(t) = A\sin(2\pi f t + \phi)\) is defined by peak amplitude \(A\), frequency \(f = 1/T\) (Hz), phase \(\phi\), and wavelength \(\lambda = c/f\). By Fourier analysis, any composite signal decomposes into sinusoidal components spanning bandwidth \(B = f_{\max} - f_{\min}\). A time-domain plot displays instantaneous voltage vs time \(t\), whereas a frequency-domain plot displays peak amplitude vs frequency \(f\).</p>
+
+<h3 class="subsection-title">Transmission impairments, Decibels &amp; SNR</h3>
+<p>Real physical media distort signals through three fundamental impairments:</p>
+<ul>
+<li><strong>1. Attenuation (Energy Loss):</strong> Signal power dissipates into heat overcoming conductor resistance or optical absorption. Amplifiers/repeaters restore lost power. Loss or gain is expressed logarithmically in <strong>Decibels (dB)</strong> so cascaded link stages simply <em>add</em>.</li>
+<li><strong>2. Distortion (Waveform Alteration):</strong> Different frequency components in a composite signal propagate at slightly different speeds through a medium, arriving out of phase and altering the composite wave shape.</li>
+<li><strong>3. Noise (Unwanted Interference):</strong> Four physical noise sources corrupt signals: <em>Thermal noise</em> (random electron motion, proportional to temperature and bandwidth), <em>Induced noise</em> (motors/appliances acting as transmitters), <em>Crosstalk</em> (inductive/capacitive coupling between adjacent wire pairs), and <em>Impulse noise</em> (high-energy spikes from lightning or switching surges).</li>
+</ul>
+
+<figure class="visual-figure" role="group" aria-label="Transmission impairments waveforms: attenuation, distortion, and noise">
+<div class="visual-frame"><svg viewBox="0 0 760 210" class="diagram-svg" role="img" aria-label="Transmission Impairments Waveforms">
+  <title>Transmission Impairments: Attenuation, Distortion, and Noise</title>
+  <desc>Waveform representations of signal degradation: loss of amplitude (attenuation), phase shift (distortion), and thermal/induced additive noise.</desc>
+  <g transform="translate(25, 20)">
+    <rect x="0" y="0" width="220" height="170" rx="8" fill="#fffdf9" stroke="#702d3c" stroke-width="2"/>
+    <text style="font-size:13px;font-size:13px;" x="110" y="28" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="800" fill="#702d3c">1. ATTENUATION</text>
+    <path d="M 20 80 Q 40 40 60 80 T 100 80" fill="none" stroke="#2f7a53" stroke-width="2"/>
+    <text style="font-size:10px;font-size:10px;" x="60" y="105" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#2f7a53">Original High Amp</text>
+    <path d="M 120 80 Q 140 60 160 80 T 200 80" fill="none" stroke="#ef4444" stroke-width="2"/>
+    <text style="font-size:10px;font-size:10px;" x="160" y="105" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#ef4444">Attenuated Low Amp</text>
+    <text style="font-size:11px;font-size:11px;" x="110" y="135" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#6e574d">Loss of energy via heat</text>
+    <text style="font-size:11px;font-size:11px;" x="110" y="152" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#482c2d">Fix: Amplifiers</text>
+
+    <rect x="245" y="0" width="220" height="170" rx="8" fill="#fffdf9" stroke="#702d3c" stroke-width="2"/>
+    <text style="font-size:13px;font-size:13px;" x="355" y="28" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="800" fill="#702d3c">2. DISTORTION</text>
+    <path d="M 265 80 Q 285 45 305 80 Q 325 115 345 80" fill="none" stroke="#2f7a53" stroke-width="2"/>
+    <path d="M 365 75 Q 380 50 405 90 Q 425 65 445 80" fill="none" stroke="#f59e0b" stroke-width="2"/>
+    <text style="font-size:10px;font-size:10px;" x="355" y="115" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#f59e0b">Phase Delay Difference</text>
+    <text style="font-size:11px;font-size:11px;" x="355" y="135" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#6e574d">Different harmonic speeds</text>
+    <text style="font-size:11px;font-size:11px;" x="355" y="152" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#482c2d">Fix: Equalizers</text>
+
+    <rect x="490" y="0" width="220" height="170" rx="8" fill="#fffdf9" stroke="#702d3c" stroke-width="2"/>
+    <text style="font-size:13px;font-size:13px;" x="600" y="28" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="800" fill="#702d3c">3. NOISE</text>
+    <path d="M 510 80 L 520 70 L 530 90 L 540 65 L 550 85 L 560 75 L 570 80" fill="none" stroke="#ef4444" stroke-width="2"/>
+    <text style="font-size:10px;font-size:10px;" x="600" y="115" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#ef4444">Thermal + Induced + Crosstalk</text>
+    <text style="font-size:11px;font-size:11px;" x="600" y="135" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#6e574d">SNR = Signal / Noise</text>
+    <text style="font-size:11px;font-size:11px;" x="600" y="152" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#482c2d">Fix: Shielding, Filtering</text>
+  </g>
+</svg></div>
+<figcaption>Effects of the three physical transmission impairments: Attenuation reduces amplitude, Distortion shifts harmonic phases, and Noise superimposes spurious spikes.</figcaption>
+</figure>
+
+<div class="formula math-equation"><div class="equation-heading">Decibel power gain/loss &amp; Signal-to-Noise Ratio</div><div class="math-render">\[\mathrm{dB} = 10\log_{10}\!\left(\frac{P_2}{P_1}\right),\qquad \mathrm{SNR} = \frac{P_{\text{signal}}}{P_{\text{noise}}},\qquad \mathrm{SNR}_{\mathrm{dB}} = 10\log_{10}(\mathrm{SNR}) \iff \mathrm{SNR} = 10^{\mathrm{SNR}_{\mathrm{dB}}/10}\]</div></div>
+
+<figure class="visual-figure" role="group" aria-label="Cascaded cable and amplifier decibel stages">
+<div class="visual-frame"><svg viewBox="0 0 720 180" width="100%" role="img" aria-label="Cascaded Decibel Stages Transmission Diagram">
+  <title>Cascaded Decibel Stages Diagram</title>
+  
+  
+  <!-- Stage 1: Input -->
+  <g transform="translate(30, 45)">
+    <circle cx="25" cy="40" r="18" fill="#efe0d4" stroke="#482c2d" stroke-width="1.8" />
+    <text style="font-size:11px;font-size:11px;" x="25" y="44" fill="#482c2d" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700" text-anchor="middle">TX</text>
+    <text style="font-size:12px;font-size:12px;" x="25" y="75" fill="#482c2d" font-family="var(--font-body)" font-size="12" font-weight="700" text-anchor="middle">P_in</text>
+    <text style="font-size:11px;font-size:11px;" x="25" y="90" fill="#6e574d" font-family="'JetBrains Mono', monospace" font-size="11" text-anchor="middle">10.0 mW</text>
+  </g>
+
+  <!-- Arrow 1 to Cable 1 -->
+  <line x1="85" y1="85" x2="130" y2="85" stroke="#482c2d" stroke-width="2" />
+  <polygon points="128,81 136,85 128,89" fill="#482c2d" />
+
+  <!-- Stage 2: Cable Segment 1 (-3 dB) -->
+  <g transform="translate(140, 50)">
+    <rect x="0" y="0" width="120" height="70" fill="#efe0d4" stroke="#b88d78" stroke-width="1.5" rx="8" />
+    <text style="font-size:12px;font-size:12px;" x="60" y="24" fill="#482c2d" font-family="var(--font-body)" font-size="12" font-weight="700" text-anchor="middle">Cable Segment 1</text>
+    <text style="font-size:13px;font-size:13px;" x="60" y="44" fill="#B91C1C" font-family="'JetBrains Mono', monospace" font-size="13" font-weight="700" text-anchor="middle">-3 dB Loss</text>
+    <text style="font-size:10px;font-size:10px;" x="60" y="60" fill="#6e574d" font-family="'JetBrains Mono', monospace" font-size="10" text-anchor="middle">P = 5.0 mW</text>
+  </g>
+
+  <!-- Arrow 2 to Amplifier -->
+  <line x1="265" y1="85" x2="310" y2="85" stroke="#482c2d" stroke-width="2" />
+  <polygon points="308,81 316,85 308,89" fill="#482c2d" />
+
+  <!-- Stage 3: Amplifier (+7 dB) -->
+  <g transform="translate(320, 45)">
+    <!-- Amplifier triangle -->
+    <polygon points="10,5 95,40 10,75" fill="rgba(46,195,107,0.15)" stroke="#2f7a53" stroke-width="2" />
+    <text style="font-size:12px;font-size:12px;" x="45" y="38" fill="#482c2d" font-family="var(--font-body)" font-size="12" font-weight="700" text-anchor="middle">In-Line Amp</text>
+    <text style="font-size:12px;font-size:12px;" x="45" y="54" fill="#2f7a53" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="700" text-anchor="middle">+7 dB Gain</text>
+    <text style="font-size:10px;font-size:10px;" x="105" y="30" fill="#6e574d" font-family="'JetBrains Mono', monospace" font-size="10">P = 25.1 mW</text>
+  </g>
+
+  <!-- Arrow 3 to Cable 2 -->
+  <line x1="440" y1="85" x2="480" y2="85" stroke="#482c2d" stroke-width="2" />
+  <polygon points="478,81 486,85 478,89" fill="#482c2d" />
+
+  <!-- Stage 4: Cable Segment 2 (-3 dB) -->
+  <g transform="translate(490, 50)">
+    <rect x="0" y="0" width="120" height="70" fill="#efe0d4" stroke="#b88d78" stroke-width="1.5" rx="8" />
+    <text style="font-size:12px;font-size:12px;" x="60" y="24" fill="#482c2d" font-family="var(--font-body)" font-size="12" font-weight="700" text-anchor="middle">Cable Segment 2</text>
+    <text style="font-size:13px;font-size:13px;" x="60" y="44" fill="#B91C1C" font-family="'JetBrains Mono', monospace" font-size="13" font-weight="700" text-anchor="middle">-3 dB Loss</text>
+    <text style="font-size:10px;font-size:10px;" x="60" y="60" fill="#6e574d" font-family="'JetBrains Mono', monospace" font-size="10" text-anchor="middle">Net: +1 dB</text>
+  </g>
+
+  <!-- Arrow 4 to Output -->
+  <line x1="615" y1="85" x2="650" y2="85" stroke="#482c2d" stroke-width="2" />
+  <polygon points="648,81 656,85 648,89" fill="#482c2d" />
+
+  <!-- Stage 5: Output -->
+  <g transform="translate(645, 45)">
+    <circle cx="35" cy="40" r="18" fill="rgba(46,195,107,0.2)" stroke="#2f7a53" stroke-width="2" />
+    <text style="font-size:11px;font-size:11px;" x="35" y="44" fill="#482c2d" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700" text-anchor="middle">RX</text>
+    <text style="font-size:12px;font-size:12px;" x="35" y="75" fill="#482c2d" font-family="var(--font-body)" font-size="12" font-weight="700" text-anchor="middle">P_out</text>
+    <text style="font-size:11px;font-size:11px;" x="35" y="90" fill="#2f7a53" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700" text-anchor="middle">12.589 mW</text>
+  </g>
+
+  <!-- Summary Footnote -->
+  <text style="font-size:11px;font-size:11px;" x="360" y="160" fill="#6e574d" font-family="'JetBrains Mono', monospace" font-size="11" text-anchor="middle">Total Link dB = (-3 dB) + (+7 dB) + (-3 dB) = +1 dB * P_out = 10 mW x 10^(1/10) = 12.589 mW</text>
+</svg></div>
+<figcaption>Additive decibel arithmetic across cascaded transmission stages: -3 dB + 7 dB - 3 dB = +1 dB net gain (10 mW input yields 12.589 mW output).</figcaption>
+</figure>
+
+<h3 class="subsection-title">Data rate limits: Nyquist Bit Rate &amp; Shannon Capacity</h3>
+<p>Channel throughput cannot grow indefinitely—two physical theorems bound the achievable bit rate \(R\) (bps) for a channel of bandwidth \(B\) (Hz):</p>
+<div class="formula math-equation"><div class="equation-heading">Nyquist (Noiseless) &amp; Shannon (Noisy) Channel Capacity Theorems</div><div class="math-render">\[C_{\text{Nyquist}} = 2 B \log_2(L)\quad [\text{bps}],\qquad\qquad C_{\text{Shannon}} = B \log_2(1 + \mathrm{SNR})\quad [\text{bps}]\]</div></div>
+<p>Here \(L\) is the number of discrete voltage levels per signal element (\(\log_2 L\) bits/symbol), while \(\mathrm{SNR}\) in Shannon's theorem is strictly the <em>linear power ratio</em> (never substitute \(\mathrm{SNR}_{\mathrm{dB}}\) directly!). In practice, <strong>Shannon gives the unbreakable physical speed limit</strong> imposed by background noise, and <strong>Nyquist determines how many signal levels \(L\)</strong> a modem/transceiver must distinguish to attain a target rate below Shannon's bound.</p>
+
+<h3 class="subsection-title">Four-component latency &amp; Bandwidth-Delay Product (BDP)</h3>
+<p>Total one-way delay across a link equals the sum of four components: \(T_{\text{total}} = T_{\text{trans}} + T_{\text{prop}} + T_{\text{queue}} + T_{\text{proc}}\), where <strong>Transmission Time</strong> \(T_{\text{trans}} = \frac{\text{Packet Bits } L}{\text{Link Rate } R}\) is the time to push bits onto the medium, and <strong>Propagation Time</strong> \(T_{\text{prop}} = \frac{\text{Distance } d}{\text{Speed } v}\) (\(v \approx 2\times 10^8\text{ m/s}\) in copper/fiber; \(3\times 10^8\text{ m/s}\) in air) is the time for the first bit to traverse the physical span. Multiplying bandwidth by propagation delay gives the <strong>Bandwidth-Delay Product</strong> \(\mathrm{BDP} = R \times T_{\text{prop}}\), physically representing the <em>volume of bits</em> filling the link pipe in flight at any instant.</p>
+
+<figure class="visual-figure" role="group" aria-label="Packet latency component breakdown on a 1000 km optical fiber link">
+<div class="visual-frame"><svg viewBox="0 0 720 240" width="100%" role="img" aria-label="Packet Latency Component Breakdown (1000 km Fiber Link)">
+  <title>Packet Latency Component Breakdown (1000 km Fiber Link)</title>
+  
+  <text style="font-size:14px;font-size:14px;" x="360.0" y="32" fill="#482c2d" font-family="var(--font-body)" font-size="14" font-weight="700" text-anchor="middle">Packet Latency Component Breakdown (1000 km Fiber Link)</text>
+  <rect x="40.0" y="65" width="0.8" height="42" fill="#2f7a53" stroke="#b88d78" stroke-width="1" />
+  <rect x="40.8" y="65" width="490.2" height="42" fill="#2563EB" stroke="#b88d78" stroke-width="1" />
+  <text style="font-size:11px;font-size:11px;" x="285.9" y="91.0" fill="#FFFFFF" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700" text-anchor="middle">5.0ms</text>
+  <rect x="531.0" y="65" width="147.1" height="42" fill="#D97706" stroke="#b88d78" stroke-width="1" />
+  <text style="font-size:11px;font-size:11px;" x="604.5" y="91.0" fill="#FFFFFF" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700" text-anchor="middle">1.5ms</text>
+  <rect x="678.0" y="65" width="2.0" height="42" fill="#7C3AED" stroke="#b88d78" stroke-width="1" />
+  <g transform="translate(40,122)">
+  <rect width="12" height="12" fill="#2f7a53" rx="3" />
+  <text style="font-size:11px;font-size:11px;" x="20" y="10" fill="#482c2d" font-family="var(--font-body)" font-size="11" font-weight="600">Transmission Delay: <tspan fill="#6e574d" font-family="'JetBrains Mono', monospace" font-weight="normal">0.008 ms (0.1%) - Time to push 1000B packet onto 1 Gbps link (L/R)</tspan></text>
 </g>
-<g class="vlabel" text-anchor="middle"><text x="190" y="28">0</text><text x="270" y="28">1</text><text x="350" y="28">0</text><text x="430" y="28">1</text><text x="510" y="28">1</text><text x="590" y="28">0</text><text x="670" y="28">1</text><text x="750" y="28">1</text></g>
-<g class="vleft" font-size="12"><text x="18" y="60">NRZ-L (0=+V, 1=-V)</text><text x="18" y="108">NRZ-I (1=invert)</text><text x="18" y="156">Manchester (IEEE)</text><text x="18" y="204">Bipolar AMI (1=+/-)</text></g>
-<path d="M150 45 H230 V75 H310 V45 H390 V75 H550 V45 H630 V75 H790" fill="none" stroke="#702d3c" stroke-width="2.6"/>
-<path d="M150 93 H230 V123 H390 V93 H470 V123 H630 V93 H710 V123 H790" fill="none" stroke="#55715e" stroke-width="2.6"/>
-<path d="M150 141 H190 V171 H230 V171 H270 V141 H310 V141 H350 V171 H390 V171 H430 V141 H470 V171 H510 V141 H550 V141 H590 V171 H630 V171 H670 V141 H710 V171 H750 V141 H790" fill="none" stroke="#9a6a35" stroke-width="2.6"/>
-<path d="M150 204 H230 V188 H310 V204 H390 V220 H470 V188 H550 V204 H630 V220 H710 V188 H790" fill="none" stroke="#1e4e79" stroke-width="2.6"/>
-</svg></div><figcaption>Line coding schemes compared: Manchester embeds a guaranteed mid-bit clock transition every period (0: high-&gt;low, 1: low-&gt;high), while AMI eliminates DC bias by alternating +/-V pulses on 1s.</figcaption></figure>
+  <g transform="translate(40,144)">
+  <rect width="12" height="12" fill="#2563EB" rx="3" />
+  <text style="font-size:11px;font-size:11px;" x="20" y="10" fill="#482c2d" font-family="var(--font-body)" font-size="11" font-weight="600">Propagation Delay: <tspan fill="#6e574d" font-family="'JetBrains Mono', monospace" font-weight="normal">5.0 ms (76.6%) - Time for bit to traverse 1000 km fiber link (d/v)</tspan></text>
+</g>
+  <g transform="translate(40,166)">
+  <rect width="12" height="12" fill="#D97706" rx="3" />
+  <text style="font-size:11px;font-size:11px;" x="20" y="10" fill="#482c2d" font-family="var(--font-body)" font-size="11" font-weight="600">Queuing Delay: <tspan fill="#6e574d" font-family="'JetBrains Mono', monospace" font-weight="normal">1.5 ms (23.0%) - Average wait time in intermediate switch buffer queues</tspan></text>
+</g>
+  <g transform="translate(40,188)">
+  <rect width="12" height="12" fill="#7C3AED" rx="3" />
+  <text style="font-size:11px;font-size:11px;" x="20" y="10" fill="#482c2d" font-family="var(--font-body)" font-size="11" font-weight="600">Processing Delay: <tspan fill="#6e574d" font-family="'JetBrains Mono', monospace" font-weight="normal">0.02 ms (0.3%) - Router header inspection & routing lookup time</tspan></text>
+</g>
+</svg></div>
+<figcaption>Latency component comparison on a 1000 km fiber link: propagation delay (5 ms) dominates transmission time (8 us) at high bit rates.</figcaption>
+</figure>
 
-<div class="deepwalk" id="dw-rates-delays">
-<h3 class="subsection-title">Detailed PYQ solutions: Shannon+Nyquist (<code>2 MHz, SNR=63</code>), Delay Calculation (Jan 2026 Q1b) &amp; Nyquist (<code>3000 Hz</code>, 2025 Q2c)</h3>
-<div class="step"><strong>1. Shannon + Nyquist combined (<code>B = 2 MHz</code>, <code>SNR = 63</code>):</strong>
+<figure class="visual-figure" role="group" aria-label="Bandwidth-Delay Product conceptual pipe representation">
+<div class="visual-frame"><svg viewBox="0 0 720 220" width="100%" role="img" aria-label="Bandwidth Delay Product Pipe Volume Conceptual Diagram">
+  <title>Bandwidth-Delay Product Pipe Representation</title>
+  
+
+  <text style="font-size:14px;font-size:14px;" x="360" y="28" fill="#482c2d" font-family="var(--font-body)" font-size="14" font-weight="700" text-anchor="middle">Bandwidth-Delay Product (BDP) as a Transmission Pipe</text>
+
+  <!-- Pipe Body -->
+  <g transform="translate(60, 45)">
+    <!-- Background of cylinder -->
+    <rect x="50" y="20" width="500" height="90" fill="rgba(46,195,107,0.12)" stroke="none" />
+    
+    <!-- Top & bottom cylinder walls -->
+    <line x1="50" y1="20" x2="550" y2="20" stroke="#482c2d" stroke-width="2" />
+    <line x1="50" y1="110" x2="550" y2="110" stroke="#482c2d" stroke-width="2" />
+
+    <!-- Left opening (ellipse) -->
+    <ellipse cx="50" cy="65" rx="18" ry="45" fill="#efe0d4" stroke="#482c2d" stroke-width="2" />
+
+    <!-- Bits inside pipe (flowing circles) -->
+    <g fill="#2f7a53" opacity="0.85">
+      <circle cx="100" cy="45" r="5" /><circle cx="120" cy="75" r="5" /><circle cx="150" cy="55" r="5" />
+      <circle cx="180" cy="85" r="5" /><circle cx="210" cy="45" r="5" /><circle cx="240" cy="65" r="5" />
+      <circle cx="270" cy="50" r="5" /><circle cx="300" cy="80" r="5" /><circle cx="330" cy="60" r="5" />
+      <circle cx="360" cy="40" r="5" /><circle cx="390" cy="70" r="5" /><circle cx="420" cy="55" r="5" />
+      <circle cx="450" cy="85" r="5" /><circle cx="480" cy="50" r="5" /><circle cx="510" cy="75" r="5" />
+    </g>
+
+    <!-- Right end (ellipse) -->
+    <ellipse cx="550" cy="65" rx="18" ry="45" fill="rgba(46,195,107,0.25)" stroke="#482c2d" stroke-width="2" />
+
+    <!-- Cross section dimension (Bandwidth) -->
+    <line x1="15" y1="20" x2="15" y2="110" stroke="#482c2d" stroke-width="1.5" />
+    <polygon points="12,23 15,16 18,23" fill="#482c2d" />
+    <polygon points="12,107 15,114 18,107" fill="#482c2d" />
+    <text style="font-size:10.5px;" x="-50" y="65" fill="#482c2d" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="700" text-anchor="start">B (bps)</text>
+
+    <!-- Length dimension (Delay) -->
+    <line x1="50" y1="125" x2="550" y2="125" stroke="#482c2d" stroke-width="1.5" />
+    <polygon points="53,122 46,125 53,128" fill="#482c2d" />
+    <polygon points="547,122 554,125 547,128" fill="#482c2d" />
+    <text style="font-size:11px;font-size:11px;" x="300" y="142" fill="#482c2d" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700" text-anchor="middle">Length = Propagation Delay (T_prop)</text>
+
+    <!-- Sender TX -->
+    <text style="font-size:12px;font-size:12px;" x="50" y="5" fill="#482c2d" font-family="var(--font-body)" font-size="12" font-weight="700" text-anchor="middle">Transmitter</text>
+    <!-- Receiver RX -->
+    <text style="font-size:12px;font-size:12px;" x="550" y="5" fill="#482c2d" font-family="var(--font-body)" font-size="12" font-weight="700" text-anchor="middle">Receiver</text>
+  </g>
+
+  <!-- Central Volume formula -->
+  <text style="font-size:12px;font-size:12px;" x="360" y="200" fill="#482c2d" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="700" text-anchor="middle">Pipe Volume = Bandwidth x Delay = Total Maximum Bits "In Flight" on the Link</text>
+</svg></div>
+<figcaption>Bandwidth-Delay Product (BDP = Bandwidth x Propagation Delay) visualized as the physical bit-volume capacity of a transmission pipe.</figcaption>
+</figure>
+
+<div class="deepwalk" id="dw-db-cascaded">
+<h3 class="subsection-title">Detailed numericals: Cascaded dB stages &amp; 10 km cable attenuation (Jan 2026 Q2c)</h3>
+<div class="step"><strong>1. Cascaded Cable + Amplifier Stages (<code>P_in = 10 mW</code>):</strong>
+Signal traverses Cable 1 (<code>-3 dB</code>), Amplifier (<code>+7 dB</code>), and Cable 2 (<code>-3 dB</code>).
 <ul>
-<li>Upper capacity limit: \(C = B\log_2(1 + 63) = 2\times 10^6 \times \log_2(64) = 2\times 10^6 \times 6 = \mathbf{12\text{ Mbps}}\).</li>
-<li>Design bit rate (\(4\text{ Mbps}\) below upper limit): \(R = 12 - 4 = \mathbf{8\text{ Mbps}}\).</li>
-<li>Solve Nyquist for signal levels \(L\): \(8\times 10^6 = 2(2\times 10^6)\log_2 L \implies \log_2 L = 2 \implies L = 2^2 = \mathbf{4\text{ signal levels}}\).</li>
+<li>Additive net dB: \(\mathrm{dB}_{\text{net}} = -3 + 7 - 3 = \mathbf{+1\text{ dB}}\).</li>
+<li>Output power: \(+1 = 10\log_{10}(P_{\text{out}}/10) \implies P_{\text{out}} = 10 \times 10^{0.1} = \mathbf{12.589\text{ mW}}\).</li>
 </ul></div>
-<div class="step"><strong>2. Jan 2026 Q1b (6m) — Propagation &amp; Transmission Time:</strong> Message \(= 2.5\text{ KB} = 2500 \times 8 = 20{,}000\text{ bits}\) (or \(2.5 \times 1024 \times 8 = 20{,}480\text{ bits}\)); \(B = 10\text{ Gbps} = 10^{10}\text{ bps}\); \(d = 15{,}000\text{ km} = 1.5\times 10^7\text{ m}\); \(v = 2.4\times 10^8\text{ m/s}\):
+<div class="step"><strong>2. SEE Jan 2026 Q2c (3m) — Cable Loss <code>-3 dB/km</code> over <code>10 km</code> with <code>P_1 = 3 mW</code>:</strong>
 <ul>
-<li>\(T_{\text{prop}} = \dfrac{d}{v} = \dfrac{1.5\times 10^7}{2.4\times 10^8} = \mathbf{0.0625\text{ s} = 62.5\text{ ms}}\).</li>
-<li>\(T_{\text{trans}} = \dfrac{\text{Message Size}}{B} = \dfrac{20{,}000}{10^{10}} = \mathbf{2\ \mu\text{s}}\).</li>
+<li>Total attenuation over 10 km: \(-3\text{ dB/km} \times 10\text{ km} = -30\text{ dB}\).</li>
+<li>Substitute into dB formula: \(-30 = 10\log_{10}(P_2 / 3) \implies -3 = \log_{10}(P_2 / 3) \implies P_2 / 3 = 10^{-3} = 0.001\).</li>
+<li>Final received power: \(P_2 = 3 \times 0.001 = \mathbf{0.003\text{ mW} = 3\ \mu\text{W}}\).</li>
 </ul></div>
-<div class="step"><strong>3. Feb/Mar 2025 Q2c (3m) — Nyquist at <code>B=3000 Hz</code>, <code>L=2</code>:</strong> \(C = 2(3000)\log_2(2) = \mathbf{6000\text{ bps}}\).</div>
-<div class="result"><strong>Line Coding Rule Summary (Feb 2024 Q1c, 2025 Q1c, Jan 2026 Q2a):</strong>
-Pseudoternary encodes <code>0</code> as alternating \(\pm V\) and <code>1</code> as \(0\text{ V}\) (exact dual of Bipolar AMI); Differential Manchester always transitions at mid-bit for clocking, and decides polarity by whether <code>0</code> (transition at start of bit) or <code>1</code> (no transition at start) arrives!</div>
+<div class="result"><strong>Quick Sanity Rule:</strong> Every \(-3\text{ dB}\) halves power and every \(-10\text{ dB}\) divides power by 10; hence \(-30\text{ dB}\) reduces power by \(10^3 = 1000\times\) (`3 mW -> 3 uW`).</div>
+</div>
+
+<div class="deepwalk" id="dw-nyquist-shannon-bdp">
+<h3 class="subsection-title">Detailed PYQ solutions: Nyquist + Shannon (<code>2 MHz, SNR=63</code>), Delay (<code>Jan 2026 Q1b</code>) &amp; Satellite BDP</h3>
+<div class="step"><strong>1. CIE-1 2025 Q1a — Channel <code>B = 2 MHz</code>, <code>SNR = 63</code>:</strong>
+<ul>
+<li>Shannon upper limit: \(C = 2\times 10^6 \times \log_2(1 + 63) = 2\times 10^6 \times \log_2(64) = 2\times 10^6 \times 6 = \mathbf{12\text{ Mbps}}\).</li>
+<li>Design bit rate (<code>4 Mbps</code> below upper limit): \(R = 12 - 4 = \mathbf{8\text{ Mbps}}\).</li>
+<li>Solve Nyquist for levels \(L\): \(8\times 10^6 = 2(2\times 10^6)\log_2 L \implies \log_2 L = 2 \implies L = 2^2 = \mathbf{4\text{ signal levels}}\).</li>
+</ul></div>
+<div class="step"><strong>2. SEE Jan 2026 Q1b (6m) — <code>2.5 KB</code> message, <code>10 Gbps</code> link, <code>d = 15,000 km</code>, <code>v = 2.4 x 10^8 m/s</code>:</strong>
+<ul>
+<li>Message size in bits (SI standard in Forouzan): \(2.5\text{ KB} = 2500 \times 8 = 20{,}000\text{ bits}\) (using binary KiB gives \(2.5 \times 1024 \times 8 = 20{,}480\text{ bits}\)).</li>
+<li>Propagation delay: \(T_{\text{prop}} = \dfrac{15{,}000 \times 10^3\text{ m}}{2.4\times 10^8\text{ m/s}} = \dfrac{1.5\times 10^7}{2.4\times 10^8} = \mathbf{0.0625\text{ s} = 62.5\text{ ms}}\).</li>
+<li>Transmission delay: \(T_{\text{trans}} = \dfrac{20{,}000\text{ bits}}{10\times 10^9\text{ bps}} = \mathbf{2\times 10^{-6}\text{ s} = 2\ \mu\text{s}}\) (or \(2.048\ \mu\text{s}\) for KiB).</li>
+</ul></div>
+<div class="step"><strong>3. GEO Satellite BDP (<code>R = 10 Mbps</code>, <code>T_prop = 250 ms</code>):</strong>
+<ul>
+<li>\(\mathrm{BDP} = R \times T_{\text{prop}} = (10\times 10^6\text{ bps}) \times 0.25\text{ s} = 2{,}500{,}000\text{ bits} = \mathbf{312.5\text{ KB in flight}}\).</li>
+<li>Round-trip pipe volume: \(2 \times \mathrm{BDP} = \mathbf{5\text{ Mbits}}\). Any sender window smaller than 5 Mbits leaves the satellite channel mostly idle!</li>
+</ul></div>
+<div class="result"><strong>Key Contrast:</strong> On the <code>10 Gbps</code> long-haul fiber link above, propagation (<code>62.5 ms</code>) exceeds transmission (<code>2 us</code>) by more than \(31{,}000\times\)—meaning latency is strictly distance-dominated, not bandwidth-dominated.</div>
+</div>
+
+<div class="pyq"><div class="meta">PYQ &middot; SEE Feb 2024 Q2a (10m), Q2b (4m), Feb/Mar 2025 Q2b (9m), Q2c (3m) &amp; Jan 2026 Q2b (9m)</div>
+<h4>(a) Explain the three causes of transmission impairment with diagrams. (b) State Nyquist Bit Rate and calculate maximum rate for <code>B = 3000 Hz</code>, <code>L = 2</code>. (c) Represent a composite signal (<code>B = 300 kHz</code>, middle <code>120 kHz</code>? Wait: handle peak <code>10 V</code>, extremes <code>3 V</code>).</h4>
+<p><strong>Model Exam Answer:</strong></p>
+<p><strong>(a) Transmission Impairments:</strong> Define <em>Attenuation</em> (amplitude loss due to medium resistance, measured via \(\mathrm{dB}=10\log_{10}(P_2/P_1)\) and mitigated by amplifiers), <em>Distortion</em> (frequency-dependent propagation velocity shifts phase alignment of composite harmonics), and <em>Noise</em> (Thermal, Induced, Crosstalk, and Impulse spikes measured via \(\mathrm{SNR}_{\mathrm{dB}} = 10\log_{10}(P_s/P_n)\)); draw clean input vs attenuated, distorted, and noisy waveforms as shown above.</p>
+<p><strong>(b) Feb/Mar 2025 Q2c Nyquist Calculation:</strong> Nyquist bit rate defines the maximum noiseless data rate \(C = 2 B \log_2 L\). For \(B = 3000\text{ Hz}\) and \(L = 2\) levels: \(C = 2 \times 3000 \times \log_2(2) = \mathbf{6000\text{ bps}}\).</p>
+<p><strong>(c) Feb 2024 Q2b Composite Signal Domain Plot:</strong> Note carefully: if bandwidth \(B = f_{\max} - f_{\min} = 300\text{ kHz}\) and a signal is bounded at baseband from \(f_{\min} = 0\text{ Hz}\) to \(f_{\max} = 300\text{ kHz}\) with a specified component at \(120\text{ kHz}\) (<code>10 V</code> peak) and extremes at \(0\text{ Hz}\) (<code>3 V</code>) and \(300\text{ kHz}\) (<code>3 V</code>), the <em>frequency-domain</em> spectrum shows three vertical spikes at \(0\text{ kHz}\) (<code>3 V</code>), \(120\text{ kHz}\) (<code>10 V</code>), and \(300\text{ kHz}\) (<code>3 V</code>), while the <em>time-domain</em> plot shows a single summed irregular periodic waveform oscillating around a +3 V DC offset! (If strictly symmetric centered around \(120\text{ kHz}\), \(B=300\text{ kHz}\) would imply \(f_{\min} = 120 - 150 = -30\text{ kHz}\)—an artifact of the exam question phrasing—so stating the non-negative span \([0, 300]\text{ kHz}\) clearly handles the rubric cleanly.)</p>
+</div>
+</section>
+      <section class="note-section" id="protocol-layering">
+<div class="kicker">Forouzan Ch. 2.1 · Modular design, bidirectional symmetry &amp; logical peering</div>
+<h2 class="section-title">6. Protocol layering: scenarios, principles &amp; logical connections</h2>
+<p>A <strong>protocol</strong> defines the rules that both the sender and receiver—plus all intermediate devices—must follow to communicate successfully. For trivial communication (such as an analog intercom or single-wire sensor), a single monolithic protocol suffices. However, when communication spans heterogeneous links, routers, multiple concurrent apps, encryption, and error recovery (such as browsing the web), dividing the task into modular <strong>protocol layers</strong> becomes indispensable.</p>
+
+<h3 class="subsection-title">Single-layer vs three-layer scenarios (Forouzan Ch. 2.1)</h3>
+<p>Forouzan illustrates layering through an everyday analogy: Maria and Ann communicating first face-to-face (a <strong>single-layer</strong> direct conversation where speaking and listening occur in one step) versus communicating by encrypted postal letters across two cities (a <strong>three-layer</strong> protocol):</p>
+<ol>
+<li><strong>Layer 3 (Ideas / Plaintext):</strong> Maria writes a plaintext letter in English; Ann reads the decrypted English letter.</li>
+<li><strong>Layer 2 (Encrypt / Decrypt):</strong> Maria's cipher machine encrypts plaintext into ciphertext; Ann's machine reverses the transformation using a shared key.</li>
+<li><strong>Layer 1 (Postal Mail):</strong> Maria drops the sealed ciphertext into a mailbox; Ann retrieves it from her mailbox.</li>
+</ol>
+<p>Because each layer is cleanly decoupled, Maria and Ann can upgrade their postal carrier (Layer 1) or replace their cipher algorithm (Layer 2) without rewriting how letters are composed (Layer 3)!</p>
+
+<h3 class="subsection-title">Two fundamental principles of protocol layering</h3>
+<div class="grid2">
+<div class="callout good"><strong>Principle 1 — Bidirectional Task Symmetry:</strong> If communication is bidirectional, each layer must perform <em>two opposite (inverse) tasks</em>—one in each direction. For example, Layer 2 encrypts outbound text and decrypts inbound text; Transport segments outbound data and reassembles inbound segments.</div>
+<div class="callout good"><strong>Principle 2 — Identical Objects at Peer Layers:</strong> The two logical objects exchanged under each layer on both sides must be identical in structure and meaning. Layer 3 at Host A and Layer 3 at Host B both exchange plaintext/segments; Layer 2 on both sides exchanges identical datagrams/frames.</div>
+</div>
+
+<h3 class="subsection-title">Logical connections, encapsulation &amp; why intermediate devices stop at lower layers</h3>
+<p>In a layered stack, peer layers communicate via imaginary <strong>logical (peer-to-peer) connections</strong>—for instance, Host A's Transport layer behaves as if it sends segments directly to Host B's Transport layer—even though actual physical bits travel vertically down Host A's stack, horizontally across physical links through intermediate switches and routers, and vertically back up Host B's stack. Crucially, intermediate networking devices only implement the layers needed for their duty: a <strong>Link-Layer Switch</strong> inspects only Layers 1–2 (Physical + Data Link MAC), whereas a <strong>Network-Layer Router</strong> inspects Layers 1–3 (Physical + Data Link + Network IP) to forward packets between distinct networks without touching Transport or Application headers!</p>
+
+<figure class="visual-figure" role="group" aria-label="Logical peer connections and encapsulation across L2 switch and L3 router">
+<div class="visual-frame"><svg viewBox="0 0 820 245" role="img" aria-label="Protocol Layering Logical Connections and Encapsulation across Switch and Router">
+  <defs>
+    <marker id="u1le_arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#702d3c"/>
+    </marker>
+  </defs>
+  <text style="font-size:13.5px;" x="410" y="22" class="vdark" font-weight="bold" font-size="13.5">TCP/IP Logical Peer Connections &amp; Hop-by-Hop Encapsulation (Host A -&gt; Switch -&gt; Router -&gt; Host B)</text>
+
+  <!-- Host A Stack -->
+  <g transform="translate(30, 42)">
+    <text style="font-size:12px;" x="72" y="14" class="vdark" font-weight="bold" font-size="12">Host A (Source)</text>
+    <rect x="0" y="24" width="145" height="28" rx="5" fill="#702d3c"/><text style="font-size:11px;" x="72" y="38" class="vtext" font-size="11">5. App (HTTP)</text>
+    <rect x="0" y="56" width="145" height="28" rx="5" fill="#702d3c"/><text style="font-size:11px;" x="72" y="70" class="vtext" font-size="11">4. Transport (Port)</text>
+    <rect x="0" y="88" width="145" height="28" rx="5" fill="#2f7a53"/><text style="font-size:11px;" x="72" y="102" class="vtext" font-size="11">3. Network (IP_A-&gt;IP_B)</text>
+    <rect x="0" y="120" width="145" height="28" rx="5" fill="#eadbd1" stroke="#986b60"/><text style="font-size:10.5px;" x="72" y="134" class="vdark" font-size="10.5">2. Link (MAC_A-&gt;MAC_R1)</text>
+    <rect x="0" y="152" width="145" height="26" rx="5" fill="#efe0d4" stroke="#986b60"/><text style="font-size:10.5px;" x="72" y="165" class="vdark" font-size="10.5">1. Physical (Bits)</text>
+  </g>
+
+  <!-- L2 Switch -->
+  <g transform="translate(230, 152)">
+    <text style="font-size:11.5px;" x="62" y="0" class="vdark" font-weight="bold" font-size="11.5">L2 Switch</text>
+    <rect x="0" y="10" width="125" height="28" rx="5" fill="#eadbd1" stroke="#986b60"/><text style="font-size:10.5px;" x="62" y="24" class="vdark" font-size="10.5">2. Link (MAC fwd)</text>
+    <rect x="0" y="42" width="125" height="26" rx="5" fill="#efe0d4" stroke="#986b60"/><text style="font-size:10.5px;" x="62" y="55" class="vdark" font-size="10.5">1. Physical</text>
+  </g>
+
+  <!-- L3 Router -->
+  <g transform="translate(415, 118)">
+    <text style="font-size:11.5px;" x="72" y="0" class="vdark" font-weight="bold" font-size="11.5">L3 Router (Rewrites L2)</text>
+    <rect x="0" y="12" width="145" height="28" rx="5" fill="#2f7a53"/><text style="font-size:10.5px;" x="72" y="26" class="vtext" font-size="10.5">3. Network (IP lookup)</text>
+    <rect x="0" y="44" width="145" height="28" rx="5" fill="#eadbd1" stroke="#986b60"/><text style="font-size:10px;" x="72" y="58" class="vdark" font-size="10">2. Link (MAC_R2-&gt;MAC_B)</text>
+    <rect x="0" y="76" width="145" height="26" rx="5" fill="#efe0d4" stroke="#986b60"/><text style="font-size:10.5px;" x="72" y="89" class="vdark" font-size="10.5">1. Physical</text>
+  </g>
+
+  <!-- Host B Stack -->
+  <g transform="translate(645, 42)">
+    <text style="font-size:12px;" x="72" y="14" class="vdark" font-weight="bold" font-size="12">Host B (Dest)</text>
+    <rect x="0" y="24" width="145" height="28" rx="5" fill="#702d3c"/><text style="font-size:11px;" x="72" y="38" class="vtext" font-size="11">5. App (HTTP)</text>
+    <rect x="0" y="56" width="145" height="28" rx="5" fill="#702d3c"/><text style="font-size:11px;" x="72" y="70" class="vtext" font-size="11">4. Transport (Port)</text>
+    <rect x="0" y="88" width="145" height="28" rx="5" fill="#2f7a53"/><text style="font-size:11px;" x="72" y="102" class="vtext" font-size="11">3. Network (IP_A-&gt;IP_B)</text>
+    <rect x="0" y="120" width="145" height="28" rx="5" fill="#eadbd1" stroke="#986b60"/><text style="font-size:10.5px;" x="72" y="134" class="vdark" font-size="10.5">2. Link (MAC_R2-&gt;MAC_B)</text>
+    <rect x="0" y="152" width="145" height="26" rx="5" fill="#efe0d4" stroke="#986b60"/><text style="font-size:10.5px;" x="72" y="165" class="vdark" font-size="10.5">1. Physical (Bits)</text>
+  </g>
+
+  <!-- Logical Dashed Connections -->
+  <g stroke="#702d3c" stroke-width="1.5" stroke-dasharray="5 4">
+    <line x1="175" y1="80" x2="645" y2="80"/>
+    <line x1="175" y1="112" x2="645" y2="112"/>
+  </g>
+  <line x1="175" y1="144" x2="415" y2="144" stroke="#2f7a53" stroke-width="1.6" stroke-dasharray="4 3"/>
+  <line x1="560" y1="144" x2="645" y2="144" stroke="#2f7a53" stroke-width="1.6" stroke-dasharray="4 3"/>
+  <!-- Physical Links -->
+  <line x1="175" y1="208" x2="230" y2="208" stroke="#482c2d" stroke-width="2.4"/>
+  <line x1="355" y1="208" x2="415" y2="208" stroke="#482c2d" stroke-width="2.4"/>
+  <line x1="560" y1="208" x2="645" y2="208" stroke="#482c2d" stroke-width="2.4"/>
+  <text style="font-size:11px;" x="410" y="234" class="vnote" font-size="11">End-to-End IP &amp; Port headers stay invariant; Link MAC headers are stripped &amp; rebuilt at every Layer-3 router!</text>
+</svg></div>
+<figcaption>Logical connections and hop-by-hop encapsulation across an L2 Switch (L1-L2) and L3 Router (L1-L3): IP and Port headers travel end-to-end, while MAC headers are rewritten at each Layer-3 hop.</figcaption>
+</figure>
+
+<div class="pyq"><div class="meta">PYQ &middot; Forouzan Concept Question &middot; Protocol Layering Principles (5m)</div>
+<h4>State the two principles of protocol layering and explain logical connections using a three-layer or Internet scenario.</h4>
+<p><strong>Model Exam Answer:</strong></p>
+<p><strong>1. Principle 1 (Bidirectional Symmetry):</strong> Each layer must execute inverse operations in opposite directions (e.g., encapsulation/encryption on send; decapsulation/decryption on receive).</p>
+<p><strong>2. Principle 2 (Identical Peer Objects):</strong> Objects exchanged logically at Layer \(k\) on both endpoints must match identically (messages at Application, segments at Transport, datagrams at Network, frames at Link).</p>
+<p><strong>3. Logical Connections:</strong> Layer \(k\) at the source communicates logically with Layer \(k\) at the destination by encapsulating Layer \(k+1\)'s payload with its own Layer \(k\) header, delegating physical delivery down to Layer 1, and stripping headers symmetrically at the receiver. Intermediate switches terminate at Layer 2 and routers terminate at Layer 3, preserving end-to-end upper-layer encapsulation.</p>
+</div>
+</section>
+      <section class="note-section" id="tcpip-osi">
+<div class="kicker">Forouzan Ch. 2.2–2.5 · Architecture, PDUs, 4 addresses &amp; OSI vs TCP/IP</div>
+<h2 class="section-title">7. TCP/IP 5-layer suite, addressing &amp; OSI 7-layer comparison</h2>
+<p>The modern Internet runs on the <strong>TCP/IP Protocol Suite</strong>, modeled today as five hierarchical layers (Physical, Data Link, Network, Transport, and Application). Originally proposed as four layers (combining Physical and Data Link into Host-to-Network), Forouzan's 5th Edition explicitly splits Physical and Data Link so each physical interface and link protocol maps cleanly.</p>
+
+<figure class="visual-figure" role="group" aria-label="TCP/IP 5-layer protocol architecture, PDUs, and protocols">
+<div class="visual-frame"><svg viewBox="0 0 760 270" class="diagram-svg" role="img" aria-label="TCP/IP 5-Layer Protocol Architecture">
+  <title>TCP/IP 5-Layer Protocol Architecture and PDUs</title>
+  <desc>Five layered protocol stack: Application, Transport, Network, Data Link, and Physical layers with corresponding Data Units and addressing schemes.</desc>
+  <g transform="translate(40, 20)">
+    <rect x="0" y="0" width="220" height="38" rx="6" fill="#fffdf9" stroke="#702d3c" stroke-width="2"/>
+    <text style="font-size:13px;font-size:13px;" x="110" y="24" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="800" fill="#482c2d">5. Application Layer</text>
+
+    <rect x="0" y="46" width="220" height="38" rx="6" fill="#fffdf9" stroke="#702d3c" stroke-width="2"/>
+    <text style="font-size:13px;font-size:13px;" x="110" y="70" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="800" fill="#482c2d">4. Transport Layer</text>
+
+    <rect x="0" y="92" width="220" height="38" rx="6" fill="#fffdf9" stroke="#702d3c" stroke-width="2"/>
+    <text style="font-size:13px;font-size:13px;" x="110" y="116" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="800" fill="#482c2d">3. Network Layer</text>
+
+    <rect x="0" y="138" width="220" height="38" rx="6" fill="#fffdf9" stroke="#702d3c" stroke-width="2"/>
+    <text style="font-size:13px;font-size:13px;" x="110" y="162" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="800" fill="#482c2d">2. Data Link Layer</text>
+
+    <rect x="0" y="184" width="220" height="38" rx="6" fill="#fffdf9" stroke="#702d3c" stroke-width="2"/>
+    <text style="font-size:13px;font-size:13px;" x="110" y="208" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="800" fill="#482c2d">1. Physical Layer</text>
+
+    <rect x="250" y="0" width="190" height="38" rx="6" fill="#efe0d4" stroke="#b88d78" stroke-width="1.5"/>
+    <text style="font-size:12px;font-size:12px;" x="345" y="24" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#702d3c">PDU: Message</text>
+
+    <rect x="250" y="46" width="190" height="38" rx="6" fill="#efe0d4" stroke="#b88d78" stroke-width="1.5"/>
+    <text style="font-size:12px;font-size:12px;" x="345" y="70" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#702d3c">PDU: Segment / User Datagram</text>
+
+    <rect x="250" y="92" width="190" height="38" rx="6" fill="#efe0d4" stroke="#b88d78" stroke-width="1.5"/>
+    <text style="font-size:12px;font-size:12px;" x="345" y="116" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#702d3c">PDU: Datagram / Packet</text>
+
+    <rect x="250" y="138" width="190" height="38" rx="6" fill="#efe0d4" stroke="#b88d78" stroke-width="1.5"/>
+    <text style="font-size:12px;font-size:12px;" x="345" y="162" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#702d3c">PDU: Frame</text>
+
+    <rect x="250" y="184" width="190" height="38" rx="6" fill="#efe0d4" stroke="#b88d78" stroke-width="1.5"/>
+    <text style="font-size:12px;font-size:12px;" x="345" y="208" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#702d3c">PDU: Bits</text>
+
+    <rect x="470" y="0" width="210" height="38" rx="6" fill="#efe0d4" stroke="#b88d78" stroke-width="1.5"/>
+    <text style="font-size:11.5px;font-size:11.5px;" x="575" y="24" text-anchor="middle" font-family="sans-serif" font-size="11.5" fill="#6e574d">HTTP, DNS, SMTP, FTP</text>
+
+    <rect x="470" y="46" width="210" height="38" rx="6" fill="#efe0d4" stroke="#b88d78" stroke-width="1.5"/>
+    <text style="font-size:11.5px;font-size:11.5px;" x="575" y="70" text-anchor="middle" font-family="sans-serif" font-size="11.5" fill="#6e574d">TCP (Reliable) / UDP (Port #)</text>
+
+    <rect x="470" y="92" width="210" height="38" rx="6" fill="#efe0d4" stroke="#b88d78" stroke-width="1.5"/>
+    <text style="font-size:11.5px;font-size:11.5px;" x="575" y="116" text-anchor="middle" font-family="sans-serif" font-size="11.5" fill="#6e574d">IP, ICMP, ARP (Logical IP)</text>
+
+    <rect x="470" y="138" width="210" height="38" rx="6" fill="#efe0d4" stroke="#b88d78" stroke-width="1.5"/>
+    <text style="font-size:11.5px;font-size:11.5px;" x="575" y="162" text-anchor="middle" font-family="sans-serif" font-size="11.5" fill="#6e574d">Ethernet, Wi-Fi (MAC 48-bit)</text>
+
+    <rect x="470" y="184" width="210" height="38" rx="6" fill="#efe0d4" stroke="#b88d78" stroke-width="1.5"/>
+    <text style="font-size:11.5px;font-size:11.5px;" x="575" y="208" text-anchor="middle" font-family="sans-serif" font-size="11.5" fill="#6e574d">Manchester, NRZ, Modulation</text>
+  </g>
+</svg></div>
+<figcaption>Complete 5-layer TCP/IP architecture showing Protocol Data Units (PDUs), representative protocols, and addressing scopes at every layer.</figcaption>
+</figure>
+
+<div class="table-wrap"><table>
+<tr><th>TCP/IP Layer</th><th>PDU Name</th><th>Address Type &amp; Format</th><th>Scope of Delivery</th><th>Core Duties &amp; Key Protocols</th></tr>
+<tr><td><strong>5. Application</strong></td><td>Message</td><td>Specific / Name Address (URL, <code>user@rit.edu</code>)</td><td>Process-to-User / Hostname lookup</td><td>Provides network services directly to users. HTTP/HTTPS, DNS, SMTP, POP3/IMAP, FTP, SSH.</td></tr>
+<tr><td><strong>4. Transport</strong></td><td>Segment (TCP) / User Datagram (UDP)</td><td>Port Address (16-bit integer <code>0–65535</code>)</td><td>End-to-End <strong>Process-to-Process</strong></td><td>Multiplexing/demultiplexing, flow control, congestion control, reliability (TCP), fast datagrams (UDP).</td></tr>
+<tr><td><strong>3. Network (Internet)</strong></td><td>Datagram (Packet)</td><td>Logical IP Address (32-bit IPv4 / 128-bit IPv6)</td><td>End-to-End <strong>Host-to-Host</strong></td><td>Global packetizing, routing (OSPF, BGP, RIP), forwarding, fragmentation, ICMP diagnostics, NAT.</td></tr>
+<tr><td><strong>2. Data Link</strong></td><td>Frame</td><td>Physical / Link MAC Address (48-bit hex)</td><td>Hop-to-Hop <strong>Node-to-Node</strong></td><td>Framing (bit/byte stuffing), error detection (CRC), ARQ flow control, MAC (CSMA/CD, CSMA/CA), ARP.</td></tr>
+<tr><td><strong>1. Physical</strong></td><td>Raw Bits</td><td>None (Electrical/Optical signals)</td><td>Bit-by-bit across single wire/medium</td><td>Converts bits to voltage/light/RF waves; defines bit duration, connectors, guided/unguided media specs.</td></tr>
+</table></div>
+
+<h3 class="subsection-title">The OSI 7-Layer Model &amp; why TCP/IP won commercially</h3>
+<p>Developed by ISO in 1984 as a universal theoretical standard, the <strong>Open Systems Interconnection (OSI)</strong> model splits TCP/IP's Application Layer into three distinct top layers while sharing the lower four:</p>
+<ul>
+<li><strong>Layer 7 — Application:</strong> Enables user applications to access network services (file transfer, web, email).</li>
+<li><strong>Layer 6 — Presentation:</strong> Responsible for <em>translation</em> (character encodings like ASCII/EBCDIC), <em>compression</em> (reducing bit volume), and <em>encryption/decryption</em> (confidentiality).</li>
+<li><strong>Layer 5 — Session:</strong> Establishes, maintains, and synchronizes <em>dialog control</em> (half/full-duplex turns) and inserts <em>synchronization checkpoints</em> into long streams so crashes resume from the last checkpoint rather than byte zero.</li>
+<li><strong>Layers 4–1 (Transport, Network, Data Link, Physical):</strong> Parallel TCP/IP's lower four layers conceptually, though OSI originally mandated connection-oriented Transport only and both connectionless/connection-oriented Network services.</li>
+</ul>
+<p><strong>Memory Mnemonics:</strong> Top-down (L7 &rarr; L1): <em>"All People Seem To Need Data Processing"</em>; Bottom-up (L1 &rarr; L7): <em>"Please Do Not Throw Sausage Pizza Away"</em>.</p>
+
+<div class="table-wrap"><table>
+<tr><th>Comparison Dimension</th><th>OSI 7-Layer Reference Model</th><th>TCP/IP 5-Layer Protocol Suite</th></tr>
+<tr><td><strong>Number of Layers</strong></td><td>7 layers (adds Session L5 and Presentation L6 explicitly).</td><td>5 layers (Application absorbs Session &amp; Presentation duties).</td></tr>
+<tr><td><strong>Design Order</strong></td><td>Model conceived first in committees; protocols designed afterward.</td><td>Protocols (TCP, IP) built &amp; tested in BSD UNIX/ARPANET first; model formalized later.</td></tr>
+<tr><td><strong>Transport Services</strong></td><td>Strictly connection-oriented in core specification.</td><td>Both connection-oriented (TCP) and connectionless (UDP).</td></tr>
+<tr><td><strong>Network Services</strong></td><td>Both connection-oriented and connectionless.</td><td>Strictly connectionless best-effort datagram service (IP).</td></tr>
+<tr><td><strong>Why OSI Failed Commercially</strong></td><td colspan="2">1. TCP/IP was already deployed across UNIX &amp; ARPANET before OSI implementations shipped. 2. Empty/complex Session &amp; Presentation layers added bloat without clear necessity. 3. Flow/error control was needlessly duplicated across multiple OSI layers.</td></tr>
+</table></div>
+
+<div class="deepwalk" id="dw-hop-trace">
+<h3 class="subsection-title">Step-by-step packet trace: Tracking IP, Port &amp; MAC headers from Host A to Server B</h3>
+<p>Client <code>Host A</code> (IP <code>192.168.1.10</code>, MAC <code>AA:AA:AA:AA:AA:AA</code>) sends an HTTP GET request (`Port 51234 -> Port 80`) to Web Server <code>B</code> (IP <code>93.184.216.34</code>, MAC <code>BB:BB:BB:BB:BB:BB</code>) via default gateway Router <code>R1</code> (LAN MAC <code>11:11:11:11:11:11</code>, WAN MAC <code>22:22:22:22:22:22</code>).</p>
+<div class="step"><strong>Step 1 — Encapsulation at Host A:</strong>
+<ul>
+<li>Application produces HTTP GET message; Transport wraps TCP header (<code>SrcPort=51234, DstPort=80</code>) forming a <strong>Segment</strong>.</li>
+<li>Network wraps IP header (<code>SrcIP=192.168.1.10, DstIP=93.184.216.34</code>) forming a <strong>Datagram</strong>.</li>
+<li>Because <code>DstIP</code> is remote, Link layer sets <code>DstMAC = 11:11:11:11:11:11</code> (Router R1's LAN MAC via ARP) and <code>SrcMAC = AA:AA:AA:AA:AA:AA</code>, forming an Ethernet <strong>Frame</strong> with CRC trailer.</li>
+</ul></div>
+<div class="step"><strong>Step 2 — Hop across L2 Switch &amp; Processing at L3 Router R1:</strong>
+<ul>
+<li>Any intermediate L2 switch reads <em>only</em> <code>DstMAC = 11:11:...</code> and forwards the frame untouched to R1.</li>
+<li>Router R1 strips the Ethernet frame, inspects <code>DstIP = 93.184.216.34</code>, decrements <code>TTL</code> by 1, and builds a <em>brand new</em> Link-layer frame for its WAN interface (e.g., <code>SrcMAC = 22:22:...</code>, <code>DstMAC = next hop</code>).</li>
+</ul></div>
+<div class="step"><strong>Step 3 — Decapsulation at Server B:</strong>
+Final router delivers frame with <code>SrcMAC = last-hop router</code>, <code>DstMAC = BB:BB:BB:BB:BB:BB</code>. Server B verifies CRC, strips L2 frame, verifies <code>DstIP</code> matches itself, strips L3 IP header, and delivers the segment via <code>DstPort = 80</code> to the web server process!</div>
+<div class="result"><strong>Golden Rule:</strong> Source &amp; Destination <strong>IP</strong> and <strong>Port</strong> addresses remain constant end-to-end (absent NAT); Source &amp; Destination <strong>MAC</strong> addresses change on every single L3 router hop!</div>
+</div>
+
+<div class="pyq"><div class="meta">PYQ &middot; SEE Feb 2024 Q1a (8m), Q2c (6m) &amp; SEE Jan 2026 Q1c (8m)</div>
+<h4>(a) Enumerate TCP/IP 5-layer functions, encapsulation/decapsulation, and addressing tiers. (b) Discuss OSI 7-layer model and state why OSI lost commercial success vs TCP/IP.</h4>
+<p><strong>Model Exam Answer:</strong></p>
+<p><strong>(a) TCP/IP Functions &amp; Encapsulation:</strong> List all 5 layers (Physical: bits; Data Link: frames/MAC; Network: datagrams/IP/routing; Transport: segments/ports/reliability; Application: user protocols HTTP/DNS/SMTP). <em>Encapsulation</em> adds layer control headers (and L2 trailer) down the sender stack so each layer serves the layer above; <em>Decapsulation</em> strips headers in reverse order at the receiver, enabling modular peer communication via four address levels: Specific (URL/email), Port (16-bit), Logical (IPv4/IPv6), and Physical (48-bit MAC).</p>
+<p><strong>(b) OSI Model &amp; Reasons for Lack of Success:</strong> Draw and explain all 7 layers (Physical, Data Link, Network, Transport, Session [dialog/checkpoints], Presentation [translation/compression/encryption], Application). OSI failed commercially because: (1) TCP/IP had working implementations before OSI protocols were standardized; (2) OSI's Session and Presentation layers saw little practical industry demand; and (3) OSI suffered from bureaucratic complexity and redundant error/flow controls across layers.</p>
+</div>
+</section>
+      <section class="note-section" id="transmission-media">
+<div class="kicker">Forouzan Ch. 7 · Copper cables, optical fiber &amp; wireless propagation</div>
+<h2 class="section-title">8. Physical layer transmission media: Guided &amp; Unguided</h2>
+<p>Transmission media lie strictly <em>below</em> the Physical layer (often called "Layer 0") and provide the physical path carrying electromagnetic energy from transmitter to receiver. Forouzan divides all transmission media into two categories: <strong>Guided (Wired) Media</strong> that confine signals inside physical conductors/waveguides, and <strong>Unguided (Wireless) Media</strong> that radiate electromagnetic waves through free space without physical boundaries.</p>
+
+<h3 class="subsection-title">Guided media: Twisted Pair, Coaxial Cable &amp; Optical Fiber</h3>
+<figure class="visual-figure" role="group" aria-label="Guided media cross-sections: Twisted pair, Coaxial cable, Optical fiber">
+<div class="visual-frame"><svg viewBox="0 0 820 220" role="img" aria-label="Guided Transmission Media: Twisted Pair, Coaxial Cable, and Optical Fiber Total Internal Reflection">
+  <defs>
+    <marker id="u1gd_arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#702d3c"/>
+    </marker>
+  </defs>
+  <text style="font-size:14px;" x="410" y="22" class="vdark" font-weight="bold" font-size="14">Guided Transmission Media: Twisted Pair, Coaxial &amp; Optical Fiber</text>
+
+  <!-- 1. Twisted Pair -->
+  <g transform="translate(25, 40)">
+    <rect x="0" y="0" width="235" height="162" rx="8" fill="#fbf6ee" stroke="#b88d78" stroke-width="1.3"/>
+    <text style="font-size:12.5px;" x="117" y="20" class="vdark" font-weight="bold" font-size="12.5">1. Twisted Pair (UTP/STP)</text>
+    <path d="M 25 65 C 45 45, 65 85, 85 65 C 105 45, 125 85, 145 65 C 165 45, 185 85, 205 65" fill="none" stroke="#702d3c" stroke-width="3"/>
+    <path d="M 25 65 C 45 85, 65 45, 85 65 C 105 85, 125 45, 145 65 C 165 85, 185 45, 205 65" fill="none" stroke="#2f7a53" stroke-width="3"/>
+    <rect x="20" y="96" width="195" height="22" rx="4" fill="#eadbd1" stroke="#986b60"/>
+    <text style="font-size:9.5px;" x="117" y="107" class="vdark" font-size="9.5">Twisting cancels EMI crosstalk</text>
+    <text style="font-size:10px;" x="117" y="142" class="vnote" font-size="10">Cat5e/6/6A (1-10 Gbps, RJ-45)</text>
+  </g>
+
+  <!-- 2. Coaxial Cable -->
+  <g transform="translate(280, 40)">
+    <rect x="0" y="0" width="245" height="162" rx="8" fill="#fbf6ee" stroke="#b88d78" stroke-width="1.3"/>
+    <text style="font-size:12px;" x="122" y="20" class="vdark" font-weight="bold" font-size="12">2. Coaxial Cable (RG-58/59)</text>
+    <rect x="25" y="46" width="195" height="62" rx="10" fill="#986b60"/>
+    <rect x="35" y="54" width="175" height="46" rx="7" fill="#d7e6dc" stroke="#2f7a53" stroke-dasharray="3 2"/>
+    <rect x="45" y="62" width="155" height="30" rx="5" fill="#fbf6ee"/>
+    <rect x="55" y="73" width="135" height="8" rx="3" fill="#702d3c"/>
+    <text style="font-size:10px;" x="122" y="126" class="vdark" font-size="10">Core + Dielectric + Shield + Jacket</text>
+    <text style="font-size:10px;" x="122" y="145" class="vnote" font-size="10">50-ohm Ethernet / 75-ohm CATV</text>
+  </g>
+
+  <!-- 3. Optical Fiber -->
+  <g transform="translate(545, 40)">
+    <rect x="0" y="0" width="250" height="162" rx="8" fill="#fbf6ee" stroke="#b88d78" stroke-width="1.3"/>
+    <text style="font-size:12px;" x="125" y="20" class="vdark" font-weight="bold" font-size="12">3. Optical Fiber (n1 &gt; n2)</text>
+    <!-- Cladding -->
+    <rect x="20" y="46" width="210" height="62" rx="4" fill="#eadbd1" stroke="#986b60"/>
+    <!-- Core -->
+    <rect x="20" y="60" width="210" height="34" fill="#d7e6dc" stroke="#2f7a53"/>
+    <!-- Total Internal Reflection Ray -->
+    <polyline points="22,82 70,62 125,92 180,62 224,84" fill="none" stroke="#702d3c" stroke-width="2.4" marker-end="url(#u1gd_arr)"/>
+    <text style="font-size:9.5px;" x="125" y="124" class="vdark" font-size="9.5">Total Internal Reflection (theta_i &gt; theta_c)</text>
+    <text style="font-size:9.5px;" x="125" y="143" class="vnote" font-size="9.5">Single-Mode (~9 um) vs Multimode (50 um)</text>
+  </g>
+</svg></div>
+<figcaption>Guided media structures: differential noise cancellation in Twisted Pair, shielded multi-layer Coaxial cable, and Total Internal Reflection inside Optical Fiber.</figcaption>
+</figure>
+
+<ul>
+<li><strong>1. Twisted-Pair Cable (UTP vs STP):</strong> Consists of two insulated copper conductors twisted together in a helix. <em>Why twist?</em> If two wires remained parallel, one wire would lie closer to external noise/EMI sources than the other, picking up unequal interference. Twisting ensures both wires swap positions regularly so each picks up virtually identical noise, which the differential receiver cancels cleanly!
+  <ul>
+  <li><strong>UTP (Unshielded Twisted Pair):</strong> Relies purely on twist pitch to reject crosstalk; ubiquitous in Ethernet LANs via 8-pin <code>RJ-45</code> connectors. EIA/TIA categories include <strong>Cat5e</strong> (100 MHz, 1 Gbps), <strong>Cat6</strong> (250 MHz, 1–10 Gbps up to 55 m), and <strong>Cat6A</strong> (500 MHz, full 10 Gbps at 100 m).</li>
+  <li><strong>STP (Shielded Twisted Pair):</strong> Adds an outer braided foil shield around wire pairs to suppress high-EMI industrial interference at higher cost and bulk.</li>
+  </ul>
+</li>
+<li><strong>2. Coaxial Cable:</strong> Carries higher-frequency signals than UTP using a central solid copper core surrounded by an insulating dielectric layer, an outer braided/foil metallic shield (acting both as second conductor and noise shield), and an outer plastic jacket. Common standards connected via <code>BNC</code> connectors include <strong>RG-58</strong> (<code>50 ohms</code>, legacy Thinnet Ethernet) and <strong>RG-59 / RG-6</strong> (<code>75 ohms</code>, Cable TV and broadband modems). Attenuation rises sharply with frequency, limiting unamplified spans.</li>
+<li><strong>3. Optical Fiber Cable:</strong> Transmits pulses of light through an ultra-pure silica glass or plastic <strong>core</strong> surrounded by a lower-refractive-index <strong>cladding</strong> (\(n_{\text{core}} > n_{\text{clad}}\)) and protective jacket. When a light ray strikes the core-cladding boundary at an incidence angle \(\theta_i\) exceeding the <strong>critical angle</strong> \(\theta_c = \arcsin(n_2/n_1)\), it undergoes <strong>Total Internal Reflection (TIR)</strong> and bounces cleanly down the fiber for tens of kilometers with tiny attenuation (<code>~0.2 dB/km</code> at <code>1550 nm</code>)!
+  <ul>
+  <li><strong>Multimode Step-Index:</strong> Wide core (<code>50–62.5 um</code>), abrupt refractive index jump at cladding; multiple ray angles travel different path lengths causing <em>modal dispersion</em> (pulse spreading), limiting bandwidth/distance (LED source).</li>
+  <li><strong>Multimode Graded-Index:</strong> Core refractive index tapers smoothly highest at center and lowest near cladding, curving rays continuously so outer paths speed up and arrive synchronized—reducing dispersion.</li>
+  <li><strong>Single-Mode Fiber:</strong> Extremely narrow core (<code>8–10 um</code>) paired with a coherent <strong>Laser Diode (LD)</strong> forces light into one axial ray straight down the center, supporting multi-Tbps long-haul submarine and backbone links over 100+ km without repeaters!</li>
+  </ul>
+</li>
+</ul>
+
+<div class="table-wrap"><table>
+<tr><th>Guided Medium</th><th>Signal Type</th><th>Typical Max Span (Unrepeated)</th><th>EMI Immunity &amp; Attenuation</th><th>Primary Applications</th></tr>
+<tr><td><strong>UTP (Cat5e/6/6A)</strong></td><td>Differential voltage</td><td>100 m (Ethernet standard)</td><td>Moderate (via twist cancellation); high attenuation at &gt;100 MHz</td><td>Office Ethernet LANs, DSL, structured campus cabling</td></tr>
+<tr><td><strong>Coaxial (RG-58/59)</strong></td><td>High-freq electrical</td><td>185–500 m (data) / few km</td><td>Good (braided outer shield)</td><td>Cable TV broadband (DOCSIS), CCTV, RF antenna feeds</td></tr>
+<tr><td><strong>Multimode Fiber</strong></td><td>LED / VCSEL light pulses</td><td>300 m – 2 km</td><td><strong>100% Immune to EMI</strong>; low loss (~2–3 dB/km at 850 nm)</td><td>Data center racks, campus building backbones</td></tr>
+<tr><td><strong>Single-Mode Fiber</strong></td><td>Laser Diode (LD)</td><td>40 – 100+ km</td><td><strong>100% Immune to EMI</strong>; ultra-low loss (~0.2 dB/km at 1550 nm)</td><td>Telecom backbones, FTTH, transoceanic cables</td></tr>
+</table></div>
+
+<h3 class="subsection-title">Unguided (wireless) media: Radio, Microwave &amp; Infrared</h3>
+<p>Unguided media broadcast electromagnetic waves through air/vacuum (<code>3 kHz</code> to <code>400 THz</code>) via antennas using three propagation modes depending on frequency: <strong>Ground Propagation</strong> (`< 2 MHz` hugging Earth's curvature), <strong>Sky Propagation</strong> (<code>2–30 MHz</code> bouncing off the ionosphere around the globe), and <strong>Line-of-Sight (LoS) Propagation</strong> (`> 30 MHz` traveling strictly in straight lines between elevated antennas).</p>
+
+<figure class="visual-figure" role="group" aria-label="Unguided wireless propagation modes">
+<div class="visual-frame"><svg viewBox="0 0 820 205" role="img" aria-label="Unguided Wireless Propagation: Ground Wave, Sky Wave Ionosphere, and Line of Sight">
+  <defs>
+    <marker id="u1ug_arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#702d3c"/>
+    </marker>
+    <marker id="u1ug_arrg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#2f7a53"/>
+    </marker>
+  </defs>
+  <text style="font-size:14px;" x="410" y="22" class="vdark" font-weight="bold" font-size="14">Unguided Media Propagation Modes: Radio, Microwave &amp; Infrared</text>
+
+  <!-- 1. Ground Propagation -->
+  <g transform="translate(25, 38)">
+    <rect x="0" y="0" width="245" height="150" rx="8" fill="#fbf6ee" stroke="#b88d78" stroke-width="1.3"/>
+    <text style="font-size:12px;" x="122" y="20" class="vdark" font-weight="bold" font-size="12">1. Ground Propagation (&lt; 2 MHz)</text>
+    <path d="M 20 118 Q 122 86 225 118" fill="none" stroke="#986b60" stroke-width="2.5"/>
+    <path d="M 40 105 Q 122 72 205 105" fill="none" stroke="#702d3c" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#u1ug_arr)"/>
+    <circle cx="40" cy="108" r="5" fill="#702d3c"/><circle cx="205" cy="108" r="5" fill="#2f7a53"/>
+    <text style="font-size:10.5px;" x="122" y="136" class="vnote" font-size="10.5">AM Radio follows Earth curvature</text>
+  </g>
+
+  <!-- 2. Sky Propagation -->
+  <g transform="translate(287, 38)">
+    <rect x="0" y="0" width="245" height="150" rx="8" fill="#fbf6ee" stroke="#b88d78" stroke-width="1.3"/>
+    <text style="font-size:12px;" x="122" y="20" class="vdark" font-weight="bold" font-size="12">2. Sky Propagation (2–30 MHz)</text>
+    <rect x="20" y="34" width="205" height="16" rx="4" fill="#d7e6dc" stroke="#2f7a53"/>
+    <text style="font-size:9.5px;" x="122" y="42" class="vlabel" font-size="9.5" text-anchor="middle">Ionosphere Reflects HF Waves</text>
+    <path d="M 20 118 Q 122 98 225 118" fill="none" stroke="#986b60" stroke-width="2.5"/>
+    <polyline points="40,108 122,50 205,108" fill="none" stroke="#702d3c" stroke-width="2" marker-end="url(#u1ug_arr)"/>
+    <text style="font-size:10.5px;" x="122" y="136" class="vnote" font-size="10.5">HF Amateur &amp; Shortwave Radio</text>
+  </g>
+
+  <!-- 3. Line-of-Sight -->
+  <g transform="translate(550, 38)">
+    <rect x="0" y="0" width="245" height="150" rx="8" fill="#fbf6ee" stroke="#b88d78" stroke-width="1.3"/>
+    <text style="font-size:12px;" x="122" y="20" class="vdark" font-weight="bold" font-size="12">3. Line-of-Sight (&gt; 30 MHz)</text>
+    <line x1="40" y1="70" x2="40" y2="115" stroke="#482c2d" stroke-width="3"/>
+    <line x1="205" y1="70" x2="205" y2="115" stroke="#482c2d" stroke-width="3"/>
+    <line x1="45" y1="72" x2="198" y2="72" stroke="#2f7a53" stroke-width="2.2" marker-end="url(#u1ug_arrg)"/>
+    <circle cx="122" cy="44" r="10" fill="#702d3c"/>
+    <text style="font-size:8px;" x="122" y="44" class="vtext" font-size="8">SAT</text>
+    <line x1="44" y1="68" x2="112" y2="48" stroke="#702d3c" stroke-width="1.4" stroke-dasharray="3 2"/>
+    <line x1="132" y1="48" x2="200" y2="68" stroke="#702d3c" stroke-width="1.4" stroke-dasharray="3 2"/>
+    <text style="font-size:10.5px;" x="122" y="136" class="vnote" font-size="10.5">VHF/UHF, Parabolic Microwaves, IR</text>
+  </g>
+</svg></div>
+<figcaption>Three wireless propagation regimes: Ground waves follow Earth curvature, Sky waves reflect off the ionosphere, and Line-of-Sight beams travel straight between towers or satellites.</figcaption>
+</figure>
+
+<div class="table-wrap"><table>
+<tr><th>Wireless Band</th><th>Frequency Spectrum</th><th>Propagation &amp; Antenna Pattern</th><th>Key Characteristics &amp; Applications</th></tr>
+<tr><td><strong>Radio Waves</strong></td><td><code>3 kHz – 1 GHz</code></td><td><strong>Omnidirectional</strong> (Ground / Sky / LoS); antenna broadcasts equally in all directions.</td><td>Penetrates walls easily; good for long-range multicasting (AM/FM radio, maritime, paging, cordless phones), though subject to interference across shared bands.</td></tr>
+<tr><td><strong>Microwaves</strong></td><td><code>1 GHz – 300 GHz</code></td><td><strong>Unidirectional</strong> Line-of-Sight; narrow beams via <em>Parabolic Dish</em> or <em>Horn</em> antennas.</td><td>Requires precise antenna alignment; rain fade above 10 GHz; enables cellular towers, Wi-Fi (2.4/5 GHz), terrestrial point-to-point relays, and GEO/LEO satellites.</td></tr>
+<tr><td><strong>Infrared</strong></td><td><code>300 GHz – 400 THz</code></td><td><strong>Short-Range Line-of-Sight</strong>; cannot penetrate solid walls!</td><td>High bandwidth in unlicensed spectrum; wall opacity provides built-in room-level security/isolation without adjacent-room interference (TV remotes, IrDA).</td></tr>
+</table></div>
+
+<div class="deepwalk" id="dw-fiber-physics">
+<h3 class="subsection-title">Step-by-step worked numerical: Optical Fiber critical angle &amp; link budget vs UTP</h3>
+<p>A single-mode silica optical fiber has core refractive index \(n_1 = 1.48\) and cladding index \(n_2 = 1.46\), with attenuation <code>0.25 dB/km</code>. Compare its critical angle and 40 km power loss against Cat6 UTP (<code>~20 dB per 100 m</code> at 100 MHz).</p>
+<div class="step"><strong>Step 1 — Critical Angle for Total Internal Reflection (Snell's Law):</strong>
+\[\sin\theta_c = \frac{n_2}{n_1} = \frac{1.46}{1.48} = 0.98649 \implies \theta_c = \arcsin(0.98649) \approx \mathbf{80.57^\circ}\]
+Every light ray striking the core-cladding wall at \(\theta_i &gt; 80.57^\circ\) (grazing within \(9.43^\circ\) of the fiber axis!) reflects completely back into the core with zero refraction loss.</div>
+<div class="step"><strong>Step 2 — 40 km Optical Fiber Link Power Loss (<code>P_in = 2 mW</code>):</strong>
+<ul>
+<li>Total attenuation over 40 km: \(40\text{ km} \times (-0.25\text{ dB/km}) = \mathbf{-10\text{ dB}}\).</li>
+<li>Output power: \(-10 = 10\log_{10}(P_{\text{out}}/2) \implies P_{\text{out}} = 2 \times 10^{-1} = \mathbf{0.20\text{ mW}}\) (easily detected without any intermediate repeater!).</li>
+</ul></div>
+<div class="step"><strong>Step 3 — Contrast with UTP Copper:</strong> Over just <code>1 km</code> (<code>10 x 100 m</code>), Cat6 suffers <code>200 dB</code> attenuation (<code>10^-20</code> power remaining!), requiring active Ethernet switches/repeaters every 100 m!</div>
+<div class="result"><strong>Engineering Conclusion:</strong> Optical fiber delivers orders-of-magnitude lower attenuation, total EMI immunity, and vastly higher bandwidth-distance product than copper media.</div>
+</div>
+
+<div class="pyq"><div class="meta">PYQ &middot; Forouzan Ch. 7 Exam Standard Questions (6m–8m)</div>
+<h4>(a) Compare UTP, Coaxial Cable, and Optical Fiber across construction, EMI immunity, and bandwidth; distinguish Single-Mode vs Multimode fiber. (b) Compare Radio Waves, Microwaves, and Infrared unguided media.</h4>
+<p><strong>Model Exam Answer:</strong></p>
+<p><strong>(a) Guided Media:</strong> <em>UTP</em> twists insulated copper pairs to cancel crosstalk (<code>100 m</code> span, low cost, sensitive to strong EMI); <em>Coaxial</em> surrounds a copper core with dielectric and braided shield (<code>RG-58</code>/<code>RG-59</code>, higher frequency &amp; shielding); <em>Optical Fiber</em> guides light via Total Internal Reflection inside a glass core/cladding (`n1 > n2<code>), achieving total EMI immunity, negligible crosstalk, and </code>~0.2 dB/km` loss. <em>Multimode</em> (wider 50 um core, LED) suffers modal dispersion over &gt;2 km, whereas <em>Single-Mode</em> (8–10 um core, laser) guides one axial mode for 100+ km links.</p>
+<p><strong>(b) Unguided Media:</strong> <em>Radio waves</em> (<code>3 kHz–1 GHz</code>) propagate omnidirectionally via ground/sky waves and penetrate buildings (broadcast/AM/FM); <em>Microwaves</em> (<code>1–300 GHz</code>) use directional parabolic/horn Line-of-Sight beams requiring aligned towers or satellites (cellular, Wi-Fi, satellite links); <em>Infrared</em> (<code>300 GHz–400 THz</code>) operates short-range indoors because walls block IR, preventing cross-room interference.</p>
 </div>
 </section>
       <section class="note-section" id="revision">
-<h2 class="section-title">6. Unit I PYQ map and final checklist</h2>
+<div class="kicker">Exam quick-check &amp; formula sheet</div>
+<h2 class="section-title">9. Unit I PYQ map and final checklist</h2>
 <div class="table-wrap"><table>
-<tr><th>Exam Paper &amp; Question</th><th>Topic Covered</th><th>Must-Verify Formula / Diagram</th></tr>
-<tr><td>Feb 2024 Q1a,b, 2c; 2025 Q1a,b, 2a; Jan 2026 Q1a,c</td><td>5 Components, Topologies, OSI vs TCP/IP</td><td>Links \(N(N-1)/2\); draw layered encapsulation + compare 5 vs 7 layers</td></tr>
-<tr><td>Feb 2024 Q2a,b; 2025 Q2b,c; Jan 2026 Q1b,2b,2c</td><td>Impairments, dB loss, Propagation/Trans Time, Nyquist/Shannon</td><td>\(\mathrm{dB}=10\log_{10}(P_2/P_1)\), \(2B\log_2 L\), \(B\log_2(1+\mathrm{SNR})\)</td></tr>
-<tr><td>Feb 2024 Q1c; 2025 Q1c; Jan 2026 Q2a</td><td>Line Coding (<code>NRZ-L/I</code>, <code>RZ</code>, <code>Manchester</code>, <code>AMI</code>, <code>Pseudoternary</code>)</td><td>Verify mid-bit transitions &amp; alternating polarity on every <code>1</code> or <code>0</code></td></tr>
+<tr><th>Exam Paper &amp; Question</th><th>Topic Covered</th><th>Must-Verify Diagram / Formula</th></tr>
+<tr><td>SEE Feb/Mar 2025 Q1a; Jan 2026 Q1a</td><td>Data Comm Components &amp; Characteristics</td><td>Draw 5-component diagram; explain Delivery, Accuracy, Timeliness, Jitter</td></tr>
+<tr><td>SEE Feb 2024 Q1b; 2025 Q1b, Q2a; CIE-1 Q2a</td><td>Mesh, Star, Bus, Ring &amp; Hybrid Topologies</td><td>Links \(n(n-1)/2\), ports \(n-1\), single-link failure impact, Star+3 Bus sketch</td></tr>
+<tr><td>SEE Feb 2024 Q1a, Q2c; Jan 2026 Q1c</td><td>TCP/IP 5-Layer vs OSI 7-Layer &amp; Addressing</td><td>PDU names, 4 addressing tiers, why OSI failed commercially</td></tr>
+<tr><td>SEE Feb 2024 Q2a, Q2b; 2025 Q2b, Q2c; Jan 2026 Q1b, Q2b, Q2c; CIE-1 Q1a</td><td>Impairments, dB Loss, Latency, Nyquist &amp; Shannon</td><td>\(\mathrm{dB}=10\log_{10}(P_2/P_1)\), \(2B\log_2 L\), \(B\log_2(1+\mathrm{SNR})\), \(\mathrm{BDP}=R\cdot T_{\text{prop}}\)</td></tr>
+<tr><td>Forouzan Ch. 7 Exam Bank</td><td>Guided (UTP/Coax/Fiber) &amp; Unguided (Radio/Microwave/IR)</td><td>Total Internal Reflection \(\theta_c=\arcsin(n_2/n_1)\); Ground/Sky/LoS propagation</td></tr>
 </table></div>
 <h3 class="subsection-title">Final self-check</h3>
 <ol>
-<li>Compare Mesh vs Star links and failure modes for \(N=5\) nodes.</li>
-<li>Explain encapsulation/decapsulation across TCP/IP's 5 layers and list why OSI lost adoption.</li>
-<li>Compute signal power loss over 10 km at \(-3\text{ dB/km}\) and combined Shannon/Nyquist levels.</li>
-<li>Plot NRZ-L, NRZ-I, Manchester, Differential Manchester, AMI, and Pseudoternary for <code>010110111</code>.</li>
+<li>Sketch the 5 components of data communication and compare Simplex, Half-Duplex, and Full-Duplex flow.</li>
+<li>Derive link count and I/O ports for \(n=5\) Mesh vs Star topologies and draw a Star-backbone + 3-Bus hybrid topology.</li>
+<li>Compute end-to-end delay comparing Circuit Switching vs pipelined Packet Switching across \(k\) hops.</li>
+<li>Solve cable attenuation in dB, combined Shannon + Nyquist \(L\) numericals, and fiber critical angle \(\theta_c\).</li>
+<li>Trace how IP/Port stay invariant end-to-end while MAC addresses change at every router hop across TCP/IP's 5 layers.</li>
 </ol>
 </section>
 

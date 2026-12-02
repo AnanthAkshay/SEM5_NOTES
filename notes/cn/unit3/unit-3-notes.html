@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Unit 3: Network Layer (IPv4, Datagram, ICMP & Routing) | CN Notes | SEM 5 ISE</title>
-  <meta name="description" content="Complete syllabus-aligned study notes for Computer Networks (24IS53) Unit 3: Network layer services, congestion control, IPv4 classful/CIDR/VLSM/NAT, IPv4 header, fragmentation, ICMP, Distance Vector, Link State & DVMRP with 2023-2026 solved PYQs.">
+  <title>Unit 3: Network Layer (IPv4, NAT, ICMP & Routing) | CN Notes | SEM 5 ISE</title>
+  <meta name="description" content="Textbook-depth notes for Computer Networks (24IS53) Unit 3: Network layer services, Datagram vs VC, Delay/BDP/Congestion, IPv4 Classful/CIDR/VLSM, DHCP & NAT/NAPT, IPv4 Header & Fragmentation, ICMPv4, and Distance Vector/Dijkstra/BGP/DVMRP routing.">
 
   <!-- Prevent Theme Flash -->
   <script>
@@ -85,11 +85,14 @@
         <ol class="toc-list">
           <li class="toc-item"><a href="#study-guide" class="toc-link">How to use this guide</a></li>
           <li class="toc-item"><a href="#overview" class="toc-link">1. Unit III overview</a></li>
-          <li class="toc-item"><a href="#services-congestion" class="toc-link">2. Network layer services, switching & congestion control</a></li>
-          <li class="toc-item"><a href="#ipv4-nat" class="toc-link">3. IPv4 addressing (Classful, CIDR, VLSM & NAT)</a></li>
-          <li class="toc-item"><a href="#datagram-icmp" class="toc-link">4. IPv4 datagram format, fragmentation & ICMP</a></li>
-          <li class="toc-item"><a href="#routing" class="toc-link">5. Routing algorithms (Distance Vector, Link State & DVMRP)</a></li>
-          <li class="toc-item"><a href="#revision" class="toc-link">6. Unit III PYQ map & checklist</a></li>
+          <li class="toc-item"><a href="#services-switching" class="toc-link">2. Network layer services, switching, performance & congestion</a></li>
+          <li class="toc-item"><a href="#ipv4-addressing" class="toc-link">3. IPv4 addressing: Classful, Special Blocks & Classless CIDR</a></li>
+          <li class="toc-item"><a href="#subnetting-vlsm" class="toc-link">4. Equal subnetting, multi-tier VLSM & ISP block allocation</a></li>
+          <li class="toc-item"><a href="#dhcp-nat" class="toc-link">5. DHCP (DORA) & Network Address Translation (NAT / NAPT)</a></li>
+          <li class="toc-item"><a href="#ipv4-header-frag" class="toc-link">6. IPv4 datagram format, fragmentation & hex header decoding</a></li>
+          <li class="toc-item"><a href="#icmp-arp" class="toc-link">7. ICMPv4 diagnostics (Error/Query, Traceroute) & ARP/RARP context</a></li>
+          <li class="toc-item"><a href="#routing-algorithms" class="toc-link">8. Unicast routing (Bellman-Ford, Dijkstra, BGP) & multicast DVMRP</a></li>
+          <li class="toc-item"><a href="#revision" class="toc-link">9. Unit III PYQ map & checklist</a></li>
         </ol>
       </nav>
     </aside>
@@ -97,9 +100,9 @@
 
     <main class="notes-main" id="main-content">
       <header class="notes-header-card" id="hero">
-        <div class="header-mono-label">24IS53 &middot; UNIT 3 &middot; ~60 min read</div>
-        <h1 class="notes-headline">Network Layer: IPv4, Datagram, ICMP &amp; Routing</h1>
-        <p class="notes-subheadline">Switching &amp; Congestion Control &middot; IPv4 CIDR, VLSM &amp; NAT &middot; IPv4 Datagram Header, Fragmentation &amp; ICMP &middot; Distance Vector, Link State &amp; DVMRP.</p>
+        <div class="header-mono-label">24IS53 &middot; UNIT 3 &middot; ~65 min read</div>
+        <h1 class="notes-headline">Network Layer: IPv4, NAT, ICMP &amp; Routing</h1>
+        <p class="notes-subheadline">Services &amp; Switching &middot; Classful, CIDR &amp; VLSM &middot; DHCP &amp; NAPT &middot; IPv4 Header, Multi-Hop Fragmentation &amp; ICMPv4 &middot; Bellman-Ford, Dijkstra, BGP &amp; DVMRP.</p>
 
         <div class="syllabus-card">
           <div class="syllabus-header-row">
@@ -107,9 +110,10 @@
             <span>OFFICIAL SYLLABUS TOPICS COVERED</span>
           </div>
           <ul class="syllabus-list">
-            <li><strong>Services &amp; Congestion:</strong> Network layer services, Datagram vs Virtual Circuit switching, open-loop &amp; closed-loop congestion control.</li>
-            <li><strong>IPv4 &amp; NAT:</strong> Classful &amp; classless (CIDR/VLSM) addressing, NAT, IPv4 datagram format, fragmentation, IP options &amp; ICMP messages.</li>
-            <li><strong>Routing Algorithms:</strong> Distance Vector Routing (Bellman-Ford + two-node stability), Link State (Dijkstra) &amp; Multicast Distance Vector (DVMRP).</li>
+            <li><strong>Services &amp; Congestion:</strong> Packetizing, Routing vs Forwarding, Datagram vs Virtual-Circuit switching, Delay/Throughput/Loss/BDP, Open/Closed-loop congestion &amp; traffic shaping.</li>
+            <li><strong>IPv4, VLSM, DHCP &amp; NAT:</strong> Classful A–E, Classless CIDR (`/n`), Equal Subnetting &amp; VLSM numericals, DHCP DORA, RFC 1918 Private IPs &amp; NAPT translation.</li>
+            <li><strong>IPv4 Datagram, Fragmentation &amp; ICMP:</strong> 20–60B RFC 791 header, Hex decoding, Multi-hop MTU alignment (`8B`), ICMPv4 error/query diagnostics (`traceroute`) &amp; ARP context.</li>
+            <li><strong>Routing Algorithms:</strong> Distance Vector (Bellman-Ford, Count-to-Infinity, Split Horizon/Poison Reverse), Link State (Dijkstra SPF), Path Vector (BGP) &amp; Multicast DVMRP.</li>
           </ul>
         </div>
         <div class="source-links-card">
@@ -120,183 +124,1033 @@
 
       
       <section class="note-section" id="study-guide">
-<div class="kicker">24IS53 · Complete Unit III Syllabus</div>
+<div class="kicker">24IS53 &middot; Complete Unit III Textbook &amp; Exam Guide</div>
 <h2 class="section-title">How to use this guide</h2>
-<p>Unit III covers the entire <strong>24IS53 Network Layer syllabus</strong>: <strong>Network Services &amp; Congestion Control</strong> &rarr; <strong>IPv4 Classful/Classless Addressing (CIDR, VLSM) &amp; NAT</strong> &rarr; <strong>IPv4 Datagram Format, Fragmentation &amp; ICMP</strong> &rarr; <strong>Routing Algorithms (Distance Vector, Count-to-Infinity, Dijkstra Link State &amp; DVMRP)</strong>.</p>
-<div class="callout good"><strong>Subnetting &amp; Hex header checklist:</strong> Remember the three CIDR block rules (contiguous, size \(=2^k\), first address divisible by \(2^k\)), convert IPv4 hex headers to 4-bit nibbles (especially Version <code>4</code>, IHL \(\times 4\) bytes, Flags <code>DF/MF</code>, Fragment Offset \(\times 8\) bytes, TTL), and work Dijkstra &amp; Bellman-Ford tables step by step!</div>
-<span class="tag">CIDR &amp; VLSM</span><span class="tag">NAT Translation</span><span class="tag">IPv4 Header &amp; ICMP</span><span class="tag">Dijkstra &amp; Bellman-Ford</span><span class="tag">DVMRP Multicast</span>
+<p>Unit III covers the entire <strong>Network Layer syllabus for 24IS53 Computer Networks</strong> (Behrouz A. Forouzan, <em>Data Communications and Networking</em>, 5th Edition, Chapters 18–22): <strong>Network Layer Services, Packet Switching &amp; Performance/Congestion</strong> &rarr; <strong>IPv4 Classful, Special &amp; Classless CIDR Addressing</strong> &rarr; <strong>Equal Subnetting, Multi-Tier VLSM &amp; ISP Block Allocation</strong> &rarr; <strong>DHCP &amp; Network Address Translation (NAT/NAPT)</strong> &rarr; <strong>IPv4 20–60B Datagram Format, Fragmentation &amp; Hex Header Decoding</strong> &rarr; <strong>ICMPv4 Diagnostics &amp; ARP/RARP Context</strong> &rarr; <strong>Unicast Routing (Distance Vector Bellman-Ford, Link-State Dijkstra, BGP Path Vector) &amp; Multicast DVMRP</strong>.</p>
+<div class="callout good"><strong>Five Golden Rules for Full Marks in Unit III:</strong> (1) Check all three CIDR block laws (contiguous, power of 2, first address divisible by \(2^{32-n}\)); (2) Sort VLSM subnet requests strictly <strong>largest to smallest</strong> so power-of-2 boundaries align naturally; (3) Remember IPv4 <code>IHL</code> counts <strong>4-byte</strong> words while <code>Fragment Offset</code> counts <strong>8-byte</strong> blocks; (4) Never trigger an ICMP error message for an ICMP error, broadcast/multicast packet, or non-zero fragment; (5) Trace every Dijkstra and Bellman-Ford table update explicitly iteration by iteration!</div>
+<span class="tag">Datagram vs VC</span><span class="tag">CIDR &amp; VLSM</span><span class="tag">DHCP &amp; NAT/NAPT</span><span class="tag">IPv4 Header &amp; Fragmentation</span><span class="tag">ICMPv4 &amp; Traceroute</span><span class="tag">Bellman-Ford, Dijkstra &amp; DVMRP</span>
 </section>
       <section class="note-section" id="overview">
-<div class="kicker">CO3 · Host-to-host delivery &amp; routing</div>
+<div class="kicker">CO3 &middot; Logical addressing, packet delivery &amp; dynamic routing</div>
 <h2 class="section-title">1. Unit III overview</h2>
+<p>While the Data Link Layer moves frames across one single physical link using 48-bit MAC addresses, the <strong>Network Layer (Layer 3)</strong> delivers individual packets <strong>host-to-host</strong> across arbitrarily many interconnected heterogeneous LANs and WANs. Routers sitting at network boundaries strip incoming Layer-2 frames, examine the 32-bit IPv4 destination address, query forwarding tables populated by dynamic routing protocols, decrement Time-to-Live, fragment if outgoing MTU demands, and encapsulate the datagram into a fresh Layer-2 frame for the next hop.</p>
 <div class="table-wrap"><table>
-<tr><th>Syllabus Module</th><th>Topics Covered</th><th>Core Exam Numericals</th></tr>
-<tr><td><strong>Services &amp; Congestion</strong></td><td>Packetizing/Forwarding/Routing, Datagram vs Virtual Circuit, Open/Closed-loop Congestion</td><td>Compare VC setup/teardown vs Datagram routing tables; Token/Leaky bucket</td></tr>
-<tr><td><strong>IPv4 &amp; NAT</strong></td><td>Classful A–E, CIDR prefix masks, Subnetting, VLSM block allocation, Single-IP NAT</td><td>ISP block division (<code>211.17.180.0/24</code>, <code>120.50.0.0/16</code>, <code>198.16.0.0/16</code>)</td></tr>
-<tr><td><strong>Datagram, Frag &amp; ICMP</strong></td><td>20–60B IPv4 header, IHL/Flags/Offset/Checksum/TTL, Options, ICMP Error &amp; Query msgs</td><td>Decode 20-byte Hex header (<code>45 00 00 54...</code>), compute header checksum &amp; fragments</td></tr>
-<tr><td><strong>Routing Algorithms</strong></td><td>Bellman-Ford Distance Vector, Two-Node Instability, Dijkstra Link State, DVMRP</td><td>Build routing table updates &amp; trace SPT shortest paths (<code>A..F</code> graph)</td></tr>
+<tr><th>Syllabus Module</th><th>Topics Covered</th><th>Key Formulas &amp; Exam Deliverables</th></tr>
+<tr><td><strong>1. Services, Switching &amp; Performance</strong></td><td>Packetizing, Routing vs Forwarding, Datagram vs Virtual Circuit, Delay, Throughput, Loss, Open/Closed-Loop Congestion, Leaky &amp; Token Bucket</td><td>\(d_{\text{nodal}} = d_{\text{proc}} + d_{\text{queue}} + d_{\text{trans}} + d_{\text{prop}}\), \(\mathrm{BDP} = R \cdot d_{\text{prop}}\), Token burst \(S = C/(M-r)\)</td></tr>
+<tr><td><strong>2. IPv4 Addressing &amp; CIDR</strong></td><td>Binary/Dotted/Hex notation, Classful A–E &amp; depletion, Special blocks (<code>0.0.0.0</code>, <code>127/8</code>, RFC 1918), CIDR masks, Supernetting &amp; LPM</td><td>Block size \(N = 2^{32-n}\), Usable hosts \(2^{32-n}-2\), Network = <code>IP AND Mask</code>, Broadcast = <code>IP OR ~Mask</code></td></tr>
+<tr><td><strong>3. Subnetting &amp; VLSM</strong></td><td>Equal-prefix subnet splitting, Variable-Length Subnet Masking (VLSM), ISP multi-group hierarchical allocation</td><td>Sort descending; borrow \(s = \lceil \log_2 K \rceil\) bits; exact allocation of <code>211.17.180.0/24</code>, <code>120.50.0.0/16</code>, <code>198.16.0.0/16</code></td></tr>
+<tr><td><strong>4. DHCP &amp; NAT / NAPT</strong></td><td>RARP &rarr; BOOTP &rarr; DHCP 4-step DORA + Relay Agent; Static, Dynamic Pool &amp; Port-Overloaded NAPT</td><td>Draw 5-column NAT translation table mapping multiple LAN <code>(IP:Port)</code> pairs onto one WAN IP</td></tr>
+<tr><td><strong>5. IPv4 Header, Frag &amp; ICMP</strong></td><td>20–60 B RFC 791 header, Checksum, Multi-hop MTU Fragmentation (<code>DF</code>/<code>MF</code>/Offset), ICMPv4 5 error &amp; query types, <code>traceroute</code>, ARP context</td><td>Decode 20B Hex header (<code>45 00 00 54 ...</code>), verify 8-byte payload alignment, trace TTL=1,2,3 probes</td></tr>
+<tr><td><strong>6. Unicast &amp; Multicast Routing</strong></td><td>Distance Vector (Bellman-Ford, Count-to-Infinity, Split Horizon, Poison Reverse), Link State (Dijkstra SPF), Path Vector (BGP), DVMRP</td><td>\(D_x(y) = \min_v \{c(x,v) + D_v(y)\}\); trace 6-node Dijkstra SPT &amp; DVMRP RPF/RPB/RPM</td></tr>
 </table></div>
 </section>
-      <section class="note-section" id="services-congestion">
-<div class="kicker">Datagram vs Virtual Circuit &amp; open/closed-loop policies</div>
-<h2 class="section-title">2. Network layer services, switching &amp; congestion control</h2>
-<div class="table-wrap"><table>
-<tr><th>Dimension</th><th>Connectionless (Datagram Service)</th><th>Connection-Oriented (Virtual Circuit)</th></tr>
-<tr><td>Setup phase</td><td>None; routers forward each packet independently</td><td>Setup + teardown phase assigns VCI labels along path</td></tr>
-<tr><td>Routing consistency</td><td>Packets of same flow may take different paths &amp; arrive out of order</td><td>All packets follow fixed VCI path in strict FIFO order</td></tr>
-<tr><td>Failure resilience</td><td>High; routers dynamically reroute around failed links</td><td>Failure along VC breaks connection, requiring new setup</td></tr>
-<tr><td>Example</td><td>Internet IP (IPv4 / IPv6)</td><td>ATM, Frame Relay, MPLS label-switched paths</td></tr>
-</table></div>
-
-<p><strong>Congestion Control</strong> prevents offered network load from exceeding router buffer/link capacity:</p>
+      <section class="note-section" id="services-switching">
+<div class="kicker">Forouzan Ch. 18 &amp; Ch. 24 &middot; Control vs Data Plane, Datagram vs VC &amp; Traffic Shaping</div>
+<h2 class="section-title">2. Network layer services, switching, performance &amp; congestion</h2>
+<p>The Network Layer executes five core responsibilities to bridge end hosts across multi-hop internetworks:</p>
 <ul>
-<li><strong>Open-Loop (Prevention before occurrence — Feb 2024 Q6b, 5m):</strong> Retransmission policy (tuned timers), Window policy (Selective Repeat over GBN), Acknowledgement policy (piggybacking/delayed ACK), Discarding policy (drop low-priority packets early), Admission policy (reject VC if congested).</li>
-<li><strong>Closed-Loop (Alleviation after congestion):</strong> Backpressure (hop-by-hop upstream throttling), Choke packets (explicit warning to source), Implicit signaling (source detects packet drop/RTT surge), Explicit signaling (ECN bits set inside packet header).</li>
+<li><strong>1. Packetizing:</strong> Encapsulating upper-layer transport segments inside a network-layer datagram header at the source (without inspecting payload contents) and decapsulating at the final destination. Only intermediate routers splitting oversized packets into fragments modify packet boundaries; routers never interpret transport data.</li>
+<li><strong>2. Routing vs Forwarding:</strong> Though often conflated, Forouzan draws a sharp architectural boundary between the <strong>Control Plane (Routing)</strong>—network-wide distributed algorithms (RIP, OSPF, BGP) that compute end-to-end optimal paths and populate forwarding tables—and the <strong>Data Plane (Forwarding)</strong>—the local nanosecond hardware action inside each router moving an arriving packet from an input port to the selected output interface.</li>
+<li><strong>3. Error Control, Flow Control &amp; Quality of Service (QoS):</strong> Standard IP omits heavy payload retransmission and strict flow pacing at routers (delegated to TCP at endpoints) to preserve core forwarding speed, reserving per-flow QoS scheduling (Priority Queuing, Weighted Fair Queuing) and DiffServ markings for real-time audio/video.</li>
+<li><strong>4. Congestion Control:</strong> Preventing offered aggregate packet load from exceeding router queue capacity and link transmission bandwidth.</li>
+<li><strong>5. Security:</strong> Optional network-layer IPsec authentication headers (AH) and encapsulating security payloads (ESP) protecting packets across untrusted transit ISPs.</li>
 </ul>
 
-<div class="deepwalk" id="dw-bdp-token">
-<h3 class="subsection-title">Step-by-step worked numerical: BDP &amp; Token Bucket Traffic Shaping</h3>
-<div class="step"><strong>Bandwidth-Delay Product (BDP):</strong> A <code>100 Mbps</code> link with one-way propagation delay <code>20 ms</code> holds \(B \times d_{\text{prop}} = 100\times 10^6 \times 0.020 = 2\times 10^6\text{ bits} = \mathbf{250\text{ KB}}\) "in flight" on the wire at any instant!</div>
-<div class="step"><strong>Token Bucket Burst Duration:</strong> Bucket size \(C = 250\text{ KB}\), token fill rate \(r = 2\text{ MB/s}\), peak output link rate \(M = 25\text{ MB/s}\). Maximum full-speed burst time: \[S = \frac{C}{M - r} = \frac{250\text{ KB}}{25\text{ MB/s} - 2\text{ MB/s}} = \frac{0.25}{23} \approx \mathbf{10.87\text{ ms}}\]</div>
-</div>
-</section>
-      <section class="note-section" id="ipv4-nat">
-<div class="kicker">32-bit addressing, subnet design &amp; NAT tables</div>
-<h2 class="section-title">3. IPv4 addressing (Classful, Classless CIDR, VLSM &amp; NAT)</h2>
-
+<h3 class="subsection-title">Packet Switching: Connectionless (Datagram) vs Connection-Oriented (Virtual Circuit)</h3>
+<p>At the Network Layer, internetworks switch packets using either a <strong>Connectionless Datagram Service</strong> (used by IPv4 and IPv6 on the global Internet) or a <strong>Connection-Oriented Virtual-Circuit (VC) Service</strong> (used in ATM, Frame Relay, and MPLS carrier trunks):</p>
 <div class="table-wrap"><table>
-<tr><th>Class</th><th>1st Octet Range</th><th>Leading Bits</th><th>Default Mask</th><th>Primary Use</th></tr>
-<tr><td><strong>A</strong></td><td><code>0 – 127</code></td><td><code>0...</code></td><td><code>/8</code> (<code>255.0.0.0</code>)</td><td>Large enterprise (\(2^{24}-2\) hosts)</td></tr>
-<tr><td><strong>B</strong></td><td><code>128 – 191</code></td><td><code>10...</code></td><td><code>/16</code> (<code>255.255.0.0</code>)</td><td>Medium enterprise (\(65{,}534\) hosts)</td></tr>
-<tr><td><strong>C</strong></td><td><code>192 – 223</code></td><td><code>110...</code></td><td><code>/24</code> (<code>255.255.255.0</code>)</td><td>Small LANs (\(254\) hosts)</td></tr>
-<tr><td><strong>D</strong></td><td><code>224 – 239</code></td><td><code>1110...</code></td><td>N/A</td><td>IPv4 Multicast groups</td></tr>
-<tr><td><strong>E</strong></td><td><code>240 – 255</code></td><td><code>1111...</code></td><td>N/A</td><td>Experimental / Reserved</td></tr>
+<tr><th>Architectural Dimension</th><th>Datagram Service (Connectionless)</th><th>Virtual-Circuit (VC) Service (Connection-Oriented)</th></tr>
+<tr><td><strong>Connection Setup &amp; Teardown</strong></td><td>None; source injects datagrams immediately without handshakes.</td><td>Mandatory 3 phases: <em>Setup</em> (request + ACK reserves VCI path), <em>Data Transfer</em>, and <em>Teardown</em>.</td></tr>
+<tr><td><strong>Header Addressing</strong></td><td>Every datagram carries full 32-bit IPv4 (or 128-bit IPv6) Source and Destination addresses.</td><td>Data packets carry only a compact local <strong>Virtual Circuit Identifier (VCI)</strong> rewritten at every switch.</td></tr>
+<tr><td><strong>Routing Decision</strong></td><td>Each packet routed independently via Longest Prefix Match; packets of one flow may diverge across different paths.</td><td>Path chosen once during Setup; all packets follow identical fixed sequence of switches in strict FIFO order.</td></tr>
+<tr><td><strong>Packet Ordering</strong></td><td>Out-of-order arrival possible; upper layers (TCP) reassemble order.</td><td>Guaranteed strictly in-order arrival across the VC.</td></tr>
+<tr><td><strong>Router State &amp; Fault Resilience</strong></td><td>Stateless routers; surviving switches automatically reroute packets around crashed links/nodes.</td><td>Switches store active VC translation tables; if any intermediate switch crashes, the VC terminates and must be re-established.</td></tr>
 </table></div>
 
-<div class="callout warn"><strong>Three Mandatory Classless (CIDR) Block Rules (Jan 2026 Q6b):</strong>
-(1) Addresses in the block must be <strong>contiguous</strong>; (2) Block size \(N\) must be a <strong>power of 2</strong> (\(N=2^{32-n}\)); (3) First IP address must be <strong>evenly divisible by \(N\)</strong> (rightmost \(32-n\) host bits are all <code>0</code>).</div>
+<figure class="visual-figure" role="group" aria-label="Datagram Longest Prefix Match vs Virtual-Circuit VCI Label Swapping">
+<div class="visual-frame"><svg viewBox="0 0 820 245" role="img" aria-label="Datagram Routing Table vs Virtual-Circuit VCI Label Swapping">
+  <defs>
+    <marker id="u3sw_arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#702d3c"/>
+    </marker>
+    <marker id="u3sw_arrg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#2f7a53"/>
+    </marker>
+  </defs>
+  <text style="font-size:14px;" x="410" y="22" class="vdark" font-weight="bold" font-size="14">Network-Layer Packet Switching: Datagram LPM vs Virtual-Circuit VCI Swapping</text>
 
-<figure class="visual-figure" role="group" aria-label="Single-IP Network Address Translation (NAT) table mapping"><div class="visual-frame"><svg viewBox="0 0 840 165" role="img" aria-label="NAT translates private IPs and ephemeral ports into single global IP">
-<defs><marker id="natarr" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto"><path d="M0 0 L8 3.5 L0 7 Z" fill="#986b60"/></marker></defs>
-<g fill="#eadbd1" stroke="#b88d78" stroke-width="1.4">
-<rect x="25" y="25" width="215" height="52" rx="8"/><rect x="25" y="92" width="215" height="52" rx="8"/>
-<rect x="595" y="56" width="215" height="56" rx="8" fill="#d7e6dc" stroke="#55715e"/>
-</g>
-<rect x="305" y="34" width="225" height="98" rx="10" fill="#702d3c" stroke="#4b2028" stroke-width="1.5"/>
-<g class="vdark" font-size="12"><text x="132" y="45">Host A: 172.18.3.1:1400</text><text x="132" y="64">(Private LAN)</text>
-<text x="132" y="112">Host B: 172.18.3.2:1400</text><text x="132" y="131">(Private LAN)</text>
-<text x="702" y="78" font-weight="bold">Web Server 25.8.2.10:80</text><text x="702" y="98">Sees NAT IP 200.24.5.8</text></g>
-<g class="vtext" font-size="12"><text x="417" y="56" font-weight="bold">NAT Router (200.24.5.8)</text><text x="417" y="79">Port 14001 &lt;-&gt; 172.18.3.1:1400</text><text x="417" y="101">Port 14002 &lt;-&gt; 172.18.3.2:1400</text></g>
-<g class="vedge" marker-end="url(#natarr)"><path d="M240 51 L302 68"/><path d="M240 118 L302 98"/><path d="M530 84 H592"/></g>
-</svg></div><figcaption>Network Address Translation (PAT/NAPT): multiplexes multiple private LAN endpoints onto one public IP using unique external ports.</figcaption></figure>
+  <!-- Left: Datagram Connectionless -->
+  <rect x="20" y="40" width="380" height="190" rx="8" fill="#fbf6ee" stroke="#b88d78" stroke-width="1.4"/>
+  <text style="font-size:12.5px;" x="210" y="59" class="vdark" font-weight="bold" font-size="12.5">1. Datagram Switching (Connectionless)</text>
+  <rect x="35" y="74" width="110" height="32" rx="5" fill="#702d3c"/>
+  <text style="font-size:10.5px;" x="90" y="90" class="vtext" font-size="10.5">Pkt [Dst: 10.2.1.5]</text>
+  <line x1="145" y1="90" x2="185" y2="90" stroke="#702d3c" stroke-width="2" marker-end="url(#u3sw_arr)"/>
+  <rect x="190" y="70" width="195" height="82" rx="6" fill="#fffdf9" stroke="#986b60"/>
+  <text style="font-size:10.5px;" x="287" y="86" class="vdark" font-weight="bold" font-size="10.5">Router Forwarding Table</text>
+  <text style="font-size:10px;" x="287" y="105" class="vnote" font-size="10">10.2.0.0/16 -&gt; Port 2</text>
+  <text style="font-size:10px;" x="287" y="121" class="vnote" font-size="10">10.2.1.0/24 -&gt; Port 3 (LPM!)</text>
+  <text style="font-size:10px;" x="287" y="137" class="vnote" font-size="10">0.0.0.0/0   -&gt; Port 1</text>
+  <text style="font-size:10.5px;" x="210" y="176" class="vlabel" font-size="10.5" text-anchor="middle">Longest Prefix Match per Packet</text>
+  <text style="font-size:10.5px;" x="210" y="202" class="vnote" font-size="10.5">No Setup; Out-of-Order Possible; Resilient</text>
+
+  <!-- Right: Virtual Circuit -->
+  <rect x="420" y="40" width="380" height="190" rx="8" fill="#d7e6dc" stroke="#2f7a53" stroke-width="1.4"/>
+  <text style="font-size:12.5px;" x="610" y="59" class="vdark" font-weight="bold" font-size="12.5">2. Virtual-Circuit Switching (VCI Table)</text>
+  <rect x="435" y="74" width="95" height="32" rx="5" fill="#2f7a53"/>
+  <text style="font-size:10.5px;" x="482" y="90" class="vtext" font-size="10.5">In: P1, VCI=14</text>
+  <line x1="530" y1="90" x2="565" y2="90" stroke="#2f7a53" stroke-width="2" marker-end="url(#u3sw_arrg)"/>
+  <rect x="570" y="70" width="215" height="82" rx="6" fill="#fffdf9" stroke="#2f7a53"/>
+  <text style="font-size:10.5px;" x="677" y="86" class="vdark" font-weight="bold" font-size="10.5">Switch Label-Swap Table</text>
+  <text style="font-size:10px;" x="677" y="106" class="vnote" font-size="10">(P1, VCI 14) -&gt; (P3, VCI 66)</text>
+  <text style="font-size:10px;" x="677" y="122" class="vnote" font-size="10">(P2, VCI 14) -&gt; (P4, VCI 22)</text>
+  <text style="font-size:10px;" x="677" y="138" class="vnote" font-size="10">Setup -&gt; Transfer -&gt; Teardown</text>
+  <text style="font-size:10.5px;" x="610" y="176" class="vlabel" font-size="10.5" text-anchor="middle">VCI Rewritten at Every Switch</text>
+  <text style="font-size:10.5px;" x="610" y="202" class="vnote" font-size="10.5">Fixed Path; FIFO Order; Teardown Frees State</text>
+</svg></div>
+<figcaption>Left: Connectionless Datagram router resolves full destination IP via Longest Prefix Match. Right: Virtual-Circuit switch maps incoming (Port, VCI) pairs to outgoing (Port, VCI) labels installed during Setup.</figcaption>
+</figure>
+
+<h3 class="subsection-title">Network-Layer Performance: Delay, Throughput, Packet Loss &amp; BDP</h3>
+<p>As a packet traverses \(n\) intermediate routers (spanning \(n+1\) physical links), total end-to-end delay accumulates four distinct components at each hop:</p>
+<div class="formula math-equation"><div class="equation-heading">Nodal Delay, Multi-Hop End-to-End Delay, Bottleneck Throughput &amp; BDP</div><div class="math-render">\[d_{\text{nodal}} = d_{\text{proc}} + d_{\text{queue}} + \underbrace{\frac{L}{R}}_{d_{\text{trans}}} + \underbrace{\frac{d}{v}}_{d_{\text{prop}}},\qquad D_{\text{total}} = (n+1)(d_{\text{trans}} + d_{\text{prop}} + d_{\text{proc}}) + n\,d_{\text{queue}}\]</div></div>
+<p>Here <strong>Processing Delay (\(d_{\text{proc}}\))</strong> is header verification and table lookup (microseconds); <strong>Queuing Delay (\(d_{\text{queue}}\))</strong> is buffer wait time (zero when idle, spikes to milliseconds under congestion); <strong>Transmission Delay (\(d_{\text{trans}} = L/R\))</strong> is the time to push an \(L\)-bit packet onto a link of rate \(R\) bps; and <strong>Propagation Delay (\(d_{\text{prop}} = d/v\))</strong> is physical travel time across distance \(d\) at medium speed \(v\). End-to-end <strong>Throughput</strong> across \(k\) serial links is strictly bounded by the slowest bottleneck link: \(\text{Throughput} = \min\{R_1, R_2, \dots, R_k\}\) (or \(R_s/M\) when \(M\) active flows share a bottleneck link \(R_s\)). When packet arrival rate exceeds router processing or departure rates, finite input/output queues overflow and trigger <strong>Packet Loss</strong>. Finally, the <strong>Bandwidth-Delay Product</strong> \(\mathrm{BDP} = R \times d_{\text{prop}}\) quantifies the maximum bit volume filling the transmission pipe at any instant.</p>
+
+<h3 class="subsection-title">Congestion Control: Open-Loop Prevention, Closed-Loop Alleviation &amp; Traffic Shaping</h3>
+<p>Network congestion occurs when offered load approaches or exceeds network capacity, causing exponential queuing delay surges, buffer drops, and wasted retransmissions (<em>congestion collapse</em>). Techniques split cleanly into two families:</p>
+<ul>
+<li><strong>Open-Loop Congestion Control (Prevention before congestion occurs):</strong>
+  <ol>
+  <li><em>Retransmission Policy:</em> Tuned RTO timers avoid premature duplicate bursts during transient jitter.</li>
+  <li><em>Window Policy:</em> Selective Repeat ARQ outperforms Go-Back-N by retransmitting only lost packets instead of flooding the congested bottleneck with entire windows.</li>
+  <li><em>Acknowledgement Policy:</em> Delayed/cumulative ACKs and piggybacking reduce reverse-path packet volume.</li>
+  <li><em>Discarding Policy:</em> Routers preemptively drop low-priority packets (e.g., B/P frames in video) before queue exhaustion drops key control traffic.</li>
+  <li><em>Admission Policy:</em> Virtual-circuit switches deny new circuit setups when path utilization exceeds a safe QoS threshold.</li>
+  </ol>
+</li>
+<li><strong>Closed-Loop Congestion Control (Alleviation after congestion is detected):</strong>
+  <ol>
+  <li><em>Backpressure:</em> Congested node throttles upstream neighbor hop-by-hop all the way back to the source (usable only in VC networks with hop-by-hop flow control).</li>
+  <li><em>Choke Packet:</em> Congested router directly transmits a special control packet (historically ICMP Source Quench) telling the origin source to reduce transmission rate.</li>
+  <li><em>Implicit Signaling:</em> No explicit warning packet is sent; the sender infers congestion from packet timeouts or 3 duplicate ACKs (standard TCP behavior).</li>
+  <li><em>Explicit Signaling (ECN):</em> Routers mark forward congestion bits in passing packet headers (IP ECN flags) so the receiver echoes congestion back inside TCP ACKs (FECN/BECN).</li>
+  </ol>
+</li>
+<li><strong>Traffic Shaping &amp; Packet Scheduling:</strong> <strong>Leaky Bucket</strong> buffers bursty arrivals inside capacity \(C\) and drains packets at a strictly constant output rate \(r\) (dropping excess bursts); <strong>Token Bucket</strong> accumulates tokens at rate \(r\) up to capacity \(C\), allowing controlled high-speed bursts of duration \(S = \frac{C}{M - r}\) at peak link rate \(M\) before smoothly throttling to \(r\). Inside routers, <strong>Priority Queuing</strong> risks starving low-priority queues, whereas <strong>Weighted Fair Queuing (WFQ)</strong> guarantees proportional bandwidth slices across every active class.</li>
+</ul>
+
+<figure class="visual-figure" role="group" aria-label="Leaky Bucket vs Token Bucket traffic shaping architectures">
+<div class="visual-frame"><svg viewBox="0 0 820 230" role="img" aria-label="Leaky Bucket Constant-Rate Shaper vs Token Bucket Burst-Aware Shaper">
+  <defs>
+    <marker id="u3ts_arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#702d3c"/>
+    </marker>
+    <marker id="u3ts_arrg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#2f7a53"/>
+    </marker>
+  </defs>
+  <text style="font-size:14px;" x="410" y="22" class="vdark" font-weight="bold" font-size="14">Open-Loop Traffic Shaping: Leaky Bucket vs Token Bucket (Congestion Prevention)</text>
+
+  <!-- Left: Leaky Bucket -->
+  <g transform="translate(25, 40)">
+    <rect x="0" y="0" width="375" height="175" rx="8" fill="#fbf6ee" stroke="#b88d78" stroke-width="1.3"/>
+    <text style="font-size:12.5px;" x="187" y="20" class="vdark" font-weight="bold" font-size="12.5">1. Leaky Bucket (Strict Constant Output)</text>
+    <text style="font-size:10.5px;" x="80" y="55" class="vlabel" font-size="10.5" text-anchor="middle">Bursty Arrivals</text>
+    <line x1="80" y1="62" x2="145" y2="80" stroke="#702d3c" stroke-width="2.2" marker-end="url(#u3ts_arr)"/>
+    <polygon points="135,55 240,55 215,125 160,125" fill="#eadbd1" stroke="#702d3c" stroke-width="2"/>
+    <rect x="163" y="92" width="49" height="31" fill="#702d3c" opacity="0.85"/>
+    <text style="font-size:10px;" x="187" y="108" class="vtext" font-size="10">Queue C</text>
+    <text style="font-size:10px;" x="295" y="75" class="vnote" font-size="10">Overflow Dropped!</text>
+    <line x1="187" y1="125" x2="187" y2="148" stroke="#2f7a53" stroke-width="2.6" marker-end="url(#u3ts_arrg)"/>
+    <text style="font-size:10.5px;" x="187" y="162" class="vdark" font-weight="bold" font-size="10.5">Fixed Outflow Rate r (packets/s)</text>
+  </g>
+
+  <!-- Right: Token Bucket -->
+  <g transform="translate(420, 40)">
+    <rect x="0" y="0" width="375" height="175" rx="8" fill="#d7e6dc" stroke="#2f7a53" stroke-width="1.3"/>
+    <text style="font-size:12.5px;" x="187" y="20" class="vdark" font-weight="bold" font-size="12.5">2. Token Bucket (Allows Bounded Bursts)</text>
+    <text style="font-size:10px;" x="75" y="50" class="vlabel" font-size="10" text-anchor="middle">Tokens r/sec</text>
+    <line x1="125" y1="47" x2="165" y2="62" stroke="#2f7a53" stroke-width="1.8" marker-end="url(#u3ts_arrg)"/>
+    <rect x="155" y="64" width="66" height="58" rx="6" fill="#fffdf9" stroke="#2f7a53" stroke-width="1.8"/>
+    <circle cx="174" cy="84" r="7" fill="#2f7a53"/><circle cx="198" cy="84" r="7" fill="#2f7a53"/>
+    <circle cx="174" cy="104" r="7" fill="#2f7a53"/><circle cx="198" cy="104" r="7" fill="#2f7a53"/>
+    <text style="font-size:10px;" x="295" y="74" class="vnote" font-size="10">Cap C tokens max</text>
+    <line x1="65" y1="136" x2="160" y2="136" stroke="#702d3c" stroke-width="2" marker-end="url(#u3ts_arr)"/>
+    <circle cx="187" cy="136" r="14" fill="#702d3c"/>
+    <text style="font-size:9px;" x="187" y="137" class="vtext" font-size="9">Gate</text>
+    <line x1="201" y1="136" x2="310" y2="136" stroke="#2f7a53" stroke-width="2.4" marker-end="url(#u3ts_arrg)"/>
+    <text style="font-size:10.5px;" x="187" y="162" class="vdark" font-weight="bold" font-size="10.5">Burst S = C / (M - r) at Peak Rate M</text>
+  </g>
+</svg></div>
+<figcaption>Traffic Shaping comparison: Leaky Bucket enforces constant-rate emission regardless of burst size, while Token Bucket permits bounded peak bursts of duration S = C / (M - r).</figcaption>
+</figure>
+
+<div class="deepwalk" id="dw-delay-leaky-token">
+<h3 class="subsection-title">Step-by-step worked numericals: Multi-Hop Delay, BDP, Leaky Bucket Trace (Makeup 2023 Q5c) &amp; Token Bucket</h3>
+<div class="step"><strong>1. Leaky Bucket Packet Trace (SEE Makeup 2023 Q5c, 6m):</strong>
+Bucket capacity \(C = 12\text{ packets}\), constant drain rate \(r = 5\text{ pps}\). Bursty arrivals: Sec 1–2: <code>8 pps</code>; Sec 3–4: <code>15 pps</code>; Sec 5–7: <code>0 pps</code>; Sec 8: <code>13 pps</code>.
+<ul>
+<li><strong>Sec 1:</strong> <code>0</code> retained + <code>8</code> arrive = <code>8</code> &le; <code>12</code> &rArr; Send <code>5</code>, Retained = <strong><code>3</code></strong>, Dropped = <code>0</code>.</li>
+<li><strong>Sec 2:</strong> <code>3</code> + <code>8</code> = <code>11</code> &le; <code>12</code> &rArr; Send <code>5</code>, Retained = <strong><code>6</code></strong>, Dropped = <code>0</code>.</li>
+<li><strong>Sec 3:</strong> <code>6</code> + <code>15</code> = <code>21</code> &gt; <code>12</code> &rArr; <strong><code>9</code> dropped!</strong> Bucket full (<code>12</code>) &rArr; Send <code>5</code>, Retained = <strong><code>7</code></strong>.</li>
+<li><strong>Sec 4:</strong> <code>7</code> + <code>15</code> = <code>22</code> &gt; <code>12</code> &rArr; <strong><code>10</code> dropped!</strong> Bucket full (<code>12</code>) &rArr; Send <code>5</code>, Retained = <strong><code>7</code></strong>.</li>
+<li><strong>Sec 5:</strong> <code>7</code> + <code>0</code> = <code>7</code> &rArr; Send <code>5</code>, Retained = <strong><code>2</code></strong>, Dropped = <code>0</code>.</li>
+<li><strong>Sec 6:</strong> <code>2</code> + <code>0</code> = <code>2</code> &rArr; Send <code>2</code>, Retained = <strong><code>0</code></strong>, Dropped = <code>0</code>.</li>
+<li><strong>Sec 7:</strong> <code>0</code> + <code>0</code> = <code>0</code> &rArr; Send <code>0</code>, Retained = <strong><code>0</code></strong>, Dropped = <code>0</code>.</li>
+<li><strong>Sec 8:</strong> <code>0</code> + <code>13</code> = <code>13</code> &gt; <code>12</code> &rArr; <strong><code>1</code> dropped!</strong> Bucket full (<code>12</code>) &rArr; Send <code>5</code>, Retained = <strong><code>7</code></strong>.</li>
+</ul></div>
+<div class="step"><strong>2. Token Bucket Maximum Burst Time &amp; BDP:</strong>
+Given Token Bucket \(C = 250\text{ KB}\), token fill rate \(r = 2\text{ MB/s}\), peak rate \(M = 25\text{ MB/s}\):
+\[S = \frac{C}{M - r} = \frac{250\text{ KB}}{25\text{ MB/s} - 2\text{ MB/s}} = \frac{0.25\text{ MB}}{23\text{ MB/s}} \approx \mathbf{10.87\text{ ms}}\]
+Meanwhile, a <code>100 Mbps</code> link with <code>20 ms</code> one-way propagation delay holds \(\mathrm{BDP} = 100\times 10^6 \times 0.020 = 2\times 10^6\text{ bits} = \mathbf{250\text{ KB}}\) in flight at any instant.</div>
+<div class="result"><strong>Exam Takeaway:</strong> Always separate <em>dropped at arrival</em> (bucket overflow before draining) vs <em>sent &amp; retained</em> cleanly in each second of a Leaky Bucket table!</div>
+</div>
+
+<div class="pyq"><div class="meta">PYQ &middot; SEE Feb 2024 Q6d (3m), 2025(O) Q3b/4b, Jan 2023 Q3b &amp; <code>cn-q15</code> / <code>cn-q20</code></div>
+<h4>Differentiate between connectionless (Datagram) and connection-oriented (Virtual Circuit) network services, and define Bandwidth-Delay Product (BDP) physically.</h4>
+<p><strong>Model Exam Answer:</strong></p>
+<p><strong>1. Datagram vs Virtual Circuit:</strong> (i) <em>Setup:</em> Datagram requires no setup phase; VC requires Setup, Data Transfer, and Teardown phases. (ii) <em>Addressing:</em> Datagram carries full Src/Dst IP addresses; VC carries a short hop-local VCI swapped at each switch. (iii) <em>Path &amp; Order:</em> Datagram routes packets independently (out-of-order possible); VC forces all packets down one fixed path in order. (iv) <em>Failure Tolerance:</em> Datagram reroutes smoothly around failed routers; switch failure breaks the entire VC.</p>
+<p><strong>2. Physical Meaning of BDP:</strong> \(\mathrm{BDP} = \text{Bandwidth } R \times \text{Propagation Delay } d_{\text{prop}}\) represents the physical <em>volume of bits</em> that can fill the communication pipe in transit at one time (bandwidth = pipe cross-section, propagation delay = pipe length). Achieving 100% pipeline utilization requires sender windows of at least \(2\times\mathrm{BDP}\).</p>
+</div>
+
+<div class="pyq"><div class="meta">PYQ &middot; SEE Feb 2024 Q6b (5m), Feb/Mar 2025 Q5c (4m) &amp; Jan 2026 Q5c (4m)</div>
+<h4>Discuss the different Open-Loop congestion control techniques and contrast them with Closed-Loop mechanisms.</h4>
+<p><strong>Model Exam Answer:</strong></p>
+<p><strong>1. Open-Loop Policies (Prevent congestion before occurrence):</strong> (i) <em>Retransmission Policy</em> — well-calibrated timers avoid premature duplicate storms; (ii) <em>Window Policy</em> — Selective Repeat avoids Go-Back-N's mass retransmission bursts; (iii) <em>Acknowledgement Policy</em> — piggybacking and cumulative ACKs reduce reverse control overhead; (iv) <em>Discarding Policy</em> — drop low-priority frames gracefully before buffers collapse; (v) <em>Admission Policy</em> — VC switches reject new connections if links lack spare capacity.</p>
+<p><strong>2. Closed-Loop Contrast (Alleviate existing congestion):</strong> Includes <em>Backpressure</em> (hop-by-hop upstream throttling), <em>Choke Packets</em> (explicit slowdown signal to source), <em>Implicit Signaling</em> (TCP detects drops/timeouts), and <em>Explicit Signaling</em> (routers mark IP ECN bits).</p>
+</div>
+</section>
+      <section class="note-section" id="ipv4-addressing">
+<div class="kicker">Forouzan Ch. 19 &middot; 32-bit address space, depletion, special ranges &amp; CIDR supernetting</div>
+<h2 class="section-title">3. IPv4 addressing: Classful, Special Blocks &amp; Classless CIDR</h2>
+<p>An <strong>IPv4 address</strong> is a globally unique, 32-bit (\(2^{32} = 4{,}294{,}967{,}296 \approx 4.29\times 10^9\)) logical identifier assigned to a host or router interface—identifying a specific network connection rather than a physical chassis (a router with 4 interfaces holds 4 distinct IPv4 addresses!). It appears in three standard notations: <strong>Binary</strong> (<code>01110101 10010101 00011101 00000010</code>), <strong>Dotted-Decimal</strong> (<code>117.149.29.2</code>, four decimal octets <code>0–255</code> with no leading zeros), and <strong>Hexadecimal</strong> (<code>75 95 1D 02</code>, 8 hex nibbles).</p>
+
+<h3 class="subsection-title">Classful Addressing (A–E), Special Blocks &amp; Reasons for Address Depletion</h3>
+<p>Originally, IPv4 partitioned the 32-bit space into five fixed classes based on the leading bits of the first octet:</p>
+<div class="table-wrap"><table>
+<tr><th>Class</th><th>Leading Bits</th><th>1st Octet Range</th><th>Blocks &amp; Addresses/Block</th><th>Default Mask</th><th>Primary Application</th></tr>
+<tr><td><strong>Class A</strong></td><td><code>0...</code></td><td><code>0 – 127</code></td><td>\(128\) blocks &times; \(16{,}777{,}216\) (\(2^{24}\))</td><td><code>255.0.0.0</code> (<code>/8</code>)</td><td>Massive organizations (50% of all IPv4 space!)</td></tr>
+<tr><td><strong>Class B</strong></td><td><code>10...</code></td><td><code>128 – 191</code></td><td>\(16{,}384\) blocks &times; \(65{,}536\) (\(2^{16}\))</td><td><code>255.255.0.0</code> (<code>/16</code>)</td><td>Midsize universities &amp; corporations (25% of space)</td></tr>
+<tr><td><strong>Class C</strong></td><td><code>110...</code></td><td><code>192 – 223</code></td><td>\(2{,}097{,}152\) blocks &times; \(256\) (\(2^8\))</td><td><code>255.255.255.0</code> (<code>/24</code>)</td><td>Small LANs (<code>254</code> usable hosts)</td></tr>
+<tr><td><strong>Class D</strong></td><td><code>1110...</code></td><td><code>224 – 239</code></td><td>\(268{,}435{,}456\) (\(2^{28}\))</td><td>N/A</td><td>IPv4 Multicast group addresses</td></tr>
+<tr><td><strong>Class E</strong></td><td><code>1111...</code></td><td><code>240 – 255</code></td><td>\(268{,}435{,}456\) (\(2^{28}\))</td><td>N/A</td><td>Reserved / Experimental</td></tr>
+</table></div>
+<p><strong>Why Classful Addressing Failed (Address Depletion):</strong> Class A (<code>16.7M</code> IPs) was ridiculously oversized for almost every enterprise, Class C (<code>254</code> hosts) was too tiny for even medium campuses, so everyone requested Class B (<code>65,534</code> hosts), rapidly exhausting Class B while leaving millions of allocated Class A/B addresses sitting idle and unroutable!</p>
+
+<div class="callout warn"><strong>Critical Reserved &amp; Special IPv4 Blocks (RFC 1918 &amp; RFC 6890):</strong>
+<ul>
+<li><strong><code>0.0.0.0/32</code> (This-Host):</strong> Used as source IP during DHCP bootstrap before obtaining an address.</li>
+<li><strong><code>255.255.255.255/32</code> (Limited Broadcast):</strong> Delivers to all hosts on the local LAN; strictly blocked at routers.</li>
+<li><strong><code>127.0.0.0/8</code> (Loopback):</strong> Packets never leave host NIC; tests local TCP/IP stack (<code>127.0.0.1</code>).</li>
+<li><strong><code>169.254.0.0/16</code> (Link-Local APIPA):</strong> Auto-assigned when DHCP fails; non-routable off link.</li>
+<li><strong>RFC 1918 Private Blocks (Non-Routable on Public Internet):</strong> <code>10.0.0.0/8</code> (<code>16.7M</code>), <code>172.16.0.0/12</code> (<code>172.16.0.0–172.31.255.255</code>, <code>1.04M</code>), and <code>192.168.0.0/16</code> (<code>65,536</code>).</li>
+</ul></div>
+
+<h3 class="subsection-title">Classless Inter-Domain Routing (CIDR): Block Laws, Masks &amp; Address Aggregation</h3>
+<p>In 1993, <strong>CIDR (RFC 4632)</strong> eliminated rigid class boundaries, granting variable-size contiguous blocks specified in slash notation <code>x.y.z.w/n</code>, where \(n \in [0, 32]\) counts leftmost network prefix bits and \(h = 32 - n\) counts host bits. Every valid CIDR block obeys <strong>three mandatory rules</strong>:</p>
+<ol>
+<li><strong>Contiguity:</strong> All IP addresses in the block must be strictly consecutive.</li>
+<li><strong>Power-of-Two Size:</strong> Total block size must be \(N = 2^{32-n}\) (leaving \(N - 2\) usable hosts after reserving Network and Directed Broadcast addresses).</li>
+<li><strong>Divisibility:</strong> The numerical 32-bit value of the <em>first address</em> must be evenly divisible by \(N\) (equivalently, all \(32-n\) rightmost host bits must equal <code>0</code>).</li>
+</ol>
+<div class="formula math-equation"><div class="equation-heading">CIDR Block Extraction Identities &amp; Supernet Aggregation</div><div class="math-render">\[\text{Network Addr} = \mathrm{IP}\ \mathrm{AND}\ \mathrm{Mask},\qquad \text{Broadcast Addr} = \mathrm{IP}\ \mathrm{OR}\ (\sim\!\mathrm{Mask}),\qquad N_{\text{total}} = 2^{32-n},\qquad N_{\text{usable}} = 2^{32-n} - 2\]</div></div>
+<p><strong>Address Aggregation (Route Summarization / Supernetting) &amp; Longest Prefix Match (LPM):</strong> Because contiguous customer sub-blocks align on power-of-2 boundaries, an upstream ISP merges multiple adjacent routes into a single shorter prefix—for example, <code>190.100.0.0/18</code> (<code>0..63</code>), <code>190.100.64.0/18</code> (<code>64..127</code>), and <code>190.100.128.0/19</code> (<code>128..159</code>) aggregate up cleanly under <code>190.100.0.0/16</code>, shrinking global BGP routing tables! When a specific customer multihomes or splits away, routers evaluate all matching prefixes for a destination IP and forward via the <strong>Longest Prefix Match (largest <code>/n</code>)</strong>.</p>
+
+<figure class="visual-figure" role="group" aria-label="CIDR bit allocation and block boundaries for 200.16.70.82/27">
+<div class="visual-frame"><svg viewBox="0 0 760 260" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="CIDR Subnet Bit Allocation and Address Range">
+  <defs>
+    <style>
+      .cidr-box { stroke: #b88d78; stroke-width: 1.5; rx: 8px; }
+      .net-bits { fill: rgba(46, 195, 107, 0.15); stroke: #2f7a53; }
+      .host-bits { fill: rgba(245, 158, 11, 0.15); stroke: #F59E0B; }
+      .t-title { font-family: var(--font-body); font-size: 13.5px; font-weight: 700; fill: #482c2d; text-anchor: middle; }
+      .t-code { font-family: 'JetBrains Mono', monospace; font-size: 12px; fill: #482c2d; text-anchor: middle; }
+      .t-desc { font-family: var(--font-body); font-size: 11px; fill: #6e574d; text-anchor: middle; }
+      .bracket { stroke: #6e574d; stroke-width: 1.5; fill: none; }
+    </style>
+  </defs>
+
+  <!-- Block title & IP Example -->
+  <g transform="translate(380, 25)">
+    <text class="t-title" y="0">Example CIDR Block: 200.16.70.82 / 27 (Subnet Mask: 255.255.255.224)</text>
+    <text class="t-desc" y="18">Total 32 Bits = 27 Network Prefix Bits + 5 Host Identifier Bits</text>
+  </g>
+
+  <!-- Octet Blocks -->
+  <g transform="translate(40, 65)">
+    <!-- Octet 1 -->
+    <rect x="0" y="0" width="150" height="50" class="cidr-box net-bits"/>
+    <text x="75" y="22" class="t-code">200 (11001000)</text>
+    <text x="75" y="38" class="t-desc">Octet 1 (8 Prefix Bits)</text>
+
+    <!-- Octet 2 -->
+    <rect x="165" y="0" width="150" height="50" class="cidr-box net-bits"/>
+    <text x="240" y="22" class="t-code">16 (00010000)</text>
+    <text x="240" y="38" class="t-desc">Octet 2 (8 Prefix Bits)</text>
+
+    <!-- Octet 3 -->
+    <rect x="330" y="0" width="150" height="50" class="cidr-box net-bits"/>
+    <text x="405" y="22" class="t-code">70 (01000110)</text>
+    <text x="405" y="38" class="t-desc">Octet 3 (8 Prefix Bits)</text>
+
+    <!-- Octet 4 Split (3 bits net, 5 bits host) -->
+    <rect x="495" y="0" width="80" height="50" class="cidr-box net-bits"/>
+    <text x="535" y="22" class="t-code">010</text>
+    <text x="535" y="38" class="t-desc">3 Prefix b</text>
+
+    <rect x="580" y="0" width="100" height="50" class="cidr-box host-bits"/>
+    <text x="630" y="22" class="t-code">10010</text>
+    <text x="630" y="38" class="t-desc">5 Host Bits</text>
+  </g>
+
+  <!-- Summary Cards -->
+  <g transform="translate(40, 140)">
+    <!-- Network Address -->
+    <rect x="0" y="0" width="160" height="65" rx="6" fill="#efe0d4" stroke="#b88d78" stroke-width="1.2"/>
+    <text style="font-size:12px;font-size:12px;" x="80" y="20" class="t-title" font-size="12">Network Address</text>
+    <text x="80" y="40" class="t-code" fill="#2f7a53" font-weight="700">200.16.70.64</text>
+    <text x="80" y="55" class="t-desc">Host bits = all 0s</text>
+
+    <!-- First Usable -->
+    <rect x="173" y="0" width="160" height="65" rx="6" fill="#efe0d4" stroke="#b88d78" stroke-width="1.2"/>
+    <text style="font-size:12px;font-size:12px;" x="253" y="20" class="t-title" font-size="12">First Usable Host</text>
+    <text x="253" y="40" class="t-code" font-weight="700">200.16.70.65</text>
+    <text x="253" y="55" class="t-desc">Network + 1</text>
+
+    <!-- Last Usable -->
+    <rect x="346" y="0" width="160" height="65" rx="6" fill="#efe0d4" stroke="#b88d78" stroke-width="1.2"/>
+    <text style="font-size:12px;font-size:12px;" x="426" y="20" class="t-title" font-size="12">Last Usable Host</text>
+    <text x="426" y="40" class="t-code" font-weight="700">200.16.70.94</text>
+    <text x="426" y="55" class="t-desc">Broadcast - 1</text>
+
+    <!-- Broadcast -->
+    <rect x="520" y="0" width="160" height="65" rx="6" fill="#efe0d4" stroke="#b88d78" stroke-width="1.2"/>
+    <text style="font-size:12px;font-size:12px;" x="600" y="20" class="t-title" font-size="12">Broadcast Address</text>
+    <text x="600" y="40" class="t-code" fill="#B91C1C" font-weight="700">200.16.70.95</text>
+    <text x="600" y="55" class="t-desc">Host bits = all 1s (30 Hosts)</text>
+  </g>
+</svg></div>
+<figcaption>Bit-level CIDR mask extraction for 200.16.70.82/27: setting the 5 host bits to all 0s yields Network 200.16.70.64; setting all 1s yields Broadcast 200.16.70.95 (30 usable hosts).</figcaption>
+</figure>
+
+<div class="deepwalk" id="dw-cidr-lpm">
+<h3 class="subsection-title">Detailed PYQ solutions: CIDR Bitwise Extraction (<code>200.16.70.82/27</code>) &amp; Longest Prefix Match Table (Makeup 2023 Q1b)</h3>
+<div class="step"><strong>1. Bitwise Extraction on <code>200.16.70.82/27</code>:</strong>
+<ul>
+<li>Mask <code>/27</code>: <code>255.255.255.224</code> (<code>11100000</code> in 4th octet). Host bits \(h = 32 - 27 = 5 \implies N = 32\) IPs (<code>30</code> usable).</li>
+<li>Network Address (<code>82 AND 224</code>): <code>01010010 &amp; 11100000 = 01000000</code> \(= 64 \implies\) <strong><code>200.16.70.64</code></strong>.</li>
+<li>Broadcast Address (<code>64 OR 31</code>): <code>01000000 | 00011111 = 01011111</code> \(= 95 \implies\) <strong><code>200.16.70.95</code></strong>.</li>
+<li>Usable Hosts: <strong><code>200.16.70.65</code> to <code>200.16.70.94</code></strong>.</li>
+</ul></div>
+<div class="step"><strong>2. Router Longest Prefix Match Trace (SEE Makeup 2023 Q1b, 8m):</strong>
+Routing table entries: `135.46.56.0/22 -> iface 0<code> (</code>.56<code>–</code>.59<code>), </code>135.46.60.0/22 -> iface 1<code> (</code>.60<code>–</code>.63<code>), </code>192.53.40.0/23 -> R1<code> (</code>.40<code>–</code>.41<code>), </code>default -> R2`.
+<ul>
+<li>(i) <code>135.46.63.10</code>: <code>63 &amp; 252 = 60</code> (<code>00111111 &amp; 11111100 = 00111100</code>) &rArr; matches <code>135.46.60.0/22</code> &rArr; <strong>Interface 1</strong>.</li>
+<li>(ii) <code>135.46.57.14</code>: <code>57 &amp; 252 = 56</code> (<code>00111001 &amp; 11111100 = 00111000</code>) &rArr; matches <code>135.46.56.0/22</code> &rArr; <strong>Interface 0</strong>.</li>
+<li>(iii) <code>135.46.52.2</code>: <code>52 &amp; 252 = 52 != 56, 60</code> &rArr; no specific match &rArr; <strong>Router 2 (default)</strong>.</li>
+<li>(iv) <code>192.53.40.7</code>: <code>40 &amp; 254 = 40</code> (<code>/23</code> mask <code>255.255.254.0</code>) &rArr; matches <code>192.53.40.0/23</code> &rArr; <strong>Router 1</strong>.</li>
+<li>(v) <code>192.53.56.7</code>: <code>56 &amp; 254 = 56 != 40</code> &rArr; no match &rArr; <strong>Router 2 (default)</strong>.</li>
+</ul></div>
+</div>
+
+<div class="pyq"><div class="meta">PYQ &middot; SEE 2024 (<code>cn-q16</code>), SEE 2025(O) Q1c &amp; Jan 2023 Q3c (4–6m)</div>
+<h4>What is the purpose of a subnet mask in IPv4 addressing? Explain with a bitwise example (<code>192.168.10.75/26</code>), and classify the Class A–E addresses below.</h4>
+<p><strong>Model Exam Answer:</strong></p>
+<p><strong>1. Subnet Mask Role &amp; Example (<code>192.168.10.75/26</code>):</strong> A 32-bit subnet mask separates network prefix bits (<code>1</code>s) from host identifier bits (<code>0</code>s). Applying bitwise <code>AND</code> extracts the Network ID: <code>192.168.10.75</code> (<code>01001011</code> in 4th octet) <code>AND</code> <code>255.255.255.192</code> (<code>11000000</code>) yields <strong><code>192.168.10.64/26</code></strong> (host #11 within <code>.64–.127</code>).</p>
+<p><strong>2. Class Identification (Jan 2023 Q3c):</strong> (i) <code>00000001...</code> (starts <code>0</code>) &rArr; <strong>Class A</strong>; (ii) <code>11000001...</code> (starts <code>110</code>) &rArr; <strong>Class C</strong>; (iii) <code>14.23.120.8</code> (<code>0–127</code>) &rArr; <strong>Class A</strong>; (iv) <code>252.5.15.111</code> (<code>240–255</code>) &rArr; <strong>Class E</strong>; (v) <code>01110101...</code> (<code>0</code>) &rArr; <strong>Class A</strong> (<code>117</code>); (vi) <code>129.11.11.239</code> (<code>128–191</code>) &rArr; <strong>Class B</strong>.</p>
+</div>
+</section>
+      <section class="note-section" id="subnetting-vlsm">
+<div class="kicker">Forouzan Ch. 19.3 &middot; Hierarchical prefix splitting &amp; binary block trees</div>
+<h2 class="section-title">4. Equal subnetting, multi-tier VLSM &amp; ISP block allocation</h2>
+<p>Organizations divide an assigned parent block <code>/n</code> into smaller isolated subnetworks either symmetrically (<strong>Equal Subnetting</strong>) or asymmetrically matched to exact departmental host counts (<strong>Variable-Length Subnet Masking — VLSM</strong>).</p>
+<ul>
+<li><strong>Equal Subnetting into \(K\) Subnets:</strong> Borrow \(s = \lceil \log_2 K \rceil\) subnet bits from the host field, producing new prefix \(n_{\text{sub}} = n + s\) and \(N_{\text{sub}} = 2^{32 - n_{\text{sub}}}\) addresses per subnet.</li>
+<li><strong>VLSM Golden Rule:</strong> Always sort departmental or customer demands in <strong>strictly descending order of size</strong>! Allocating largest power-of-2 blocks first guarantees that every subsequent smaller block lands automatically on an aligned boundary divisible by its block size—zero wasted fragmentation holes!</li>
+</ul>
+
+<figure class="visual-figure" role="group" aria-label="VLSM hierarchical binary tree allocation for 198.16.0.0/16">
+<div class="visual-frame"><svg viewBox="0 0 820 230" role="img" aria-label="VLSM Hierarchical Binary Subnet Partition Tree for 198.16.0.0/16">
+  <text style="font-size:14px;" x="410" y="22" class="vdark" font-weight="bold" font-size="14">VLSM Power-of-2 Aligned Allocation Tree (Base Block: 198.16.0.0/16 = 65,536 IPs)</text>
+
+  <!-- Root -->
+  <rect x="275" y="38" width="270" height="36" rx="7" fill="#702d3c"/>
+  <text style="font-size:12px;" x="410" y="56" class="vtext" font-size="12" font-weight="bold">198.16.0.0/16 (65,536 IPs)</text>
+
+  <!-- Split lines -->
+  <line x1="410" y1="74" x2="145" y2="104" stroke="#482c2d" stroke-width="1.8"/>
+  <line x1="410" y1="74" x2="410" y2="104" stroke="#482c2d" stroke-width="1.8"/>
+  <line x1="410" y1="74" x2="675" y2="104" stroke="#482c2d" stroke-width="1.8"/>
+
+  <!-- Level 1 Nodes -->
+  <rect x="25" y="104" width="240" height="50" rx="7" fill="#2f7a53"/>
+  <text style="font-size:11.5px;" x="145" y="122" class="vtext" font-weight="bold" font-size="11.5">Org 4: 198.16.0.0/19 (8,192)</text>
+  <text style="font-size:10px;" x="145" y="140" class="vtext" font-size="10">.0.0 to .31.255 | Mask .224.0</text>
+
+  <rect x="290" y="104" width="240" height="50" rx="7" fill="#eadbd1" stroke="#986b60"/>
+  <text style="font-size:11.5px;" x="410" y="122" class="vdark" font-weight="bold" font-size="11.5">198.16.32.0/19 (8,192 split)</text>
+  <text style="font-size:10px;" x="410" y="140" class="vnote" font-size="10">Split into two /20 blocks below</text>
+
+  <rect x="555" y="104" width="240" height="50" rx="7" fill="#eadbd1" stroke="#986b60"/>
+  <text style="font-size:11.5px;" x="675" y="122" class="vdark" font-weight="bold" font-size="11.5">198.16.64.0/19 (8,192 split)</text>
+  <text style="font-size:10px;" x="675" y="140" class="vnote" font-size="10">Org 2 uses /21; rest unallocated</text>
+
+  <!-- Level 2 Leaves -->
+  <line x1="360" y1="154" x2="290" y2="176" stroke="#482c2d" stroke-width="1.5"/>
+  <line x1="460" y1="154" x2="495" y2="176" stroke="#482c2d" stroke-width="1.5"/>
+  <line x1="635" y1="154" x2="625" y2="176" stroke="#482c2d" stroke-width="1.5"/>
+  <line x1="720" y1="154" x2="745" y2="176" stroke="#482c2d" stroke-width="1.5"/>
+
+  <rect x="195" y="176" width="185" height="42" rx="6" fill="#2f7a53"/>
+  <text style="font-size:10.5px;" x="287" y="192" class="vtext" font-weight="bold" font-size="10.5">Org 1: .32.0/20 (4,096)</text>
+  <text style="font-size:9.5px;" x="287" y="208" class="vtext" font-size="9.5">.32.0 - .47.255 (.240.0)</text>
+
+  <rect x="390" y="176" width="185" height="42" rx="6" fill="#2f7a53"/>
+  <text style="font-size:10.5px;" x="482" y="192" class="vtext" font-weight="bold" font-size="10.5">Org 3: .48.0/20 (4,096)</text>
+  <text style="font-size:9.5px;" x="482" y="208" class="vtext" font-size="9.5">.48.0 - .63.255 (.240.0)</text>
+
+  <rect x="585" y="176" width="125" height="42" rx="6" fill="#702d3c"/>
+  <text style="font-size:10px;" x="647" y="192" class="vtext" font-weight="bold" font-size="10">Org 2: .64.0/21</text>
+  <text style="font-size:9px;" x="647" y="208" class="vtext" font-size="9">2,048 (.248.0)</text>
+
+  <rect x="720" y="176" width="85" height="42" rx="6" fill="#fbf6ee" stroke="#986b60" stroke-dasharray="4 3"/>
+  <text style="font-size:9.5px;" x="762" y="192" class="vdark" font-size="9.5" font-weight="bold">Free Pool</text>
+  <text style="font-size:9px;" x="762" y="208" class="vnote" font-size="9">.72.0 - .255</text>
+</svg></div>
+<figcaption>VLSM binary tree partition of 198.16.0.0/16 sorted largest-first (Org 4: /19, Org 1 &amp; 3: /20 each, Org 2: /21), guaranteeing exact power-of-2 boundary divisibility with zero overlap.</figcaption>
+</figure>
 
 <div class="deepwalk" id="dw-subnet-vlsm">
-<h3 class="subsection-title">Detailed PYQ solutions: Subnetting (<code>211.17.180.0/24</code> Feb 2024 Q5a / Jan 2026 Q6b) &amp; ISP Block (<code>120.50.0.0/16</code> Feb/Mar 2025 Q5a)</h3>
-<div class="step"><strong>1. Jan 2026 Q6b / Feb 2024 Q5a — Split <code>211.17.180.0/24</code> into 32 equal subnets:</strong>
+<h3 class="subsection-title">Detailed PYQ solutions: Equal Subnetting (<code>211.17.180.0/24</code> &amp; <code>16.14.80.0/20</code>) and VLSM (<code>198.16.0.0/16</code>)</h3>
+<div class="step"><strong>1. SEE Feb 2024 Q5a / Feb 2025 Q6b / Jan 2026 Q6b — Split <code>211.17.180.0/24</code> into 32 Equal Subnets:</strong>
 <ul>
-<li>Need \(\log_2(32) = 5\) borrowed subnet bits &rArr; New prefix \(n' = 24 + 5 = \mathbf{/29}\). Host bits \(= 32-29=3 \implies 2^3=\mathbf{8\text{ addresses/subnet}}\).</li>
-<li><strong>Subnet Mask:</strong> <code>/29</code> \(= 255.255.255.(11111000)_2 = \mathbf{255.255.255.248}\).</li>
-<li><strong>Subnet 1:</strong> Network <code>211.17.180.0</code> &rarr; Range <code>211.17.180.0</code> to <code>211.17.180.7</code> (First host <code>.1</code>, last <code>.6</code>).</li>
-<li><strong>Subnet 3 (offset \(2\times 8 = 16\)):</strong> Network \(\mathbf{211.17.180.16/29}\), Range <code>.16</code> to <code>.23</code> (First <code>.17</code>, Last <code>.22</code>).</li>
-<li><strong>Subnet 25 (offset \(24\times 8 = 192\)):</strong> Network \(\mathbf{211.17.180.192/29}\); Subnet 32: <code>211.17.180.248</code> to <code>.255</code>.</li>
+<li>Borrowed subnet bits: \(s = \log_2(32) = 5 \implies n_{\text{sub}} = 24 + 5 = \mathbf{/29}\).</li>
+<li>(i) <strong>Subnet Mask:</strong> <code>/29</code> \(= 255.255.255.(11111000)_2 = \mathbf{255.255.255.248}\).</li>
+<li>(ii) <strong>Addresses per Subnet:</strong> \(2^{32-29} = 2^3 = \mathbf{8\text{ addresses}}\) (<code>6</code> usable hosts).</li>
+<li>(iii) <strong>Subnet 1:</strong> First = <code>211.17.180.0</code>, Last = <code>211.17.180.7</code> (usable <code>.1–.6</code>).</li>
+<li>(iv) <strong>Subnet 3</strong> (offset \(2\times 8 = 16\)): Network = <strong><code>211.17.180.16/29</code></strong> (First <code>.16</code>, Last <code>.23</code>; usable <code>.17–.22</code>).</li>
+<li>(v) <strong>Subnet 25</strong> (offset \(24\times 8 = 192\)): Network = <strong><code>211.17.180.192/29</code></strong>; <strong>Subnet 32</strong>: <code>211.17.180.248</code> to <code>211.17.180.255</code>.</li>
 </ul></div>
-<div class="step"><strong>2. Feb/Mar 2025 Q5a (8m) — ISP allocates <code>120.50.0.0/16</code> (\(65{,}536\) IPs):</strong>
+<div class="step"><strong>2. SEE Feb 2024 (<code>cn-q19</code>, 6m) — Divide <code>16.14.80.0/20</code> into 4 Equal Subnets:</strong>
+Original <code>/20</code> = \(4096\) IPs (<code>16.14.80.0</code>–<code>16.14.95.255</code>). Borrow \(s = \log_2(4) = 2 \implies n_{\text{sub}} = \mathbf{/22}\) (Mask <code>255.255.252.0</code>, \(1024\) IPs/subnet = 4 <code>/24</code> blocks each):
 <ul>
-<li><strong>Group 1 (2000 customers &times; 16 IPs = 32,000 IPs):</strong> Each subblock needs <code>/28</code> (\(32-4=28\)). First block: <code>120.50.0.0/28</code>–<code>120.50.0.15/28</code>. 2000th customer ends at offset \(32000-1 = 31999 = 124 \times 256 + 255 \implies\) <code>120.50.124.240/28</code>–<code>120.50.124.255/28</code>.</li>
-<li><strong>Group 2 (500 customers &times; 8 IPs = 4,000 IPs):</strong> Starts right after at <code>120.50.125.0</code>, each <code>/29</code> (<code>8</code> IPs). First customer: <code>120.50.125.0/29</code>–<code>.7</code>. 500th ends at <code>31999 + 4000 = 35999 = 140*256 + 159</code> &rArr; Last customer: <code>120.50.140.152/29</code>–<code>120.50.140.159/29</code>.</li>
-<li><strong>Available remaining addresses:</strong> \(65{,}536 - 32{,}000 - 4{,}000 = \mathbf{29{,}536\text{ addresses}}\).</li>
+<li>Subnet 1: <code>16.14.80.0/22</code> | Usable: <code>16.14.80.1</code> – <code>16.14.83.254</code> | Broadcast: <code>16.14.83.255</code>.</li>
+<li>Subnet 2: <code>16.14.84.0/22</code> | Usable: <code>16.14.84.1</code> – <code>16.14.87.254</code> | Broadcast: <code>16.14.87.255</code>.</li>
+<li>Subnet 3: <code>16.14.88.0/22</code> | Usable: <code>16.14.88.1</code> – <code>16.14.91.254</code> | Broadcast: <code>16.14.91.255</code>.</li>
+<li>Subnet 4: <code>16.14.92.0/22</code> | Usable: <code>16.14.92.1</code> – <code>16.14.95.254</code> | Broadcast: <code>16.14.95.255</code>.</li>
 </ul></div>
+<div class="step"><strong>3. SEE Jan 2023 Q1a (<code>cn-q18</code>, 8–10m) — VLSM on <code>198.16.0.0/16</code> (<code>4000, 2000, 4000, 8000</code>):</strong>
+Sort largest first (<code>8000, 4000, 4000, 2000</code>) to guarantee zero alignment waste:
+<ul>
+<li><strong>Org 4 (needs 8000 &rarr; \(2^{13}=8192\), <code>/19</code>):</strong> <code>198.16.0.0/19</code> to <code>198.16.31.255/19</code> (Mask <code>255.255.224.0</code>).</li>
+<li><strong>Org 1 (needs 4000 &rarr; \(2^{12}=4096\), <code>/20</code>):</strong> <code>198.16.32.0/20</code> to <code>198.16.47.255/20</code> (Mask <code>255.255.240.0</code>).</li>
+<li><strong>Org 3 (needs 4000 &rarr; \(2^{12}=4096\), <code>/20</code>):</strong> <code>198.16.48.0/20</code> to <code>198.16.63.255/20</code> (Mask <code>255.255.240.0</code>).</li>
+<li><strong>Org 2 (needs 2000 &rarr; \(2^{11}=2048\), <code>/21</code>):</strong> <code>198.16.64.0/21</code> to <code>198.16.71.255/21</code> (Mask <code>255.255.248.0</code>).</li>
+<li><em>(Note: If allocated strictly in arrival order A, B, C, D without sorting, A gets <code>.0.0/20</code>–<code>.15.255</code>, B gets <code>.16.0/21</code>–<code>.23.255</code>, C cannot take <code>.24.0/20</code> since 24 is not divisible by 16 so C skips <code>.24–.31</code> and takes <code>.32.0/20</code>–<code>.47.255</code>, and D skips to <code>.64.0/19</code>–<code>.95.255</code>—always note both and explain why descending sort saves holes!)</em></li>
+</ul></div>
+</div>
+
+<div class="pyq"><div class="meta">PYQ &middot; SEE Feb/Mar 2025 Q5a (8m) &amp; <code>cn-q17</code> (10m)</div>
+<h4>An ISP is granted <code>120.50.0.0/16</code> (\(65{,}536\) addresses). Distribute to (i) 2000 businesses needing 16 IPs each and (ii) 500 small businesses needing 8 IPs each, giving first/last customer ranges and remaining unallocated addresses. (Also show the 3-group 64&times;256 / 128&times;128 / 128&times;64 variant.)</h4>
+<p><strong>Model Exam Answer (Feb/Mar 2025 Q5a):</strong></p>
+<p><strong>1. Group 1 (<code>2000 x 16 = 32,000</code> IPs, each <code>/28</code> since \(32-\log_2 16 = 28\)):</strong>
+Customer 1: <code>120.50.0.0/28</code>–<code>120.50.0.15/28</code>. Since \(32{,}000 = 125 \times 256\), Group 1 fills octets <code>0..124</code> completely (<code>125 * 16 = 2000</code>). Customer 2000: <strong><code>120.50.124.240/28</code>–<code>120.50.124.255/28</code></strong>.</p>
+<p><strong>2. Group 2 (<code>500 x 8 = 4,000</code> IPs, each <code>/29</code> since \(32-\log_2 8 = 29\)):</strong>
+Starts right at <code>120.50.125.0/29</code>. Customer 1: <code>120.50.125.0/29</code>–<code>120.50.125.7/29</code>. Now \(4{,}000 = 15 \times 256 + 160\); ending offset is <code>125 + 15 = 140</code>, last byte <code>159</code> &rArr; Customer 500: <strong><code>120.50.140.152/29</code>–<code>120.50.140.159/29</code></strong>.</p>
+<p><strong>3. Remaining Unallocated Addresses:</strong> \(65{,}536 - 32{,}000 - 4{,}000 = \mathbf{29{,}536\text{ addresses}}\) (starting <code>120.50.140.160</code> through <code>120.50.255.255</code>).</p>
+<p><strong>(Variant <code>cn-q17</code> Check:</strong> 64&times;256 (<code>/24</code>: <code>.0.0</code>–<code>.63.255</code>, <code>16,384</code>) + 128&times;128 (<code>/25</code>: <code>.64.0</code>–<code>.127.255</code>, <code>16,384</code>) + 128&times;64 (<code>/26</code>: <code>.128.0</code>–<code>.159.255</code>, <code>8,192</code>) leaves \(65{,}536 - 40{,}960 = \mathbf{24{,}576\text{ addresses}}\) unallocated!)</p>
 </div>
 </section>
-      <section class="note-section" id="datagram-icmp">
-<div class="kicker">Header decoding, MTU splitting &amp; control diagnostics</div>
-<h2 class="section-title">4. IPv4 datagram format, fragmentation &amp; ICMP</h2>
+      <section class="note-section" id="dhcp-nat">
+<div class="kicker">Forouzan Ch. 18.4 &amp; Ch. 21 &middot; Plug-and-play host config &amp; RFC 3022 address translation</div>
+<h2 class="section-title">5. DHCP (DORA) &amp; Network Address Translation (NAT / NAPT)</h2>
+<p>Before any host can communicate across IPv4, it needs four parameters: an IP address, a subnet mask, a default gateway router IP, and a DNS server IP. <strong>DHCP (Dynamic Host Configuration Protocol — RFC 2131)</strong> automates this via short-term address leases over UDP (<code>Server Port 67</code>, <code>Client Port 68</code>), superseding static RARP (which only mapped MAC to IP via Link-layer frames and failed across routers) and static-table BOOTP.</p>
 
-<figure class="visual-figure" role="group" aria-label="20-byte IPv4 header layout with fragmentation and TTL fields"><div class="visual-frame"><svg viewBox="0 0 820 215" role="img" aria-label="IPv4 32-bit wide header diagram">
-<g fill="#702d3c" stroke="#4b2028" stroke-width="1.3">
-<rect x="40" y="20" width="90" height="36"/><rect x="130" y="20" width="90" height="36"/><rect x="220" y="20" width="185" height="36"/><rect x="405" y="20" width="375" height="36"/>
-<rect x="40" y="56" width="365" height="36"/><rect x="405" y="56" width="95" height="36"/><rect x="500" y="56" width="280" height="36"/>
-</g>
-<g fill="#eadbd1" stroke="#b88d78" stroke-width="1.3">
-<rect x="40" y="92" width="185" height="36"/><rect x="225" y="92" width="180" height="36"/><rect x="405" y="92" width="375" height="36"/>
-<rect x="40" y="128" width="740" height="34"/><rect x="40" y="162" width="740" height="34"/>
-</g>
-<g class="vtext" font-size="12">
-<text x="85" y="38">Ver (4b)</text><text x="175" y="38">IHL (4b)</text><text x="312" y="38">Service Type (8b)</text><text x="592" y="38">Total Length (16b: Header + Data)</text>
-<text x="222" y="74">Identification (16b)</text><text x="452" y="74">Flags(0|DF|MF)</text><text x="640" y="74">Fragmentation Offset (13b x 8B)</text>
-</g>
-<g class="vdark" font-size="12.5">
-<text x="132" y="110">Time to Live TTL (8b)</text><text x="315" y="110">Protocol (8b: 6=TCP)</text><text x="592" y="110">Header Checksum (16b)</text>
-<text x="410" y="145">Source IPv4 Address (32 bits)</text><text x="410" y="179">Destination IPv4 Address (32 bits) + Options (if IHL &gt; 5)</text>
-</g>
-</svg></div><figcaption>Standard IPv4 datagram header (20 to 60 bytes): Header length = IHL x 4 bytes; Fragment Offset counts 8-byte blocks.</figcaption></figure>
+<h3 class="subsection-title">DHCP 4-Step DORA Workflow &amp; Cross-Subnet Relay Agent</h3>
+<ol>
+<li><strong>DHCPDISCOVER (Client &rarr; Broadcast):</strong> Booting client sends a UDP broadcast (<code>Src 0.0.0.0:68</code>, <code>Dst 255.255.255.255:67</code>) carrying its 48-bit MAC address and random transaction <code>xid</code>.</li>
+<li><strong>DHCPOFFER (Server &rarr; Client):</strong> Responding DHCP servers reply with an available IP lease offer, mask, gateway, DNS, and lease duration. (If the DHCP server sits on a remote subnet, a local router configured as a <strong>DHCP Relay Agent</strong> intercepts the broadcast and forwards it unicast to the central DHCP server using the <code>giaddr</code> relay IP field!)</li>
+<li><strong>DHCPREQUEST (Client &rarr; Broadcast):</strong> Client broadcasts which server offer it selected (so unchosen servers immediately release their tentative offers back to the pool).</li>
+<li><strong>DHCPACK (Server &rarr; Client):</strong> Server confirms the lease binding. Client enters the <em>Bound</em> state, renewing unicast at timer <code>T1 = 50%</code> of lease duration (and broadcasting rebind at <code>T2 = 87.5%</code> if needed).</li>
+</ol>
 
-<div class="deepwalk" id="dw-hex-ipv4">
-<h3 class="subsection-title">Detailed PYQ solution: Decode Hex IPv4 Header — Feb 2024 Q6c &amp; Jan 2026 Q5a (8m)</h3>
-<p><strong>Given Hex Header (20 bytes):</strong> <code>45 00 00 54 00 03 58 50 20 06 00 00 7C 4E 03 02 B4 0E 0F 02</code></p>
-<div class="step"><strong>(i) Header Checksum:</strong> Group into 10 16-bit words (<code>checksum=0000</code>):
-\(4500 + 0054 + 0003 + 5850 + 2006 + 0000 + 7\mathrm{C}4\mathrm{E} + 0302 + \mathrm{B}40\mathrm{E} + 0\mathrm{F}02\).
-<br>Sum in hex: \(4500+54+3=4557\); \(+5850=9\mathrm{DA}7\); \(+2006=\mathrm{BDAD}\); \(+7\mathrm{C}4\mathrm{E}=139\mathrm{FB}\); \(+0302=13\mathrm{CFD}\); \(+\mathrm{B}40\mathrm{E}=1\mathrm{F}10\mathrm{B}\); \(+0\mathrm{F}02=2000\mathrm{D}\).
-<br>Fold carry <code>2</code>: \(000\mathrm{D} + 2 = 000\mathrm{F}_{16}\). 1's Complement: \(\mathrm{FFFF} - 000\mathrm{F} = \mathbf{\mathrm{FFF0}_{16}}\)!</div>
-<div class="step"><strong>(ii) Any Options?:</strong> First byte is <code>45</code> &rArr; Version \(=4\), IHL \(=5\). Header Length \(= 5\times 4 = 20\text{ bytes}\) &rArr; <strong>No options</strong>.</div>
-<div class="step"><strong>(iii) Size of Data:</strong> Total Length bytes 3–4 = <code>0x0054</code> \(= 84\text{ bytes}\). Payload Data \(= 84 - 20 = \mathbf{64\text{ bytes}}\).</div>
-<div class="step"><strong>(iv) Hops Remaining &amp; Fragmentation:</strong> Byte 9 is TTL <code>0x20</code> \(= \mathbf{32\text{ routers (hops)}}\). Bytes 7–8 <code>0x5850</code> \(= (0101\,1000\,0101\,0000)_2\): Flags <code>010</code>? Wait top 3 bits of <code>0101...</code> are <code>0</code> (reserved), <code>DF=1</code>? Wait <code>5 = 0101_2</code>! Bit 0 = <code>0</code>, Bit 1 (<code>DF</code>) = <code>1</code>, Bit 2 (<code>MF</code>) = <code>0</code>? Wait <code>0x58 = 0101 1000</code> &rArr; actually flags <code>010</code> (<code>DF=1</code>, <code>MF=0</code>) vs Offset <code>1850</code>! Wait if offset \(= 0\mathrm{x}1850 = 6224 \neq 0\), or in Feb 2025 Q5d (<code>M=1</code> check): <code>M=1, Offset=0</code> = first fragment; `M=1, Offset>0<code> = middle; </code>M=0, Offset>0` = last fragment!</div>
-</div>
+<figure class="visual-figure" role="group" aria-label="DHCP 4-step DORA exchange and relay agent">
+<div class="visual-frame"><svg viewBox="0 0 820 225" role="img" aria-label="DHCP 4-Step DORA Lease Handshake and Relay Agent">
+  <defs>
+    <marker id="u3dh_arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#702d3c"/>
+    </marker>
+    <marker id="u3dh_arrg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#2f7a53"/>
+    </marker>
+  </defs>
+  <text style="font-size:14px;" x="410" y="22" class="vdark" font-weight="bold" font-size="14">DHCP Dynamic IP Assignment: 4-Step DORA Exchange (UDP Ports 68 / 67)</text>
 
-<div class="pyq"><div class="meta">PYQ · SEE Jan 2026 Q6c (5m)</div>
-<h4>Briefly discuss the five ICMP Error Reporting Messages (and Query Messages).</h4>
-<p><strong>ICMP Error Reporting (never sent for ICMP errors or fragments &gt; 0):</strong>
-(1) <em>Destination Unreachable (Type 3)</em> (host/port/network unreachable), (2) <em>Source Quench (Type 4)</em> (legacy congestion warning), (3) <em>Time Exceeded (Type 11)</em> (TTL hit 0 or reassembly timeout — powers <code>traceroute</code>), (4) <em>Parameter Problem (Type 12)</em> (corrupt header field), (5) <em>Redirection (Type 5)</em> (informs host of a better gateway router). <strong>Query Messages:</strong> Echo Request/Reply (<code>ping</code>, Types 8/0) &amp; Timestamp Req/Reply (Types 13/14).</p>
-</div>
-</section>
-      <section class="note-section" id="routing">
-<div class="kicker">Bellman-Ford, Dijkstra SPT &amp; Multicast trees</div>
-<h2 class="section-title">5. Routing algorithms (Distance Vector, Link State &amp; DVMRP)</h2>
-<div class="formula math-equation"><div class="equation-heading">Bellman-Ford equation (DVR) &amp; Dijkstra relaxation (LSR)</div><div class="math-render">\[D_x(y) = \min_{v \in N(x)} \big\{ c(x,v) + D_v(y) \big\}\]</div></div>
+  <!-- Lifelines -->
+  <rect x="55" y="38" width="175" height="32" rx="6" fill="#702d3c"/>
+  <text style="font-size:11.5px;" x="142" y="54" class="vtext" font-size="11.5">DHCP Client (0.0.0.0:68)</text>
+  <line x1="142" y1="70" x2="142" y2="205" stroke="#986b60" stroke-width="2"/>
+
+  <rect x="335" y="38" width="150" height="32" rx="6" fill="#eadbd1" stroke="#986b60"/>
+  <text style="font-size:11px;" x="410" y="54" class="vdark" font-size="11">Relay Router (Unicast)</text>
+  <line x1="410" y1="70" x2="410" y2="205" stroke="#986b60" stroke-dasharray="4 3" stroke-width="1.6"/>
+
+  <rect x="590" y="38" width="175" height="32" rx="6" fill="#2f7a53"/>
+  <text style="font-size:11.5px;" x="677" y="54" class="vtext" font-size="11.5">DHCP Server (:67)</text>
+  <line x1="677" y1="70" x2="677" y2="205" stroke="#986b60" stroke-width="2"/>
+
+  <!-- 1. Discover -->
+  <line x1="142" y1="88" x2="671" y2="100" stroke="#702d3c" stroke-width="2" marker-end="url(#u3dh_arr)"/>
+  <text style="font-size:10.5px;" x="410" y="83" class="vlabel" font-size="10.5" text-anchor="middle">1. DHCPDISCOVER (Broadcast 255.255.255.255, xid=0x4A1)</text>
+
+  <!-- 2. Offer -->
+  <line x1="677" y1="118" x2="148" y2="130" stroke="#2f7a53" stroke-width="2" marker-end="url(#u3dh_arrg)"/>
+  <text style="font-size:10.5px;" x="410" y="114" class="vlabel" font-size="10.5" text-anchor="middle">2. DHCPOFFER (Offered IP: 192.168.1.45/24, Gateway, DNS, Lease=24h)</text>
+
+  <!-- 3. Request -->
+  <line x1="142" y1="148" x2="671" y2="160" stroke="#702d3c" stroke-width="2" marker-end="url(#u3dh_arr)"/>
+  <text style="font-size:10.5px;" x="410" y="144" class="vlabel" font-size="10.5" text-anchor="middle">3. DHCPREQUEST (Broadcast: accepts Server ID &amp; 192.168.1.45)</text>
+
+  <!-- 4. Ack -->
+  <line x1="677" y1="178" x2="148" y2="190" stroke="#2f7a53" stroke-width="2" marker-end="url(#u3dh_arrg)"/>
+  <text style="font-size:10.5px;" x="410" y="174" class="vlabel" font-size="10.5" text-anchor="middle">4. DHCPACK (Lease bound; renew at T1 = 50% lease, rebind at T2 = 87.5%)</text>
+</svg></div>
+<figcaption>DHCP 4-step DORA handshake (Discover, Offer, Request, Ack) plus cross-network Relay Agent forwarding and T1/T2 lease renewal timers.</figcaption>
+</figure>
+
+<h3 class="subsection-title">Network Address Translation (NAT / NAPT): One Global IP for an Entire LAN</h3>
+<p><strong>NAT (RFC 3022)</strong> allows an entire private enterprise or home LAN using RFC 1918 private addresses (<code>192.168.0.0/16</code>, <code>10.0.0.0/8</code>, <code>172.16.0.0/12</code>) to share either a pool of public IPv4 addresses or a <strong>single globally routable WAN IP</strong> via <strong>NAPT / PAT (Network Address Port Translation)</strong>:</p>
+<ul>
+<li><strong>Static 1-to-1 NAT:</strong> Permanently maps one private IP to one dedicated public IP (used for hosting internal web/mail servers behind a firewall).</li>
+<li><strong>Dynamic Pool NAT:</strong> Assigns temporary public IPs from a small shared pool on a first-come basis; cannot serve more concurrent hosts than pool size.</li>
+<li><strong>NAPT / Single-IP NAT (Port Overloading):</strong> Uses a <strong>5-column translation table</strong> <code>(Private IP, Private Port, External IP, External Port, Protocol)</code> to multiplex thousands of private LAN sessions simultaneously onto a <em>single public IPv4 address</em> by assigning unique ephemeral WAN ports (<code>50001, 50002, ...</code>) and recomputing both the IPv4 and TCP/UDP checksums on every packet!</li>
+</ul>
+
+<figure class="visual-figure" role="group" aria-label="Single-IP NAT and NAPT rewriting packet flow">
+<div class="visual-frame"><svg viewBox="0 0 760 220" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="NAT Network Address Translation Flow and Mapping Table (Ramaiah CIE-2 Q2.a)">
+  <defs>
+    <style>
+      .nat-box { fill: #efe0d4; stroke: #b88d78; stroke-width: 1.5; rx: 8px; }
+      .nat-router { fill: rgba(46, 195, 107, 0.12); stroke: #2f7a53; stroke-width: 2; rx: 8px; }
+      .flow-arrow { stroke: #482c2d; stroke-width: 1.8; marker-end: url(#u3_nat_nat-head); }
+      .flow-txt { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; fill: #482c2d; text-anchor: middle; }
+      .nat-title { font-family: var(--font-body); font-size: 13px; font-weight: 700; fill: #482c2d; text-anchor: middle; }
+      .nat-sub { font-family: 'JetBrains Mono', monospace; font-size: 11px; fill: #6e574d; text-anchor: middle; }
+    </style>
+    <marker id="u3_nat_nat-head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#482c2d"/>
+    </marker>
+  </defs>
+
+  <!-- Private Host A (Left: x=15 to 145) -->
+  <rect x="15" y="55" width="130" height="90" class="nat-box"/>
+  <text x="80" y="85" class="nat-title">Private Host A</text>
+  <text x="80" y="105" class="nat-sub">192.168.1.10</text>
+  <text x="80" y="125" class="nat-sub" fill="#2f7a53">Port: 45000</text>
+
+  <!-- NAT Router in Center (x=275 to 485) -->
+  <rect x="275" y="35" width="210" height="135" class="nat-router"/>
+  <text x="380" y="60" class="nat-title">NAT Router / Gateway</text>
+  <text x="380" y="78" class="nat-sub">LAN IP: 192.168.1.1</text>
+  <text x="380" y="94" class="nat-sub" font-weight="700">WAN Public: 203.0.113.1</text>
+
+  <!-- NAT Translation Table Box -->
+  <rect x="288" y="105" width="184" height="50" rx="4" fill="#f8efe7" stroke="#b88d78" stroke-width="1"/>
+  <text x="380" y="122" class="nat-sub" font-weight="700">Translation Entry</text>
+  <text x="380" y="140" class="nat-sub" fill="#2f7a53" style="font-size:9.5px;">192.168.1.10:45000 &lt;-&gt; :50001</text>
+
+  <!-- Public Web Server B (Right: x=615 to 745) -->
+  <rect x="615" y="55" width="130" height="90" class="nat-box"/>
+  <text x="680" y="85" class="nat-title">Web Server B</text>
+  <text x="680" y="105" class="nat-sub">198.51.100.2</text>
+  <text x="680" y="125" class="nat-sub">HTTP Port: 80</text>
+
+  <!-- Outbound Arrow (Top) -->
+  <path d="M 145 80 L 275 80" class="flow-arrow"/>
+  <text x="210" y="68" class="flow-txt">Src: 192.168.1.10</text>
+  <text x="210" y="78" class="flow-txt">Port: 45000</text>
+
+  <path d="M 485 80 L 615 80" class="flow-arrow"/>
+  <text x="550" y="68" class="flow-txt">Src: 203.0.113.1</text>
+  <text x="550" y="78" class="flow-txt">Port: 50001</text>
+
+  <!-- Inbound Arrow (Bottom) -->
+  <path d="M 615 120 L 485 120" class="flow-arrow"/>
+  <text x="550" y="135" class="flow-txt">Dst: 203.0.113.1</text>
+  <text x="550" y="145" class="flow-txt">Port: 50001</text>
+
+  <path d="M 275 120 L 145 120" class="flow-arrow"/>
+  <text x="210" y="135" class="flow-txt">Dst: 192.168.1.10</text>
+  <text x="210" y="145" class="flow-txt">Port: 45000</text>
+</svg></div>
+<figcaption>Single-IP NAT / NAPT operation: outbound LAN packets replace private IP and port with gateway WAN IP and unique translated port; inbound replies reverse the lookup via the NAT table.</figcaption>
+</figure>
 
 <div class="table-wrap"><table>
-<tr><th>Routing Protocol Type</th><th>Algorithm</th><th>Knowledge Scope</th><th>Key Pitfall / Issue</th></tr>
-<tr><td><strong>Distance Vector (RIP)</strong></td><td>Bellman-Ford (iterative neighbor vector swap)</td><td>Neighbors' distance vectors only</td><td>Slow convergence / <strong>Count-to-Infinity</strong> (fixed via Split Horizon + Poison Reverse)</td></tr>
-<tr><td><strong>Link State (OSPF)</strong></td><td>Dijkstra's Shortest Path First</td><td>Full global topology map via LSP flooding</td><td>High memory/flooding overhead if topology flaps rapidly</td></tr>
-<tr><td><strong>Multicast DV (DVMRP)</strong></td><td>RPF, RPB &amp; RPM (Prune/Graft)</td><td>Loop-free source-based multicast trees</td><td>Prevents broadcast storms without flooding whole internet</td></tr>
+<tr><th>Private Source IP</th><th>Private Port</th><th>NAT Public IP</th><th>NAT Translated Port</th><th>External Destination (Server)</th><th>Protocol</th></tr>
+<tr><td><code>192.168.1.10</code></td><td><code>45000</code></td><td><code>203.0.113.1</code></td><td><code>50001</code></td><td><code>198.51.100.2:80</code></td><td>TCP</td></tr>
+<tr><td><code>192.168.1.11</code></td><td><code>45000</code></td><td><code>203.0.113.1</code></td><td><code>50002</code></td><td><code>198.51.100.2:80</code></td><td>TCP</td></tr>
+<tr><td><code>192.168.1.10</code></td><td><code>52140</code></td><td><code>203.0.113.1</code></td><td><code>50003</code></td><td><code>8.8.8.8:53</code></td><td>UDP</td></tr>
+</table></div>
+<p><strong>Architectural Trade-offs of NAT:</strong> While NAT saved IPv4 from immediate exhaustion and hides internal topology behind a default-deny firewall, it breaks IP's pure end-to-end reachability model—requiring NAT traversal helpers (STUN/TURN/ICE) for peer-to-peer apps and Application Layer Gateways (ALGs) for protocols like active-mode FTP that embed raw IP addresses inside payload strings.</p>
+
+<div class="pyq"><div class="meta">PYQ &middot; SEE Feb 2024 Q6a (8m), Jan 2023 Q2a/4a, 2025(O) Q1b/2b &amp; CIE-2 Q2a</div>
+<h4>(a) Illustrate with a diagram and translation table how NAT operates using a single public IP address. (b) Explain why DHCP is required and trace its DORA operation across an internetwork.</h4>
+<p><strong>Model Exam Answer:</strong></p>
+<p><strong>(a) Single-IP NAT (NAPT):</strong> Internal hosts use RFC 1918 private IPs (<code>172.18.3.1</code>, <code>172.18.3.2</code>). When both hosts send traffic concurrently (even using identical local source port <code>1400</code>), the NAT border router replaces the private source IP with its single global IP (e.g., <code>200.24.5.8</code>) and assigns distinct external source ports (<code>50001</code> vs <code>50002</code>), storing the 5-tuple in its translation table and recomputing IP/TCP checksums. When replies return to <code>200.24.5.8:50001</code>, the NAT router matches <code>50001</code>, restores <code>172.18.3.1:1400</code>, and forwards inside the LAN.</p>
+<p><strong>(b) DHCP Operation:</strong> Unlike legacy RARP (limited to MAC-to-IP only within one LAN), DHCP automatically leases full host config <code>(IP, mask, gateway, DNS)</code> via 4 messages: <em>Discover</em> (client UDP broadcast `0.0.0.0->255.255.255.255`), <em>Offer</em>, <em>Request</em>, and <em>Ack</em>, using a router <em>DHCP Relay Agent</em> to cross subnets cleanly.</p>
+</div>
+</section>
+      <section class="note-section" id="ipv4-header-frag">
+<div class="kicker">Forouzan Ch. 20 &middot; RFC 791 20–60B header, 8-byte offset alignment &amp; multi-hop MTU</div>
+<h2 class="section-title">6. IPv4 datagram format, fragmentation &amp; hex header decoding</h2>
+<p>Every IPv4 packet is prefixed by a <strong>20-byte fixed header</strong> (expandable up to <strong>60 bytes</strong> via Options) formatted in 32-bit rows:</p>
+
+<figure class="visual-figure" role="group" aria-label="IPv4 20-byte base datagram header structure">
+<div class="visual-frame"><svg viewBox="0 0 800 360" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="IPv4 20-Byte Datagram Header Layout">
+  <defs>
+    <style>
+      .hdr-bg { fill: #efe0d4; stroke: #b88d78; stroke-width: 1.5; }
+      .hdr-field { stroke: #b88d78; stroke-width: 1.2; }
+      .field-f1 { fill: rgba(46, 195, 107, 0.12); }
+      .field-f2 { fill: rgba(59, 130, 246, 0.12); }
+      .field-f3 { fill: rgba(245, 158, 11, 0.12); }
+      .field-f4 { fill: rgba(139, 92, 246, 0.12); }
+      .hdr-title { font-family: var(--font-body); font-size: 13px; font-weight: 700; fill: #482c2d; text-anchor: middle; dominant-baseline: middle; }
+      .hdr-sub { font-family: 'JetBrains Mono', monospace; font-size: 11px; fill: #6e574d; text-anchor: middle; dominant-baseline: middle; }
+      .hdr-bit { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 600; fill: #6e574d; text-anchor: middle; }
+      .row-label { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 600; fill: #6e574d; text-anchor: end; }
+    </style>
+  </defs>
+
+  <!-- Bit number indicators 0 to 31 -->
+  <g transform="translate(100, 24)">
+    <text x="0" y="0" class="hdr-bit" text-anchor="start">Bit 0</text>
+    <text x="85" y="0" class="hdr-bit">3</text>
+    <text x="95" y="0" class="hdr-bit">4</text>
+    <text x="175" y="0" class="hdr-bit">7</text>
+    <text x="185" y="0" class="hdr-bit">8</text>
+    <text x="350" y="0" class="hdr-bit">15</text>
+    <text x="365" y="0" class="hdr-bit">16</text>
+    <text x="425" y="0" class="hdr-bit">18</text>
+    <text x="435" y="0" class="hdr-bit">19</text>
+    <text x="670" y="0" class="hdr-bit" text-anchor="end">Bit 31</text>
+  </g>
+
+  <!-- Main grid table -->
+  <g transform="translate(100, 36)">
+    <!-- Row 0: Bytes 0-3 -->
+    <text x="-12" y="32" class="row-label">Bytes 0-3</text>
+    <rect x="0" y="0" width="90" height="56" class="hdr-field field-f1"/>
+    <text x="45" y="22" class="hdr-title">VER</text>
+    <text x="45" y="38" class="hdr-sub">4 bits (0100)</text>
+
+    <rect x="90" y="0" width="90" height="56" class="hdr-field field-f1"/>
+    <text x="135" y="22" class="hdr-title">IHL</text>
+    <text x="135" y="38" class="hdr-sub">4b (5=20B)</text>
+
+    <rect x="180" y="0" width="180" height="56" class="hdr-field field-f2"/>
+    <text x="270" y="22" class="hdr-title">Type of Service</text>
+    <text x="270" y="38" class="hdr-sub">8 bits (DSCP/ECN)</text>
+
+    <rect x="360" y="0" width="310" height="56" class="hdr-field field-f3"/>
+    <text x="515" y="22" class="hdr-title">Total Length</text>
+    <text x="515" y="38" class="hdr-sub">16 bits (Header + Data, max 65,535 B)</text>
+
+    <!-- Row 1: Bytes 4-7 -->
+    <text x="-12" y="92" class="row-label">Bytes 4-7</text>
+    <rect x="0" y="60" width="360" height="56" class="hdr-field field-f2"/>
+    <text x="180" y="82" class="hdr-title">Identification</text>
+    <text x="180" y="98" class="hdr-sub">16 bits (Reassembly Token)</text>
+
+    <rect x="360" y="60" width="70" height="56" class="hdr-field field-f4"/>
+    <text x="395" y="82" class="hdr-title">Flags</text>
+    <text x="395" y="98" class="hdr-sub">3b (DF,MF)</text>
+
+    <rect x="430" y="60" width="240" height="56" class="hdr-field field-f4"/>
+    <text x="550" y="82" class="hdr-title">Fragment Offset</text>
+    <text x="550" y="98" class="hdr-sub">13 bits (Units of 8 bytes)</text>
+
+    <!-- Row 2: Bytes 8-11 -->
+    <text x="-12" y="152" class="row-label">Bytes 8-11</text>
+    <rect x="0" y="120" width="180" height="56" class="hdr-field field-f3"/>
+    <text x="90" y="142" class="hdr-title">Time to Live (TTL)</text>
+    <text x="90" y="158" class="hdr-sub">8 bits (Max 255 hops)</text>
+
+    <rect x="180" y="120" width="180" height="56" class="hdr-field field-f1"/>
+    <text x="270" y="142" class="hdr-title">Protocol</text>
+    <text x="270" y="158" class="hdr-sub">8b (1=ICMP,6=TCP,17=UDP)</text>
+
+    <rect x="360" y="120" width="310" height="56" class="hdr-field field-f2"/>
+    <text x="515" y="142" class="hdr-title">Header Checksum</text>
+    <text x="515" y="158" class="hdr-sub">16 bits (1s Complement Sum of Header Only)</text>
+
+    <!-- Row 3: Bytes 12-15 -->
+    <text x="-12" y="212" class="row-label">Bytes 12-15</text>
+    <rect x="0" y="180" width="670" height="56" class="hdr-field field-f1"/>
+    <text x="335" y="202" class="hdr-title">Source IPv4 Address</text>
+    <text x="335" y="218" class="hdr-sub">32 bits (4 Octets: A.B.C.D)</text>
+
+    <!-- Row 4: Bytes 16-19 -->
+    <text x="-12" y="272" class="row-label">Bytes 16-19</text>
+    <rect x="0" y="240" width="670" height="56" class="hdr-field field-f1"/>
+    <text x="335" y="262" class="hdr-title">Destination IPv4 Address</text>
+    <text x="335" y="278" class="hdr-sub">32 bits (4 Octets: A.B.C.D)</text>
+  </g>
+</svg></div>
+<figcaption>Complete RFC 791 IPv4 datagram header (20 to 60 bytes): Header Length = IHL x 4 bytes; Fragment Offset counts 8-byte blocks; Checksum covers header only.</figcaption>
+</figure>
+
+<div class="table-wrap"><table>
+<tr><th>Header Field</th><th>Width</th><th>Exact Semantics &amp; Exam Significance</th></tr>
+<tr><td><strong>VER (Version)</strong></td><td>4 bits</td><td>Always <code>4</code> (<code>0100</code>) for IPv4; tells router how to parse remaining header bytes.</td></tr>
+<tr><td><strong>IHL / HLEN</strong></td><td>4 bits</td><td>Header length in <strong>4-byte (32-bit) words</strong>. Minimum <code>5</code> (<code>20 B</code>); maximum <code>15</code> (<code>60 B</code>).</td></tr>
+<tr><td><strong>Service Type (DSCP/ECN)</strong></td><td>8 bits</td><td>6-bit Differentiated Services Code Point (QoS priority) + 2-bit Explicit Congestion Notification.</td></tr>
+<tr><td><strong>Total Length</strong></td><td>16 bits</td><td>Total datagram size (Header + Payload) in bytes, up to \(2^{16}-1 = 65{,}535\text{ B}\). Data = <code>TotalLen - 4*IHL</code>.</td></tr>
+<tr><td><strong>Identification</strong></td><td>16 bits</td><td>Unique packet sequence counter copied into <em>every fragment</em> of the same datagram for reassembly.</td></tr>
+<tr><td><strong>Flags</strong></td><td>3 bits</td><td>Bit 0 = <code>0</code> (reserved); Bit 1 = <strong><code>DF</code></strong> (Don't Fragment: <code>1</code> forbids fragmentation, drop + ICMP if &gt; MTU); Bit 2 = <strong><code>MF</code></strong> (More Fragments: <code>1</code> = more follow, <code>0</code> = last/unfragmented).</td></tr>
+<tr><td><strong>Fragment Offset</strong></td><td>13 bits</td><td>Byte start position of this fragment's payload relative to original payload, in <strong>8-byte blocks</strong> (<code>Offset = StartByte / 8</code>).</td></tr>
+<tr><td><strong>TTL (Time-to-Live)</strong></td><td>8 bits</td><td>Hop limit decremented by <code>1</code> at every router; <code>TTL = 0</code> drops packet &amp; sends ICMP Type 11 (stops routing loops).</td></tr>
+<tr><td><strong>Protocol</strong></td><td>8 bits</td><td>Encapsulated payload protocol: <code>1</code> = ICMP, <code>2</code> = IGMP, <code>6</code> = TCP, <code>17</code> = UDP, <code>41</code> = IPv6-in-IPv4, <code>89</code> = OSPF.</td></tr>
+<tr><td><strong>Header Checksum</strong></td><td>16 bits</td><td>1's-complement checksum over <em>header bytes only</em>; MUST be recomputed at every hop as TTL decrements!</td></tr>
+<tr><td><strong>Source &amp; Dest IP</strong></td><td>32 + 32 b</td><td>Logical end-to-end IPv4 addresses (remain unchanged across routers unless rewritten by NAT).</td></tr>
+<tr><td><strong>Options</strong></td><td>0–40 B</td><td>Optional diagnostic/routing extensions: No-Op, End of Option, Record Route, Strict/Loose Source Route, Timestamp.</td></tr>
 </table></div>
 
-<div class="deepwalk" id="dw-dijkstra-dvr">
-<h3 class="subsection-title">Detailed PYQ solutions: Dijkstra Link State (Jan 2026 Q6a, 8m) &amp; Distance Vector Update (Jan 2023 Q3a, 6m)</h3>
-<div class="step"><strong>1. Dijkstra LSR on <code>A..F</code> graph (A-B:2, A-C:5, A-D:1, B-C:3, B-D:2, C-D:3, C-E:1, C-F:5, D-E:1, E-F:2):</strong>
+<h3 class="subsection-title">Why Fragment Offset Counts 8-Byte Units &amp; Multi-Hop Fragmentation Rules</h3>
+<p><em>Why multiply Offset by 8?</em> Total Length is 16 bits (max <code>65,535</code> bytes), whereas Fragment Offset only fits <strong>13 bits</strong> (\(2^{13} = 8192\)). Measuring offset in \(2^3 = 8\)-byte units lets \(8192 \times 8 = 65{,}536\) cover the entire payload range—which strictly forces every non-final fragment's data payload length to be an <strong>exact multiple of 8 bytes</strong>: \(\text{MaxData} = 8 \times \lfloor (\text{MTU} - \text{HLEN})/8 \rfloor\). Fragmentation is <em>non-transparent</em> in IPv4: intermediate routers can split datagrams (and even re-fragment already fragmented pieces across smaller MTUs!), while reassembly happens <strong>strictly at the final destination host</strong> (never at intermediate routers, because fragments can travel different routes!). Remember: <code>MF=1, Offset=0</code> = <strong>First fragment</strong>; <code>MF=1, Offset&gt;0</code> = <strong>Middle fragment</strong>; <code>MF=0, Offset&gt;0</code> = <strong>Last fragment</strong>; <code>MF=0, Offset=0</code> = <strong>Unfragmented</strong>.</p>
+
+<figure class="visual-figure" role="group" aria-label="Multi-hop IPv4 fragmentation across 1420B and 600B links">
+<div class="visual-frame"><svg viewBox="0 0 820 215" role="img" aria-label="Multi-Hop IPv4 Fragmentation across 1420B and 600B MTUs">
+  <text style="font-size:14px;" x="410" y="22" class="vdark" font-weight="bold" font-size="14">Multi-Hop IPv4 Fragmentation (3220 B Datagram: 20 B Hdr + 3200 B Data, ID = 417)</text>
+
+  <!-- Original Packet -->
+  <rect x="18" y="42" width="175" height="62" rx="6" fill="#702d3c"/>
+  <text style="font-size:11px;" x="105" y="64" class="vtext" font-weight="bold" font-size="11">Original Datagram</text>
+  <text style="font-size:9.5px;" x="105" y="84" class="vtext" font-size="9.5">Len=3220B | Data=3200B</text>
+
+  <!-- Router 1: MTU=1420 -->
+  <rect x="210" y="42" width="240" height="155" rx="8" fill="#fbf6ee" stroke="#b88d78"/>
+  <text style="font-size:11px;" x="330" y="60" class="vdark" font-weight="bold" font-size="11">Hop 1 (MTU = 1420B -&gt; 1400B/frag)</text>
+  <rect x="223" y="72" width="214" height="32" rx="4" fill="#d7e6dc" stroke="#2f7a53"/>
+  <text style="font-size:10px;" x="330" y="88" class="vdark" font-size="10">F1: Len=1420 | MF=1 | Off=0</text>
+  <rect x="223" y="112" width="214" height="32" rx="4" fill="#d7e6dc" stroke="#2f7a53"/>
+  <text style="font-size:10px;" x="330" y="128" class="vdark" font-size="10">F2: Len=1420 | MF=1 | Off=175</text>
+  <rect x="223" y="152" width="214" height="32" rx="4" fill="#eadbd1" stroke="#986b60"/>
+  <text style="font-size:10px;" x="330" y="168" class="vdark" font-size="10">F3: Len=420  | MF=0 | Off=350</text>
+
+  <!-- Router 2: MTU=600 (max 576B = 72x8) -->
+  <rect x="468" y="42" width="335" height="155" rx="8" fill="#fbf6ee" stroke="#702d3c"/>
+  <text style="font-size:11px;" x="635" y="60" class="vdark" font-weight="bold" font-size="11">Hop 2 (MTU = 600B -&gt; Max 576B = 72 x 8B)</text>
+  <rect x="480" y="72" width="311" height="36" rx="4" fill="#d7e6dc" stroke="#2f7a53"/>
+  <text style="font-size:9px;" x="635" y="85" class="vdark" font-size="9">F1a(596B,MF=1,Off=0) | F1b(596B,MF=1,Off=72)</text>
+  <text style="font-size:9px;" x="635" y="99" class="vdark" font-size="9">F1c(268B,MF=1,Off=144)</text>
+
+  <rect x="480" y="114" width="311" height="36" rx="4" fill="#d7e6dc" stroke="#2f7a53"/>
+  <text style="font-size:9px;" x="635" y="127" class="vdark" font-size="9">F2a(596B,MF=1,Off=175) | F2b(596B,MF=1,Off=247)</text>
+  <text style="font-size:9px;" x="635" y="141" class="vdark" font-size="9">F2c(268B,MF=1,Off=319)</text>
+
+  <rect x="480" y="156" width="311" height="28" rx="4" fill="#eadbd1" stroke="#986b60"/>
+  <text style="font-size:9.5px;" x="635" y="170" class="vdark" font-size="9.5">F3 passes intact: Len=420B | MF=0 | Off=350</text>
+</svg></div>
+<figcaption>Two-stage IPv4 fragmentation of a 3220 B datagram across Hop 1 (MTU 1420 B -> 1400 B payload blocks) and Hop 2 (MTU 600 B -> 576 B = 72 x 8 B blocks) preserving Identification and parent MF flags.</figcaption>
+</figure>
+
+<div class="deepwalk" id="dw-hex-frag">
+<h3 class="subsection-title">Detailed PYQ solutions: Decode Hex IPv4 Header (<code>Jan 2026 Q5a</code> &amp; <code>Feb 2024 Q6c</code>) &amp; Multi-Hop Fragmentation</h3>
+<div class="step"><strong>1. SEE Jan 2026 Q5a (8m) &amp; Feb 2024 Q6c (4m) — Decode <code>45 00 00 54 00 03 58 50 20 06 00 00 7C 4E 03 02 B4 0E 0F 02</code>:</strong>
 <ul>
-<li>Init Root <code>A(0)</code>: <code>B(2,A), C(5,A), D(1,A)</code>. Pick min unvisited <strong><code>D(1)</code></strong>.</li>
-<li>Relax from <code>D(1)</code>: <code>B</code> min(2, 1+2)=2; <code>C</code> min(5, 1+3)=<code>4 via D</code>; <code>E</code> <code>1+1 = 2 via D</code>. Pick <strong><code>B(2)</code></strong>.</li>
-<li>Pick <strong><code>E(2)</code></strong>: <code>C</code> min(4, 2+1)=<code>3 via D-E</code>; <code>F</code> <code>2+2 = 4 via D-E</code>. Pick <strong><code>C(3)</code></strong> (<code>F</code> min(4, 3+5)=4).</li>
-<li>Pick <strong><code>F(4)</code></strong>: Done!</li>
-</ul>
-Shortest distances from <code>A</code>: <code>A:0</code>, <code>D:1 (A-D)</code>, <code>B:2 (A-B)</code>, <code>E:2 (A-D-E)</code>, <code>C:3 (A-D-E-C)</code>, <code>F:4 (A-D-E-F)</code>!</div>
-<div class="step"><strong>2. Distance Vector Update at Router <code>C</code> (<code>c(C,B)=6, c(C,D)=3, c(C,E)=5</code>):</strong>
-Neighbor vectors <code>(to A, B, C, D, E, F)</code>: <code>B=(5,0,8,12,6,2)</code>, <code>D=(16,12,6,0,9,10)</code>, <code>E=(7,6,3,9,0,4)</code>.
-Compute \(\min(6+D_B(y),\ 3+D_D(y),\ 5+D_E(y))\):
+<li><strong>(a) Header Checksum:</strong> Group all 20 bytes into ten 16-bit hex words (<code>checksum = 0000</code>):
+\(4500 + 0054 + 0003 + 5850 + 2006 + 0000 + 7\mathrm{C}4\mathrm{E} + 0302 + \mathrm{B}40\mathrm{E} + 0\mathrm{F}02\).
+Sum stepwise: \(4500+0054=4554\); \(+0003=4557\); \(+5850=9\mathrm{DA}7\); \(+2006=\mathrm{BDAD}\); \(+7\mathrm{C}4\mathrm{E}=139\mathrm{FB}\); \(+0302=13\mathrm{CFD}\); \(+\mathrm{B}40\mathrm{E}=1\mathrm{F}10\mathrm{B}\); \(+0\mathrm{F}02=\mathbf{2000\mathrm{D}_{16}}\).
+Fold overflow carry <code>2</code>: \(000\mathrm{D} + 2 = 000\mathrm{F}_{16}\). 1's Complement: \(\mathrm{FFFF} - 000\mathrm{F} = \mathbf{\mathrm{FFF0}_{16}}\)!</li>
+<li><strong>(b) Options &amp; Header Size:</strong> Byte 0 = <code>0x45</code> &rArr; Version = <code>4</code>, IHL = <code>5</code>. Header length = \(5 \times 4 = \mathbf{20\text{ bytes}}\) &rArr; <strong>No options present</strong>.</li>
+<li><strong>(c) Payload Data Size:</strong> Bytes 2–3 (<code>Total Length</code>) = <code>0x0054</code> \(= 5\times 16 + 4 = 84\text{ bytes}\). Payload = \(84 - 20 = \mathbf{64\text{ bytes}}\).</li>
+<li><strong>(d) Hops Remaining &amp; Protocol:</strong> Byte 8 (<code>TTL</code>) = <code>0x20</code> \(= \mathbf{32\text{ more routers (hops)}}\). Byte 9 (<code>Protocol</code>) = <code>0x06</code> \(= \mathbf{\text{TCP}}\). (<code>Src = 124.78.3.2</code>, <code>Dst = 180.14.15.2</code>.)</li>
+<li><strong>(e) Fragmentation Status (<code>0x5850</code>):</strong> Binary <code>0101 1000 0101 0000</code> &rArr; top 3 Flag bits = <code>010</code> (<code>Reserved=0, DF=1, MF=0</code>), remaining 13-bit Offset = <code>1 1000 0101 0000</code> \(= 0\mathrm{x}1850 = 6224 \neq 0\) (<code>49{,}792</code> bytes). Since <code>MF=0</code> and `Offset > 0`, this indicates a <strong>final fragment</strong> (noting also <code>DF=1</code> prohibits further downstream fragmentation).</li>
+</ul></div>
+<div class="step"><strong>2. Multi-Hop Fragmentation Walkthrough (<code>Total = 3220 B</code>, <code>20 B</code> Header, <code>3200 B</code> Data, <code>ID = 417</code>):</strong>
+<ul>
+<li><strong>Hop 1 (<code>MTU = 1420 B</code>):</strong> Max data/frag = \(8 \times \lfloor(1420-20)/8\rfloor = \mathbf{1400\text{ B}}\):
+  <br>F1: Data <code>1400 B</code> (<code>0..1399</code>), Total <code>1420 B</code>, <code>MF=1</code>, <code>Off = 0/8 = 0</code>.
+  <br>F2: Data <code>1400 B</code> (<code>1400..2799</code>), Total <code>1420 B</code>, <code>MF=1</code>, <code>Off = 1400/8 = 175</code>.
+  <br>F3: Data <code>400 B</code> (<code>2800..3199</code>), Total <code>420 B</code>, <code>MF=0</code>, <code>Off = 2800/8 = 350</code>.</li>
+<li><strong>Hop 2 (<code>MTU = 600 B</code>):</strong> Max data/frag = \(8 \times \lfloor(600-20)/8\rfloor = 8 \times 72 = \mathbf{576\text{ B}}\). F1 splits into <code>576 + 576 + 248</code> (<code>Off = 0, 72, 144</code>, all <code>MF=1</code> since parent F1 had <code>MF=1</code>!); F2 splits into <code>576 + 576 + 248</code> (<code>Off = 175, 247, 319</code>, all <code>MF=1</code>); F3 (`420 <= 600<code>) passes intact (</code>Off = 350, MF=0`)!</li>
+</ul></div>
+</div>
+
+<div class="pyq"><div class="meta">PYQ &middot; SEE Feb 2024 Q5c (4m), Feb/Mar 2025 Q5d (2m) &amp; Q6c (6m), Jan 2023 Q1c (6m)</div>
+<h4>(a) Draw and explain all fields of the IPv4 datagram header. (b) Explain IPv4 fragmentation and answer: if a packet arrives with <code>M = 1</code>, is it the first, middle, or last fragment? What other field is needed?</h4>
+<p><strong>Model Exam Answer:</strong></p>
+<p><strong>(a) IPv4 Header:</strong> Present the 5-row 32-bit header diagram above and define Version (<code>4</code>), IHL (<code>x4B</code>), ToS (<code>DSCP/ECN</code>), Total Length (<code>16b</code>), Identification (<code>16b</code>), Flags (<code>0|DF|MF</code>), Fragment Offset (<code>13b x 8B</code>), TTL (<code>8b</code>), Protocol (<code>8b</code>), Header Checksum (<code>16b</code>), Source/Dest IP (<code>32b</code> each), and Options.</p>
+<p><strong>(b) <code>M = 1</code> Fragment Identification (Feb 2025 Q5d):</strong> When <code>M (MF) = 1</code>, more fragments follow—so it is <strong>definitely NOT the last fragment</strong>, meaning it is either the <strong>first fragment</strong> or a <strong>middle fragment</strong>. To distinguish them, you MUST inspect the <strong>13-bit Fragment Offset</strong> field: if <code>Offset == 0</code> with <code>MF = 1</code>, it is the <em>first fragment</em>; if <code>Offset &gt; 0</code> with <code>MF = 1</code>, it is a <em>middle fragment</em>!</p>
+</div>
+</section>
+      <section class="note-section" id="icmp-arp">
+<div class="kicker">Forouzan Ch. 21 &amp; Ch. 9.2 &middot; RFC 792 error reporting, <code>ping</code>/<code>traceroute</code> &amp; address resolution</div>
+<h2 class="section-title">7. ICMPv4 diagnostics &amp; ARP/RARP Network-Layer context</h2>
+<p>Because IPv4 is a best-effort connectionless protocol with no built-in reliability or diagnostics, <strong>ICMPv4 (Internet Control Message Protocol — RFC 792, IP Protocol <code>1</code>)</strong> rides inside IP datagrams to report routing/delivery errors back to the original source IP and support live reachability queries. Every ICMP message begins with an 8-byte header: <code>Type (8b)</code>, <code>Code (8b)</code>, <code>Checksum (16b)</code>, and <code>Rest of Header (32b)</code>.</p>
+
+<div class="table-wrap"><table>
+<tr><th>Category</th><th>Type</th><th>Message Name &amp; Key Codes</th><th>Trigger Condition &amp; Diagnostic Use</th></tr>
+<tr><td><strong>Error</strong></td><td><code>3</code></td><td><strong>Destination Unreachable</strong> (<code>0–15</code>)</td><td>Code <code>0</code>: Net unreachable; <code>1</code>: Host unreachable; <code>3</code>: Port unreachable; <code>4</code>: Fragmentation needed &amp; <code>DF=1</code> (powers Path MTU Discovery!).</td></tr>
+<tr><td><strong>Error</strong></td><td><code>4</code></td><td><strong>Source Quench</strong> (<code>0</code>)</td><td>Legacy closed-loop congestion alert telling sender to slow down (deprecated in modern ECN routers).</td></tr>
+<tr><td><strong>Error</strong></td><td><code>11</code></td><td><strong>Time Exceeded</strong> (<code>0, 1</code>)</td><td>Code <code>0</code>: <code>TTL</code> reached <code>0</code> at intermediate router (powers <code>traceroute</code>!); Code <code>1</code>: Destination fragment reassembly timer expired.</td></tr>
+<tr><td><strong>Error</strong></td><td><code>12</code></td><td><strong>Parameter Problem</strong> (<code>0, 1</code>)</td><td>Router/host detects ambiguity or invalid value in IP header; byte offset pointer points directly to faulty byte.</td></tr>
+<tr><td><strong>Error</strong></td><td><code>5</code></td><td><strong>Redirect</strong> (<code>0–3</code>)</td><td>Default router notices host used a suboptimal gateway and tells host to switch directly to a better router on the same subnet.</td></tr>
+<tr><td><strong>Query</strong></td><td><code>8 / 0</code></td><td><strong>Echo Request / Reply</strong></td><td>Foundation of <code>ping</code> utility—tests bidirectional IP reachability and round-trip latency (RTT).</td></tr>
+<tr><td><strong>Query</strong></td><td><code>13 / 14</code></td><td><strong>Timestamp Request / Reply</strong></td><td>Carries Originate, Receive, and Transmit millisecond timestamps to estimate one-way delay &amp; clock offset.</td></tr>
+</table></div>
+
+<div class="callout warn"><strong>Five Mandatory ICMP Error Suppression Rules (Preventing Broadcast Storms):</strong> An ICMP error message is <strong>NEVER</strong> sent in response to: (1) a datagram carrying an ICMP error message (never send an error about an error!); (2) any fragmented datagram other than the first fragment (<code>Offset &gt; 0</code>); (3) a datagram with a multicast or broadcast destination address; (4) a datagram with a special source address like <code>0.0.0.0</code> or loopback <code>127.0.0.0/8</code>; or (5) a non-IP Link-layer frame.</div>
+
+<figure class="visual-figure" role="group" aria-label="ICMPv4 Traceroute probe flow using TTL expiration">
+<div class="visual-frame"><svg viewBox="0 0 820 205" role="img" aria-label="ICMPv4 Traceroute TTL-1 Probe Mechanism and Error/Query Messages">
+  <defs>
+    <marker id="u3ic_arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#702d3c"/>
+    </marker>
+    <marker id="u3ic_arrg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#2f7a53"/>
+    </marker>
+  </defs>
+  <text style="font-size:14px;" x="410" y="22" class="vdark" font-weight="bold" font-size="14">ICMPv4 Diagnostics: How Traceroute Maps Every Hop via TTL Expiration</text>
+
+  <!-- Nodes -->
+  <rect x="30" y="45" width="120" height="34" rx="6" fill="#702d3c"/><text style="font-size:11.5px;" x="90" y="62" class="vtext" font-size="11.5">Host A</text>
+  <rect x="260" y="45" width="110" height="34" rx="6" fill="#eadbd1" stroke="#986b60"/><text style="font-size:11.5px;" x="315" y="62" class="vdark" font-size="11.5">Router R1</text>
+  <rect x="465" y="45" width="110" height="34" rx="6" fill="#eadbd1" stroke="#986b60"/><text style="font-size:11.5px;" x="520" y="62" class="vdark" font-size="11.5">Router R2</text>
+  <rect x="670" y="45" width="120" height="34" rx="6" fill="#2f7a53"/><text style="font-size:11.5px;" x="730" y="62" class="vtext" font-size="11.5">Target Host B</text>
+
+  <!-- Probe 1: TTL=1 -->
+  <line x1="90" y1="96" x2="308" y2="96" stroke="#702d3c" stroke-width="2" marker-end="url(#u3ic_arr)"/>
+  <text style="font-size:10px;" x="195" y="88" class="vlabel" font-size="10" text-anchor="middle">Probe 1 (TTL=1, UDP)</text>
+  <line x1="315" y1="112" x2="96" y2="112" stroke="#2f7a53" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#u3ic_arrg)"/>
+  <text style="font-size:9.5px;" x="205" y="124" class="vnote" font-size="9.5">ICMP Type 11 Code 0 (Time Exceeded)</text>
+
+  <!-- Probe 2: TTL=2 -->
+  <line x1="90" y1="142" x2="514" y2="142" stroke="#702d3c" stroke-width="2" marker-end="url(#u3ic_arr)"/>
+  <text style="font-size:10px;" x="415" y="135" class="vlabel" font-size="10" text-anchor="middle">Probe 2 (TTL=2 -&gt; hits 0 at R2)</text>
+  <line x1="520" y1="156" x2="96" y2="156" stroke="#2f7a53" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#u3ic_arrg)"/>
+
+  <!-- Probe 3: TTL=3 -->
+  <line x1="90" y1="176" x2="724" y2="176" stroke="#702d3c" stroke-width="2" marker-end="url(#u3ic_arr)"/>
+  <line x1="730" y1="190" x2="96" y2="190" stroke="#2f7a53" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#u3ic_arrg)"/>
+  <text style="font-size:10px;" x="625" y="198" class="vlabel" font-size="10" text-anchor="middle">ICMP Type 3 Code 3 (Port Unreachable!)</text>
+</svg></div>
+<figcaption>Traceroute probes increment TTL from 1, 2, 3...: intermediate hops reply with ICMP Type 11 (Time Exceeded), while the final host replies with ICMP Type 3 Code 3 (Port Unreachable).</figcaption>
+</figure>
+
+<h3 class="subsection-title">Network-Layer Address Resolution Context: ARP, Proxy ARP &amp; RARP Evolution</h3>
+<p>As specified in the Network-Layer interoperability chain (<code>scope.json</code> U3 &amp; SEE <code>2025(O) Q4c</code>), routers and hosts rely on <strong>ARP (Address Resolution Protocol, RFC 826)</strong> to convert a next-hop 32-bit IPv4 address into its 48-bit MAC address (<code>OPER=1</code> Ethernet broadcast Request to <code>FF:FF:FF:FF:FF:FF</code>, <code>OPER=2</code> unicast Reply) and maintain dynamic TTL-aged ARP caches. On legacy subnet boundaries without default gateway routing, routers run <strong>Proxy ARP</strong> (answering ARP requests on behalf of remote hosts using the router's own MAC). Historically, diskless workstations used <strong>RARP (Reverse ARP)</strong> to discover their own IP from a MAC address—which failed across routers because RARP used Link-layer broadcasts—prompting migration first to UDP-based <strong>BOOTP</strong> and finally to dynamic <strong>DHCP</strong>.</p>
+
+<div class="pyq"><div class="meta">PYQ &middot; SEE Jan 2026 Q6c (5m), CIE-2 Q1a &amp; ICMP Standard Question</div>
+<h4>Elaborate on the five ICMPv4 error-reporting messages and two query messages. Explain how <code>ping</code> and <code>traceroute</code> utilize ICMP.</h4>
+<p><strong>Model Exam Answer:</strong></p>
+<p><strong>1. Five ICMP Error Messages:</strong> (1) <em>Destination Unreachable (Type 3)</em> when network, host, protocol, or UDP port fails or <code>DF=1</code> blocks fragmentation; (2) <em>Source Quench (Type 4)</em> legacy congestion throttle; (3) <em>Time Exceeded (Type 11)</em> when <code>TTL</code> hits <code>0</code> (Code 0) or fragment reassembly times out (Code 1); (4) <em>Parameter Problem (Type 12)</em> for corrupt header fields; (5) <em>Redirection (Type 5)</em> to update a host's local gateway. Note that ICMP errors are suppressed for ICMP errors, non-zero fragments, and multicast/broadcast packets.</p>
+<p><strong>2. Query Diagnostics (<code>ping</code> &amp; <code>traceroute</code>):</strong> <code>ping</code> transmits ICMP <em>Echo Request (Type 8)</em> and measures RTT upon receiving <em>Echo Reply (Type 0)</em>; <em>Timestamp Req/Reply (13/14)</em> tracks clock offsets. <code>traceroute</code> sends probes to an unused high UDP port with <code>TTL = 1, 2, 3, ...</code>; each hop drops <code>TTL</code> to <code>0</code> and returns <em>Type 11 Code 0</em> identifying the router, until the destination returns <em>Type 3 Code 3 (Port Unreachable)</em> terminating the trace!</p>
+</div>
+</section>
+      <section class="note-section" id="routing-algorithms">
+<div class="kicker">Forouzan Ch. 20.2 &amp; Ch. 22 &middot; Intra-AS (RIP, OSPF), Inter-AS (BGP) &amp; DVMRP trees</div>
+<h2 class="section-title">8. Unicast routing (DVR, LSR, Path Vector) &amp; multicast DVMRP</h2>
+<p>Modern Internet routing organizes networks into <strong>Autonomous Systems (AS)</strong>—each operated by a single administrative ISP or enterprise—separating <strong>Intra-AS (Interior Gateway Protocols: RIP, OSPF)</strong> from <strong>Inter-AS (Exterior Gateway Protocol: BGP)</strong>.</p>
+
+<h3 class="subsection-title">Distance Vector (Bellman-Ford), Count-to-Infinity, Link State (Dijkstra) &amp; Path Vector (BGP)</h3>
+<div class="formula math-equation"><div class="equation-heading">Bellman-Ford Dynamic Programming Equation (Distance Vector Routing)</div><div class="math-render">\[D_x(y) = \min_{v \in N(x)} \big\{\, c(x,v) + D_v(y) \,\big\}\]</div></div>
+<div class="table-wrap"><table>
+<tr><th>Routing Paradigm</th><th>Protocol</th><th>Algorithm &amp; Scope</th><th>Metric &amp; Loop Handling</th></tr>
+<tr><td><strong>Distance Vector (DVR)</strong></td><td><strong>RIP</strong> (UDP 520)</td><td>Bellman-Ford; neighbors swap full distance vectors every 30 s (<em>routing by rumor</em>)</td><td>Hop count (<code>max = 15</code>, <code>16 = inf</code>). Slow convergence; suffers <strong>Count-to-Infinity</strong> fixed via Split Horizon + Poison Reverse.</td></tr>
+<tr><td><strong>Link State (LSR)</strong></td><td><strong>OSPF</strong> (IP Proto 89)</td><td>Dijkstra SPF; every router floods <strong>LSAs</strong> globally to build identical Link-State DB (<code>O(|V|^2)</code>)</td><td>Inverse bandwidth cost; fast loop-free convergence; hierarchical Areas (<code>Area 0</code> backbone).</td></tr>
+<tr><td><strong>Path Vector (PVR)</strong></td><td><strong>BGP</strong> (TCP 179)</td><td>Inter-AS routing advertising full sequence of traversed ASNs (<code>AS-PATH</code>)</td><td>Commercial policy + shortest AS-PATH; <strong>100% loop-free</strong> because routers discard any path containing their own AS number!</td></tr>
+</table></div>
+
+<p><strong>Count-to-Infinity Instability &amp; Fixes:</strong> In Distance Vector routing, <em>good news travels fast, bad news travels slow</em>. Suppose network <code>X</code> connects via <code>A</code> (<code>cost 1</code>), and <code>B</code> reaches <code>X</code> through <code>A</code> (<code>cost 2</code>). If link <code>X–A</code> breaks, <code>A</code> sets <code>D_A(X) = inf</code>—but before <code>A</code> announces failure, <code>B</code> sends its old advertisement <code>D_B(X) = 2</code>. <code>A</code> naively computes <code>D_A(X) = 1 + 2 = 3 via B</code>! On the next round, <code>B</code> sees <code>A=3</code> and updates <code>D_B(X) = 4 via A</code>, bouncing <code>3, 4, 5, ...</code> endlessly up to <code>16</code>! <strong>Three Fixes:</strong> (1) <strong>Split Horizon:</strong> never advertise a route back out the same interface it was learned from (<code>B</code> omits <code>X</code> to <code>A</code>); (2) <strong>Poison Reverse:</strong> explicitly advertise <code>D_B(X) = inf</code> back to <code>A</code>, breaking the two-node loop instantly; (3) <strong>Hold-Down Timers + Triggered Updates</strong> (though 3+ node cycles can still temporarily loop until hold-down expires).</p>
+
+<h3 class="subsection-title">Multicast Distance Vector Routing (DVMRP): RPF, RPB &amp; RPM</h3>
+<p>Unicast routing forwards to one recipient; IP Multicast (Class D <code>224.0.0.0/4</code>) delivers streams efficiently to subscribed host groups via <strong>DVMRP</strong> using three progressive loop-free pruning strategies:</p>
+<ol>
+<li><strong>RPF (Reverse Path Forwarding):</strong> When a multicast packet from source <code>S</code> arrives on interface <code>I</code>, the router accepts and floods it out all <em>other</em> interfaces <strong>only if</strong> <code>I</code> is on the shortest unicast path back to <code>S</code>; otherwise it silently drops the packet (eliminates endless multicast loops!).</li>
+<li><strong>RPB (Reverse Path Broadcasting):</strong> If two routers attach to the same downstream LAN, RPF would deliver duplicate packets onto that LAN. RPB elects a single <strong>designated parent router</strong> (lowest metric to <code>S</code>, tie-broken by lowest IP) per child LAN.</li>
+<li><strong>RPM (Reverse Path Multicasting):</strong> Converts broadcast trees into true multicast trees: leaf routers monitor local hosts via <strong>IGMP</strong>; if zero hosts subscribe to group <code>G</code>, the leaf sends a <strong><code>Prune</code></strong> message upstream trimming that dead branch. When a host later joins <code>G</code>, the leaf sends a <strong><code>Graft</code></strong> message to restore delivery immediately!</li>
+</ol>
+
+<figure class="visual-figure" role="group" aria-label="Dijkstra shortest path tree on 6-node network">
+<div class="visual-frame"><svg viewBox="0 0 740 320" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dijkstra Shortest Path 6-Node Graph (Ramaiah CIE-2 Q3.a)">
+  <defs>
+    <style>
+      .edge { stroke: #b88d78; stroke-width: 2.2; }
+      .shortest-edge { stroke: #2f7a53; stroke-width: 4; stroke-linecap: round; }
+      .node-circle { fill: #f8efe7; stroke: #b88d78; stroke-width: 2.5; }
+      .node-source { fill: rgba(46, 195, 107, 0.2); stroke: #2f7a53; stroke-width: 3.5; }
+      .node-txt { font-family: var(--font-body); font-size: 16px; font-weight: 800; fill: #482c2d; text-anchor: middle; dominant-baseline: middle; }
+      .cost-bg { fill: #f8efe7; rx: 4px; stroke: #b88d78; stroke-width: 1; }
+      .cost-txt { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; fill: #482c2d; text-anchor: middle; dominant-baseline: middle; }
+      .tree-cost { fill: #2f7a53; font-weight: 800; }
+      .dist-tag { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; fill: #2f7a53; text-anchor: middle; }
+    </style>
+  </defs>
+
+  <!-- Edges -->
+  <line x1="100" y1="160" x2="250" y2="70" class="shortest-edge"/>
+  <line x1="100" y1="160" x2="250" y2="250" class="edge"/>
+  <line x1="250" y1="70" x2="250" y2="250" class="shortest-edge"/>
+  <line x1="250" y1="70" x2="470" y2="70" class="edge"/>
+  <line x1="250" y1="250" x2="470" y2="250" class="shortest-edge"/>
+  <line x1="470" y1="250" x2="470" y2="70" class="shortest-edge"/>
+  <line x1="470" y1="70" x2="640" y2="160" class="shortest-edge"/>
+  <line x1="470" y1="250" x2="640" y2="160" class="edge"/>
+
+  <!-- Cost Badges -->
+  <rect x="160" y="103" width="24" height="18" class="cost-bg"/>
+  <text x="172" y="112" class="cost-txt tree-cost">2</text>
+
+  <rect x="160" y="193" width="24" height="18" class="cost-bg"/>
+  <text x="172" y="202" class="cost-txt">4</text>
+
+  <rect x="238" y="151" width="24" height="18" class="cost-bg"/>
+  <text x="250" y="160" class="cost-txt tree-cost">1</text>
+
+  <rect x="348" y="61" width="24" height="18" class="cost-bg"/>
+  <text x="360" y="70" class="cost-txt">7</text>
+
+  <rect x="348" y="241" width="24" height="18" class="cost-bg"/>
+  <text x="360" y="250" class="cost-txt tree-cost">3</text>
+
+  <rect x="458" y="151" width="24" height="18" class="cost-bg"/>
+  <text x="470" y="160" class="cost-txt tree-cost">2</text>
+
+  <rect x="543" y="103" width="24" height="18" class="cost-bg"/>
+  <text x="555" y="112" class="cost-txt tree-cost">1</text>
+
+  <rect x="543" y="193" width="24" height="18" class="cost-bg"/>
+  <text x="555" y="202" class="cost-txt">5</text>
+
+  <!-- Nodes -->
+  <circle cx="100" cy="160" r="28" class="node-circle node-source"/>
+  <text x="100" y="160" class="node-txt">A</text>
+  <text x="100" y="205" class="dist-tag">[Dist: 0]</text>
+
+  <circle cx="250" cy="70" r="28" class="node-circle"/>
+  <text x="250" y="70" class="node-txt">B</text>
+  <text x="250" y="32" class="dist-tag">[Dist: 2 via A]</text>
+
+  <circle cx="250" cy="250" r="28" class="node-circle"/>
+  <text x="250" y="250" class="node-txt">C</text>
+  <text x="250" y="295" class="dist-tag">[Dist: 3 via B]</text>
+
+  <circle cx="470" cy="70" r="28" class="node-circle"/>
+  <text x="470" y="70" class="node-txt">D</text>
+  <text x="470" y="32" class="dist-tag">[Dist: 8 via E]</text>
+
+  <circle cx="470" cy="250" r="28" class="node-circle"/>
+  <text x="470" y="250" class="node-txt">E</text>
+  <text x="470" y="295" class="dist-tag">[Dist: 6 via C]</text>
+
+  <circle cx="640" cy="160" r="28" class="node-circle"/>
+  <text x="640" y="160" class="node-txt">F</text>
+  <text x="640" y="205" class="dist-tag">[Dist: 9 via D]</text>
+</svg></div>
+<figcaption>Dijkstra Shortest Path Tree (SPT) executed from Source A (CIE-2 Q3a): bold green edges trace minimum-cost paths A->B(2), A->C(3), A->E(6), A->D(8), A->F(9).</figcaption>
+</figure>
+
+<figure class="visual-figure" role="group" aria-label="Count-to-Infinity Poison Reverse and DVMRP Prune/Graft tree">
+<div class="visual-frame"><svg viewBox="0 0 820 215" role="img" aria-label="Count-to-Infinity Two-Node Instability vs Split Horizon and DVMRP RPF/RPM">
+  <text style="font-size:14px;" x="410" y="22" class="vdark" font-weight="bold" font-size="14">Distance Vector Count-to-Infinity Fix &amp; Multicast DVMRP Pruning</text>
+
+  <!-- Left: Count to Infinity -->
+  <rect x="20" y="38" width="380" height="162" rx="8" fill="#fbf6ee" stroke="#b88d78"/>
+  <text style="font-size:12px;" x="210" y="56" class="vdark" font-weight="bold" font-size="12">1. Two-Node Loop Instability &amp; Split Horizon Fix</text>
+  <circle cx="80" cy="100" r="22" fill="#702d3c"/><text style="font-size:11px;" x="80" y="101" class="vtext" font-size="11">Net X</text>
+  <line x1="102" y1="100" x2="155" y2="100" stroke="#9a3d3b" stroke-width="2.5" stroke-dasharray="4 3"/>
+  <text style="font-size:10px;" x="128" y="88" class="vlabel" font-size="10" text-anchor="middle">CUT!</text>
+  <circle cx="180" cy="100" r="22" fill="#2f7a53"/><text style="font-size:12px;" x="180" y="101" class="vtext" font-size="12">A</text>
+  <line x1="202" y1="100" x2="295" y2="100" stroke="#482c2d" stroke-width="2.2"/>
+  <text style="font-size:10px;" x="248" y="88" class="vnote" font-size="10">Cost 1</text>
+  <circle cx="320" cy="100" r="22" fill="#2f7a53"/><text style="font-size:12px;" x="320" y="101" class="vtext" font-size="12">B</text>
+  <text style="font-size:10.5px;" x="210" y="144" class="vdark" font-size="10.5">Without fix: A thinks B=2 -&gt; A=3 -&gt; B=4 ... -&gt; 16!</text>
+  <text style="font-size:10.5px;" x="210" y="164" class="vlabel" font-size="10.5" text-anchor="middle">Poison Reverse: B sends cost = inf back to A!</text>
+
+  <!-- Right: DVMRP -->
+  <rect x="420" y="38" width="380" height="162" rx="8" fill="#d7e6dc" stroke="#2f7a53"/>
+  <text style="font-size:12px;" x="610" y="56" class="vdark" font-weight="bold" font-size="12">2. DVMRP Strategies (RPF, RPB &amp; RPM Prune/Graft)</text>
+  <circle cx="610" cy="92" r="18" fill="#702d3c"/><text style="font-size:10px;" x="610" y="93" class="vtext" font-size="10">Src</text>
+  <line x1="595" y1="104" x2="515" y2="136" stroke="#2f7a53" stroke-width="2.4"/>
+  <line x1="625" y1="104" x2="705" y2="136" stroke="#986b60" stroke-width="2" stroke-dasharray="4 3"/>
+  <circle cx="505" cy="144" r="16" fill="#2f7a53"/><text style="font-size:9.5px;" x="505" y="145" class="vtext" font-size="9.5">R1</text>
+  <circle cx="715" cy="144" r="16" fill="#eadbd1" stroke="#986b60"/><text style="font-size:9.5px;" x="715" y="145" class="vdark" font-size="9.5">R2</text>
+  <text style="font-size:10px;" x="505" y="176" class="vdark" font-size="10">Active Group Members</text>
+  <text style="font-size:10px;" x="715" y="176" class="vnote" font-size="10">0 members -&gt; PRUNE!</text>
+</svg></div>
+<figcaption>Left: Two-node DVR Count-to-Infinity loop broken cleanly by Split Horizon / Poison Reverse. Right: DVMRP builds loop-free source trees via RPF/RPB and trims unsubscribed branches via RPM Prune.</figcaption>
+</figure>
+
+<div class="deepwalk" id="dw-dvr-bellman">
+<h3 class="subsection-title">Detailed trace: 4-Node Bellman-Ford Iterative Convergence &amp; Router C Update (<code>Jan 2023 Q3a</code>)</h3>
+<div class="step"><strong>1. Full 4-Node Bellman-Ford Convergence (<code>A-B:1, A-C:4, B-C:2, B-D:6, C-D:3</code>):</strong>
+<div class="table-wrap"><table>
+<tr><th>Round</th><th>Node A <code>(to A,B,C,D)</code></th><th>Node B <code>(to A,B,C,D)</code></th><th>Node C <code>(to A,B,C,D)</code></th><th>Node D <code>(to A,B,C,D)</code></th></tr>
+<tr><td><strong>Init (Round 0)</strong></td><td><code>(0, 1, 4, &infin;)</code></td><td><code>(1, 0, 2, 6)</code></td><td><code>(4, 2, 0, 3)</code></td><td><code>(&infin;, 6, 3, 0)</code></td></tr>
+<tr><td><strong>Round 1</strong></td><td><code>(0, 1, 3 via B, 7 via B/C)</code></td><td><code>(1, 0, 2, 5 via C)</code></td><td><code>(3 via B, 2, 0, 3)</code></td><td><code>(7 via B/C, 5 via C, 3, 0)</code></td></tr>
+<tr><td><strong>Round 2 (Final)</strong></td><td><strong><code>(0, 1, 3, 6 via B/C)</code></strong></td><td><strong><code>(1, 0, 2, 5 via C)</code></strong></td><td><strong><code>(3 via B, 2, 0, 3)</code></strong></td><td><strong><code>(6 via B/C, 5 via C, 3, 0)</code></strong></td></tr>
+</table></div>
+Notice how multi-hop route `A -> B -> C -> D<code> (cost </code>1+2+3 = 6<code>) took 2 neighbor exchange rounds to propagate to both </code>A<code> and </code>D`!</div>
+<div class="step"><strong>2. SEE Jan 2023 Q3a (6m) — Router C Update (<code>c(C,B)=6, c(C,D)=3, c(C,E)=5</code>):</strong>
+Incoming vectors <code>(to A,B,C,D,E,F)</code>: <code>B=(5,0,8,12,6,2)</code>, <code>D=(16,12,6,0,9,10)</code>, <code>E=(7,6,3,9,0,4)</code>.
+Compute \(D_C(y) = \min(6+D_B(y),\ 3+D_D(y),\ 5+D_E(y))\):
 <ul>
 <li>To <code>A</code>: \(\min(6+5=11,\ 3+16=19,\ 5+7=12) = \mathbf{11\text{ via B}}\).</li>
-<li>To <code>B</code>: \(\min(6+0=6,\ 15,\ 11) = \mathbf{6\text{ via B}}\). &nbsp; To <code>C</code>: \(\mathbf{0}\).</li>
-<li>To <code>D</code>: \(\min(18,\ 3+0=3,\ 14) = \mathbf{3\text{ via D}}\).</li>
-<li>To <code>E</code>: \(\min(12,\ 12,\ 5+0=5) = \mathbf{5\text{ via E}}\).</li>
+<li>To <code>B</code>: \(\min(6+0=6,\ 15,\ 11) = \mathbf{6\text{ via B}}\). &nbsp;|&nbsp; To <code>C</code>: \(\mathbf{0\text{ (local)}}\).</li>
+<li>To <code>D</code>: \(\min(18,\ 3+0=3,\ 14) = \mathbf{3\text{ via D}}\). &nbsp;|&nbsp; To <code>E</code>: \(\min(12,\ 12,\ 5+0=5) = \mathbf{5\text{ via E}}\).</li>
 <li>To <code>F</code>: \(\min(6+2=8,\ 3+10=13,\ 5+4=9) = \mathbf{8\text{ via B}}\).</li>
 </ul></div>
-<div class="result"><strong>DVMRP Decision Strategies (Jan 2026 Q5b, 8m):</strong> Combine <strong>RPF</strong> (accept packet only if it arrived on shortest path interface back to source), <strong>RPB</strong> (designate one parent router per downstream LAN to stop duplicate forwarding), and <strong>RPM</strong> (leaf routers with no group members send <code>Prune</code> upstream; new joiners send <code>Graft</code>).</div>
+</div>
+
+<div class="deepwalk" id="dw-dijkstra-spt">
+<h3 class="subsection-title">Detailed PYQ solution: Dijkstra Link-State SPT — <code>SEE Jan 2026 Q6a</code> &amp; <code>Jan 2023 Q4b</code> (8m)</h3>
+<p><strong>Graph Edges:</strong> <code>A-B:2, A-C:5, A-D:1, B-C:3, B-D:2, C-D:3, C-E:1, C-F:5, D-E:1, E-F:2</code>. Run Dijkstra from Root <code>A</code>:</p>
+<div class="table-wrap"><table>
+<tr><th>Iter</th><th>Visited Set \(N'\)</th><th>\(D(B),p\)</th><th>\(D(C),p\)</th><th>\(D(D),p\)</th><th>\(D(E),p\)</th><th>\(D(F),p\)</th><th>Pick Min</th></tr>
+<tr><td><strong>0</strong></td><td><code>{A}</code></td><td><code>2, A</code></td><td><code>5, A</code></td><td><code>1, A</code></td><td><code>&infin;</code></td><td><code>&infin;</code></td><td><strong><code>D (1)</code></strong></td></tr>
+<tr><td><strong>1</strong></td><td><code>{A, D}</code></td><td><code>min(2, 1+2)=2, A</code></td><td><code>min(5, 1+3)=4, D</code></td><td><code>—</code></td><td><code>1+1=2, D</code></td><td><code>&infin;</code></td><td><strong><code>B (2)</code></strong></td></tr>
+<tr><td><strong>2</strong></td><td><code>{A, D, B}</code></td><td><code>—</code></td><td><code>min(4, 2+3)=4, D</code></td><td><code>—</code></td><td><code>2, D</code></td><td><code>&infin;</code></td><td><strong><code>E (2)</code></strong></td></tr>
+<tr><td><strong>3</strong></td><td><code>{A, D, B, E}</code></td><td><code>—</code></td><td><code>min(4, 2+1)=3, E</code></td><td><code>—</code></td><td><code>—</code></td><td><code>2+2=4, E</code></td><td><strong><code>C (3)</code></strong></td></tr>
+<tr><td><strong>4</strong></td><td><code>{A, D, B, E, C}</code></td><td><code>—</code></td><td><code>—</code></td><td><code>—</code></td><td><code>—</code></td><td><code>min(4, 3+5)=4, E</code></td><td><strong><code>F (4)</code></strong></td></tr>
+</table></div>
+<div class="result"><strong>Final Shortest Path Table from <code>A</code>:</strong> `A->D (1)<code>, </code>A->B (2)<code>, </code>A->D->E (2)<code>, </code>A->D->E->C (3)<code>, </code>A->D->E->F (4)<code>! Next-hop from </code>A<code>: use interface to </code>B<code> for </code>{B}<code>, and interface to </code>D<code> for </code>{D, E, C, F}`!</div>
+</div>
+
+<div class="pyq"><div class="meta">PYQ &middot; SEE Feb 2024 Q5b (8m), Makeup 2023 Q3b (6m) &amp; CIE-2 Q2b</div>
+<h4>Illustrate the two-node instability (Count-to-Infinity) problem in Distance Vector Routing with an example and discuss its solutions.</h4>
+<p><strong>Model Exam Answer:</strong></p>
+<p><strong>1. Problem Mechanism:</strong> In DVR, routers share distances only with immediate neighbors without knowing full topology paths. Consider <code>X --1-- A --1-- B</code>. Initially <code>A</code> reaches <code>X</code> at cost <code>1</code> (<code>A</code>), and <code>B</code> reaches <code>X</code> at cost <code>2</code> (<code>via A</code>). When link <code>X–A</code> breaks, <code>A</code> sets <code>D_A(X) = inf</code>, but before <code>A</code> notifies <code>B</code>, <code>B</code> sends its stale vector <code>D_B(X) = 2</code>. Unaware that <code>B</code>'s path passes through <code>A</code> itself, <code>A</code> updates <code>D_A(X) = 1 + 2 = 3 (via B)</code>. Next cycle <code>B</code> updates <code>D_B(X) = 1 + 3 = 4 (via A)</code>, spiraling infinitely (<code>3, 4, 5, ..., 16</code>) until hitting RIP's <code>infinity = 16</code>.</p>
+<p><strong>2. Solutions:</strong> (i) <em>Split Horizon:</em> never advertise a route back out the same interface it arrived on (<code>B</code> never advertises <code>X</code> to <code>A</code>); (ii) <em>Poison Reverse:</em> advertise learned routes back to the source interface with explicit metric <code>infinity</code> (<code>D_B(X) = 16</code> to <code>A</code>), snapping the loop instantly; (iii) <em>Hold-Down Timers &amp; Triggered Updates</em> prevent premature adoption of stale routes across 3-node cycles.</p>
+</div>
+
+<div class="pyq"><div class="meta">PYQ &middot; SEE Feb/Mar 2025 Q6a (8m), Jan 2026 Q5b (8m) &amp; 2025(O) Q4a</div>
+<h4>(a) Describe the three decision-making strategies used by Multicast Distance Vector Routing (DVMRP) with a neat diagram. (b) Compare RIP, OSPF, and BGP.</h4>
+<p><strong>Model Exam Answer:</strong></p>
+<p><strong>(a) DVMRP Strategies:</strong> (1) <em>Reverse Path Forwarding (RPF)</em> forwards a multicast packet only if it arrived on the shortest-path interface back toward the source <code>S</code>, preventing routing loops; (2) <em>Reverse Path Broadcasting (RPB)</em> elects one designated parent router per shared downstream LAN to eliminate duplicate subnet deliveries; (3) <em>Reverse Path Multicasting (RPM)</em> uses IGMP membership feedback so leaf routers with zero group receivers send <code>Prune</code> messages upstream to trim idle branches, and send <code>Graft</code> messages when new members join.</p>
+<p><strong>(b) Protocol Comparison:</strong> <em>RIP</em> uses Bellman-Ford hop counts (Intra-AS, max 15 hops, slow convergence); <em>OSPF</em> floods LSAs globally and runs Dijkstra SPF (Intra-AS, bandwidth metric, fast loop-free convergence); <em>BGP</em> is an Inter-AS Path Vector protocol advertising full <code>AS-PATH</code> attributes over TCP Port 179 for policy routing and guaranteed loop prevention.</p>
 </div>
 </section>
       <section class="note-section" id="revision">
-<h2 class="section-title">6. Unit III PYQ map and final checklist</h2>
+<div class="kicker">Exam quick-check &amp; formula sheet</div>
+<h2 class="section-title">9. Unit III PYQ map and final checklist</h2>
 <div class="table-wrap"><table>
-<tr><th>Exam Paper &amp; Question</th><th>Topic Covered</th><th>Key Exam Check</th></tr>
-<tr><td>Feb 2024 Q5a, 6a; 2025 Q5a, 6b; Jan 2026 Q6b</td><td>CIDR Subnetting, VLSM &amp; Single-IP NAT</td><td>Align block boundary to power of 2; show NAT table mapping</td></tr>
-<tr><td>Feb 2024 Q5c, 6c; 2025 Q5d, 6c; Jan 2026 Q5a, 6c</td><td>IPv4 Hex Header Decode, Fragmentation &amp; ICMP</td><td>Compute IHL\(\times 4\), TTL, Checksum 1's comp, DF/MF flags</td></tr>
-<tr><td>Feb 2024 Q5b; 2025 Q5b, 6a; Jan 2026 Q5b, 6a</td><td>Bellman-Ford DVR, Count-to-Infinity, Dijkstra, DVMRP</td><td>Tabulate every relaxation iteration &amp; next-hop interfaces</td></tr>
+<tr><th>Exam Paper &amp; Question</th><th>Topic Covered</th><th>Key Verification Formula / Rule</th></tr>
+<tr><td>SEE Feb 2024 Q6b,6d; 2025 Q5c; Jan 2026 Q5c; Makeup 2023 Q5c</td><td>Datagram vs VC, BDP, Open/Closed Congestion &amp; Leaky Bucket</td><td>\(d_{\text{trans}}=L/R\), \(d_{\text{prop}}=d/v\), \(\mathrm{BDP}=R\cdot d_{\text{prop}}\), Leaky drain vs overflow</td></tr>
+<tr><td>SEE Feb 2024 Q5a; 2025 Q5a,6b; Jan 2026 Q6b; Jan 2023 Q1a; <code>cn-q17..19</code></td><td>Classful A–E, CIDR Rules, LPM, Equal Subnetting &amp; VLSM</td><td>Contiguous, \(2^{32-n}\), divisible; sort VLSM descending; <code>IP AND Mask</code></td></tr>
+<tr><td>SEE Feb 2024 Q6a; Jan 2023 Q2a,4a; 2025(O) Q1b,2b,4c</td><td>DHCP DORA &amp; Single-IP NAT / NAPT</td><td>DORA broadcast/unicast + Relay; 5-column NAPT port translation table</td></tr>
+<tr><td>SEE Feb 2024 Q5c,6c; 2025 Q5d,6c; Jan 2026 Q5a,6c</td><td>IPv4 20B Header, Hex Decode, Multi-Hop Frag &amp; ICMPv4</td><td><code>IHL*4</code>, <code>Offset*8</code>, 1's-comp checksum (<code>FFF0</code>); ICMP 5 error types &amp; suppression</td></tr>
+<tr><td>SEE Feb 2024 Q5b; 2025 Q5b,6a; Jan 2026 Q5b,6a; Jan 2023 Q3a,4b</td><td>Bellman-Ford DVR, Count-to-Infinity, Dijkstra SPF, BGP &amp; DVMRP</td><td>\(D_x(y)=\min_v\{c(x,v)+D_v(y)\}\), Poison Reverse, Dijkstra table, RPF/RPB/RPM</td></tr>
 </table></div>
 <h3 class="subsection-title">Final self-check</h3>
 <ol>
-<li>Split <code>211.17.180.0/24</code> into 32 subnets and compute ISP residual addresses cleanly.</li>
-<li>Decode a 20-byte IPv4 hex header including header checksum, payload length, and TTL.</li>
-<li>Execute Dijkstra Link State SPT and Bellman-Ford vector updates step by step.</li>
+<li>Trace a second-by-second Leaky Bucket schedule and compare Datagram vs Virtual-Circuit VCI switch tables.</li>
+<li>Verify CIDR block legality and split <code>211.17.180.0/24</code> (equal subnets), <code>198.16.0.0/16</code> (VLSM), and <code>120.50.0.0/16</code> (ISP blocks) without arithmetic slips.</li>
+<li>Decode a 20-byte IPv4 hex header including header checksum, payload bytes, flags, offset, and TTL, and fragment across two different MTUs (`1420B -> 600B`).</li>
+<li>List all 5 ICMPv4 error-reporting messages, suppression rules, and how <code>traceroute</code> uses <code>TTL</code> expiration (<code>Type 11</code>) + <code>Port Unreachable</code> (<code>Type 3 Code 3</code>).</li>
+<li>Execute full Dijkstra SPF and Bellman-Ford iteration tables, illustrate Count-to-Infinity + Poison Reverse, and explain DVMRP RPF/RPB/RPM.</li>
 </ol>
 </section>
 

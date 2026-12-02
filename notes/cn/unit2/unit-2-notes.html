@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Unit 2: Data Link Layer, Error Control & MAC | CN Notes | SEM 5 ISE</title>
-  <meta name="description" content="Syllabus-aligned study notes for Computer Networks (24IS53) Unit 2: Three MAC addresses, ARP, Hamming/Block codes, CRC, Internet Checksum, Framing, ALOHA/CSMA/CD/CA, and CDMA with 2024-2026 solved PYQs.">
+  <title>Unit 2: Data Link Layer: DLC, MAC & Wired LAN Ethernet | CN Notes | SEM 5 ISE</title>
+  <meta name="description" content="Comprehensive textbook-depth notes for Computer Networks (24IS53) Unit 2: Framing (bit/byte stuffing), Hamming distance FEC, CRC polynomials & LFSR hardware, Internet Checksum, ARQ protocols, HDLC/PPP, ALOHA/CSMA/CD/CA, Controlled Access, CDMA Walsh codes, and IEEE 802.3 Ethernet.">
 
   <!-- Prevent Theme Flash -->
   <script>
@@ -85,10 +85,14 @@
         <ol class="toc-list">
           <li class="toc-item"><a href="#study-guide" class="toc-link">How to use this guide</a></li>
           <li class="toc-item"><a href="#overview" class="toc-link">1. Unit II overview</a></li>
-          <li class="toc-item"><a href="#dll-arp" class="toc-link">2. Data Link Layer, three addresses & ARP</a></li>
-          <li class="toc-item"><a href="#error-control" class="toc-link">3. Error control: Hamming, CRC & Checksum</a></li>
-          <li class="toc-item"><a href="#framing-mac" class="toc-link">4. Framing, MAC (ALOHA, CSMA/CD) & Channelization</a></li>
-          <li class="toc-item"><a href="#revision" class="toc-link">5. Unit II PYQ map & checklist</a></li>
+          <li class="toc-item"><a href="#dll-framing" class="toc-link">2. Data Link Layer services & framing (Byte vs Bit Stuffing)</a></li>
+          <li class="toc-item"><a href="#error-control-block" class="toc-link">3. Error types, block coding, Hamming distance & parity</a></li>
+          <li class="toc-item"><a href="#crc-checksum" class="toc-link">4. Cyclic codes (CRC hardware/polynomials) & Internet Checksum</a></li>
+          <li class="toc-item"><a href="#arq-hdlc-ppp" class="toc-link">5. Flow & error control (ARQ), HDLC & PPP protocols</a></li>
+          <li class="toc-item"><a href="#random-access" class="toc-link">6. Random Access MAC: ALOHA, CSMA/CD & CSMA/CA</a></li>
+          <li class="toc-item"><a href="#controlled-channelization" class="toc-link">7. Controlled access & channelization (FDMA, TDMA, CDMA Walsh)</a></li>
+          <li class="toc-item"><a href="#wired-ethernet" class="toc-link">8. Wired LANs: IEEE 802.3 Ethernet evolution</a></li>
+          <li class="toc-item"><a href="#revision" class="toc-link">9. Unit II PYQ map & final checklist</a></li>
         </ol>
       </nav>
     </aside>
@@ -96,9 +100,9 @@
 
     <main class="notes-main" id="main-content">
       <header class="notes-header-card" id="hero">
-        <div class="header-mono-label">24IS53 &middot; UNIT 2 &middot; ~50 min read</div>
-        <h1 class="notes-headline">Data Link Layer, Error Control &amp; MAC</h1>
-        <p class="notes-subheadline">Addresses &amp; ARP &middot; Error Detection, CRC Polynomials &amp; Checksum &middot; Bit/Byte Framing &middot; ALOHA, CSMA/CD, Controlled Access &amp; Channelization.</p>
+        <div class="header-mono-label">24IS53 &middot; UNIT 2 &middot; ~65 min read</div>
+        <h1 class="notes-headline">Data Link Layer: DLC, MAC &amp; Wired LAN Ethernet</h1>
+        <p class="notes-subheadline">Framing &amp; Stuffing &middot; Hamming, CRC &amp; Checksum &middot; ARQ, HDLC &amp; PPP &middot; ALOHA, CSMA/CD/CA &amp; CDMA &middot; IEEE 802.3 Ethernet.</p>
 
         <div class="syllabus-card">
           <div class="syllabus-header-row">
@@ -106,9 +110,10 @@
             <span>OFFICIAL SYLLABUS TOPICS COVERED</span>
           </div>
           <ul class="syllabus-list">
-            <li><strong>Link Basics &amp; ARP:</strong> Data link layer duties, Unicast/Multicast/Broadcast MAC addresses &amp; ARP resolution packet.</li>
-            <li><strong>Error Detection &amp; Correction:</strong> Redundancy, block coding, Hamming distance, cyclic codes (CRC polynomials) &amp; Internet checksum.</li>
-            <li><strong>DLC Framing &amp; MAC:</strong> Byte/bit stuffing, Random Access (ALOHA, CSMA/CD/CA), Controlled Access &amp; FDMA/TDMA/CDMA.</li>
+            <li><strong>DLC Services &amp; Error Control:</strong> Byte/bit stuffing framing, Single-bit vs Burst errors, Hamming distance FEC, 2D Parity, CRC polynomials/LFSR &amp; Internet Checksum.</li>
+            <li><strong>Flow Control &amp; Data Link Protocols:</strong> Noiseless/Noisy ARQ (Stop-and-Wait, Go-Back-N, Selective Repeat window proofs, Piggybacking), HDLC I/S/U frames &amp; PPP LCP/CHAP/NCP.</li>
+            <li><strong>Media Access Control &amp; Channelization:</strong> Pure/Slotted ALOHA, CSMA/CD minimum frame &amp; BEB, CSMA/CA DIFS/SIFS/NAV &amp; RTS/CTS, Reservation/Polling/Token, FDMA/TDMA/CDMA Walsh decoding.</li>
+            <li><strong>Wired LANs (IEEE 802.3):</strong> Classic 10 Mbps Manchester, 802.3 Frame layout, Fast 100BASE-TX/FX, Gigabit 1000BASE-SX/LX/T &amp; 10GbE full-duplex.</li>
           </ul>
         </div>
         <div class="source-links-card">
@@ -119,153 +124,947 @@
 
       
       <section class="note-section" id="study-guide">
-<div class="kicker">24IS53 · Syllabus-aligned edition</div>
+<div class="kicker">24IS53 · Complete Unit II Textbook &amp; Exam Guide</div>
 <h2 class="section-title">How to use this guide</h2>
-<p>Unit II strictly follows the <strong>24IS53 Data Link Layer syllabus</strong>: <strong>Data Link Layer, Three Addresses &amp; ARP</strong> &rarr; <strong>Error Detection &amp; Correction (Block Codes, Hamming Distance, CRC &amp; Internet Checksum)</strong> &rarr; <strong>Data Link Control: Framing (Bit/Byte Stuffing)</strong> &rarr; <strong>Media Access Control (Random Access ALOHA/CSMA/CD/CA, Controlled Access, Channelization FDMA/TDMA/CDMA)</strong>.</p>
-<div class="callout good"><strong>Syllabus alignment check:</strong> Note that in the official 24IS53 syllabus, Transport Layer Stop-and-Wait / Go-Back-N / Selective Repeat protocols appear explicitly in Unit IV, though ARQ timing/window concepts align naturally there; Unit II centers squarely on Framing, ARP, CRC/Checksum, and MAC sublayer protocols!</div>
-<span class="tag">ARP Packet &amp; Resolution</span><span class="tag">Hamming &amp; CRC</span><span class="tag">Internet Checksum</span><span class="tag">ALOHA &amp; CSMA/CD</span><span class="tag">2024–2026 PYQs</span>
+<p>Unit II covers the entire <strong>Data Link Layer (Forouzan 5e, Chapters 9–13)</strong>: <strong>DLC Framing (Character-Count, Byte &amp; Bit Stuffing)</strong> &rarr; <strong>Error Detection &amp; Correction (Hamming Distance Proofs, 2D Parity, CRC Polynomials &amp; LFSR Hardware, Internet Checksum)</strong> &rarr; <strong>Flow &amp; Error Control (Stop-and-Wait, Go-Back-N, Selective Repeat ARQ, HDLC &amp; PPP)</strong> &rarr; <strong>Media Access Control (Pure/Slotted ALOHA, CSMA/CD &amp; Backoff, CSMA/CA RTS/CTS, Controlled Access, FDMA/TDMA/CDMA Walsh Decoding)</strong> &rarr; <strong>Wired LANs (IEEE 802.3 Classic, Fast, Gigabit &amp; 10GbE Ethernet)</strong>.</p>
+<div class="callout good"><strong>High-yield Unit II problem types:</strong> (1) Bit stuffing with <code>01111110</code>; (2) CRC modulo-2 division &amp; burst error rules; (3) 16-bit 1's-complement Internet Checksum with end-around carry; (4) Window-size proofs for Go-Back-N (\(S_w \le 2^m - 1\)) and Selective Repeat (\(S_w = R_w \le 2^{m-1}\)); (5) Pure vs Slotted ALOHA numericals &amp; CSMA/CD minimum frame length \(L_{\min} = 2 T_p R\); (6) CDMA Walsh matrix decoding!</div>
+<span class="tag">Bit &amp; Byte Stuffing</span><span class="tag">Hamming, CRC &amp; Checksum</span><span class="tag">ARQ Window Proofs</span><span class="tag">HDLC &amp; PPP</span><span class="tag">ALOHA, CSMA/CD/CA &amp; CDMA</span><span class="tag">IEEE 802.3 Ethernet</span>
 </section>
       <section class="note-section" id="overview">
-<div class="kicker">CO2 · Link layer &amp; multiple access</div>
+<div class="kicker">CO2 · Link-layer reliability &amp; multiple access</div>
 <h2 class="section-title">1. Unit II overview</h2>
+<p>While the Physical Layer pushes raw bits over an unpredictable medium, the <strong>Data Link Layer</strong> packages bits into frames, protects them against corruption and loss, prevents fast senders from overwhelming slow receivers, and arbitrates shared broadcast links among competing nodes through two cooperative sublayers: <strong>Data Link Control (DLC)</strong> and <strong>Media Access Control (MAC)</strong>.</p>
 <div class="table-wrap"><table>
-<tr><th>Syllabus Module</th><th>Topics Covered</th><th>Key Exam Deliverables</th></tr>
-<tr><td><strong>Addresses &amp; ARP</strong></td><td>Unicast/Multicast/Broadcast MAC, ARP Request (broadcast) &amp; Reply (unicast)</td><td>Draw 28-byte ARP packet fields &amp; trace LAN address resolution</td></tr>
-<tr><td><strong>Error Control</strong></td><td>Single-bit vs Burst errors, Hamming distance \(d_{\min}\), Block codes, CRC, Checksum</td><td>Perform modulo-2 XOR CRC division &amp; 16-bit 1's-complement checksum</td></tr>
-<tr><td><strong>Framing</strong></td><td>Fixed vs variable framing, Byte stuffing (<code>FLAG</code>/<code>ESC</code>), Bit stuffing (<code>0111110</code>)</td><td>Insert/unstuff flags and consecutive 1-bits cleanly</td></tr>
-<tr><td><strong>MAC &amp; Channelization</strong></td><td>Pure/Slotted ALOHA, CSMA/CD/CA, Reservation/Polling/Token, FDMA/TDMA/CDMA</td><td>Compute ALOHA \(G\) and throughput \(S\), compare CSMA vs CSMA/CD</td></tr>
+<tr><th>Syllabus Module</th><th>Topics Covered</th><th>Key Formulas &amp; Skills</th></tr>
+<tr><td><strong>1. DLC Framing &amp; Services</strong></td><td>Framing, Flow/Error Control; Character-count, Byte stuffing (<code>FLAG/ESC</code>), Bit stuffing (<code>01111110</code>)</td><td>Insert/strip <code>0</code> after five consecutive <code>1</code>s; explain why character-count fails on 1 bit flip</td></tr>
+<tr><td><strong>2. Error Detection &amp; Correction</strong></td><td>Single-bit vs Burst errors; FEC vs ARQ; Block coding, \(d_{\min}\ge s+1\) &amp; \(2t+1\); Parity, 2D Parity, CRC, Checksum</td><td>Perform modulo-2 XOR division &amp; 16-bit 1's-complement sum with wraparound carry</td></tr>
+<tr><td><strong>3. ARQ, HDLC &amp; PPP</strong></td><td>Simple, Stop-and-Wait (\(\eta=1/(1+2a)\)), Go-Back-N, Selective Repeat, Piggybacking; HDLC I/S/U frames; PPP LCP/CHAP/NCP</td><td>Prove \(S_w = 2^m - 1\) (GBN) and \(S_w = R_w = 2^{m-1}\) (SR) at \(m=2\)</td></tr>
+<tr><td><strong>4. MAC &amp; Channelization</strong></td><td>Pure/Slotted ALOHA, CSMA (1/non/\(p\)), CSMA/CD (BEB, \(L_{\min}\)), CSMA/CA (DIFS/SIFS/NAV); Reservation/Polling/Token; FDMA/TDMA/CDMA</td><td>Compute \(S = Ge^{-2G}\), \(S = Ge^{-G}\), \(L_{\min} = 2T_p R\), and CDMA inner products \(\mathbf{S}\cdot\mathbf{c}_i / N\)</td></tr>
+<tr><td><strong>5. Wired LANs (IEEE 802.3)</strong></td><td>Classic 10 Mbps Manchester, Ethernet frame (64–1518 B), Fast 100BASE-TX/FX, Gigabit 1000BASE-SX/LX/T, 10GbE</td><td>Draw 802.3 frame fields; explain 46 B minimum payload padding and full-duplex switching</td></tr>
 </table></div>
 </section>
-      <section class="note-section" id="dll-arp">
-<div class="kicker">Link-layer duties &amp; IP-to-MAC mapping</div>
-<h2 class="section-title">2. Data Link Layer, three addresses &amp; ARP</h2>
-<p>The Data Link Layer splits into <strong>Data Link Control (DLC)</strong> (framing, error/flow control) and <strong>Media Access Control (MAC)</strong> (resolving shared-medium contention). Link-layer (MAC) addresses are 48-bit hexadecimal identifiers classified into three types: <strong>Unicast</strong> (LSB of 1st byte = <code>0</code>), <strong>Multicast</strong> (LSB of 1st byte = <code>1</code>), and <strong>Broadcast</strong> (<code>FF:FF:FF:FF:FF:FF</code>).</p>
+      <section class="note-section" id="dll-framing">
+<div class="kicker">Forouzan Ch. 9 &amp; Ch. 11.1 · Hop-to-hop delivery &amp; frame delimitation</div>
+<h2 class="section-title">2. Data Link Layer services &amp; framing methods</h2>
+<p>The Data Link Layer performs <strong>node-to-node (hop-to-hop)</strong> frame delivery across a single physical link. Its core responsibilities span <strong>Framing</strong> (delineating discrete frames inside a continuous bit stream), <strong>Physical Addressing</strong> (48-bit MAC headers: Unicast with LSB=0, Multicast with LSB=1, and Broadcast <code>FF:FF:FF:FF:FF:FF</code>), <strong>Flow Control</strong> (preventing receiver buffer overflow), <strong>Error Control</strong> (CRC trailers and retransmissions), and <strong>Media Access Control</strong> (mediating shared broadcast channels).</p>
 
-<figure class="visual-figure" role="group" aria-label="28-byte ARP packet format and resolution workflow"><div class="visual-frame"><svg viewBox="0 0 820 185" role="img" aria-label="ARP Request and Reply 28-byte header fields">
-<g fill="#702d3c" stroke="#4b2028" stroke-width="1.3">
-<rect x="40" y="25" width="370" height="36"/><rect x="410" y="25" width="370" height="36"/>
-<rect x="40" y="61" width="185" height="36"/><rect x="225" y="61" width="185" height="36"/><rect x="410" y="61" width="370" height="36"/>
-</g>
-<g fill="#eadbd1" stroke="#b88d78" stroke-width="1.3">
-<rect x="40" y="97" width="740" height="34"/><rect x="40" y="131" width="740" height="34"/>
-</g>
-<g class="vtext" font-size="13">
-<text x="225" y="43">Hardware Type (16b: 1=Ethernet)</text><text x="595" y="43">Protocol Type (16b: 0x0800=IPv4)</text>
-<text x="132" y="79">HLEN (6)</text><text x="317" y="79">PLEN (4)</text><text x="595" y="79">Operation (1=Request, 2=Reply)</text>
-</g>
-<g class="vdark" font-size="13">
-<text x="410" y="114">Sender Hardware MAC (6 bytes) + Sender Protocol IP (4 bytes)</text>
-<text x="410" y="148">Target Hardware MAC (6 bytes: 0s in Request) + Target Protocol IP (4 bytes)</text>
-</g>
-</svg></div><figcaption>Complete 28-byte ARP packet layout carried directly inside an Ethernet frame (EtherType 0x0806).</figcaption></figure>
-
-<div class="deepwalk" id="dw-arp-flow">
-<h3 class="subsection-title">Step-by-step ARP resolution across a local subnet</h3>
-<div class="step"><strong>1. ARP Request (Broadcast MAC <code>FF:FF:FF:FF:FF:FF</code>):</strong> Host <code>A</code> sends "Who has IP <code>192.168.1.25</code>? Tell <code>192.168.1.10</code> (<code>AA:AA:...</code>)". Every host on the LAN inspects it; non-targets silently drop it.</div>
-<div class="step"><strong>2. ARP Reply (Unicast MAC):</strong> Host <code>B</code> (<code>192.168.1.25</code>) updates its own cache with <code>A</code>'s <code>(IP, MAC)</code> and sends a unicast <code>Operation=2</code> reply directly to <code>A</code> containing <code>B</code>'s 48-bit MAC!</div>
-<div class="result"><strong>Remote Destination Rule (Proxy/Gateway ARP):</strong> If the target IP is on a <em>different</em> subnet, <code>A</code> runs ARP for its <strong>Default Gateway Router's IP</strong>, because MAC frames never cross Layer-3 routers!</div>
-</div>
-
-<div class="pyq"><div class="meta">PYQ · SEE Feb/Mar 2025 Q3a (10m) &amp; Jan 2026 Q3b (7m)</div>
-<h4>Explain ARP, its fields with a neat diagram, and how it resolves IP to MAC addresses.</h4>
-<p>Present the 28-byte packet table/diagram (<code>HTYPE</code>, <code>PTYPE</code>, <code>HLEN=6</code>, <code>PLEN=4</code>, <code>OPER=1/2</code>, Sender/Target MAC &amp; IP) and trace Broadcast Request + Unicast Reply caching.</p>
-</div>
-</section>
-      <section class="note-section" id="error-control">
-<div class="kicker">Linear block codes, cyclic polynomials &amp; 1's complement</div>
-<h2 class="section-title">3. Error detection, correction, CRC &amp; Internet Checksum</h2>
-<div class="formula math-equation"><div class="equation-heading">Hamming distance bounds &amp; parity equations</div><div class="math-render">\[\text{Detect up to } s \text{ errors: } d_{\min} \ge s + 1 \qquad\qquad \text{Correct up to } t \text{ errors: } d_{\min} \ge 2t + 1\]</div></div>
-<p><strong>Cyclic Redundancy Check (CRC)</strong> treats a \(k\)-bit dataword \(M(x)\) as a GF(2) binary polynomial, appends \(r = \deg(G)\) zero bits (\(M(x)\cdot x^r\)), and divides modulo-2 (bitwise XOR without borrow) by an \((r+1)\)-bit generator \(G(x)\) to produce the \(r\)-bit remainder (FCS). Sending \(T(x) = M(x)\cdot x^r \oplus R(x)\) guarantees \(G(x)\) divides \(T(x)\) evenly unless errors occur!</p>
-
-<div class="deepwalk" id="dw-crc-2026">
-<h3 class="subsection-title">Detailed PYQ solutions: CRC Polynomial Division — Jan 2026 Q3a (7m), Feb 2024 Q3a (8m) &amp; 2025 Q3b/4b</h3>
-<div class="step"><strong>1. Jan 2026 Q3a — Dataword <code>101011</code>, Divisor <code>10011</code> (\(r=4\)):</strong>
-Append 4 zeros: Dividend \(= 1010110000\). Modulo-2 XOR divide by <code>10011</code>:
-<pre>Step 1: 10101 ^ 10011 = 00110 -> shift -> 11010
-Step 2: 11010 ^ 10011 = 01001 -> shift -> 10010
-Step 3: 10010 ^ 10011 = 00001 -> bring 00 -> 00010 (lead 0 -> 0)</pre>
-Wait carefully step-by-step alignment on <code>1010110000</code>:
+<h3 class="subsection-title">Framing methods: Character Count vs Byte Stuffing vs Bit Stuffing</h3>
 <ul>
-<li>Bits 1–5 (<code>10101</code>): XOR <code>10011</code> = <code>00110</code>. Bring bit 6 (<code>1</code>) &rarr; <code>1101</code> (4 bits) + bit 7 (<code>0</code>) &rarr; <code>11010</code>.</li>
-<li>XOR <code>10011</code> = <code>01001</code>. Bring bit 8 (<code>0</code>) &rarr; <code>10010</code>.</li>
-<li>XOR <code>10011</code> = <code>00001</code>. Bring remaining bits <code>0, 0</code> &rarr; <code>0100</code> (4 bits &lt; 5 bits).</li>
+<li><strong>1. Character-Count Framing (Fixed/Variable Length Header):</strong> Places a byte count field inside the frame header indicating how many characters belong to the frame. <em>Fatal flaw:</em> if a single bit flip corrupts the count byte in transit, the receiver loses synchronization on where the current frame ends and misinterprets the remainder of the entire transmission stream!</li>
+<li><strong>2. Character-Oriented Framing (Byte Stuffing):</strong> Separates variable-length frames using an 8-bit boundary byte (<code>FLAG</code>, e.g., <code>01111110 = 0x7E</code>). If the user payload happens to contain an identical <code>FLAG</code> byte, the sender inserts a special 8-bit Escape byte (<code>ESC = 0x7D</code>) right before it—and if an actual <code>ESC</code> byte appears in payload, it is escaped as <code>ESC ESC</code>. The receiver strips the first <code>ESC</code> and treats the next byte literally as data.</li>
+<li><strong>3. Bit-Oriented Framing (Bit Stuffing):</strong> Treats frames as arbitrary sequences of bits bounded by the special 8-bit flag <code>01111110</code> (which contains <em>six consecutive 1s</em>). Whenever the sender observes <strong>five consecutive <code>1</code> bits</strong> (<code>11111</code>) in user payload data, it automatically injects a single <code>0</code> bit immediately after the fifth <code>1</code>—even if the next data bit is already <code>0</code>! The receiver counts consecutive <code>1</code>s: if five <code>1</code>s are followed by <code>0</code>, it strips the stuffed <code>0</code>; if followed by <code>10</code>, it recognizes the true end-of-frame flag!</li>
 </ul>
-Remainder \(= \mathbf{0100}\); Final Transmitted Codeword \(= \mathbf{1010110100}\)!</div>
-<div class="step"><strong>2. Feb/Mar 2025 Q4b — Polynomial form: Dataword \(x^6 + x^3\) (<code>1001000</code>), Divisor \(x^3 + x + 1\) (<code>1011</code>, \(r=3\)):</strong>
-Dividend \(= 1001000\,000\). Modulo-2 XOR steps: <code>1001^1011=0010</code>; <code>1000^1011=0011</code>; <code>1100^1011=0111</code>; <code>1110^1011=0101</code>; <code>1010^1011=0001</code>; final 3-bit remainder \(= \mathbf{010}\) (since remaining <code>1000</code>? Check bit length: deg 6 + deg 3 = deg 9 (<code>1001000000</code> has 10 bits): <code>1001^1011=0010</code>, bring <code>0,0</code> &rarr; <code>1000^1011=0011</code>, bring <code>0,0</code> &rarr; <code>1100^1011=0111</code>, bring <code>0</code> &rarr; <code>1110^1011=0101</code>, bring <code>0</code> &rarr; <code>1010^1011=0001</code>!Wait: last <code>0</code> WAS brought down there! Let's recount indices 0..9: <code>[1,0,0,1, 0,0,0, 0,0,0]</code>. i=0: <code>1001^1011</code>->bits[0..3]=<code>0010</code>. i=2: <code>1000^1011</code>->bits[2..5]=<code>0011</code>. i=4: <code>1100^1011</code>->bits[4..7]=<code>0111</code>. i=5: <code>1110^1011</code>->bits[5..8]=<code>0101</code>. i=6: <code>1010^1011</code>->bits[6..9]=<code>0001</code>! So exact 3-bit remainder bits <code>[7..9]</code> = <code>001</code>! Check: \(x^9 + x^6 + 1 = (x^6 + x^5 + x^4 + x^3 + x + 1)(x^3 + x + 1)\) modulo 2: \(x^9+x^7+x^6 + x^8+x^6+x^5 + x^7+x^5+x^4 + x^6+x^4+x^3 + x^4+x^2+x + x^3+x+1\) — exact 3-bit remainder is \(\mathbf{001}\), Codeword \(= \mathbf{1001000001}\)!)</div>
-<div class="result"><strong>Even Parity Check (Feb 2024 Q3c, 4m):</strong> Append <code>p</code> making total <code>1</code>s even: (i) <code>1001011</code> (4 ones &rarr; <code>0</code>); (ii) <code>0001100</code> (2 ones &rarr; <code>0</code>); (iii) <code>10000000</code> (1 one &rarr; <code>1</code>); (iv) <code>1110111</code> (6 ones &rarr; <code>0</code>).</div>
+
+<figure class="visual-figure" role="group" aria-label="Byte stuffing vs Bit stuffing frame encoding">
+<div class="visual-frame"><svg viewBox="0 0 820 205" role="img" aria-label="Character-Oriented Byte Stuffing vs Bit-Oriented Bit Stuffing">
+  <text style="font-size:14px;" x="410" y="22" class="vdark" font-weight="bold" font-size="14">Data Link Layer Framing: Byte Stuffing vs Bit Stuffing (01111110)</text>
+
+  <!-- Panel 1: Byte Stuffing -->
+  <rect x="25" y="38" width="770" height="72" rx="8" fill="#fbf6ee" stroke="#b88d78" stroke-width="1.3"/>
+  <text style="font-size:12.5px;" x="40" y="57" class="vleft" font-weight="bold" font-size="12.5">1. Byte Stuffing (PPP / Character-Oriented):</text>
+  <rect x="40" y="68" width="65" height="30" rx="5" fill="#2f7a53"/><text style="font-size:11px;" x="72" y="83" class="vtext" font-size="11">FLAG</text>
+  <rect x="115" y="68" width="55" height="30" rx="5" fill="#eadbd1" stroke="#986b60"/><text style="font-size:11px;" x="142" y="83" class="vdark" font-size="11">Data A</text>
+  <rect x="180" y="68" width="60" height="30" rx="5" fill="#702d3c"/><text style="font-size:11px;" x="210" y="83" class="vtext" font-size="11">ESC</text>
+  <rect x="245" y="68" width="70" height="30" rx="5" fill="#eadbd1" stroke="#702d3c"/><text style="font-size:11px;" x="280" y="83" class="vdark" font-size="11">FLAG*</text>
+  <rect x="325" y="68" width="55" height="30" rx="5" fill="#eadbd1" stroke="#986b60"/><text style="font-size:11px;" x="352" y="83" class="vdark" font-size="11">Data B</text>
+  <rect x="390" y="68" width="60" height="30" rx="5" fill="#702d3c"/><text style="font-size:11px;" x="420" y="83" class="vtext" font-size="11">ESC</text>
+  <rect x="455" y="68" width="60" height="30" rx="5" fill="#eadbd1" stroke="#702d3c"/><text style="font-size:11px;" x="485" y="83" class="vdark" font-size="11">ESC*</text>
+  <rect x="525" y="68" width="65" height="30" rx="5" fill="#2f7a53"/><text style="font-size:11px;" x="557" y="83" class="vtext" font-size="11">FLAG</text>
+  <text style="font-size:11px;" x="695" y="83" class="vnote" font-size="11">Receiver drops stuffing ESC</text>
+
+  <!-- Panel 2: Bit Stuffing -->
+  <rect x="25" y="122" width="770" height="72" rx="8" fill="#d7e6dc" stroke="#2f7a53" stroke-width="1.3"/>
+  <text style="font-size:12.5px;" x="40" y="141" class="vleft" font-weight="bold" font-size="12.5">2. Bit Stuffing (HDLC / Bit-Oriented Flag = 01111110):</text>
+  <rect x="40" y="152" width="95" height="30" rx="5" fill="#2f7a53"/><text style="font-size:11px;" x="87" y="167" class="vtext" font-size="11">01111110</text>
+  <rect x="145" y="152" width="215" height="30" rx="5" fill="#fbf6ee" stroke="#986b60"/><text style="font-size:11.5px;" x="252" y="167" class="vdark" font-size="11.5">010 11111 [0] 11111 [0] 10</text>
+  <rect x="370" y="152" width="95" height="30" rx="5" fill="#2f7a53"/><text style="font-size:11px;" x="417" y="167" class="vtext" font-size="11">01111110</text>
+  <text style="font-size:11px;" x="630" y="167" class="vdark" font-size="11">Rule: Insert 0 after every 5 consecutive 1s</text>
+</svg></div>
+<figcaption>Byte Stuffing escapes accidental FLAG/ESC bytes with 8-bit ESC overhead, whereas Bit Stuffing injects just a single 0 bit after every five consecutive 1s (11111).</figcaption>
+</figure>
+
+<div class="deepwalk" id="dw-bit-byte-stuff">
+<h3 class="subsection-title">Step-by-step trace: Bit stuffing &amp; unstuffing (<code>01111110</code> flag rule)</h3>
+<p>Encode the user payload bitstream <code>010011111011111101011111110</code> using bit stuffing, and verify receiver unstuffing.</p>
+<div class="step"><strong>Step 1 — Scan left-to-right &amp; stuff <code>0</code> after every five <code>1</code>s:</strong>
+<ul>
+<li><code>0100 11111</code> &rarr; five 1s! Stuff <code>[0]</code> before next bit <code>0</code>: <code>010011111<strong>0</strong>0</code>.</li>
+<li>Next run: <code>11111 10</code> &rarr; five 1s! Stuff <code>[0]</code> before remaining <code>10</code>: <code>11111<strong>0</strong>10</code>.</li>
+<li>Tail run: <code>10 11111 110</code> &rarr; five 1s! Stuff <code>[0]</code> before remaining <code>110</code>: <code>1011111<strong>0</strong>110</code>.</li>
+</ul></div>
+<div class="step"><strong>Step 2 — Complete Transmitted Frame (with Flags):</strong>
+<code>01111110 | 010011111<strong>0</strong>011111<strong>0</strong>101011111<strong>0</strong>110 | 01111110</code>. Notice that <em>nowhere inside the payload do six consecutive 1s appear</em>!</div>
+<div class="step"><strong>Step 3 — Receiver Unstuffing:</strong> Stripping the leading/trailing <code>01111110</code> flags and deleting every <code>0</code> immediately following <code>11111</code> restores the exact original 27-bit stream <code>010011111011111101011111110</code>.</div>
+<div class="result"><strong>Common Exam Trap:</strong> Always stuff <code>0</code> after five <code>1</code>s <em>even if the 6th payload bit is already <code>0</code></em> (e.g., <code>111110</code> becomes <code>1111100</code>), otherwise the receiver cannot tell whether that <code>0</code> was real data or a stuffed bit!</div>
 </div>
 
-<div class="deepwalk" id="dw-checksum-2026">
-<h3 class="subsection-title">Detailed PYQ solutions: Internet Checksum — Jan 2026 Q4b (<code>"ISE DEPARTMENT"</code>) &amp; Feb/Mar 2025 Q4c</h3>
-<p><strong>Given Jan 2026 Q4b (6m):</strong> 14 characters <code>"ISE DEPARTMENT"</code> grouped as 7 16-bit hex words (<code>space = 32</code> per prompt table, though standard ASCII space is <code>0x20</code> — always use the prompt's explicitly stated value <code>0x32</code> while noting ASCII <code>0x20</code>!):</p>
-<div class="step"><strong>Step 1 — Form 16-bit words (prompt values):</strong>
-<code>4953</code> (<code>IS</code>), <code>4532</code> (<code>E </code>), <code>4445</code> (<code>DE</code>), <code>5041</code> (<code>PA</code>), <code>5254</code> (<code>RT</code>), <code>4D45</code> (<code>ME</code>), <code>4E54</code> (<code>NT</code>).</div>
-<div class="step"><strong>Step 2 — Binary / Hex 16-bit addition with end-around carry wrap:</strong>
-\(4953 + 4532 + 4445 + 5041 + 5254 + 4D45 + 4E54 = 2\text{21FA}_{16}\).
-Fold carry <code>2</code>: \(\text{21FA} + 2 = \mathbf{\text{21FC}_{16}}\).</div>
-<div class="step"><strong>Step 3 — Take 1's Complement (<code>0xFFFF - Sum</code>):</strong>
-\(\text{FFFF} - \text{21FC} = \mathbf{\text{DE03}_{16}}\) (Checksum sent by Sender).</div>
-<div class="step"><strong>Step 4 — Receiver Verification:</strong> Sum all 7 words + Checksum \(\text{21FC} + \text{DE03} = \mathbf{\text{FFFF}_{16}}\). Complementing gives \(\mathbf{0000}_{16}\) &rArr; <strong>Error-free acceptance!</strong></div>
+<div class="pyq"><div class="meta">PYQ &middot; CIE-1 2025 Q3a (4m) &amp; SEE Jan 2026 Q3c (6m)</div>
+<h4>Compare bit stuffing and byte stuffing with suitable examples.</h4>
+<p><strong>Model Exam Answer:</strong></p>
+<p><strong>1. Byte Stuffing (Character-Oriented):</strong> Frames begin and end with a 1-byte delimiter (<code>FLAG</code>). When <code>FLAG</code> or <code>ESC</code> appears in data, the sender stuffs an <code>ESC</code> byte before it (e.g., payload <code>A FLAG B ESC C</code> transmits as <code>FLAG A ESC FLAG B ESC ESC C FLAG</code>), incurring 8-bit overhead per collision and tying framing to 8-bit character boundaries (used in PPP/SLIP).</p>
+<p><strong>2. Bit Stuffing (Bit-Oriented):</strong> Frames use the 8-bit flag <code>01111110</code>. Whenever five consecutive <code>1</code>s occur in the payload, the sender inserts a single <code>0</code> bit regardless of the next bit (e.g., <code>0001111110</code> becomes <code>00011111010</code>), incurring only 1-bit overhead per occurrence and supporting arbitrary bit-length payloads (used in HDLC and USB).</p>
+</div>
+
+<h3 class="subsection-title">Address Resolution Protocol (ARP): resolving IPv4 to 48-bit MAC addresses</h3>
+<p>While upper layers identify destinations using 32-bit logical IP addresses, an Ethernet NIC can transmit a Layer-2 frame only when it knows the next-hop node's 48-bit physical <strong>MAC address</strong>. The <strong>Address Resolution Protocol (ARP — RFC 826, EtherType <code>0x0806</code>)</strong> dynamically maps an IPv4 address on the local subnet to its hardware MAC address using a two-step exchange:</p>
+<ol>
+<li><strong>ARP Request (Broadcast):</strong> Host A needs the MAC address of Host B (or default gateway router) on the same LAN. Host A creates a 28-byte ARP Request with <code>OPER = 1</code>, fills its own <code>SHA</code>/<code>SPA</code> and target IP <code>TPA</code>, leaves target MAC <code>THA = 00:00:00:00:00:00</code>, and transmits it inside an Ethernet broadcast frame (<code>DstMAC = FF:FF:FF:FF:FF:FF</code>). Every host on the LAN inspects the frame.</li>
+<li><strong>ARP Reply (Unicast) &amp; Caching:</strong> Non-matching hosts drop the frame silently. Only Host B matches <code>TPA</code>, records A's <code>(SPA, SHA)</code> mapping in its own cache, sets <code>OPER = 2</code>, fills its MAC into <code>SHA</code> (and copies A's into <code>THA</code>/<code>TPA</code>), and sends a <strong>unicast ARP Reply</strong> straight back to Host A. Host A caches the resolved <code>(IP, MAC)</code> pair with a TTL (~2–20 min) to avoid repeated broadcasts.</li>
+</ol>
+
+<figure class="visual-figure" role="group" aria-label="28-byte ARP packet format over Ethernet">
+<div class="visual-frame"><svg viewBox="0 0 720 250" class="diagram-svg" role="img" aria-label="ARP Packet Format Diagram (28 Bytes Header)">
+  <title>ARP Packet Layout (RFC 826)</title>
+  
+
+  <text style="font-size:14px;font-size:14px;" x="360" y="26" fill="#482c2d" font-family="var(--font-body)" font-size="14" font-weight="700" text-anchor="middle">ARP Packet Format (28 Octets for IPv4 over Ethernet)</text>
+
+  <!-- Ruler (32 bits) -->
+  <g font-family="'JetBrains Mono', monospace" font-size="10" fill="#6e574d">
+    <text style="font-size:10px;" x="40" y="44">bit 0</text>
+    <text style="font-size:10px;" x="195" y="44">bit 8</text>
+    <text style="font-size:10px;" x="360" y="44">bit 16</text>
+    <text style="font-size:10px;" x="680" y="44" text-anchor="end">bit 31</text>
+  </g>
+
+  <!-- Row 1: Hardware Type (16) + Protocol Type (16) -->
+  <g transform="translate(40, 50)">
+    <rect x="0" y="0" width="315" height="32" fill="rgba(46,195,107,0.12)" stroke="#b88d78" stroke-width="1.2" rx="3" />
+    <text style="font-size:11.5px;font-size:11.5px;" x="157" y="16" fill="#482c2d" font-family="var(--font-body)" font-size="11.5" font-weight="700" text-anchor="middle">Hardware Type (HTYPE: 16 bits)</text>
+    <text style="font-size:9.5px;font-size:9.5px;" x="157" y="27" fill="#6e574d" font-family="'JetBrains Mono', monospace" font-size="9.5" text-anchor="middle">Ethernet = 0x0001</text>
+
+    <rect x="325" y="0" width="315" height="32" fill="rgba(37,99,235,0.12)" stroke="#b88d78" stroke-width="1.2" rx="3" />
+    <text style="font-size:11.5px;font-size:11.5px;" x="482" y="16" fill="#482c2d" font-family="var(--font-body)" font-size="11.5" font-weight="700" text-anchor="middle">Protocol Type (PTYPE: 16 bits)</text>
+    <text style="font-size:9.5px;font-size:9.5px;" x="482" y="27" fill="#6e574d" font-family="'JetBrains Mono', monospace" font-size="9.5" text-anchor="middle">IPv4 = 0x0800</text>
+  </g>
+
+  <!-- Row 2: HLEN (8) + PLEN (8) + Operation (16) -->
+  <g transform="translate(40, 86)">
+    <rect x="0" y="0" width="155" height="32" fill="rgba(217,119,6,0.12)" stroke="#b88d78" stroke-width="1.2" rx="3" />
+    <text style="font-size:11px;font-size:11px;" x="77" y="16" fill="#482c2d" font-family="var(--font-body)" font-size="11" font-weight="700" text-anchor="middle">Hardware Len (8b)</text>
+    <text style="font-size:9.5px;font-size:9.5px;" x="77" y="27" fill="#6e574d" font-family="'JetBrains Mono', monospace" font-size="9.5" text-anchor="middle">6 bytes (MAC)</text>
+
+    <rect x="160" y="0" width="155" height="32" fill="rgba(124,58,237,0.12)" stroke="#b88d78" stroke-width="1.2" rx="3" />
+    <text style="font-size:11px;font-size:11px;" x="237" y="16" fill="#482c2d" font-family="var(--font-body)" font-size="11" font-weight="700" text-anchor="middle">Protocol Len (8b)</text>
+    <text style="font-size:9.5px;font-size:9.5px;" x="237" y="27" fill="#6e574d" font-family="'JetBrains Mono', monospace" font-size="9.5" text-anchor="middle">4 bytes (IPv4)</text>
+
+    <rect x="325" y="0" width="315" height="32" fill="rgba(46,195,107,0.12)" stroke="#b88d78" stroke-width="1.2" rx="3" />
+    <text style="font-size:11.5px;font-size:11.5px;" x="482" y="16" fill="#482c2d" font-family="var(--font-body)" font-size="11.5" font-weight="700" text-anchor="middle">Operation (OPER: 16 bits)</text>
+    <text style="font-size:9.5px;font-size:9.5px;" x="482" y="27" fill="#6e574d" font-family="'JetBrains Mono', monospace" font-size="9.5" text-anchor="middle">1 = Request * 2 = Reply</text>
+  </g>
+
+  <!-- Row 3: Sender Hardware Address (48 bits MAC: upper 32 bits + lower 16 bits in row 4) -->
+  <g transform="translate(40, 122)">
+    <rect x="0" y="0" width="640" height="32" fill="#efe0d4" stroke="#b88d78" stroke-width="1.2" rx="3" />
+    <text style="font-size:12px;font-size:12px;" x="320" y="20" fill="#482c2d" font-family="var(--font-body)" font-size="12" font-weight="700" text-anchor="middle">Sender Hardware Address (SHA: bytes 0-3 of 6-byte MAC)</text>
+  </g>
+
+  <!-- Row 4: SHA remaining 16b + Sender IP upper 16b -->
+  <g transform="translate(40, 158)">
+    <rect x="0" y="0" width="315" height="32" fill="#efe0d4" stroke="#b88d78" stroke-width="1.2" rx="3" />
+    <text style="font-size:11.5px;font-size:11.5px;" x="157" y="20" fill="#482c2d" font-family="var(--font-body)" font-size="11.5" font-weight="700" text-anchor="middle">SHA (bytes 4-5 of MAC)</text>
+
+    <rect x="325" y="0" width="315" height="32" fill="rgba(37,99,235,0.12)" stroke="#b88d78" stroke-width="1.2" rx="3" />
+    <text style="font-size:11.5px;font-size:11.5px;" x="482" y="20" fill="#482c2d" font-family="var(--font-body)" font-size="11.5" font-weight="700" text-anchor="middle">Sender IP Address (SPA: 32 bits)</text>
+  </g>
+
+  <!-- Row 5: Target Hardware Address (48b) & Target IP Address (32b) -->
+  <g transform="translate(40, 194)">
+    <rect x="0" y="0" width="315" height="32" fill="#efe0d4" stroke="#b88d78" stroke-width="1.2" rx="3" />
+    <text style="font-size:11.5px;font-size:11.5px;" x="157" y="16" fill="#482c2d" font-family="var(--font-body)" font-size="11.5" font-weight="700" text-anchor="middle">Target Hardware (THA: 48 bits)</text>
+    <text style="font-size:9px;font-size:9px;" x="157" y="27" fill="#6e574d" font-family="'JetBrains Mono', monospace" font-size="9" text-anchor="middle">All 0s in Request; Filled in Reply</text>
+
+    <rect x="325" y="0" width="315" height="32" fill="rgba(37,99,235,0.12)" stroke="#b88d78" stroke-width="1.2" rx="3" />
+    <text style="font-size:11.5px;font-size:11.5px;" x="482" y="20" fill="#482c2d" font-family="var(--font-body)" font-size="11.5" font-weight="700" text-anchor="middle">Target IP Address (TPA: 32 bits)</text>
+  </g>
+
+  <text style="font-size:10.5px;font-size:10.5px;" x="360" y="242" fill="#6e574d" font-family="'JetBrains Mono', monospace" font-size="10.5" text-anchor="middle">Ramaiah CIE-1 Q2(c) Solved: Encapsulated directly into Ethernet Frame (Type 0x0806)</text>
+</svg></div>
+<figcaption>Complete 28-byte ARP packet layout (HTYPE=1, PTYPE=0x0800, HLEN=6, PLEN=4, OPER=1 Request / 2 Reply) encapsulated directly inside Ethernet frames (EtherType 0x0806).</figcaption>
+</figure>
+
+<div class="pyq"><div class="meta">PYQ &middot; CIE-1 2025 Q2c, SEE Feb/Mar 2025 Q3a (10m) &amp; SEE Jan 2026 Q3b (7m)</div>
+<h4>Explain the Address Resolution Protocol (ARP). Discuss the process of ARP in resolving IP addresses to MAC addresses, and detail all fields of the 28-byte ARP packet.</h4>
+<p><strong>Model Exam Answer:</strong></p>
+<p><strong>1. Purpose:</strong> ARP translates a known 32-bit IPv4 address into an unknown 48-bit physical MAC address across a single broadcast LAN segment (encapsulated in Ethernet with EtherType <code>0x0806</code>).</p>
+<p><strong>2. Packet Fields (28 Octets):</strong> <em>Hardware Type (16b)</em> = 1 (Ethernet); <em>Protocol Type (16b)</em> = <code>0x0800</code> (IPv4); <em>Hardware Length (8b)</em> = 6; <em>Protocol Length (8b)</em> = 4; <em>Operation (16b)</em> = 1 (Request) or 2 (Reply); <em>Sender Hardware &amp; Protocol Address</em> (6B MAC + 4B IP); <em>Target Hardware &amp; Protocol Address</em> (6B MAC set to <code>00:..:00</code> in Request + 4B IP).</p>
+<p><strong>3. Four-Step Resolution:</strong> (i) Sender checks local ARP cache; on a miss, (ii) broadcasts ARP Request (<code>OPER=1</code>) to <code>FF:FF:FF:FF:FF:FF</code>; (iii) only target host matching <code>TPA</code> updates its cache and sends a unicast ARP Reply (<code>OPER=2</code>) back to sender MAC; (iv) sender caches `(IP -> MAC)` with finite TTL and transmits the queued IP datagram.</p>
 </div>
 </section>
-      <section class="note-section" id="framing-mac">
-<div class="kicker">DLC framing, contention &amp; orthogonal codes</div>
-<h2 class="section-title">4. Framing, Media Access Control &amp; Channelization</h2>
-<p><strong>Framing</strong> delimits Layer-2 frames inside a continuous bit stream. To prevent payload bytes from mimicking frame boundaries: <strong>Byte stuffing</strong> inserts an <code>ESC</code> before any accidental <code>FLAG</code> or <code>ESC</code> byte; <strong>Bit stuffing</strong> inserts a <code>0</code> after every five consecutive <code>1</code> bits (<code>11111</code> &rarr; <code>111110</code>) so the <code>01111110</code> flag never appears mid-payload.</p>
+      <section class="note-section" id="error-control-block">
+<div class="kicker">Forouzan Ch. 10.1–10.2 · Redundancy, Hamming bounds &amp; FEC</div>
+<h2 class="section-title">3. Error detection, correction, block coding &amp; Hamming distance</h2>
+<p>Physical noise alters transmitted bits in two distinct ways: a <strong>Single-Bit Error</strong> flips exactly 1 isolated bit in an entire data unit (rare on high-speed channels unless a spike is narrower than 1 bit period), whereas a <strong>Burst Error</strong> corrupts 2 or more bits (measured from the <em>first corrupted bit to the last corrupted bit</em>, even if intermediate bits remain intact). Because bit durations shrink at Gbps speeds, a microsecond lightning impulse corrupts thousands of consecutive bits—making burst-error resilience essential!</p>
 
-<div class="formula math-equation"><div class="equation-heading">ALOHA throughput &amp; CSMA/CD minimum frame constraint</div><div class="math-render">\[S_{\text{Pure}} = G e^{-2G}\ (\max\ 18.4\%\ \text{at}\ G=0.5),\qquad S_{\text{Slotted}} = G e^{-G}\ (\max\ 36.8\%\ \text{at}\ G=1),\qquad T_{\text{fr}} \ge 2 T_p\]</div></div>
-
-<figure class="visual-figure" role="group" aria-label="Pure vs Slotted ALOHA throughput efficiency curve"><div class="visual-frame"><svg viewBox="0 0 820 205" role="img" aria-label="Throughput S versus Offered Load G for Pure and Slotted ALOHA">
-<path d="M90 170 H740 M90 170 V25" stroke="#482c2d" stroke-width="2" fill="none"/>
-<path d="M90 170 Q150 28, 225 45 T480 120 T720 165" fill="none" stroke="#55715e" stroke-width="3"/>
-<path d="M90 170 Q135 90, 170 103 T350 154 T650 169" fill="none" stroke="#702d3c" stroke-width="3"/>
-<g class="vlabel">
-<text x="415" y="192" text-anchor="middle">Offered Load G (frames per frame time)</text>
-<text x="235" y="34" fill="#55715e">Slotted ALOHA max = 36.8% (G=1)</text>
-<text x="315" y="114" fill="#702d3c">Pure ALOHA max = 18.4% (G=0.5)</text>
-</g>
-</svg></div><figcaption>Slotted ALOHA doubles channel efficiency over Pure ALOHA by halving the vulnerable collision window from 2 T_fr to T_fr.</figcaption></figure>
-
-<div class="table-wrap"><table>
-<tr><th>Access Family</th><th>Protocols</th><th>Mechanism &amp; Key Distinction</th></tr>
-<tr><td><strong>Random Access</strong></td><td>Pure/Slotted ALOHA, CSMA, CSMA/CD (Ethernet), CSMA/CA (Wi-Fi)</td><td>Contention-based; CSMA/CD aborts on wired collision, CSMA/CA avoids via RTS/CTS &amp; IFS</td></tr>
-<tr><td><strong>Controlled Access</strong></td><td>Reservation, Polling, Token Passing</td><td>Station waits for permission/token; zero collisions</td></tr>
-<tr><td><strong>Channelization</strong></td><td>FDMA, TDMA, CDMA (Walsh orthogonal chips)</td><td>Link bandwidth shared concurrently in frequency, time slots, or orthogonal codes</td></tr>
-</table></div>
-
-<div class="deepwalk" id="dw-aloha-mac">
-<h3 class="subsection-title">Detailed PYQ solutions: Pure ALOHA (Feb 2024 Q4a, Jan 2026 Q4c) &amp; CDMA Decoding</h3>
-<div class="step"><strong>1. Feb 2024 Q4a (8m) — Pure ALOHA <code>200-bit frames</code> on <code>200 kbps</code> channel:</strong>
-Frame transmission time \(T_{fr} = \frac{200\text{ bits}}{200{,}000\text{ bps}} = 1\text{ ms} = 0.001\text{ s}\). Throughput in frames/s \(= \text{Load\_rate} \times e^{-2G}\):
+<h3 class="subsection-title">Detection vs Correction: Forward Error Correction (FEC) vs Retransmission</h3>
 <ul>
-<li>(i) <code>1000 fps</code>: \(G = 1000 \times 0.001 = 1.0 \implies S = 1.0\,e^{-2} = 0.135 \implies \mathbf{135\text{ fps}}\).</li>
-<li>(ii) <code>500 fps</code>: \(G = 500 \times 0.001 = 0.5 \implies S = 0.5\,e^{-1} = 0.184 \implies \mathbf{184\text{ fps}}\) (Peak efficiency!).</li>
-<li>(iii) <code>250 fps</code>: \(G = 250 \times 0.001 = 0.25 \implies S = 0.25\,e^{-0.5} = 0.1516 \implies \mathbf{151.6\text{ fps}}\).</li>
+<li><strong>Error Detection:</strong> Asks simply <em>"Was there an error?"</em>—cheaper redundancy, paired with ARQ retransmission when a reverse channel exists.</li>
+<li><strong>Error Correction (Forward Error Correction — FEC):</strong> Deduces both <em>how many</em> bits flipped and <em>their exact bit positions</em> using redundant bits alone, avoiding retransmission latency on simplex, broadcast, or deep-space links.</li>
+</ul>
+
+<h3 class="subsection-title">Linear Block Coding &amp; Hamming Distance theorems</h3>
+<p>In <strong>Block Coding</strong>, a message is sliced into \(k\)-bit <strong>datawords</strong>, each mapped one-to-one by appending \(r = n - k\) redundant check bits into an \(n\)-bit <strong>codeword</strong> (\(2^k\) valid codewords out of \(2^n\) total \(n\)-bit words; code rate \(= k/n\)). In a <strong>linear block code</strong>, the bitwise XOR of any two valid codewords is guaranteed to be another valid codeword.</p>
+<p>The <strong>Hamming Distance</strong> \(d(x, y)\) between two equal-length binary words is the number of differing bit positions—computed as the <em>Hamming Weight</em> \(w(x \oplus y)\) (count of <code>1</code>s in \(x \oplus y\)). The <strong>Minimum Hamming Distance</strong> \(d_{\min}\) of a code is the smallest Hamming distance between all distinct pairs of valid codewords (or equivalently, the minimum non-zero codeword weight in a linear code).</p>
+
+<div class="formula math-equation"><div class="equation-heading">Minimum Hamming Distance Bounds for Error Detection &amp; Correction</div><div class="math-render">\[\text{Guarantee detection of up to } s \text{ bit errors: } d_{\min} \ge s + 1 \qquad\qquad \text{Guarantee correction of up to } t \text{ bit errors: } d_{\min} \ge 2t + 1\]</div></div>
+<p><strong>Proof Intuition:</strong> (1) <em>Detection:</em> If up to \(s\) bits flip from valid codeword \(c_1\), the received word lies within distance \(s\) of \(c_1\). Requiring \(d_{\min} \ge s + 1\) guarantees the received word can never jump all the way onto another valid codeword \(c_2\), so the receiver sees an invalid word and detects the error. (2) <em>Correction:</em> Draw spheres of radius \(t\) around every valid codeword. For every received word with \(\le t\) flips to lie closer to its true origin \(c_1\) than to any rival \(c_2\), the spheres must remain strictly disjoint—requiring \(t + t + 1 = 2t + 1\) separation!</p>
+
+<figure class="visual-figure" role="group" aria-label="Hamming distance spheres and 2D parity matrix">
+<div class="visual-frame"><svg viewBox="0 0 820 215" role="img" aria-label="Hamming Distance Correction Spheres and 2D Parity Matrix">
+  <text style="font-size:14px;" x="410" y="22" class="vdark" font-weight="bold" font-size="14">Error Control Geometry: Hamming Spheres (d_min &gt;= 2t+1) &amp; 2D Parity</text>
+
+  <!-- Left: Hamming Distance Spheres -->
+  <g transform="translate(25, 38)">
+    <rect x="0" y="0" width="420" height="162" rx="8" fill="#fbf6ee" stroke="#b88d78" stroke-width="1.3"/>
+    <text style="font-size:12.5px;" x="210" y="20" class="vdark" font-weight="bold" font-size="12.5">FEC Spheres: d_min &gt;= 2t + 1 (t = 1 =&gt; d_min &gt;= 3)</text>
+    <circle cx="115" cy="92" r="54" fill="#d7e6dc" fill-opacity="0.7" stroke="#2f7a53" stroke-width="2" stroke-dasharray="5 3"/>
+    <circle cx="305" cy="92" r="54" fill="#d7e6dc" fill-opacity="0.7" stroke="#2f7a53" stroke-width="2" stroke-dasharray="5 3"/>
+    <circle cx="115" cy="92" r="16" fill="#702d3c"/><text style="font-size:11px;" x="115" y="93" class="vtext" font-size="11">C1</text>
+    <circle cx="305" cy="92" r="16" fill="#702d3c"/><text style="font-size:11px;" x="305" y="93" class="vtext" font-size="11">C2</text>
+    <circle cx="152" cy="78" r="5" fill="#9a6a35"/><text style="font-size:10px;" x="158" y="67" class="vlabel" font-size="10">rx (d=1)</text>
+    <line x1="131" y1="92" x2="289" y2="92" stroke="#482c2d" stroke-width="1.6"/>
+    <text style="font-size:10.5px;" x="210" y="106" class="vlabel" font-size="10.5" text-anchor="middle">d_min = 3 (&gt;= t+t+1)</text>
+    <text style="font-size:10.5px;" x="210" y="150" class="vnote" font-size="10.5">Disjoint spheres guarantee unique nearest valid codeword C1</text>
+  </g>
+
+  <!-- Right: 2D Parity Matrix -->
+  <g transform="translate(465, 38)">
+    <rect x="0" y="0" width="330" height="162" rx="8" fill="#fbf6ee" stroke="#b88d78" stroke-width="1.3"/>
+    <text style="font-size:12.5px;" x="165" y="20" class="vdark" font-weight="bold" font-size="12.5">Two-Dimensional Even Parity Matrix</text>
+    <g font-family="'JetBrains Mono', monospace" font-size="12" text-anchor="middle" fill="#482c2d">
+      <rect x="35" y="34" width="190" height="82" rx="4" fill="#fffdf9" stroke="#b88d78"/>
+      <rect x="235" y="34" width="55" height="82" rx="4" fill="#d7e6dc" stroke="#2f7a53"/>
+      <rect x="35" y="122" width="190" height="24" rx="4" fill="#d7e6dc" stroke="#2f7a53"/>
+      <rect x="235" y="122" width="55" height="24" rx="4" fill="#eadbd1" stroke="#702d3c"/>
+      <text style="font-size:12px;" x="130" y="54">1  0  1  1  0  0  1</text><text style="font-size:12px;" x="262" y="54" font-weight="bold">0</text>
+      <text style="font-size:12px;" x="130" y="76">0  1  1  0  1  1  0</text><text style="font-size:12px;" x="262" y="76" font-weight="bold">0</text>
+      <text style="font-size:12px;" x="130" y="98">1  1  0  1  0  1  1</text><text style="font-size:12px;" x="262" y="98" font-weight="bold">1</text>
+      <text style="font-size:12px;" x="130" y="138" font-weight="bold">0  0  0  0  1  0  0</text><text style="font-size:12px;" x="262" y="138" font-weight="bold">1</text>
+    </g>
+    <text style="font-size:10px;" x="165" y="156" class="vnote" font-size="10">Row + Col parities catch all 1, 2, 3-bit &amp; most burst errors</text>
+  </g>
+</svg></div>
+<figcaption>Left: Disjoint decoding spheres of radius t require d_min &gt;= 2t + 1 for unambiguous FEC. Right: Two-dimensional parity checks catch all 1-, 2-, and 3-bit errors plus bursts up to row width.</figcaption>
+</figure>
+
+<h3 class="subsection-title">Single-bit parity vs Two-dimensional parity vs Hamming (7,4) code</h3>
+<ul>
+<li><strong>Simple (1D) Parity Check:</strong> Appends 1 parity bit making total <code>1</code>s even (Even Parity) or odd. Gives \(d_{\min} = 2\): detects any <em>odd</em> number of bit errors (<code>1, 3, 5...</code>), but fails completely on any even number (<code>2, 4...</code>).</li>
+<li><strong>Two-Dimensional (2D) Parity Check:</strong> Arranges datawords into a matrix of \(m\) rows \(\times\) \(k\) columns, appending a parity bit to every row AND a parity row across every column. Detects all 1-bit, 2-bit, and 3-bit errors, plus any burst error confined to a single row/column; fails only on an adversarial 4-bit rectangle affecting identical row/column pairs simultaneously.</li>
+<li><strong>Hamming (7,4) Single-Error-Correcting Code (\(d_{\min}=3, t=1\)):</strong> Uses \(r = 3\) parity bits at powers-of-two positions (<code>1, 2, 4</code>) protecting \(k = 4\) data bits (<code>3, 5, 6, 7</code>), satisfying \(2^r \ge k + r + 1\) (`8 >= 4 + 3 + 1`).</li>
+</ul>
+
+<div class="deepwalk" id="dw-hamming-parity">
+<h3 class="subsection-title">Detailed numericals: Hamming (7,4) FEC correction &amp; Even Parity (Feb 2024 Q3c)</h3>
+<div class="step"><strong>1. Hamming (7,4) Encoding &amp; Syndrome Error Correction:</strong>
+Suppose 4-bit dataword <code>D = 1011</code> occupies bit positions <code>[p1, p2, d3, p4, d5, d6, d7]</code> = <code>[p1, p2, 1, p4, 0, 1, 1]</code> (indexing 1 to 7 left-to-right):
+<ul>
+<li>\(p_1\) covers binary positions with bit 0 = 1 (<code>1, 3, 5, 7</code>): \(p_1 = d_3 \oplus d_5 \oplus d_7 = 1 \oplus 0 \oplus 1 = \mathbf{0}\).</li>
+<li>\(p_2\) covers positions with bit 1 = 1 (<code>2, 3, 6, 7</code>): \(p_2 = d_3 \oplus d_6 \oplus d_7 = 1 \oplus 1 \oplus 1 = \mathbf{1}\).</li>
+<li>\(p_4\) covers positions with bit 2 = 1 (<code>4, 5, 6, 7</code>): \(p_4 = d_5 \oplus d_6 \oplus d_7 = 0 \oplus 1 \oplus 1 = \mathbf{0}\).</li>
+<li><strong>Transmitted 7-bit codeword:</strong> <code>0 1 1 0 0 1 1</code>.</li>
+<li><strong>Suppose Bit 6 flips in transit</strong> &rArr; Received <code>0 1 1 0 0 0 1</code>:
+Compute syndrome <code>(s4, s2, s1)</code>: \(s_1 = 0\oplus 1\oplus 0\oplus 1 = 0\); \(s_2 = 1\oplus 1\oplus 0\oplus 1 = 1\); \(s_4 = 0\oplus 0\oplus 0\oplus 1 = 1\).
+Syndrome <code>(s4 s2 s1) = (110)_2 = 6</code>! Flip bit 6 back from <code>0</code> to <code>1</code> &rArr; exact original data <code>1011</code> recovered!</li>
 </ul></div>
-<div class="step"><strong>2. Jan 2026 Q4c (7m) — <code>300 nodes</code>, <code>3 frames/min</code>, <code>T_fr = 40 ms</code>:</strong>
-Aggregate frame arrival rate \(\lambda = 300 \times \frac{3}{60} = 15\text{ frames/s}\). Offered load \(G = \lambda \cdot T_{fr} = 15 \times 0.040 = \mathbf{0.6}\).</div>
-<div class="step"><strong>3. CDMA Station Recovery:</strong> Four stations use chips \(\mathbf{c}_i\) with \(\mathbf{c}_i\cdot\mathbf{c}_j = 0\ (i\neq j),\ \mathbf{c}_i\cdot\mathbf{c}_i = 4\). Channel sums \(S = \sum_i d_i \mathbf{c}_i\); receiver decodes station 2's bit via \(\frac{S \cdot \mathbf{c}_2}{4}\).</div>
+<div class="step"><strong>2. SEE Feb 2024 Q3c (4m) — Even Parity Generator Bits:</strong>
+Append parity bit \(p\) so total count of <code>1</code>s is even:
+<ul>
+<li>(i) <code>1001011</code> (four <code>1</code>s &rarr; even) &rArr; \(p = \mathbf{0}\) (Codeword <code>10010110</code>).</li>
+<li>(ii) <code>0001100</code> (two <code>1</code>s &rarr; even) &rArr; \(p = \mathbf{0}\) (Codeword <code>00011000</code>).</li>
+<li>(iii) <code>10000000</code> (one <code>1</code> &rarr; odd) &rArr; \(p = \mathbf{1}\) (Codeword <code>100000001</code>).</li>
+<li>(iv) <code>1110111</code> (six <code>1</code>s &rarr; even) &rArr; \(p = \mathbf{0}\) (Codeword <code>11101110</code>).</li>
+</ul></div>
+<div class="result"><strong>Distance Check:</strong> If a linear block code has \(d_{\min} = 5\), it guarantees detection of up to \(s = 5 - 1 = \mathbf{4}\) errors, OR correction of up to \(t = \lfloor(5-1)/2\rfloor = \mathbf{2}\) errors!</div>
 </div>
 
-<div class="pyq"><div class="meta">PYQ · Feb 2024 Q4b (6m), 2025 Q4a (10m) &amp; Jan 2026 Q3c (6m)</div>
-<h4>Differentiate CSMA vs CSMA/CD, and compare bit stuffing vs byte stuffing.</h4>
-<p><strong>CSMA vs CSMA/CD:</strong> Standard CSMA only listens <em>before</em> transmitting ("listen before talk"); if two distant frames collide mid-wire, both finish transmitting full frames wasting bandwidth. <strong>CSMA/CD</strong> adds collision detection <em>during</em> transmission ("listen while talk"), immediately aborting with a jamming signal and binary exponential backoff. <strong>Stuffing contrast:</strong> Byte stuffing operates on 8-bit character delimiters (<code>FLAG</code>/<code>ESC</code>); Bit stuffing operates bit-level (<code>01111110</code> flag, <code>0</code> stuffed after five <code>1</code>s) regardless of character width.</p>
+<div class="pyq"><div class="meta">PYQ &middot; SEE Feb 2024 Q4c (6m)</div>
+<h4>Illustrate Forward Error Correction using Hamming Distance with an example.</h4>
+<p><strong>Model Exam Answer:</strong></p>
+<p><strong>1. Principle:</strong> Forward Error Correction (FEC) embeds sufficient redundant bits into each codeword so the receiver identifies and repairs bit flips directly without requesting retransmission. For guaranteed correction of up to \(t\) bit errors, valid codewords must maintain minimum Hamming distance \(d_{\min} \ge 2t + 1\).</p>
+<p><strong>2. Example (<code>k = 2</code> datawords mapped to <code>n = 5</code> codewords, <code>t = 1</code> error correction):</strong> Define valid codebook: `00 -> 00000<code>, </code>01 -> 01011<code>, </code>10 -> 10101<code>, </code>11 -> 11110<code>. Pairwise Hamming distances are </code>3, 3, 4` so \(d_{\min} = 3 = 2(1)+1\). Suppose sender transmits <code>01011</code> (<code>01</code>) and noise flips bit 4 yielding <code>01001</code>. Computing distances to every valid codeword: \(d(01001, 00000)=2\), \(d(01001, 01011)=\mathbf{1}\), \(d(01001, 10101)=3\), \(d(01001, 11110)=4\). The unique nearest codeword is <code>01011</code>, correcting the error back to <code>01</code>!</p>
+</div>
+</section>
+      <section class="note-section" id="crc-checksum">
+<div class="kicker">Forouzan Ch. 10.3–10.5 · Modulo-2 LFSR division &amp; 16-bit 1's-complement sum</div>
+<h2 class="section-title">4. Cyclic codes (CRC) &amp; Internet Checksum</h2>
+<p><strong>Cyclic Codes</strong> are a specialized subclass of linear block codes with a crucial algebraic property: <em>any cyclic bit-rotation of a valid codeword yields another valid codeword</em>. Implemented in industry as the <strong>Cyclic Redundancy Check (CRC)</strong>, CRC underpins Ethernet frames (<code>CRC-32</code>), Wi-Fi, ATM headers (<code>CRC-8</code>), and storage controllers.</p>
+
+<h3 class="subsection-title">Polynomial representation, modulo-2 division &amp; burst error detection rules</h3>
+<p>Every \(k\)-bit dataword \(D\) maps onto a GF(2) polynomial \(M(x)\) of degree \(k-1\) (coefficient <code>1</code> if bit present, <code>0</code> if absent). Both sender and receiver share a fixed \((r+1)\)-bit <strong>generator polynomial</strong> \(G(x)\) of degree \(r\) (e.g., \(x^4 + x + 1 \iff 10011\), \(r=4\)):</p>
+<ol>
+<li><strong>Sender:</strong> Append \(r\) zeros to \(D\) (representing \(M(x)\cdot x^r\)), then divide by \(G(x)\) using <strong>modulo-2 binary division</strong> (bitwise XOR subtraction without carries or borrows; choose quotient bit <code>1</code> if the leading aligned bit is <code>1</code>, else <code>0</code>). Append the resulting \(r\)-bit remainder (<strong>FCS — Frame Check Sequence</strong>) to form \(T(x) = M(x)\cdot x^r \oplus R(x)\).</li>
+<li><strong>Receiver:</strong> Divide received \(T'(x)\) by the identical \(G(x)\) to get an \(r\)-bit <strong>syndrome</strong> \(S(x)\). Since \(T(x) = Q(x)G(x)\), an error-free transmission guarantees syndrome \(= \mathbf{00\dots 0}\)!</li>
+</ol>
+
+<div class="callout good"><strong>Four Standard Generator Burst-Detection Properties (Forouzan Ch. 10.3):</strong> Representing received codeword as \(T'(x) = T(x) \oplus E(x)\) where \(E(x)\) is the error polynomial, an error goes undetected <em>if and only if</em> \(G(x)\) divides \(E(x)\):
+<ul>
+<li><strong>Single-bit errors (\(E(x)=x^i\)):</strong> Detected 100% as long as \(G(x)\) has at least two nonzero terms (<code>x^k</code> and <code>+1</code>).</li>
+<li><strong>Two isolated single-bit errors (\(E(x)=x^i(x^{j-i}+1)\)):</strong> Detected if \(G(x)\) does not divide \(x^t+1\) for any \(t\) up to codeword length \(n\).</li>
+<li><strong>Any odd number of errors:</strong> Detected 100% if \(G(x)\) contains the factor \((x+1)\) (easily checked: \(G(x)\) has an <em>even</em> number of nonzero terms!).</li>
+<li><strong>Burst errors of length \(L \le r\):</strong> Always 100% detected by a degree-\(r\) generator! (Length \(r+1\) fails with probability \(1/2^{r-1}\); length \(&gt; r+1\) fails with probability \(1/2^r\).) Standard polynomials: <code>CRC-8</code> (\(x^8+x^2+x+1\)), <code>CRC-16</code> (\(x^{16}+x^{15}+x^2+1\)), <code>CRC-32</code> (IEEE 802.3).</li>
+</ul></div>
+
+<figure class="visual-figure" role="group" aria-label="Verified CRC Modulo-2 Long Division for 101011 divided by 10011">
+<div class="visual-frame"><svg viewBox="0 0 800 285" role="img" aria-label="Verified CRC Modulo-2 Long Division for 101011 divided by 10011">
+  <text style="font-size:14px;" x="400" y="24" class="vdark" font-weight="bold" font-size="14">CRC Modulo-2 Polynomial Long Division (Dataword 101011 / Divisor 10011)</text>
+  <text style="font-size:11.5px;" x="400" y="44" class="vnote" font-size="11.5">G(x) = x^4 + x + 1 (degree r = 4) -&gt; Append 4 zeros -&gt; Dividend = 101011 0000</text>
+
+  <!-- Left: Exact XOR Long Division -->
+  <g transform="translate(45, 62)" font-family="'JetBrains Mono', monospace" font-size="13" fill="#482c2d">
+    <rect x="0" y="0" width="420" height="202" rx="8" fill="#fbf6ee" stroke="#b88d78" stroke-width="1.3"/>
+    <text style="font-size:13px;" x="20" y="34" fill="#2f7a53" font-weight="bold">10011</text>
+    <line x1="72" y1="14" x2="72" y2="188" stroke="#482c2d" stroke-width="1.8"/>
+    <line x1="72" y1="14" x2="310" y2="14" stroke="#482c2d" stroke-width="1.8"/>
+    <text style="font-size:13px;" x="85" y="34" font-weight="bold">1010110000</text>
+    <text style="font-size:11.5px;" x="235" y="34" fill="#6e574d" font-size="11.5">Quotient: 101010</text>
+
+    <text style="font-size:13px;" x="85" y="54" fill="#702d3c">10011</text>
+    <line x1="85" y1="60" x2="170" y2="60" stroke="#986b60" stroke-width="1"/>
+    <text style="font-size:13px;" x="85" y="76">0011010</text>
+    <text style="font-size:11px;" x="225" y="76" fill="#6e574d" font-size="11">bring 1,0 -&gt; 11010</text>
+
+    <text style="font-size:13px;" x="103" y="98" fill="#702d3c">10011</text>
+    <line x1="103" y1="104" x2="188" y2="104" stroke="#986b60" stroke-width="1"/>
+    <text style="font-size:13px;" x="103" y="120">010010</text>
+    <text style="font-size:11px;" x="225" y="120" fill="#6e574d" font-size="11">bring 0 -&gt; 10010</text>
+
+    <text style="font-size:13px;" x="113" y="142" fill="#702d3c">10011</text>
+    <line x1="113" y1="148" x2="198" y2="148" stroke="#986b60" stroke-width="1"/>
+    <text style="font-size:13px;" x="113" y="164">0000100</text>
+    <text style="font-size:11px;" x="225" y="164" fill="#6e574d" font-size="11">bring 0,0 -&gt; 0100</text>
+
+    <text style="font-size:13px;" x="145" y="188" fill="#9a3d3b" font-weight="bold">FCS Remainder = 0100</text>
+  </g>
+
+  <!-- Right: Codeword & Syndrome Box -->
+  <g transform="translate(495, 62)">
+    <rect x="0" y="0" width="275" height="202" rx="8" fill="#fbf6ee" stroke="#b88d78" stroke-width="1.3"/>
+    <text style="font-size:13px;" x="137" y="26" class="vdark" font-weight="bold" font-size="13">Transmitted Codeword (n = 10)</text>
+    <rect x="20" y="45" width="135" height="38" rx="5" fill="#d7e6dc" stroke="#2f7a53" stroke-width="1.4"/>
+    <text style="font-size:13px;" x="87" y="64" class="vdark" font-family="'JetBrains Mono', monospace" font-weight="bold" font-size="13">101011</text>
+    <text style="font-size:10.5px;" x="87" y="98" class="vlabel" font-size="10.5" text-anchor="middle">Dataword (k = 6)</text>
+
+    <rect x="165" y="45" width="90" height="38" rx="5" fill="#eadbd1" stroke="#702d3c" stroke-width="1.4"/>
+    <text style="font-size:13px;" x="210" y="64" class="vdark" font-family="'JetBrains Mono', monospace" font-weight="bold" font-size="13">0100</text>
+    <text style="font-size:10.5px;" x="210" y="98" class="vlabel" font-size="10.5" text-anchor="middle">CRC FCS (r = 4)</text>
+
+    <rect x="20" y="118" width="235" height="66" rx="6" fill="#fffdf9" stroke="#b88d78"/>
+    <text style="font-size:11.5px;" x="137" y="138" class="vdark" font-weight="bold" font-size="11.5">Receiver Check (1010110100 / 10011)</text>
+    <text style="font-size:11px;" x="137" y="158" class="vnote" font-size="11">Syndrome = 0000 -&gt; Accept Frame</text>
+    <text style="font-size:10.5px;" x="137" y="174" class="vnote" font-size="10.5">Any non-zero syndrome -&gt; Drop Frame</text>
+  </g>
+</svg></div>
+<figcaption>Verified modulo-2 CRC long division (CIE-1 Q1c / SEE Jan 2026 Q3a): Dataword 101011 divided by 10011 produces Quotient 101010 and Remainder 0100.</figcaption>
+</figure>
+
+<h3 class="subsection-title">Hardware implementation using Linear Feedback Shift Registers (LFSR)</h3>
+<p>Because modulo-2 division needs no arithmetic carries, network interface cards compute <code>CRC-32</code> at 100 Gbps directly in silicon using an \(r\)-stage shift register of D flip-flops interspersed with <strong>XOR gates</strong> placed precisely at the nonzero coefficients of \(G(x)\) (excluding the leading \(x^r\) feedback wire). As the \(k+r\) dividend bits clock serially from left to right, the feedback wire carries the current MSB (acting as the quotient bit) back into each XOR tap; once all bits clock through, the \(r\) flip-flops hold the exact CRC remainder!</p>
+
+<figure class="visual-figure" role="group" aria-label="Hardware CRC Shift Register LFSR for G(x) = x^3 + x + 1">
+<div class="visual-frame"><svg viewBox="0 0 800 185" role="img" aria-label="Hardware CRC Shift Register LFSR for G(x) = x^3 + x + 1">
+  <defs>
+    <marker id="u2lf_arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#702d3c"/>
+    </marker>
+  </defs>
+  <text style="font-size:14px;" x="400" y="22" class="vdark" font-weight="bold" font-size="14">Hardware CRC Encoder Shift Register for G(x) = x^3 + x + 1 (1011, r = 3 bits)</text>
+  <rect x="30" y="38" width="740" height="132" rx="8" fill="#fbf6ee" stroke="#b88d78" stroke-width="1.3"/>
+
+  <!-- Input Dataword -->
+  <text style="font-size:12px;" x="85" y="102" class="vdark" font-weight="bold" font-size="12">Data + 000</text>
+  <line x1="130" y1="102" x2="180" y2="102" stroke="#702d3c" stroke-width="2" marker-end="url(#u2lf_arr)"/>
+
+  <!-- XOR 0 (x^0 = 1) -->
+  <circle cx="195" cy="102" r="14" fill="#d7e6dc" stroke="#2f7a53" stroke-width="1.8"/>
+  <text style="font-size:12px;" x="195" y="103" class="vdark" font-weight="bold" font-size="12">XOR</text>
+  <line x1="209" y1="102" x2="255" y2="102" stroke="#702d3c" stroke-width="2" marker-end="url(#u2lf_arr)"/>
+
+  <!-- Flip-flop b0 -->
+  <rect x="260" y="80" width="75" height="44" rx="6" fill="#702d3c"/>
+  <text style="font-size:12px;" x="297" y="102" class="vtext" font-size="12">FF b0</text>
+  <line x1="335" y1="102" x2="380" y2="102" stroke="#702d3c" stroke-width="2" marker-end="url(#u2lf_arr)"/>
+
+  <!-- XOR 1 (x^1 = 1) -->
+  <circle cx="395" cy="102" r="14" fill="#d7e6dc" stroke="#2f7a53" stroke-width="1.8"/>
+  <text style="font-size:12px;" x="395" y="103" class="vdark" font-weight="bold" font-size="12">XOR</text>
+  <line x1="409" y1="102" x2="455" y2="102" stroke="#702d3c" stroke-width="2" marker-end="url(#u2lf_arr)"/>
+
+  <!-- Flip-flop b1 -->
+  <rect x="460" y="80" width="75" height="44" rx="6" fill="#702d3c"/>
+  <text style="font-size:12px;" x="497" y="102" class="vtext" font-size="12">FF b1</text>
+  <line x1="535" y1="102" x2="580" y2="102" stroke="#702d3c" stroke-width="2" marker-end="url(#u2lf_arr)"/>
+
+  <!-- Flip-flop b2 -->
+  <rect x="585" y="80" width="75" height="44" rx="6" fill="#702d3c"/>
+  <text style="font-size:12px;" x="622" y="102" class="vtext" font-size="12">FF b2</text>
+
+  <!-- Feedback loop from b2 output -->
+  <path d="M 660 102 H 705 V 58 H 195 V 86" fill="none" stroke="#2f7a53" stroke-width="2" marker-end="url(#u2lf_arr)"/>
+  <line x1="395" y1="58" x2="395" y2="86" stroke="#2f7a53" stroke-width="2" marker-end="url(#u2lf_arr)"/>
+  <text x="450" y="50" class="vlabel" text-anchor="middle">Feedback Tap = MSB b2 (XOR gates placed where G(x) coeff = 1: x^0 and x^1)</text>
+  <text style="font-size:11px;" x="400" y="152" class="vnote" font-size="11">After shifting k+r bits, (b2, b1, b0) holds the exact 3-bit CRC remainder in O(1) gate delay per bit!</text>
+</svg></div>
+<figcaption>Hardware CRC shift-register encoder for G(x) = x^3 + x + 1: 3 flip-flops with XOR taps at x^0 and x^1 compute the FCS in hardware clock cycles.</figcaption>
+</figure>
+
+<div class="deepwalk" id="dw-crc-pyqs">
+<h3 class="subsection-title">Detailed PYQ solutions: Four complete CRC modulo-2 division traces (2024–2026)</h3>
+<div class="step"><strong>1. SEE Jan 2026 Q3a (7m) / CIE-1 Q1c — Dataword <code>101011</code>, Divisor <code>10011</code> (\(r=4\)):</strong>
+Append 4 zeros: <code>1010110000</code>.
+<ul>
+<li>Bits 0–4: <code>10101 ^ 10011 = 00110</code> (q=1). Shift in bit 5 (<code>1</code>) &rarr; <code>1101</code> (leading 0 &rarr; q=0). Shift in bit 6 (<code>0</code>) &rarr; <code>11010</code>.</li>
+<li>XOR: <code>11010 ^ 10011 = 01001</code> (q=1). Shift in bit 7 (<code>0</code>) &rarr; <code>10010</code>.</li>
+<li>XOR: <code>10010 ^ 10011 = 00001</code> (q=1). Shift in bits 8–9 (<code>00</code>) &rarr; <code>00100</code> (4 bits remain: q=0).</li>
+</ul>
+Remainder = <strong><code>0100</code></strong> (Quotient <code>101010</code>); Transmitted Codeword = <strong><code>1010110100</code></strong>!</div>
+<div class="step"><strong>2. SEE Feb/Mar 2025 Q4b (5m) — Polynomial Form: Dataword \(x^6 + x^3\) (<code>1001000</code>), Divisor \(x^3 + x + 1\) (<code>1011</code>, \(r=3\)):</strong>
+Dividend: <code>1001000000</code> (10 bits). Modulo-2 XOR steps:
+<code>1001 ^ 1011 = 0010</code> (bring <code>00</code> &rarr; <code>1000</code>); <code>1000 ^ 1011 = 0011</code> (bring <code>00</code> &rarr; <code>1100</code>); <code>1100 ^ 1011 = 0111</code> (bring <code>0</code> &rarr; <code>1110</code>); <code>1110 ^ 1011 = 0101</code> (bring <code>0</code> &rarr; <code>1010</code>); <code>1010 ^ 1011 = 0001</code>.
+3-bit FCS Remainder = <strong><code>001</code></strong>; Transmitted Codeword = <strong><code>1001000001</code></strong> (\(x^9 + x^6 + 1\)).</div>
+<div class="step"><strong>3. SEE Feb 2024 Q3a (8m) — Dataword <code>101001111</code>, Divisor <code>10111</code> (\(r=4\)):</strong>
+Append 4 zeros: <code>1010011110000</code>. Step-by-step XOR:
+<code>10100 ^ 10111 = 00011</code>; bring <code>111</code> &rarr; <code>11111 ^ 10111 = 01000</code>; bring <code>0</code> &rarr; <code>10000 ^ 10111 = 00111</code>; bring <code>00</code> &rarr; <code>11100 ^ 10111 = 01011</code>; bring <code>0</code> &rarr; <code>10110 ^ 10111 = 00001</code>? Wait verify carefully! Let's trace bit-by-bit indices <code>0..12</code>:
+<code>[1,0,1,0,0, 1,1,1,1, 0,0,0,0]</code>.
+i=0: <code>10100^10111 = 00011</code> -> <code>buf[3..4]=11</code>, bring <code>1,1,1</code> -> at i=3: <code>11111^10111 = 01000</code> -> <code>buf[4..7]=1000</code>, bring <code>1</code> at idx8 -> at i=4: <code>10001^10111 = 00110</code> -> <code>buf[6..8]=110</code>, bring <code>0,0</code> -> at i=6: <code>11000^10111 = 01111</code> -> <code>buf[7..10]=1111</code>, bring <code>0</code> -> at i=7: <code>11110^10111 = 01001</code> -> <code>buf[8..11]=1001</code>, bring <code>0</code> -> at i=8: <code>10010^10111 = 00101</code>!
+Exact 4-bit Remainder (bits 9–12) = <strong><code>0101</code></strong>; Codeword = <strong><code>1010011110101</code></strong>!</div>
+<div class="step"><strong>4. SEE Feb/Mar 2025 Q3b (10m) — Syndrome check on <code>1001</code> / <code>1011</code>:</strong>
+Sender appends <code>000</code> (<code>1001000</code>): <code>1001^1011=0010</code> &rarr; <code>1000^1011=0011</code> &rarr; <code>1100^1011=0111</code> &rarr; FCS = <strong><code>110</code></strong> (<code>1001110</code>). At receiver, dividing <code>1001110</code> by <code>1011</code> gives <code>000</code> (no error); if received as e.g. <code>1001100</code> (bit 5 flipped), syndrome is <code>010 != 0</code> &rarr; reject!</div>
+</div>
+
+<h3 class="subsection-title">The Internet 16-bit 1's-Complement Checksum</h3>
+<p>Used across IPv4 headers, UDP, and TCP, the <strong>Internet Checksum</strong> groups data into 16-bit unsigned integers (padding an odd trailing byte with <code>0x00</code>), sums them using <strong>1's-complement addition</strong> (wrapping any overflow carry bits beyond bit 15 back around and adding to bit 0), and takes the bitwise 1's complement (<code>~Sum</code> or <code>0xFFFF - Sum</code>). At the receiver, summing all received 16-bit words <em>including the transmitted checksum</em> yields <code>0xFFFF</code>, whose complement is <code>0x0000</code> (valid).</p>
+
+<div class="deepwalk" id="dw-checksum-pyqs">
+<h3 class="subsection-title">Detailed PYQ solutions: Internet Checksum (<code>"ISE DEPARTMENT"</code> Jan 2026 Q4b &amp; 2025 Q4c)</h3>
+<div class="step"><strong>1. SEE Jan 2026 Q4b (6m) / CIE-1 Q3b — Text <code>"ISE DEPARTMENT"</code> (given <code>space = 32</code> hex):</strong>
+Group 14 bytes into seven 16-bit hex words (always follow the paper's explicit table <code>space=32</code> while noting standard ASCII space is <code>0x20</code>):
+<code>W1("IS") = 0x4953</code>, <code>W2("E ") = 0x4532</code>, <code>W3("DE") = 0x4445</code>, <code>W4("PA") = 0x5041</code>, <code>W5("RT") = 0x5254</code>, <code>W6("ME") = 0x4D45</code>, <code>W7("NT") = 0x4E54</code>.
+<ul>
+<li>\(4953 + 4532 = 8\text{E}85\); \(+ 4445 = \text{D}2\text{CA}\); \(+ 5041 = 1230\text{B}\); \(+ 5254 = 1755\text{F}\); \(+ 4\text{D}45 = 1\text{C}2\text{A}4\); \(+ 4\text{E}54 = \mathbf{210\text{F}8_{16}}\).</li>
+<li>Fold carry <code>2</code>: \(10\text{F}8 + 2 = \mathbf{10\text{FA}_{16}}\).</li>
+<li>1's Complement (Sender Checksum): \(\text{FFFF} - 10\text{FA} = \mathbf{\text{EF}05_{16}}\).</li>
+<li>Receiver Check: \(10\text{FA} + \text{EF}05 = \mathbf{\text{FFFF}_{16}}\) &rarr; complement \(= \mathbf{0000_{16}}\) (Accepted! Note: using ASCII <code>0x20</code> yields sum <code>0x10E8</code>, checksum <code>0xEF17</code>).</li>
+</ul></div>
+<div class="step"><strong>2. SEE Feb/Mar 2025 Q4c (5m) — Words <code>0xDAAB</code>, <code>0x7C1F</code>, <code>0x67CE</code>, <code>0x9C99</code>:</strong>
+<ul>
+<li>\(\text{DAAB} + 7\text{C}1\text{F} = 156\text{CA}\); \(+ 67\text{CE} = 1\text{BE}98\); \(+ 9\text{C}99 = \mathbf{25\text{B}31_{16}}\).</li>
+<li>Fold carry <code>2</code>: \(5\text{B}31 + 2 = \mathbf{5\text{B}33_{16}}\).</li>
+<li>Sender Checksum: \(\text{FFFF} - 5\text{B}33 = \mathbf{\text{A}4\text{CC}_{16}}\).</li>
+</ul></div>
+<div class="result"><strong>Check Step:</strong> Always double-check 16-bit carries! If adding the folded carry triggers yet another carry out of bit 15 (e.g., <code>0xFFFF + 1</code>), fold that carry again until the sum strictly fits in 16 bits.</div>
+</div>
+
+<div class="pyq"><div class="meta">PYQ &middot; SEE Feb 2024 Q3a (8m), Feb/Mar 2025 Q3b/4b/4c (10+5+5m) &amp; Jan 2026 Q3a/4b (7+6m)</div>
+<h4>Define cyclic codes and linear block codes. Explain CRC error detection with burst-error conditions, and contrast CRC with the 16-bit 1's-complement Internet Checksum.</h4>
+<p><strong>Model Exam Answer:</strong></p>
+<p><strong>1. Linear vs Cyclic Codes:</strong> A block code is <em>linear</em> if the modulo-2 XOR of any two valid codewords produces another valid codeword; it is <em>cyclic</em> if any cyclic bit shift of a valid codeword yields another valid codeword (allowing fast O(1) LFSR shift-register implementation).</p>
+<p><strong>2. CRC Mechanism &amp; Burst Conditions:</strong> Sender appends \(r = \deg(G)\) zeros to \(k\)-bit dataword, computes remainder \(R\) via modulo-2 XOR division by \(G(x)\), and sends \(T(x) = M(x)x^r \oplus R\). Receiver divides \(T'(x)\) by \(G(x)\); syndrome \(S(x) \neq 0\) indicates corruption. A generator \(G(x)\) catches 100% of single-bit errors (if \(x^k\) and \(+1\) terms exist), all odd-weight errors (if \(x+1\) divides \(G(x)\)), and every burst error of length \(L \le r\).</p>
+<p><strong>3. CRC vs Internet Checksum:</strong> Hardware <code>CRC-32</code> guarantees strong burst detection via polynomial division at Layer 2, whereas software 16-bit 1's-complement Checksum (summing 16-bit words with end-around carry and taking <code>0xFFFF - Sum</code>, as in <code>"ISE DEPARTMENT"</code> yielding <code>EF05</code> or <code>EF17</code> depending on space code) runs rapidly in CPU registers across IPv4/UDP/TCP headers.</p>
+</div>
+</section>
+      <section class="note-section" id="arq-hdlc-ppp">
+<div class="kicker">Forouzan Ch. 11.2–11.6 · Stop-and-Wait, Go-Back-N, Selective Repeat, HDLC &amp; PPP</div>
+<h2 class="section-title">5. DLC ARQ protocols, HDLC &amp; Point-to-Point Protocol (PPP)</h2>
+<p>While noiseless channels (<em>Simplest</em> and <em>Stop-and-Wait</em>) assume zero frame loss, realistic noisy links require <strong>Automatic Repeat reQuest (ARQ)</strong> protocols combining sequence numbers, timeouts, and acknowledgements (often <strong>piggybacked</strong> inside reverse data frames to save header overhead).</p>
+
+<div class="formula math-equation"><div class="equation-heading">Stop-and-Wait Link Utilization &amp; ARQ Window Size Bounds</div><div class="math-render">\[\eta_{\text{SW}} = \frac{T_{fr}}{T_{fr} + 2 T_p} = \frac{1}{1 + 2a}\ \left(a = \frac{T_p}{T_{fr}}\right),\qquad W_{\text{GBN}} \le 2^m - 1,\qquad W_{\text{SR}} = R_w \le 2^{m-1}\]</div></div>
+
+<div class="table-wrap"><table>
+<tr><th>ARQ Protocol</th><th>Sender Window \(S_w\)</th><th>Receiver Window \(R_w\)</th><th>Loss Recovery &amp; Efficiency</th></tr>
+<tr><td><strong>Stop-and-Wait ARQ</strong></td><td>\(1\) (1-bit seq <code>0/1</code>)</td><td>\(1\)</td><td>Resends single frame on timeout; discards duplicate arriving frames and re-sends ACK. Utilization collapses when \(a = T_p/T_{fr} \gg 1\).</td></tr>
+<tr><td><strong>Go-Back-N (GBN) ARQ</strong></td><td>\(2^m - 1\)</td><td>\(1\) (strictly in-order)</td><td>Pipelined sending up to \(2^m - 1\) frames. Cumulative <code>ACK k</code> confirms all up to \(k-1\). Discards out-of-order arrivals; timeout resends <em>all</em> unACKed frames from \(S_f\).</td></tr>
+<tr><td><strong>Selective Repeat (SR) ARQ</strong></td><td>\(2^{m-1}\)</td><td>\(2^{m-1}\) (buffers out-of-order)</td><td>Receiver buffers valid out-of-order frames and issues selective <code>NAK</code> for gaps; sender retransmits <em>only</em> the lost frame. Highest efficiency on noisy high-BDP links.</td></tr>
+</table></div>
+
+<figure class="visual-figure" role="group" aria-label="Stop-and-Wait ARQ timing diagram">
+<div class="visual-frame"><svg viewBox="0 0 760 260" class="diagram-svg" role="img" aria-label="Stop-and-Wait ARQ Protocol Timeline">
+  <title>Stop-and-Wait ARQ Protocol Normal and Timeout Scenarios</title>
+  <desc>Timeline showing Sender and Receiver exchange: Frame 0 with ACK 1, followed by lost Frame 1, timer expiration, and successful retransmission.</desc>
+  <defs>
+    <marker id="u2_sw_cn-sw-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#702d3c"/>
+    </marker>
+    <marker id="u2_sw_cn-sw-arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#2f7a53"/>
+    </marker>
+  </defs>
+
+  <rect x="100" y="15" width="140" height="35" rx="6" fill="#fffdf9" stroke="#702d3c" stroke-width="2"/>
+  <text style="font-size:13px;font-size:13px;" x="170" y="38" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="800" fill="#702d3c">SENDER</text>
+  <line x1="170" y1="50" x2="170" y2="245" stroke="#b88d78" stroke-width="2"/>
+
+  <rect x="520" y="15" width="140" height="35" rx="6" fill="#fffdf9" stroke="#2f7a53" stroke-width="2"/>
+  <text style="font-size:13px;font-size:13px;" x="590" y="38" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="800" fill="#2f7a53">RECEIVER</text>
+  <line x1="590" y1="50" x2="590" y2="245" stroke="#b88d78" stroke-width="2"/>
+
+  <!-- Event 1: Frame 0 Normal -->
+  <line x1="170" y1="70" x2="585" y2="95" stroke="#702d3c" stroke-width="2" marker-end="url(#u2_sw_cn-sw-arr)"/>
+  <text style="font-size:12px;font-size:12px;" x="360" y="78" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#702d3c">Frame 0</text>
+
+  <line x1="590" y1="105" x2="175" y2="130" stroke="#2f7a53" stroke-width="2" marker-end="url(#u2_sw_cn-sw-arr-green)"/>
+  <text style="font-size:12px;font-size:12px;" x="360" y="112" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#2f7a53">ACK 1</text>
+
+  <!-- Event 2: Frame 1 Lost -->
+  <line x1="170" y1="145" x2="380" y2="160" stroke="#ef4444" stroke-width="2" stroke-dasharray="4,3"/>
+  <text style="font-size:16px;font-size:16px;" x="400" y="165" font-family="sans-serif" font-size="16" font-weight="900" fill="#ef4444">X Frame 1 Lost</text>
+
+  <!-- Timer bracket -->
+  <line x1="150" y1="145" x2="150" y2="195" stroke="#f59e0b" stroke-width="2"/>
+  <line x1="145" y1="145" x2="155" y2="145" stroke="#f59e0b" stroke-width="2"/>
+  <line x1="145" y1="195" x2="155" y2="195" stroke="#f59e0b" stroke-width="2"/>
+  <text style="font-size:11px;font-size:11px;" x="140" y="174" text-anchor="end" font-family="sans-serif" font-size="11" font-weight="700" fill="#f59e0b">Timer Expires</text>
+
+  <!-- Event 3: Retransmit Frame 1 -->
+  <line x1="170" y1="195" x2="585" y2="220" stroke="#702d3c" stroke-width="2" marker-end="url(#u2_sw_cn-sw-arr)"/>
+  <text style="font-size:12px;font-size:12px;" x="360" y="202" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#702d3c">Retransmit Frame 1</text>
+
+  <line x1="590" y1="225" x2="175" y2="245" stroke="#2f7a53" stroke-width="2" marker-end="url(#u2_sw_cn-sw-arr-green)"/>
+  <text style="font-size:12px;font-size:12px;" x="360" y="238" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#2f7a53">ACK 0</text>
+</svg></div>
+<figcaption>Stop-and-Wait ARQ scenarios: normal frame/ACK cycle, timeout retransmission on lost frame, and duplicate discard when an ACK is lost.</figcaption>
+</figure>
+
+<figure class="visual-figure" role="group" aria-label="Selective Repeat ARQ lost frame and NAK flow">
+<div class="visual-frame"><svg viewBox="0 0 720 400" width="100%" role="img" aria-label="Selective Repeat ARQ Sliding Window Protocol Timing Diagram">
+  <title>Selective Repeat ARQ Protocol (Sender Window Sw = 2^(m-1))</title>
+  
+
+  <text style="font-size:14px;font-size:14px;" x="360" y="28" fill="#482c2d" font-family="var(--font-body)" font-size="14" font-weight="700" text-anchor="middle">Selective Repeat ARQ (m = 2, Sw = 2, Rw = 2) with Lost Frame Retransmission</text>
+
+  <!-- Timelines -->
+  <line x1="150" y1="55" x2="150" y2="355" stroke="#482c2d" stroke-width="2" />
+  <line x1="570" y1="55" x2="570" y2="355" stroke="#482c2d" stroke-width="2" />
+  <polygon points="146,355 154,355 150,363" fill="#482c2d" />
+  <polygon points="566,355 574,355 570,363" fill="#482c2d" />
+
+  <text style="font-size:13px;font-size:13px;" x="150" y="48" fill="#482c2d" font-family="var(--font-body)" font-size="13" font-weight="700" text-anchor="middle">Sender (TX)</text>
+  <text style="font-size:13px;font-size:13px;" x="570" y="48" fill="#482c2d" font-family="var(--font-body)" font-size="13" font-weight="700" text-anchor="middle">Receiver (RX)</text>
+
+  <!-- Window status boxes -->
+  <text style="font-size:11px;font-size:11px;" x="40" y="80" fill="#6e574d" font-family="'JetBrains Mono', monospace" font-size="11">Win: [0, 1]</text>
+  <text style="font-size:11px;font-size:11px;" x="600" y="80" fill="#6e574d" font-family="'JetBrains Mono', monospace" font-size="11">Win: [0, 1]</text>
+
+  <!-- Frame 0 sent -->
+  <line x1="150" y1="75" x2="570" y2="105" stroke="#2f7a53" stroke-width="2" />
+  <polygon points="562,101 570,105 562,109" fill="#2f7a53" />
+  <text style="font-size:11px;font-size:11px;" x="240" y="82" fill="#482c2d" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="600" text-anchor="middle">Frame 0</text>
+
+  <!-- Frame 1 sent (LOST) -->
+  <line x1="150" y1="110" x2="420" y2="135" stroke="#B91C1C" stroke-width="2" />
+  <text style="font-size:13px;font-size:13px;" x="428" y="139" fill="#B91C1C" font-family="var(--font-body)" font-size="13" font-weight="bold">X [Lost]</text>
+  <text style="font-size:11px;font-size:11px;" x="240" y="115" fill="#B91C1C" font-family="'JetBrains Mono', monospace" font-size="11" text-anchor="middle">Frame 1</text>
+
+  <!-- ACK 0 returned -->
+  <line x1="570" y1="105" x2="150" y2="155" stroke="#1E4E79" stroke-width="1.8" stroke-dasharray="4,2" />
+  <polygon points="158,151 150,155 158,159" fill="#1E4E79" />
+  <text style="font-size:11px;font-size:11px;" x="470" y="145" fill="#1E4E79" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="600" text-anchor="middle">ACK 0 (Rx slides to [1, 2])</text>
+
+  <!-- Frame 2 sent -->
+  <text style="font-size:11px;font-size:11px;" x="40" y="165" fill="#6e574d" font-family="'JetBrains Mono', monospace" font-size="11">Win: [1, 2]</text>
+  <line x1="150" y1="165" x2="570" y2="205" stroke="#2f7a53" stroke-width="2" />
+  <polygon points="562,201 570,205 562,209" fill="#2f7a53" />
+  <text style="font-size:11px;font-size:11px;" x="240" y="178" fill="#482c2d" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="600" text-anchor="middle">Frame 2</text>
+  <text style="font-size:10.5px;font-size:10.5px;" x="600" y="210" fill="#6e574d" font-family="'JetBrains Mono', monospace" font-size="10.5">Buffer Frame 2</text>
+
+  <!-- NAK 1 returned -->
+  <line x1="570" y1="205" x2="150" y2="255" stroke="#B91C1C" stroke-width="1.8" stroke-dasharray="4,2" />
+  <polygon points="158,251 150,255 158,259" fill="#B91C1C" />
+  <text style="font-size:11px;font-size:11px;" x="470" y="245" fill="#B91C1C" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="600" text-anchor="middle">NAK 1 (Selective NAK)</text>
+
+  <!-- Selective Retransmission of Frame 1 ONLY -->
+  <line x1="150" y1="265" x2="570" y2="305" stroke="#2f7a53" stroke-width="2" />
+  <polygon points="562,301 570,305 562,309" fill="#2f7a53" />
+  <text style="font-size:11px;font-size:11px;" x="270" y="278" fill="#2f7a53" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700" text-anchor="middle">Retransmit Frame 1 ONLY</text>
+
+  <!-- ACK 3 (Cumulative ACK up to 2) -->
+  <line x1="570" y1="305" x2="150" y2="345" stroke="#1E4E79" stroke-width="1.8" stroke-dasharray="4,2" />
+  <polygon points="158,341 150,345 158,349" fill="#1E4E79" />
+  <text style="font-size:11px;font-size:11px;" x="470" y="340" fill="#1E4E79" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="600" text-anchor="middle">ACK 3 (Rx slides to [3, 0])</text>
+
+  <text style="font-size:9.2px;font-size:11px;" x="360" y="380" fill="#6e574d" font-family="'JetBrains Mono', monospace" font-size="11" text-anchor="middle">CIE-2 Q1(b): Sw = 2^(m-1) = 2 keeps unacknowledged frames disjoint from next cycle window</text>
+</svg></div>
+<figcaption>Selective Repeat ARQ (m = 2, Sw = Rw = 2): Receiver buffers out-of-order Frame 2 so only lost Frame 1 requires retransmission.</figcaption>
+</figure>
+
+<h3 class="subsection-title">HDLC (High-Level Data Link Control) &amp; Point-to-Point Protocol (PPP)</h3>
+<ul>
+<li><strong>HDLC (Bit-Oriented Protocol):</strong> Supports two transfer modes: <strong>NRM (Normal Response Mode)</strong> with unbalanced primary/secondary stations and <strong>ABM (Asynchronous Balanced Mode)</strong> for equal point-to-point peers. Uses bit stuffing around <code>01111110</code> flags and defines three frame formats via the 8-bit Control field:
+  <ul>
+  <li><strong>I-Frame (Information, leading bit <code>0</code>):</strong> Carries user data plus 3-bit send sequence <code>N(S)</code>, Poll/Final <code>P/F</code>, and piggybacked receive sequence <code>N(R)</code>.</li>
+  <li><strong>S-Frame (Supervisory, leading bits <code>10</code>):</strong> Pure flow/error control (<code>00=RR</code>, <code>01=REJ</code>, <code>10=RNR</code>, <code>11=SREJ</code>) carrying <code>N(R)</code> without user payload.</li>
+  <li><strong>U-Frame (Unnumbered, leading bits <code>11</code>):</strong> Session setup (<code>SABM</code>), disconnect (<code>DISC</code>), and link management (<code>UA</code>) using 5 modifier bits.</li>
+  </ul>
+</li>
+<li><strong>PPP (Point-to-Point Protocol — RFC 1661):</strong> Uses <em>byte stuffing</em> (<code>0x7E</code> flag, <code>0x7D</code> escape) to connect routers or ISP dial-up/PPPoE links across six transition states (<em>Dead &rarr; Establish &rarr; Authenticate &rarr; Network &rarr; Open &rarr; Terminate</em>) using three sub-protocols: <strong>LCP</strong> (Link Control Protocol: negotiates MRU, auth options, teardown), <strong>Authentication</strong> (<strong>PAP</strong> 2-way plaintext password vs <strong>CHAP</strong> 3-way cryptographic MD5 challenge-response without ever sending the secret password over the wire!), and <strong>NCP / IPCP</strong> (Network Control Protocol: assigns IPv4/IPv6 addresses and DNS before user IP packets flow).</li>
+</ul>
+
+<figure class="visual-figure" role="group" aria-label="HDLC Control field bits and PPP transition phases">
+<div class="visual-frame"><svg viewBox="0 0 820 225" role="img" aria-label="Go-Back-N Window Bound vs HDLC Frame and PPP State Machine">
+  <defs>
+    <marker id="u2gh_arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#2f7a53"/>
+    </marker>
+  </defs>
+  <text style="font-size:14px;" x="410" y="22" class="vdark" font-weight="bold" font-size="14">Go-Back-N Window Bound, HDLC Control Bits &amp; PPP Transition Phases</text>
+
+  <!-- Top: HDLC I/S/U Control Bytes -->
+  <rect x="25" y="36" width="770" height="82" rx="8" fill="#fbf6ee" stroke="#b88d78" stroke-width="1.3"/>
+  <text style="font-size:12px;" x="40" y="54" class="vleft" font-weight="bold" font-size="12">HDLC Frame Types (8-bit Control Field):</text>
+  <rect x="40" y="66" width="235" height="36" rx="5" fill="#702d3c"/>
+  <text style="font-size:10.5px;" x="157" y="84" class="vtext" font-size="10.5">I-Frame: [0 | N(S) 3b | P/F | N(R) 3b]</text>
+  <rect x="292" y="66" width="235" height="36" rx="5" fill="#2f7a53"/>
+  <text style="font-size:10.5px;" x="409" y="84" class="vtext" font-size="10.5">S-Frame: [1 0 | Code 2b | P/F | N(R)]</text>
+  <rect x="545" y="66" width="235" height="36" rx="5" fill="#eadbd1" stroke="#986b60"/>
+  <text style="font-size:10.5px;" x="662" y="84" class="vdark" font-size="10.5">U-Frame: [1 1 | Code 2b | P/F | 3b]</text>
+
+  <!-- Bottom: PPP Phase Machine -->
+  <rect x="25" y="130" width="770" height="80" rx="8" fill="#d7e6dc" stroke="#2f7a53" stroke-width="1.3"/>
+  <text style="font-size:12px;" x="40" y="148" class="vleft" font-weight="bold" font-size="12">PPP State Transitions (RFC 1661):</text>
+  <rect x="40" y="160" width="95" height="34" rx="5" fill="#fbf6ee" stroke="#986b60"/><text style="font-size:11px;" x="87" y="177" class="vdark" font-size="11">1. Dead</text>
+  <line x1="135" y1="177" x2="158" y2="177" stroke="#2f7a53" stroke-width="1.8" marker-end="url(#u2gh_arr)"/>
+  <rect x="162" y="160" width="110" height="34" rx="5" fill="#702d3c"/><text style="font-size:11px;" x="217" y="177" class="vtext" font-size="11">2. Establish (LCP)</text>
+  <line x1="272" y1="177" x2="295" y2="177" stroke="#2f7a53" stroke-width="1.8" marker-end="url(#u2gh_arr)"/>
+  <rect x="299" y="160" width="120" height="34" rx="5" fill="#702d3c"/><text style="font-size:11px;" x="359" y="177" class="vtext" font-size="11">3. Auth (CHAP)</text>
+  <line x1="419" y1="177" x2="442" y2="177" stroke="#2f7a53" stroke-width="1.8" marker-end="url(#u2gh_arr)"/>
+  <rect x="446" y="160" width="115" height="34" rx="5" fill="#2f7a53"/><text style="font-size:11px;" x="503" y="177" class="vtext" font-size="11">4. Network (NCP)</text>
+  <line x1="561" y1="177" x2="584" y2="177" stroke="#2f7a53" stroke-width="1.8" marker-end="url(#u2gh_arr)"/>
+  <rect x="588" y="160" width="85" height="34" rx="5" fill="#2f7a53"/><text style="font-size:11px;" x="630" y="177" class="vtext" font-size="11">5. Open</text>
+  <line x1="673" y1="177" x2="696" y2="177" stroke="#2f7a53" stroke-width="1.8" marker-end="url(#u2gh_arr)"/>
+  <rect x="700" y="160" width="80" height="34" rx="5" fill="#eadbd1" stroke="#986b60"/><text style="font-size:11px;" x="740" y="177" class="vdark" font-size="11">6. Term</text>
+</svg></div>
+<figcaption>HDLC 8-bit Control field formats (I/S/U frames) and PPP RFC 1661 connection lifecycle across LCP, CHAP authentication, and NCP.</figcaption>
+</figure>
+
+<div class="deepwalk" id="dw-arq-proofs">
+<h3 class="subsection-title">Detailed PYQ solutions: Window-size ambiguity proofs (<code>m = 2</code>) &amp; Stop-Wait utilization</h3>
+<div class="step"><strong>1. SEE Jan 2026 Q8a (8m) — Prove \(S_w &lt; 2^m\) for Go-Back-N (<code>m = 2</code>, sequence numbers <code>{0, 1, 2, 3}</code>):</strong>
+Suppose wrongly we allow \(S_w = 2^2 = 4\). Sender transmits frames <code>0, 1, 2, 3</code>. Receiver accepts all four in order and advances its next expected frame to <code>R_n = 0</code>, sending cumulative <code>ACK 0</code>. If that ACK is lost, sender times out and retransmits <code>0, 1, 2, 3</code>. Receiver, expecting <em>new</em> frame <code>0</code>, cannot distinguish old frame <code>0</code> from new frame <code>0</code> and silently delivers duplicate data! Restricting \(S_w \le 2^m - 1 = 3\) (<code>0, 1, 2</code>) makes <code>R_n = 3</code> after all three succeed; if <code>ACK 3</code> is lost and sender resends <code>0</code>, receiver expects <code>3 != 0</code>, recognizes <code>0</code> as stale, drops it, and resends <code>ACK 3</code>!</div>
+<div class="step"><strong>2. CIE-2 2025 Q1b (6m) — Prove \(S_w = R_w \le 2^{m-1}\) for Selective Repeat (<code>m = 2</code>, sequence numbers <code>{0, 1, 2, 3}</code>):</strong>
+Total active sequence slots across sender and receiver cannot exceed \(2^m\): \(S_w + R_w \le 2^m \implies 2 W \le 2^m \implies W \le 2^{m-1} = 2\). If wrongly \(S_w = R_w = 3\), sender transmits <code>0, 1, 2</code>; receiver accepts all 3 and slides its receive window to <code>[3, 0, 1]</code>. If all 3 ACKs are lost, sender retransmits <code>0</code>, which overlaps the new window <code>[3, 0, 1]</code> and gets falsely accepted! With \(W = 2\), sender <code>[0, 1]</code> and advanced receiver <code>[2, 3]</code> are <em>100% disjoint</em>!</div>
+<div class="step"><strong>3. Stop-and-Wait Utilization Numerical (<code>1 Mbps</code>, <code>T_p = 20 ms</code>, <code>1000-byte</code> frames):</strong>
+\(T_{fr} = \frac{8000}{10^6} = 8\text{ ms}\); \(a = \frac{20}{8} = 2.5\); \(\eta = \frac{1}{1 + 2(2.5)} = \frac{1}{6} = \mathbf{16.67\%}\).</div>
+</div>
+
+<div class="pyq"><div class="meta">PYQ &middot; SEE Feb 2024 Q7c, Q8b; Jan 2026 Q7b, Q8a; CIE-2 2025 Q1b</div>
+<h4>Explain Stop-and-Wait ARQ, prove Go-Back-N and Selective Repeat window bounds (<code>m = 2</code>), and outline PPP's LCP, CHAP &amp; NCP lifecycle.</h4>
+<p><strong>Model Exam Answer:</strong></p>
+<p><strong>1. Stop-and-Wait ARQ:</strong> Uses 1-bit alternating sequence numbers (<code>0, 1</code>) and a sender timeout timer; handles lost frames via timeout retransmission and lost ACKs by discarding duplicate frames at the receiver and re-issuing <code>ACK (R_n+1) mod 2</code>.</p>
+<p><strong>2. Window Bounds (<code>m = 2</code>):</strong> GBN requires \(S_w \le 2^m - 1 = 3\) (leaving 1 guard slot so cumulative ACKs never wrap onto expected frame <code>0</code>), while SR requires \(S_w = R_w \le 2^{m-1} = 2\) so sender <code>[0, 1]</code> and advanced receiver <code>[2, 3]</code> remain completely disjoint if ACKs vanish.</p>
+<p><strong>3. PPP Phases:</strong> Link begins <em>Dead</em>; physical carrier opens <em>Establish</em> where <strong>LCP</strong> negotiates frame parameters; optional <strong>Authenticate</strong> uses 3-way hashed <strong>CHAP</strong> challenge-response; <strong>Network</strong> runs <strong>NCP/IPCP</strong> to assign IP addresses; and <em>Open</em> passes IP datagrams before <em>Terminate</em> tears down LCP.</p>
+</div>
+</section>
+      <section class="note-section" id="random-access">
+<div class="kicker">Forouzan Ch. 12.1 · Contention protocols, minimum frame size &amp; Wi-Fi collision avoidance</div>
+<h2 class="section-title">6. Random Access MAC: ALOHA, CSMA/CD &amp; CSMA/CA</h2>
+<p>In shared broadcast links without central controllers, <strong>Random Access (Contention)</strong> protocols let any station transmit whenever ready, relying on medium sensing and collision recovery rules to resolve simultaneous transmissions.</p>
+
+<h3 class="subsection-title">Pure ALOHA vs Slotted ALOHA efficiency derivation</h3>
+<p>Let \(T_{fr}\) be the fixed frame transmission duration and \(G\) be the offered load (average frame attempts per \(T_{fr}\)). Under Poisson frame arrivals, the probability of \(k\) arrivals in an interval \(T\) is \(P(k) = \frac{(G \cdot T/T_{fr})^k e^{-G \cdot T/T_{fr}}}{k!}\):</p>
+<ul>
+<li><strong>Pure ALOHA:</strong> Stations transmit immediately at any arbitrary time. A frame starting at \(t_0\) collides if <em>any</em> other frame starts during \([t_0 - T_{fr},\ t_0 + T_{fr}]\)—a vulnerable window of length \(\mathbf{2 T_{fr}}\). Thus \(P(\text{0 interfering frames}) = e^{-2G}\), giving throughput:
+\[S_{\text{Pure}} = G e^{-2G} \implies \text{differentiate } \frac{dS}{dG} = 0 \text{ at } G = 0.5 \implies S_{\max} = \frac{1}{2e} \approx \mathbf{18.4\%}\]</li>
+<li><strong>Slotted ALOHA:</strong> Synchronizes time into discrete slots of duration \(T_{fr}\); stations may start only at slot boundaries. Partial overlaps vanish, halving the vulnerable window to \(\mathbf{T_{fr}}\):
+\[S_{\text{Slotted}} = G e^{-G} \implies \text{maximum at } G = 1.0 \implies S_{\max} = \frac{1}{e} \approx \mathbf{36.8\%}\]</li>
+</ul>
+
+<figure class="visual-figure" role="group" aria-label="Pure vs Slotted ALOHA throughput curves and vulnerable periods">
+<div class="visual-frame"><svg viewBox="0 0 820 225" role="img" aria-label="Pure ALOHA vs Slotted ALOHA Throughput Curves and Vulnerable Periods">
+  <text style="font-size:14px;" x="410" y="22" class="vdark" font-weight="bold" font-size="14">Pure ALOHA (18.4%) vs Slotted ALOHA (36.8%) Efficiency &amp; Vulnerable Windows</text>
+
+  <!-- Left: S vs G Curves -->
+  <g transform="translate(30, 38)">
+    <rect x="0" y="0" width="435" height="172" rx="8" fill="#fbf6ee" stroke="#b88d78" stroke-width="1.3"/>
+    <path d="M 55 140 H 405 M 55 140 V 25" stroke="#482c2d" stroke-width="1.8" fill="none"/>
+    <!-- Slotted ALOHA peak at G=1 -> S=0.368 -->
+    <path d="M 55 140 Q 115 35, 165 44 T 320 118 T 395 137" fill="none" stroke="#2f7a53" stroke-width="2.8"/>
+    <!-- Pure ALOHA peak at G=0.5 -> S=0.184 -->
+    <path d="M 55 140 Q 92 85, 118 92 T 240 132 T 370 140" fill="none" stroke="#702d3c" stroke-width="2.8"/>
+    <circle cx="152" cy="43" r="4.5" fill="#2f7a53"/>
+    <circle cx="110" cy="91" r="4.5" fill="#702d3c"/>
+    <text style="font-size:11px;" x="270" y="42" class="vdark" font-size="11" font-weight="bold">Slotted: S = G*e^(-G)</text>
+    <text style="font-size:10.5px;" x="270" y="57" class="vlabel" font-size="10.5">Max 36.8% at G = 1.0</text>
+    <text style="font-size:11px;" x="270" y="92" class="vdark" font-size="11" font-weight="bold">Pure: S = G*e^(-2G)</text>
+    <text style="font-size:10.5px;" x="270" y="107" class="vlabel" font-size="10.5">Max 18.4% at G = 0.5</text>
+    <text style="font-size:11px;" x="230" y="160" class="vnote" font-size="11">Offered Load G (frames per frame time T_fr)</text>
+  </g>
+
+  <!-- Right: Vulnerable Window Comparison -->
+  <g transform="translate(485, 38)">
+    <rect x="0" y="0" width="310" height="172" rx="8" fill="#fbf6ee" stroke="#b88d78" stroke-width="1.3"/>
+    <text style="font-size:12px;" x="155" y="22" class="vdark" font-weight="bold" font-size="12">Vulnerable Collision Window</text>
+    <rect x="25" y="42" width="120" height="24" rx="4" fill="#eadbd1" stroke="#702d3c" stroke-dasharray="4 3"/>
+    <rect x="145" y="42" width="120" height="24" rx="4" fill="#702d3c"/>
+    <text style="font-size:10.5px;" x="205" y="54" class="vtext" font-size="10.5">Frame A (T_fr)</text>
+    <text style="font-size:10.5px;" x="155" y="82" class="vlabel" font-size="10.5" text-anchor="middle">Pure ALOHA Window = 2 * T_fr</text>
+
+    <rect x="85" y="102" width="120" height="24" rx="4" fill="#2f7a53"/>
+    <text style="font-size:10.5px;" x="145" y="114" class="vtext" font-size="10.5">Slot k (T_fr)</text>
+    <line x1="85" y1="95" x2="85" y2="132" stroke="#482c2d" stroke-dasharray="3 2"/>
+    <line x1="205" y1="95" x2="205" y2="132" stroke="#482c2d" stroke-dasharray="3 2"/>
+    <text style="font-size:10.5px;" x="155" y="150" class="vlabel" font-size="10.5" text-anchor="middle">Slotted ALOHA Window = 1 * T_fr</text>
+  </g>
+</svg></div>
+<figcaption>Pure ALOHA peaks at 18.4% (G = 0.5) due to a 2*T_fr vulnerable window; Slotted ALOHA doubles peak efficiency to 36.8% (G = 1.0).</figcaption>
+</figure>
+
+<h3 class="subsection-title">CSMA persistence modes &amp; CSMA/CD (Ethernet collision detection)</h3>
+<p><strong>Carrier Sense Multiple Access (CSMA)</strong> applies <em>"listen before talk"</em> to shrink the vulnerable window down to propagation delay \(T_p\). When the channel is sensed busy, three persistence strategies govern waiting: <strong>1-Persistent</strong> (continuously senses and transmits immediately with probability 1 once idle—highest collision risk if two nodes wait), <strong>Non-Persistent</strong> (waits a random backoff before sensing again—fewer collisions, slightly lower utilization), and <strong>\(p\)-Persistent</strong> (for slotted channels: transmits with probability \(p\) on idle slot, defers with \(1-p\)).</p>
+<p><strong>CSMA/CD (Collision Detection)</strong> upgrades wired Ethernet to <em>"listen while talk"</em>: transceivers monitor wire energy during transmission; upon detecting a collision spike, the station aborts immediately, broadcasts a 32/48-bit <strong>jamming signal</strong> so every station observes the collision, and schedules retransmission via <strong>Binary Exponential Backoff (BEB)</strong>: after \(c\) collisions, pick a random wait \(k \in \{0, 1, \dots, 2^{\min(c,10)} - 1\}\) slot times (aborting after 16 retries). Crucially, to detect a worst-case collision at the far end of the cable before finishing transmission, the frame duration must satisfy \(T_{fr} \ge 2 T_p\), yielding the <strong>Minimum Frame Length constraint</strong>:</p>
+<div class="formula math-equation"><div class="equation-heading">CSMA/CD Minimum Frame Length &amp; IEEE 802.3 Slot Time</div><div class="math-render">\[L_{\min} \ge 2 \cdot T_p \cdot R = 2 \cdot \frac{d}{v} \cdot R\quad [\text{bits}] \qquad \Longrightarrow \text{IEEE 802.3 10BASE5 Slot Time } 51.2\ \mu\text{s} \implies L_{\min} = 512\text{ bits} = 64\text{ Bytes}\]</div></div>
+<p>(Adding the 8-byte Preamble + SFD produces the famous <strong>576-bit = 72-byte</strong> physical slot window on the wire!)</p>
+
+<h3 class="subsection-title">CSMA/CA (Wireless Wi-Fi 802.11): Hidden/Exposed Terminals, IFS &amp; RTS/CTS</h3>
+<p>Wireless radios <em>cannot</em> use CSMA/CD because: (1) outgoing transmit power is millions of times stronger than incoming echoes, drowning out collision detection; and (2) wireless attenuation creates the <strong>Hidden Terminal Problem</strong> (Station A and Station C are out of each other's radio range, sense the air idle, and collide at central AP/Station B) and the <strong>Exposed Terminal Problem</strong> (Station B hears A transmitting to X and needlessly freezes even though B's transmission to Y would not interfere at X).</p>
+<p>IEEE 802.11 solves this with <strong>CSMA/CA (Collision Avoidance)</strong> using three mechanisms: (1) <strong>Interframe Spaces (SIFS &lt; PIFS &lt; DIFS)</strong> giving high-priority ACKs/CTSs shortest wait time (<code>SIFS</code>) ahead of normal data (<code>DIFS</code>); (2) a <strong>Contention Window</strong> binary exponential backoff timer counting down only while the air stays idle; and (3) optional <strong>RTS/CTS Virtual Carrier Sensing</strong> where every station hearing either RTS or CTS sets its <strong>NAV (Network Allocation Vector)</strong> timer, remaining silent until <code>DATA + ACK</code> completes!</p>
+
+<figure class="visual-figure" role="group" aria-label="CSMA/CA Hidden Terminal Problem and RTS/CTS NAV timeline">
+<div class="visual-frame"><svg viewBox="0 0 820 225" role="img" aria-label="CSMA/CA Hidden Terminal Problem Solved via RTS/CTS and DIFS/SIFS/NAV">
+  <defs>
+    <marker id="u2ca_arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#702d3c"/>
+    </marker>
+    <marker id="u2ca_arrg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#2f7a53"/>
+    </marker>
+  </defs>
+  <text style="font-size:14px;" x="410" y="22" class="vdark" font-weight="bold" font-size="14">Wi-Fi CSMA/CA: Solving Hidden Terminals via DIFS, RTS/CTS, SIFS &amp; NAV</text>
+
+  <!-- Left: Hidden Terminal -->
+  <g transform="translate(25, 38)">
+    <rect x="0" y="0" width="290" height="172" rx="8" fill="#fbf6ee" stroke="#b88d78" stroke-width="1.3"/>
+    <text style="font-size:12px;" x="145" y="20" class="vdark" font-weight="bold" font-size="12">Hidden Terminal Scenario</text>
+    <circle cx="95" cy="92" r="56" fill="#d7e6dc" fill-opacity="0.4" stroke="#2f7a53" stroke-dasharray="4 3"/>
+    <circle cx="195" cy="92" r="56" fill="#eadbd1" fill-opacity="0.5" stroke="#702d3c" stroke-dasharray="4 3"/>
+    <circle cx="52" cy="92" r="15" fill="#702d3c"/><text style="font-size:11px;" x="52" y="93" class="vtext" font-size="11">A</text>
+    <circle cx="145" cy="92" r="17" fill="#2f7a53"/><text style="font-size:11px;" x="145" y="93" class="vtext" font-size="11">B</text>
+    <circle cx="238" cy="92" r="15" fill="#702d3c"/><text style="font-size:11px;" x="238" y="93" class="vtext" font-size="11">C</text>
+    <text style="font-size:10.5px;" x="145" y="158" class="vnote" font-size="10.5">A and C cannot hear each other; both collide at B!</text>
+  </g>
+
+  <!-- Right: RTS/CTS & NAV Timeline -->
+  <g transform="translate(335, 38)">
+    <rect x="0" y="0" width="460" height="172" rx="8" fill="#fbf6ee" stroke="#b88d78" stroke-width="1.3"/>
+    <text style="font-size:12px;" x="230" y="20" class="vdark" font-weight="bold" font-size="12">CSMA/CA Virtual Carrier Sensing (NAV) Timeline</text>
+    <!-- Sender A -->
+    <text style="font-size:11px;" x="45" y="54" class="vdark" font-weight="bold" font-size="11">Node A</text>
+    <rect x="85" y="42" width="45" height="22" rx="3" fill="#eadbd1" stroke="#986b60"/><text style="font-size:9.5px;" x="107" y="53" class="vdark" font-size="9.5">DIFS</text>
+    <rect x="134" y="42" width="52" height="22" rx="3" fill="#702d3c"/><text style="font-size:9.5px;" x="160" y="53" class="vtext" font-size="9.5">RTS</text>
+    <rect x="260" y="42" width="102" height="22" rx="3" fill="#702d3c"/><text style="font-size:9.5px;" x="311" y="53" class="vtext" font-size="9.5">DATA Frame</text>
+
+    <!-- AP / Receiver B -->
+    <text style="font-size:11px;" x="45" y="96" class="vdark" font-weight="bold" font-size="11">Node B</text>
+    <rect x="188" y="84" width="32" height="22" rx="3" fill="#eadbd1"/><text style="font-size:8.5px;" x="204" y="95" class="vdark" font-size="8.5">SIFS</text>
+    <rect x="222" y="84" width="36" height="22" rx="3" fill="#2f7a53"/><text style="font-size:9.5px;" x="240" y="95" class="vtext" font-size="9.5">CTS</text>
+    <rect x="364" y="84" width="32" height="22" rx="3" fill="#eadbd1"/><text style="font-size:8.5px;" x="380" y="95" class="vdark" font-size="8.5">SIFS</text>
+    <rect x="398" y="84" width="45" height="22" rx="3" fill="#2f7a53"/><text style="font-size:9.5px;" x="420" y="95" class="vtext" font-size="9.5">ACK</text>
+
+    <!-- Hidden Node C -->
+    <text style="font-size:11px;" x="45" y="138" class="vdark" font-weight="bold" font-size="11">Node C</text>
+    <rect x="215" y="126" width="230" height="22" rx="3" fill="#d7e6dc" stroke="#2f7a53" stroke-dasharray="4 3"/>
+    <text style="font-size:9.5px;" x="330" y="137" class="vdark" font-size="9.5">NAV Timer Defers (Hears B's CTS!)</text>
+  </g>
+</svg></div>
+<figcaption>Left: Hidden stations A and C cannot hear each other's carrier. Right: Node B's CTS broadcasts duration to C, freezing C via its NAV timer until Node A finishes DATA + ACK.</figcaption>
+</figure>
+
+<div class="deepwalk" id="dw-aloha-csmacd">
+<h3 class="subsection-title">Detailed PYQ solutions: Pure ALOHA (Feb 2024 Q4a, Jan 2026 Q4c) &amp; CSMA/CD Minimum Frame</h3>
+<div class="step"><strong>1. SEE Feb 2024 Q4a (8m) — Pure ALOHA <code>200-bit frames</code> on <code>200 kbps</code> channel:</strong>
+\(T_{fr} = \frac{200}{200{,}000} = 1\text{ ms} = 0.001\text{ s}\). Normalized throughput \(S = G e^{-2G}\), effective rate \(= R \cdot S\) (<code>bps</code>) or \(N \cdot e^{-2G}\) (<code>fps</code>):
+<ul>
+<li>(i) <code>1000 fps</code>: \(G = 1000 \times 0.001 = 1.0 \implies S = 1.0\,e^{-2} = 0.1353\) (<code>13.53%</code>) \(= 27.06\text{ kbps} = \mathbf{135.3\text{ fps}}\).</li>
+<li>(ii) <code>500 fps</code>: \(G = 500 \times 0.001 = 0.5 \implies S = 0.5\,e^{-1} = 0.1839\) (<code>18.39%</code> Peak!) \(= 36.79\text{ kbps} = \mathbf{183.9\text{ fps}}\).</li>
+<li>(iii) <code>250 fps</code>: \(G = 250 \times 0.001 = 0.25 \implies S = 0.25\,e^{-0.5} = 0.1516\) (<code>15.16%</code>) \(= 30.33\text{ kbps} = \mathbf{151.6\text{ fps}}\).</li>
+</ul></div>
+<div class="step"><strong>2. SEE Jan 2026 Q4c (7m) — <code>300 nodes</code>, <code>3 frames/min</code>, <code>T_fr = 40 ms</code>:</strong>
+Total generation rate \(\lambda = 300 \times \frac{3\text{ frames}}{60\text{ s}} = 15\text{ frames/s}\). Offered load \(G = \lambda \cdot T_{fr} = 15 \times 0.040 = \mathbf{0.6}\) (giving Pure ALOHA throughput \(S = 0.6 e^{-1.2} \approx 18.07\%\)).</div>
+<div class="step"><strong>3. CSMA/CD Minimum Frame Size (<code>1 Gbps</code>, <code>d = 1 km</code>, <code>v = 2 x 10^8 m/s</code>):</strong>
+\(T_p = \frac{1000}{2\times 10^8} = 5\ \mu\text{s} \implies 2T_p = 10\ \mu\text{s} \implies L_{\min} = 10\times 10^{-6}\text{ s} \times 10^9\text{ bps} = \mathbf{10{,}000\text{ bits} = 1250\text{ Bytes}}\)! (This is why Gigabit Ethernet had to introduce 512-byte <em>Carrier Extension</em> on half-duplex hubs before dropping CSMA/CD altogether in full-duplex switches!)</div>
+</div>
+
+<div class="pyq"><div class="meta">PYQ &middot; SEE Feb 2024 Q3b (8m), Q4b (6m), Feb/Mar 2025 Q4a (10m) &amp; Jan 2026 Q4c</div>
+<h4>Differentiate Pure ALOHA vs Slotted ALOHA, CSMA vs CSMA/CD, and compare MAC random-access protocols including CSMA/CA.</h4>
+<p><strong>Model Exam Answer:</strong></p>
+<p><strong>1. Pure vs Slotted ALOHA:</strong> Pure ALOHA is asynchronous with a \(2T_{fr}\) collision window (\(S = G e^{-2G}\), peak <code>18.4%</code> at <code>G=0.5</code>); Slotted ALOHA synchronizes transmissions to global \(T_{fr}\) slot starts, halving the vulnerable window to \(T_{fr}\) (\(S = G e^{-G}\), doubling peak throughput to <code>36.8%</code> at <code>G=1</code>).</p>
+<p><strong>2. CSMA vs CSMA/CD vs CSMA/CA:</strong> <em>CSMA</em> senses before sending but wastes full frame times when distant transmitters collide. <em>CSMA/CD</em> (wired Ethernet) listens while transmitting, aborts immediately upon collision, sends a jamming signal, and requires \(L_{\min} \ge 2 T_p R\) plus Binary Exponential Backoff. <em>CSMA/CA</em> (Wi-Fi) avoids wireless collisions via <code>DIFS</code>/<code>SIFS</code> gaps, backoff timers, and <code>RTS/CTS</code> <code>NAV</code> reservations to counter Hidden Terminals.</p>
+</div>
+</section>
+      <section class="note-section" id="controlled-channelization">
+<div class="kicker">Forouzan Ch. 12.2–12.3 · Collision-free polling, token ring &amp; orthogonal Walsh codes</div>
+<h2 class="section-title">7. Controlled access &amp; channelization (FDMA, TDMA, CDMA)</h2>
+<p>Unlike random access where nodes contend and risk collisions, <strong>Controlled Access</strong> coordinates permission beforehand so only one station uses the shared link at any instant, while <strong>Channelization</strong> divides the shared link capacity in frequency, time, or orthogonal code space so multiple stations transmit concurrently without mutual interference.</p>
+
+<div class="table-wrap"><table>
+<tr><th>Controlled Access Protocol</th><th>Operational Mechanism</th><th>Strengths &amp; Trade-offs</th></tr>
+<tr><td><strong>Reservation</strong></td><td>Time splits into intervals; each begins with \(N\) mini-slots where stations reserve upcoming data frames before transmitting in order.</td><td>Zero data collisions; deterministic bandwidth scheduling; incurs minor mini-slot overhead when traffic is sparse.</td></tr>
+<tr><td><strong>Polling</strong></td><td>Central <strong>Primary</strong> controller issues <code>Poll</code> (invites Secondary to transmit data) or <code>Select</code> (prepares Secondary to receive data).</td><td>Guaranteed fairness and centralized QoS control; Primary is a single point of failure and idle polling wastes bandwidth.</td></tr>
+<tr><td><strong>Token Passing</strong></td><td>Stations form a logical ring; a unique bit pattern (<strong>Token</strong>) circulates sequentially. Only the token holder transmits up to a holding timer, then passes the token.</td><td>Fair and efficient under heavy 100% offered load; requires active monitor recovery against lost or duplicate tokens.</td></tr>
+</table></div>
+
+<h3 class="subsection-title">Channelization: FDMA, TDMA &amp; CDMA (Walsh orthogonal chip decoding)</h3>
+<ul>
+<li><strong>FDMA (Frequency-Division Multiple Access):</strong> Splits channel bandwidth into distinct non-overlapping frequency sub-bands separated by narrow guard bands. Every station transmits continuously on its dedicated band (used in 1G analog cellular and satellite transponders).</li>
+<li><strong>TDMA (Time-Division Multiple Access):</strong> All stations share the full frequency band sequentially via synchronized repeating frames subdivided into fixed time slots (used in GSM 2G cellular and PON upstream bursts).</li>
+<li><strong>CDMA (Code-Division Multiple Access):</strong> All \(N\) stations transmit <strong>simultaneously over the entire bandwidth</strong>! Each station \(i\) is assigned a unique \(N\)-chip <strong>Walsh Code</strong> \(\mathbf{c}_i \in \{-1, +1\}^N\) satisfying mutual orthogonality:
+\[ \mathbf{c}_i \cdot \mathbf{c}_j = 0\ (i \neq j), \qquad \mathbf{c}_i \cdot \mathbf{c}_i = N \]
+To transmit data bit \(1\), station \(i\) multiplies \(+1 \cdot \mathbf{c}_i\); for data bit \(0\), it transmits \(-1 \cdot \mathbf{c}_i\); if silent, it emits \(\mathbf{0}\). The airwaves linearly add all signals \(\mathbf{S} = \sum_{i=1}^N d_i \mathbf{c}_i\). A receiver extracts station \(k\)'s exact bit simply by taking the normalized inner product \(\frac{\mathbf{S} \cdot \mathbf{c}_k}{N} = d_k\)!</li>
+</ul>
+
+<figure class="visual-figure" role="group" aria-label="CDMA Orthogonal Walsh Matrix encoding and dot-product decoding">
+<div class="visual-frame"><svg viewBox="0 0 820 205" role="img" aria-label="CDMA Walsh Orthogonal Matrix Encoding and Dot-Product Decoding">
+  <text style="font-size:14px;" x="410" y="22" class="vdark" font-weight="bold" font-size="14">CDMA Channelization: Orthogonal Walsh Sequences (W_4) &amp; Inner-Product Decoding</text>
+
+  <rect x="25" y="38" width="770" height="152" rx="8" fill="#fbf6ee" stroke="#b88d78" stroke-width="1.3"/>
+  <!-- Station Chips -->
+  <g transform="translate(36, 52)" font-family="'JetBrains Mono', monospace" font-size="10">
+    <rect x="0" y="0" width="275" height="26" rx="4" fill="#d7e6dc" stroke="#2f7a53"/><text style="font-size:10px;" x="137" y="17" text-anchor="middle" fill="#482c2d">A (bit 0=-1): d_1*c_1 = [-1,-1,-1,-1]</text>
+    <rect x="0" y="32" width="275" height="26" rx="4" fill="#d7e6dc" stroke="#2f7a53"/><text style="font-size:10px;" x="137" y="49" text-anchor="middle" fill="#482c2d">B (bit 0=-1): d_2*c_2 = [-1,+1,-1,+1]</text>
+    <rect x="0" y="64" width="275" height="26" rx="4" fill="#eadbd1" stroke="#986b60"/><text style="font-size:10px;" x="137" y="81" text-anchor="middle" fill="#482c2d">C (silent=0): d_3*c_3 = [ 0, 0, 0, 0]</text>
+    <rect x="0" y="96" width="275" height="26" rx="4" fill="#d7e6dc" stroke="#2f7a53"/><text style="font-size:10px;" x="137" y="113" text-anchor="middle" fill="#482c2d">D (bit 1=+1): d_4*c_4 = [+1,-1,-1,+1]</text>
+  </g>
+
+  <!-- Channel Sum -->
+  <g transform="translate(325, 82)">
+    <rect x="0" y="0" width="185" height="58" rx="8" fill="#702d3c"/>
+    <text style="font-size:11.5px;" x="92" y="22" class="vtext" font-weight="bold" font-size="11.5">Composite Link Sum S</text>
+    <text style="font-size:11.5px;" x="92" y="44" class="vtext" font-family="'JetBrains Mono', monospace" font-size="11.5">S = [-1, -1, -3, +1]</text>
+  </g>
+
+  <!-- Decoder -->
+  <g transform="translate(525, 52)" font-family="'JetBrains Mono', monospace" font-size="11">
+    <rect x="0" y="0" width="255" height="122" rx="6" fill="#fffdf9" stroke="#2f7a53" stroke-width="1.5"/>
+    <text style="font-size:11px;" x="127" y="22" text-anchor="middle" fill="#17673a" font-weight="bold">Receiver Decodes Station B:</text>
+    <text style="font-size:11px;" x="127" y="46" text-anchor="middle" fill="#482c2d">c_2 = [+1, -1, +1, -1]</text>
+    <text style="font-size:11px;" x="127" y="70" text-anchor="middle" fill="#482c2d">S . c_2 = (-1)(1)+(-1)(-1)</text>
+    <text style="font-size:11px;" x="127" y="88" text-anchor="middle" fill="#482c2d">          +(-3)(1)+(+1)(-1) = -4</text>
+    <text style="font-size:11px;" x="127" y="110" text-anchor="middle" fill="#702d3c" font-weight="bold">d_2 = (-4) / 4 = -1 (Bit 0!)</text>
+  </g>
+</svg></div>
+<figcaption>CDMA encoding and decoding using 4-chip Walsh orthogonal sequences: orthogonal cross-products vanish to zero, isolating Station B's bit (-1 = 0).</figcaption>
+</figure>
+
+<div class="deepwalk" id="dw-cdma-walsh">
+<h3 class="subsection-title">Step-by-step worked numerical: 4-Station CDMA Walsh Matrix decoding</h3>
+<p>Given the \(4 \times 4\) Walsh orthogonal chip sequences: \(\mathbf{c}_1 = [+1,+1,+1,+1]\), \(\mathbf{c}_2 = [+1,-1,+1,-1]\), \(\mathbf{c}_3 = [+1,+1,-1,-1]\), \(\mathbf{c}_4 = [+1,-1,-1,+1]\). Stations transmit: A sends bit <code>0</code> (\(d_1=-1\)), B sends bit <code>0</code> (\(d_2=-1\)), C is silent (\(d_3=0\)), and D sends bit <code>1</code> (\(d_4=+1\)).</p>
+<div class="step"><strong>Step 1 — Construct composite channel vector \(\mathbf{S} = \sum d_i \mathbf{c}_i\):</strong>
+<ul>
+<li>\(d_1\mathbf{c}_1 = [-1,-1,-1,-1]\), \(d_2\mathbf{c}_2 = [-1,+1,-1,+1]\), \(d_3\mathbf{c}_3 = [0,0,0,0]\), \(d_4\mathbf{c}_4 = [+1,-1,-1,+1]\).</li>
+<li>Element-wise channel sum: \(\mathbf{S} = [-1-1+0+1,\ -1+1+0-1,\ -1-1+0-1,\ -1+1+0+1] = \mathbf{[-1, -1, -3, +1]}\).</li>
+</ul></div>
+<div class="step"><strong>Step 2 — Decode every station via \(\frac{\mathbf{S}\cdot \mathbf{c}_k}{4}\):</strong>
+<ul>
+<li>Station A: \(\frac{(-1)(1)+(-1)(1)+(-3)(1)+(+1)(1)}{4} = \frac{-4}{4} = \mathbf{-1} \implies\) <strong>Bit 0</strong>!</li>
+<li>Station B: \(\frac{(-1)(1)+(-1)(-1)+(-3)(1)+(+1)(-1)}{4} = \frac{-1+1-3-1}{4} = \frac{-4}{4} = \mathbf{-1} \implies\) <strong>Bit 0</strong>!</li>
+<li>Station C: \(\frac{(-1)(1)+(-1)(1)+(-3)(-1)+(+1)(-1)}{4} = \frac{-1-1+3-1}{4} = \frac{0}{4} = \mathbf{0} \implies\) <strong>Silent</strong>!</li>
+<li>Station D: \(\frac{(-1)(1)+(-1)(-1)+(-3)(-1)+(+1)(1)}{4} = \frac{-1+1+3+1}{4} = \frac{+4}{4} = \mathbf{+1} \implies\) <strong>Bit 1</strong>!</li>
+</ul></div>
+<div class="result"><strong>Why Walsh Codes Work:</strong> Every rival station's chip term contributes half <code>+1</code> and half <code>-1</code> alignments against \(\mathbf{c}_k\), canceling to zero regardless of how many stations speak concurrently!</div>
+</div>
+
+<div class="pyq"><div class="meta">PYQ &middot; SEE Feb/Mar 2025 Q4a (10m) &amp; Forouzan Ch. 12 Exam Bank</div>
+<h4>Compare Controlled Access protocols (Reservation, Polling, Token Passing) and Channelization techniques (FDMA, TDMA, CDMA).</h4>
+<p><strong>Model Exam Answer:</strong></p>
+<p><strong>1. Controlled Access (Zero-Collision Coordination):</strong> <em>Reservation</em> reserves transmission slots in advance using \(N\) mini-slots per interval; <em>Polling</em> uses a primary controller issuing <code>Poll</code>/<code>Select</code> frames to secondary stations (fair and deterministic, though primary is a single point of failure); <em>Token Passing</em> circulates a special control token along a logical ring so only the token holder transmits.</p>
+<p><strong>2. Channelization (Partitioned Parallel Access):</strong> <em>FDMA</em> assigns disjoint frequency sub-bands continuously; <em>TDMA</em> assigns repeating time slots across shared spectrum; <em>CDMA</em> assigns mutually orthogonal \(N\)-chip Walsh codes \(\mathbf{c}_i \cdot \mathbf{c}_j = 0\) (\(i\neq j\)) so all stations transmit simultaneously over the entire bandwidth and the receiver isolates station \(k\)'s bit via normalized inner product \(\mathbf{S}\cdot \mathbf{c}_k / N\).</p>
+</div>
+</section>
+      <section class="note-section" id="wired-ethernet">
+<div class="kicker">Forouzan Ch. 13 · Standard, Fast, Gigabit &amp; 10-Gigabit Ethernet</div>
+<h2 class="section-title">8. Wired LANs: IEEE 802.3 Ethernet evolution</h2>
+<p><strong>Ethernet (IEEE 802.3)</strong> is the dominant wired LAN technology worldwide, spanning four historical generations from <code>10 Mbps</code> shared coaxial buses to multi-gigabit full-duplex optical trunks—while remarkably preserving the <em>identical Layer-2 frame format</em> for backward compatibility!</p>
+
+<figure class="visual-figure" role="group" aria-label="IEEE 802.3 Ethernet frame layout and evolution">
+<div class="visual-frame"><svg viewBox="0 0 820 205" role="img" aria-label="IEEE 802.3 Ethernet Frame Structure and Speed Evolution">
+  <text style="font-size:14px;" x="410" y="22" class="vdark" font-weight="bold" font-size="14">IEEE 802.3 Ethernet Frame Format (Min 64 Bytes, Max 1518 Bytes)</text>
+
+  <!-- Frame Fields -->
+  <g transform="translate(25, 42)">
+    <rect x="0" y="0" width="88" height="58" rx="4" fill="#eadbd1" stroke="#986b60"/>
+    <text style="font-size:10.5px;" x="44" y="22" class="vdark" font-weight="bold" font-size="10.5">Preamble</text><text style="font-size:9.5px;" x="44" y="40" class="vnote" font-size="9.5">7B (1010..)</text>
+    <rect x="90" y="0" width="64" height="58" rx="4" fill="#2f7a53"/>
+    <text style="font-size:10.5px;" x="122" y="22" class="vtext" font-weight="bold" font-size="10.5">SFD</text><text style="font-size:9px;" x="122" y="40" class="vtext" font-size="9">1B (..11)</text>
+    <rect x="156" y="0" width="112" height="58" rx="4" fill="#702d3c"/>
+    <text style="font-size:10.5px;" x="212" y="22" class="vtext" font-weight="bold" font-size="10.5">Dest MAC</text><text style="font-size:9.5px;" x="212" y="40" class="vtext" font-size="9.5">6 Bytes (48b)</text>
+    <rect x="270" y="0" width="112" height="58" rx="4" fill="#702d3c"/>
+    <text style="font-size:10.5px;" x="326" y="22" class="vtext" font-weight="bold" font-size="10.5">Src MAC</text><text style="font-size:9.5px;" x="326" y="40" class="vtext" font-size="9.5">6 Bytes (48b)</text>
+    <rect x="384" y="0" width="76" height="58" rx="4" fill="#eadbd1" stroke="#986b60"/>
+    <text style="font-size:10px;" x="422" y="22" class="vdark" font-weight="bold" font-size="10">Len/Type</text><text style="font-size:9.5px;" x="422" y="40" class="vnote" font-size="9.5">2 Bytes</text>
+    <rect x="462" y="0" width="220" height="58" rx="4" fill="#d7e6dc" stroke="#2f7a53" stroke-width="1.5"/>
+    <text style="font-size:11px;" x="572" y="22" class="vdark" font-weight="bold" font-size="11">Data + Pad</text><text style="font-size:10px;" x="572" y="40" class="vnote" font-size="10">46 to 1500 Bytes</text>
+    <rect x="684" y="0" width="86" height="58" rx="4" fill="#702d3c"/>
+    <text style="font-size:10.5px;" x="727" y="22" class="vtext" font-weight="bold" font-size="10.5">CRC-32</text><text style="font-size:9.5px;" x="727" y="40" class="vtext" font-size="9.5">4 Bytes</text>
+  </g>
+
+  <!-- Evolution Badges -->
+  <g transform="translate(25, 118)">
+    <rect x="0" y="0" width="182" height="66" rx="7" fill="#fbf6ee" stroke="#b88d78"/>
+    <text style="font-size:11.5px;" x="91" y="22" class="vdark" font-weight="bold" font-size="11.5">Standard 10 Mbps</text>
+    <text style="font-size:10px;" x="91" y="40" class="vnote" font-size="10">10BASE5/2/T, Manchester</text>
+    <text style="font-size:10px;" x="91" y="55" class="vnote" font-size="10">CSMA/CD, 512b min</text>
+
+    <rect x="196" y="0" width="182" height="66" rx="7" fill="#fbf6ee" stroke="#b88d78"/>
+    <text style="font-size:11.5px;" x="287" y="22" class="vdark" font-weight="bold" font-size="11.5">Fast 100 Mbps</text>
+    <text style="font-size:10px;" x="287" y="40" class="vnote" font-size="10">100BASE-TX (4B/5B+MLT3)</text>
+    <text style="font-size:10px;" x="287" y="55" class="vnote" font-size="10">Auto-Negotiation</text>
+
+    <rect x="392" y="0" width="182" height="66" rx="7" fill="#fbf6ee" stroke="#b88d78"/>
+    <text style="font-size:11.5px;" x="483" y="22" class="vdark" font-weight="bold" font-size="11.5">Gigabit 1 Gbps</text>
+    <text style="font-size:10px;" x="483" y="40" class="vnote" font-size="10">1000BASE-SX/LX/T (8B/10B)</text>
+    <text style="font-size:10px;" x="483" y="55" class="vnote" font-size="10">Carrier Ext / Switched</text>
+
+    <rect x="588" y="0" width="182" height="66" rx="7" fill="#d7e6dc" stroke="#2f7a53"/>
+    <text style="font-size:11.5px;" x="679" y="22" class="vdark" font-weight="bold" font-size="11.5">10-Gigabit 10 Gbps</text>
+    <text style="font-size:10px;" x="679" y="40" class="vnote" font-size="10">10GBASE-SR/LR/ER</text>
+    <text style="font-size:10px;" x="679" y="55" class="vnote" font-size="10">Full-Duplex ONLY (No CD!)</text>
+  </g>
+</svg></div>
+<figcaption>IEEE 802.3 Ethernet frame structure (64-byte minimum, 1518-byte maximum excluding 8B Preamble/SFD) and speed evolution from 10 Mbps to 10 Gbps.</figcaption>
+</figure>
+
+<h3 class="subsection-title">IEEE 802.3 Ethernet Frame Fields &amp; 64-Byte Minimum Rule</h3>
+<ul>
+<li><strong>Preamble (7 bytes) &amp; Start Frame Delimiter SFD (1 byte):</strong> Alternating <code>10101010</code> pattern synchronizes receiver bit clocks, ending with <code>10101011</code> (<code>SFD</code>) signaling the frame starts at the very next bit (generated by the Physical layer).</li>
+<li><strong>Destination &amp; Source MAC Addresses (6 bytes each = 48 bits):</strong> Hex pairs separated by colons (<code>00:1A:2B:3C:4D:5E</code>). Least significant bit of the 1st byte distinguishes <em>Unicast (<code>0</code>)</em> vs <em>Multicast (<code>1</code>)</em>; all <code>1</code>s (<code>FF:FF:FF:FF:FF:FF</code>) denotes <em>Broadcast</em>.</li>
+<li><strong>Length / Type (2 bytes):</strong> Values \(\le 1500\) specify payload length (802.3); values \(\ge 1536\) (<code>0x0600</code>) specify upper-layer EtherType (<code>0x0800 = IPv4</code>, <code>0x0806 = ARP</code>, <code>0x86DD = IPv6</code>).</li>
+<li><strong>Data + Padding (46–1500 bytes):</strong> Enforces the CSMA/CD 64-byte (<code>512-bit</code>) minimum frame length (<code>6+6+2 + 46 + 4 = 64 bytes</code>)! Any IP/ARP payload shorter than 46 bytes (e.g., 28-byte ARP!) is padded with zeros before CRC calculation.</li>
+<li><strong>CRC-32 FCS (4 bytes):</strong> 32-bit Cyclic Redundancy Check over Dest MAC through Data/Pad.</li>
+</ul>
+
+<div class="table-wrap"><table>
+<tr><th>Ethernet Generation</th><th>Data Rate</th><th>Common Physical Standards &amp; Line Encoding</th><th>Duplex &amp; MAC Behavior</th></tr>
+<tr><td><strong>Standard Ethernet</strong></td><td><code>10 Mbps</code></td><td><code>10BASE5</code> (thick coax), <code>10BASE2</code> (thin coax), <code>10BASE-T</code> (Cat3/5 UTP), <code>10BASE-F</code>; <strong>Manchester</strong> line coding (<code>20 Mbaud</code>).</td><td>Half-duplex CSMA/CD (100 m per UTP drop, max 512-bit slot).</td></tr>
+<tr><td><strong>Fast Ethernet</strong></td><td><code>100 Mbps</code></td><td><code>100BASE-TX</code> (2-pair Cat5 UTP, <strong>4B/5B + MLT-3</strong>), <code>100BASE-FX</code> (multimode fiber, 4B/5B + NRZ-I).</td><td>Introduced <strong>Auto-Negotiation</strong>; drops coax; 100 m UTP span (collision domain shrunk 10x to keep 64B min).</td></tr>
+<tr><td><strong>Gigabit Ethernet</strong></td><td><code>1 Gbps</code></td><td><code>1000BASE-SX</code> (short-wave 850 nm MMF), <code>1000BASE-LX</code> (long-wave 1310 nm SMF/MMF, <strong>8B/10B</strong>), <code>1000BASE-T</code> (4-pair Cat5e/6, <strong>4D-PAM5</strong>).</td><td>Predominantly full-duplex switched (half-duplex requires 512B <em>Carrier Extension</em> &amp; <em>Frame Bursting</em>).</td></tr>
+<tr><td><strong>10-Gigabit (10GbE)</strong></td><td><code>10 Gbps</code></td><td><code>10GBASE-SR</code> (300 m MMF), <code>10GBASE-LR</code> (10 km SMF), <code>10GBASE-ER</code> (40 km SMF), <code>10GBASE-T</code> (Cat6A, 64B/66B).</td><td><strong>Strictly Full-Duplex Only</strong>—completely eliminates CSMA/CD and distance limits tied to slot times!</td></tr>
+</table></div>
+
+<div class="pyq"><div class="meta">PYQ &middot; Forouzan Ch. 13 Exam Standard Question (8m)</div>
+<h4>Draw and explain the IEEE 802.3 Ethernet frame format, clarify why payloads smaller than 46 bytes require padding, and compare Standard, Fast, Gigabit, and 10-Gigabit Ethernet.</h4>
+<p><strong>Model Exam Answer:</strong></p>
+<p><strong>1. Frame Fields:</strong> Preamble (7B) + SFD (1B <code>10101011</code>), Destination MAC (6B), Source MAC (6B), Length/Type (2B), Payload + Pad (46–1500B), and CRC-32 FCS (4B).</p>
+<p><strong>2. 46-Byte Padding Rationale:</strong> Classic 10 Mbps Ethernet requires a minimum 64-byte (<code>512-bit</code>) frame (<code>51.2 us</code> slot time) so a station running CSMA/CD detects a collision from the far end of the domain before finishing transmission. Since MAC headers + CRC occupy <code>6 + 6 + 2 + 4 = 18 bytes</code>, payloads shorter than <code>64 - 18 = 46 bytes</code> must be padded to 46 bytes.</p>
+<p><strong>3. Evolution:</strong> <em>Standard (10 Mbps)</em> uses Manchester coding and shared CSMA/CD; <em>Fast (100 Mbps, <code>100BASE-TX/FX</code>)</em> uses 4B/5B + MLT-3 and Auto-Negotiation; <em>Gigabit (1 Gbps, <code>1000BASE-SX/LX/T</code>)</em> adds 8B/10B / 4D-PAM5; and <em>10GbE (10 Gbps)</em> operates exclusively in full-duplex switched fiber/Cat6A mode without CSMA/CD.</p>
 </div>
 </section>
       <section class="note-section" id="revision">
-<h2 class="section-title">5. Unit II PYQ map and final checklist</h2>
+<div class="kicker">Exam quick-check &amp; formula sheet</div>
+<h2 class="section-title">9. Unit II PYQ map and final checklist</h2>
 <div class="table-wrap"><table>
-<tr><th>Exam Paper &amp; Question</th><th>Topic Covered</th><th>Verification Formula</th></tr>
-<tr><td>Feb/Mar 2025 Q3a; Jan 2026 Q3b,3c</td><td>ARP Packet &amp; Bit/Byte Stuffing</td><td>28-byte ARP format; <code>11111</code> &rarr; <code>111110</code></td></tr>
-<tr><td>Feb 2024 Q3a,c,4c; 2025 Q3b,4b,4c; Jan 2026 Q3a,4b</td><td>CRC Division, Parity, Hamming &amp; Internet Checksum</td><td>Append <code>r</code> zeros (<code>deg(G)</code>); 1's-complement carry wrap</td></tr>
-<tr><td>Feb 2024 Q3b,4a,b; 2025 Q4a; Jan 2026 Q4c</td><td>Pure vs Slotted ALOHA, CSMA/CD, Controlled, CDMA</td><td>\(G=\lambda T_{fr}\), \(S=Ge^{-2G}\) vs \(Ge^{-G}\)</td></tr>
+<tr><th>Exam Paper &amp; Question</th><th>Topic Covered</th><th>Verification Rule / Formula</th></tr>
+<tr><td>CIE-1 Q3a; SEE Jan 2026 Q3c</td><td>Bit Stuffing vs Byte Stuffing</td><td><code>11111</code> &rarr; <code>111110</code> around <code>01111110</code> flag; <code>ESC</code> byte escapes</td></tr>
+<tr><td>SEE Feb 2024 Q3a, Q3c, Q4c; 2025 Q3b, Q4b, Q4c; Jan 2026 Q3a, Q4b</td><td>Hamming FEC, Parity, CRC &amp; Checksum</td><td>\(d_{\min}\ge s+1\) / \(2t+1\); append \(r\) zeros; 16-bit 1's-complement carry wrap</td></tr>
+<tr><td>SEE Feb 2024 Q7c, Q8b; Jan 2026 Q7b, Q8a; CIE-2 Q1b</td><td>Stop-and-Wait, GBN &amp; SR ARQ, HDLC/PPP</td><td>\(\eta = 1/(1+2a)\); GBN \(S_w \le 2^m - 1\); SR \(S_w = R_w \le 2^{m-1}\)</td></tr>
+<tr><td>SEE Feb 2024 Q3b, Q4a, Q4b; 2025 Q4a; Jan 2026 Q4c</td><td>ALOHA, CSMA/CD, CSMA/CA, Controlled &amp; CDMA</td><td>\(S_{\text{Pure}}=Ge^{-2G}\), \(S_{\text{Slotted}}=Ge^{-G}\), \(L_{\min}=2T_p R\), \(\mathbf{S}\cdot\mathbf{c}_i/N\)</td></tr>
+<tr><td>Forouzan Ch. 13 Exam Bank</td><td>IEEE 802.3 Classic, Fast, Gigabit &amp; 10GbE</td><td>64B–1518B frame; 46B min payload padding; full-duplex 10GbE</td></tr>
 </table></div>
 <h3 class="subsection-title">Final self-check</h3>
 <ol>
-<li>Compute CRC codeword for <code>101011 / 10011</code> and \(x^6+x^3\) divided by \(x^3+x+1\).</li>
-<li>Calculate 16-bit Internet Checksum for <code>"ISE DEPARTMENT"</code> and verify zero remainder at receiver.</li>
-<li>Compute Pure ALOHA offered load \(G\) and throughput \(S\) for given frame rates.</li>
+<li>Bit-stuff and unstuff streams containing runs of 5, 6, and 7 consecutive <code>1</code>s without skipping trailing zeros.</li>
+<li>Perform modulo-2 XOR CRC long division (<code>101011 / 10011</code> and \(x^6+x^3 / x^3+x+1\)) and trace a 3-FF LFSR circuit.</li>
+<li>Compute the 16-bit Internet Checksum for <code>"ISE DEPARTMENT"</code> and verify receiver zero complement.</li>
+<li>Construct the \(m=2\) lost-ACK counterexamples proving \(S_w &lt; 2^m\) in Go-Back-N and \(S_w \le 2^{m-1}\) in Selective Repeat.</li>
+<li>Compute Pure ALOHA throughput, CSMA/CD minimum frame bits, and decode a 4-station CDMA Walsh sum vector.</li>
 </ol>
 </section>
 

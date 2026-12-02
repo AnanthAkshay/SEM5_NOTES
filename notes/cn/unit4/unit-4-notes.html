@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Unit 4: IPv6 & Transport Layer ARQ Protocols | CN Notes | SEM 5 ISE</title>
-  <meta name="description" content="Syllabus-aligned study notes for Computer Networks (24IS53) Unit 4: IPv6 addressing, 40-byte header, Extension headers, IPv4-to-IPv6 transitions, Transport services, Stop-and-Wait, Go-Back-N, Selective Repeat, and Piggybacking with solved PYQs.">
+  <title>Unit 4: IPv6 & Transport Layer (UDP, TCP & Congestion) | CN Notes | SEM 5 ISE</title>
+  <meta name="description" content="Textbook-depth notes for Computer Networks (24IS53) Unit 4: IPv6 128-bit addressing, 40B fixed header, Extension Headers, Dual Stack/6in4/NAT64 transitions, Transport Ports & UDP pseudo-header, TCP 20B segment, 3-way handshake, Flow/Error Control, RTO & TCP Reno Congestion Control.">
 
   <!-- Prevent Theme Flash -->
   <script>
@@ -85,11 +85,13 @@
         <ol class="toc-list">
           <li class="toc-item"><a href="#study-guide" class="toc-link">How to use this guide</a></li>
           <li class="toc-item"><a href="#overview" class="toc-link">1. Unit IV overview</a></li>
-          <li class="toc-item"><a href="#ipv6" class="toc-link">2. IPv6 addressing, packet format & extension headers</a></li>
-          <li class="toc-item"><a href="#ipv6-transition" class="toc-link">3. IPv4-to-IPv6 transition strategies</a></li>
-          <li class="toc-item"><a href="#transport-intro" class="toc-link">4. Transport services, Stop-and-Wait & Simple protocols</a></li>
-          <li class="toc-item"><a href="#arq-sliding" class="toc-link">5. Sliding window: Go-Back-N, Selective Repeat & Piggybacking</a></li>
-          <li class="toc-item"><a href="#revision" class="toc-link">6. Unit IV PYQ map & checklist</a></li>
+          <li class="toc-item"><a href="#ipv6-addressing" class="toc-link">2. IPv6 128-bit addressing, compression & address types</a></li>
+          <li class="toc-item"><a href="#ipv6-header-transition" class="toc-link">3. IPv6 40-byte header, extension headers & IPv4 transition</a></li>
+          <li class="toc-item"><a href="#transport-services-udp" class="toc-link">4. Transport services, multiplexing & User Datagram Protocol (UDP)</a></li>
+          <li class="toc-item"><a href="#tcp-segment-handshake" class="toc-link">5. TCP segment format, 3-way handshake & 4-way teardown</a></li>
+          <li class="toc-item"><a href="#tcp-flow-error-timers" class="toc-link">6. TCP flow control (rwnd), error recovery & RTT/RTO timers</a></li>
+          <li class="toc-item"><a href="#tcp-congestion" class="toc-link">7. TCP congestion control: Slow Start, AIMD & Reno Fast Recovery</a></li>
+          <li class="toc-item"><a href="#revision" class="toc-link">8. Unit IV PYQ map & checklist</a></li>
         </ol>
       </nav>
     </aside>
@@ -97,9 +99,9 @@
 
     <main class="notes-main" id="main-content">
       <header class="notes-header-card" id="hero">
-        <div class="header-mono-label">24IS53 &middot; UNIT 4 &middot; ~45 min read</div>
-        <h1 class="notes-headline">IPv6 &amp; Transport Layer Reliability Protocols</h1>
-        <p class="notes-subheadline">IPv6 Addressing &amp; Extension Headers &middot; Dual Stack, Tunneling &amp; Translation &middot; Process-to-Process Ports &middot; Stop-and-Wait, Go-Back-N, Selective Repeat &amp; Piggybacking.</p>
+        <div class="header-mono-label">24IS53 &middot; UNIT 4 &middot; ~65 min read</div>
+        <h1 class="notes-headline">Next-Generation IPv6 &amp; Transport Layer (UDP &amp; TCP)</h1>
+        <p class="notes-subheadline">IPv6 Addressing &amp; 40B Header &middot; Dual Stack, 6in4 &amp; NAT64 &middot; UDP Pseudo-Header &middot; TCP Segment, 3-Way Handshake &amp; 2MSL &middot; Flow Control, RTO &amp; TCP Reno Congestion.</p>
 
         <div class="syllabus-card">
           <div class="syllabus-header-row">
@@ -107,9 +109,10 @@
             <span>OFFICIAL SYLLABUS TOPICS COVERED</span>
           </div>
           <ul class="syllabus-list">
-            <li><strong>IPv6 Protocol:</strong> 128-bit IPv6 address representation, 40-byte packet format, Extension headers &amp; IPv4-to-IPv6 transition strategies.</li>
-            <li><strong>Transport Layer Basics:</strong> Port/socket addressing, Connectionless vs Connection-oriented services (FSMs excluded).</li>
-            <li><strong>ARQ Protocols:</strong> Simple protocol, Stop-and-Wait, Go-Back-N (\(W_s &lt; 2^m\)), Selective Repeat (\(W_s \le 2^{m-1}\)) &amp; Piggybacking.</li>
+            <li><strong>IPv6 Addressing &amp; Packet Format:</strong> 128-bit colon-hex notation, zero compression, EUI-64, 40-byte fixed header, Extension Headers &amp; Dual-Stack / 6in4 Tunneling / NAT64 transitions.</li>
+            <li><strong>Transport Services &amp; UDP:</strong> Process-to-process port numbers, 2/4-tuple socket demux, 8-byte UDP datagram, 12-byte pseudo-header checksum &amp; real-time/DNS usage.</li>
+            <li><strong>TCP Segment &amp; Connection Management:</strong> Byte-stream numbering, 20–60B header &amp; 6 control flags, 3-way `SYN` handshake, 4-way `FIN` teardown &amp; `TIME_WAIT` (`2MSL`).</li>
+            <li><strong>TCP Reliability, Flow &amp; Congestion Control:</strong> `rwnd` sliding window, Persistence/SWS, 3-Dup-ACK Fast Retransmit, Jacobson/Karels RTO, Slow Start, AIMD &amp; Reno Fast Recovery.</li>
           </ul>
         </div>
         <div class="source-links-card">
@@ -120,143 +123,614 @@
 
       
       <section class="note-section" id="study-guide">
-<div class="kicker">24IS53 · Syllabus-aligned edition</div>
+<div class="kicker">24IS53 &middot; Complete Unit IV Textbook &amp; Exam Guide</div>
 <h2 class="section-title">How to use this guide</h2>
-<p>Unit IV strictly follows the <strong>24IS53 Unit IV syllabus</strong>: <strong>IPv6 Addressing &amp; Packet Format</strong> &rarr; <strong>Extension Headers &amp; IPv4-to-IPv6 Transition</strong> &rarr; <strong>Transport Layer Services &amp; Basic Protocols</strong> &rarr; <strong>Stop-and-Wait, Go-Back-N, Selective Repeat &amp; Piggybacking</strong>.</p>
-<div class="callout good"><strong>ARQ Proof Priority (Jan 2026 Q8a &amp; CIE PYQs):</strong> Note that Transport Layer FSMs are excluded per syllabus, while <strong>window-size proofs (\(W_s &lt; 2^m\) for GBN and \(W_s \le 2^{m-1}\) for Selective Repeat)</strong> and IPv6 vs IPv4 header comparisons carry high marks!</div>
-<span class="tag">IPv6 40-Byte Header</span><span class="tag">Dual Stack &amp; Tunneling</span><span class="tag">Stop-and-Wait ARQ</span><span class="tag">Go-Back-N &amp; SR Proofs</span><span class="tag">2024–2026 PYQs</span>
+<p>Unit IV bridges the modern Internet Protocol (<strong>IPv6</strong>) with end-to-end process delivery (<strong>UDP &amp; TCP</strong>) following Behrouz A. Forouzan's <em>Data Communications and Networking</em> (5th Edition, Chapters 22 and 23–25) and the official <strong>24IS53 Unit IV syllabus</strong>: <strong>IPv6 128-bit Addressing &amp; Address Types</strong> &rarr; <strong>IPv6 40-Byte Header, Extension Headers &amp; IPv4-to-IPv6 Transition</strong> &rarr; <strong>Transport Services, Ports &amp; UDP (+ Pseudo-Header Checksum)</strong> &rarr; <strong>TCP Segment Layout, 3-Way Handshake &amp; 4-Way Teardown (<code>TIME_WAIT</code>)</strong> &rarr; <strong>TCP Flow Control (<code>rwnd</code>), Error Recovery &amp; RTT/RTO Timers</strong> &rarr; <strong>TCP Congestion Control (Slow Start, AIMD, Tahoe vs Reno Fast Recovery)</strong>.</p>
+<div class="callout good"><strong>Unit IV Exam Priority Checklist:</strong> (1) Never write two <code>::</code> in a compressed IPv6 address; (2) Contrast IPv6's 8-field 40B fixed header (no checksum, source-only fragmentation) with IPv4's 20–60B header; (3) Remember <code>SYN</code> and <code>FIN</code> each consume <strong>1 sequence number</strong> even with zero payload, while pure <code>ACK</code> consumes <strong>0</strong>; (4) Master Jacobson/Karels RTO (<code>SRTT + 4*RTTVAR</code>) and Karn's retransmission exclusion; (5) Contrast TCP Reno's gentle halving on 3 Duplicate ACKs against hard timeout reset <code>cwnd = 1</code>!</div>
+<span class="tag">IPv6 128-bit &amp; Compression</span><span class="tag">40B Header &amp; Transitions</span><span class="tag">UDP Pseudo-Header</span><span class="tag">TCP 3-Way &amp; 2MSL</span><span class="tag">Jacobson/Karels RTO</span><span class="tag">TCP Reno AIMD</span>
 </section>
       <section class="note-section" id="overview">
-<div class="kicker">CO4 · IPv6 &amp; reliable transport ARQ</div>
+<div class="kicker">CO4 &middot; Next-generation IP &amp; end-to-end transport</div>
 <h2 class="section-title">1. Unit IV overview</h2>
+<p>While Unit III covered IPv4 routing across hosts, modern global scale exposed IPv4's 32-bit exhaustion and processing bottlenecks (per-hop header checksums, variable options, router fragmentation). <strong>IPv6</strong> expands the address space to \(2^{128}\) addresses with a streamlined 40-byte header, while the <strong>Transport Layer (Layer 4)</strong> converts host-to-host IP delivery into true <strong>process-to-process communication</strong> via lightweight connectionless <strong>UDP</strong> or reliable, flow- and congestion-controlled <strong>TCP</strong>.</p>
 <div class="table-wrap"><table>
-<tr><th>Syllabus Module</th><th>Topics Covered</th><th>Core Exam Focus</th></tr>
-<tr><td><strong>IPv6 Addressing &amp; Format</strong></td><td>128-bit colon-hex, zero compression, 40B fixed base header, Extension headers</td><td>Draw 40B IPv6 header; contrast 8 fixed fields vs IPv4 variable fields</td></tr>
-<tr><td><strong>IPv4 &rarr; IPv6 Transition</strong></td><td>Dual Stack, 6in4 Tunneling, Header Translation (NAT64), Source fragmentation</td><td>Diagram packet encapsulation across IPv4 core islands</td></tr>
-<tr><td><strong>Transport Services</strong></td><td>Process-to-process port delivery, Connectionless vs Connection-Oriented, Simple/Stop-Wait</td><td>Explain socket multiplexing; calculate Stop-Wait link utilization</td></tr>
-<tr><td><strong>Sliding Window Protocols</strong></td><td>Go-Back-N (\(W_s &lt; 2^m\)), Selective Repeat (\(W_s \le 2^{m-1}\)), Piggybacking</td><td>Construct sequence-wrap ambiguity counterexamples for \(m = 2\)</td></tr>
+<tr><th>Syllabus Module</th><th>Topics Covered</th><th>Key Formulas &amp; Exam Deliverables</th></tr>
+<tr><td><strong>1. IPv6 Addressing</strong></td><td>128-bit colon-hex notation, leading-zero drop, single <code>::</code> compression, Unicast (Global/Link-local/Unique-local), Anycast, Multicast (<code>FF00::/8</code>), EUI-64</td><td>Compress/expand 8-quartet hex addresses; derive 64-bit EUI-64 Interface ID from 48-bit MAC</td></tr>
+<tr><td><strong>2. IPv6 Header &amp; Transition</strong></td><td>40B fixed base header (8 fields), Next-Header extension chaining, IPv4 vs IPv6 comparison, Dual Stack, 6in4 Tunneling (<code>Proto=41</code>), NAT64 Translation</td><td>Draw 40B header; trace <code>Next Header</code> chain (`0 -> 43 -> 44 -> 6`); sketch 6in4 encapsulation</td></tr>
+<tr><td><strong>3. Transport Services &amp; UDP</strong></td><td>Well-known/Registered/Ephemeral ports, 2-tuple vs 4-tuple demultiplexing, 8B UDP header, 12B IP pseudo-header checksum, DNS/VoIP/QUIC suitability</td><td>Compute 16-bit 1's-complement UDP checksum over pseudo-header + payload; decode hex headers</td></tr>
+<tr><td><strong>4. TCP Segment &amp; Handshake</strong></td><td>Byte-stream model, 20–60B TCP header (<code>URG/ACK/PSH/RST/SYN/FIN</code>, <code>MSS</code>, <code>WScale</code>, <code>SACK</code>), 3-way <code>SYN</code> handshake, 4-way <code>FIN</code>, <code>TIME_WAIT</code> (<code>2MSL</code>)</td><td>Trace exact <code>Seq</code>/<code>Ack</code> increments through handshake, data transfer, and teardown</td></tr>
+<tr><td><strong>5. TCP Flow Control &amp; RTO</strong></td><td>Sliding window <code>rwnd</code>, Persistence ZWP, Silly Window (Clark &amp; Nagle), 3 Dup-ACK Fast Retransmit, 4 Timers, Jacobson/Karels RTO &amp; Karn's rule</td><td>\(\mathrm{SRTT}, \mathrm{RTTVAR}\), \(\mathrm{RTO} = \mathrm{SRTT} + 4\cdot\mathrm{RTTVAR}\)</td></tr>
+<tr><td><strong>6. TCP Congestion Control</strong></td><td>Open vs Closed loop, <code>W_eff = min(cwnd, rwnd)</code>, Slow Start, Congestion Avoidance (AIMD), Tahoe vs Reno Fast Retransmit &amp; Fast Recovery</td><td>Plot sawtooth <code>cwnd</code> diagram and trace multi-round <code>cwnd</code>/<code>ssthresh</code> tables</td></tr>
 </table></div>
 </section>
-      <section class="note-section" id="ipv6">
-<div class="kicker">128-bit next-generation Internet Protocol</div>
-<h2 class="section-title">2. IPv6 addressing, packet format &amp; extension headers</h2>
-<p><strong>IPv6</strong> expands addresses from 32 bits to <strong>128 bits</strong> (\(3.4 \times 10^{38}\) addresses) written as 8 groups of 4 hex digits separated by colons (<code>2001:0DB8:0000:0000:0000:0000:0000:0001</code>), supporting Unicast, Anycast (nearest member), and Multicast (eliminating IPv4 broadcast storms).</p>
+      <section class="note-section" id="ipv6-addressing">
+<div class="kicker">Forouzan Ch. 22 &middot; RFC 4291 &amp; RFC 5952 hex-colon notation &amp; EUI-64</div>
+<h2 class="section-title">2. IPv6 128-bit addressing, compression &amp; address types</h2>
+<p>Despite CIDR and NAT extending IPv4's lifespan, 4.29 billion addresses could never uniquely address IoT devices, 5G mobile handsets, and cloud microservices cleanly end-to-end. <strong>IPv6</strong> expands addresses fourfold in bit length to <strong>128 bits</strong> (\(2^{128} \approx 3.4 \times 10^{38}\) unique addresses), written as <strong>8 groups of 4 hexadecimal digits (16-bit quartets)</strong> separated by colons—for example, <code>2001:0DB8:0000:0000:0008:0800:200C:417A</code>.</p>
 
-<figure class="visual-figure" role="group" aria-label="Fixed 40-byte IPv6 base header format"><div class="visual-frame"><svg viewBox="0 0 820 205" role="img" aria-label="IPv6 40-byte base header fields">
-<g fill="#702d3c" stroke="#4b2028" stroke-width="1.3">
-<rect x="40" y="20" width="110" height="36"/><rect x="150" y="20" width="180" height="36"/><rect x="330" y="20" width="450" height="36"/>
-<rect x="40" y="56" width="370" height="36"/><rect x="410" y="56" width="185" height="36"/><rect x="595" y="56" width="185" height="36"/>
-</g>
-<g fill="#eadbd1" stroke="#b88d78" stroke-width="1.3">
-<rect x="40" y="92" width="740" height="44"/><rect x="40" y="136" width="740" height="44"/>
-</g>
-<g class="vtext" font-size="12.5">
-<text x="95" y="38">Ver=6 (4b)</text><text x="240" y="38">Traffic Class (8b)</text><text x="555" y="38">Flow Label (20 bits)</text>
-<text x="225" y="74">Payload Length (16 bits)</text><text x="502" y="74">Next Header (8b)</text><text x="687" y="74">Hop Limit (8b)</text>
-</g>
-<g class="vdark" font-size="13"><text x="410" y="114">Source IPv6 Address (128 bits = 16 bytes)</text><text x="410" y="158">Destination IPv6 Address (128 bits = 16 bytes)</text></g>
-</svg></div><figcaption>Fixed 40-byte IPv6 base header: drops checksum and intermediate-router fragmentation fields for hardware-speed forwarding.</figcaption></figure>
+<h3 class="subsection-title">Two Mandatory Shortening Rules &amp; EUI-64 Interface IDs</h3>
+<ol>
+<li><strong>Leading-Zero Suppression:</strong> Within every 16-bit group, omit leading <code>0</code>s (e.g., <code>0DB8</code> &rarr; <code>DB8</code>, <code>0008</code> &rarr; <code>8</code>, <code>0000</code> &rarr; <code>0</code>). Never drop trailing zeros (<code>0800</code> stays <code>800</code>, NOT <code>8</code>!).</li>
+<li><strong>Single Zero Compression (<code>::</code>):</strong> Replace <em>at most one</em> longest contiguous sequence of all-zero <code>0</code> groups with <code>::</code>. Using <code>::</code> twice in the same address (e.g., <code>2001::8::1</code>) is strictly illegal because a parser cannot tell how many zero groups belong to each gap!</li>
+</ol>
 
+<figure class="visual-figure" role="group" aria-label="IPv6 128-bit Global Unicast hierarchy and compression steps">
+<div class="visual-frame"><svg viewBox="0 0 820 220" role="img" aria-label="IPv6 128-bit Address Allocation and Zero Compression Rules">
+  <text style="font-size:14px;" x="410" y="22" class="vdark" font-weight="bold" font-size="14">IPv6 128-Bit Global Unicast Hierarchy (2000::/3) &amp; Zero-Compression Pipeline</text>
+
+  <!-- 128-bit bar -->
+  <g transform="translate(30, 42)">
+    <rect x="0" y="0" width="260" height="46" rx="5" fill="#702d3c"/>
+    <text style="font-size:11.5px;" x="130" y="17" class="vtext" font-weight="bold" font-size="11.5">Global Routing Prefix (48 bits)</text>
+    <text style="font-size:10px;" x="130" y="34" class="vtext" font-size="10">001 + ISP Block (45b)</text>
+
+    <rect x="264" y="0" width="136" height="46" rx="5" fill="#2f7a53"/>
+    <text style="font-size:11.5px;" x="332" y="17" class="vtext" font-weight="bold" font-size="11.5">Subnet ID (16 bits)</text>
+    <text style="font-size:10px;" x="332" y="34" class="vtext" font-size="10">65,536 LANs</text>
+
+    <rect x="404" y="0" width="356" height="46" rx="5" fill="#eadbd1" stroke="#986b60" stroke-width="1.4"/>
+    <text style="font-size:11.5px;" x="582" y="17" class="vdark" font-weight="bold" font-size="11.5">Interface ID (64 bits — Modified EUI-64 / Random)</text>
+    <text style="font-size:10px;" x="582" y="34" class="vnote" font-size="10">48-bit MAC + 0xFFFE + Flip 7th U/L Bit</text>
+  </g>
+
+  <!-- Compression Steps -->
+  <rect x="30" y="106" width="760" height="98" rx="8" fill="#fbf6ee" stroke="#b88d78" stroke-width="1.3"/>
+  <text style="font-size:12px;" x="410" y="126" class="vdark" font-weight="bold" font-size="12">RFC 5952 Canonical Shortening Rules (Single :: Only!)</text>
+  <text style="font-size:11.5px;" x="410" y="150" class="vdark" font-family="'JetBrains Mono', monospace" font-size="11.5">Full (128b):  2001 : 0DB8 : 0000 : 0000 : 0008 : 0800 : 200C : 417A</text>
+  <text style="font-size:11.5px;" x="410" y="171" class="vnote" font-family="'JetBrains Mono', monospace" font-size="11.5">1. Drop Leading Zeros: 2001 : DB8 : 0 : 0 : 8 : 800 : 200C : 417A</text>
+  <text style="font-size:12px;" x="410" y="192" class="vlabel" font-family="'JetBrains Mono', monospace" font-size="12" text-anchor="middle">2. Single :: Zero Compress: 2001:DB8::8:800:200C:417A</text>
+</svg></div>
+<figcaption>IPv6 Global Unicast structure (48b Global Routing Prefix + 16b Subnet ID + 64b Interface ID) and two-step RFC 5952 compression.</figcaption>
+</figure>
+
+<h3 class="subsection-title">IPv6 Address Categories (No Broadcast Address!)</h3>
+<p>IPv6 deliberately eliminates IPv4-style broadcast addresses (which caused LAN-wide CPU interrupts) and partitions addresses into three clean operational scopes:</p>
 <div class="table-wrap"><table>
-<tr><th>Comparison Criterion</th><th>IPv4 Header</th><th>IPv6 Header</th></tr>
-<tr><td>Address Size &amp; Base Length</td><td>32-bit; variable 20–60 bytes</td><td>128-bit; fixed 40 bytes (8 fields total)</td></tr>
-<tr><td>Header Checksum</td><td>Included (recomputed at every router!)</td><td><strong>Removed</strong> (handled by Link &amp; Transport layers)</td></tr>
-<tr><td>Fragmentation</td><td>Routers OR Source may fragment</td><td><strong>Source-only</strong> via Fragment Extension Header (MTU discovery)</td></tr>
-<tr><td>Options</td><td>Inside base header (<code>IHL &gt; 5</code>)</td><td>Moved cleanly to chained <strong>Next Header</strong> Extension Headers</td></tr>
+<tr><th>Address Category</th><th>Prefix / Scope</th><th>Operational Semantics &amp; Examples</th></tr>
+<tr><td><strong>Global Unicast</strong></td><td><code>2000::/3</code></td><td>Globally routable Internet addresses (<code>48b</code> ISP/site prefix + <code>16b</code> subnet ID + <code>64b</code> interface ID).</td></tr>
+<tr><td><strong>Link-Local Unicast</strong></td><td><code>FE80::/10</code></td><td>Auto-configured on every IPv6 interface (<code>SLAAC</code>); valid only on one physical link; routers never forward!</td></tr>
+<tr><td><strong>Unique-Local Unicast</strong></td><td><code>FC00::/7</code> (<code>FD00::/8</code>)</td><td>Private intranet addresses analogous to RFC 1918 (<code>10/8</code>, <code>192.168/16</code>), not routed on public Internet.</td></tr>
+<tr><td><strong>Special Unicast</strong></td><td><code>::/128</code>, <code>::1/128</code></td><td><code>::/128</code> = Unspecified (DHCP/DAD source); <code>::1/128</code> = Loopback (replaces <code>127.0.0.1</code>).</td></tr>
+<tr><td><strong>Anycast</strong></td><td>Allocated from Unicast pool</td><td>Shared address assigned to multiple topological replica servers; router delivers packet to the <em>nearest</em> one (e.g., DNS Root mirrors).</td></tr>
+<tr><td><strong>Multicast</strong></td><td><code>FF00::/8</code></td><td>One-to-many group delivery (<code>FF02::1</code> = All Link-Local Nodes replacing LAN broadcast; <code>FF02::2</code> = All Routers).</td></tr>
 </table></div>
 
 <div class="deepwalk" id="dw-ipv6-compress">
-<h3 class="subsection-title">Step-by-step IPv6 compression &amp; Next-Header chaining</h3>
-<div class="step"><strong>Zero Compression Rules:</strong> (1) Drop leading zeros inside each 16-bit block (<code>0DB8</code> &rarr; <code>DB8</code>, <code>0000</code> &rarr; <code>0</code>); (2) Replace <strong>at most one</strong> contiguous run of <code>0</code> blocks with <code>::</code>. Thus <code>FE80:0000:0000:0000:0202:B3FF:FE1E:8329</code> becomes \(\mathbf{FE80::202:B3FF:FE1E:8329}\).</div>
-<div class="step"><strong>Extension Header Order (RFC 8200):</strong> Base Header (<code>Next Header = 0</code> Hop-by-Hop) &rarr; Routing (<code>43</code>) &rarr; Fragment (<code>44</code>) &rarr; Authentication AH (<code>51</code>) / ESP (<code>50</code>) &rarr; TCP (<code>6</code>) or UDP (<code>17</code>).</div>
+<h3 class="subsection-title">Step-by-step worked examples: IPv6 Compression, Expansion &amp; Modified EUI-64</h3>
+<div class="step"><strong>1. Compress <code>FE80:0000:0000:0000:0202:B3FF:FE1E:8329</code> and <code>FF01:0000:0000:0000:0000:0000:0000:0101</code>:</strong>
+<ul>
+<li>Drop leading zeros: <code>FE80:0:0:0:202:B3FF:FE1E:8329</code> &rarr; compress the zero run &rArr; <strong><code>FE80::202:B3FF:FE1E:8329</code></strong>.</li>
+<li>Drop leading zeros: <code>FF01:0:0:0:0:0:0:101</code> &rarr; compress six zeros &rArr; <strong><code>FF01::101</code></strong>.</li>
+</ul></div>
+<div class="step"><strong>2. Expand <code>2001:DB8:0:A::1</code> back to 128 bits:</strong>
+Count explicit groups (<code>2001, DB8, 0, A</code> = 4 on left; <code>1</code> = 1 on right &rArr; 5 groups visible, so <code>::</code> represents \(8 - 5 = 3\) zero blocks!). Pad each to 4 digits &rArr; <strong><code>2001:0DB8:0000:000A:0000:0000:0000:0001</code></strong>.</div>
+<div class="step"><strong>3. Derive 64-bit EUI-64 Interface ID from 48-bit MAC <code>00:1A:2B:3C:4D:5E</code>:</strong>
+<ul>
+<li>Split MAC in half and insert <code>FF:FE</code> in the middle: <code>001A:2BFF:FE3C:4D5E</code>.</li>
+<li>Invert the 7th bit (Universal/Local bit) of the first byte (<code>00</code> = <code>00000000</code> &rarr; <code>00000010</code> = <code>02</code>):</li>
+<li>Resulting Link-Local Address: <strong><code>FE80::021A:2BFF:FE3C:4D5E</code></strong> (canonical <code>FE80::21A:2BFF:FE3C:4D5E</code>).</li>
+</ul></div>
+</div>
+
+<div class="pyq"><div class="meta">PYQ &middot; SEE 2025(O) Q2a (6m) &amp; Forouzan Ch. 22</div>
+<h4>Compare IPv4 and IPv6 address notation, state the compression rules with examples, and classify Unicast, Anycast, and Multicast addresses in IPv6.</h4>
+<p><strong>Model Exam Answer:</strong></p>
+<p><strong>1. Notation Contrast:</strong> IPv4 uses 32 bits written as 4 decimal octets (<code>192.168.1.1</code>), whereas IPv6 uses 128 bits written as 8 colon-separated 16-bit hexadecimal groups (<code>2001:0DB8::1</code>). Leading zeros inside any group are dropped, and at most one contiguous run of zero groups compresses to <code>::</code> (RFC 5952).</p>
+<p><strong>2. Three Address Types:</strong> <em>Unicast</em> identifies a single interface (Global <code>2000::/3</code>, Link-Local <code>FE80::/10</code>, Unique-Local <code>FC00::/7</code>); <em>Anycast</em> assigns one address to multiple distributed servers so packets reach the topologically closest instance; <em>Multicast</em> (<code>FF00::/8</code>) delivers packets to subscribed groups simultaneously, completely replacing IPv4 broadcasts.</p>
 </div>
 </section>
-      <section class="note-section" id="ipv6-transition">
-<div class="kicker">Incremental Internet migration</div>
-<h2 class="section-title">3. Transition strategies from IPv4 to IPv6</h2>
-<figure class="visual-figure" role="group" aria-label="Three IPv4-to-IPv6 transition architectures"><div class="visual-frame"><svg viewBox="0 0 820 155" role="img" aria-label="Dual Stack, 6in4 Tunneling, and NAT64 Header Translation">
-<g fill="#702d3c" stroke="#4b2028" stroke-width="1.4">
-<rect x="25" y="25" width="235" height="105" rx="9"/><rect x="292" y="25" width="235" height="105" rx="9"/><rect x="560" y="25" width="235" height="105" rx="9" fill="#55715e" stroke="#364b3d"/>
-</g>
-<g class="vtext" font-size="12.5">
-<text x="142" y="50" font-weight="bold">1. Dual Stack Nodes</text><text x="142" y="75">Run IPv4 + IPv6 stacks</text><text x="142" y="98">Choose stack via DNS A/AAAA</text>
-<text x="410" y="50" font-weight="bold">2. Tunneling (6in4)</text><text x="410" y="75">Encapsulate IPv6 packet inside</text><text x="410" y="98">IPv4 payload (Proto = 41)</text>
-<text x="677" y="50" font-weight="bold">3. Header Translation</text><text x="677" y="75">Translate IPv6 &lt;-&gt; IPv4 header</text><text x="677" y="98">at NAT64 border gateway</text>
-</g>
-</svg></div><figcaption>Three coexistence mechanisms letting IPv6 islands communicate across legacy IPv4 infrastructure.</figcaption></figure>
+      <section class="note-section" id="ipv6-header-transition">
+<div class="kicker">Forouzan Ch. 22.2 &amp; Ch. 22.4 &middot; Fixed 8-field layout, RFC 8200 chaining &amp; migration</div>
+<h2 class="section-title">3. IPv6 40-byte header, extension headers &amp; transition strategies</h2>
+<p>To enable high-speed hardware forwarding in core optical routers, IPv6 replaces IPv4's variable 20–60 byte header (14 fields) with a streamlined <strong>fixed 40-byte base header containing just 8 fields</strong>:</p>
 
-<div class="pyq"><div class="meta">PYQ · SEE Feb 2024 Q7a (8m), Feb/Mar 2025 Q7b/8b/8c (10+7+3m) &amp; Jan 2026 Q7a/c/8b</div>
-<h4>Discuss the three strategies for transitioning from IPv4 to IPv6, and contrast fragmentation in IPv4 vs IPv6.</h4>
-<p><strong>Solutions:</strong> (1) <strong>Dual Stack:</strong> Host/router supports both protocols simultaneously until target DNS proves compatibility; (2) <strong>Tunneling:</strong> Two IPv6 islands traverse an IPv4-only core by wrapping the IPv6 datagram as payload inside an IPv4 packet with <code>Protocol = 41</code>; (3) <strong>Header Translation:</strong> When an IPv6 sender communicates with an IPv4-only host, an intermediate gateway strips IPv6 fields and synthesizes an IPv4 header. <strong>Fragmentation Contrast:</strong> IPv4 routers fragment mid-path if packet &gt; link MTU; IPv6 forbids router fragmentation (routers return ICMPv6 <em>Packet Too Big</em>, forcing source Path MTU adjustment).</p>
-</div>
-</section>
-      <section class="note-section" id="transport-intro">
-<div class="kicker">Process-to-process sockets &amp; basic flow control</div>
-<h2 class="section-title">4. Transport layer services &amp; Stop-and-Wait protocol</h2>
-<p>While the Network layer delivers packets <em>host-to-host</em> (via IP), the <strong>Transport layer</strong> delivers segments <strong>process-to-process</strong> using 16-bit <strong>port numbers</strong> (<code>0–1023</code> Well-Known, <code>1024–49151</code> Registered, <code>49152–65535</code> Ephemeral). A unique communication endpoint is a <strong>socket address</strong> <code>(IP, Port)</code>.</p>
+<figure class="visual-figure" role="group" aria-label="Fixed 40-byte IPv6 base header and extension header chaining">
+<div class="visual-frame"><svg viewBox="0 0 820 265" role="img" aria-label="Fixed 40-byte IPv6 Base Header and Next-Header Extension Chaining">
+  <defs>
+    <marker id="u4i6_arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#2f7a53"/>
+    </marker>
+  </defs>
+  <text style="font-size:14px;" x="410" y="20" class="vdark" font-weight="bold" font-size="14">Fixed 40-Byte IPv6 Base Header (8 Fields) &amp; Extension Header Chaining</text>
 
-<div class="formula math-equation"><div class="equation-heading">Stop-and-Wait efficiency (Link utilization U)</div><div class="math-render">\[U = \frac{T_{fr}}{T_{fr} + 2 T_p} = \frac{1}{1 + 2a},\qquad\text{where } a = \frac{T_p}{T_{fr}}\]</div></div>
+  <!-- Base Header 40B -->
+  <g transform="translate(30, 34)">
+    <rect x="0" y="0" width="110" height="34" fill="#702d3c" stroke="#4b2028"/><text style="font-size:11.5px;" x="55" y="17" class="vtext" font-size="11.5">Ver=6 (4b)</text>
+    <rect x="110" y="0" width="180" height="34" fill="#702d3c" stroke="#4b2028"/><text style="font-size:11.5px;" x="200" y="17" class="vtext" font-size="11.5">Traffic Class (8b)</text>
+    <rect x="290" y="0" width="470" height="34" fill="#702d3c" stroke="#4b2028"/><text style="font-size:11.5px;" x="525" y="17" class="vtext" font-size="11.5">Flow Label (20 bits — QoS Stream ID)</text>
 
-<div class="deepwalk" id="dw-stop-wait">
-<h3 class="subsection-title">Step-by-step worked numerical: Stop-and-Wait utilization &amp; ARQ recovery</h3>
-<p>Sender sends <code>1000-byte</code> (<code>8000-bit</code>) packets over a <code>10 Mbps</code> link of length <code>3000 km</code> (\(v=2\times 10^8\text{ m/s}\)):</p>
-<div class="step"><strong>Step 1 — Transmission &amp; Propagation Delays:</strong> \(T_{fr} = \frac{8000}{10^7} = 0.8\text{ ms}\);\quad \(T_p = \frac{3\times 10^6}{2\times 10^8} = 15\text{ ms}\).</div>
-<div class="step"><strong>Step 2 — Utilization \(U\):</strong> RTT \(= 2T_p = 30\text{ ms}\). So \(U = \frac{0.8}{0.8 + 30} = \frac{0.8}{30.8} \approx \mathbf{2.6\%}\)!</div>
-<div class="result"><strong>Why Pipelining Is Essential:</strong> Stop-and-Wait leaves the <code>10 Mbps</code> fiber idle <code>97.4%</code> of the time waiting for ACKs!</div>
-</div>
+    <rect x="0" y="34" width="380" height="34" fill="#2f7a53" stroke="#1e4f35"/><text style="font-size:11.5px;" x="190" y="51" class="vtext" font-size="11.5">Payload Length (16 bits — Excl. 40B Header)</text>
+    <rect x="380" y="34" width="190" height="34" fill="#2f7a53" stroke="#1e4f35"/><text style="font-size:11.5px;" x="475" y="51" class="vtext" font-size="11.5">Next Header (8b)</text>
+    <rect x="570" y="34" width="190" height="34" fill="#2f7a53" stroke="#1e4f35"/><text style="font-size:11.5px;" x="665" y="51" class="vtext" font-size="11.5">Hop Limit (8b)</text>
 
-<div class="pyq"><div class="meta">PYQ · SEE Feb 2024 Q7b, 8b, 8c &amp; Jan 2026 Q7b, 8c (6–8m)</div>
-<h4>Explain process-to-process communication &amp; Stop-and-Wait protocol behavior with flow diagram.</h4>
-<p>Show how sender buffers <code>Packet_i</code>, transmits with 1-bit alternating <code>seqNo (0/1)</code>, starts a retransmission timer, and discards duplicates at receiver via <code>ackNo = (R_n + 1) mod 2</code> if ACKs get lost, ensuring in-order delivery without silent loss.</p>
-</div>
-</section>
-      <section class="note-section" id="arq-sliding">
-<div class="kicker">Pipelined transport reliability &amp; window bounds</div>
-<h2 class="section-title">5. Go-Back-N, Selective Repeat &amp; Piggybacking</h2>
+    <rect x="0" y="68" width="760" height="36" fill="#eadbd1" stroke="#b88d78"/><text style="font-size:12px;" x="380" y="86" class="vdark" font-size="12">Source IPv6 Address (128 bits = 16 bytes)</text>
+    <rect x="0" y="104" width="760" height="36" fill="#eadbd1" stroke="#b88d78"/><text style="font-size:12px;" x="380" y="122" class="vdark" font-size="12">Destination IPv6 Address (128 bits = 16 bytes)</text>
+  </g>
+
+  <!-- Chaining Bar -->
+  <rect x="30" y="188" width="760" height="62" rx="8" fill="#fbf6ee" stroke="#b88d78"/>
+  <text style="font-size:11.5px;" x="410" y="205" class="vdark" font-weight="bold" font-size="11.5">Next-Header Extension Chain (Zero Checksum, Zero Router Fragmentation!)</text>
+  <rect x="45" y="216" width="150" height="26" rx="4" fill="#702d3c"/><text style="font-size:10px;" x="120" y="229" class="vtext" font-size="10">Base Hdr (NH = 43)</text>
+  <line x1="195" y1="229" x2="225" y2="229" stroke="#2f7a53" stroke-width="2" marker-end="url(#u4i6_arr)"/>
+  <rect x="230" y="216" width="150" height="26" rx="4" fill="#2f7a53"/><text style="font-size:10px;" x="305" y="229" class="vtext" font-size="10">Routing Ext (NH = 44)</text>
+  <line x1="380" y1="229" x2="410" y2="229" stroke="#2f7a53" stroke-width="2" marker-end="url(#u4i6_arr)"/>
+  <rect x="415" y="216" width="150" height="26" rx="4" fill="#2f7a53"/><text style="font-size:10px;" x="490" y="229" class="vtext" font-size="10">Fragment Ext (NH = 6)</text>
+  <line x1="565" y1="229" x2="595" y2="229" stroke="#2f7a53" stroke-width="2" marker-end="url(#u4i6_arr)"/>
+  <rect x="600" y="216" width="175" height="26" rx="4" fill="#d7e6dc" stroke="#2f7a53"/><text style="font-size:10px;" x="687" y="229" class="vdark" font-size="10">TCP Segment + Data</text>
+</svg></div>
+<figcaption>Fixed 40-byte IPv6 base header (8 fields) chaining optional Extension Headers via Next Header values (e.g. Routing 43 -> Fragment 44 -> TCP 6).</figcaption>
+</figure>
+
 <div class="table-wrap"><table>
-<tr><th>Protocol</th><th>Sender Window \(W_s\)</th><th>Receiver Window \(W_r\)</th><th>Packet Loss Handling &amp; Max Window Proof</th></tr>
-<tr><td><strong>Stop-and-Wait</strong></td><td>\(1\)</td><td>\(1\)</td><td>Wait ACK for every packet (\(2^{1}-1=1\))</td></tr>
-<tr><td><strong>Go-Back-N (GBN)</strong></td><td>\(\mathbf{2^m - 1}\)</td><td>\(1\) (strict FIFO)</td><td>Timeout resends <em>entire unacknowledged window</em>; \(W_s &lt; 2^m\) avoids ACK wraparound!</td></tr>
-<tr><td><strong>Selective Repeat (SR)</strong></td><td>\(\mathbf{2^{m-1}}\)</td><td>\(\mathbf{2^{m-1}}\)</td><td>Out-of-order packets buffered; only lost packet resent; \(W_s + W_r \le 2^m \implies W \le 2^{m-1}\)!</td></tr>
+<tr><th>Comparison Criterion</th><th>IPv4 Header (RFC 791)</th><th>IPv6 Base Header (RFC 8200)</th></tr>
+<tr><td><strong>Address Length</strong></td><td>32 bits (4 bytes)</td><td><strong>128 bits (16 bytes)</strong></td></tr>
+<tr><td><strong>Header Size &amp; Fields</strong></td><td>Variable 20–60 bytes (14 fields + inline Options)</td><td><strong>Fixed 40 bytes (8 fields)</strong>; faster hardware parsing!</td></tr>
+<tr><td><strong>Header Checksum</strong></td><td>16-bit checksum recomputed at <em>every router hop</em></td><td><strong>Completely removed</strong> (rely on L2 CRC + mandatory L4 checksum)</td></tr>
+<tr><td><strong>Fragmentation</strong></td><td>Performed by <em>both</em> source and intermediate routers</td><td><strong>Source-only</strong> via Fragment Extension Header (routers drop &amp; return ICMPv6 <em>Packet Too Big</em>; min link MTU = <code>1280 B</code>)</td></tr>
+<tr><td><strong>QoS / Flow Support</strong></td><td>8-bit ToS (<code>DSCP/ECN</code>) only</td><td>8-bit <strong>Traffic Class</strong> + 20-bit <strong>Flow Label</strong> for per-stream routing</td></tr>
+<tr><td><strong>Options &amp; Protocol</strong></td><td><code>Protocol (8b)</code> + inline <code>Options</code></td><td><strong><code>Next Header (8b)</code></strong> daisy-chains optional Extension Headers</td></tr>
 </table></div>
-<p><strong>Piggybacking:</strong> In bidirectional full-duplex streams, rather than burning an entire empty header just to send an ACK, the host waits briefly for outgoing reverse data and attaches the <code>ACK</code> number inside that data packet's header.</p>
 
-<figure class="visual-figure" role="group" aria-label="Sequence wraparound failure diagram for GBN and Selective Repeat"><div class="visual-frame"><svg viewBox="0 0 820 155" role="img" aria-label="Sequence space m=2 showing safe window vs ambiguous wraparound">
-<g fill="#d7e6dc" stroke="#55715e" stroke-width="1.5">
-<rect x="35" y="38" width="85" height="44" rx="6"/><rect x="125" y="38" width="85" height="44" rx="6"/><rect x="215" y="38" width="85" height="44" rx="6"/>
-</g>
-<rect x="305" y="38" width="85" height="44" rx="6" fill="#f8e9e5" stroke="#9a3d3b" stroke-dasharray="5 4"/>
-<g fill="#d7e6dc" stroke="#55715e" stroke-width="1.5">
-<rect x="445" y="38" width="85" height="44" rx="6"/><rect x="535" y="38" width="85" height="44" rx="6"/>
-</g>
-<rect x="625" y="38" width="85" height="44" rx="6" fill="#f8e9e5" stroke="#9a3d3b" stroke-dasharray="5 4"/>
-<rect x="715" y="38" width="85" height="44" rx="6" fill="#f8e9e5" stroke="#9a3d3b" stroke-dasharray="5 4"/>
-<g class="vdark" font-size="13"><text x="77" y="60">Seq 0</text><text x="167" y="60">Seq 1</text><text x="257" y="60">Seq 2</text><text x="347" y="60">Seq 3 (guard)</text>
-<text x="487" y="60">Seq 0</text><text x="577" y="60">Seq 1</text><text x="667" y="60">Seq 2 (Rx)</text><text x="757" y="60">Seq 3 (Rx)</text></g>
-<text x="212" y="114" class="vlabel" text-anchor="middle">GBN (m=2): Max Ws = 2^2 - 1 = 3</text>
-<text x="622" y="114" class="vlabel" text-anchor="middle">SR (m=2): Max Ws = Wr = 2^(2-1) = 2</text>
-</svg></div><figcaption>Sequence-number space separation for m = 2 (seq numbers 0, 1, 2, 3): leaving unused slots prevents new packets from colliding with retransmitted old packets.</figcaption></figure>
+<h3 class="subsection-title">Extension Headers (RFC 8200 Strict Ordering) &amp; Transition Strategies</h3>
+<p>Rather than bloating every router packet check with variable options, IPv6 places rarely needed features inside <strong>Extension Headers</strong> processed only when requested, chained in strict RFC 8200 order via <code>Next Header</code>: <strong>Hop-by-Hop Options (<code>0</code>)</strong> (inspected by every hop) &rarr; <strong>Destination Options (<code>60</code>)</strong> &rarr; <strong>Routing (<code>43</code>)</strong> &rarr; <strong>Fragment (<code>44</code>)</strong> (4-byte Ident + Offset + <code>M</code> flag, source-only!) &rarr; <strong>Authentication Header AH (<code>51</code>) / ESP (<code>50</code>)</strong> &rarr; Upper Layer <strong>TCP (<code>6</code>) / UDP (<code>17</code>) / ICMPv6 (<code>58</code>)</strong>.</p>
+<p>Because the global Internet cannot swap from IPv4 to IPv6 instantaneously, the IETF standardized three coexistence &amp; migration mechanisms:</p>
+<ul>
+<li><strong>1. Dual Stack (RFC 4213):</strong> Hosts and routers simultaneously execute complete IPv4 and IPv6 protocol stacks on the same interfaces. Applications query DNS for both <code>AAAA</code> (IPv6) and <code>A</code> (IPv4) records, preferring IPv6 via <em>Happy Eyeballs</em> and falling back cleanly to IPv4 if needed.</li>
+<li><strong>2. Tunneling (<code>6in4</code> / <code>6to4</code> / Teredo):</strong> Bridges two isolated IPv6 islands across an IPv4-only transit backbone. The ingress border router encapsulates the entire 40B+ IPv6 datagram directly as payload inside an IPv4 packet carrying <strong><code>Protocol = 41</code></strong>; the egress router strips the outer IPv4 header and resumes native IPv6 forwarding.</li>
+<li><strong>3. Header Translation (<code>NAT64</code> / <code>SIIT</code>):</strong> Required when an IPv6-only client must reach a legacy IPv4-only server that lacks an IPv6 stack. A border translator rewrites IPv6 headers into synthesized IPv4 headers (converting 128-bit &harr; 32-bit addresses via embedded prefixes and translating ICMPv6 &harr; ICMPv4), though some header metadata (like Flow Label) cannot survive translation.</li>
+</ul>
 
-<div class="deepwalk" id="dw-gbn-sr-proof">
-<h3 class="subsection-title">Detailed PYQ solutions: Window Size Proofs (<code>m = 2</code>) — Jan 2026 Q8a &amp; CIE PYQs (6–8m)</h3>
-<div class="step"><strong>1. Why GBN requires \(W_s &lt; 2^m\) (<code>m = 2</code>, sequence space <code>{0,1,2,3}</code>):</strong>
-Suppose wrongly we use \(W_s = 2^2 = 4\). Sender sends <code>0, 1, 2, 3</code>, Receiver accepts all 4 and advances \(R_n\) back around to <code>0</code> (<code>ACK 0</code>). If ALL ACKs are lost, Sender times out and resends old packet <code>0</code>. Receiver is expecting <em>new</em> packet <code>0</code>, so it silently accepts the stale duplicate as new data! Keeping \(W_s \le 3\) leaves <code>Seq 3</code> impossible for the new window, guaranteeing old <code>0..2</code> vs new <code>3</code> never collide!</div>
-<div class="step"><strong>2. Why Selective Repeat requires \(W_s \le 2^{m-1}\) (<code>m = 2</code>, \(W_s = W_r = 2\)):</strong>
-If \(W_s = W_r = 3\) with <code>m=2</code>, Sender sends <code>0, 1, 2</code>; Receiver accepts all and slides receive window to accept <code>{3, 0, 1}</code>. If all ACKs are lost, Sender resends <code>0</code> &mdash; and Receiver mistakes old <code>0</code> for new <code>0</code> because <code>{3, 0, 1}</code> overlaps old <code>{0, 1, 2}</code>! Halving to \(W_s + W_r \le 2^m \implies W_s = W_r = 2\) keeps Sender <code>{0, 1}</code> disjoint from advanced Receiver <code>{2, 3}</code>!</div>
+<figure class="visual-figure" role="group" aria-label="Dual Stack, 6in4 Tunneling, and NAT64 Header Translation">
+<div class="visual-frame"><svg viewBox="0 0 820 205" role="img" aria-label="IPv4-to-IPv6 Transition Strategies: Dual Stack, 6in4 Tunneling, and NAT64 Translation">
+  <text style="font-size:14px;" x="410" y="22" class="vdark" font-weight="bold" font-size="14">IPv4-to-IPv6 Migration Architectures: Dual Stack, 6in4 Tunneling &amp; Header Translation</text>
+
+  <!-- 1. Dual Stack -->
+  <rect x="20" y="40" width="245" height="150" rx="8" fill="#fbf6ee" stroke="#b88d78" stroke-width="1.3"/>
+  <text style="font-size:12px;" x="142" y="59" class="vdark" font-weight="bold" font-size="12">1. Dual Stack (RFC 4213)</text>
+  <rect x="50" y="72" width="185" height="26" rx="4" fill="#702d3c"/><text style="font-size:10.5px;" x="142" y="85" class="vtext" font-size="10.5">Application (DNS A &amp; AAAA)</text>
+  <rect x="50" y="104" width="88" height="32" rx="4" fill="#2f7a53"/><text style="font-size:10.5px;" x="94" y="120" class="vtext" font-size="10.5">IPv6 Stack</text>
+  <rect x="147" y="104" width="88" height="32" rx="4" fill="#eadbd1" stroke="#986b60"/><text style="font-size:10.5px;" x="191" y="120" class="vdark" font-size="10.5">IPv4 Stack</text>
+  <text style="font-size:10px;" x="142" y="158" class="vnote" font-size="10">Uses IPv6 if target has AAAA;</text>
+  <text style="font-size:10px;" x="142" y="173" class="vnote" font-size="10">falls back cleanly to IPv4</text>
+
+  <!-- 2. Tunneling 6in4 -->
+  <rect x="287" y="40" width="245" height="150" rx="8" fill="#d7e6dc" stroke="#2f7a53" stroke-width="1.3"/>
+  <text style="font-size:12px;" x="410" y="59" class="vdark" font-weight="bold" font-size="12">2. Tunneling (6in4 Encapsulation)</text>
+  <rect x="307" y="75" width="205" height="58" rx="5" fill="#fffdf9" stroke="#702d3c" stroke-width="1.5"/>
+  <rect x="315" y="83" width="66" height="42" rx="3" fill="#702d3c"/><text style="font-size:9.5px;" x="348" y="104" class="vtext" font-size="9.5">IPv4 (P=41)</text>
+  <rect x="385" y="83" width="120" height="42" rx="3" fill="#2f7a53"/><text style="font-size:10px;" x="445" y="104" class="vtext" font-size="10">Entire IPv6 Pkt</text>
+  <text style="font-size:10px;" x="410" y="156" class="vdark" font-size="10">Two IPv6 islands cross IPv4 core;</text>
+  <text style="font-size:10px;" x="410" y="172" class="vnote" font-size="10">IPv4 header Protocol = 41</text>
+
+  <!-- 3. Header Translation -->
+  <rect x="555" y="40" width="245" height="150" rx="8" fill="#fbf6ee" stroke="#b88d78" stroke-width="1.3"/>
+  <text style="font-size:12px;" x="677" y="59" class="vdark" font-weight="bold" font-size="12">3. Header Translation (NAT64)</text>
+  <rect x="572" y="78" width="65" height="36" rx="4" fill="#2f7a53"/><text style="font-size:10px;" x="604" y="96" class="vtext" font-size="10">IPv6 Hdr</text>
+  <rect x="646" y="75" width="62" height="42" rx="5" fill="#702d3c"/><text style="font-size:9.5px;" x="677" y="96" class="vtext" font-size="9.5">NAT64</text>
+  <rect x="717" y="78" width="66" height="36" rx="4" fill="#eadbd1" stroke="#986b60"/><text style="font-size:10px;" x="750" y="96" class="vdark" font-size="10">IPv4 Hdr</text>
+  <text style="font-size:10px;" x="677" y="146" class="vnote" font-size="10">IPv6-only host talks directly</text>
+  <text style="font-size:10px;" x="677" y="162" class="vnote" font-size="10">to legacy IPv4-only server</text>
+</svg></div>
+<figcaption>Three IPv4-to-IPv6 migration mechanisms: Dual Stack endpoints, 6in4 encapsulated tunneling across IPv4 transit cores (Proto=41), and NAT64 header translation.</figcaption>
+</figure>
+
+<div class="pyq"><div class="meta">PYQ &middot; SEE Feb 2024 Q7a (8m), Feb/Mar 2025 Q8b/8c (7+3m) &amp; Jan 2026 Q7a/7c (8+4m)</div>
+<h4>Illustrate the IPv6 datagram header format, explain each field and Extension Header chaining, and contrast IPv4 vs IPv6 headers and fragmentation.</h4>
+<p><strong>Model Exam Answer:</strong></p>
+<p><strong>1. IPv6 40-Byte Header Fields:</strong> Draw the 8-field diagram: <em>Version (4b=6)</em>, <em>Traffic Class (8b QoS/ECN)</em>, <em>Flow Label (20b stream ID)</em>, <em>Payload Length (16b post-40B bytes)</em>, <em>Next Header (8b identifies extension/L4 header)</em>, <em>Hop Limit (8b decremented per router)</em>, <em>Source Address (128b)</em>, <em>Destination Address (128b)</em>.</p>
+<p><strong>2. Extension Headers:</strong> Optional headers (Hop-by-Hop <code>0</code>, Routing <code>43</code>, Fragment <code>44</code>, AH/ESP <code>51/50</code>) chain cleanly between Base Header and TCP/UDP payload via <code>Next Header</code>, sparing intermediate routers from inspecting optional fields.</p>
+<p><strong>3. IPv4 vs IPv6 &amp; Fragmentation:</strong> IPv6 replaces IPv4's variable 20–60B header with fixed 40B, eliminates per-hop Header Checksum (delegated to L2/L4), and forbids intermediate router fragmentation—routers drop oversized IPv6 packets and return ICMPv6 <em>Packet Too Big</em> so only the source fragments via the Fragment Extension Header after Path MTU Discovery.</p>
+</div>
+
+<div class="pyq"><div class="meta">PYQ &middot; SEE Jan 2026 Q8b (6m), Feb/Mar 2025 Q7b (10m), CIE-2 Q3b (10m) &amp; Jan 2023 Q2b</div>
+<h4>Discuss the three strategies to achieve transition from IPv4 to IPv6 with neat diagrams.</h4>
+<p><strong>Model Exam Answer:</strong></p>
+<p><strong>1. Dual Stack:</strong> Nodes implement both IPv4 and IPv6 stacks concurrently, resolving <code>AAAA</code> and <code>A</code> DNS records and selecting IPv6 whenever end-to-end IPv6 reachability exists while falling back to IPv4 for legacy hosts.</p>
+<p><strong>2. Tunneling (<code>6in4</code>):</strong> When two IPv6 domains communicate across an IPv4-only core, the ingress edge router wraps the entire IPv6 datagram inside an IPv4 packet (<code>Protocol = 41</code>), routes it across the IPv4 cloud, and decapsulates it at the egress tunnel endpoint.</p>
+<p><strong>3. Header Translation (<code>NAT64</code>):</strong> When an IPv6-only node communicates directly with an IPv4-only host, a border translator strips the 40-byte IPv6 header and synthesizes an equivalent 20-byte IPv4 header (mapping addresses, Hop Limit &harr; TTL, and computing IPv4 checksums).</p>
+</div>
+</section>
+      <section class="note-section" id="transport-services-udp">
+<div class="kicker">Forouzan Ch. 23 &amp; Ch. 24.1–24.2 &middot; Sockets, 2/4-tuple demultiplexing &amp; 16-bit UDP pseudo-header</div>
+<h2 class="section-title">4. Transport layer services, ports &amp; User Datagram Protocol (UDP)</h2>
+<p>While IP delivers datagrams <em>host-to-host</em>, dozens of applications (browser tabs, SSH shells, DNS lookups, music streams) run concurrently on a single host. The <strong>Transport Layer</strong> achieves <strong>process-to-process delivery</strong> using 16-bit <strong>Port Numbers</strong> (<code>0</code> to <code>65,535</code>):</p>
+<ul>
+<li><strong>Well-Known Ports (<code>0 – 1023</code>):</strong> Strictly controlled by IANA for universal server daemons (<code>20/21</code> FTP, <code>22</code> SSH, <code>25</code> SMTP, <code>53</code> DNS, <code>67/68</code> DHCP, <code>80</code> HTTP, <code>110</code> POP3, <code>143</code> IMAP, <code>443</code> HTTPS).</li>
+<li><strong>Registered Ports (<code>1024 – 49,151</code>):</strong> Registered by vendors (<code>3306</code> MySQL, <code>5432</code> PostgreSQL, <code>8080</code> HTTP-Alt).</li>
+<li><strong>Dynamic / Ephemeral Ports (<code>49,152 – 65,535</code>):</strong> Temporary client-side source ports dynamically assigned per outbound session by the OS kernel.</li>
+</ul>
+<p><strong>Multiplexing &amp; Demultiplexing:</strong> At the sender, the Transport layer collects payloads from multiple app sockets, attaches transport headers with source/destination ports, and passes segments to IP (<strong>multiplexing</strong>). At the receiver, it inspects incoming port numbers to route segments to the exact destination socket (<strong>demultiplexing</strong>). Critically, <strong>UDP sockets</strong> demultiplex strictly by the 2-tuple <code>(DstIP, DstPort)</code> (so all clients talking to Port 53 hit the same DNS server socket), whereas <strong>TCP sockets</strong> demultiplex by the full <strong>4-tuple</strong> <code>(SrcIP, SrcPort, DstIP, DstPort)</code>, spawning an independent connected socket per client!</p>
+
+<h3 class="subsection-title">UDP (User Datagram Protocol — RFC 768): Minimalist 8-Byte Header &amp; Pseudo-Header</h3>
+<p><strong>UDP</strong> provides connectionless, unreliable, message-boundary-preserving delivery with zero setup delay and a tiny <strong>8-byte fixed header</strong> (<code>Source Port 16b</code>, <code>Destination Port 16b</code>, <code>UDP Total Length 16b = 8 + Payload</code>, <code>UDP Checksum 16b</code>). To detect IP-header corruption that might misdeliver a UDP packet to the wrong host, UDP computes its 16-bit 1's-complement checksum over a <strong>12-byte IP Pseudo-Header</strong> (<code>SrcIP 32b + DstIP 32b + Zero 8b + Protocol=17 8b + UDP Length 16b</code>) prepended virtually (never transmitted on the wire!) to the UDP header and zero-padded payload. In IPv4, checksum calculation is optional (all <code>0x0000</code> means omitted; a real checksum evaluating to <code>0x0000</code> is transmitted as <code>0xFFFF</code>), whereas in <strong>IPv6 the UDP checksum is strictly mandatory</strong>! Applications like <strong>DNS, DHCP, SNMP, VoIP/WebRTC, online gaming, and QUIC</strong> choose UDP over TCP to avoid 3-way handshake RTT latency, avoid TCP Head-of-Line blocking, maintain full packet-pacing control, and keep header overhead minimal.</p>
+
+<figure class="visual-figure" role="group" aria-label="UDP 8-byte header and 12-byte IP pseudo-header checksum layout">
+<div class="visual-frame"><svg viewBox="0 0 820 215" role="img" aria-label="UDP 8-Byte Header and 12-Byte IP Pseudo-Header Checksum Layout">
+  <text style="font-size:14px;" x="410" y="22" class="vdark" font-weight="bold" font-size="14">UDP 8-Byte Header &amp; 12-Byte IP Pseudo-Header Checksum Coverage (RFC 768)</text>
+
+  <!-- Left: 12B Pseudo Header -->
+  <g transform="translate(30, 42)">
+    <rect x="0" y="0" width="350" height="156" rx="8" fill="#fbf6ee" stroke="#b88d78" stroke-width="1.3"/>
+    <text style="font-size:12px;" x="175" y="19" class="vdark" font-weight="bold" font-size="12">12-Byte IP Pseudo-Header (Checksum Only)</text>
+    <rect x="20" y="32" width="310" height="32" rx="4" fill="#eadbd1" stroke="#986b60"/><text style="font-size:11px;" x="175" y="48" class="vdark" font-size="11">Source IPv4 Address (32 bits)</text>
+    <rect x="20" y="68" width="310" height="32" rx="4" fill="#eadbd1" stroke="#986b60"/><text style="font-size:11px;" x="175" y="84" class="vdark" font-size="11">Destination IPv4 Address (32 bits)</text>
+    <rect x="20" y="104" width="75" height="32" rx="4" fill="#fffdf9" stroke="#986b60"/><text style="font-size:10px;" x="57" y="120" class="vdark" font-size="10">All 0s (8b)</text>
+    <rect x="99" y="104" width="100" height="32" rx="4" fill="#2f7a53"/><text style="font-size:10.5px;" x="149" y="120" class="vtext" font-size="10.5">Proto = 17</text>
+    <rect x="203" y="104" width="127" height="32" rx="4" fill="#2f7a53"/><text style="font-size:10.5px;" x="266" y="120" class="vtext" font-size="10.5">UDP Len (16b)</text>
+  </g>
+
+  <!-- Right: 8B UDP Header + Data -->
+  <g transform="translate(400, 42)">
+    <rect x="0" y="0" width="390" height="156" rx="8" fill="#d7e6dc" stroke="#2f7a53" stroke-width="1.3"/>
+    <text style="font-size:12px;" x="195" y="19" class="vdark" font-weight="bold" font-size="12">Transmitted UDP Datagram (8-Byte Header)</text>
+    <rect x="20" y="32" width="172" height="34" rx="4" fill="#702d3c"/><text style="font-size:11px;" x="106" y="49" class="vtext" font-size="11">Source Port (16b)</text>
+    <rect x="198" y="32" width="172" height="34" rx="4" fill="#702d3c"/><text style="font-size:11px;" x="284" y="49" class="vtext" font-size="11">Dest Port (16b)</text>
+    <rect x="20" y="70" width="172" height="34" rx="4" fill="#702d3c"/><text style="font-size:11px;" x="106" y="87" class="vtext" font-size="11">UDP Length (16b)</text>
+    <rect x="198" y="70" width="172" height="34" rx="4" fill="#2f7a53"/><text style="font-size:11px;" x="284" y="87" class="vtext" font-size="11">Checksum (16b)</text>
+    <rect x="20" y="108" width="350" height="34" rx="4" fill="#fffdf9" stroke="#2f7a53"/><text style="font-size:11px;" x="195" y="125" class="vdark" font-size="11">Application Payload (+ 0x00 Pad Byte if Odd)</text>
+  </g>
+</svg></div>
+<figcaption>Complete 8-byte UDP header and the virtual 12-byte IP Pseudo-Header (SrcIP, DstIP, Proto=17, UDP Length) included in UDP checksum computation.</figcaption>
+</figure>
+
+<div class="deepwalk" id="dw-udp-checksum">
+<h3 class="subsection-title">Step-by-step worked numericals: UDP Hex Decode &amp; Full 16-Bit Pseudo-Header Checksum</h3>
+<div class="step"><strong>1. Decode 8-Byte UDP Hex Header <code>CB 84 00 0D 00 1C E2 17</code>:</strong>
+<ul>
+<li><strong>Source Port (<code>CB 84</code>):</strong> \(12\times 16^3 + 11\times 16^2 + 8\times 16 + 4 = \mathbf{52{,}100}\) (ephemeral client port).</li>
+<li><strong>Destination Port (<code>00 0D</code>):</strong> \(0\times 16 + 13 = \mathbf{13}\) (Daytime server port).</li>
+<li><strong>Total Length (<code>00 1C</code>):</strong> \(1\times 16 + 12 = \mathbf{28\text{ bytes}}\); Payload data size \(= 28 - 8 = \mathbf{20\text{ bytes}}\); Checksum = <code>0xE217</code>.</li>
+</ul></div>
+<div class="step"><strong>2. Full UDP Pseudo-Header Checksum Computation:</strong>
+Suppose <code>192.168.1.10:50000</code> sends <code>"TESTING"</code> (<code>7 bytes</code>: <code>54 45 53 54 49 4E 47</code>) to <code>192.168.1.20:53</code>:
+<ul>
+<li>UDP Length = \(8 + 7 = 15\text{ bytes}\) (<code>0x000F</code>). Pad <code>"TESTING"</code> with 1 zero byte <code>0x00</code> to make 16-bit words (<code>5445, 5354, 494E, 4700</code>).</li>
+<li>12B Pseudo-Header words: <code>C0A8</code> (<code>192.168</code>), <code>010A</code> (<code>1.10</code>), <code>C0A8</code>, <code>0114</code> (<code>1.20</code>), <code>0011</code> (<code>00 | Proto=17</code>), <code>000F</code> (<code>UDP Len=15</code>).</li>
+<li>8B UDP Header words (<code>Csum=0000</code>): <code>C350</code> (<code>50000</code>), <code>0035</code> (<code>53</code>), <code>000F</code> (<code>15</code>), <code>0000</code>.</li>
+<li>Sum all fourteen 16-bit words in hex:
+<code>C0A8 + 010A = C1B2</code>; <code>+ C0A8 = 1825A</code>; <code>+ 0114 = 1836E</code>; <code>+ 0011 = 1837F</code>; <code>+ 000F = 1838E</code>; <code>+ C350 = 246DE</code>; <code>+ 0035 = 24713</code>; <code>+ 000F = 24722</code>; <code>+ 5445 = 29B67</code>; <code>+ 5354 = 2EEBB</code>; <code>+ 494E = 33809</code>; <code>+ 4700 = 37F09</code>!</li>
+<li>Fold carry <code>3</code>: \(7\mathrm{F}09 + 3 = \mathbf{7\mathrm{F}0\mathrm{C}_{16}}\).</li>
+<li>1's-Complement UDP Checksum: \(\mathrm{FFFF} - 7\mathrm{F}0\mathrm{C} = \mathbf{80\mathrm{F}3_{16}}\)!</li>
+</ul></div>
+<div class="result"><strong>Receiver Verification:</strong> Adding <code>0x80F3</code> to the summed pseudo-header + datagram words produces <code>0x7F0C + 0x80F3 = 0xFFFF</code>, whose complement is <code>0x0000</code> (Zero errors)!</div>
+</div>
+
+<div class="pyq"><div class="meta">PYQ &middot; SEE Feb 2024 Q8a (8m), Q8c (4m), Jan 2026 Q9b (4m), CIE-2 Q1c (5m) &amp; 2025(O) Q6b/6c</div>
+<h4>(a) Explain process-to-process port addressing and UDP's 8-byte header with its pseudo-header checksum. (b) Why do DNS, DHCP, VoIP, and live streaming choose UDP over TCP?</h4>
+<p><strong>Model Exam Answer:</strong></p>
+<p><strong>(a) Ports &amp; UDP Header:</strong> Transport ports (<code>0–1023</code> Well-Known, <code>1024–49151</code> Registered, <code>49152–65535</code> Ephemeral) combine with IP addresses to form socket endpoints. UDP prepends an 8-byte header (<code>SrcPort, DstPort, Length, Checksum</code>) and checks end-to-end delivery integrity over a virtual 12-byte IP pseudo-header (<code>SrcIP, DstIP, 0x00, Proto=17, UDP Len</code>) using 16-bit 1's-complement addition.</p>
+<p><strong>(b) Why UDP Excels for DNS/VoIP/Streaming:</strong> (1) <em>No connection setup latency</em> (single DNS query/reply finishes in 1 RTT instead of 2+ RTTs with TCP SYN); (2) <em>No Head-of-Line (HoL) blocking</em> (a lost VoIP audio packet isn't delayed waiting for retransmissions that arrive too late to play); (3) <em>Minimal 8-byte overhead</em> vs TCP's 20 bytes; (4) <em>No forced congestion backoff</em> throttling real-time constant-bitrate media (or allows custom QUIC congestion control over UDP).</p>
+</div>
+</section>
+      <section class="note-section" id="tcp-segment-handshake">
+<div class="kicker">Forouzan Ch. 24.3 &middot; RFC 9293 byte-stream delivery, 6 control flags &amp; TIME_WAIT</div>
+<h2 class="section-title">5. TCP segment structure, 3-way handshake &amp; 4-way teardown</h2>
+<p><strong>TCP (Transmission Control Protocol)</strong> provides <strong>connection-oriented, full-duplex, reliable, in-order unstructured byte-stream</strong> delivery on top of unreliable IP. Rather than numbering individual packets, TCP assigns every single byte in the stream a 32-bit <strong>Sequence Number</strong> starting from a pseudo-random <strong>Initial Sequence Number (ISN)</strong> (protecting new sockets from stale segments left over from earlier crashed connections!). A segment's <code>Seq</code> field stamps the <em>first payload byte</em> carried in that segment, while its cumulative <code>Ack</code> field announces the <em>next byte expected</em> (<code>Ack = last contiguous byte received + 1</code>).</p>
+
+<figure class="visual-figure" role="group" aria-label="Complete 20-to-60 byte TCP segment header layout">
+<div class="visual-frame"><svg viewBox="0 0 840 265" role="img" aria-label="Complete 20-to-60 Byte TCP Segment Header Bit Layout">
+  <text style="font-size:14px;" x="420" y="20" class="vdark" font-weight="bold" font-size="14">Complete 20-to-60 Byte TCP Segment Header (RFC 9293): 32-Bit Rows &amp; 6 Flags</text>
+  <g transform="translate(30, 34)">
+    <!-- Row 0 -->
+    <rect x="0" y="0" width="390" height="34" fill="#702d3c" stroke="#4b2028"/><text style="font-size:12px;" x="195" y="17" class="vtext" font-size="12">Source Port (16 bits)</text>
+    <rect x="390" y="0" width="390" height="34" fill="#702d3c" stroke="#4b2028"/><text style="font-size:12px;" x="585" y="17" class="vtext" font-size="12">Destination Port (16 bits)</text>
+    <!-- Row 1 -->
+    <rect x="0" y="34" width="780" height="34" fill="#702d3c" stroke="#4b2028"/><text style="font-size:12px;" x="390" y="51" class="vtext" font-size="12">Sequence Number (32 bits — Byte Index of First Payload Byte)</text>
+    <!-- Row 2 -->
+    <rect x="0" y="68" width="780" height="34" fill="#2f7a53" stroke="#1e4f35"/><text style="font-size:12px;" x="390" y="85" class="vtext" font-size="12">Acknowledgement Number (32 bits — Next Expected Byte when ACK = 1)</text>
+    <!-- Row 3 -->
+    <rect x="0" y="102" width="105" height="36" fill="#eadbd1" stroke="#986b60"/><text style="font-size:11px;" x="52" y="120" class="vdark" font-size="11">HLEN (4b)</text>
+    <rect x="105" y="102" width="100" height="36" fill="#eadbd1" stroke="#986b60"/><text style="font-size:11px;" x="155" y="120" class="vdark" font-size="11">Res (6b)</text>
+    <rect x="205" y="102" width="185" height="36" fill="#d7e6dc" stroke="#2f7a53" stroke-width="1.5"/><text style="font-size:11px;" x="297" y="120" class="vdark" font-weight="bold" font-size="11">U | A | P | R | S | F</text>
+    <rect x="390" y="102" width="390" height="36" fill="#eadbd1" stroke="#986b60"/><text style="font-size:11.5px;" x="585" y="120" class="vdark" font-size="11.5">Receive Window Size rwnd (16 bits)</text>
+    <!-- Row 4 -->
+    <rect x="0" y="138" width="390" height="34" fill="#eadbd1" stroke="#986b60"/><text style="font-size:12px;" x="195" y="155" class="vdark" font-size="12">TCP Checksum (16b, Mandatory + Pseudo-Hdr)</text>
+    <rect x="390" y="138" width="390" height="34" fill="#eadbd1" stroke="#986b60"/><text style="font-size:12px;" x="585" y="155" class="vdark" font-size="12">Urgent Pointer (16b — valid if URG = 1)</text>
+    <!-- Row 5 -->
+    <rect x="0" y="172" width="780" height="34" fill="#fbf6ee" stroke="#986b60" stroke-dasharray="5 3"/><text style="font-size:11.5px;" x="390" y="189" class="vdark" font-size="11.5">Options (0–40 Bytes: MSS, Window Scale, SACK-Permitted, Timestamps) + Padding</text>
+  </g>
+  <text style="font-size:11px;" x="420" y="252" class="vnote" font-size="11">Flags: URG (Urgent) | ACK (Ack valid) | PSH (Push immediately) | RST (Abort reset) | SYN (Synchronize ISN) | FIN (Close stream)</text>
+</svg></div>
+<figcaption>Complete 20-to-60 byte TCP Segment Header: HLEN counts 4-byte rows (5 = 20B minimum; up to 15 = 60B with Options); six 1-bit control flags coordinate state transitions.</figcaption>
+</figure>
+
+<div class="table-wrap"><table>
+<tr><th>TCP Header Field / Flag</th><th>Size &amp; Function</th></tr>
+<tr><td><strong>Source &amp; Dest Ports</strong></td><td><code>16 + 16 bits</code>: Identify sending and receiving application processes (4-tuple socket demux).</td></tr>
+<tr><td><strong>Sequence Number</strong></td><td><code>32 bits</code>: Byte index of first data byte in segment (or ISN during <code>SYN</code>).</td></tr>
+<tr><td><strong>Acknowledgement Number</strong></td><td><code>32 bits</code>: Next byte sequence expected from peer (valid whenever <code>ACK = 1</code>).</td></tr>
+<tr><td><strong>HLEN (Data Offset)</strong></td><td><code>4 bits</code>: Header length in 4-byte words (<code>5</code> = 20 B standard; <code>15</code> = 60 B max with 40 B Options).</td></tr>
+<tr><td><strong>Six Control Flags</strong></td><td><strong><code>URG</code></strong> (Urgent Ptr active), <strong><code>ACK</code></strong> (Ack field valid), <strong><code>PSH</code></strong> (Flush buffer to app immediately), <strong><code>RST</code></strong> (Abrupt error reset), <strong><code>SYN</code></strong> (Synchronize ISN to open connection), <strong><code>FIN</code></strong> (No more outbound bytes to send).</td></tr>
+<tr><td><strong>Window Size (<code>rwnd</code>)</strong></td><td><code>16 bits</code>: Receiver's free buffer space in bytes (flow control; scaled by <code>Window Scale</code> option up to \(2^{14}\)).</td></tr>
+<tr><td><strong>Checksum &amp; Urgent Ptr</strong></td><td><code>16 + 16 bits</code>: Mandatory 16-bit 1's-complement checksum (with Proto=6 pseudo-header); Urgent byte offset.</td></tr>
+<tr><td><strong>TCP Options (0–40 B)</strong></td><td><code>MSS</code> (e.g. <code>1460 B</code> over 1500B Ethernet), <code>Window Scale</code>, <code>SACK-Permitted</code> / <code>SACK</code> blocks, <code>Timestamps</code> (RTT &amp; PAWS).</td></tr>
+</table></div>
+
+<h3 class="subsection-title">3-Way Handshake Connection Setup, Full-Duplex Data &amp; 4-Way Teardown (<code>TIME_WAIT</code>)</h3>
+<p>Notice TCP's critical sequence-number rule: <strong><code>SYN</code> and <code>FIN</code> flags each consume exactly 1 sequence number</strong> even when carrying 0 payload bytes, whereas a standalone <strong>pure <code>ACK</code> with 0 payload bytes consumes 0 sequence numbers</strong>!</p>
+<ul>
+<li><strong>3-Way Handshake (`CLOSED -> ESTABLISHED`):</strong> (1) Client sends <code>SYN=1, Seq=ISN_c</code>, entering <code>SYN_SENT</code>; (2) Server allocates buffers/variables, replies <code>SYN=1, ACK=1, Seq=ISN_s, Ack=ISN_c+1, rwnd</code> (entering <code>SYN_RCVD</code>); (3) Client sends <code>ACK=1, Seq=ISN_c+1, Ack=ISN_s+1</code> (may piggyback first HTTP request!). <em>Why 3-way instead of 2-way?</em> Both sides must agree on <em>both</em> initial sequence numbers and prevent delayed duplicate <code>SYN</code> packets from falsely opening zombie connections! (Wait: allocating memory at Step 2 exposes servers to <strong>SYN Flood DoS</strong> attacks—mitigated via <strong>SYN Cookies</strong> hashing <code>(SrcIP, SrcPort, MSS, secret)</code> into <code>ISN_s</code> without allocating state until Step 3!)</li>
+<li><strong>4-Way Teardown (<code>FIN</code> + <code>ACK</code> per direction) &amp; <code>TIME_WAIT</code> (2MSL):</strong> Because TCP is full-duplex, closing A&rarr;B leaves B&rarr;A open (half-close). Client sends <code>FIN=1</code>; Server replies <code>ACK</code> (<code>CLOSE_WAIT</code>) while finishing outbound writes, then sends its own <code>FIN=1</code> (<code>LAST_ACK</code>); Client sends final <code>ACK</code> and waits <strong><code>2MSL</code> (2 &times; Maximum Segment Lifetime, typically 60–120 s) in <code>TIME_WAIT</code></strong> for two vital reasons: (1) if the final <code>ACK</code> is lost, Server resends <code>FIN</code> and Client is still alive to re-ACK instead of sending <code>RST</code>; (2) all delayed segments from the old connection drain completely out of the network before the OS permits reusing the same <code>(SrcIP, SrcPort, DstIP, DstPort)</code> 4-tuple!</li>
+</ul>
+
+<figure class="visual-figure" role="group" aria-label="TCP 3-way handshake, data transfer, and 4-way teardown timeline">
+<div class="visual-frame"><svg viewBox="0 0 820 275" role="img" aria-label="TCP 3-Way Handshake, Data Transfer, and 4-Way FIN Teardown with TIME_WAIT">
+  <defs>
+    <marker id="u4hs_arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#702d3c"/>
+    </marker>
+    <marker id="u4hs_arrg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#2f7a53"/>
+    </marker>
+  </defs>
+  <text style="font-size:14px;" x="410" y="20" class="vdark" font-weight="bold" font-size="14">TCP Connection Lifecycle: 3-Way Handshake, Data Flow &amp; 4-Way FIN + TIME_WAIT</text>
+
+  <!-- Left: 3-Way Setup + Data -->
+  <g transform="translate(25, 34)">
+    <rect x="0" y="0" width="375" height="225" rx="8" fill="#fbf6ee" stroke="#b88d78"/>
+    <text style="font-size:12px;" x="187" y="19" class="vdark" font-weight="bold" font-size="12">1. Connection Establishment (3-Way SYN)</text>
+    <line x1="65" y1="34" x2="65" y2="210" stroke="#702d3c" stroke-width="2.2"/>
+    <line x1="310" y1="34" x2="310" y2="210" stroke="#2f7a53" stroke-width="2.2"/>
+    <text style="font-size:10.5px;" x="65" y="28" class="vdark" font-size="10.5" font-weight="bold">Client</text>
+    <text style="font-size:10.5px;" x="310" y="28" class="vdark" font-size="10.5" font-weight="bold">Server</text>
+
+    <line x1="65" y1="50" x2="304" y2="76" stroke="#702d3c" stroke-width="2" marker-end="url(#u4hs_arr)"/>
+    <text style="font-size:10px;" x="187" y="52" class="vlabel" font-size="10" text-anchor="middle">1. SYN=1, Seq=8000 (ISN_c)</text>
+
+    <line x1="310" y1="88" x2="71" y2="114" stroke="#2f7a53" stroke-width="2" marker-end="url(#u4hs_arrg)"/>
+    <text style="font-size:10px;" x="187" y="92" class="vlabel" font-size="10" text-anchor="middle">2. SYN+ACK, Seq=15000, Ack=8001</text>
+
+    <line x1="65" y1="128" x2="304" y2="152" stroke="#702d3c" stroke-width="2" marker-end="url(#u4hs_arr)"/>
+    <text style="font-size:10px;" x="187" y="130" class="vlabel" font-size="10" text-anchor="middle">3. ACK=1, Seq=8001, Ack=15001 (0B)</text>
+
+    <rect x="85" y="168" width="205" height="32" rx="5" fill="#d7e6dc" stroke="#2f7a53"/>
+    <text style="font-size:10.5px;" x="187" y="184" class="vdark" font-size="10.5">ESTABLISHED: Full-Duplex Byte Flow</text>
+  </g>
+
+  <!-- Right: 4-Way FIN + TIME_WAIT -->
+  <g transform="translate(420, 34)">
+    <rect x="0" y="0" width="375" height="225" rx="8" fill="#fbf6ee" stroke="#b88d78"/>
+    <text style="font-size:12px;" x="187" y="19" class="vdark" font-weight="bold" font-size="12">2. Connection Teardown (4-Way FIN &amp; 2MSL)</text>
+    <line x1="65" y1="34" x2="65" y2="210" stroke="#702d3c" stroke-width="2.2"/>
+    <line x1="310" y1="34" x2="310" y2="210" stroke="#2f7a53" stroke-width="2.2"/>
+    <text style="font-size:10.5px;" x="65" y="28" class="vdark" font-size="10.5" font-weight="bold">Client</text>
+    <text style="font-size:10.5px;" x="310" y="28" class="vdark" font-size="10.5" font-weight="bold">Server</text>
+
+    <line x1="65" y1="48" x2="304" y2="70" stroke="#702d3c" stroke-width="2" marker-end="url(#u4hs_arr)"/>
+    <text style="font-size:10px;" x="187" y="49" class="vlabel" font-size="10" text-anchor="middle">1. FIN=1, Seq=X, Ack=Y</text>
+
+    <line x1="310" y1="80" x2="71" y2="100" stroke="#2f7a53" stroke-width="2" marker-end="url(#u4hs_arrg)"/>
+    <text style="font-size:10px;" x="187" y="82" class="vlabel" font-size="10" text-anchor="middle">2. ACK, Ack=X+1 (Half-Close)</text>
+
+    <line x1="310" y1="115" x2="71" y2="137" stroke="#2f7a53" stroke-width="2" marker-end="url(#u4hs_arrg)"/>
+    <text style="font-size:10px;" x="187" y="117" class="vlabel" font-size="10" text-anchor="middle">3. FIN=1, Seq=Y, Ack=X+1</text>
+
+    <line x1="65" y1="148" x2="304" y2="168" stroke="#702d3c" stroke-width="2" marker-end="url(#u4hs_arr)"/>
+    <text style="font-size:10px;" x="187" y="150" class="vlabel" font-size="10" text-anchor="middle">4. ACK, Ack=Y+1</text>
+
+    <rect x="20" y="176" width="130" height="32" rx="5" fill="#702d3c"/>
+    <text style="font-size:10px;" x="85" y="192" class="vtext" font-size="10">TIME_WAIT (2MSL)</text>
+    <text style="font-size:9.5px;" x="255" y="192" class="vnote" font-size="9.5">Protects final ACK &amp; old pkts</text>
+  </g>
+</svg></div>
+<figcaption>Complete TCP connection lifecycle: 3-Way SYN Handshake synchronizing both ISNs, full-duplex data exchange, and 4-Way FIN termination ending in 2MSL TIME_WAIT.</figcaption>
+</figure>
+
+<div class="deepwalk" id="dw-tcp-seq-trace">
+<h3 class="subsection-title">Step-by-step trace: Complete TCP 3-Way Handshake, Byte-Stream Data &amp; 4-Way FIN Progression</h3>
+<p>Trace exact <code>Seq</code>, <code>Ack</code>, and flags when Client (<code>ISN_c = 8000</code>) fetches a 2000-byte response after sending a 1000-byte request to Server (<code>ISN_s = 15000</code>):</p>
+<div class="step"><strong>Phase 1 — 3-Way Handshake:</strong>
+<ol>
+<li><code>Client &rarr; Server</code>: <code>SYN=1, Seq=8000</code> (0 payload bytes; <code>SYN</code> consumes seq <code>8000</code>).</li>
+<li><code>Server &rarr; Client</code>: <code>SYN=1, ACK=1, Seq=15000, Ack=8001, rwnd=5000</code> (<code>SYN</code> consumes <code>15000</code>; confirms <code>8000</code>).</li>
+<li><code>Client &rarr; Server</code>: <code>ACK=1, Seq=8001, Ack=15001</code> (0 payload bytes; pure <code>ACK</code> consumes 0 seq numbers!).</li>
+</ol></div>
+<div class="step"><strong>Phase 2 — Full-Duplex Data Exchange (Piggybacking):</strong>
+<ol>
+<li><code>Client &rarr; Server</code>: Sends 1000B payload &rArr; <code>Seq=8001, Ack=15001, Len=1000</code> (occupies bytes <code>8001..9000</code>).</li>
+<li><code>Server &rarr; Client</code>: Piggybacks ACK + sends 2000B reply &rArr; <code>ACK=1, Seq=15001, Ack=9001, Len=2000</code> (occupies <code>15001..17000</code>).</li>
+<li><code>Client &rarr; Server</code>: Confirms all 2000B &rArr; <code>ACK=1, Seq=9001, Ack=17001, Len=0</code>.</li>
+</ol></div>
+<div class="step"><strong>Phase 3 — 4-Way Teardown:</strong>
+<ol>
+<li><code>Client &rarr; Server</code>: <code>FIN=1, ACK=1, Seq=9001, Ack=17001</code> (<code>FIN</code> consumes byte <code>9001</code>).</li>
+<li><code>Server &rarr; Client</code>: <code>ACK=1, Seq=17001, Ack=9002</code> (acknowledges Client's <code>FIN</code>).</li>
+<li><code>Server &rarr; Client</code>: <code>FIN=1, ACK=1, Seq=17001, Ack=9002</code> (<code>FIN</code> consumes <code>17001</code>).</li>
+<li><code>Client &rarr; Server</code>: <code>ACK=1, Seq=9002, Ack=17002</code> &rarr; Client enters <strong><code>TIME_WAIT (2MSL)</code></strong> before closing!</li>
+</ol></div>
+</div>
+
+<div class="pyq"><div class="meta">PYQ &middot; SEE Jan 2026 Q10a (10m), Feb/Mar 2025 Q9a (10m) &amp; Jan 2023 Q5b (8m)</div>
+<h4>Explain the TCP segment structure with a neat diagram, highlighting all fields, the six control flags, and key TCP options.</h4>
+<p><strong>Model Exam Answer:</strong></p>
+<p><strong>1. Segment Header Diagram:</strong> Draw the five 32-bit rows (20 bytes mandatory + up to 40 bytes Options).</p>
+<p><strong>2. Field Explanations:</strong> Detail Source/Dest Ports (16b each), Sequence Number (32b byte position), Acknowledgement Number (32b next expected byte), HLEN (4b in 4B words, min 5=20B, max 15=60B), Reserved (6b), six 1-bit Flags (<code>URG</code>, <code>ACK</code>, <code>PSH</code>, <code>RST</code>, <code>SYN</code>, <code>FIN</code>), Receive Window <code>rwnd</code> (16b flow control), mandatory Checksum (16b with IP pseudo-header <code>Proto=6</code>), Urgent Pointer (16b), and Options (<code>MSS</code>, <code>Window Scale</code>, <code>SACK</code>, <code>Timestamps</code>).</p>
+</div>
+
+<div class="pyq"><div class="meta">PYQ &middot; SEE Jan 2026 Q9c (6m), Feb 2024 Q10a (7m), Feb/Mar 2025 Q9b (10m) &amp; Jan 2023 Q6a (6m)</div>
+<h4>Analyze how TCP establishes and terminates a connection using the three-way handshake and four-way teardown, explaining why <code>TIME_WAIT</code> lasts <code>2MSL</code>.</h4>
+<p><strong>Model Exam Answer:</strong></p>
+<p><strong>1. 3-Way Handshake:</strong> (1) Client transmits <code>SYN=1, Seq=x</code>; (2) Server allocates connection state and sends <code>SYN=1, ACK=1, Seq=y, Ack=x+1</code>; (3) Client completes handshake via <code>ACK=1, Seq=x+1, Ack=y+1</code>, confirming both ISNs are synchronized (<code>SYN</code> consumes 1 sequence slot).</p>
+<p><strong>2. 4-Way Termination &amp; <code>TIME_WAIT</code>:</strong> Because TCP is full-duplex, closing each direction independently requires <code>FIN</code> + <code>ACK</code> from initiator followed by <code>FIN</code> + <code>ACK</code> from responder (<code>4</code> segments, or 3 if <code>FIN+ACK</code> piggybacks). The active closer stays in <code>TIME_WAIT</code> for <code>2MSL</code> so: (i) any lost final <code>ACK</code> can be retransmitted upon receiving peer's retried <code>FIN</code>, and (ii) stray delayed packets expire from the network before socket 4-tuple reuse.</p>
+</div>
+</section>
+      <section class="note-section" id="tcp-flow-error-timers">
+<div class="kicker">Forouzan Ch. 24.3 &middot; Sliding windows, Silly Window Syndrome, SACK &amp; Jacobson/Karels RTO</div>
+<h2 class="section-title">6. TCP flow control, lost segment recovery &amp; RTT/RTO timers</h2>
+<p>TCP enforces end-to-end <strong>Flow Control</strong> using a variable-size byte-oriented sliding window so a fast sender never overflows a slow receiver's finite buffer (<code>RcvBuffer</code>):</p>
+<ul>
+<li><strong>Receiver Window Advertisement (<code>rwnd</code>):</strong> Every ACK updates \(\mathrm{rwnd} = \text{RcvBuffer} - (\text{LastByteRcvd} - \text{LastByteRead})\). Sender strictly obeys \(\text{LastByteSent} - \text{LastByteAcked} \le \mathrm{rwnd}\).</li>
+<li><strong>Zero-Window Probe &amp; Persistence Timer:</strong> If receiver advertises <code>rwnd = 0</code>, sender pauses transmission. Because pure ACKs are unreliable, if the receiver's later window-reopening update (<code>rwnd &gt; 0</code>) gets lost, both hosts would deadlock forever! TCP solves this via the <strong>Persistence Timer</strong>: upon expiry, sender sends a 1-byte <strong>Zero-Window Probe (ZWP)</strong> forcing receiver to re-advertise its current <code>rwnd</code>.</li>
+<li><strong>Silly Window Syndrome (SWS) Remedies:</strong> Sending 1-byte payloads wrapped in 40-byte TCP+IP headers wastes 97.5% bandwidth! <em>Nagle's Algorithm (Sender)</em> buffers small app writes and transmits at most one unACKed small segment per RTT; <em>Clark's Solution (Receiver)</em> withholds positive <code>rwnd</code> updates (<code>rwnd = 0</code>) until at least \(\min(\mathrm{MSS},\ \mathrm{RcvBuffer}/2)\) frees up.</li>
+</ul>
+
+<h3 class="subsection-title">Lost Segment Recovery, Four TCP Timers &amp; Jacobson/Karels RTO</h3>
+<p>TCP detects and repairs segment loss via two complementary mechanisms: <strong>(1) RTO Retransmission Timeout</strong> (when no subsequent packets arrive—such as tail loss—the Retransmission Timer expires and resends the oldest unACKed segment, doubling RTO via exponential backoff) and <strong>(2) Fast Retransmit on 3 Duplicate ACKs</strong> (when an isolated middle segment drops while later segments arrive out-of-order, receiver emits immediate duplicate cumulative ACKs for the gap; seeing 3 duplicate ACKs triggers instant retransmission without waiting for RTO!). Modern TCP pairs this with the <strong>SACK (Selective ACK, RFC 2018)</strong> option listing exact received out-of-order byte blocks so the sender never wastes bandwidth retransmitting segments that already arrived safely. Overall, TCP maintains four timers: <strong>Retransmission Timer (RTO)</strong>, <strong>Persistence Timer (<code>rwnd=0</code>)</strong>, <strong>Keepalive Timer</strong> (probes idle connections after ~2 hours to reap crashed peers), and <strong>TIME-WAIT Timer (<code>2MSL</code>)</strong>.</p>
+
+<figure class="visual-figure" role="group" aria-label="TCP sliding window buffer and 3-duplicate-ACK fast retransmit">
+<div class="visual-frame"><svg viewBox="0 0 820 220" role="img" aria-label="TCP Sliding Window Buffer and 3-Duplicate-ACK Fast Retransmit">
+  <defs>
+    <marker id="u4rw_arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#702d3c"/>
+    </marker>
+    <marker id="u4rw_arrg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#2f7a53"/>
+    </marker>
+  </defs>
+  <text style="font-size:14px;" x="410" y="20" class="vdark" font-weight="bold" font-size="14">TCP Sliding Window (rwnd) &amp; Fast Retransmit via 3 Duplicate ACKs</text>
+
+  <!-- Left: Sender Sliding Window Buffer -->
+  <g transform="translate(25, 36)">
+    <rect x="0" y="0" width="380" height="168" rx="8" fill="#fbf6ee" stroke="#b88d78"/>
+    <text style="font-size:12px;" x="190" y="20" class="vdark" font-weight="bold" font-size="12">1. TCP Sender Circular Byte Buffer</text>
+    <rect x="18" y="45" width="75" height="46" fill="#eadbd1" stroke="#986b60"/><text style="font-size:10px;" x="55" y="68" class="vdark" font-size="10">Sent/ACKed</text>
+    <rect x="93" y="45" width="110" height="46" fill="#702d3c"/><text style="font-size:10px;" x="148" y="68" class="vtext" font-size="10">Sent/UnACKed</text>
+    <rect x="203" y="45" width="95" height="46" fill="#d7e6dc" stroke="#2f7a53"/><text style="font-size:10px;" x="250" y="68" class="vdark" font-size="10">Usable Now</text>
+    <rect x="298" y="45" width="65" height="46" fill="#fffdf9" stroke="#b88d78" stroke-dasharray="4 3"/><text style="font-size:10px;" x="330" y="68" class="vnote" font-size="10">Blocked</text>
+    <line x1="93" y1="104" x2="298" y2="104" stroke="#2f7a53" stroke-width="2"/>
+    <text style="font-size:10.5px;" x="195" y="122" class="vlabel" font-size="10.5" text-anchor="middle">Active Send Window = min(rwnd, cwnd)</text>
+    <text style="font-size:10px;" x="190" y="148" class="vnote" font-size="10">If rwnd = 0 -&gt; Persistence Timer triggers 1B ZWP</text>
+  </g>
+
+  <!-- Right: 3 Dup ACK -->
+  <g transform="translate(425, 36)">
+    <rect x="0" y="0" width="370" height="168" rx="8" fill="#fbf6ee" stroke="#b88d78"/>
+    <text style="font-size:12px;" x="185" y="20" class="vdark" font-weight="bold" font-size="12">2. Fast Retransmit on 3 Duplicate ACKs</text>
+    <line x1="55" y1="34" x2="55" y2="155" stroke="#702d3c" stroke-width="2"/>
+    <line x1="315" y1="34" x2="315" y2="155" stroke="#2f7a53" stroke-width="2"/>
+    <line x1="55" y1="45" x2="225" y2="57" stroke="#9a3d3b" stroke-width="2"/><text style="font-size:10px;" x="255" y="60" class="vlabel" font-size="10">Seg 3 LOST</text>
+    <line x1="55" y1="62" x2="309" y2="76" stroke="#702d3c" stroke-width="1.6" marker-end="url(#u4rw_arr)"/>
+    <line x1="55" y1="74" x2="309" y2="88" stroke="#702d3c" stroke-width="1.6" marker-end="url(#u4rw_arr)"/>
+    <line x1="55" y1="86" x2="309" y2="100" stroke="#702d3c" stroke-width="1.6" marker-end="url(#u4rw_arr)"/>
+    <line x1="315" y1="104" x2="61" y2="122" stroke="#2f7a53" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#u4rw_arrg)"/>
+    <text style="font-size:10px;" x="185" y="128" class="vlabel" font-size="10" text-anchor="middle">3x Dup ACK 401 -&gt; Instant Resend Seg 3!</text>
+    <line x1="55" y1="138" x2="309" y2="150" stroke="#2f7a53" stroke-width="2.4" marker-end="url(#u4rw_arrg)"/>
+  </g>
+</svg></div>
+<figcaption>Left: TCP sender buffer partitioned by rwnd/cwnd sliding window pointers. Right: Loss of Segment 3 triggers three duplicate ACK 401 messages, prompting instant Fast Retransmit before RTO expires.</figcaption>
+</figure>
+
+<div class="formula math-equation"><div class="equation-heading">Jacobson / Karels RTT &amp; RTO Equations (RFC 6298: &alpha; = 1/8, &beta; = 1/4)</div><div class="math-render">\[\mathrm{RTTVAR} \leftarrow (1-\beta)\,\mathrm{RTTVAR} + \beta\,|\mathrm{SRTT} - R'|,\qquad \mathrm{SRTT} \leftarrow (1-\alpha)\,\mathrm{SRTT} + \alpha\,R',\qquad \mathrm{RTO} = \mathrm{SRTT} + 4\cdot\mathrm{RTTVAR}\]</div></div>
+<p><strong>Karn's Algorithm (Eliminating Retransmission Ambiguity):</strong> If a segment is retransmitted after timeout and an ACK arrives later, the sender cannot know whether that ACK came from the original transmission or the retransmission! Karn's algorithm forbids updating <code>SRTT</code> or <code>RTTVAR</code> from any retransmitted segment AND doubles the active <code>RTO</code> (`RTO <- 2 * RTO`) across consecutive timeouts until an un-retransmitted segment succeeds cleanly.</p>
+
+<div class="deepwalk" id="dw-rtt-lost-seg">
+<h3 class="subsection-title">Detailed numericals: Jacobson/Karels RTO Trace &amp; Lost Segment Recovery (<code>Feb 2024 Q9a</code> / <code>2025 Q7a</code>)</h3>
+<div class="step"><strong>1. Jacobson/Karels RTO Numerical (<code>\alpha = 1/8 = 0.125</code>, <code>\beta = 1/4 = 0.25</code>):</strong>
+Initial state after first measurement <code>100 ms</code>: \(\mathrm{SRTT}_0 = 100\text{ ms}\), \(\mathrm{RTTVAR}_0 = 50\text{ ms}\). Update on new RTT samples <code>100, 120, 90, 150 ms</code>:
+<ul>
+<li><strong>Sample <code>R' = 100 ms</code>:</strong> \(\mathrm{RTTVAR} = 0.75(50) + 0.25|100 - 100| = 37.5\text{ ms}\); \(\mathrm{SRTT} = 0.875(100) + 0.125(100) = 100.0\text{ ms}\); \(\mathrm{RTO} = 100 + 4(37.5) = \mathbf{250.0\text{ ms}}\).</li>
+<li><strong>Sample <code>R' = 120 ms</code>:</strong> \(\mathrm{RTTVAR} = 0.75(37.5) + 0.25|100 - 120| = 28.125 + 5 = 33.125\text{ ms}\); \(\mathrm{SRTT} = 87.5 + 15 = 102.5\text{ ms}\); \(\mathrm{RTO} = 102.5 + 4(33.125) = \mathbf{235.0\text{ ms}}\).</li>
+<li><strong>Sample <code>R' = 90 ms</code>:</strong> \(\mathrm{RTTVAR} = 0.75(33.125) + 0.25|102.5 - 90| = 27.969\text{ ms}\); \(\mathrm{SRTT} = 0.875(102.5) + 0.125(90) = 100.938\text{ ms}\); \(\mathrm{RTO} = \mathbf{212.81\text{ ms}}\).</li>
+<li><strong>Sample <code>R' = 150 ms</code>:</strong> \(\mathrm{RTTVAR} = 0.75(27.969) + 0.25|100.938 - 150| = 33.242\text{ ms}\); \(\mathrm{SRTT} = 107.070\text{ ms}\); \(\mathrm{RTO} = \mathbf{240.04\text{ ms}}\).</li>
+<li><em>(Note: If the 5th segment times out and is retransmitted, Karn's algorithm keeps <code>SRTT = 107.07 ms</code> unchanged and doubles <code>RTO</code> to <code>480.08 ms</code>!)</em></li>
+</ul></div>
+<div class="step"><strong>2. Lost Segment Byte Trace (SEE Feb 2024 Q9a / Feb 2025 Q7a):</strong>
+Sender sends five 100-byte segments: <code>Seg 1 (201..300)</code>, <code>Seg 2 (301..400)</code>, <code>Seg 3 (401..500 — LOST)</code>, <code>Seg 4 (501..600)</code>, <code>Seg 5 (601..700)</code>, <code>Seg 6 (701..800)</code>.
+<ul>
+<li>Seg 1 &amp; 2 arrive &rArr; Receiver emits cumulative <code>ACK 401</code>.</li>
+<li>Seg 4 (<code>501..600</code>) arrives out-of-order &rArr; Receiver buffers <code>501..600</code>, repeats <strong>Dup #1 <code>ACK 401</code></strong>.</li>
+<li>Seg 5 (<code>601..700</code>) arrives &rArr; Receiver buffers it, repeats <strong>Dup #2 <code>ACK 401</code></strong>.</li>
+<li>Seg 6 (<code>701..800</code>) arrives &rArr; Receiver buffers it, repeats <strong>Dup #3 <code>ACK 401</code></strong>!</li>
+<li>Sender receives <strong>3 Duplicate ACKs</strong> for <code>401</code> &rArr; immediately executes <strong>Fast Retransmit</strong> for <code>Seg 3 (401..500)</code> without waiting for RTO! Upon arrival, Receiver fills the gap and emits one cumulative <strong><code>ACK 801</code></strong>!</li>
+</ul></div>
+</div>
+
+<div class="pyq"><div class="meta">PYQ &middot; SEE Feb 2024 Q9a (7m), Feb/Mar 2025 Q7a (10m) &amp; Makeup 2023 Q5a (6m)</div>
+<h4>Demonstrate with suitable flow diagrams how TCP handles lost segments (RTO vs Fast Retransmit), and explain TCP Flow Control (<code>rwnd</code>, Persistence timer &amp; Silly Window Syndrome).</h4>
+<p><strong>Model Exam Answer:</strong></p>
+<p><strong>1. Lost Segment Handling:</strong> TCP detects missing segments two ways: (i) <em>RTO Timeout</em> — when a segment and all following segments drop, the per-connection Retransmission Timer expires (<code>SRTT + 4*RTTVAR</code>), triggering retransmission of the oldest unACKed segment and doubling RTO (Karn's rule); (ii) <em>Fast Retransmit (3 Dup-ACKs)</em> — when a middle segment drops but subsequent segments arrive, the receiver buffers out-of-order bytes and immediately repeats the last cumulative ACK (<code>ACK 401</code>). Seeing 3 identical duplicate ACKs prompts immediate retransmission before timeout.</p>
+<p><strong>2. TCP Flow Control:</strong> Receiver advertises free buffer <code>rwnd</code> in every header; sender bounds unACKed flight bytes by <code>min(cwnd, rwnd)</code>. If <code>rwnd = 0</code>, sender starts a <em>Persistence Timer</em> to send 1-byte Zero-Window Probes preventing deadlock, while Nagle's algorithm and Clark's delay prevent Silly Window tiny-packet overhead.</p>
+</div>
+</section>
+      <section class="note-section" id="tcp-congestion">
+<div class="kicker">Forouzan Ch. 24.3 &amp; RFC 5681 &middot; <code>cwnd</code>, <code>ssthresh</code>, Tahoe vs Reno sawtooth dynamics</div>
+<h2 class="section-title">7. TCP congestion control: Slow Start, AIMD &amp; Reno</h2>
+<p>Even if a receiver has infinite buffer (<code>rwnd</code>), sending too fast collapses intermediate router queues. TCP prevents congestion collapse using a sender-side <strong>Congestion Window (<code>cwnd</code>)</strong> alongside a slow-start threshold (<strong><code>ssthresh</code></strong>), bounding bytes in flight via \(W_{\text{eff}} = \min(\mathrm{cwnd},\ \mathrm{rwnd})\).</p>
+
+<div class="formula math-equation"><div class="equation-heading">Effective Window &amp; TCP Reno Growth/Reduction Rules (in MSS units)</div><div class="math-render">\[W_{\text{eff}} = \min(\mathrm{cwnd},\ \mathrm{rwnd}),\qquad \text{Slow Start: } \mathrm{cwnd} \leftarrow \mathrm{cwnd} + 1\text{ per ACK (}2\times\text{/RTT)},\qquad \text{CA: } \mathrm{cwnd} \leftarrow \mathrm{cwnd} + \frac{1}{\mathrm{cwnd}}\text{ per ACK (}+1\text{/RTT)}\]</div></div>
+
+<div class="table-wrap"><table>
+<tr><th>Phase / Event</th><th>TCP Tahoe Behavior</th><th>TCP Reno Behavior (Exam Standard!)</th></tr>
+<tr><td><strong>1. Slow Start (<code>cwnd &lt; ssthresh</code>)</strong></td><td>Starts <code>cwnd = 1 MSS</code>; doubles every RTT (<code>1, 2, 4, 8...</code>) until reaching <code>ssthresh</code>.</td><td>Identical exponential doubling (<code>+1 MSS</code> per ACK) until <code>cwnd &ge; ssthresh</code>.</td></tr>
+<tr><td><strong>2. Congestion Avoidance (<code>cwnd &ge; ssthresh</code>)</strong></td><td>Additive Increase: <code>+1 MSS</code> per RTT until loss occurs.</td><td>Identical Additive Increase (<code>+1 MSS</code> per RTT — linear probing).</td></tr>
+<tr><td><strong>3. 3 Duplicate ACKs (Mild Loss)</strong></td><td>Sets <code>ssthresh = cwnd / 2</code>, <strong>drops <code>cwnd = 1 MSS</code></strong>, restarts Slow Start!</td><td>Sets <code>ssthresh = cwnd / 2</code>, enters <strong>Fast Recovery</strong> (<code>cwnd = ssthresh + 3</code>), exits to linear CA at <strong><code>cwnd = ssthresh</code></strong>!</td></tr>
+<tr><td><strong>4. RTO Timeout (Severe Loss)</strong></td><td>Sets <code>ssthresh = cwnd / 2</code>, resets <strong><code>cwnd = 1 MSS</code></strong>, restarts Slow Start.</td><td>Sets <code>ssthresh = cwnd / 2</code>, resets <strong><code>cwnd = 1 MSS</code></strong>, restarts Slow Start.</td></tr>
+</table></div>
+
+<figure class="visual-figure" role="group" aria-label="TCP Tahoe vs TCP Reno congestion window sawtooth curve">
+<div class="visual-frame"><svg viewBox="0 0 820 230" role="img" aria-label="TCP Tahoe vs TCP Reno Congestion Window cwnd Sawtooth Progression">
+  <text style="font-size:14px;" x="410" y="22" class="vdark" font-weight="bold" font-size="14">TCP Congestion Control: Slow Start, AIMD Congestion Avoidance &amp; Reno Fast Recovery</text>
+  <rect x="25" y="34" width="770" height="182" rx="8" fill="#fbf6ee" stroke="#b88d78"/>
+  <path d="M 75 186 H 765 M 75 186 V 48" stroke="#482c2d" stroke-width="2" fill="none"/>
+  <!-- Initial ssthresh=16 line -->
+  <line x1="75" y1="92" x2="295" y2="92" stroke="#2f7a53" stroke-dasharray="5 4" stroke-width="1.5"/>
+  <text style="font-size:10px;" x="115" y="84" class="vlabel" font-size="10">ssthresh = 16</text>
+
+  <!-- Reno trajectory -->
+  <path d="M 75 180 L 125 168 L 155 144 L 185 92 L 290 56 L 290 120 L 420 75 L 420 180 L 470 165 L 510 135 L 620 105" fill="none" stroke="#702d3c" stroke-width="3"/>
+  <!-- Tahoe dashed reset at 3 dup ACK -->
+  <path d="M 290 120 L 290 180 L 345 148" fill="none" stroke="#986b60" stroke-width="2" stroke-dasharray="5 4"/>
+
+  <text style="font-size:10.5px;" x="122" y="135" class="vlabel" font-size="10.5">Slow Start (2x/RTT)</text>
+  <text style="font-size:10.5px;" x="235" y="54" class="vlabel" font-size="10.5">AIMD (+1 MSS/RTT)</text>
+  <text style="font-size:10.5px;" x="365" y="132" class="vdark" font-size="10.5" font-weight="bold">Reno: 3-Dup-ACK -&gt; ssthresh=cwnd/2</text>
+  <text style="font-size:10px;" x="365" y="158" class="vnote" font-size="10">(Tahoe drops cwnd -&gt; 1)</text>
+  <text style="font-size:10.5px;" x="580" y="168" class="vlabel" font-size="10.5">RTO Timeout -&gt; cwnd = 1 MSS!</text>
+  <text style="font-size:11px;" x="420" y="205" class="vnote" font-size="11">Transmission Rounds (RTTs)</text>
+</svg></div>
+<figcaption>TCP Reno vs Tahoe <code>cwnd</code> trajectory: 3 Duplicate ACKs trigger Fast Recovery (halving <code>cwnd</code> to <code>ssthresh</code> and continuing linear AIMD), whereas an RTO Timeout collapses <code>cwnd</code> to 1 MSS and restarts Slow Start.</figcaption>
+</figure>
+
+<div class="deepwalk" id="dw-reno-15rounds">
+<h3 class="subsection-title">Step-by-step worked numerical: Complete 15-Round TCP Reno <code>cwnd</code> &amp; <code>ssthresh</code> Progression</h3>
+<p>Assume <code>MSS = 1 KB</code>, initial <code>cwnd = 1 KB</code>, initial <code>ssthresh = 16 KB</code>. Suppose <strong>3 Duplicate ACKs</strong> occur after Round 9 (<code>cwnd = 20 KB</code>), and an <strong>RTO Timeout</strong> occurs after Round 12 (<code>cwnd = 13 KB</code>). Trace all 15 rounds:</p>
+<div class="table-wrap"><table>
+<tr><th>RTT Round</th><th>Phase Entering Round</th><th><code>cwnd</code> (KB)</th><th><code>ssthresh</code> (KB)</th><th>Event / Transition Rule</th></tr>
+<tr><td><strong>1</strong></td><td>Slow Start</td><td><strong>1</strong></td><td>16</td><td>All 1 KB ACKed &rarr; doubles to 2</td></tr>
+<tr><td><strong>2</strong></td><td>Slow Start</td><td><strong>2</strong></td><td>16</td><td>All 2 KB ACKed &rarr; doubles to 4</td></tr>
+<tr><td><strong>3</strong></td><td>Slow Start</td><td><strong>4</strong></td><td>16</td><td>All 4 KB ACKed &rarr; doubles to 8</td></tr>
+<tr><td><strong>4</strong></td><td>Slow Start</td><td><strong>8</strong></td><td>16</td><td>All 8 KB ACKed &rarr; hits <code>ssthresh = 16</code>!</td></tr>
+<tr><td><strong>5</strong></td><td>Slow Start &rarr; CA</td><td><strong>16</strong></td><td>16</td><td><code>cwnd == ssthresh</code> &rarr; enter Congestion Avoidance</td></tr>
+<tr><td><strong>6</strong></td><td>Congestion Avoidance</td><td><strong>17</strong></td><td>16</td><td>Additive Increase <code>+1 KB</code></td></tr>
+<tr><td><strong>7</strong></td><td>Congestion Avoidance</td><td><strong>18</strong></td><td>16</td><td>Additive Increase <code>+1 KB</code></td></tr>
+<tr><td><strong>8</strong></td><td>Congestion Avoidance</td><td><strong>19</strong></td><td>16</td><td>Additive Increase <code>+1 KB</code></td></tr>
+<tr><td><strong>9</strong></td><td>Congestion Avoidance</td><td><strong>20</strong></td><td>16</td><td><strong>3 Dup-ACKs!</strong> <code>ssthresh = 20/2 = 10</code>, Fast Recovery (<code>10+3 = 13</code> &rarr; exits at <code>10</code>)</td></tr>
+<tr><td><strong>10</strong></td><td>Congestion Avoidance</td><td><strong>11</strong></td><td>10</td><td>Resumes linear AIMD from <code>ssthresh = 10</code> (<code>10 + 1 = 11</code>)</td></tr>
+<tr><td><strong>11</strong></td><td>Congestion Avoidance</td><td><strong>12</strong></td><td>10</td><td>Additive Increase <code>+1 KB</code></td></tr>
+<tr><td><strong>12</strong></td><td>Congestion Avoidance</td><td><strong>13</strong></td><td>10</td><td><strong>RTO Timeout!</strong> <code>ssthresh = floor(13/2) = 6</code>, reset <code>cwnd = 1</code></td></tr>
+<tr><td><strong>13</strong></td><td>Slow Start</td><td><strong>1</strong></td><td>6</td><td>Exponential growth restarts (`1 -> 2`)</td></tr>
+<tr><td><strong>14</strong></td><td>Slow Start</td><td><strong>2</strong></td><td>6</td><td>Doubles (`2 -> 4`)</td></tr>
+<tr><td><strong>15</strong></td><td>Slow Start</td><td><strong>4</strong></td><td>6</td><td>Doubles (`4 -> 6<code>, hitting new </code>ssthresh = 6` next round!)</td></tr>
+</table></div>
+<div class="result"><strong>Why Reno Outperforms Tahoe:</strong> In Round 9, instead of draining the pipe all the way to <code>1 KB</code>, Reno preserved <code>cwnd = 10 KB</code> (halving rather than zeroing throughput) because the arrival of 3 duplicate ACKs proved the network was still delivering packets!</div>
+</div>
+
+<div class="pyq"><div class="meta">PYQ &middot; SEE Jan 2026 Q9a (10m), Feb/Mar 2025 Q10b (10m), CIE-2 Q2c (5m) &amp; Makeup 2023 Q6a (10m)</div>
+<h4>Explain how TCP Reno handles congestion using Slow Start, Congestion Avoidance, Fast Retransmit, and Fast Recovery with neat diagrams, and contrast TCP Tahoe vs Reno.</h4>
+<p><strong>Model Exam Answer:</strong></p>
+<p><strong>1. Slow Start:</strong> Begins at <code>cwnd = 1 MSS</code>, incrementing <code>cwnd</code> by <code>1 MSS</code> per ACK so the window doubles every RTT (<code>1, 2, 4, ...</code>) until reaching <code>ssthresh</code>.</p>
+<p><strong>2. Congestion Avoidance (AIMD):</strong> Once <code>cwnd &ge; ssthresh</code>, TCP increments <code>cwnd</code> by <code>1/cwnd</code> per ACK (<code>+1 MSS</code> per RTT), probing capacity linearly.</p>
+<p><strong>3. Fast Retransmit &amp; Fast Recovery (Reno vs Tahoe):</strong> Upon receiving 3 duplicate ACKs, Reno triggers immediate Fast Retransmit, cuts <code>ssthresh = cwnd / 2</code>, enters Fast Recovery (<code>cwnd = ssthresh + 3 MSS</code>), inflates <code>+1</code> for any further Dup-ACKs, and drops smoothly to <code>cwnd = ssthresh</code> in linear Congestion Avoidance when the missing segment is ACKed (whereas Tahoe conservatively resets <code>cwnd = 1 MSS</code> on both 3-Dup-ACK and RTO timeout). On a severe RTO timeout, both Tahoe and Reno set <code>ssthresh = cwnd / 2</code> and restart Slow Start from <code>cwnd = 1 MSS</code>.</p>
 </div>
 </section>
       <section class="note-section" id="revision">
-<h2 class="section-title">6. Unit IV PYQ map and final checklist</h2>
+<div class="kicker">Exam quick-check &amp; formula sheet</div>
+<h2 class="section-title">8. Unit IV PYQ map and final checklist</h2>
 <div class="table-wrap"><table>
-<tr><th>Exam Paper &amp; Question</th><th>Topic Covered</th><th>Key Requirement</th></tr>
-<tr><td>Feb 2024 Q7a; 2025 Q7b,8b,8c; Jan 2026 Q7a,7c,8b</td><td>IPv6 Header, Extension Headers &amp; Transitions</td><td>Draw 40B layout; explain Dual Stack, 6in4 Tunnel (Proto=41), NAT64</td></tr>
-<tr><td>Feb 2024 Q7b,8b,8c; 2025 Q8a; Jan 2026 Q7b,8a,8c</td><td>Ports/Sockets, Stop-Wait, GBN (\(W_s &lt; 2^m\)) &amp; SR (\(2^{m-1}\))</td><td>Prove sequence wraparound counterexample at \(m = 2\)!</td></tr>
+<tr><th>Exam Paper &amp; Question</th><th>Topic Covered</th><th>Key Exam Deliverable</th></tr>
+<tr><td>SEE 2025(O) Q2a; Feb 2024 Q7a; 2025 Q7b,8b,8c; Jan 2026 Q7a,7c,8b</td><td>IPv6 Addressing, 40B Header, Extension Headers &amp; Transitions</td><td>Compress/expand hex addresses, draw 8-field 40B header, sketch Dual Stack / 6in4 (<code>Proto=41</code>) / NAT64</td></tr>
+<tr><td>SEE Feb 2024 Q8a,8c; Jan 2026 Q9b; CIE-2 Q1c; 2025(O) Q6b,6c</td><td>Ports, 2/4-Tuple Demux, UDP 8B Header &amp; Pseudo-Header</td><td>Draw 8B UDP + 12B pseudo-header, compute 16-bit 1's-comp checksum, justify DNS/VoIP UDP use</td></tr>
+<tr><td>SEE Jan 2026 Q9c,10a; Feb/Mar 2025 Q9a,9b; Feb 2024 Q10a</td><td>TCP 20B Header, 6 Flags, 3-Way Handshake &amp; 4-Way Teardown</td><td>Trace exact <code>Seq</code>/<code>Ack</code> increments (<code>SYN</code>/<code>FIN</code> = 1 slot, pure <code>ACK</code> = 0), justify <code>TIME_WAIT = 2MSL</code></td></tr>
+<tr><td>SEE Feb 2024 Q9a; Feb/Mar 2025 Q7a; Makeup 2023 Q5a</td><td>TCP Flow Control (<code>rwnd</code>), Lost Segments &amp; Jacobson/Karels RTO</td><td>Distinguish 3-Dup-ACK Fast Retransmit vs RTO, Persistence ZWP, \(\mathrm{SRTT}+4\cdot\mathrm{RTTVAR}\)</td></tr>
+<tr><td>SEE Jan 2026 Q9a; Feb/Mar 2025 Q10b; CIE-2 Q2c; Makeup 2023 Q6a</td><td>TCP Tahoe vs Reno Congestion Control (<code>cwnd</code>, <code>ssthresh</code>)</td><td>Plot Reno sawtooth diagram and trace 15-round <code>cwnd</code> table across 3-Dup-ACK vs Timeout</td></tr>
 </table></div>
 <h3 class="subsection-title">Final self-check</h3>
 <ol>
-<li>Compress IPv6 hex addresses cleanly and list all 8 fields of the 40-byte base header.</li>
-<li>Contrast Dual Stack, Tunneling, and Header Translation for IPv4 &rarr; IPv6 migration.</li>
-<li>Prove \(W_s &lt; 2^m\) for Go-Back-N and \(W_s = 2^{m-1}\) for Selective Repeat using <code>m=2</code>.</li>
+<li>Compress and expand 128-bit IPv6 addresses cleanly (enforcing single <code>::</code>) and derive a 64-bit EUI-64 Interface ID from a MAC address.</li>
+<li>Draw the 40-byte IPv6 base header, list the RFC 8200 Extension Header chain, and diagram 6in4 Tunneling vs Dual Stack vs NAT64.</li>
+<li>Compute a 16-bit UDP checksum including its 12-byte IP pseudo-header (<code>Proto = 17</code>) and explain 2-tuple vs 4-tuple socket demultiplexing.</li>
+<li>Trace a complete TCP 3-way handshake, bidirectional byte-stream transfer, 4-way teardown (<code>TIME_WAIT</code>), and Jacobson/Karels RTO update.</li>
+<li>Draw TCP Reno's <code>cwnd</code> sawtooth curve and trace exact <code>cwnd</code> and <code>ssthresh</code> transitions across Slow Start, AIMD, 3-Dup-ACK Fast Recovery, and RTO Timeout.</li>
 </ol>
 </section>
 
