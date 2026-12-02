@@ -98,9 +98,9 @@
 
     <main class="notes-main" id="main-content">
       <header class="notes-header-card" id="hero">
-        <div class="header-mono-label">24IS52 &middot; UNIT 4 &middot; ~55 min read</div>
+        <div class="header-mono-label">24IS52 &middot; UNIT 4 &middot; ~60 min read</div>
         <h1 class="notes-headline">Software Testing, Evolution &amp; Maintenance</h1>
-        <p class="notes-subheadline">Development Testing &amp; TDD &middot; Equivalence Partitioning &amp; BVT (`NextDate`, `Triangle`) &middot; Release &amp; User Testing &middot; Software Evolution, Legacy Systems &amp; Reengineering.</p>
+        <p class="notes-subheadline">Development Testing &amp; TDD &middot; Equivalence Partitioning &amp; BVT (<code>NextDate</code>, <code>Triangle</code>) &middot; Release &amp; User Testing &middot; Software Evolution, Legacy Systems &amp; Reengineering.</p>
 
         <div class="syllabus-card">
           <div class="syllabus-header-row">
@@ -109,7 +109,7 @@
           </div>
           <ul class="syllabus-list">
             <li><strong>Software Testing:</strong> Development testing, Test-driven development (TDD), Release testing &amp; User/Acceptance testing (plus BVT &amp; Equivalence Partitioning).</li>
-            <li><strong>Software Evolution:</strong> Evolution processes, Lehman\'s laws, Legacy system assessment, Refactoring, Reengineering &amp; Software maintenance.</li>
+            <li><strong>Software Evolution:</strong> Evolution processes, Lehman's laws, Legacy system assessment, Refactoring, Reengineering &amp; Software maintenance.</li>
           </ul>
         </div>
         <div class="source-links-card">
@@ -200,7 +200,7 @@
 <h3 class="subsection-title">Detailed PYQ solution: Robust &amp; Worst-Case Test Count Formula + Triangle BVT (Feb/Mar 2025 Q7b/8a/8b, 10m)</h3>
 <div class="step"><strong>1. Why \(5^n\) and \(7^n\):</strong> Normal BVT holds \(n-1\) variables at nominal while varying 1 variable across \(\{\min, \min^+, \max^-, \max\} \implies 4n+1\). <strong>Worst-Case BVT</strong> takes Cartesian product of all 5 points \(\implies \mathbf{5^n}\) cases! <strong>Robust Worst-Case BVT</strong> adds invalid below-min (\(\min^-\)) and above-max (\(\max^+\)) per axis, giving \(7\) values per variable &rArr; \(\mathbf{7^n}\) test cases (<code>343</code> for 3-variable Triangle!).</div>
 <div class="step"><strong>2. Triangle Normal BVT (`1 <= a, b, c <= 200`, nominal = 100):</strong>
-Hold <code>(b=100, c=100)</code>: test <code>a in {1, 2, 100, 199, 200}</code> giving <code>(1,100,100)</code> Isosceles, <code>(2,100,100)</code> Isosceles, <code>(100,100,100)</code> Equilateral, <code>(199,100,100)</code> Isosceles, <code>(200,100,100)</code> Not-a-Triangle (`200 >= 100+100<code>)! Repeating across </code>b<code> and </code>c` gives \(4(3)+1 = \mathbf{13\text{ test cases}}\).</div>
+Hold <code>(b=100, c=100)</code>: test <code>a in {1, 2, 100, 199, 200}</code> giving <code>(1,100,100)</code> Isosceles, <code>(2,100,100)</code> Isosceles, <code>(100,100,100)</code> Equilateral, <code>(199,100,100)</code> Isosceles, <code>(200,100,100)</code> Not-a-Triangle (<code>200 &gt;= 100+100</code>)! Repeating across <code>b</code> and <code>c</code> gives \(4(3)+1 = \mathbf{13\text{ test cases}}\).</div>
 <div class="step"><strong>3. White-Box McCabe Complexity Example:</strong> A login validator flowgraph with <code>E = 11</code> edges, <code>N = 9</code> nodes (<code>P = 1</code> connected component) has Cyclomatic Complexity \(V(G) = 11 - 9 + 2(1) = \mathbf{4}\), requiring <strong>4 independent basis execution paths</strong> for 100% branch coverage!</div>
 </div>
 </section>
@@ -308,6 +308,35 @@ Hold <code>(b=100, c=100)</code>: test <code>a in {1, 2, 100, 199, 200}</code> g
 <circle cx="345" cy="125" fill="#d9c5b9" fill-opacity=".9" r="90" stroke="#702d3c" stroke-width="2"></circle><circle cx="475" cy="125" fill="#b8cdb8" fill-opacity=".85" r="90" stroke="#55715e" stroke-width="2"></circle>
 <g class="vlabel"><text text-anchor="middle" x="290" y="30">A: ought to be done</text><text text-anchor="middle" x="535" y="30">B: actually done</text><text text-anchor="middle" x="275" y="128">Ought, not done</text><text font-size="11" text-anchor="middle" x="410" y="128">Done correctly</text><text text-anchor="middle" x="550" y="128">Done wrongly</text></g>
 </svg></div><figcaption>Two sets: the left-only region is A \ B; the right-only region is B \ A; the intersection is A\(\cap\)B.</figcaption></div></div>
+<div class="deepwalk" id="dw-se4-nextdate">
+<h3 class="subsection-title">Step-by-step worked matrix: NextDate Equivalence Partitioning + Robust BVT</h3>
+<p>Consider the classic textbook <code>NextDate(month, day, year)</code> specification with domain bounds \(1 \le \text{month} \le 12\), \(1 \le \text{day} \le 31\), and \(1812 \le \text{year} \le 2012\) (nominal point: <code>month=6, day=15, year=1912</code>).</p>
+<div class="step"><strong>Step 1 &mdash; Input Equivalence Partitions &amp; Robust BVT Count:</strong>
+<ul>
+<li><strong>Month partitions:</strong> \(M_1=\{\text{30-day: Apr,Jun,Sep,Nov}\}\), \(M_2=\{\text{31-day non-Dec}\}\), \(M_3=\{\text{Dec}\}\), \(M_4=\{\text{Feb}\}\); invalid \(M_{\text{low}} &lt; 1\), \(M_{\text{high}} &gt; 12\).</li>
+<li><strong>Day partitions:</strong> \(D_1=\{1..27\}\), \(D_2=\{28\}\), \(D_3=\{29\}\), \(D_4=\{30\}\), \(D_5=\{31\}\); invalid \(D_{\text{low}} &lt; 1\), \(D_{\text{high}} &gt; 31\).</li>
+<li><strong>Year partitions:</strong> \(Y_1=\{\text{Leap year: } (y\bmod 400=0)\ \lor\ (y\bmod 4=0 \land y\bmod 100\ne 0)\}\), \(Y_2=\{\text{Century non-leap: } 1900\}\), \(Y_3=\{\text{Common non-leap}\}\); invalid \(y &lt; 1812\), \(y &gt; 2012\).</li>
+<li><strong>Robust BVT Count (\(n=3\) axes):</strong> \(6(3)+1 = \mathbf{19\text{ boundary tests}}\) varying <code>min-1, min, min+1, nom, max-1, max, max+1</code> one variable at a time.</li>
+</ul></div>
+<div class="step"><strong>Step 2 &mdash; Complete Worked NextDate Test Table (Equivalence + Critical Robust Boundaries):</strong>
+<div class="table-wrap"><table>
+<tr><th>ID</th><th>(Month, Day, Year)</th><th>Category Tested</th><th>Expected Output</th></tr>
+<tr><td><code>ND-01</code></td><td><code>(6, 15, 1912)</code></td><td>Nominal valid baseline</td><td><code>16/06/1912</code></td></tr>
+<tr><td><code>ND-02</code></td><td><code>(4, 30, 2001)</code></td><td>30-day month rollover (\(M_1, D_4\))</td><td><code>01/05/2001</code></td></tr>
+<tr><td><code>ND-03</code></td><td><code>(4, 31, 2001)</code></td><td>Invalid day in 30-day month (\(M_1, D_5\))</td><td><code>Impossible Input Date</code></td></tr>
+<tr><td><code>ND-04</code></td><td><code>(1, 31, 2001)</code></td><td>31-day non-Dec rollover (\(M_2, D_5\))</td><td><code>01/02/2001</code></td></tr>
+<tr><td><code>ND-05</code></td><td><code>(2, 28, 2001)</code></td><td>Feb common non-leap rollover (\(M_4, D_2, Y_3\))</td><td><code>01/03/2001</code></td></tr>
+<tr><td><code>ND-06</code></td><td><code>(2, 28, 2004)</code></td><td>Feb leap-year increment (\(M_4, D_2, Y_1\))</td><td><code>29/02/2004</code></td></tr>
+<tr><td><code>ND-07</code></td><td><code>(2, 29, 2004)</code></td><td>Feb 29 leap-day rollover (\(M_4, D_3, Y_1\))</td><td><code>01/03/2004</code></td></tr>
+<tr><td><code>ND-08</code></td><td><code>(2, 28, 1900)</code></td><td>Century non-leap exception (\(1900 \bmod 400 \ne 0\))</td><td><code>01/03/1900</code></td></tr>
+<tr><td><code>ND-09</code></td><td><code>(2, 29, 2000)</code></td><td>400-year leap century exception (\(2000 \bmod 400 = 0\))</td><td><code>01/03/2000</code></td></tr>
+<tr><td><code>ND-10</code></td><td><code>(12, 31, 2011)</code></td><td>Year-end rollover (\(M_3, D_5\))</td><td><code>01/01/2012</code></td></tr>
+<tr><td><code>ND-11</code></td><td><code>(0, 15, 1912)</code> / <code>(13, 15, 1912)</code></td><td>Robust BVT month <code>min-1</code> / <code>max+1</code></td><td><code>Month Out of Range</code></td></tr>
+<tr><td><code>ND-12</code></td><td><code>(6, 0, 1912)</code> / <code>(6, 32, 1912)</code></td><td>Robust BVT day <code>min-1</code> / <code>max+1</code></td><td><code>Day Out of Range</code></td></tr>
+<tr><td><code>ND-13</code></td><td><code>(6, 15, 1811)</code> / <code>(6, 15, 2013)</code></td><td>Robust BVT year <code>min-1</code> / <code>max+1</code></td><td><code>Year Out of Range</code></td></tr>
+</table></div></div>
+<div class="result"><strong>Exam Takeaway:</strong> Always test both century rules (<code>1900</code> vs <code>2000</code>) and impossible intra-month combinations like <code>31/04/2001</code> alongside robust out-of-range limits!</div>
+</div>
 </section>
       <section class="note-section" id="testing-levels-evolution">
 <div class="kicker">4. Testing levels, V&amp;V, release and user testing</div>
@@ -369,7 +398,20 @@ Hold <code>(b=100, c=100)</code>: test <code>a in {1, 2, 100, 199, 200}</code> g
 <ol><li><strong>Inventory analysis:</strong> identify candidate systems/modules and rank them by business value, maintenance cost and technical condition.</li><li><strong>Document restructuring:</strong> update or recreate missing/obsolete documentation.</li><li><strong>Reverse engineering:</strong> analyse code/data to recover design, architecture and business rules.</li><li><strong>Code restructuring:</strong> simplify control flow, remove duplication and improve modularity without changing required behaviour.</li><li><strong>Data restructuring:</strong> clean and transform files/database structures, preserving data meaning and integrity.</li><li><strong>Forward engineering:</strong> rebuild, migrate or wrap the system using recovered knowledge.</li><li><strong>Regression testing:</strong> verify that existing required behaviours still work after transformation.</li></ol>
 <p>Example: modernising a legacy payroll system. Recover salary/tax rules, restructure the code and data, create APIs or migrate to a new platform, then reconcile payroll outputs against the old system and acceptance cases.</p></div></div>
 <h3 class="subsection-title">How to answer legacy management and reengineering</h3>
-<p>For a legacy-system question, explain why the system remains valuable (business rules, data and user dependence), assess business value and technical quality, compare options (continue, replace, reengineer, transform/wrap), and justify the chosen approach. For reengineering, draw inventory analysis &rarr; document restructuring &rarr; reverse engineering &rarr; code/data restructuring &rarr; forward engineering and regression testing. State that required external behaviour should be preserved unless a change is authorised.</p><hr><div class="kicker">9. Lab guide: JUnit/PyTest, CI and test-case writing</div>
+<p>For a legacy-system question, explain why the system remains valuable (business rules, data and user dependence), assess business value and technical quality, compare options (continue, replace, reengineer, transform/wrap), and justify the chosen approach. For reengineering, draw inventory analysis &rarr; document restructuring &rarr; reverse engineering &rarr; code/data restructuring &rarr; forward engineering and regression testing. State that required external behaviour should be preserved unless a change is authorised.</p><div class="deepwalk" id="dw-se4-legacy-quad">
+<h3 class="subsection-title">Step-by-step worked assessment: Legacy System Business-Value vs. Quality 4-Quadrant Decision</h3>
+<p>In Sommerville's socio-technical legacy evaluation framework, each system component is scored on a \([0, 10]\) scale for <strong>Business Value (\(B\))</strong> (customer dependence, regulatory criticality, revenue support) and <strong>System Quality (\(Q\))</strong> (hardware/OS currency, modularity, defect rate, documentation), split around midpoint threshold \(5.0\):</p>
+<div class="step"><strong>Step 1 &mdash; Weighted Scoring of Four Enterprise Subsystems:</strong>
+<div class="table-wrap"><table>
+<tr><th>Legacy Component</th><th>Business Value \(B\)</th><th>Technical Quality \(Q\)</th><th>Quadrant</th><th>Recommended Evolution Strategy</th></tr>
+<tr><td><code>Sub-A: Core Accounting Ledger</code></td><td>\(9.1\) (High)</td><td>\(2.8\) (Low)</td><td><strong>Quadrant II</strong> (High \(B\), Low \(Q\))</td><td><strong>Reengineer / Wrap &amp; Replace Incrementally:</strong> Valuable business rules cannot be discarded; expose REST facade and refactor internals.</td></tr>
+<tr><td><code>Sub-B: Cheque Batch OCR Tool</code></td><td>\(2.4\) (Low)</td><td>\(3.1\) (Low)</td><td><strong>Quadrant III</strong> (Low \(B\), Low \(Q\))</td><td><strong>Retire / Scrap:</strong> Maintenance cost exceeds operational value; migrate rare scans and decommission.</td></tr>
+<tr><td><code>Sub-C: Holiday Calendar Utility</code></td><td>\(3.0\) (Low)</td><td>\(7.8\) (High)</td><td><strong>Quadrant IV</strong> (Low \(B\), High \(Q\))</td><td><strong>Continue Normal Maintenance:</strong> Low bug rate and stable platform; keep running with minimal budget.</td></tr>
+<tr><td><code>Sub-D: Digital UPI Payment Hub</code></td><td>\(8.9\) (High)</td><td>\(8.4\) (High)</td><td><strong>Quadrant I</strong> (High \(B\), High \(Q\))</td><td><strong>Continue Active Evolution:</strong> Strategic high-quality core asset; fund ongoing perfective enhancements.</td></tr>
+</table></div></div>
+<div class="result"><strong>Decision Rule:</strong> Never blindly rewrite a Quadrant II component from scratch without recovering its business rules first&mdash;and never waste reengineering budget on a Quadrant III candidate marked for retirement!</div>
+</div>
+<hr><div class="kicker">9. Lab guide: JUnit/PyTest, CI and test-case writing</div>
 <h3 class="subsection-title">Lab exercises from the syllabus</h3>
 <h3 class="subsection-title">Writing strong test cases</h3>
 <p>Each test case should include ID, requirement reference, preconditions, input data, steps, expected result, actual result, status and evidence. A test should be repeatable and independent of execution order.</p>

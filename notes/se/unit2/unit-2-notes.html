@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Unit 2: Requirements Engineering & System Modeling | SE Notes | SEM 5 ISE</title>
-  <meta name="description" content="Syllabus-aligned study notes for Software Engineering (24IS52) Unit 2: Functional/NFRs, IEEE 830 SRS, RE Process, Ethnography, Validation, Change Management, and UML System Modeling with 2023-2026 solved PYQs.">
+  <meta name="description" content="Textbook & PYQ-aligned master notes for Software Engineering (24IS52) Unit 2: User vs System Requirements, Functional/NFR taxonomy, IEEE 830 SRS, Structured NL, RE Spiral, Ethnography, Validation, Change Mgmt/RTM, UML Context/Use-Case/Sequence/Class/Statecharts & MDA with 2023-2026 solved PYQs.">
 
   <!-- Prevent Theme Flash -->
   <script>
@@ -85,10 +85,16 @@
         <ol class="toc-list">
           <li class="toc-item"><a href="#study-guide" class="toc-link">How to use this guide</a></li>
           <li class="toc-item"><a href="#overview" class="toc-link">1. Unit II overview</a></li>
-          <li class="toc-item"><a href="#req-srs" class="toc-link">2. Functional/Non-Functional requirements & IEEE 830 SRS</a></li>
-          <li class="toc-item"><a href="#re-process" class="toc-link">3. RE processes, ethnography, validation & change management</a></li>
-          <li class="toc-item"><a href="#system-modeling" class="toc-link">4. System modeling (UML Context, Interaction, Structural, Behavioral & MDE)</a></li>
-          <li class="toc-item"><a href="#revision" class="toc-link">5. Unit II PYQ map & checklist</a></li>
+          <li class="toc-item"><a href="#req-foundations" class="toc-link">2. What is a requirement: User vs System & readers</a></li>
+          <li class="toc-item"><a href="#fr-nfr-metrics" class="toc-link">3. Functional, Non-Functional (NFR tree), Metrics & Domain reqs</a></li>
+          <li class="toc-item"><a href="#srs-spec" class="toc-link">4. Software Requirements Document (IEEE 830 SRS) & specification forms</a></li>
+          <li class="toc-item"><a href="#re-elicitation" class="toc-link">5. RE Spiral process, Elicitation, Interviews & Ethnography</a></li>
+          <li class="toc-item"><a href="#re-validation-mgmt" class="toc-link">6. Requirements validation (5 checks) & Change Management (RTM)</a></li>
+          <li class="toc-item"><a href="#context-models" class="toc-link">7. System modeling perspectives & Context models</a></li>
+          <li class="toc-item"><a href="#interaction-models" class="toc-link">8. Interaction models: Use-Case & Sequence diagrams</a></li>
+          <li class="toc-item"><a href="#structural-models" class="toc-link">9. Structural models: UML Class diagrams, Inheritance & Composition</a></li>
+          <li class="toc-item"><a href="#behavioral-mde" class="toc-link">10. Behavioral models (Activity & Statecharts), MDE/MDA & Lab</a></li>
+          <li class="toc-item"><a href="#revision" class="toc-link">11. Unit II PYQ map & final self-check</a></li>
         </ol>
       </nav>
     </aside>
@@ -96,9 +102,9 @@
 
     <main class="notes-main" id="main-content">
       <header class="notes-header-card" id="hero">
-        <div class="header-mono-label">24IS52 &middot; UNIT 2 &middot; ~50 min read</div>
+        <div class="header-mono-label">24IS52 &middot; UNIT 2 &middot; ~60 min read</div>
         <h1 class="notes-headline">Requirements Engineering &amp; System Modeling</h1>
-        <p class="notes-subheadline">Functional &amp; Non-Functional Requirements &middot; IEEE 830 SRS &middot; RE Elicitation, Ethnography, Validation &amp; Change Control &middot; UML Context, Interaction, Structural &amp; Behavioral Modeling.</p>
+        <p class="notes-subheadline">User vs. System &amp; 3-Tier NFR Metrics &middot; IEEE 830 SRS &amp; Structured NL &middot; RE Spiral, Ethnography, Validation &amp; Change Control (RTM) &middot; UML Context, Interaction, Class, Statecharts &amp; MDA — with 2023&ndash;2026 Solved PYQs.</p>
 
         <div class="syllabus-card">
           <div class="syllabus-header-row">
@@ -106,8 +112,8 @@
             <span>OFFICIAL SYLLABUS TOPICS COVERED</span>
           </div>
           <ul class="syllabus-list">
-            <li><strong>Requirements Engineering:</strong> Functional &amp; Non-Functional requirements, IEEE 830 SRS, Structured specs, RE process, Elicitation (Ethnography/Prototyping), Validation checks &amp; Change management.</li>
-            <li><strong>System Modeling:</strong> Context models, Interaction models (Use-Case, Sequence), Structural models (Class Diagrams), Behavioral models (Activity, State Machines) &amp; MDE (CIM/PIM/PSM).</li>
+            <li><strong>Requirements Engineering:</strong> User vs System reqs, Functional &amp; Non-Functional 3-tier taxonomy, Domain reqs, IEEE 830 SRS, Structured/Tabular specs, RE spiral, Interviews &amp; Ethnography, 5 Validation checks &amp; Change Management (RTM).</li>
+            <li><strong>System Modeling &amp; MDA:</strong> External Context boundaries, Interaction (Use-Case <code>include</code>/<code>extend</code> &amp; Sequence <code>alt</code>/<code>loop</code>), Structural (Class, Inheritance, Aggregation vs Composition), Behavioral (Activity vs State Machine) &amp; CIM/PIM/PSM.</li>
           </ul>
         </div>
         <div class="source-links-card">
@@ -118,150 +124,1055 @@
 
       
       <section class="note-section" id="study-guide">
-<div class="kicker">24IS52 · Syllabus-aligned edition</div>
+<div class="kicker">24IS52 &middot; Syllabus &amp; PYQ-Aligned Master Edition</div>
 <h2 class="section-title">How to use this guide</h2>
-<p>Unit II follows the prescribed <strong>24IS52 Unit II syllabus</strong>: <strong>Requirements Engineering</strong> (Functional &amp; Non-Functional Requirements, IEEE 830 SRS Structure, Structured Specification, RE Process, Elicitation/Ethnography+Prototyping, Validation Checks, Change Management &amp; Traceability) &rarr; <strong>System Modeling</strong> (Context Models, Interaction Models / Use-Case &amp; Sequence Diagrams, Structural Models / Class Diagrams, Behavioral Models / Activity &amp; State Machine Diagrams, and Model-Driven Engineering / MDA).</p>
-<div class="callout good"><strong>High-yield exam items (asked in 3–4 of 4 papers):</strong> Functional vs Non-Functional requirements (Banking, E-Commerce, Traffic Signal, Hostel Food Wastage), Ethnography + Prototyping discovery diagram, Requirements Validation 5 checks, and Event-driven State Machine vs Data-driven Activity diagrams!</div>
-<span class="tag">Functional vs NFR</span><span class="tag">IEEE 830 SRS &amp; RTM</span><span class="tag">Ethnography &amp; Validation</span><span class="tag">UML Context/Interaction/State</span><span class="tag">2023–2026 PYQs</span>
+<p>Unit II covers the second core pillar of the <strong>24IS52 Software Engineering</strong> curriculum: <strong>Requirements Engineering</strong> (Ian Sommerville, <em>Software Engineering</em>, 10th Ed., Chapter 4) and <strong>System Modeling &amp; MDA</strong> (Chapter 5). Every section integrates textbook theory, complete IEEE 830 / ISO 29148 templates, quantitative reliability/availability metrics, crisp UML diagrams, and full exam answers from MSRIT SEE papers (Jan 2023, Feb 2024, Feb/Mar 2025 IS51 &amp; IS53, CIE-1 Oct 2025, and Jan 2026).</p>
+<div class="callout good"><strong>High-Yield Exam Checklist (Asked in 3&ndash;4 of 4 MSRIT Papers):</strong>
+<ul>
+<li><strong>Functional vs. Non-Functional Requirements (4/4 papers):</strong> Product, Organisational, External NFR tree + measurable numeric metrics (e.g., E-Commerce, Real-Time Banking, Automated Traffic Signal, Hostel Food Wastage, Mentcare).</li>
+<li><strong>SRS Structure &amp; Specification (3/4 papers):</strong> IEEE 830 / Sommerville 10-chapter SRS format, good SRS characteristics, and fixing Natural Language problems via Structured Forms &amp; Decision Tables.</li>
+<li><strong>RE Process, Ethnography &amp; Validation (3/4 papers):</strong> RE spiral diagram, 4-stage elicitation loop, Focused Ethnography + Prototyping, 5 Validation Checks (<em>Validity, Consistency, Completeness, Realism, Verifiability</em>), and Change Management + RTM.</li>
+<li><strong>System Modeling (UML &amp; MDE):</strong> Context boundaries, Use-Case diagrams (<code>&lt;&lt;include&gt;&gt;</code> vs <code>&lt;&lt;extend&gt;&gt;</code>), Sequence diagrams (lifelines, activation bars, <code>alt</code>/<code>loop</code>), Class diagrams (Generalization, Aggregation, Composition), Activity vs State Machine diagrams (Microwave Oven), and CIM &rarr; PIM &rarr; PSM.</li>
+</ul></div>
+<div><span class="tag">User vs System Reqs</span><span class="tag">3-Tier NFR Metrics</span><span class="tag">IEEE 830 SRS</span><span class="tag">Ethnography &amp; RTM</span><span class="tag">UML Interaction &amp; Class</span><span class="tag">Statecharts &amp; MDA</span><span class="tag">2023&ndash;2026 Solved PYQs</span></div>
 </section>
       <section class="note-section" id="overview">
-<div class="kicker">CO2 · Requirements &amp; UML system modeling</div>
+<div class="kicker">CO2 &middot; Requirements Engineering &amp; UML System Modeling</div>
 <h2 class="section-title">1. Unit II overview</h2>
 <div class="table-wrap"><table>
-<tr><th>Syllabus Module</th><th>Topics Covered</th><th>Key Exam Deliverables</th></tr>
-<tr><td><strong>Functional, NFRs &amp; SRS</strong></td><td>User vs System reqs, NFR taxonomy (Product/Org/External), IEEE 830 SRS, Structured NL</td><td>Draft measurable NFR metrics (TPS, ms latency, % uptime) &amp; SRS outline</td></tr>
-<tr><td><strong>RE Process &amp; Management</strong></td><td>Feasibility, Elicitation (Interviews, Ethnography), Prototyping, 5 Validation checks, Change Mgmt, RTM</td><td>Draw RE Spiral &amp; Change Management pipeline; trace forward/backward RTM</td></tr>
-<tr><td><strong>System Modeling (UML)</strong></td><td>Context/Activity models, Use-Case &amp; Sequence, Class (Gen/Agg/Comp), State Machines, MDE/MDA</td><td>Draw UML Use-Case (<code>&lt;&lt;include&gt;&gt;</code>/<code>&lt;&lt;extend&gt;&gt;</code>), Sequence &amp; Microwave State diagrams</td></tr>
+<tr><th>Syllabus Module</th><th>Core Topics Covered (24IS52)</th><th>Key Exam &amp; Lab Deliverables</th></tr>
+<tr><td><strong>1. Requirements Foundations &amp; Classifications</strong></td><td>Definition of requirement; User vs System requirements &amp; reader audience; Functional, Non-Functional (Product, Organizational, External), Quantitative metrics &amp; Domain requirements</td><td>Draw 3-tier NFR taxonomy tree; write verifiable TPS/latency/availability NFRs for Banking, E-Commerce &amp; Traffic Signal</td></tr>
+<tr><td><strong>2. SRS &amp; Specification Forms</strong></td><td>Users of SRS; Sommerville &amp; IEEE 830 SRS outline; Natural Language pitfalls vs Structured NL, Form-based, Tabular &amp; Graphical specs; Use Cases vs User Stories</td><td>Draft IEEE 830 Hospital/ATM SRS excerpt; write structured form &amp; tabular Insulin Pump calculation</td></tr>
+<tr><td><strong>3. RE Processes, Validation &amp; Change Mgmt</strong></td><td>Feasibility (4 checks); RE spiral; Elicitation (Open/Closed interviews, Scenarios, Ethnography + Prototyping); 5 Validation checks &amp; reviews; Change Mgmt &amp; RTM</td><td>Draw RE spiral, Ethnography+Prototype &amp; Change Control loops; build bidirectional RTM &amp; compute availability SLA</td></tr>
+<tr><td><strong>4. System Modeling, MDA &amp; Lab</strong></td><td>4 perspectives; Context models &amp; boundaries; Use-Case (<code>include</code>/<code>extend</code>) &amp; Sequence (<code>alt</code>/<code>loop</code>); Class (Generalization, Aggregation, Composition); Activity vs Statecharts; CIM/PIM/PSM; StarUML/Draw.io lab</td><td>Draw Library Use-Case, ATM/Library Sequence, Hospital Class, and 7-state Microwave Oven State Machine</td></tr>
 </table></div>
 </section>
-      <section class="note-section" id="req-srs">
-<div class="kicker">User vs System requirements &amp; quantitative NFRs</div>
-<h2 class="section-title">2. Functional, Non-Functional requirements &amp; IEEE 830 SRS</h2>
-<p><strong>Functional Requirements</strong> specify services the system provides, inputs, outputs, and exception reactions. <strong>Non-Functional Requirements (NFRs)</strong> constrain emergent system properties (performance, security, reliability, usability, compliance) and are grouped into <strong>Product</strong>, <strong>Organisational</strong>, and <strong>External</strong> requirements.</p>
+      <section class="note-section" id="req-foundations">
+<div class="kicker">Ch. 4 &middot; Requirements Abstraction, Dual Function &amp; Stakeholders</div>
+<h2 class="section-title">2. Requirements engineering: User vs. System requirements</h2>
+<p><strong>Requirements Engineering (RE)</strong> is the systematic process of establishing the services a customer requires from a software system and the constraints under which that system operates and is developed. A <strong>requirement</strong> itself spans a spectrum&mdash;from a high-level abstract statement of a service or system constraint down to a detailed, mathematically formal functional specification.</p>
+<p>As Alan Davis emphasized, requirements serve a <strong>dual contractual function</strong>: (1) during competitive tendering, requirements must stay sufficiently abstract so competing contractors can propose alternative technical solutions when <strong>bidding for a contract</strong>; (2) once the contract is awarded, the system specification must be written in strict, verifiable detail to act as the <strong>legal contract itself</strong> between client and developer.</p>
 
 <div class="table-wrap"><table>
-<tr><th>Requirement View</th><th>Audience</th><th>Tone &amp; Example (<code>Traffic / Banking System</code>)</th></tr>
-<tr><td><strong>User Requirement</strong></td><td>Clients, managers, end-users</td><td>Natural language + diagrams: <em>"The banking portal shall authenticate logins within 2 seconds."</em></td></tr>
-<tr><td><strong>System Requirement</strong></td><td>Developers, testers, architects</td><td>Detailed structured contract / tables: <em>"API <code>/auth</code> shall hash passwords with Argon2id and maintain \(p_{99} \le 400\text{ ms}\) at \(1000\text{ req/s}\)."</em></td></tr>
-<tr><td><strong>Domain Requirement</strong></td><td>Regulatory &amp; physics constraints</td><td>Mandatory standards: RBI OTP 3-min expiry or IEEE arithmetic precision rules.</td></tr>
+<tr><th>Comparison Dimension</th><th>User Requirements</th><th>System Requirements</th></tr>
+<tr><td><strong>Definition</strong></td><td>High-level statements in natural language plus simple diagrams describing services provided to users and operational constraints.</td><td>A structured technical document setting out detailed descriptions of system functions, services, interfaces, and operational constraints.</td></tr>
+<tr><td><strong>Primary Audience</strong></td><td>Client managers, system end-users, client engineers, contractor managers, system architects.</td><td>System end-users, client engineers, system architects, software developers, test engineers.</td></tr>
+<tr><td><strong>Purpose</strong></td><td>Align business expectations and define scope without dictating internal design choices.</td><td>Serve as the technical contract for architecture, coding, and acceptance verification.</td></tr>
+<tr><td><strong>Example (MHC-PMS)</strong></td><td><em>"The MHC-PMS shall generate monthly management reports showing the cost of drugs prescribed by each clinic."</em></td><td><em>"On the last working day of each month, module RPT-04 shall aggregate all dispensed prescription records by clinic code and export a signed CSV/PDF summary within 60 s."</em></td></tr>
 </table></div>
 
-<p><strong>Problems with Natural Language (Feb/Mar 2025 Q4a):</strong> Ambiguity, over-flexibility (same goal phrased inconsistently), and requirements amalgamation (mixing multiple unrelated rules inside one paragraph). <strong>Structured Natural Language</strong> fixes this via standard forms recording Function, Inputs, Source, Outputs, Destination, Action, Requirements, Pre-condition, Post-condition, and Side-effects!</p>
-
-<div class="deepwalk" id="dw-nfr-specs">
-<h3 class="subsection-title">Detailed PYQ solutions: Hostel Wastage (Jan 2023 Q3a), Banking NFRs (2025 Q4b) &amp; Traffic Signal (Jan 2026 Q4b)</h3>
-<div class="step"><strong>1. Automated Traffic Signal System (Jan 2026 Q4b, 10m):</strong>
-<ul>
-<li><em>Functional:</em> (F1) Cycle N-S &amp; E-W Green-Amber-Red phases via inductive loop counts; (F2) Trigger immediate green priority upon emergency siren RF detection; (F3) Log intersection faults &amp; bulb failures to central console.</li>
-<li><em>Non-Functional:</em> (NFR1) Fail-safe fallback to 4-way flashing Red within \(\le 200\text{ ms}\) on controller hang; (NFR2) \(99.95\%\) uptime; (NFR3) Operate in \(-10^\circ\text{C}\text{ to }+55^\circ\text{C}\) weather.</li>
-</ul></div>
-<div class="step"><strong>2. Real-Time Banking &amp; E-Commerce NFR Metrics (2025 Q3b/4b, 6m):</strong> Express NFRs quantitatively: Throughput \(\ge 2500\text{ TPS}\), End-to-end transfer latency \(p_{95} \le 350\text{ ms}\), Availability \(99.99\%\) (\(\le 52.6\text{ min}\) downtime/year), TLS 1.3 + PCI-DSS encryption.</div>
-<div class="result"><strong>Good SRS qualities:</strong> Correct, Unambiguous, Complete, Consistent, Ranked, Verifiable, Modifiable, Traceable!</div>
-</div>
-
-<div class="pyq"><div class="meta">PYQ · SEE Jan 2023 Q3a, Feb/Mar 2025 Q4a/b/c &amp; Jan 2026 Q4b (6–10m)</div>
-<h4>Differentiate Functional vs Non-Functional requirements with examples for Banking / Traffic Signal, and list IEEE SRS sections.</h4>
-<p>Always group NFRs into <strong>Product</strong>, <strong>Organisational</strong>, and <strong>External</strong> categories, attach measurable numbers (e.g. \(\le 350\text{ ms}\), \(99.99\%\) uptime), list the 3 NL pitfalls (Ambiguity, Over-flexibility, Amalgamation), and sketch the 6 IEEE 830 SRS sections.</p>
-</div>
-</section>
-      <section class="note-section" id="re-process">
-<div class="kicker">Elicitation, 5 validation checks &amp; traceability matrix</div>
-<h2 class="section-title">3. Requirements engineering process, validation &amp; change control</h2>
-
-<figure class="visual-figure" role="group" aria-label="Requirements Engineering spiral and Ethnography plus Prototyping flow"><div class="visual-frame"><svg viewBox="0 0 840 165" role="img" aria-label="Ethnography observation feeds Prototyping which feeds Refined System Requirements">
-<defs><marker id="rearr" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto"><path d="M0 0 L8 3.5 L0 7 Z" fill="#986b60"/></marker></defs>
+<figure class="visual-figure" role="group" aria-label="Readers of User vs System Requirements Specification"><div class="visual-frame"><svg viewBox="0 0 840 220" role="img" aria-label="Hierarchy showing who reads User Requirements versus System Requirements Specifications">
+<defs>
+<marker id="req_arr" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto"><path d="M0 0 L8 3.5 L0 7 Z" fill="#986b60"/></marker>
+</defs>
 <g fill="#702d3c" stroke="#4b2028" stroke-width="1.4">
-<rect x="20" y="42" width="160" height="68" rx="9"/><rect x="210" y="42" width="195" height="68" rx="9"/>
-<rect x="435" y="42" width="190" height="68" rx="9"/><rect x="655" y="42" width="165" height="68" rx="9" fill="#55715e" stroke="#364b3d"/>
+<rect x="35" y="28" width="235" height="68" rx="10"/>
+<rect x="35" y="124" width="235" height="68" rx="10" fill="#55715e" stroke="#364b3d"/>
 </g>
-<g class="vtext" font-size="11.8">
-<text x="100" y="68" font-weight="bold">1. Feasibility Study</text><text x="100" y="90">Tech / Cost / Schedule</text>
-<text x="307" y="68" font-weight="bold">2. Elicitation &amp; Ethnog.</text><text x="307" y="90">Observe + Prototype</text>
-<text x="530" y="68" font-weight="bold">3. Specification (SRS)</text><text x="530" y="90">User + System docs</text>
-<text x="737" y="68" font-weight="bold">4. Validation</text><text x="737" y="90">5 Checks &amp; Sign-off</text>
+<g fill="#eadbd1" stroke="#b88d78" stroke-width="1.4">
+<rect x="340" y="20" width="465" height="54" rx="9"/>
+<rect x="340" y="84" width="465" height="54" rx="9"/>
+<rect x="340" y="148" width="465" height="54" rx="9"/>
 </g>
-<g class="vedge" marker-end="url(#rearr)"><path d="M180 76 H207"/><path d="M405 76 H432"/><path d="M625 76 H652"/></g>
-<text x="420" y="142" class="vnote" font-size="11.5">Requirement Change Management: Problem Analysis -&gt; Cost/Impact (RTM) -&gt; Change Impl. &amp; Re-baseline.</text>
-</svg></div><figcaption>Requirements Engineering pipeline combining social Ethnography + Prototype feedback before Validation sign-off.</figcaption></figure>
+<g class="vtext" font-size="12.5">
+<text x="152" y="54" font-weight="bold">User Requirements</text>
+<text x="152" y="74" font-size="11">Natural Language + Diagrams</text>
+<text x="152" y="150" font-weight="bold">System Requirements</text>
+<text x="152" y="170" font-size="11">Structured Contract / SRS</text>
+</g>
+<g class="vdark" font-size="11.5">
+<text x="572" y="40" font-weight="bold">Business Readers (User Reqs Primarily)</text>
+<text x="572" y="59">Client Managers &middot; Contractor Managers &middot; End-Users</text>
+<text x="572" y="104" font-weight="bold">Bridge Readers (Both User &amp; System Reqs)</text>
+<text x="572" y="123">Client Engineers &middot; System Architects</text>
+<text x="572" y="168" font-weight="bold">Engineering Readers (System Reqs Primarily)</text>
+<text x="572" y="187">Software Developers &middot; Database Engineers &middot; QA Testers</text>
+</g>
+<g class="vedge" marker-end="url(#req_arr)">
+<path d="M270 50 L337 45"/>
+<path d="M270 76 L337 104"/>
+<path d="M270 144 L337 118"/>
+<path d="M270 168 L337 175"/>
+</g>
+</svg></div><figcaption>Sommerville's requirement readership split: User Requirements address clients and managers; System Requirements guide architects, developers, and testers.</figcaption></figure>
 
-<div class="table-wrap"><table>
-<tr><th>Validation Check (Feb 2024 Q3c / 2025 Q3c)</th><th>What It Verifies</th><th>Technique Used</th></tr>
-<tr><td><strong>1. Validity</strong></td><td>Does the requirement reflect true user needs?</td><td>Customer requirement reviews</td></tr>
-<tr><td><strong>2. Consistency</strong></td><td>Do any two requirements contradict each other?</td><td>Cross-reference matrix &amp; formal checks</td></tr>
-<tr><td><strong>3. Completeness</strong></td><td>Are all functions, inputs &amp; edge constraints covered?</td><td>Checklist &amp; prototype walkthrough</td></tr>
-<tr><td><strong>4. Realism</strong></td><td>Implementable within budget, time &amp; technology?</td><td>Feasibility &amp; cost simulation</td></tr>
-<tr><td><strong>5. Verifiability</strong></td><td>Can we write a deterministic test case to prove compliance?</td><td>Test-case generation during RE</td></tr>
-</table></div>
+<p><strong>Imprecision, Completeness &amp; Consistency:</strong> Ambiguous wording breaks systems. In MHC-PMS, stating <em>"A user shall be able to search the appointments lists for all clinics"</em> could mean searching across <em>all clinics at once</em> (user intent) or picking a single clinic first and searching inside it (developer guess). While an ideal specification is <strong>complete</strong> (covers every facility required) and <strong>consistent</strong> (zero internal contradictions), complex human systems inevitably evolve, making absolute completeness and consistency unattainable in practice&mdash;requiring continuous review and refinement.</p>
 
-<div class="deepwalk" id="dw-ethnog-rtm">
-<h3 class="subsection-title">Step-by-step worked example: Requirements Traceability Matrix (RTM) &amp; Availability SLA</h3>
-<div class="step"><strong>Requirements Traceability Matrix (RTM):</strong> Links every Requirement ID (<code>REQ-01</code>) &harr; Architecture Component (<code>MOD-Auth</code>) &harr; Test Case (<code>TC-104</code>). During <em>Change Management</em>, if <code>REQ-01</code> changes, querying RTM instantly computes impact cost across design modules and regression tests!</div>
-<div class="step"><strong>Ethnography + Prototyping (Feb/Mar 2025 Q3a, 7m):</strong> Analysts silently observe actual air-traffic controllers / nurses at work (discovering tacit unwritten habits), build a clickable throwaway Prototype from observations, let operators test it, and refine formal requirements from real discrepancies!</div>
-<div class="result"><strong>Availability SLA Math:</strong> For 99.9% uptime over a 365-day year (\(8760\text{ hr}\)), maximum allowable downtime \(= 0.001 \times 8760 = \mathbf{8.76\text{ hr/year}}\), proving verifiability of NFRs!</div>
+<div class="topic-pyq-group"><h3 class="subsection-title">Previous-year questions with detailed model answers</h3>
+<div class="pyq"><div class="meta">SEE Jan 2023 Q3a (8m)</div>
+<h4>Differentiate between user and system requirements. List out various user and system requirements for a Hostel Food Wastage Management System.</h4>
+<p><strong>1. Difference:</strong> <em>User requirements</em> are abstract natural-language + diagram statements written for non-technical clients and managers defining what the system offers. <em>System requirements</em> expand those into precise, structured, verifiable software behaviors, inputs, outputs, and thresholds used by engineers as a contract.</p>
+<p><strong>2. Hostel Food Wastage Management System Requirements:</strong></p>
+<ul>
+<li><strong>User Requirements:</strong> (U1) Hostel residents shall mark meal opt-in/opt-out status before meal cutoffs via mobile app; (U2) Mess managers shall view predicted headcount per meal and log daily leftover food weights; (U3) NGO volunteers shall claim surplus unserved food alerts.</li>
+<li><strong>System Requirements:</strong> (S1) Mobile API <code>POST /meal-rsvp</code> shall lock student attendance records strictly at 21:00 for next-day breakfast and aggregate total headcount within 5 s; (S2) IoT/manual scale service shall record leftover mass (kg) per dish category and trigger SMS/FCM push alerts to registered local NGOs within 2 minutes whenever surplus exceeds 10 kg; (S3) Monthly analytics dashboard shall compute wastage ratio \(\text{Leftover kg}/\text{Prepared kg}\) per menu item with 99.5% uptime.</li>
+</ul>
 </div>
 
-<div class="pyq"><div class="meta">PYQ · SEE Feb 2024 Q3c, Feb/Mar 2025 Q3a/3c &amp; Jan 2026 Q3c (6–8m)</div>
-<h4>Explain Ethnography + Prototyping in requirements discovery, the 5 validation checks, and Requirements Change Management.</h4>
-<p>Diagram the 4-stage RE spiral, highlight ethnography uncovering tacit user habits, enumerate <strong>Validity, Consistency, Completeness, Realism, Verifiability</strong>, and show the 3-stage Change Management loop backed by a bidirectional Requirements Traceability Matrix (RTM).</p>
+<div class="pyq"><div class="meta">SEE Feb/Mar 2025 IS53 Q4a (6m)</div>
+<h4>Identify and briefly describe four types of requirements that may be defined for a computer-based system.</h4>
+<ol>
+<li><strong>User Requirements:</strong> High-level natural-language descriptions and diagrams written for customers explaining services and constraints.</li>
+<li><strong>System Requirements:</strong> Detailed, structured specifications of system functions, interfaces, and constraints forming the development contract.</li>
+<li><strong>Functional Requirements:</strong> Statements specifying services the system must deliver, reactions to specific inputs, and behavior in abnormal conditions (or what it must not do).</li>
+<li><strong>Non-Functional Requirements (plus Domain Requirements):</strong> Constraints on emergent properties (speed, reliability, security, development standards, regulatory compliance); <em>Domain requirements</em> arise specifically from physical/regulatory laws of the operational domain.</li>
+</ol>
+</div></div>
+</section>
+      <section class="note-section" id="fr-nfr-metrics">
+<div class="kicker">Ch. 4 &middot; Sommerville 3-Tier NFR Taxonomy, Verifiability &amp; Trade-Offs</div>
+<h2 class="section-title">3. Functional, Non-Functional &amp; Domain requirements</h2>
+<p><strong>Functional Requirements (FRs)</strong> specify the core services a system must deliver, how it reacts to particular inputs, how it behaves in boundary/error situations, and sometimes explicitly what it <em>must not</em> do. For instance, in MHC-PMS: <em>"Each staff member using the system shall be uniquely identified by an 8-digit employee number."</em></p>
+<p><strong>Non-Functional Requirements (NFRs)</strong> define constraints on the services or functions offered&mdash;governing timing, memory, throughput, reliability, security, development standards, and legal statutes. Critically, <strong>NFRs are often more vital than individual FRs</strong>: if a banking system delivers all transfer functions yet fails security or takes 45 seconds per page, the entire system is unusable. Furthermore, a single NFR (e.g., security) shapes overall <strong>system architecture</strong> (e.g., layered perimeter barriers) and generates derived FRs (e.g., user login, RBAC enforcement, audit logging).</p>
+
+<figure class="visual-figure" role="group" aria-label="Sommerville Three-Tier Non-Functional Requirements Taxonomy"><div class="visual-frame"><svg viewBox="0 0 840 275" role="img" aria-label="Non-Functional Requirements split into Product, Organisational, and External categories with sub-branches">
+<g stroke="#986b60" stroke-width="1.6" fill="none">
+<path d="M420 56 V78 M145 78 H695 M145 78 V98 M420 78 V98 M695 78 V98"/>
+<path d="M145 142 V164 M65 164 H225 M65 164 V182 M145 164 V182 M225 164 V182"/>
+<path d="M420 142 V164 M335 164 H505 M335 164 V182 M420 164 V182 M505 164 V182"/>
+<path d="M695 142 V164 M610 164 H780 M610 164 V182 M695 164 V182 M780 164 V182"/>
+</g>
+<rect x="270" y="14" width="300" height="42" rx="9" fill="#55715e" stroke="#364b3d" stroke-width="1.5"/>
+<text x="420" y="35" class="vtext" font-size="13" font-weight="bold">Non-Functional Requirements</text>
+<g fill="#702d3c" stroke="#4b2028" stroke-width="1.4">
+<rect x="45" y="98" width="200" height="44" rx="8"/>
+<rect x="320" y="98" width="200" height="44" rx="8"/>
+<rect x="595" y="98" width="200" height="44" rx="8"/>
+</g>
+<g class="vtext" font-size="12">
+<text x="145" y="120" font-weight="bold">1. Product Requirements</text>
+<text x="420" y="120" font-weight="bold">2. Organisational Reqs</text>
+<text x="695" y="120" font-weight="bold">3. External Requirements</text>
+</g>
+<g fill="#eadbd1" stroke="#b88d78" stroke-width="1.3">
+<rect x="20" y="182" width="90" height="68" rx="7"/>
+<rect x="115" y="182" width="76" height="68" rx="7"/>
+<rect x="196" y="182" width="84" height="68" rx="7"/>
+<rect x="292" y="182" width="84" height="68" rx="7"/>
+<rect x="380" y="182" width="84" height="68" rx="7"/>
+<rect x="468" y="182" width="84" height="68" rx="7"/>
+<rect x="568" y="182" width="80" height="68" rx="7"/>
+<rect x="654" y="182" width="78" height="68" rx="7"/>
+<rect x="738" y="182" width="84" height="68" rx="7"/>
+</g>
+<g class="vdark" font-size="10.5">
+<text x="65" y="206" font-weight="bold">Usability</text><text x="65" y="226">&amp; Security</text>
+<text x="153" y="206" font-weight="bold">Efficiency</text><text x="153" y="226">Speed/RAM</text>
+<text x="238" y="206" font-weight="bold">Dependability</text><text x="238" y="226">Reliability</text>
+<text x="334" y="206" font-weight="bold">Environ.</text><text x="334" y="226">OS / Cloud</text>
+<text x="422" y="206" font-weight="bold">Operational</text><text x="422" y="226">Workflows</text>
+<text x="510" y="206" font-weight="bold">Dev Standards</text><text x="510" y="226">Java / ISO</text>
+<text x="608" y="206" font-weight="bold">Regulatory</text><text x="608" y="226">RBI / FDA</text>
+<text x="693" y="206" font-weight="bold">Ethical</text><text x="693" y="226">Opt-in data</text>
+<text x="780" y="206" font-weight="bold">Legislative</text><text x="780" y="226">Privacy/Safety</text>
+</g>
+</svg></div><figcaption>Sommerville's 3-Tier Non-Functional Requirements Hierarchy: Product runtime qualities, Organisational policies, and External statutory/ethical constraints.</figcaption></figure>
+
+<h3 class="subsection-title">Goals vs. Verifiable NFRs &amp; Quantitative Metrics</h3>
+<p>A vague <strong>Goal</strong> states a general user wish (e.g., <em>"The MHC-PMS shall be easy to use by clinicians"</em>) that cannot be tested objectively. Engineers must convert every goal into a <strong>Verifiable Non-Functional Requirement</strong> (e.g., <em>"Medical staff shall learn all system functions after 4 hours of training, and experienced users shall average \(\le 2\) input errors per hour"</em>).</p>
+<div class="table-wrap"><table>
+<tr><th>Quality Property</th><th>Standard Quantitative Metrics (Sommerville Table)</th><th>NFR Conflict / Trade-Off Example</th></tr>
+<tr><td><strong>Speed / Latency</strong></td><td>Processed transactions/sec (TPS); response latency (ms); screen refresh rate (Hz).</td><td>Stronger AES-256 + MFA security adds handshake latency vs. raw speed.</td></tr>
+<tr><td><strong>Size / Footprint</strong></td><td>Megabytes of RAM / disk storage; number of embedded ROM chips.</td><td>Rich local offline caching increases client storage vs. slim footprint.</td></tr>
+<tr><td><strong>Ease of Use</strong></td><td>Hours of training needed to reach proficiency; help-screen lookups per task.</td><td>Rigid multi-step confirmation dialogs raise safety yet hurt click speed.</td></tr>
+<tr><td><strong>Reliability &amp; Availability</strong></td><td>Mean Time To Failure (MTTF), Mean Time Between Failures (MTBF), Probability of Failure on Demand (POFOD), Rate of Failure Occurrence (ROCOF), Availability \(A\).</td><td>Active-passive replication improves uptime yet increases sync complexity &amp; cost.</td></tr>
+<tr><td><strong>Robustness</strong></td><td>Time to restart after crash; % of faults corrupting data; % of anomalous events handled gracefully.</td><td>Strict ACID transaction rollbacks guard integrity at minor throughput cost.</td></tr>
+<tr><td><strong>Portability</strong></td><td>% of target-platform-dependent statements; number of supported OS/hardware targets.</td><td>Cross-platform abstraction layers trade off bare-metal hardware speed.</td></tr>
+</table></div>
+
+<h3 class="subsection-title">Domain Requirements &amp; Their Two Classic Pitfalls</h3>
+<p><strong>Domain Requirements</strong> stem directly from physical laws, mathematical equations, or specialized standards of the operational domain rather than user whim. For example, a railway protection system mandates train deceleration \(D_{\text{train}} = D_{\text{control}} + D_{\text{gradient}}\) where \(D_{\text{gradient}} = 9.81\text{ m/s}^2 \times \text{compensated gradient}/\alpha\). Domain requirements suffer two severe hazards: <strong>Understandability</strong> (written in dense domain jargon unfamiliar to software engineers) and <strong>Implicitness</strong> (domain specialists know the rules so instinctively they forget to mention them!). If missed, the delivered system becomes physically unworkable.</p>
+
+<div class="formula math-equation"><div class="equation-heading">IEEE System Availability, Annual Downtime &amp; MTBF/MTTR Metric</div><div class="math-render">\[A = \frac{\text{MTBF}}{\text{MTBF} + \text{MTTR}},\qquad \text{Annual Downtime (hrs)} = 8760 \times (1 - A)\]</div></div>
+
+<div class="deepwalk" id="dw-se2-nfr-availability">
+<h3 class="subsection-title">Step-by-step worked numericals: Availability SLA &amp; Real-Time Banking / Traffic Signal NFRs</h3>
+<div class="step"><strong>Part 1 &mdash; Server Availability &amp; Annual Downtime Calculation:</strong> A cloud database has Mean Time Between Failures \(\text{MTBF} = 500\text{ hrs}\) and Mean Time To Repair \(\text{MTTR} = 2\text{ hrs}\):
+\[A = \frac{500}{500 + 2} = \frac{500}{502} \approx \mathbf{0.996016\ (99.602\%)},\qquad \text{Downtime} = 8760 \times \frac{2}{502} \approx \mathbf{34.87\text{ hrs/year}}\]
+To meet a <strong>Four-Nines SLA (\(99.99\%\))</strong> (\(\le 52.6\text{ min/yr}\)), automated failover must cut \(\text{MTTR}\) below \(3\text{ minutes}\)!</div>
+<div class="step"><strong>Part 2 &mdash; Automated Traffic Signal System (Jan 2026 Q4b, 10m):</strong>
+<ul>
+<li><strong>Functional Reqs:</strong> (FR1) Read inductive loop / radar vehicle density every 2 s and dynamically adjust N-S / E-W Green phase durations; (FR2) Preempt normal cycle within 3 s upon RF emergency-vehicle siren detection; (FR3) Report burned-out signal LEDs or controller faults to central traffic command.</li>
+<li><strong>Non-Functional Reqs:</strong> (NFR1 Safety/Fail-Safe) On processor hang or conflicting green conflict, hardware watchdog shall revert intersection to 4-way flashing Red within \(\le 200\text{ ms}\); (NFR2 Availability) \(\ge 99.95\%\) uptime; (NFR3 Environmental) Operate reliably from \(-10^\circ\text{C}\text{ to }+55^\circ\text{C}\) in IP66 rain/dust enclosures.</li>
+</ul></div>
+<div class="result"><strong>Exam Rule:</strong> Never write vague words like "fast" or "reliable"&mdash;attach exact numbers (\(\le 200\text{ ms}\), \(99.95\%\), \(\ge 2500\text{ TPS}\), TLS 1.3).</div>
+</div>
+
+<div class="topic-pyq-group"><h3 class="subsection-title">Previous-year questions with detailed model answers</h3>
+<div class="pyq"><div class="meta">SEE Feb 2024 Q3a (6m) &middot; Feb/Mar 2025 IS53 Q3a (8m) &middot; Jan 2026 Q3a (6m)</div>
+<h4>Define and differentiate Functional and Non-Functional Requirements and explain the types of Non-Functional Requirements with a diagram.</h4>
+<p><strong>1. Definitions &amp; Contrast:</strong> Functional requirements specify services, input-output behavior, and business logic (e.g., <em>"User can transfer funds between savings accounts"</em>). Non-functional requirements constrain system-wide qualities such as speed, uptime, security, coding standards, and legal regulations&mdash;and failing an NFR can render the entire product unusable.</p>
+<p><strong>2. Three NFR Types (Draw Taxonomy Tree Above):</strong> (a) <strong>Product</strong> (Usability, Efficiency/Speed/Size, Dependability, Security); (b) <strong>Organisational</strong> (Environmental, Operational, Development process standards); (c) <strong>External</strong> (Regulatory, Ethical, Legislative compliance).</p>
+</div>
+
+<div class="pyq"><div class="meta">CIE-1 Oct 2025 Q1b (7m) &middot; SEE Feb/Mar 2025 Q3b (6m) &middot; Feb/Mar 2025 Q4b (6m) &middot; Jan 2023 Q4c (5m)</div>
+<h4>Write Functional and Non-Functional requirements for: (a) E-Commerce Platform, (b) Real-Time Banking Application, and (c) Mentcare (MHC-PMS).</h4>
+<ul>
+<li><strong>(a) E-Commerce Platform:</strong> <em>FR1:</em> Registered buyers shall add items to cart, apply promo codes, and receive PDF invoices within 60 s of payment. <em>FR2:</em> Sellers shall update stock counts in real time. <em>NFR1 (Product Speed):</em> Checkout page renders in \(\le 1.5\text{ s}\) under \(5{,}000\) concurrent shoppers. <em>NFR2 (External Security):</em> Tokenize cards per PCI-DSS Level 1 without persisting raw CVVs.</li>
+<li><strong>(b) Real-Time Banking Application:</strong> <em>NFR1 (Product Performance):</em> Process \(\ge 3{,}000\text{ TPS}\) with \(p_{99}\) settlement latency \(\le 400\text{ ms}\). <em>NFR2 (Reliability):</em> \(99.99\%\) availability (\(\le 52.6\text{ min/yr}\) downtime) with zero lost committed transactions. <em>NFR3 (Security/External):</em> TLS 1.3, Argon2id password hashing, 2FA OTP expiry in 180 s, and RBI audit-trail compliance. <em>NFR4 (Organisational):</em> Deploy microservices via Kubernetes with 85% automated test coverage.</li>
+<li><strong>(c) Mentcare (MHC-PMS):</strong> <em>FR1:</em> Search patient appointments across clinics and generate daily clinic attendee lists. <em>FR2:</em> Warn doctors when suicidal/high-risk patient records are opened. <em>NFR1 (Product Availability):</em> Clinic access Mon&ndash;Fri 08:30&ndash;17:30 with daily downtime \(\le 5\text{ s}\). <em>NFR2 (Organisational):</em> Staff authenticate via health-authority smart card. <em>NFR3 (External Privacy):</em> Enforce patient confidentiality per health-privacy statute HStan-03-2006-priv.</li>
+</ul>
+</div></div>
+</section>
+      <section class="note-section" id="srs-spec">
+<div class="kicker">Ch. 4 &middot; IEEE 830 / ISO 29148 Standard &amp; Structured Specifications</div>
+<h2 class="section-title">4. The Software Requirements Document (SRS) &amp; specification techniques</h2>
+<p>The <strong>Software Requirements Specification (SRS)</strong> is the official baseline statement of what system developers must implement. It integrates both high-level user requirements and detailed system requirements. Crucially, <strong>the SRS is NOT a design document</strong>: it specifies <strong>WHAT</strong> the system must accomplish rather than <strong>HOW</strong> modules are coded internally. It serves six distinct stakeholder groups: <strong>System Customers</strong> (verify needs and approve changes), <strong>Managers</strong> (bid estimation and project planning), <strong>System Engineers</strong> (understand what to build), <strong>Test Engineers</strong> (derive validation tests), and <strong>Maintenance Engineers</strong> (understand subsystem dependencies over decades).</p>
+
+<h3 class="subsection-title">Sommerville &amp; IEEE 830 / ISO 29148 Standard SRS Structure</h3>
+<div class="table-wrap"><table>
+<tr><th>IEEE 830 / Sommerville Chapter</th><th>Standard Contents &amp; Concrete Hospital / ATM Excerpt</th></tr>
+<tr><td><strong>1. Preface &amp; Revision History</strong></td><td>Identifies intended readership, document version log, rationale for revisions, and summary of changes across releases.</td></tr>
+<tr><td><strong>2. Introduction (IEEE Sec. 1)</strong></td><td><strong>1.1 Purpose:</strong> Define functional/safety specs for CityHospital Patient Portal v2.0. <strong>1.2 Scope:</strong> Appointment booking, e-prescriptions, billing sync. <strong>1.3 Definitions/Acronyms:</strong> HL7, RBAC, TLS, POFOD. <strong>1.4 References</strong> &amp; <strong>1.5 Document Overview</strong>.</td></tr>
+<tr><td><strong>3. Glossary &amp; Overall Description (IEEE Sec. 2)</strong></td><td><strong>2.1 Product Perspective:</strong> Interfaces with National Lab DB &amp; Pharmacy POS. <strong>2.2 Summary of Functions</strong>, <strong>2.3 User Characteristics</strong> (Doctors, Nurses, Patients), <strong>2.4 General Constraints</strong> (HIPAA privacy, smartcard login), <strong>2.5 Assumptions &amp; Dependencies</strong>.</td></tr>
+<tr><td><strong>4. User Requirements Definition</strong></td><td>Natural-language statements and scenario diagrams defining user-facing services plus high-level product/process NFRs understandable to clients.</td></tr>
+<tr><td><strong>5. System Architecture Overview</strong></td><td>High-level logical distribution of functions across modules, highlighting COTS/reused components.</td></tr>
+<tr><td><strong>6. Specific / System Requirements (IEEE Sec. 3)</strong></td><td>Detailed contractual specs: <strong>External Interfaces</strong> (UI, hardware, APIs), <strong>Functional Requirements</strong> (<code>FR-01..FR-N</code>), <strong>Performance/Latency</strong>, <strong>Logical DB Requirements</strong>, <strong>Design Constraints</strong>, and <strong>Quality Attributes</strong>.</td></tr>
+<tr><td><strong>7. System Models</strong></td><td>Graphical UML diagrams illustrating external context, Use-Case/Sequence interactions, Class associations, and Statecharts.</td></tr>
+<tr><td><strong>8. System Evolution</strong></td><td>Fundamental assumptions and anticipated future hardware, OS, or regulatory evolutions so architects avoid rigid lock-ins.</td></tr>
+<tr><td><strong>9. Appendices &amp; 10. Index</strong></td><td>Hardware minimum/optimal specs, database ER schemas, alphabetic index, and index of diagrams/functions.</td></tr>
+</table></div>
+
+<p><strong>Eight Characteristics of a High-Quality IEEE 830 SRS:</strong> Every SRS must be <strong>(1) Correct</strong>, <strong>(2) Unambiguous</strong> (single clear meaning), <strong>(3) Complete</strong> (every FR/NFR/edge response specified), <strong>(4) Consistent</strong> (no contradictions), <strong>(5) Ranked for Importance/Stability</strong> (Essential vs Conditional vs Optional), <strong>(6) Verifiable</strong> (objectively testable), <strong>(7) Modifiable</strong> (modular numbering, zero redundancy), and <strong>(8) Traceable</strong> (unique IDs linking backward to origin and forward to code/tests).</p>
+
+<h3 class="subsection-title">Five Ways of Writing a System Requirements Specification</h3>
+<div class="table-wrap"><table>
+<tr><th>Specification Notation</th><th>Description</th><th>Strengths &amp; Limitations</th></tr>
+<tr><td><strong>1. Natural Language</strong></td><td>Numbered prose sentences where each sentence expresses one atomic requirement.</td><td>Universally readable by clients, yet prone to ambiguity, requirements confusion (mixing FR + NFR), and amalgamation.</td></tr>
+<tr><td><strong>2. Structured Natural Language</strong></td><td>Standard template/form with fixed fields (Function, Inputs, Outputs, Action, Pre/Post-conditions, Side-effects).</td><td>Eliminates omission and reduces ambiguity; works cleanly for embedded controllers, slightly rigid for complex business apps.</td></tr>
+<tr><td><strong>3. Design Description Languages (PDL)</strong></td><td>Programming-like abstract operational specification.</td><td>Useful for precise protocol/interface behavior; rarely used today due to steep learning curve and closeness to code.</td></tr>
+<tr><td><strong>4. Graphical Notations</strong></td><td>UML Use-Case, Sequence, Activity, and State diagrams paired with short text notes.</td><td>Excellent for exposing interactions, boundaries, and state transitions visually.</td></tr>
+<tr><td><strong>5. Mathematical / Formal Specs</strong></td><td>Finite-state machines, Z-notation, or set-theoretic invariants.</td><td>Zero ambiguity and machine-provable, but most non-technical customers refuse to sign contracts they cannot read.</td></tr>
+</table></div>
+
+<p><strong>Best-Practice Guidelines for Prose Requirements &amp; Fixing NL Pitfalls:</strong> Natural language suffers from <strong>Lack of clarity</strong> (precision vs readability), <strong>Requirements confusion</strong> (tangling FR and NFR in one clause), and <strong>Requirements amalgamation</strong> (bundling multiple independent behaviors together). Fix this by: (1) adopting one uniform standard format; (2) using <code>shall</code> for mandatory items and <code>should</code> for desirable items consistently; (3) highlighting key terms; (4) avoiding technical jargon; and (5) always adding a brief <strong>rationale</strong> explaining <em>why</em> the requirement exists.</p>
+
+<h3 class="subsection-title">Use Cases vs. Agile User Stories</h3>
+<div class="table-wrap"><table>
+<tr><th>Aspect</th><th>UML Use Case (Plan-Driven / RUP)</th><th>Agile User Story (XP / Scrum)</th></tr>
+<tr><td><strong>Format</strong></td><td>Actor + System boundary + Main flow + Alternate/Exception flows + Pre/Post-conditions.</td><td>Lightweight card: <em>"As a &lt;role&gt;, I want &lt;goal&gt;, so that &lt;benefit&gt;"</em> + Acceptance Criteria.</td></tr>
+<tr><td><strong>Granularity</strong></td><td>Captures full multi-step interaction &amp; error paths in an SRS baseline.</td><td>Placeholder for conversation; sized to fit inside a single 2-week Sprint.</td></tr>
+</table></div>
+
+<div class="deepwalk" id="dw-se2-structured-srs">
+<h3 class="subsection-title">Worked Example: Fixing an Ambiguous Paragraph via Form-Based &amp; Tabular Specification</h3>
+<p><strong>Ambiguous Raw Requirement:</strong> <em>"The insulin pump should check blood sugar regularly and inject insulin safely unless sugar is dropping or too much was already given today."</em> (Mixes timing, safety logic, and daily cap into one vague sentence!)</p>
+<div class="step"><strong>Step 1 &mdash; Structured Form-Based Specification (Insulin Pump ComputeDose):</strong>
+<div class="table-wrap"><table>
+<tr><th>Form Field</th><th>Structured Contract Entry</th></tr>
+<tr><td><strong>Function</strong></td><td>Compute Insulin Dose (<code>CompDose</code>)</td></tr>
+<tr><td><strong>Description</strong></td><td>Computes safe micro-dose based on current vs previous two blood sugar readings every 10 minutes.</td></tr>
+<tr><td><strong>Inputs &amp; Source</strong></td><td>Current sugar reading <code>r2</code> (Sensor); previous readings <code>r1, r0</code> (Memory); <code>CumulativeDose</code> (DeliveryLog).</td></tr>
+<tr><td><strong>Outputs &amp; Destination</strong></td><td><code>CompDose</code> integer units (Pump Controller); <code>Low/MaxDoseAlarm</code> (Display/Buzzer).</td></tr>
+<tr><td><strong>Pre-condition</strong></td><td>Reservoir volume &ge; <code>MaxSingleDose</code> (4 units) AND hardware self-test passed within last 60 s.</td></tr>
+<tr><td><strong>Post-condition</strong></td><td><code>CumulativeDose_new = CumulativeDose_old + FinalDose</code> &le; <code>MaxDailyDose</code> (25 units).</td></tr>
+<tr><td><strong>Side-effects</strong></td><td>Triggers audible warning if daily cumulative cap reached.</td></tr>
+</table></div></div>
+<div class="step"><strong>Step 2 &mdash; Tabular Specification for Alternative Conditions (Sommerville Ch. 4):</strong>
+<div class="table-wrap"><table>
+<tr><th>Condition on Consecutive Readings \((r_0, r_1, r_2)\)</th><th>Action / Computed Output</th></tr>
+<tr><td>Sugar falling: \(r_2 &lt; r_1\)</td><td><code>CompDose = 0</code></td></tr>
+<tr><td>Sugar stable: \(r_2 = r_1\)</td><td><code>CompDose = 0</code></td></tr>
+<tr><td>Sugar rising, rate decreasing: \((r_2 - r_1) &lt; (r_1 - r_0)\)</td><td><code>CompDose = 0</code></td></tr>
+<tr><td>Sugar rising, rate stable/accelerating: \((r_2 - r_1) \ge (r_1 - r_0)\)</td><td><code>CompDose = round((r2 - r1) / 4)</code>; if 0 then <code>MinimumDose</code></td></tr>
+</table></div></div>
+<div class="result"><strong>Result:</strong> Every boundary condition is mutually exclusive, zero ambiguity remains, and QA engineers can immediately derive unit tests directly from the 4 table rows!</div>
+</div>
+
+<div class="topic-pyq-group"><h3 class="subsection-title">Previous-year questions with detailed model answers</h3>
+<div class="pyq"><div class="meta">SEE Jan 2023 Q4a (10m) &middot; Feb/Mar 2025 Q4c (7m) &middot; Jan 2026 Q3b (8m)</div>
+<h4>Describe the structure of a Software Requirements Specification (SRS) document according to IEEE 830 standard and highlight the characteristics of a good SRS.</h4>
+<p><strong>1. SRS Structure (See Table Above):</strong> Outline Sommerville's chapters / IEEE 830 sections: (1) Preface, (2) Introduction (Purpose, Scope, Definitions, References, Overview), (3) Overall Description / Glossary (Product perspective, functions, user characteristics, constraints, assumptions), (4) User Requirements, (5) System Architecture, (6) Specific System Requirements (External interfaces, FRs, Performance/NFRs, DB, Attributes), (7) System Models, (8) System Evolution, (9) Appendices, (10) Index.</p>
+<p><strong>2. Good SRS Characteristics:</strong> Correct, Unambiguous, Complete, Consistent, Ranked for importance/stability, Verifiable, Modifiable, and Traceable.</p>
+</div>
+
+<div class="pyq"><div class="meta">SEE Feb 2024 Q3b (8m) &middot; Feb/Mar 2025 Q4a (7m) &middot; Feb/Mar 2025 IS53 Q3b (6m)</div>
+<h4>What are the problems with Natural Language for specifying requirements? Explain ways of writing system specifications and how Structured Natural Language overcomes these problems.</h4>
+<p><strong>1. Three Natural Language Pitfalls:</strong> (a) <em>Lack of clarity</em> (precision hurts readability); (b) <em>Requirements confusion</em> (mixing FRs and NFRs in one clause); (c) <em>Requirements amalgamation</em> (cramming multiple distinct requirements into one paragraph).</p>
+<p><strong>2. Ways of Writing System Requirements:</strong> Natural language sentences, Structured NL (standard forms &amp; tables), Design Description Languages (PDL), Graphical Notations (UML), and Mathematical/Formal specifications.</p>
+<p><strong>3. How Structured NL Fixes Pitfalls:</strong> Constrains writer freedom using standardized fields (Function, Inputs, Outputs, Action, Pre/Post-conditions, Side-effects) plus Tabular condition-action matrices (e.g., Insulin pump rate table), guaranteeing one requirement per entry with explicit preconditions.</p>
+</div></div>
+</section>
+      <section class="note-section" id="re-elicitation">
+<div class="kicker">Ch. 4 &middot; Feasibility, Discovery, Interviews, Scenarios &amp; Focused Ethnography</div>
+<h2 class="section-title">5. Requirements engineering process &amp; elicitation techniques</h2>
+<p>Requirements engineering is not a one-shot waterfall step&mdash;it is an iterative <strong>spiral process</strong> interleaving <strong>Feasibility Study</strong>, <strong>Elicitation &amp; Analysis</strong>, <strong>Specification</strong>, and <strong>Validation</strong>, governed throughout by <strong>Requirements Management</strong>. Before spending heavy analyst effort, a <strong>Feasibility Study</strong> verifies four essential questions: (1) <em>Technical Feasibility</em> (can current tech/staff build it?), (2) <em>Economic / Financial Feasibility</em> (does ROI justify budget?), (3) <em>Operational Feasibility</em> (does it fit organizational culture/workflows?), and (4) <em>Schedule Feasibility</em> (can it ship before business deadline?).</p>
+
+<figure class="visual-figure" role="group" aria-label="Requirements Engineering Spiral Process and Cross-Cutting RTM"><div class="visual-frame"><svg viewBox="0 0 780 320" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Requirements Engineering Process Flow with Feedback Loops">
+  <defs>
+    <marker id="se2_re_re-arr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#702d3c" />
+    </marker>
+    <marker id="se2_re_re-arr-back" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#6e574d" />
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <text x="25" y="32" font-family="var(--font-body)" font-size="13" font-weight="700" fill="#482c2d" letter-spacing="0.5">THE REQUIREMENTS ENGINEERING SPIRAL PROCESS * SOMMERVILLE CH. 4</text>
+
+  <!-- Activity 1: Requirements Elicitation -->
+  <g transform="translate(30, 60)">
+    <rect width="165" height="100" rx="8" fill="#efe0d4" stroke="#b88d78" stroke-width="1.5" />
+    <rect width="165" height="26" rx="8" fill="#efe0d4" />
+    <text x="82" y="18" font-family="var(--font-body)" font-size="11" font-weight="700" fill="#482c2d" text-anchor="middle">1. Elicitation &amp; Discovery</text>
+    <line x1="0" y1="26" x2="165" y2="26" stroke="#b88d78" stroke-width="1" />
+    <text x="12" y="44" font-family="'JetBrains Mono', monospace" font-size="9" fill="#6e574d">* Stakeholder Interviews</text>
+    <text x="12" y="60" font-family="'JetBrains Mono', monospace" font-size="9" fill="#6e574d">* Use Cases &amp; Scenarios</text>
+    <text x="12" y="76" font-family="'JetBrains Mono', monospace" font-size="9" fill="#6e574d">* Ethnography / Observation</text>
+    <text x="12" y="92" font-family="'JetBrains Mono', monospace" font-size="9" fill="#6e574d">* Domain Document Analysis</text>
+  </g>
+
+  <!-- Arrow 1 to 2 -->
+  <path d="M 195 110 L 220 110" fill="none" stroke="#702d3c" stroke-width="2" marker-end="url(#se2_re_re-arr)" />
+
+  <!-- Activity 2: Requirements Analysis & Negotiation -->
+  <g transform="translate(225, 60)">
+    <rect width="165" height="100" rx="8" fill="#efe0d4" stroke="#b88d78" stroke-width="1.5" />
+    <text x="82" y="18" font-family="var(--font-body)" font-size="11" font-weight="700" fill="#482c2d" text-anchor="middle">2. Analysis &amp; Negotiation</text>
+    <line x1="0" y1="26" x2="165" y2="26" stroke="#b88d78" stroke-width="1" />
+    <text x="12" y="44" font-family="'JetBrains Mono', monospace" font-size="9" fill="#6e574d">* Conflict Resolution</text>
+    <text x="12" y="60" font-family="'JetBrains Mono', monospace" font-size="9" fill="#6e574d">* Feasibility Assessment</text>
+    <text x="12" y="76" font-family="'JetBrains Mono', monospace" font-size="9" fill="#6e574d">* Prioritization (MoSCoW)</text>
+    <text x="12" y="92" font-family="'JetBrains Mono', monospace" font-size="9" fill="#6e574d">* Boundary Clarification</text>
+  </g>
+
+  <!-- Arrow 2 to 3 -->
+  <path d="M 390 110 L 415 110" fill="none" stroke="#702d3c" stroke-width="2" marker-end="url(#se2_re_re-arr)" />
+
+  <!-- Activity 3: Requirements Specification -->
+  <g transform="translate(420, 60)">
+    <rect width="165" height="100" rx="8" fill="#efe0d4" stroke="#b88d78" stroke-width="1.5" />
+    <text x="82" y="18" font-family="var(--font-body)" font-size="11" font-weight="700" fill="#482c2d" text-anchor="middle">3. Specification (SRS)</text>
+    <line x1="0" y1="26" x2="165" y2="26" stroke="#b88d78" stroke-width="1" />
+    <text x="12" y="44" font-family="'JetBrains Mono', monospace" font-size="9" fill="#6e574d">* User Requirements (FR/NFR)</text>
+    <text x="12" y="60" font-family="'JetBrains Mono', monospace" font-size="9" fill="#6e574d">* System Architecture Specs</text>
+    <text x="12" y="76" font-family="'JetBrains Mono', monospace" font-size="9" fill="#6e574d">* IEEE 830 Standard Format</text>
+    <text x="12" y="92" font-family="'JetBrains Mono', monospace" font-size="9" fill="#6e574d">* Mathematical Models / UML</text>
+  </g>
+
+  <!-- Arrow 3 to 4 -->
+  <path d="M 585 110 L 610 110" fill="none" stroke="#702d3c" stroke-width="2" marker-end="url(#se2_re_re-arr)" />
+
+  <!-- Activity 4: Requirements Validation -->
+  <g transform="translate(615, 60)">
+    <rect width="140" height="100" rx="8" fill="#efe0d4" stroke="#b88d78" stroke-width="1.5" />
+    <text x="70" y="18" font-family="var(--font-body)" font-size="11" font-weight="700" fill="#482c2d" text-anchor="middle">4. Validation</text>
+    <line x1="0" y1="26" x2="140" y2="26" stroke="#b88d78" stroke-width="1" />
+    <text x="10" y="44" font-family="'JetBrains Mono', monospace" font-size="9" fill="#6e574d">* Formal Reviews</text>
+    <text x="10" y="60" font-family="'JetBrains Mono', monospace" font-size="9" fill="#6e574d">* Prototyping</text>
+    <text x="10" y="76" font-family="'JetBrains Mono', monospace" font-size="9" fill="#6e574d">* Test-Case Gen</text>
+    <text x="10" y="92" font-family="'JetBrains Mono', monospace" font-size="9" fill="#6e574d">* Consistency Check</text>
+  </g>
+
+  <!-- Feedback loops from Validation back to Elicitation & Specification -->
+  <path d="M 685 160 L 685 190 L 112 190 L 112 165" fill="none" stroke="#6e574d" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#se2_re_re-arr-back)" />
+  <rect x="330" y="182" width="160" height="16" rx="4" fill="#f8efe7" />
+  <text x="410" y="194" font-family="'JetBrains Mono', monospace" font-size="8.5" fill="#6e574d" text-anchor="middle">Feedback Loop * Defects Discovered</text>
+
+  <!-- Bottom Encompassing Layer: Requirements Management & RTM -->
+  <g transform="translate(30, 225)">
+    <rect width="725" height="70" rx="10" fill="#efe0d4" stroke="#702d3c" stroke-width="1.5" />
+    <text x="20" y="26" font-family="var(--font-body)" font-size="11.5" font-weight="700" fill="#702d3c">CROSS-CUTTING GOVERNANCE: REQUIREMENTS MANAGEMENT &amp; TRACEABILITY (RTM)</text>
+    <text x="20" y="46" font-family="'JetBrains Mono', monospace" font-size="9.5" fill="#482c2d">1. Change Control Board (CCB) Impact Analysis * 2. Forward &amp; Backward Traceability Matrix * 3. Version Baselining</text>
+    <text x="20" y="60" font-family="'JetBrains Mono', monospace" font-size="9" fill="#6e574d">Links initial user needs -&gt; SRS specification items -&gt; design modules -&gt; executable verification test cases.</text>
+  </g>
+</svg></div><figcaption>The Requirements Engineering Spiral Process: Elicitation, Analysis/Negotiation, Specification, and Validation connected by defect feedback loops and governed by RTM.</figcaption></figure>
+
+<h3 class="subsection-title">Four Stages of Requirements Elicitation &amp; Analysis</h3>
+<ol>
+<li><strong>Requirements Discovery:</strong> Engaging stakeholders (end-users, managers, maintenance staff, domain specialists, ethics/regulatory officers&mdash;such as MHC-PMS patients, doctors, nurses, receptionists, IT staff, ethics managers, health managers, and records staff) to gather domain rules and needs.</li>
+<li><strong>Requirements Classification &amp; Organization:</strong> Grouping unstructured requirements into coherent functional/architectural clusters.</li>
+<li><strong>Requirements Prioritization &amp; Negotiation:</strong> Resolving stakeholder conflicts and ranking features (e.g., <strong>MoSCoW</strong>: Must-have, Should-have, Could-have, Won't-have) within budget/schedule constraints.</li>
+<li><strong>Requirements Specification:</strong> Documenting agreed requirements into the next spiral draft of the SRS.</li>
+</ol>
+<p><strong>Five Classic Elicitation Challenges:</strong> (1) Stakeholders don't truly know what they want until they see a concrete system; (2) Stakeholders express needs in specialized local jargon; (3) Different stakeholders hold conflicting goals (e.g., rapid doctor access vs strict security lockouts); (4) Organizational politics distort system boundaries; and (5) Requirements shift continually as business context changes.</p>
+
+<h3 class="subsection-title">Discovery Techniques: Interviews, Scenarios, Use Cases &amp; Ethnography</h3>
+<ul>
+<li><strong>Interviewing (Closed vs. Open):</strong> <em>Closed interviews</em> ask a predetermined list of structured questions (great for quick quantitative baselines); <em>Open interviews</em> explore workflows freely without pre-set scripts (great for uncovering unexpected goals). Real RE blends both using springboard questions or live prototypes. <em>Limitation:</em> Interviews fail to uncover tacit <strong>domain requirements</strong> because domain experts either use incomprehensible jargon or treat routine habits as too obvious to mention.</li>
+<li><strong>Scenarios:</strong> Concrete real-life narrative walkthroughs describing: (1) starting situation, (2) normal flow of events, (3) what can go wrong, (4) other concurrent activities, and (5) ending state (e.g., collecting medical history for a new MHC-PMS patient).</li>
+<li><strong>Use Cases &amp; Tabular Templates:</strong> UML scenario abstractions capturing actors, stimulus, data, normal response, and exception comments (e.g., <em>MHC-PMS Transfer Data</em> between Medical Receptionist and National Patient Records System).</li>
+<li><strong>Ethnography &amp; Focused Ethnography:</strong> A social analyst silently observes people doing their real daily work rather than asking them how manuals say they <em>ought</em> to work. Ethnography uncovers subtle <strong>cooperation and mutual awareness</strong> habits (e.g., air traffic controllers glancing at colleagues' paper flight strips before routing planes) that interviews miss. Because pure ethnography only studies existing practices (missing new features), <strong>Focused Ethnography</strong> pairs observation with <strong>Prototyping</strong>: unanswered questions from prototype evaluations steer targeted ethnographic observation!</li>
+</ul>
+
+<figure class="visual-figure" role="group" aria-label="Focused Ethnography and Prototyping Discovery Loop"><div class="visual-frame"><svg viewBox="0 0 840 205" role="img" aria-label="Focused Ethnography feeding Debriefing, Prototype Evaluation, and System Requirements">
+<defs>
+<marker id="eth_arr" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto"><path d="M0 0 L8 3.5 L0 7 Z" fill="#986b60"/></marker>
+</defs>
+<g fill="#702d3c" stroke="#4b2028" stroke-width="1.4">
+<rect x="28" y="34" width="175" height="62" rx="9"/>
+<rect x="238" y="34" width="175" height="62" rx="9"/>
+<rect x="448" y="34" width="170" height="62" rx="9"/>
+<rect x="652" y="34" width="160" height="62" rx="9" fill="#55715e" stroke="#364b3d"/>
+</g>
+<rect x="238" y="130" width="380" height="52" rx="9" fill="#eadbd1" stroke="#b88d78" stroke-width="1.4"/>
+<g class="vtext" font-size="11.5">
+<text x="115" y="56" font-weight="bold">1. Ethnographic Obs.</text>
+<text x="115" y="76" font-size="10.5">Observe tacit real work</text>
+<text x="325" y="56" font-weight="bold">2. Debriefing Meeting</text>
+<text x="325" y="76" font-size="10.5">Surface unwritten habits</text>
+<text x="533" y="56" font-weight="bold">3. Focused Study</text>
+<text x="533" y="76" font-size="10.5">Probe open questions</text>
+<text x="732" y="56" font-weight="bold">4. Refined SRS</text>
+<text x="732" y="76" font-size="10.5">Validated specs</text>
+</g>
+<g class="vdark" font-size="11.5">
+<text x="428" y="150" font-weight="bold">Executable Throwaway Prototype Evaluation</text>
+<text x="428" y="168">Prototype gaps trigger Focused Ethnography back to Step 3</text>
+</g>
+<g class="vedge" marker-end="url(#eth_arr)">
+<path d="M203 65 H235"/>
+<path d="M413 65 H445"/>
+<path d="M618 65 H649"/>
+<path d="M533 96 V127"/>
+<path d="M325 130 V99"/>
+</g>
+</svg></div><figcaption>Focused Ethnography + Prototyping (Sommerville Ch. 4 / Feb 2024 Q4c &amp; 2025 Q3a): combining real-world workplace observation with prototype feedback uncovers tacit domain requirements.</figcaption></figure>
+
+<div class="topic-pyq-group"><h3 class="subsection-title">Previous-year questions with detailed model answers</h3>
+<div class="pyq"><div class="meta">SEE Feb 2024 Q4a/4b (12m) &middot; Jan 2026 Q3c (6m) &middot; Jan 2026 Q4a (10m)</div>
+<h4>Explain the Requirements Engineering process, its primary activities, and the different ways to collect (discover) requirements.</h4>
+<p><strong>1. RE Process Activities (Draw Spiral Diagram Above):</strong> Feasibility Study (tech/cost/operational/schedule) &rarr; Elicitation &amp; Analysis (Discovery, Classification, Prioritization/Negotiation, Specification) &rarr; Specification (SRS User &amp; System docs) &rarr; Validation (5 checks) &rarr; Continuous Requirements Management.</p>
+<p><strong>2. Requirement Collection / Discovery Techniques:</strong> (a) <em>Closed &amp; Open Interviews</em>; (b) <em>Scenarios</em> (starting state, normal flow, exceptions, concurrency, end state); (c) <em>UML Use Cases</em>; (d) <em>Ethnography</em> (observing tacit cooperative habits); (e) <em>Prototyping</em> &amp; <em>Document Analysis</em>.</p>
+</div>
+
+<div class="pyq"><div class="meta">SEE Feb 2024 Q4c (8m) &middot; Feb/Mar 2025 Q3a (7m)</div>
+<h4>What is Ethnography? Illustrate with a diagram how combining Ethnography and Prototyping helps the requirements discovery process.</h4>
+<p><strong>1. Ethnography:</strong> Observational technique where an analyst embeds in the real workplace to study how users actually work and coordinate informally, rather than relying on idealized official manuals.</p>
+<p><strong>2. Combining Ethnography + Prototyping (See Diagram Above):</strong> Initial ethnography + debriefing inspires an initial throwaway prototype. As users test the prototype, unanswered workflow questions emerge; these open questions focus a second targeted round of <em>Focused Ethnography</em> (proven in Sommerville's Air Traffic Control studies), exposing social/cooperative awareness rules before finalizing the SRS.</p>
+</div>
+
+<div class="pyq"><div class="meta">CIE-1 Oct 2025 Q2b (7m)</div>
+<h4>What are the common challenges faced during requirements elicitation, and how can a software engineer mitigate them?</h4>
+<div class="table-wrap"><table>
+<tr><th>Elicitation Challenge</th><th>Mitigation Strategy</th></tr>
+<tr><td>Stakeholders don't know what they want</td><td>Build rapid throwaway UI prototypes &amp; scenario storyboards early.</td></tr>
+<tr><td>Tacit domain habits / jargon gap</td><td>Deploy Focused Ethnography + domain glossary in SRS.</td></tr>
+<tr><td>Conflicting multi-stakeholder goals</td><td>Facilitate joint prioritization workshops (MoSCoW / weighted trade-offs).</td></tr>
+<tr><td>Organisational politics &amp; scope creep</td><td>Define explicit context boundaries + formal Change Control Board (CCB).</td></tr>
+</table></div>
+</div></div>
+</section>
+      <section class="note-section" id="re-validation-mgmt">
+<div class="kicker">Ch. 4 &middot; Defect Prevention, 5 Validation Checks, CCB &amp; Traceability</div>
+<h2 class="section-title">6. Requirements validation &amp; requirements change management</h2>
+<p><strong>Requirements Validation</strong> demonstrates that the SRS accurately captures the system the customer truly wants. Fixing a requirements mistake after system delivery costs up to <strong>100 times more</strong> than catching an implementation bug during coding because every downstream module, database schema, and test suite must be reworked.</p>
+
+<div class="table-wrap"><table>
+<tr><th>5 Validation Checks</th><th>Exact Verification Question Answered</th></tr>
+<tr><td><strong>1. Validity</strong></td><td>Do the documented functions reflect genuine stakeholder needs rather than analyst assumptions?</td></tr>
+<tr><td><strong>2. Consistency</strong></td><td>Are the requirements free from contradictory rules, conflicting timing bounds, or incompatible formats?</td></tr>
+<tr><td><strong>3. Completeness</strong></td><td>Are all desired functions, exception behaviors, interfaces, and NFR constraints fully covered?</td></tr>
+<tr><td><strong>4. Realism</strong></td><td>Can every requirement actually be implemented within available budget, schedule, and hardware technology?</td></tr>
+<tr><td><strong>5. Verifiability</strong></td><td>Can engineers write an objective, cost-effective automated test or measurement proving compliance?</td></tr>
+</table></div>
+
+<p><strong>Three Validation Techniques:</strong> (1) <strong>Requirements Reviews</strong> (formal or informal joint inspections by client + contractor teams evaluating <em>Verifiability, Comprehensibility, Traceability, and Adaptability</em>); (2) <strong>Prototyping</strong> (executable UI/workflow evaluation); and (3) <strong>Test-Case Generation</strong> (if designing a concrete acceptance test for a requirement feels impossible, the requirement is vague or untestable and must be rewritten immediately).</p>
+
+<h3 class="subsection-title">Requirements Management &amp; Change Control Process</h3>
+<p>Business regulations, hardware platforms, and customer priorities continue changing after requirements are drafted&mdash;especially because the <em>people who fund a system</em> (managers) and the <em>people who operate it</em> (clinicians/staff) rarely coincide. <strong>Requirements Management Planning</strong> establishes four prerequisites: (1) <strong>Unique Requirement IDs</strong> (e.g., <code>REQ-AUTH-01</code>), (2) a formal <strong>Change Management Process</strong>, (3) <strong>Traceability Policies</strong> (linking <em>Source &harr; Requirement &harr; Design</em>), and (4) <strong>Tool Support</strong> (from DOORS/Jira to structured spreadsheets).</p>
+
+<figure class="visual-figure" role="group" aria-label="Requirements Change Management Process"><div class="visual-frame"><svg viewBox="0 0 840 190" role="img" aria-label="Change Management stages: Problem Analysis and Change Spec, Change Analysis and Costing via RTM, Change Implementation">
+<defs>
+<marker id="chg_arr" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto"><path d="M0 0 L8 3.5 L0 7 Z" fill="#986b60"/></marker>
+</defs>
+<g fill="#eadbd1" stroke="#b88d78" stroke-width="1.4">
+<rect x="20" y="48" width="128" height="68" rx="9"/>
+<rect x="690" y="48" width="130" height="68" rx="9" fill="#d7e6dc" stroke="#2f7a53"/>
+</g>
+<g fill="#702d3c" stroke="#4b2028" stroke-width="1.4">
+<rect x="176" y="42" width="152" height="80" rx="9"/>
+<rect x="356" y="42" width="154" height="80" rx="9"/>
+<rect x="538" y="42" width="126" height="80" rx="9"/>
+</g>
+<g class="vdark" font-size="11.5">
+<text x="84" y="73" font-weight="bold">Identified</text>
+<text x="84" y="92">Problem / RFC</text>
+<text x="755" y="73" font-weight="bold" fill="#17673a">Revised SRS</text>
+<text x="755" y="92" fill="#17673a">Baseline v(k+1)</text>
+</g>
+<g class="vtext" font-size="11.5">
+<text x="252" y="68" font-weight="bold">1. Problem Analysis</text>
+<text x="252" y="87" font-size="10.5">&amp; Change Spec</text>
+<text x="252" y="105" font-size="10">Validate change need</text>
+<text x="433" y="68" font-weight="bold">2. Impact &amp; Costing</text>
+<text x="433" y="87" font-size="10.5">Query RTM &amp; CCB</text>
+<text x="433" y="105" font-size="10">Approve / Reject</text>
+<text x="601" y="68" font-weight="bold">3. Change Impl.</text>
+<text x="601" y="87" font-size="10.5">Update SRS, Design</text>
+<text x="601" y="105" font-size="10">&amp; Regression Tests</text>
+</g>
+<g class="vedge" marker-end="url(#chg_arr)">
+<path d="M148 82 H173"/>
+<path d="M328 82 H353"/>
+<path d="M510 82 H535"/>
+<path d="M664 82 H687"/>
+</g>
+<path d="M252 122 V154 H84 V119" stroke="#986b60" stroke-width="1.5" stroke-dasharray="4,3" fill="none" marker-end="url(#chg_arr)"/>
+<text x="420" y="168" class="vnote" font-size="11">Clarification feedback if RFC invalid; Change Control Board (CCB) authorizes costed impact before edit.</text>
+</svg></div><figcaption>Sommerville's 3-Stage Requirements Change Management Process backed by RTM dependency impact analysis and CCB approval.</figcaption></figure>
+
+<div class="deepwalk" id="dw-se2-rtm-change">
+<h3 class="subsection-title">Worked Trace: Bidirectional Requirements Traceability Matrix (RTM) &amp; Change Impact</h3>
+<div class="table-wrap"><table>
+<tr><th>Req ID</th><th>Source Traceability (Origin)</th><th>SRS Clause Summary</th><th>Design Module</th><th>Verification Test IDs</th></tr>
+<tr><td><code>REQ-01</code></td><td>Stakeholder: Security Officer</td><td>Argon2id password hashing + 3-attempt lockout</td><td><code>MOD-AuthService</code></td><td><code>TC-101, TC-102</code></td></tr>
+<tr><td><code>REQ-02</code></td><td>Stakeholder: Clinic Receptionist</td><td>Search patient appointments across all regional clinics</td><td><code>MOD-SearchAPI</code></td><td><code>TC-204</code></td></tr>
+<tr><td><code>REQ-03</code></td><td>External Law: Health Privacy</td><td>Encrypt offline clinic cache using AES-256-GCM</td><td><code>MOD-LocalSync</code></td><td><code>TC-301, TC-302</code></td></tr>
+</table></div>
+<div class="step"><strong>Forward Traceability Check:</strong> Verifies every approved requirement maps to at least one design module and test case (here \(3/3 = 100\%\) test coverage).</div>
+<div class="step"><strong>Backward Traceability Check:</strong> Ensures every code module maps back to an approved requirement (preventing unauthorized "gold-plating" features).</div>
+<div class="result"><strong>Change Impact Analysis Example:</strong> If a new regulatory change modifies <code>REQ-03</code> (requiring FIPS-140-3 key rotation every 30 days), querying the RTM immediately reveals that only <code>MOD-LocalSync</code> and regression tests <code>TC-301, TC-302</code> require rework (saving 80% of blind system re-testing!).</div>
+</div>
+
+<div class="topic-pyq-group"><h3 class="subsection-title">Previous-year questions with detailed model answers</h3>
+<div class="pyq"><div class="meta">SEE Jan 2023 Q4b (5m) &middot; Feb 2024 Q3c (6m) &middot; Feb/Mar 2025 Q3c (7m) &middot; CIE-1 Q3c (4m)</div>
+<h4>Explain Requirements Validation, list the five checks carried out during validation, and outline three validation techniques.</h4>
+<p><strong>1. Purpose:</strong> Ensures requirements define what the customer actually needs before costly coding begins (post-release req errors cost ~100x more to fix).</p>
+<p><strong>2. Five Checks:</strong> (1) <em>Validity</em> (reflects real customer needs); (2) <em>Consistency</em> (zero contradictions); (3) <em>Completeness</em> (all required functions/constraints included); (4) <em>Realism</em> (feasible within budget &amp; tech); (5) <em>Verifiability</em> (objectively testable).</p>
+<p><strong>3. Three Techniques:</strong> (a) <em>Requirements Reviews</em> (client + developer systematic checks for verifiability, comprehensibility, traceability, adaptability); (b) <em>Prototyping</em> (live validation with users); (c) <em>Test-Case Generation</em> (proving requirements are concrete enough to yield unambiguous tests).</p>
+</div>
+
+<div class="pyq"><div class="meta">SEE Jan 2023 Q3c (5m) &middot; Feb/Mar 2025 IS53 Q4c (6m)</div>
+<h4>With a diagram, explain the principal stages of a Change Management process in Requirements Management.</h4>
+<p><strong>Stages (See Diagram Above):</strong> When a change proposal arrives, it enters three formal phases: (1) <strong>Problem Analysis &amp; Change Specification</strong> (verify proposal validity and clarify ambiguity with the requester); (2) <strong>Change Analysis &amp; Costing</strong> (query the Requirements Traceability Matrix to estimate ripple cost across dependent requirements, architecture modules, and tests; Change Control Board decides Go/No-Go); (3) <strong>Change Implementation</strong> (modify SRS, update design/code, re-run regression tests, and publish new document baseline).</p>
+</div></div>
+</section>
+      <section class="note-section" id="context-models">
+<div class="kicker">Ch. 5 &middot; Abstraction Levels, System Boundaries &amp; Process Perspective</div>
+<h2 class="section-title">7. System modeling perspectives &amp; context models</h2>
+<p><strong>System Modeling</strong> builds abstract graphical models (almost universally using <strong>UML &mdash; Unified Modeling Language</strong>) of an existing or proposed software system. Crucially, graphical models serve three distinct purposes demanding different rigor: (1) <em>facilitating stakeholder discussion</em> (incomplete or rough models are fine); (2) <em>documenting an existing system</em> (must be accurate, though not necessarily 100% exhaustive); and (3) <em>Model-Driven Engineering code synthesis</em> (models must be 100% complete, consistent, and unambiguous).</p>
+
+<div class="table-wrap"><table>
+<tr><th>System Perspective</th><th>Core Engineering Question</th><th>Primary UML Diagrams</th></tr>
+<tr><td><strong>1. External / Context Perspective</strong></td><td>Where is the system boundary, and what external systems/workflows surround it?</td><td>Context Block Diagram; Activity Process Diagram</td></tr>
+<tr><td><strong>2. Interaction Perspective</strong></td><td>How do external actors and internal objects exchange messages over time?</td><td>Use-Case Diagram; Sequence Diagram</td></tr>
+<tr><td><strong>3. Structural Perspective</strong></td><td>How is the software/data organized into static classes, hierarchies, and parts?</td><td>Class Diagram (Generalization, Aggregation, Composition)</td></tr>
+<tr><td><strong>4. Behavioral Perspective</strong></td><td>How does the running system respond dynamically to incoming data or discrete events?</td><td>Activity Diagram (Data-driven); State Machine Diagram (Event-driven)</td></tr>
+</table></div>
+
+<h3 class="subsection-title">Context Models, System Boundaries &amp; Process Models</h3>
+<p><strong>Context Models</strong> illustrate the operational environment of a system by explicitly positioning the <strong>system boundary</strong>&mdash;defining what functionality lies <em>inside</em> the software to be built versus what sits in <em>external collaborating systems</em>. Defining this boundary is rarely purely technical; it is heavily <strong>organizational and political</strong> (departments may push boundaries to retain staff control or shift workload). Context diagrams alone only show <em>neighbors</em>, not how the system participates inside broader human workflows; therefore, analysts pair them with <strong>UML Activity Process Models</strong> (e.g., showing how MHC-PMS interacts with doctors, nurses, and police during an involuntary patient detention workflow).</p>
+
+<figure class="visual-figure" role="group" aria-label="MHC-PMS System Context and Boundary Diagram"><div class="visual-frame"><svg viewBox="0 0 840 230" role="img" aria-label="MHC-PMS central system boundary interacting with Admissions, Prescriptions, Appointments, HC Statistics, Management Reporting, and National Patient Record System">
+<g stroke="#986b60" stroke-width="1.8" fill="none">
+<path d="M225 56 L320 96"/>
+<path d="M225 115 H320"/>
+<path d="M225 174 L320 134"/>
+<path d="M615 56 L520 96"/>
+<path d="M615 115 H520"/>
+<path d="M615 174 L520 134"/>
+</g>
+<rect x="305" y="64" width="230" height="102" rx="14" fill="#702d3c" stroke="#4b2028" stroke-width="2"/>
+<text x="420" y="103" class="vtext" font-size="14" font-weight="bold">Mentcare (MHC-PMS)</text>
+<text x="420" y="128" class="vtext" font-size="11.5">&lt;&lt;System Boundary&gt;&gt;</text>
+<g fill="#eadbd1" stroke="#b88d78" stroke-width="1.4">
+<rect x="30" y="34" width="195" height="44" rx="8"/>
+<rect x="30" y="93" width="195" height="44" rx="8"/>
+<rect x="30" y="152" width="195" height="44" rx="8"/>
+<rect x="615" y="34" width="195" height="44" rx="8"/>
+<rect x="615" y="93" width="195" height="44" rx="8"/>
+<rect x="615" y="152" width="195" height="44" rx="8"/>
+</g>
+<g class="vdark" font-size="11.5">
+<text x="127" y="56" font-weight="bold">Patient Record System</text>
+<text x="127" y="115" font-weight="bold">Admissions System</text>
+<text x="127" y="174" font-weight="bold">Prescription System</text>
+<text x="712" y="56" font-weight="bold">Appointments System</text>
+<text x="712" y="115" font-weight="bold">Health Care Statistics</text>
+<text x="712" y="174" font-weight="bold">Management Reporting</text>
+</g>
+</svg></div><figcaption>Sommerville's Context Model of the MHC-PMS: establishes explicit interfaces and boundary limits with six external hospital/authority systems.</figcaption></figure>
+</section>
+      <section class="note-section" id="interaction-models">
+<div class="kicker">Ch. 5 &middot; Actors, Use Cases (&lt;&lt;include&gt;&gt; / &lt;&lt;extend&gt;&gt;) &amp; Sequence Frames</div>
+<h2 class="section-title">8. Interaction models: Use-Case &amp; Sequence diagrams</h2>
+<p>Modeling interactions serves three goals: user-system interaction exposes missing user requirements; system-to-system interaction highlights protocol bottlenecks; and component-to-component interaction validates runtime performance and concurrency.</p>
+
+<h3 class="subsection-title">1. UML Use-Case Diagrams &amp; Relationships</h3>
+<p>Each <strong>Use Case</strong> captures a discrete unit of interaction between external <strong>Actors</strong> (stick figures representing human roles or external hardware/software systems) and the system (ovals inside a system boundary rectangle). Two critical dashed dependency stereotypes are routinely tested in exams:</p>
+<ul>
+<li><code>&lt;&lt;include&gt;&gt;</code> <strong>(Mandatory Sub-task):</strong> Drawn as a dashed arrow pointing <strong>FROM the Base Use Case TO the Included Use Case</strong>. Every execution of the base use case unconditionally executes the included step (e.g., <code>Borrow Book -- &lt;&lt;include&gt;&gt; --&gt; Validate Member Identity</code>).</li>
+<li><code>&lt;&lt;extend&gt;&gt;</code> <strong>(Optional / Conditional Behavior):</strong> Drawn as a dashed arrow pointing <strong>FROM the Extension Use Case TO the Base Use Case</strong> (opposite direction!). Executes only when an explicit extension-point guard holds (e.g., <code>Calculate &amp; Collect Fine -- &lt;&lt;extend&gt;&gt; --&gt; Return Book</code> only if <code>overdueDays &gt; 0</code>).</li>
+</ul>
+
+<figure class="visual-figure" role="group" aria-label="Library Management System Use Case Diagram"><div class="visual-frame"><svg viewBox="0 0 780 420" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Use Case Diagram for Library Management System showing Member and Librarian actors">
+  <defs>
+    <marker id="se2_uc_uc-arr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#702d3c" />
+    </marker>
+    <marker id="se2_uc_uc-arr-dash" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#6e574d" />
+    </marker>
+  </defs>
+
+  <!-- Canvas Container -->
+  <text x="25" y="32" font-family="var(--font-body)" font-size="13" font-weight="700" fill="#482c2d" letter-spacing="0.5">LIBRARY MANAGEMENT SYSTEM * USE CASE DIAGRAM (RAMAIAH CIE-1 Q3.b)</text>
+
+  <!-- Left Actor: Library Member -->
+  <g transform="translate(60, 160)">
+    <!-- Stick Figure: Member -->
+    <circle cx="0" cy="-35" r="14" fill="none" stroke="#482c2d" stroke-width="2.2" />
+    <line x1="0" y1="-21" x2="0" y2="18" stroke="#482c2d" stroke-width="2.2" />
+    <line x1="-22" y1="-5" x2="22" y2="-5" stroke="#482c2d" stroke-width="2.2" />
+    <line x1="0" y1="18" x2="-18" y2="52" stroke="#482c2d" stroke-width="2.2" />
+    <line x1="0" y1="18" x2="18" y2="52" stroke="#482c2d" stroke-width="2.2" />
+    <rect x="-42" y="62" width="84" height="22" rx="6" fill="#efe0d4" stroke="#b88d78" stroke-width="1" />
+    <text x="0" y="77" font-family="var(--font-body)" font-size="11" font-weight="700" fill="#482c2d" text-anchor="middle">&laquo;Actor&raquo; Member</text>
+  </g>
+
+  <!-- Right Actor: Librarian -->
+  <g transform="translate(720, 160)">
+    <!-- Stick Figure: Librarian -->
+    <circle cx="0" cy="-35" r="14" fill="none" stroke="#702d3c" stroke-width="2.2" />
+    <line x1="0" y1="-21" x2="0" y2="18" stroke="#702d3c" stroke-width="2.2" />
+    <line x1="-22" y1="-5" x2="22" y2="-5" stroke="#702d3c" stroke-width="2.2" />
+    <line x1="0" y1="18" x2="-18" y2="52" stroke="#702d3c" stroke-width="2.2" />
+    <line x1="0" y1="18" x2="18" y2="52" stroke="#702d3c" stroke-width="2.2" />
+    <rect x="-45" y="62" width="90" height="22" rx="6" fill="#efe0d4" stroke="#b88d78" stroke-width="1" />
+    <text x="0" y="77" font-family="var(--font-body)" font-size="11" font-weight="700" fill="#702d3c" text-anchor="middle">&laquo;Actor&raquo; Librarian</text>
+  </g>
+
+  <!-- System Boundary Box -->
+  <rect x="145" y="48" width="490" height="350" rx="10" fill="none" stroke="#702d3c" stroke-width="1.8" stroke-dasharray="6,4" />
+  <rect x="155" y="55" width="220" height="20" rx="4" fill="#efe0d4" />
+  <text x="165" y="69" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="700" fill="#702d3c">System: Library Management</text>
+
+  <!-- Use Case 1: Search Books -->
+  <g transform="translate(260, 105)">
+    <ellipse cx="0" cy="0" rx="90" ry="24" fill="#efe0d4" stroke="#b88d78" stroke-width="1.5" />
+    <text x="0" y="4" font-family="var(--font-body)" font-size="11" font-weight="600" fill="#482c2d" text-anchor="middle">Search &amp; Browse Catalog</text>
+  </g>
+
+  <!-- Use Case 2: Borrow Book -->
+  <g transform="translate(260, 175)">
+    <ellipse cx="0" cy="0" rx="90" ry="24" fill="#efe0d4" stroke="#b88d78" stroke-width="1.5" />
+    <text x="0" y="4" font-family="var(--font-body)" font-size="11" font-weight="600" fill="#482c2d" text-anchor="middle">Borrow Book</text>
+  </g>
+
+  <!-- Use Case 3: Return Book -->
+  <g transform="translate(260, 245)">
+    <ellipse cx="0" cy="0" rx="90" ry="24" fill="#efe0d4" stroke="#b88d78" stroke-width="1.5" />
+    <text x="0" y="4" font-family="var(--font-body)" font-size="11" font-weight="600" fill="#482c2d" text-anchor="middle">Return Book</text>
+  </g>
+
+  <!-- Use Case 4: Verify Member Eligibility (Included) -->
+  <g transform="translate(490, 140)">
+    <ellipse cx="0" cy="0" rx="95" ry="24" fill="#efe0d4" stroke="#b88d78" stroke-width="1.5" />
+    <text x="0" y="4" font-family="var(--font-body)" font-size="10.5" font-weight="600" fill="#482c2d" text-anchor="middle">Validate Member Identity</text>
+  </g>
+
+  <!-- Use Case 5: Pay Overdue Fine (Extended) -->
+  <g transform="translate(490, 220)">
+    <ellipse cx="0" cy="0" rx="95" ry="24" fill="#efe0d4" stroke="#b88d78" stroke-width="1.5" />
+    <text x="0" y="4" font-family="var(--font-body)" font-size="10.5" font-weight="600" fill="#482c2d" text-anchor="middle">Calculate &amp; Collect Fine</text>
+  </g>
+
+  <!-- Use Case 6: Manage Book Inventory (Librarian) -->
+  <g transform="translate(490, 310)">
+    <ellipse cx="0" cy="0" rx="95" ry="24" fill="#efe0d4" stroke="#b88d78" stroke-width="1.5" />
+    <text x="0" y="4" font-family="var(--font-body)" font-size="10.5" font-weight="600" fill="#482c2d" text-anchor="middle">Manage Catalog &amp; Stock</text>
+  </g>
+
+  <!-- Use Case 7: Generate Circulation Reports -->
+  <g transform="translate(260, 340)">
+    <ellipse cx="0" cy="0" rx="90" ry="24" fill="#efe0d4" stroke="#b88d78" stroke-width="1.5" />
+    <text x="0" y="4" font-family="var(--font-body)" font-size="10.5" font-weight="600" fill="#482c2d" text-anchor="middle">Generate Overdue Report</text>
+  </g>
+
+  <!-- Association Lines from Member -->
+  <line x1="75" y1="145" x2="170" y2="105" stroke="#482c2d" stroke-width="1.5" />
+  <line x1="75" y1="160" x2="170" y2="175" stroke="#482c2d" stroke-width="1.5" />
+  <line x1="75" y1="175" x2="170" y2="245" stroke="#482c2d" stroke-width="1.5" />
+
+  <!-- Association Lines from Librarian -->
+  <line x1="705" y1="145" x2="585" y2="140" stroke="#702d3c" stroke-width="1.5" />
+  <line x1="705" y1="160" x2="585" y2="220" stroke="#702d3c" stroke-width="1.5" />
+  <line x1="705" y1="180" x2="585" y2="310" stroke="#702d3c" stroke-width="1.5" />
+  <line x1="705" y1="195" x2="350" y2="340" stroke="#702d3c" stroke-width="1.5" />
+
+  <!-- Relationship: Borrow Book <<include>> Validate Member Identity -->
+  <path d="M 345 162 L 400 148" fill="none" stroke="#6e574d" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#se2_uc_uc-arr-dash)" />
+  <rect x="340" y="138" width="60" height="14" rx="3" fill="#f8efe7" />
+  <text x="370" y="148" font-family="'JetBrains Mono', monospace" font-size="8.5" fill="#6e574d" text-anchor="middle">&laquo;include&raquo;</text>
+
+  <!-- Relationship: Return Book <<extend>> Calculate & Collect Fine -->
+  <path d="M 400 228 L 348 238" fill="none" stroke="#6e574d" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#se2_uc_uc-arr-dash)" />
+  <rect x="350" y="222" width="60" height="14" rx="3" fill="#f8efe7" />
+  <text x="380" y="232" font-family="'JetBrains Mono', monospace" font-size="8.5" fill="#6e574d" text-anchor="middle">&laquo;extend&raquo;</text>
+</svg></div><figcaption>Library Management System Use Case Diagram (CIE-1 Q3.b): Member &amp; Librarian actors, system boundary, &lt;&lt;include&gt;&gt; and &lt;&lt;extend&gt;&gt; arrows.</figcaption></figure>
+
+<h3 class="subsection-title">2. UML Sequence Diagrams (Lifelines, Messages &amp; Combined Fragments)</h3>
+<p>While a Use Case summarizes <em>what</em> happens, a <strong>Sequence Diagram</strong> traces the exact chronological message order across time (top to bottom) between actors and internal objects:</p>
+<ul>
+<li><strong>Lifeline:</strong> Object/actor header box with a vertical dashed line representing existence over time.</li>
+<li><strong>Activation Bar (Execution Focus):</strong> Vertical narrow rectangle overlaid on a lifeline indicating when that object is actively executing or waiting on a synchronous return.</li>
+<li><strong>Message Types:</strong> <em>Synchronous Call</em> (solid line, filled arrowhead &mdash; caller blocks until reply); <em>Asynchronous Message</em> (solid line, open stick arrowhead &mdash; fire-and-forget); <em>Reply / Return</em> (dashed line with open arrowhead).</li>
+<li><strong>Combined Fragments:</strong> Labeled rectangular frames enclosing conditional/iterative logic: <code>alt</code> (if/else mutually exclusive branches separated by dashed divider), <code>opt</code> (optional block), <code>loop</code> (repeated iterations, e.g., <code>loop [attempts &lt; 3]</code>), and <code>par</code> (concurrent execution).</li>
+</ul>
+
+<figure class="visual-figure" role="group" aria-label="Sequence Diagram for Book Borrowing Interaction"><div class="visual-frame"><svg viewBox="0 0 780 390" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sequence Diagram for Book Borrowing interaction">
+  <defs>
+    <marker id="se2_seq_seq-sync" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#702d3c" />
+    </marker>
+    <marker id="se2_seq_seq-reply" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#6e574d" />
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <text x="25" y="32" font-family="var(--font-body)" font-size="13" font-weight="700" fill="#482c2d" letter-spacing="0.5">SEQUENCE DIAGRAM * BOOK BORROWING &amp; CHECKOUT INTERACTION</text>
+
+  <!-- Lifeline 1: Member (Actor) -->
+  <g transform="translate(90, 52)">
+    <rect x="-55" y="0" width="110" height="30" rx="6" fill="#efe0d4" stroke="#b88d78" stroke-width="1.5" />
+    <text x="0" y="19" font-family="var(--font-body)" font-size="11" font-weight="700" fill="#482c2d" text-anchor="middle">:Member</text>
+    <line x1="0" y1="30" x2="0" y2="300" stroke="#b88d78" stroke-width="1.5" stroke-dasharray="4,4" />
+  </g>
+
+  <!-- Lifeline 2: LibraryWebUI -->
+  <g transform="translate(280, 52)">
+    <rect x="-65" y="0" width="130" height="30" rx="6" fill="#efe0d4" stroke="#b88d78" stroke-width="1.5" />
+    <text x="0" y="19" font-family="var(--font-body)" font-size="11" font-weight="700" fill="#482c2d" text-anchor="middle">:LibraryWebUI</text>
+    <line x1="0" y1="30" x2="0" y2="300" stroke="#b88d78" stroke-width="1.5" stroke-dasharray="4,4" />
+  </g>
+
+  <!-- Lifeline 3: BorrowController -->
+  <g transform="translate(480, 52)">
+    <rect x="-70" y="0" width="140" height="30" rx="6" fill="#efe0d4" stroke="#b88d78" stroke-width="1.5" />
+    <text x="0" y="19" font-family="var(--font-body)" font-size="11" font-weight="700" fill="#482c2d" text-anchor="middle">:BorrowController</text>
+    <line x1="0" y1="30" x2="0" y2="300" stroke="#b88d78" stroke-width="1.5" stroke-dasharray="4,4" />
+  </g>
+
+  <!-- Lifeline 4: CatalogDB -->
+  <g transform="translate(670, 52)">
+    <rect x="-60" y="0" width="120" height="30" rx="6" fill="#efe0d4" stroke="#b88d78" stroke-width="1.5" />
+    <text x="0" y="19" font-family="var(--font-body)" font-size="11" font-weight="700" fill="#482c2d" text-anchor="middle">:CatalogDB</text>
+    <line x1="0" y1="30" x2="0" y2="300" stroke="#b88d78" stroke-width="1.5" stroke-dasharray="4,4" />
+  </g>
+
+  <!-- Activation Bars -->
+  <rect x="84" y="100" width="12" height="225" rx="2" fill="#efe0d4" stroke="#b88d78" stroke-width="1" />
+  <rect x="274" y="105" width="12" height="215" rx="2" fill="#efe0d4" stroke="#b88d78" stroke-width="1" />
+  <rect x="474" y="125" width="12" height="185" rx="2" fill="#efe0d4" stroke="#b88d78" stroke-width="1" />
+  <rect x="664" y="150" width="12" height="135" rx="2" fill="#efe0d4" stroke="#b88d78" stroke-width="1" />
+
+  <!-- Message 1: Member -> UI -->
+  <line x1="96" y1="110" x2="272" y2="110" stroke="#702d3c" stroke-width="1.8" marker-end="url(#se2_seq_seq-sync)" />
+  <text x="180" y="104" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="600" fill="#482c2d" text-anchor="middle">1: submitBorrowRequest(isbn, id)</text>
+
+  <!-- Message 2: UI -> Controller -->
+  <line x1="286" y1="130" x2="472" y2="130" stroke="#702d3c" stroke-width="1.8" marker-end="url(#se2_seq_seq-sync)" />
+  <text x="380" y="124" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="600" fill="#482c2d" text-anchor="middle">2: validateBorrower(id)</text>
+
+  <!-- Message 3: Controller -> DB -->
+  <line x1="486" y1="155" x2="662" y2="155" stroke="#702d3c" stroke-width="1.8" marker-end="url(#se2_seq_seq-sync)" />
+  <text x="575" y="149" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="600" fill="#482c2d" text-anchor="middle">3: queryMemberStatus(id)</text>
+
+  <!-- Message 4: DB -> Controller (Return) -->
+  <line x1="664" y1="180" x2="488" y2="180" stroke="#6e574d" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#se2_seq_seq-reply)" />
+  <text x="575" y="174" font-family="'JetBrains Mono', monospace" font-size="9" fill="#6e574d" text-anchor="middle">4: return eligibility (0 fines, active)</text>
+
+  <!-- Message 5: Controller -> DB -->
+  <line x1="486" y1="210" x2="662" y2="210" stroke="#702d3c" stroke-width="1.8" marker-end="url(#se2_seq_seq-sync)" />
+  <text x="575" y="204" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="600" fill="#482c2d" text-anchor="middle">5: updateBookStatus(isbn, BORROWED)</text>
+
+  <!-- Message 6: DB -> Controller (Return) -->
+  <line x1="664" y1="235" x2="488" y2="235" stroke="#6e574d" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#se2_seq_seq-reply)" />
+  <text x="575" y="229" font-family="'JetBrains Mono', monospace" font-size="9" fill="#6e574d" text-anchor="middle">6: recordCreated(loanId, due: 14d)</text>
+
+  <!-- Message 7: Controller -> UI (Return) -->
+  <line x1="474" y1="265" x2="288" y2="265" stroke="#6e574d" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#se2_seq_seq-reply)" />
+  <text x="380" y="259" font-family="'JetBrains Mono', monospace" font-size="9" fill="#6e574d" text-anchor="middle">7: checkoutSuccess(loanId, dueDate)</text>
+
+  <!-- Message 8: UI -> Member (Return) -->
+  <line x1="274" y1="295" x2="98" y2="295" stroke="#6e574d" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#se2_seq_seq-reply)" />
+  <text x="180" y="289" font-family="'JetBrains Mono', monospace" font-size="9" fill="#6e574d" text-anchor="middle">8: displayCheckoutReceipt(loanId)</text>
+</svg></div><figcaption>Book Borrowing Sequence Diagram illustrating actor/object lifelines, overlapping synchronous activation bars, and dashed return arrows.</figcaption></figure>
+
+<figure class="visual-figure" role="group" aria-label="ATM Cash Withdrawal Sequence Diagram with Combined Fragments"><div class="visual-frame"><svg viewBox="0 0 840 290" role="img" aria-label="ATM Withdrawal Sequence Diagram showing loop retry and alt pin valid or invalid combined fragments">
+<defs>
+<marker id="atm_sync" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto"><path d="M0 0 L8 3.5 L0 7 Z" fill="#702d3c"/></marker>
+<marker id="atm_ret" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto"><path d="M0 0 L8 3.5 L0 7 Z" fill="#6e574d"/></marker>
+</defs>
+<g fill="#eadbd1" stroke="#b88d78" stroke-width="1.4">
+<rect x="45" y="16" width="110" height="32" rx="6"/>
+<rect x="260" y="16" width="120" height="32" rx="6"/>
+<rect x="480" y="16" width="120" height="32" rx="6"/>
+<rect x="685" y="16" width="115" height="32" rx="6"/>
+</g>
+<g class="vdark" font-size="11.5">
+<text x="100" y="32" font-weight="bold">:Customer</text>
+<text x="320" y="32" font-weight="bold">:ATM_UI</text>
+<text x="540" y="32" font-weight="bold">:BankController</text>
+<text x="742" y="32" font-weight="bold">:AccountDB</text>
+</g>
+<g stroke="#b88d78" stroke-width="1.4" stroke-dasharray="4,4">
+<line x1="100" y1="48" x2="100" y2="275"/>
+<line x1="320" y1="48" x2="320" y2="275"/>
+<line x1="540" y1="48" x2="540" y2="275"/>
+<line x1="742" y1="48" x2="742" y2="275"/>
+</g>
+<rect x="94" y="64" width="12" height="196" fill="#f8efe7" stroke="#986b60"/>
+<rect x="314" y="68" width="12" height="186" fill="#f8efe7" stroke="#986b60"/>
+<rect x="534" y="92" width="12" height="154" fill="#f8efe7" stroke="#986b60"/>
+<rect x="736" y="114" width="12" height="114" fill="#f8efe7" stroke="#986b60"/>
+
+<rect x="35" y="84" width="775" height="182" rx="6" fill="none" stroke="#2f7a53" stroke-width="1.4"/>
+<rect x="35" y="84" width="145" height="20" rx="4" fill="#d7e6dc" stroke="#2f7a53" stroke-width="1"/>
+<text x="107" y="98" class="vlabel" font-size="10.5" text-anchor="middle" fill="#17673a">alt [PIN &amp; Balance Valid]</text>
+<line x1="35" y1="196" x2="810" y2="196" stroke="#2f7a53" stroke-width="1.2" stroke-dasharray="5,4"/>
+<text x="102" y="210" class="vnote" font-size="10.5" text-anchor="start">[else: Insufficient / Bad PIN]</text>
+
+<line x1="106" y1="74" x2="312" y2="74" stroke="#702d3c" stroke-width="1.8" marker-end="url(#atm_sync)"/>
+<text x="209" y="68" class="vnote" font-size="10.5">1: insertCard(PIN, amount)</text>
+<line x1="326" y1="102" x2="532" y2="102" stroke="#702d3c" stroke-width="1.8" marker-end="url(#atm_sync)"/>
+<text x="429" y="96" class="vnote" font-size="10.5">2: verifyAndDebit(acct, amount)</text>
+<line x1="546" y1="124" x2="734" y2="124" stroke="#702d3c" stroke-width="1.8" marker-end="url(#atm_sync)"/>
+<text x="640" y="118" class="vnote" font-size="10.5">3: debitBalance(acct, amt)</text>
+<line x1="736" y1="148" x2="548" y2="148" stroke="#6e574d" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#atm_ret)"/>
+<text x="640" y="142" class="vnote" font-size="10.5">4: debitConfirmed(newBal)</text>
+<line x1="534" y1="176" x2="108" y2="176" stroke="#6e574d" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#atm_ret)"/>
+<text x="429" y="170" class="vnote" font-size="10.5">5: dispenseCash() &amp; printReceipt()</text>
+<line x1="534" y1="234" x2="328" y2="234" stroke="#6e574d" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#atm_ret)"/>
+<text x="429" y="228" class="vnote" font-size="10.5">6: rejectTransaction(errCode)</text>
+<line x1="314" y1="252" x2="108" y2="252" stroke="#6e574d" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#atm_ret)"/>
+<text x="209" y="246" class="vnote" font-size="10.5">7: showErrorAndEjectCard()</text>
+</svg></div><figcaption>Bank ATM Cash Withdrawal Sequence Diagram demonstrating an <code>alt</code> combined fragment branching between valid debit vs. rejection.</figcaption></figure>
+
+<div class="deepwalk" id="dw-se2-usecase-sequence">
+<h3 class="subsection-title">Step-by-step check: Use-Case Arrow Direction &amp; Activation Bar Lifetimes</h3>
+<div class="step"><strong>Rule 1 &mdash; <code>&lt;&lt;include&gt;&gt;</code> vs. <code>&lt;&lt;extend&gt;&gt;</code> (Airline Booking Exam Trap):</strong> Given <em>Book Flight</em> and <em>Opt for Travel Insurance</em>, insurance is optional. Draw dashed arrow <strong>FROM <code>Opt for Travel Insurance</code> TO <code>Book Flight</code></strong> labeled <code>&lt;&lt;extend&gt;&gt;</code> (extension point: "During Payment Review"). Conversely, <code>Book Flight</code> unconditionally requires authentication, so draw <strong>FROM <code>Book Flight</code> TO <code>Authenticate Passenger</code></strong> labeled <code>&lt;&lt;include&gt;&gt;</code>!</div>
+<div class="step"><strong>Rule 2 &mdash; Activation Bar Nesting in Sequence Diagrams:</strong> When <code>Member</code> calls <code>LibraryWebUI</code>, which synchronously calls <code>BorrowController</code>, which queries <code>CatalogDB</code>, <code>Member</code>'s activation bar stays open across the entire round trip until <code>LibraryWebUI</code> returns <code>displayCheckoutReceipt()</code>!</div>
+</div>
+
+<div class="topic-pyq-group"><h3 class="subsection-title">Previous-year questions with detailed model answers</h3>
+<div class="pyq"><div class="meta">CIE-1 Oct 2025 Q3b (5m)</div>
+<h4>Create a Use Case Diagram for a Library Management System with Member and Librarian actors, and explain include/extend relationships.</h4>
+<p><strong>Solution (See Library Use Case Diagram Above):</strong> Actors: <em>Member</em> (Search &amp; Browse Catalog, Borrow Book, Return Book) and <em>Librarian</em> (Manage Catalog &amp; Stock, Generate Overdue Report, Validate Member Identity, Collect Fine). <code>Borrow Book</code> uses <code>&lt;&lt;include&gt;&gt;</code> toward <code>Validate Member Identity</code> (mandatory check every borrow); <code>Calculate &amp; Collect Fine</code> uses <code>&lt;&lt;extend&gt;&gt;</code> pointing to <code>Return Book</code> (conditional on overdue days &gt; 0).</p>
+</div>
+
+<div class="pyq"><div class="meta">Unit II Modeling Question Bank (6m)</div>
+<h4>What is an Interaction Model? Explain how Sequence Diagrams model dynamic interactions with lifelines, messages, and combined fragments.</h4>
+<p>An <strong>Interaction Model</strong> captures how external actors interact with the system and how internal objects exchange messages to realize a use case. A <strong>Sequence Diagram</strong> renders participating objects horizontally along the top with vertical dashed <em>lifelines</em>, vertical rectangular <em>activation bars</em> showing execution focus, solid-filled <em>synchronous calls</em>, dashed <em>reply arrows</em>, and framed <em>combined fragments</em> (<code>alt</code> for alternatives, <code>opt</code> for optional steps, <code>loop</code> for iteration).</p>
+</div></div>
+</section>
+      <section class="note-section" id="structural-models">
+<div class="kicker">Ch. 5 &middot; Static Object Structure, Multiplicities, Generalization &amp; Aggregation</div>
+<h2 class="section-title">9. Structural models: UML Class diagrams</h2>
+<p><strong>Structural Models</strong> organize software into static building blocks (classes, attributes, methods) and their structural relationships. Every UML Class box holds three compartments: <strong>Class Name</strong> (top), <strong>Attributes</strong> (middle, e.g., <code>- patientId: String</code>), and <strong>Operations</strong> (bottom, e.g., <code>+ prescribeDrug(): boolean</code>). Visibility prefixes are <code>+</code> (public), <code>-</code> (private), and <code>#</code> (protected).</p>
+
+<div class="table-wrap"><table>
+<tr><th>UML Relationship</th><th>Visual Arrow / Diamond</th><th>Exact Semantics &amp; Concrete Example</th></tr>
+<tr><td><strong>Association</strong></td><td>Solid line with role label &amp; multiplicity (<code>1</code>, <code>0..1</code>, <code>1..*</code>, <code>*</code>)</td><td>Structural peer link between independent classes: <code>Doctor (1) --treats--&gt; (1..*) Patient</code>.</td></tr>
+<tr><td><strong>Generalization (Inheritance)</strong></td><td>Solid line with <strong>hollow triangular arrowhead</strong> pointing to superclass</td><td>"Is-a" abstraction hierarchy sharing common attributes/methods: <code>HospitalDoctor</code> and <code>GeneralPractitioner</code> inherit from <code>Doctor</code>.</td></tr>
+<tr><td><strong>Aggregation</strong></td><td>Solid line with <strong>hollow diamond</strong> at the container ("whole") end</td><td>Weak "has-a" collection; parts <strong>survive independently</strong> if container is destroyed: <code>Library &lt;&gt;-- Book</code> or <code>PatientRecord &lt;&gt;-- Consultation</code>.</td></tr>
+<tr><td><strong>Composition</strong></td><td>Solid line with <strong>filled black diamond</strong> at the owner ("whole") end</td><td>Strong lifecycle ownership ("part-of"); deleting the whole <strong>cascades and destroys parts</strong>: <code>Order &lt;*&gt;-- OrderItem</code> or <code>Building &lt;*&gt;-- Room</code>.</td></tr>
+</table></div>
+
+<figure class="visual-figure" role="group" aria-label="UML Class Diagram showing Generalization, Aggregation, Composition, and Multiplicity"><div class="visual-frame"><svg viewBox="0 0 840 270" role="img" aria-label="UML Class diagram with Doctor generalization hierarchy and Order-OrderItem composition vs Library-Book aggregation">
+<rect x="28" y="18" width="180" height="72" rx="6" fill="#702d3c" stroke="#4b2028" stroke-width="1.5"/>
+<text x="118" y="38" class="vtext" font-size="12" font-weight="bold">Doctor</text>
+<line x1="28" y1="48" x2="208" y2="48" stroke="#fff5e9" stroke-width="1"/>
+<text x="118" y="64" class="vtext" font-size="10.5">- licenseId: String</text>
+<text x="118" y="80" class="vtext" font-size="10.5">+ diagnose(): Note</text>
+
+<rect x="20" y="152" width="150" height="58" rx="6" fill="#eadbd1" stroke="#b88d78" stroke-width="1.4"/>
+<text x="95" y="174" class="vdark" font-size="11.5" font-weight="bold">HospitalDoctor</text>
+<text x="95" y="194" class="vdark" font-size="10.5">- wardCode: int</text>
+
+<rect x="188" y="152" width="145" height="58" rx="6" fill="#eadbd1" stroke="#b88d78" stroke-width="1.4"/>
+<text x="260" y="174" class="vdark" font-size="11.5" font-weight="bold">GP_Doctor</text>
+<text x="260" y="194" class="vdark" font-size="10.5">- clinicRegion: Str</text>
+
+<path d="M95 152 V124 H260 V152 M118 124 V102" stroke="#482c2d" stroke-width="1.6" fill="none"/>
+<polygon points="118,90 110,104 126,104" fill="#fbf6ee" stroke="#482c2d" stroke-width="1.6"/>
+<text x="165" y="114" class="vnote" font-size="10">Generalization</text>
+
+<rect x="385" y="30" width="170" height="66" rx="6" fill="#702d3c" stroke="#4b2028" stroke-width="1.5"/>
+<text x="470" y="50" class="vtext" font-size="12" font-weight="bold">Library</text>
+<line x1="385" y1="60" x2="555" y2="60" stroke="#fff5e9" stroke-width="1"/>
+<text x="470" y="78" class="vtext" font-size="10.5">+ searchTitle(): Book</text>
+
+<rect x="650" y="30" width="160" height="66" rx="6" fill="#eadbd1" stroke="#b88d78" stroke-width="1.4"/>
+<text x="730" y="50" class="vdark" font-size="12" font-weight="bold">Book</text>
+<line x1="650" y1="60" x2="810" y2="60" stroke="#986b60" stroke-width="1"/>
+<text x="730" y="78" class="vdark" font-size="10.5">- isbn: String</text>
+
+<line x1="575" y1="63" x2="650" y2="63" stroke="#482c2d" stroke-width="1.8"/>
+<polygon points="555,63 566,56 577,63 566,70" fill="#fbf6ee" stroke="#482c2d" stroke-width="1.6"/>
+<text x="612" y="48" class="vnote" font-size="10">Aggregation</text>
+<text x="635" y="80" class="vnote" font-size="10.5">0..*</text>
+
+<rect x="385" y="152" width="170" height="66" rx="6" fill="#55715e" stroke="#364b3d" stroke-width="1.5"/>
+<text x="470" y="172" class="vtext" font-size="12" font-weight="bold">Order</text>
+<line x1="385" y1="182" x2="555" y2="182" stroke="#fff5e9" stroke-width="1"/>
+<text x="470" y="200" class="vtext" font-size="10.5">+ totalCost(): Money</text>
+
+<rect x="650" y="152" width="160" height="66" rx="6" fill="#eadbd1" stroke="#b88d78" stroke-width="1.4"/>
+<text x="730" y="172" class="vdark" font-size="12" font-weight="bold">OrderItem</text>
+<line x1="650" y1="182" x2="810" y2="182" stroke="#986b60" stroke-width="1"/>
+<text x="730" y="200" class="vdark" font-size="10.5">- qty: int</text>
+
+<line x1="575" y1="185" x2="650" y2="185" stroke="#482c2d" stroke-width="1.8"/>
+<polygon points="555,185 566,178 577,185 566,192" fill="#482c2d" stroke="#482c2d" stroke-width="1.4"/>
+<text x="612" y="170" class="vnote" font-size="10">Composition</text>
+<text x="635" y="202" class="vnote" font-size="10.5">1..*</text>
+<text x="420" y="248" class="vnote" font-size="11">Hollow triangle = Inheritance | Hollow diamond = Aggregation (independent part) | Filled diamond = Composition (owned part)</text>
+</svg></div><figcaption>UML Class Diagram Notation: Generalization hierarchy (Doctor), Aggregation (Library &lt;&gt;-- Book), and Composition (Order &lt;*&gt;-- OrderItem).</figcaption></figure>
+
+<div class="deepwalk" id="dw-se2-class-design">
+<h3 class="subsection-title">Step-by-step UML Class Extraction: Library Circulation Model</h3>
+<div class="step"><strong>Step 1 &mdash; Identify Domain Nouns (Classes):</strong> Extract <code>Member</code>, <code>Librarian</code> (both inheriting from <code>User</code> via Generalization), <code>Book</code> (title metadata), <code>BookCopy</code> (physical barcode copy), <code>Loan</code>, and <code>Fine</code>.</div>
+<div class="step"><strong>Step 2 &mdash; Assign Multiplicities &amp; Diamonds:</strong>
+<ul>
+<li><code>Book (1) &lt;*&gt;-- (1..*) BookCopy</code>: <strong>Composition</strong> (physical copies represent editions of that catalog entry).</li>
+<li><code>Member (1) --borrows--&gt; (0..5) Loan</code>: Bounded association enforcing max 5 concurrent loans per member.</li>
+<li><code>Loan (1) --references--&gt; (1) BookCopy</code> and optional <code>Loan (1) --incurs--&gt; (0..1) Fine</code>.</li>
+</ul></div>
+<div class="result"><strong>Design Check:</strong> Separating <code>Book</code> (abstract ISBN metadata) from <code>BookCopy</code> (physical borrowable instance) keeps circulation state clean when a library owns 10 copies of Sommerville!</div>
 </div>
 </section>
-      <section class="note-section" id="system-modeling">
-<div class="kicker">Visual OO analysis &amp; Model-Driven Engineering</div>
-<h2 class="section-title">4. System modeling &amp; UML diagrams (plus MDE)</h2>
+      <section class="note-section" id="behavioral-mde">
+<div class="kicker">Ch. 5 &middot; Data-Driven vs Event-Driven, Microwave Statechart, MDA &amp; Lab</div>
+<h2 class="section-title">10. Behavioral models, Model-Driven Engineering (MDE) &amp; Lab</h2>
+<p><strong>Behavioral Models</strong> specify what a running system actually does when stimulated by its environment. Sommerville categorizes dynamic stimuli into two fundamentally distinct families:</p>
 <div class="table-wrap"><table>
-<tr><th>Perspective</th><th>Purpose</th><th>UML Diagrams Used</th></tr>
-<tr><td><strong>Context Model</strong></td><td>Defines system boundary &amp; external interfacing systems</td><td>Context block diagram, Activity process flow</td></tr>
-<tr><td><strong>Interaction Model</strong></td><td>User-system &amp; component-to-component message exchanges</td><td>Use-Case Diagram (<code>include</code>/<code>extend</code>), Sequence Diagram</td></tr>
-<tr><td><strong>Structural Model</strong></td><td>Static object architecture, attributes, methods &amp; associations</td><td>UML Class Diagram (Generalization, Aggregation, Composition)</td></tr>
-<tr><td><strong>Behavioral Model</strong></td><td>Dynamic response to data pipelines vs discrete external events</td><td>Activity Diagram (Data-driven) &amp; State Machine Diagram (Event-driven)</td></tr>
+<tr><th>Criterion</th><th>Data-Driven Behavioral Models (Activity Diagrams)</th><th>Event-Driven Behavioral Models (State Machine Diagrams)</th></tr>
+<tr><td><strong>Triggering Stimulus</strong></td><td>Arrival of structured input data flowing through sequential processing transformations.</td><td>Occurrence of discrete external or internal events triggering transitions between finite states.</td></tr>
+<tr><td><strong>Core UML Elements</strong></td><td>Initial filled circle, rounded activity steps, decision diamonds <code>[guard]</code>, fork/join concurrency bars, swimlanes, bullseye final node.</td><td>Rounded-rectangle states (with <code>entry/do/exit</code> actions), directed transition arrows labeled <code>event [guard] / action</code>, composite superstates.</td></tr>
+<tr><td><strong>Best Suited Systems</strong></td><td>Business order-processing workflows, ETL pipelines, payroll batches, Insulin Pump dosage computation chain.</td><td>Real-time embedded devices, communication protocols, phone switches, Microwave Oven, ATMs.</td></tr>
 </table></div>
 
-<figure class="visual-figure" role="group" aria-label="Microwave Oven event-driven UML State Machine diagram"><div class="visual-frame"><svg viewBox="0 0 840 165" role="img" aria-label="Microwave oven states: Waiting -&gt; Half/Full Power -&gt; Set Time -&gt; Cooking (Disabled on door open)">
-<defs><marker id="smarr" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto"><path d="M0 0 L8 3.5 L0 7 Z" fill="#986b60"/></marker></defs>
+<h3 class="subsection-title">Sommerville's Microwave Oven Event-Driven State Machine</h3>
+<p>Consider a classic real-time embedded Microwave Oven with <strong>7 distinct states</strong> (<code>Waiting</code>, <code>Half power (300 W)</code>, <code>Full power (600 W)</code>, <code>Set time</code>, <code>Disabled</code>, <code>Enabled</code>, <code>Operation</code>) and <strong>8 external stimuli</strong> (<code>Half power</code>, <code>Full power</code>, <code>Timer</code>, <code>Number</code>, <code>Door open</code>, <code>Door closed</code>, <code>Start</code>, <code>Cancel</code>). Safety guard <code>[Door Closed]</code> strictly blocks magnetron activation whenever the door switch is open!</p>
+
+<figure class="visual-figure" role="group" aria-label="Sommerville Microwave Oven Complete Event-Driven UML State Machine"><div class="visual-frame"><svg viewBox="0 0 840 265" role="img" aria-label="Microwave Oven UML State Machine with Waiting, Power Set, Set Time, Disabled, Enabled, and Operation states">
+<defs>
+<marker id="mw_arr" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto"><path d="M0 0 L8 3.5 L0 7 Z" fill="#986b60"/></marker>
+</defs>
+<circle cx="34" cy="70" r="9" fill="#482c2d"/>
 <g fill="#702d3c" stroke="#4b2028" stroke-width="1.4">
-<rect x="35" y="45" width="135" height="58" rx="14"/><rect x="240" y="45" width="145" height="58" rx="14"/>
-<rect x="455" y="45" width="135" height="58" rx="14"/><rect x="660" y="45" width="150" height="58" rx="14" fill="#55715e" stroke="#364b3d"/>
+<rect x="65" y="42" width="115" height="56" rx="12"/>
+<rect x="225" y="20" width="120" height="44" rx="10"/>
+<rect x="225" y="78" width="120" height="44" rx="10"/>
+<rect x="395" y="42" width="118" height="56" rx="12"/>
+<rect x="565" y="18" width="115" height="46" rx="10"/>
+<rect x="565" y="80" width="115" height="46" rx="10" fill="#55715e" stroke="#364b3d"/>
+<rect x="712" y="148" width="108" height="58" rx="12" fill="#2f7a53" stroke="#17673a"/>
 </g>
-<g class="vtext" font-size="13"><text x="102" y="74">Waiting (Idle)</text><text x="312" y="74">Power Set</text><text x="522" y="74">Timer Armed</text><text x="735" y="74">Operation (Cook)</text></g>
-<g class="vedge" marker-end="url(#smarr)">
-<path d="M170 74 H237"/><path d="M385 74 H452"/><path d="M590 74 H657"/>
-<path d="M735 103 Q415 156 102 103"/>
+<g class="vtext" font-size="11.5">
+<text x="122" y="64" font-weight="bold">Waiting</text><text x="122" y="82" font-size="10">Show clock</text>
+<text x="285" y="42" font-weight="bold">Half Power</text>
+<text x="285" y="100" font-weight="bold">Full Power</text>
+<text x="454" y="64" font-weight="bold">Set Time</text><text x="454" y="82" font-size="10">do: get digits</text>
+<text x="622" y="41" font-weight="bold">Disabled</text>
+<text x="622" y="103" font-weight="bold">Enabled</text>
+<text x="766" y="170" font-weight="bold">Operation</text><text x="766" y="188" font-size="10">Cook + Buzzer</text>
 </g>
-<g class="vlabel" font-size="11.5">
-<text x="203" y="62">Half / Full</text><text x="418" y="62">Digits (time)</text><text x="623" y="62">Start [Door Closed]</text>
-<text x="420" y="148" text-anchor="middle">Timeout / Cancel / Door Open -&gt; Waiting (Safety Shutoff)</text>
+<g class="vedge" marker-end="url(#mw_arr)">
+<path d="M43 70 H62"/>
+<path d="M180 56 L222 42"/>
+<path d="M180 84 L222 100"/>
+<path d="M345 42 L392 60"/>
+<path d="M345 100 L392 78"/>
+<path d="M513 56 L562 41"/>
+<path d="M513 84 L562 103"/>
+<path d="M622 64 V77"/>
+<path d="M680 103 L752 145"/>
+<path d="M712 182 Q400 245 122 101"/>
 </g>
-</svg></div><figcaption>Event-driven UML State Machine for Microwave Oven illustrating guard conditions ([Door Closed]) and safety shutoff transitions.</figcaption></figure>
+<g class="vnote" font-size="10.2">
+<text x="200" y="34">Half pwr</text>
+<text x="200" y="114">Full pwr</text>
+<text x="368" y="38">Timer</text>
+<text x="538" y="34">Door open</text>
+<text x="538" y="116">Door closed</text>
+<text x="748" y="120">Start [Door Closed]</text>
+<text x="420" y="232">Cancel / Timeout (5s buzzer) / Door Open -&gt; Waiting</text>
+</g>
+</svg></div><figcaption>Complete Sommerville Microwave Oven UML State Machine showing power selection, safety Disabled/Enabled guard states, and cooking transition.</figcaption></figure>
 
-<div class="deepwalk" id="dw-uml-library">
-<h3 class="subsection-title">Step-by-step worked example: Library Use Case (<code>&lt;&lt;include&gt;&gt;</code> vs <code>&lt;&lt;extend&gt;&gt;</code>) &amp; Composition</h3>
-<div class="step"><strong>Use-Case Modeling (<code>&lt;&lt;include&gt;&gt;</code> vs <code>&lt;&lt;extend&gt;&gt;</code>):</strong>
-<ul>
-<li><code>BorrowBook -- &lt;&lt;include&gt;&gt; --&gt; VerifyMember</code> (mandatory every borrow; base use case is incomplete without included validation).</li>
-<li><code>PayOverdueFine -- &lt;&lt;extend&gt;&gt; --&gt; BorrowBook</code> (optional extension triggered only when condition <code>[lateDays &gt; 0]</code> holds!).</li>
-</ul></div>
-<div class="step"><strong>Aggregation vs Composition:</strong> Empty diamond (<code>Library &lt;&gt;-- Book</code> Aggregation) allows <code>Book</code> to survive if <code>Library</code> closes. Filled diamond (<code>Order &lt;*-- OrderItem</code> Composition) gives <code>OrderItem</code> strict lifecycle ownership — deleting <code>Order</code> destroys its <code>OrderItem</code>s!</div>
-<div class="step"><strong>Model-Driven Engineering (MDE / MDA):</strong> Builds layered models cleanly: <strong>CIM</strong> (Computation-Independent) &rarr; <strong>PIM</strong> (Platform-Independent UML) &rarr; <strong>PSM</strong> (Platform-Specific Java/C#/SQL via automatic code generators!).</div>
-</div>
+<h3 class="subsection-title">Model-Driven Engineering (MDE) &amp; Model-Driven Architecture (MDA)</h3>
+<p><strong>Model-Driven Engineering (MDE)</strong> elevates abstract models&mdash;rather than hand-written source code&mdash;to primary engineering artifacts from which executable implementations are generated automatically. Its foundational standard, OMG's <strong>Model-Driven Architecture (MDA)</strong>, uses a subset of UML across three layered models:</p>
+<ol>
+<li><strong>CIM (Computation-Independent Model):</strong> Models high-level domain concepts and business entities without mentioning software structures or databases (a domain model).</li>
+<li><strong>PIM (Platform-Independent Model):</strong> Models static structure and dynamic event behavior in UML completely independent of target OS, language, or middleware.</li>
+<li><strong>PSM (Platform-Specific Model):</strong> Applies automated mapping rules to translate the PIM into target platform blueprints (e.g., generating separate PSMs for Java Spring/PostgreSQL, C# .NET, or Android Kotlin), followed by <strong>automated code synthesis</strong>.</li>
+</ol>
+<p>Full code synthesis leverages <strong>Executable UML (xUML)</strong>&mdash;a stripped-down UML subset using only <em>Domain Models</em>, <em>Class Models</em>, and <em>State Models</em> paired with declarative constraints in <strong>OCL (Object Constraint Language)</strong>. <strong>Pros:</strong> High abstraction, multi-platform portability, elimination of boilerplate bugs. <strong>Cons:</strong> Complex model translators, vendor tool lock-in, and hard manual performance tuning when auto-generated SQL/code underperforms.</p>
 
-<div class="pyq"><div class="meta">PYQ · SEE Feb 2024 Q4a, Feb/Mar 2025 Q4c &amp; Sample UML PYQs (6–8m)</div>
-<h4>Differentiate Data-Driven (Activity) vs Event-Driven (State Machine) models and draw Use-Case &amp; Sequence diagrams for Library Management.</h4>
-<p>Summarize Activity diagrams (token flow through sequential processing steps, e.g., insulin calculation) vs State Machine diagrams (discrete system states &amp; transition triggers like Microwave Oven / ATM), and list Sequence components (<code>Actor</code>, <code>Lifeline</code>, <code>Activation bar</code>, <code>Synchronous arrow</code>, <code>Return dashed arrow</code>, <code>alt</code>/<code>opt</code> combined fragments).</p>
-</div>
+<figure class="visual-figure" role="group" aria-label="Model-Driven Architecture CIM to PIM to PSM Code Generation Pipeline"><div class="visual-frame"><svg viewBox="0 0 840 185" role="img" aria-label="MDA Pipeline: CIM transforms into PIM, then splits into Platform-Specific Java, Web, and SQL PSMs and generated code">
+<defs>
+<marker id="mda_arr" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto"><path d="M0 0 L8 3.5 L0 7 Z" fill="#986b60"/></marker>
+</defs>
+<g fill="#702d3c" stroke="#4b2028" stroke-width="1.4">
+<rect x="25" y="54" width="165" height="70" rx="10"/>
+<rect x="240" y="54" width="185" height="70" rx="10"/>
+</g>
+<g fill="#eadbd1" stroke="#b88d78" stroke-width="1.4">
+<rect x="480" y="20" width="165" height="58" rx="9"/>
+<rect x="480" y="102" width="165" height="58" rx="9"/>
+</g>
+<g fill="#d7e6dc" stroke="#2f7a53" stroke-width="1.5">
+<rect x="688" y="20" width="128" height="58" rx="9"/>
+<rect x="688" y="102" width="128" height="58" rx="9"/>
+</g>
+<g class="vtext" font-size="12">
+<text x="107" y="78" font-weight="bold">CIM</text>
+<text x="107" y="100" font-size="10.5">Domain abstractions</text>
+<text x="332" y="78" font-weight="bold">PIM (xUML + OCL)</text>
+<text x="332" y="100" font-size="10.5">Platform-independent</text>
+</g>
+<g class="vdark" font-size="11.5">
+<text x="562" y="42" font-weight="bold">PSM 1: Java / Spring</text>
+<text x="562" y="61" font-size="10">JPA + REST mapping</text>
+<text x="562" y="124" font-weight="bold">PSM 2: .NET / SQL</text>
+<text x="562" y="143" font-size="10">EF Core + DDL schema</text>
+<text x="752" y="42" font-weight="bold" fill="#17673a">Java Code</text>
+<text x="752" y="61" fill="#17673a">Auto-synthesized</text>
+<text x="752" y="124" font-weight="bold" fill="#17673a">C# &amp; DDL</text>
+<text x="752" y="143" fill="#17673a">Auto-synthesized</text>
+</g>
+<g class="vedge" marker-end="url(#mda_arr)">
+<path d="M190 89 H237"/>
+<path d="M425 80 L477 49"/>
+<path d="M425 98 L477 131"/>
+<path d="M645 49 H685"/>
+<path d="M645 131 H685"/>
+</g>
+</svg></div><figcaption>Model-Driven Architecture (MDA) transformation chain: one verified PIM compiles into multiple target PSMs and executable codebases.</figcaption></figure>
+
+<h3 class="subsection-title">Integrated Lab Exercise: Complete IEEE 830 SRS &amp; UML Modeling Suite</h3>
+<p>In the 24IS52 lab component, students build a complete specification portfolio in <strong>StarUML / Draw.io</strong> for a chosen domain (e.g., Library Management or Smart Campus Canteen): (1) Author a full IEEE 830 SRS with unique IDs (<code>FR-01..</code>, <code>NFR-01..</code>) and a 100% mapped RTM; (2) Draw a Context diagram defining external payment/SMS APIs; (3) Draw Use-Case + Sequence diagrams (<code>alt</code>/<code>loop</code> fragments); (4) Design a normalized UML Class diagram applying Generalization and Composition; and (5) Draw an Activity diagram + State Machine diagram verifying all lifecycle transitions.</p>
+
+<div class="topic-pyq-group"><h3 class="subsection-title">Previous-year questions with detailed model answers</h3>
+<div class="pyq"><div class="meta">Unit II Modeling Question Bank (6m)</div>
+<h4>Differentiate between Data-Driven (Activity) models and Event-Driven (State Machine) models. Draw and explain a simple State Machine diagram for a Microwave Oven.</h4>
+<p><strong>1. Comparison:</strong> Data-driven models trace sequential processing of input data into outputs (e.g., UML Activity diagrams for order checkout or insulin calculation), whereas Event-driven models show how a system with finite discrete states transitions when external or internal events occur (e.g., UML Statecharts for real-time devices).</p>
+<p><strong>2. Microwave Oven State Machine (See Diagram Above):</strong> States include <code>Waiting</code>, <code>Half Power</code>, <code>Full Power</code>, <code>Set Time</code>, <code>Disabled</code> (door open, light on), <code>Enabled</code> (door closed, ready), and <code>Operation</code> (magnetron heating, timer countdown, 5 s completion buzzer). Transitions carry <code>event [guard] / action</code> labels ensuring heating only activates on <code>Start [Door Closed]</code> and immediately halts upon <code>Door Open</code> or <code>Cancel</code>.</p>
+</div></div>
 </section>
       <section class="note-section" id="revision">
-<h2 class="section-title">5. Unit II PYQ map and final checklist</h2>
+<div class="kicker">Exam Preparation &middot; Complete 2023&ndash;2026 Cross-Reference</div>
+<h2 class="section-title">11. Unit II PYQ map &amp; final self-check</h2>
 <div class="table-wrap"><table>
-<tr><th>Exam Paper &amp; Question</th><th>Topic Covered</th><th>Must-Include Artifact</th></tr>
-<tr><td>Jan 2023 Q3a,b,4a,c; 2025 Q3b,4a,b,c; Jan 2026 Q3a,b,4b</td><td>Functional vs NFRs, IEEE 830 SRS, Structured Specs</td><td>Write measurable NFR metrics &amp; 6 IEEE SRS sections</td></tr>
-<tr><td>Jan 2023 Q3c,4b; Feb 2024 Q3c,4a,b,c; 2025 Q3a,3c,4c; Jan 2026 Q3c,4a</td><td>RE Process, Ethnography+Prototyping, 5 Validation Checks, Change Mgmt</td><td>Diagram RE steps + list Validity, Consistency, Completeness, Realism, Verifiability</td></tr>
-<tr><td>Unit II Modeling Bank</td><td>Use-Case (<code>include</code>/<code>extend</code>), Sequence, Class, State Machine, MDE</td><td>Microwave/Weather state diagram &amp; CIM/PIM/PSM pipeline</td></tr>
+<tr><th>Exam Paper &amp; Question</th><th>Syllabus Topic Tested</th><th>Essential Exam Artifact</th></tr>
+<tr><td><strong>Jan 2023 Q3a (8m), Q4c (5m); 2025 Q3b (6m), Q4b (6m); 2025 IS53 Q3a,4a; Jan 2026 Q3a,4b</strong></td><td>User vs System Reqs, Functional vs NFR (3-Tier Tree), Banking / E-Commerce / Traffic Signal / Hostel / Mentcare</td><td>Draw Product/Org/External NFR tree + attach concrete numeric SLAs</td></tr>
+<tr><td><strong>Jan 2023 Q4a (10m); Feb 2024 Q3b (8m); 2025 Q4a,4c; 2025 IS53 Q3b; Jan 2026 Q3b</strong></td><td>IEEE 830 SRS Structure, Good SRS traits, Natural Language problems &amp; Structured NL</td><td>List 8&ndash;10 SRS sections, 3 NL pitfalls &amp; Form/Table Insulin Pump spec</td></tr>
+<tr><td><strong>Jan 2023 Q3c,4b; Feb 2024 Q3c,4a,b,c; 2025 Q3a,3c; 2025 IS53 Q4b,4c; CIE-1 Q2b,3c; Jan 2026 Q3c,4a</strong></td><td>RE Spiral Process, Elicitation Challenges, Ethnography + Prototyping, 5 Validation Checks, Change Mgmt</td><td>Diagram RE spiral, Focused Ethnography loop, CCB + RTM, &amp; list 5 validation checks</td></tr>
+<tr><td><strong>CIE-1 Q3b (5m) &amp; Unit II System Modeling Bank</strong></td><td>Context Boundary, Library Use-Case (<code>include</code>/<code>extend</code>), Sequence, Class, Microwave State Machine, MDE/MDA</td><td>Draw Use-Case arrows correctly; distinguish Aggregation vs Composition &amp; CIM/PIM/PSM</td></tr>
 </table></div>
-<h3 class="subsection-title">Final self-check</h3>
+<h3 class="subsection-title">Final Self-Check Before the Exam</h3>
 <ol>
-<li>Draft quantifiable Functional and Non-Functional requirements for Automated Traffic Signal or Banking systems.</li>
-<li>Explain Structured NL specifications and the 5 Requirements Validation checks.</li>
-<li>Distinguish <code>&lt;&lt;include&gt;&gt;</code> vs <code>&lt;&lt;extend&gt;&gt;</code>, Aggregation vs Composition, and Activity vs State Machine diagrams.</li>
+<li>Contrast User vs. System Requirements and name the distinct readers of each specification.</li>
+<li>Sketch Sommerville's 3-tier NFR taxonomy and draft measurable NFRs for Banking, E-Commerce, and Traffic Signal systems.</li>
+<li>Outline IEEE 830 / Sommerville's SRS structure and rewrite an ambiguous requirement into a Structured Form + Table.</li>
+<li>Draw the RE Spiral, Focused Ethnography + Prototyping loop, and 3-stage Change Management workflow backed by an RTM.</li>
+<li>Explain all 5 Requirements Validation checks (Validity, Consistency, Completeness, Realism, Verifiability) and 3 techniques.</li>
+<li>Draw a Library Use-Case diagram, ATM/Library Sequence diagram (<code>alt</code> fragment), Hospital/Order Class diagram (Generalization, Aggregation, Composition), 7-state Microwave Oven State Machine, and CIM &rarr; PIM &rarr; PSM MDA chain.</li>
 </ol>
 </section>
 

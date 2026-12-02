@@ -96,9 +96,9 @@
 
     <main class="notes-main" id="main-content">
       <header class="notes-header-card" id="hero">
-        <div class="header-mono-label">24IS52 &middot; UNIT 5 &middot; ~60 min read</div>
+        <div class="header-mono-label">24IS52 &middot; UNIT 5 &middot; ~65 min read</div>
         <h1 class="notes-headline">Project Management, Planning &amp; Quality Management</h1>
-        <p class="notes-subheadline">Project &amp; Risk Management &middot; Scheduling (CPM), COCOMO II Estimation &amp; Pricing &middot; Software Quality, Fagan Inspections, Static Metrics &amp; People Management — with 2023–2026 solved PYQs.</p>
+        <p class="notes-subheadline">Project &amp; Risk Management &middot; Scheduling (CPM/PERT), Function Points, COCOMO II &amp; Pricing &middot; Software Quality, Fagan Inspections, Static Metrics &amp; People Management — with 2023&ndash;2026 solved PYQs.</p>
 
         <div class="syllabus-card">
           <div class="syllabus-header-row">
@@ -107,8 +107,8 @@
           </div>
           <ul class="syllabus-list">
             <li><strong>Project Management:</strong> Management activities, project planning, risk identification/analysis/mitigation &amp; people management.</li>
-            <li><strong>Project Planning:</strong> Software pricing strategies, plan-driven vs agile planning, CPM scheduling &amp; COCOMO estimation.</li>
-            <li><strong>Quality Management:</strong> Software quality attributes, standards, reviews &amp; inspections, static product metrics &amp; CMMI.</li>
+            <li><strong>Project Planning:</strong> Software pricing strategies, plan-driven vs agile planning, CPM/PERT scheduling, Function Points &amp; COCOMO estimation.</li>
+            <li><strong>Quality Management:</strong> Software quality attributes, standards, Fagan inspections, Halstead/Fan-In-Out static product metrics &amp; CMMI.</li>
           </ul>
         </div>
         <div class="source-links-card">
@@ -257,6 +257,25 @@ Forward pass: <code>T1: [0,8]</code>, <code>T2: [8,23]</code>, <code>T3: [8,18]<
 </div></div>
 <h3 class="subsection-title">Pricing versus estimation</h3>
 <p>Estimation predicts required effort, duration and resources. Pricing also reflects market conditions, customer value, contractual risk and business strategy. A quote below cost may be a deliberate market-entry decision; a high-value or high-risk project may justify a premium, but assumptions should be explicit.</p>
+<div class="deepwalk" id="dw-se5-pert-fp">
+<h3 class="subsection-title">Step-by-step worked numericals: Function Points (UFP/VAF/FP) &amp; PERT Network Uncertainty</h3>
+<div class="step"><strong>Part 1 &mdash; Function Point (FP) Sizing Calculation:</strong>
+A Library Portal counts five information-domain components with complexity weights: <strong>6 Average External Inputs</strong> (\(w=4\)), <strong>4 Complex External Outputs</strong> (\(w=7\)), <strong>5 Simple External Inquiries</strong> (\(w=3\)), <strong>3 Average Internal Logical Files</strong> (\(w=10\)), and <strong>2 Simple External Interface Files</strong> (\(w=5\)):
+\[\text{UFP} = (6 \times 4) + (4 \times 7) + (5 \times 3) + (3 \times 10) + (2 \times 5) = 24 + 28 + 15 + 30 + 10 = \mathbf{107\text{ UFP}}\]
+With 14 General System Characteristics summing to \(\sum F_i = 42\):
+\[\text{VAF} = 0.65 + 0.01 \times 42 = \mathbf{1.07},\qquad \text{FP} = 107 \times 1.07 = \mathbf{114.49\text{ FP}}\]
+At organizational productivity \(8.0\text{ FP/person-month}\), predicted development effort is \(114.49 / 8.0 \approx \mathbf{14.3\text{ person-months}}\).</div>
+<div class="step"><strong>Part 2 &mdash; PERT Expected Time &amp; Critical Path Standard Deviation (\(\sigma\)):</strong>
+Given critical-path tasks <code>A -&gt; C -&gt; D</code> with \((O, M, P)\) day estimates:
+<ul>
+<li><code>Task A (4, 6, 14):</code> \(T_e = \frac{4 + 4(6) + 14}{6} = \mathbf{7.0\text{ d}},\quad \sigma_A = \frac{14 - 4}{6} = \frac{10}{6},\quad \sigma_A^2 = \frac{100}{36} \approx 2.78\)</li>
+<li><code>Task C (6, 9, 18):</code> \(T_e = \frac{6 + 4(9) + 18}{6} = \mathbf{10.0\text{ d}},\quad \sigma_C = \frac{18 - 6}{6} = 2.0,\quad \sigma_C^2 = 4.00\)</li>
+<li><code>Task D (3, 5, 7):</code> \(T_e = \frac{3 + 4(5) + 7}{6} = \mathbf{5.0\text{ d}},\quad \sigma_D = \frac{7 - 3}{6} = \frac{4}{6},\quad \sigma_D^2 = \frac{16}{36} \approx 0.44\)</li>
+</ul>
+Expected project completion \(T_{\text{crit}} = 7.0 + 10.0 + 5.0 = \mathbf{22.0\text{ days}}\). Combined path variance \(\sigma_{\text{proj}}^2 = 2.78 + 4.00 + 0.44 = 7.22\), giving standard deviation:
+\[\sigma_{\text{proj}} = \sqrt{7.22} \approx \mathbf{2.69\text{ days}}\]</div>
+<div class="result"><strong>Schedule Confidence Bound:</strong> A \(+1\sigma\) commit date of \(22.0 + 2.69 = \mathbf{24.69\text{ days}}\) gives ~84.1% on-time probability, whereas a \(+2\sigma\) commitment of \(\mathbf{27.38\text{ days}}\) provides ~97.7% delivery confidence!</div>
+</div>
 </section>
       <section class="note-section" id="quality">
 <div class="kicker">6. Quality management, attributes, standards and reviews</div>
@@ -340,6 +359,23 @@ Forward pass: <code>T1: [0,8]</code>, <code>T2: [8,23]</code>, <code>T3: [8,18]<
 <p>For software-team management, belonging, esteem and self-actualisation are particularly relevant: create team inclusion, recognise good work, provide ownership and opportunities to learn. Safety and fair working conditions are foundational. People may be motivated by several levels at once; the hierarchy is a useful model, not a rigid law.</p></div><div class="pyq"><div class="meta">2025(O) · Unit V · Q9(b) · 10 marks</div><h4>Discuss the four critical factors used in people management.</h4><p>The classic four factors are consistency, respect, inclusion and honesty.</p>
 <ol><li><strong>Consistency:</strong> apply rules, expectations and decisions fairly and predictably. Example: allocate on-call duties and review standards transparently.</li><li><strong>Respect:</strong> value each person's skills, experience and contribution. Example: listen to a junior developer's technical concern rather than dismiss it.</li><li><strong>Inclusion:</strong> ensure all team members can participate and access the information needed to contribute. Example: invite remote and quieter members into design decisions.</li><li><strong>Honesty:</strong> communicate goals, progress, risks and problems truthfully. Example: report a likely delay early with an action plan rather than hiding it.</li></ol>
 <p>These factors build trust, motivation, cooperation and a healthier team environment.</p></div></div>
+<div class="deepwalk" id="dw-se5-fagan-metrics">
+<h3 class="subsection-title">Step-by-step worked evaluations: Fagan Inspection DRE, Halstead Metrics &amp; Fan-In/Out</h3>
+<div class="step"><strong>Part 1 &mdash; Fagan Inspection Yield &amp; Defect Removal Efficiency (DRE):</strong>
+During a 4-role Fagan inspection (<em>Moderator, Author, Reader, Recorder + Inspectors</em>) across SRS, design, and code, reviewers catch \(E_{\text{insp}} = 42\) defects statically. Subsequent dynamic unit/integration/system testing uncovers \(E_{\text{test}} = 28\) more defects (\(E_{\text{pre}} = 70\)). During the first 6 months post-release, customers report \(D_{\text{prod}} = 5\) escaped defects:
+\[\text{DRE} = \frac{E_{\text{pre}}}{E_{\text{pre}} + D_{\text{prod}}} \times 100\% = \frac{70}{70 + 5} \times 100\% = \mathbf{93.33\%}\]
+Fagan inspections alone accounted for \(42/75 = \mathbf{56.0\%}\) of total lifetime defects before executing a single binary!</div>
+<div class="step"><strong>Part 2 &mdash; Halstead Software Science Evaluation:</strong>
+A payment validator function has \(\eta_1 = 12\) unique operators, \(\eta_2 = 18\) unique operands, \(N_1 = 48\) total operator occurrences, and \(N_2 = 72\) total operand occurrences:
+<ul>
+<li>Vocabulary \(\eta = 12 + 18 = \mathbf{30}\), Program Length \(N = 48 + 72 = \mathbf{120}\).</li>
+<li>Program Volume \(V = N \log_2 \eta = 120 \times \log_2(30) \approx 120 \times 4.907 = \mathbf{588.8\text{ bits}}\).</li>
+<li>Difficulty \(D = \frac{\eta_1}{2} \times \frac{N_2}{\eta_2} = 6 \times 4 = \mathbf{24.0}\), Mental Effort \(E = D \times V = 24 \times 588.8 \approx \mathbf{14{,}131\text{ discriminations}}\).</li>
+</ul></div>
+<div class="step"><strong>Part 3 &mdash; Henry-Kafura Fan-In / Fan-Out Complexity:</strong>
+Using \(C_p = \text{LOC} \times (\text{fan\_in} \times \text{fan\_out})^2\): Module <code>M1</code> (<code>50 LOC, fan_in=8, fan_out=6</code>) scores \(50 \times (48)^2 = \mathbf{115{,}200}\), whereas cohesive Module <code>M2</code> (<code>50 LOC, fan_in=2, fan_out=2</code>) scores \(50 \times (4)^2 = \mathbf{800}\).</div>
+<div class="result"><strong>Refactoring Signal:</strong> A \(144\times\) jump in Henry-Kafura complexity flags <code>M1</code> as a tightly coupled architectural hub requiring immediate split into smaller single-responsibility services!</div>
+</div>
 </section>
       <section class="note-section" id="people">
 <div class="kicker">8. People management and CMMI</div>
