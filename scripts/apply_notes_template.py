@@ -118,8 +118,6 @@ def parse_and_rewrap(sub_id, unit_num, html_content):
 
   <!-- Single Shared Notes Stylesheet -->
   <link rel="stylesheet" href="../../../css/notes.css">
-  <link rel="icon" type="image/svg+xml" href="../../../icons/favicon.svg">
-  <link rel="alternate icon" type="image/png" href="../../../icons/icon-192.png">
 </head>
 <body>
   <!-- Accessibility Skip Link -->
