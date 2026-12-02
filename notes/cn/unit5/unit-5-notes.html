@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Unit 5: Application Layer Protocols (DNS, HTTP, SMTP, FTP & SSH) | CN Notes | SEM 5 ISE</title>
-  <meta name="description" content="Textbook-depth notes for Computer Networks (24IS53) Unit 5: Client-Server vs P2P scaling, Berkeley Sockets, HTTP/1.1 vs HTTP/2, Caching & Cookies, Email (UA, SMTP, MIME Base64, POP3/IMAP4), FTP Control/Data (Active/Passive), SSH 3-layer stack, and DNS hierarchy & resolution.">
+  <title>Unit 5: Transport Layer and DNS | CN Notes | SEM 5 ISE</title>
+  <meta name="description" content="Descriptive guide to Computer Networks (24IS53) Unit 5: Transport services, ports & sockets, UDP, TCP services & segment structure, handshake & termination, error control, TCP Reno congestion control & DNS.">
 
   <!-- Prevent Theme Flash -->
   <script>
@@ -83,14 +83,18 @@
       </div>
       <nav class="toc-nav" id="toc-nav">
         <ol class="toc-list">
-          <li class="toc-item"><a href="#study-guide" class="toc-link">How to use this guide</a></li>
-          <li class="toc-item"><a href="#overview" class="toc-link">1. Unit V overview & port map</a></li>
-          <li class="toc-item"><a href="#paradigms-sockets" class="toc-link">2. Application paradigms (Client-Server vs P2P) & Berkeley Sockets</a></li>
-          <li class="toc-item"><a href="#www-http" class="toc-link">3. World Wide Web & HTTP (1.1, Caching, Cookies, HTTP/2 & HTTPS)</a></li>
-          <li class="toc-item"><a href="#email-protocols" class="toc-link">4. Electronic Mail: UA, MTA, SMTP, MIME Base64, POP3 & IMAP4</a></li>
-          <li class="toc-item"><a href="#ftp-ssh" class="toc-link">5. File Transfer Protocol (FTP) & Secure Shell (SSH)</a></li>
-          <li class="toc-item"><a href="#dns" class="toc-link">6. Domain Name System (DNS): hierarchy, resolution, RRs & packet layout</a></li>
-          <li class="toc-item"><a href="#revision" class="toc-link">7. Unit V PYQ map & checklist</a></li>
+          <li class="toc-item"><a href="#study-route" class="toc-link">How to study this unit</a></li>
+          <li class="toc-item"><a href="#u5-services" class="toc-link">1. Transport-layer introduction and services</a></li>
+          <li class="toc-item"><a href="#u5-ports" class="toc-link">2. Port numbers and socket addresses</a></li>
+          <li class="toc-item"><a href="#u5-udp" class="toc-link">3. User Datagram Protocol (UDP)</a></li>
+          <li class="toc-item"><a href="#u5-tcp" class="toc-link">4. Transmission Control Protocol (TCP): services and features</a></li>
+          <li class="toc-item"><a href="#u5-segment" class="toc-link">5. TCP segment structure</a></li>
+          <li class="toc-item"><a href="#u5-connection" class="toc-link">6. TCP connection establishment and termination</a></li>
+          <li class="toc-item"><a href="#u5-error" class="toc-link">7. TCP error control and lost-segment handling</a></li>
+          <li class="toc-item"><a href="#u5-congestion" class="toc-link">8. TCP congestion control &mdash; Reno</a></li>
+          <li class="toc-item"><a href="#u5-dns" class="toc-link">9. Domain Name System (DNS): purpose and resolution</a></li>
+          <li class="toc-item"><a href="#unit-formulas" class="toc-link">Formula and numerical quick-reference</a></li>
+          <li class="toc-item"><a href="#unit-checklist" class="toc-link">Exam-readiness checklist</a></li>
         </ol>
       </nav>
     </aside>
@@ -98,9 +102,9 @@
 
     <main class="notes-main" id="main-content">
       <header class="notes-header-card" id="hero">
-        <div class="header-mono-label">24IS53 &middot; UNIT 5 &middot; ~65 min read</div>
-        <h1 class="notes-headline">Application Layer Protocols: DNS, HTTP, SMTP, FTP &amp; SSH</h1>
-        <p class="notes-subheadline">Client–Server vs P2P &amp; Sockets &middot; HTTP/1.1, Caching, Cookies &amp; HTTP/2 &middot; SMTP, MIME &amp; POP3/IMAP4 &middot; FTP Active/Passive &amp; SSH &middot; DNS Hierarchy &amp; Resolution.</p>
+        <div class="header-mono-label">24IS53 &middot; UNIT 5 &middot; ~45 min read</div>
+        <h1 class="notes-headline">Transport Layer and DNS</h1>
+        <p class="notes-subheadline">Process-to-process delivery, port addressing, UDP, TCP segment format, 3-way handshake, error recovery, TCP Reno congestion control &amp; DNS resolution.</p>
 
         <div class="syllabus-card">
           <div class="syllabus-header-row">
@@ -108,10 +112,9 @@
             <span>OFFICIAL SYLLABUS TOPICS COVERED</span>
           </div>
           <ul class="syllabus-list">
-            <li><strong>Application Paradigms &amp; Sockets:</strong> Client–Server vs P2P (`BitTorrent`, `DHT`) scaling, Iterative vs Concurrent servers, TCP vs UDP Berkeley Socket API.</li>
-            <li><strong>World Wide Web &amp; HTTP:</strong> Non-persistent vs Persistent HTTP/1.1 RTT math, Pipelining, HTTP/2 streams/HPACK, Methods/Status codes, Cookies, Web Caching (`304`) &amp; HTTPS TLS.</li>
-            <li><strong>Electronic Mail Architecture:</strong> User Agent services, SMTP MTA push (`HELO/MAIL FROM/RCPT TO/DATA/QUIT`), MIME headers + Base64 encoding, POP3 vs IMAP4.</li>
-            <li><strong>FTP, SSH &amp; DNS:</strong> FTP dual connections (`21/20`), `PORT` vs `PASV`, SSH 3-layer stack &amp; port forwarding, DNS hierarchy, Recursive vs Iterative resolution &amp; `A/AAAA/NS/CNAME/MX/PTR`.</li>
+            <li><strong>Transport Services &amp; UDP:</strong> Process-to-process multiplexing/demultiplexing, port ranges &amp; sockets, 8-byte UDP header &amp; applications.</li>
+            <li><strong>TCP &amp; Congestion Control:</strong> Byte-stream services, 20&ndash;60 byte TCP header &amp; flags, 3-way handshake &amp; termination, error recovery, TCP Reno (`Slow Start, Congestion Avoidance, Fast Retransmit/Recovery`).</li>
+            <li><strong>Domain Name System (DNS):</strong> Hierarchy (Root, TLD, Authoritative), resource records (`A, AAAA, NS, CNAME, PTR`), recursive vs iterative resolution &amp; caching (`TTL`).</li>
           </ul>
         </div>
         <div class="source-links-card">
@@ -121,616 +124,148 @@
       </header>
 
       
-      <section class="note-section" id="study-guide">
-<div class="kicker">24IS53 &middot; Complete Unit V Textbook &amp; Exam Guide</div>
-<h2 class="section-title">How to use this guide</h2>
-<p>Unit V brings the entire network stack together at the <strong>Application Layer</strong> (Behrouz A. Forouzan, <em>Data Communications and Networking</em>, 5th Edition, Chapters 25–28 &amp; Kurose/Ross Ch. 2), strictly following the <strong>24IS53 Unit V syllabus</strong>: <strong>Application Paradigms (Client–Server vs P2P) &amp; Berkeley Sockets</strong> &rarr; <strong>WWW &amp; HTTP (Non-Persistent vs Persistent, HTTP/2, Caching, Cookies, HTTPS)</strong> &rarr; <strong>Electronic Mail (UA, MTA, SMTP, MIME Base64, POP3 vs IMAP4)</strong> &rarr; <strong>File Transfer (FTP Control/Data Active/Passive) &amp; Secure Shell (SSH 3-Layer Stack)</strong> &rarr; <strong>Domain Name System (DNS Hierarchy, Recursive vs Iterative, RRs, MX Email Resolution)</strong>.</p>
-<div class="callout good"><strong>Unit V High-Yield Exam Checklist:</strong> (1) Distinguish <em>Client-Server</em> linear bottleneck scaling vs <em>P2P</em> self-scaling; (2) Derive exact Web page RTT load times (<code>2(N+1) RTT</code> non-persistent vs <code>3 RTT</code> pipelined); (3) Remember SMTP is a 7-bit ASCII <em>push</em> protocol (<code>Port 25</code>) requiring MIME/Base64 for binary data, while POP3 (<code>110</code>) / IMAP4 (<code>143</code>) are <em>pull</em> protocols; (4) Contrast FTP's out-of-band persistent Control (<code>Port 21</code>) vs per-file Data (<code>Port 20</code>) in <code>PORT</code> vs NAT-safe <code>PASV</code> mode; (5) Trace Hybrid DNS resolution (<code>Recursive</code> stub + <code>Iterative</code> Root &rarr; TLD &rarr; Auth) and <code>MX + A</code> email server resolution!</div>
-<span class="tag">Client-Server vs P2P</span><span class="tag">HTTP/1.1, HTTP/2 &amp; Caching</span><span class="tag">SMTP, MIME &amp; POP3/IMAP4</span><span class="tag">FTP Active/Passive &amp; SSH</span><span class="tag">DNS Hierarchy &amp; MX Lookup</span>
+      <section class="note-section" id="study-route">
+<div class="kicker">24IS53 &middot; Unit 5</div>
+<h2 class="section-title">How to study this unit</h2>
+<div class="callout good"><b>Syllabus boundary:</b> Strictly Unit V of the supplied syllabus. Only DNS is retained from the Application Layer deck. Email, FTP, HTTP/WWW and other non-syllabus application protocols are excluded.</div>
+
+<p>This file is intentionally independent: it contains only this unit's chapters, its own quick-reference formulas and its own revision checklist. Work through the topics in order, then return to the matching PYQ solutions under each topic.</p>
+<ol><li>Begin with process-to-process delivery, port numbers and socket addresses.</li><li>Draw and label UDP/TCP headers; learn TCP connection setup, termination and lost-segment recovery.</li><li>Practise TCP Reno phase changes and explain recursive vs iterative DNS resolution with diagrams.</li></ol>
 </section>
-      <section class="note-section" id="overview">
-<div class="kicker">CO5 &middot; End-user network applications &amp; standard protocols</div>
-<h2 class="section-title">1. Unit V overview &amp; application port map</h2>
-<p>Unlike Layers 1–4, which execute inside OS kernels and network routers, <strong>Application Layer protocols</strong> run in user-space processes communicating directly across OS sockets. Choosing an application architecture determines whether an app scales linearly or effortlessly to millions of users, and selecting TCP vs UDP transport governs reliability, ordering, and round-trip latency.</p>
-<div class="table-wrap"><table>
-<tr><th>Protocol / Standard</th><th>Well-Known Port(s)</th><th>Transport</th><th>Core Role &amp; Key Mechanism</th></tr>
-<tr><td><strong>HTTP / HTTPS</strong></td><td><code>80</code> / <code>443</code></td><td>TCP (HTTP/3: QUIC/UDP)</td><td>Stateless Web retrieval; Persistent pipelined TCP, Cookies, Conditional GET <code>304</code>, HTTP/2 streams, TLS</td></tr>
-<tr><td><strong>DNS</strong></td><td><code>53</code></td><td>UDP (queries) / TCP (AXFR)</td><td>Hierarchical name-to-IP resolution (<code>A/AAAA/NS/CNAME/MX/PTR</code>), Recursive + Iterative + TTL Cache</td></tr>
-<tr><td><strong>SMTP</strong></td><td><code>25</code> (relay) / <code>587</code> (sub)</td><td>TCP</td><td>7-bit ASCII push email (<code>HELO, MAIL FROM, RCPT TO, DATA, QUIT</code>) paired with MIME/Base64</td></tr>
-<tr><td><strong>POP3 / IMAP4</strong></td><td><code>110</code> / <code>143</code></td><td>TCP</td><td>Pull email access: POP3 downloads locally (delete/keep); IMAP4 manages synced remote folders</td></tr>
-<tr><td><strong>FTP</strong></td><td><code>21</code> (Control) / <code>20</code> (Data)</td><td>TCP (dual out-of-band)</td><td>Persistent Control connection + ephemeral Data connections (<code>PORT</code> Active vs <code>PASV</code> Passive)</td></tr>
-<tr><td><strong>SSH</strong></td><td><code>22</code></td><td>TCP</td><td>3-layer encrypted remote terminal, SFTP/SCP &amp; port forwarding replacing plaintext Telnet</td></tr>
-</table></div>
-</section>
-      <section class="note-section" id="paradigms-sockets">
-<div class="kicker">Forouzan Ch. 25 &middot; Scaling laws, BitTorrent/DHT &amp; TCP/UDP socket API</div>
-<h2 class="section-title">2. Application paradigms (Client-Server vs P2P) &amp; Berkeley Sockets</h2>
-<p>Network applications organize communication around two foundational architectural paradigms:</p>
-<ul>
-<li><strong>Client–Server Paradigm:</strong> An always-on <strong>Server</strong> runs at a static, well-known IP address and port (e.g., Web or DNS server) passively awaiting requests from transient <strong>Clients</strong> that never contact one another directly. High-traffic services use <strong>Concurrent Servers</strong> (<code>fork()</code> or worker thread pools handling multiple clients in parallel) rather than blocking <strong>Iterative Servers</strong> (one client at a time) and cluster behind load balancers.</li>
-<li><strong>Peer-to-Peer (P2P) Paradigm:</strong> Minimal reliance on always-on infrastructure; arbitrary end-host pairs (<strong>peers</strong>) communicate directly via intermittent IP addresses, acting simultaneously as both client (downloader) and server (uploader). Modern P2P uses <strong>BitTorrent</strong> (dividing files into 256 KB chunks exchanged via <em>rarest-first</em> selection and <em>tit-for-tat</em> choking to defeat free-riders) and <strong>Distributed Hash Tables (DHT)</strong> (e.g., Kademlia/Chord) for decentralized \(O(\log N)\) key lookup without central trackers.</li>
-</ul>
-
-<div class="formula math-equation"><div class="equation-heading">Minimum Distribution Time Scaling: Client–Server vs Peer-to-Peer</div><div class="math-render">\[T_{\text{CS}} = \max\!\left(\frac{N F}{u_s},\ \frac{F}{d_{\min}}\right),\qquad\qquad T_{\text{P2P}} = \max\!\left(\frac{F}{u_s},\ \frac{F}{d_{\min}},\ \frac{N F}{u_s + \sum_{i=1}^N u_i}\right)\]</div></div>
-<p>Notice the fundamental scaling contrast: in Client–Server, the server must upload all \(N\) copies (\(NF/u_s\)), growing <strong>linearly \(O(N)\)</strong> with user count! In P2P, every joining peer brings its own upload bandwidth \(u_i\) into the shared pool, keeping distribution time <strong>self-scaling and bounded</strong> even as \(N \to \infty\).</p>
-
-<h3 class="subsection-title">Berkeley Sockets Interface (TCP vs UDP Application Programming)</h3>
-<p>A <strong>Socket</strong> is the software endpoint door linking an application process to the OS Transport protocol stack. In C/Python/POSIX sockets: a TCP server calls <code>socket(AF_INET, SOCK_STREAM)</code> &rarr; <code>bind()</code> &rarr; <code>listen()</code> &rarr; blocking <code>accept()</code> (which returns a brand new connected socket descriptor per client while the listening socket keeps listening!), exchanging ordered byte streams via <code>send()</code>/<code>recv()</code>. By contrast, a UDP server calls <code>socket(AF_INET, SOCK_DGRAM)</code> &rarr; <code>bind()</code> and immediately processes independent datagrams via <code>recvfrom()</code>/<code>sendto()</code>, skipping <code>listen()</code> and <code>accept()</code> completely.</p>
-
-<figure class="visual-figure" role="group" aria-label="Berkeley Sockets API flow for TCP and UDP">
-<div class="visual-frame"><svg viewBox="0 0 820 230" role="img" aria-label="Berkeley Sockets API Call Flow for TCP vs UDP Client and Server">
-  <defs>
-    <marker id="u5sk_arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-      <path d="M 0 1 L 9 5 L 0 9 z" fill="#702d3c"/>
-    </marker>
-    <marker id="u5sk_arrg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-      <path d="M 0 1 L 9 5 L 0 9 z" fill="#2f7a53"/>
-    </marker>
-  </defs>
-  <text style="font-size:14px;" x="410" y="20" class="vdark" font-weight="bold" font-size="14">Berkeley Sockets API Primitives: TCP Stream vs UDP Datagram Client-Server Flow</text>
-
-  <!-- Left: TCP Sockets -->
-  <rect x="20" y="34" width="380" height="182" rx="8" fill="#fbf6ee" stroke="#b88d78"/>
-  <text style="font-size:12px;" x="210" y="52" class="vdark" font-weight="bold" font-size="12">1. TCP Connection-Oriented (SOCK_STREAM)</text>
-  <text style="font-size:10.5px;" x="105" y="70" class="vlabel" font-size="10.5" text-anchor="middle">Server (Port 80)</text>
-  <text style="font-size:10.5px;" x="315" y="70" class="vlabel" font-size="10.5" text-anchor="middle">Client</text>
-
-  <rect x="40" y="78" width="130" height="22" rx="4" fill="#702d3c"/><text style="font-size:9.5px;" x="105" y="89" class="vtext" font-size="9.5">socket() -&gt; bind()</text>
-  <rect x="40" y="104" width="130" height="22" rx="4" fill="#702d3c"/><text style="font-size:9.5px;" x="105" y="115" class="vtext" font-size="9.5">listen() -&gt; accept()</text>
-  <rect x="250" y="104" width="130" height="22" rx="4" fill="#2f7a53"/><text style="font-size:9.5px;" x="315" y="115" class="vtext" font-size="9.5">socket() -&gt; connect()</text>
-  <line x1="250" y1="115" x2="174" y2="115" stroke="#2f7a53" stroke-width="1.8" marker-end="url(#u5sk_arrg)"/>
-
-  <rect x="40" y="136" width="130" height="24" rx="4" fill="#d7e6dc" stroke="#2f7a53"/><text style="font-size:9.5px;" x="105" y="148" class="vdark" font-size="9.5">recv() / send()</text>
-  <rect x="250" y="136" width="130" height="24" rx="4" fill="#d7e6dc" stroke="#2f7a53"/><text style="font-size:9.5px;" x="315" y="148" class="vdark" font-size="9.5">send() / recv()</text>
-  <line x1="250" y1="144" x2="174" y2="144" stroke="#702d3c" stroke-width="1.6" marker-end="url(#u5sk_arr)"/>
-  <line x1="170" y1="154" x2="246" y2="154" stroke="#2f7a53" stroke-width="1.6" marker-end="url(#u5sk_arrg)"/>
-
-  <rect x="40" y="168" width="130" height="22" rx="4" fill="#eadbd1" stroke="#986b60"/><text style="font-size:9.5px;" x="105" y="179" class="vdark" font-size="9.5">close() (spawned fd)</text>
-  <rect x="250" y="168" width="130" height="22" rx="4" fill="#eadbd1" stroke="#986b60"/><text style="font-size:9.5px;" x="315" y="179" class="vdark" font-size="9.5">close()</text>
-  <text style="font-size:9.5px;" x="210" y="205" class="vnote" font-size="9.5">Concurrent servers fork()/spawn worker thread per accept()</text>
-
-  <!-- Right: UDP Sockets -->
-  <rect x="420" y="34" width="380" height="182" rx="8" fill="#d7e6dc" stroke="#2f7a53"/>
-  <text style="font-size:12px;" x="610" y="52" class="vdark" font-weight="bold" font-size="12">2. UDP Connectionless (SOCK_DGRAM)</text>
-  <text style="font-size:10.5px;" x="505" y="70" class="vlabel" font-size="10.5" text-anchor="middle">Server (Port 53)</text>
-  <text style="font-size:10.5px;" x="715" y="70" class="vlabel" font-size="10.5" text-anchor="middle">Client</text>
-
-  <rect x="440" y="84" width="130" height="24" rx="4" fill="#702d3c"/><text style="font-size:9.5px;" x="505" y="96" class="vtext" font-size="9.5">socket() -&gt; bind()</text>
-  <rect x="650" y="84" width="130" height="24" rx="4" fill="#2f7a53"/><text style="font-size:9.5px;" x="715" y="96" class="vtext" font-size="9.5">socket() (no connect)</text>
-
-  <rect x="440" y="120" width="130" height="32" rx="4" fill="#fffdf9" stroke="#2f7a53"/><text style="font-size:9.5px;" x="505" y="136" class="vdark" font-size="9.5">recvfrom() / sendto()</text>
-  <rect x="650" y="120" width="130" height="32" rx="4" fill="#fffdf9" stroke="#2f7a53"/><text style="font-size:9.5px;" x="715" y="136" class="vdark" font-size="9.5">sendto() / recvfrom()</text>
-  <line x1="650" y1="130" x2="574" y2="130" stroke="#702d3c" stroke-width="1.8" marker-end="url(#u5sk_arr)"/>
-  <line x1="570" y1="143" x2="646" y2="143" stroke="#2f7a53" stroke-width="1.8" marker-end="url(#u5sk_arrg)"/>
-
-  <rect x="440" y="168" width="130" height="22" rx="4" fill="#eadbd1" stroke="#986b60"/><text style="font-size:9.5px;" x="505" y="179" class="vdark" font-size="9.5">close()</text>
-  <rect x="650" y="168" width="130" height="22" rx="4" fill="#eadbd1" stroke="#986b60"/><text style="font-size:9.5px;" x="715" y="179" class="vdark" font-size="9.5">close()</text>
-  <text style="font-size:9.5px;" x="610" y="205" class="vnote" font-size="9.5">No listen()/accept(); each datagram carries Dest (IP, Port)</text>
-</svg></div>
-<figcaption>Berkeley Sockets API flow comparing connection-oriented TCP (listen/accept/connect) against connectionless UDP (sendto/recvfrom).</figcaption>
-</figure>
-
-<div class="deepwalk" id="dw-p2p-scaling">
-<h3 class="subsection-title">Step-by-step worked numerical: Client–Server vs P2P Scaling (<code>F = 15 Gbits</code>)</h3>
-<p>Distribute an \(F = 15\text{ Gbits}\) (<code>15,000 Mbits</code>) Linux ISO from a server with upload rate \(u_s = 30\text{ Mbps}\) to \(N\) peers each having download \(d_i = 10\text{ Mbps}\) and upload \(u_i = 2\text{ Mbps}\):</p>
-<div class="step"><strong>Baseline Bottlenecks:</strong> Server single copy time \(F/u_s = 15{,}000 / 30 = 500\text{ s}\); slowest peer download \(F/d_{\min} = 15{,}000 / 10 = 1500\text{ s}\).</div>
-<div class="step"><strong>Compare \(N = 10\), \(100\), and \(1000\) Peers:</strong>
-<ul>
-<li><strong>\(N = 10\):</strong> \(T_{\text{CS}} = \max(10\times 500,\ 1500) = \mathbf{5{,}000\text{ s}}\) (~83 min); \(T_{\text{P2P}} = \max(500,\ 1500,\ \frac{150{,}000}{30 + 20}) = \mathbf{3{,}000\text{ s}}\) (50 min).</li>
-<li><strong>\(N = 100\):</strong> \(T_{\text{CS}} = \mathbf{50{,}000\text{ s}}\) (~13.9 hrs); \(T_{\text{P2P}} = \max(1500,\ \frac{1{,}500{,}000}{30 + 200}) = \mathbf{6{,}521.7\text{ s}}\) (~1.8 hrs).</li>
-<li><strong>\(N = 1000\):</strong> \(T_{\text{CS}} = \mathbf{500{,}000\text{ s}}\) (~5.8 days!); \(T_{\text{P2P}} = \max(1500,\ \frac{15{,}000{,}000}{30 + 2000}) = \mathbf{7{,}389.2\text{ s}}\) (~2.05 hrs, bounded near \(F/u_i = 7500\text{ s}\) forever!).</li>
-</ul></div>
-</div>
-
-<div class="pyq"><div class="meta">PYQ &middot; 24IS53 Unit V Standard &middot; Application Paradigms &amp; Sockets (6–8m)</div>
-<h4>Compare Client–Server and Peer-to-Peer architectures (with distribution scaling), and trace the TCP vs UDP Berkeley Socket primitives.</h4>
-<p><strong>Model Exam Answer:</strong></p>
-<p><strong>1. Client–Server vs P2P:</strong> In Client–Server, a static always-on server handles all client requests (<code>T_CS = max(NF/u_s, F/d_min)</code> grows linearly with <code>N</code>), utilizing concurrent <code>fork()</code>/thread pools to avoid blocking. In P2P, peers exchange chunks directly (<code>BitTorrent</code>, <code>DHT</code>), turning downloaders into uploaders so <code>T_P2P</code> stays bounded near <code>F/u_i</code> regardless of <code>N</code>.</p>
-<p><strong>2. Socket API:</strong> TCP servers execute `socket -> bind -> listen -> accept<code> while clients call </code>socket -> connect<code>, exchanging streams with </code>send<code>/</code>recv<code>. UDP applications skip </code>listen<code>/</code>accept<code>/</code>connect<code> and send self-addressed datagrams directly via </code>sendto<code>/</code>recvfrom`.</p>
+      <section class="note-section" id="u5-services">
+<div class="kicker">CS 1302 / 24IS53 &middot; Unit 5</div>
+<h2 class="section-title">1. Transport-layer introduction and services</h2>
+<p>The transport layer provides <b>process-to-process delivery</b>. While the network layer delivers a packet from one host to another, the transport layer delivers data to the correct application process running on the destination host.</p>
+<figure class="visual-figure"><div class="visual-frame"><svg viewBox="0 0 820 280" role="img" aria-label="Transport layer process to process delivery"><defs><marker id="u5s1f1_trarr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="#2457c5"/></marker></defs>
+<rect x="25" y="25" width="300" height="220" rx="12" fill="#f5f8ff" stroke="#9fb4e3"/><rect x="495" y="25" width="300" height="220" rx="12" fill="#f5fcfc" stroke="#9dcfd1"/><text x="175" y="51" text-anchor="middle" font-size="16" font-weight="700" fill="#172033">Source host</text><text x="645" y="51" text-anchor="middle" font-size="16" font-weight="700" fill="#172033">Destination host</text>
+<g fill="#fff" stroke="#2457c5"><rect x="55" y="80" width="105" height="52" rx="8"/><rect x="190" y="80" width="105" height="52" rx="8"/></g><g font-size="13" fill="#172033" text-anchor="middle"><text x="107" y="102">Process A</text><text x="107" y="120">Port 51000</text><text x="242" y="102">Process B</text><text x="242" y="120">Port 53000</text></g>
+<g fill="#fff" stroke="#087e8b"><rect x="525" y="80" width="105" height="52" rx="8"/><rect x="660" y="80" width="105" height="52" rx="8"/></g><g font-size="13" fill="#172033" text-anchor="middle"><text x="577" y="102">Web server</text><text x="577" y="120">Port 443</text><text x="712" y="102">DNS process</text><text x="712" y="120">Port 53</text></g>
+<rect x="95" y="164" width="160" height="51" rx="8" fill="#eaf1ff" stroke="#2457c5"/><text x="175" y="185" text-anchor="middle" font-size="14" font-weight="700" fill="#172033">Transport layer</text><text x="175" y="202" text-anchor="middle" font-size="12" fill="#172033">Ports / segments</text><rect x="565" y="164" width="160" height="51" rx="8" fill="#e8f7f8" stroke="#087e8b"/><text x="645" y="185" text-anchor="middle" font-size="14" font-weight="700" fill="#172033">Transport layer</text><text x="645" y="202" text-anchor="middle" font-size="12" fill="#172033">Demultiplexing</text>
+<path d="M255 190 H555" stroke="#2457c5" stroke-width="3" marker-end="url(#u5s1f1_trarr)"/><text x="405" y="177" text-anchor="middle" font-size="12" fill="#2457c5">Host-to-host IP path</text>
+</svg></div><figcaption>Transport layer uses port numbers to direct incoming data to the correct process on the destination host.</figcaption></figure>
+<h3 class="subsection-title">Main transport-layer services</h3><ul><li><strong>Process-to-process delivery:</strong> Uses port numbers to distinguish applications/processes.</li><li><strong>Segmentation and reassembly:</strong> Breaks application messages into manageable segments and reassembles them at the receiver.</li><li><strong>Multiplexing:</strong> Collects data from multiple application processes and passes it to the network layer.</li><li><strong>Demultiplexing:</strong> Delivers received segments to the correct application process.</li><li><strong>Connection control:</strong> May provide connection-oriented or connectionless communication.</li><li><strong>Flow and error control:</strong> TCP controls sender rate and detects/retransmits lost or damaged data.</li><li><strong>Congestion control:</strong> TCP adjusts its sending rate according to network congestion signals.</li><li><strong>Addressing:</strong> Uses source and destination port numbers together with IP addresses.</li></ul>
+<h3 class="subsection-title">Multiplexing and demultiplexing</h3><p>At the sender, the transport layer accepts data from multiple processes, adds a transport header (including port numbers) and passes segments down to IP. At the receiver, the transport layer examines the header and delivers the payload to the appropriate process.</p>
+<div class="pyq"><div class="meta">PYQ · February 2024</div>
+<h4>Process-to-process communication and addressing</h4>
+<p>State that network-layer IP identifies the destination host, whereas the transport-layer port identifies the destination process. Example: an IP packet reaches a server host; destination port 443 directs the payload to the HTTPS server process, while port 53 directs it to DNS.</p>
 </div>
 </section>
-      <section class="note-section" id="www-http">
-<div class="kicker">Forouzan Ch. 26 &middot; Statelessness, RTT latency, Conditional GET, HPACK &amp; TLS</div>
-<h2 class="section-title">3. World Wide Web &amp; HTTP (HTTP/1.1, Caching, Cookies, HTTP/2)</h2>
-<p>The <strong>World Wide Web</strong> connects distributed hypertext resources identified by <strong>URIs / URLs</strong> (<code>scheme://host:port/path?query</code>) fetched using the <strong>HyperText Transfer Protocol (HTTP — TCP Port 80; HTTPS — Port 443)</strong>. HTTP is strictly <strong>stateless</strong>: the web server retains zero memory of past client requests, greatly simplifying server scalability while delegating session persistence to <strong>HTTP Cookies</strong>.</p>
-
-<h3 class="subsection-title">Non-Persistent vs Persistent HTTP/1.1 &amp; HTTP/2 Multiplexing</h3>
-<ul>
-<li><strong>Non-Persistent HTTP (HTTP/1.0):</strong> Opens a brand new TCP connection (<code>1 RTT</code> handshake) for <em>every single object</em> (1 HTML file + \(N\) embedded images/scripts), closing immediately after each object: total load latency = \(2(N+1)\,\mathrm{RTT} + \text{Transfer Time}\) sequentially! Even opening parallel TCP tabs still burns multiple slow-start handshakes.</li>
-<li><strong>Persistent HTTP/1.1 (Default):</strong> Keeps the underlying TCP connection open across multiple requests (closing on idle timeout):
-  <ul>
-  <li><em>Without Pipelining:</em> Client awaits each object's reply before sending the next <code>GET</code> &rArr; \((2 + N)\,\mathrm{RTT} + \text{Transfer Time}\).</li>
-  <li><em>With Pipelining:</em> Client fires all \(N\) <code>GET</code> requests back-to-back immediately after parsing HTML &rArr; \(\mathbf{3\,\mathrm{RTT}} + \text{Transfer Time}\) (though responses must still return strictly in FIFO order, causing <strong>HTTP Head-of-Line Blocking</strong>!).</li>
-  </ul>
-</li>
-<li><strong>HTTP/2 (RFC 7540) &amp; HTTPS/TLS:</strong> HTTP/2 eliminates HTTP/1.1 Head-of-Line blocking by breaking messages into interleaved <strong>binary frames</strong> tagged with independent <strong>Stream IDs</strong> over one single TCP connection, compressing repetitive ASCII headers via <strong>HPACK</strong>, and supporting proactive <strong>Server Push</strong>. Running HTTP inside <strong>TLS (HTTPS, Port 443)</strong> adds handshake authentication (X.509 certificates), symmetric AES-GCM encryption, and integrity!</li>
-</ul>
-
-<figure class="visual-figure" role="group" aria-label="Non-persistent vs Persistent vs Pipelined HTTP latency">
-<div class="visual-frame"><svg viewBox="0 0 820 225" role="img" aria-label="Non-Persistent HTTP vs Persistent HTTP/1.1 vs Pipelined RTT Latency">
-  <defs>
-    <marker id="u5ht_arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
-      <path d="M 0 1 L 9 5 L 0 9 z" fill="#702d3c"/>
-    </marker>
-    <marker id="u5ht_arrg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
-      <path d="M 0 1 L 9 5 L 0 9 z" fill="#2f7a53"/>
-    </marker>
-  </defs>
-  <text style="font-size:14px;" x="410" y="20" class="vdark" font-weight="bold" font-size="14">HTTP/1.1 Latency Comparison: Non-Persistent vs Persistent vs Pipelined</text>
-
-  <!-- 1. Non-Persistent -->
-  <rect x="20" y="34" width="248" height="176" rx="8" fill="#fbf6ee" stroke="#b88d78"/>
-  <text style="font-size:11.5px;" x="144" y="52" class="vdark" font-weight="bold" font-size="11.5">1. Non-Persistent (2 RTT / Object)</text>
-  <line x1="65" y1="64" x2="65" y2="188" stroke="#702d3c" stroke-width="2"/>
-  <line x1="225" y1="64" x2="225" y2="188" stroke="#2f7a53" stroke-width="2"/>
-  <line x1="65" y1="72" x2="221" y2="82" stroke="#702d3c" stroke-width="1.6" marker-end="url(#u5ht_arr)"/>
-  <line x1="225" y1="84" x2="69" y2="94" stroke="#2f7a53" stroke-width="1.6" marker-end="url(#u5ht_arrg)"/>
-  <text style="font-size:9px;" x="144" y="72" class="vnote" font-size="9">TCP SYN (1 RTT)</text>
-  <line x1="65" y1="100" x2="221" y2="110" stroke="#702d3c" stroke-width="1.6" marker-end="url(#u5ht_arr)"/>
-  <line x1="225" y1="112" x2="69" y2="124" stroke="#2f7a53" stroke-width="2" marker-end="url(#u5ht_arrg)"/>
-  <text style="font-size:9px;" x="144" y="102" class="vnote" font-size="9">GET HTML + Data (1 RTT)</text>
-  <line x1="65" y1="138" x2="221" y2="148" stroke="#986b60" stroke-dasharray="3 2" stroke-width="1.5"/>
-  <line x1="65" y1="158" x2="221" y2="168" stroke="#986b60" stroke-dasharray="3 2" stroke-width="1.5"/>
-  <text style="font-size:10px;" x="144" y="198" class="vlabel" font-size="10" text-anchor="middle">Total = 2(N+1) RTT + Payload/R</text>
-
-  <!-- 2. Persistent Unpipelined -->
-  <rect x="286" y="34" width="248" height="176" rx="8" fill="#fbf6ee" stroke="#b88d78"/>
-  <text style="font-size:11.5px;" x="410" y="52" class="vdark" font-weight="bold" font-size="11.5">2. Persistent (1 TCP Shared)</text>
-  <line x1="330" y1="64" x2="330" y2="188" stroke="#702d3c" stroke-width="2"/>
-  <line x1="490" y1="64" x2="490" y2="188" stroke="#2f7a53" stroke-width="2"/>
-  <line x1="330" y1="72" x2="486" y2="82" stroke="#702d3c" stroke-width="1.6" marker-end="url(#u5ht_arr)"/>
-  <line x1="490" y1="84" x2="334" y2="94" stroke="#2f7a53" stroke-width="1.6" marker-end="url(#u5ht_arrg)"/>
-  <text style="font-size:9px;" x="410" y="72" class="vnote" font-size="9">Single TCP Handshake</text>
-  <line x1="330" y1="104" x2="486" y2="114" stroke="#702d3c" stroke-width="1.6" marker-end="url(#u5ht_arr)"/>
-  <line x1="490" y1="116" x2="334" y2="126" stroke="#2f7a53" stroke-width="2" marker-end="url(#u5ht_arrg)"/>
-  <line x1="330" y1="138" x2="486" y2="148" stroke="#702d3c" stroke-width="1.6" marker-end="url(#u5ht_arr)"/>
-  <line x1="490" y1="150" x2="334" y2="160" stroke="#2f7a53" stroke-width="2" marker-end="url(#u5ht_arrg)"/>
-  <text style="font-size:10px;" x="410" y="198" class="vlabel" font-size="10" text-anchor="middle">Total = (2 + N) RTT + Payload/R</text>
-
-  <!-- 3. Persistent Pipelined / HTTP2 -->
-  <rect x="552" y="34" width="248" height="176" rx="8" fill="#d7e6dc" stroke="#2f7a53"/>
-  <text style="font-size:11.5px;" x="676" y="52" class="vdark" font-weight="bold" font-size="11.5">3. Pipelined / HTTP2 Multiplexed</text>
-  <line x1="596" y1="64" x2="596" y2="188" stroke="#702d3c" stroke-width="2"/>
-  <line x1="756" y1="64" x2="756" y2="188" stroke="#2f7a53" stroke-width="2"/>
-  <line x1="596" y1="72" x2="752" y2="82" stroke="#702d3c" stroke-width="1.6" marker-end="url(#u5ht_arr)"/>
-  <line x1="756" y1="84" x2="600" y2="94" stroke="#2f7a53" stroke-width="1.6" marker-end="url(#u5ht_arrg)"/>
-  <line x1="596" y1="104" x2="752" y2="112" stroke="#702d3c" stroke-width="1.6" marker-end="url(#u5ht_arr)"/>
-  <line x1="756" y1="114" x2="600" y2="124" stroke="#2f7a53" stroke-width="2" marker-end="url(#u5ht_arrg)"/>
-  <text style="font-size:9.5px;" x="676" y="142" class="vdark" font-size="9.5">Send ALL N GETs back-to-back!</text>
-  <line x1="596" y1="150" x2="752" y2="158" stroke="#702d3c" stroke-width="1.8" marker-end="url(#u5ht_arr)"/>
-  <line x1="756" y1="162" x2="600" y2="174" stroke="#2f7a53" stroke-width="2.4" marker-end="url(#u5ht_arrg)"/>
-  <text style="font-size:10px;" x="676" y="198" class="vlabel" font-size="10" text-anchor="middle">Total = 3 RTT + Payload/R (Optimal!)</text>
-</svg></div>
-<figcaption>HTTP RTT timeline: Non-Persistent requires 2 RTTs per object; Persistent shares 1 TCP handshake; Pipelined / HTTP/2 drops total latency to ~3 RTTs.</figcaption>
-</figure>
-
-<h3 class="subsection-title">HTTP Message Format, Methods, Status Codes, Cookies &amp; Web Caching</h3>
-<p>HTTP Request messages contain a <strong>Request Line</strong> (<code>Method SP URL SP HTTP/1.1</code>), <strong>Header Lines</strong> (<code>Host:</code>, <code>User-Agent:</code>, <code>Connection: keep-alive</code>, <code>If-Modified-Since:</code>, <code>Cookie:</code>), blank <code>\r\n</code>, and optional entity body. Core methods: <strong><code>GET</code></strong> (fetch resource), <strong><code>POST</code></strong> (submit form/payload body), <strong><code>HEAD</code></strong> (headers only for debugging/cache checks), <strong><code>PUT</code></strong> (upload/replace target URL), and <strong><code>DELETE</code></strong>. HTTP Response status code families: <strong><code>1xx</code></strong> Informational (<code>101 Switching</code>), <strong><code>2xx</code></strong> Success (<code>200 OK</code>, <code>201 Created</code>), <strong><code>3xx</code></strong> Redirection (<code>301 Moved Permanently</code>, <strong><code>304 Not Modified</code></strong>), <strong><code>4xx</code></strong> Client Error (<code>400 Bad Request</code>, <code>403 Forbidden</code>, <code>404 Not Found</code>), and <strong><code>5xx</code></strong> Server Error (<code>500 Internal Server Error</code>, <code>503 Unavailable</code>).</p>
-<p><strong>Cookies (State Over Stateless HTTP — RFC 6265):</strong> Four components maintain user sessions/carts: (1) <code>Set-Cookie: session=abc</code> header in server HTTP response; (2) <code>Cookie:</code> header automatically sent in subsequent client requests; (3) client browser local cookie storage file; and (4) server-side backend database indexing preferences/cart by <code>abc</code>.</p>
-<p><strong>Proxy Web Caching &amp; Conditional GET:</strong> Institutional proxy caches intercept client requests, serve cached hits locally over fast 100 Mbps+ LANs (slashing WAN access link congestion and latency!), and verify freshness with origin servers using <strong>Conditional GET</strong> (<code>If-Modified-Since: &lt;date&gt;</code> or <code>If-None-Match: &lt;ETag&gt;</code>). If unchanged, the origin replies tiny <strong><code>304 Not Modified</code></strong> with zero payload body!</p>
-
-<figure class="visual-figure" role="group" aria-label="HTTP Cookies 4-part state machine and Proxy Web Caching">
-<div class="visual-frame"><svg viewBox="0 0 820 215" role="img" aria-label="HTTP Cookies 4-Part State Tracking and Proxy Web Caching Conditional GET">
-  <defs>
-    <marker id="u5cc_arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
-      <path d="M 0 1 L 9 5 L 0 9 z" fill="#702d3c"/>
-    </marker>
-    <marker id="u5cc_arrg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
-      <path d="M 0 1 L 9 5 L 0 9 z" fill="#2f7a53"/>
-    </marker>
-  </defs>
-  <text style="font-size:14px;" x="410" y="20" class="vdark" font-weight="bold" font-size="14">HTTP State &amp; Performance: Stateless Cookies Workflow vs Proxy Conditional GET</text>
-
-  <!-- Left: Cookies -->
-  <rect x="20" y="34" width="380" height="166" rx="8" fill="#fbf6ee" stroke="#b88d78"/>
-  <text style="font-size:12px;" x="210" y="52" class="vdark" font-weight="bold" font-size="12">1. HTTP Cookies (4 Components)</text>
-  <rect x="35" y="68" width="110" height="44" rx="5" fill="#702d3c"/><text style="font-size:10px;" x="90" y="85" class="vtext" font-size="10">Browser</text><text style="font-size:9px;" x="90" y="100" class="vtext" font-size="9">Cookie File</text>
-  <rect x="275" y="68" width="110" height="44" rx="5" fill="#2f7a53"/><text style="font-size:10px;" x="330" y="85" class="vtext" font-size="10">Origin Server</text><text style="font-size:9px;" x="330" y="100" class="vtext" font-size="9">User DB (ID=1678)</text>
-  <line x1="275" y1="80" x2="151" y2="80" stroke="#2f7a53" stroke-width="1.8" marker-end="url(#u5cc_arrg)"/>
-  <text style="font-size:9.5px;" x="212" y="72" class="vlabel" font-size="9.5" text-anchor="middle">Set-Cookie: id=1678</text>
-  <line x1="145" y1="100" x2="269" y2="100" stroke="#702d3c" stroke-width="1.8" marker-end="url(#u5cc_arr)"/>
-  <text style="font-size:9.5px;" x="212" y="114" class="vlabel" font-size="9.5" text-anchor="middle">Cookie: id=1678</text>
-  <text style="font-size:10px;" x="210" y="148" class="vnote" font-size="10">1. Set-Cookie header | 2. Browser cookie file</text>
-  <text style="font-size:10px;" x="210" y="166" class="vnote" font-size="10">3. Cookie header on return | 4. Server DB record</text>
-
-  <!-- Right: Web Cache Conditional GET -->
-  <rect x="420" y="34" width="380" height="166" rx="8" fill="#d7e6dc" stroke="#2f7a53"/>
-  <text style="font-size:12px;" x="610" y="52" class="vdark" font-weight="bold" font-size="12">2. Web Cache &amp; Conditional GET</text>
-  <rect x="435" y="74" width="85" height="36" rx="5" fill="#eadbd1" stroke="#986b60"/><text style="font-size:10px;" x="477" y="92" class="vdark" font-size="10">Browser</text>
-  <rect x="565" y="74" width="90" height="36" rx="5" fill="#702d3c"/><text style="font-size:10px;" x="610" y="92" class="vtext" font-size="10">Proxy Cache</text>
-  <rect x="700" y="74" width="85" height="36" rx="5" fill="#2f7a53"/><text style="font-size:10px;" x="742" y="92" class="vtext" font-size="10">Origin</text>
-  <line x1="520" y1="92" x2="561" y2="92" stroke="#702d3c" stroke-width="1.8" marker-end="url(#u5cc_arr)"/>
-  <line x1="655" y1="84" x2="696" y2="84" stroke="#702d3c" stroke-width="1.6" marker-end="url(#u5cc_arr)"/>
-  <line x1="700" y1="100" x2="659" y2="100" stroke="#2f7a53" stroke-width="1.6" marker-end="url(#u5cc_arrg)"/>
-  <text style="font-size:10px;" x="610" y="138" class="vdark" font-size="10">Cache sends: If-Modified-Since: &lt;date&gt;</text>
-  <text style="font-size:10px;" x="610" y="156" class="vlabel" font-size="10" text-anchor="middle">Fresh -&gt; Origin replies 304 Not Modified (0B body!)</text>
-  <text style="font-size:9.5px;" x="610" y="174" class="vnote" font-size="9.5">Cuts WAN access utilization &amp; cuts user latency</text>
-</svg></div>
-<figcaption>Left: 4-component Cookie architecture tracking state atop stateless HTTP. Right: Proxy Web Cache validating stale entries via Conditional GET (304 Not Modified).</figcaption>
-</figure>
-
-<div class="deepwalk" id="dw-http-latency-cache">
-<h3 class="subsection-title">Step-by-step worked numericals: HTTP Load Latency (<code>100 Kb</code> HTML + <code>8 x 50 Kb</code>) &amp; Proxy Cache Gain</h3>
-<div class="step"><strong>1. Web Page Load Time (<code>100 Kb</code> HTML + <code>8</code> images &times; <code>50 Kb</code>, <code>R = 10 Mbps</code>, <code>RTT = 40 ms</code>, DNS cached):</strong>
-Transmission times: \(T_{\text{HTML}} = 100\text{ Kb}/10\text{ Mbps} = 10\text{ ms}\); each image \(T_{\text{img}} = 50\text{ Kb}/10\text{ Mbps} = 5\text{ ms}\) (all 8 = <code>40 ms</code>).
-<ul>
-<li><strong>Non-Persistent (Sequential):</strong> HTML <code>(2*40 + 10 = 90 ms)</code> + 8 images <code>8 * (2*40 + 5 = 85 ms) = 680 ms</code> = <strong><code>770 ms</code></strong> (<code>18 RTT + 50 ms</code>).</li>
-<li><strong>Non-Persistent (8 Parallel TCP):</strong> HTML <code>90 ms</code> + parallel 8 images <code>(2*40 + 8*5 = 120 ms)</code> = <strong><code>210 ms</code></strong>.</li>
-<li><strong>Persistent Unpipelined:</strong> <code>(2*40 + 10) + 8 * (1*40 + 5) = 90 + 360</code> = <strong><code>450 ms</code></strong> (<code>10 RTT + 50 ms</code>).</li>
-<li><strong>Persistent Pipelined / HTTP/2:</strong> <code>90 + (1*40 + 8*5) = 90 + 80</code> = <strong><code>170 ms</code></strong> (<code>3 RTT + 50 ms</code> — <code>4.5x</code> faster!).</li>
-</ul></div>
-<div class="step"><strong>2. Web Proxy Cache Congestion Relief (<code>LAN = 100 Mbps</code>, <code>WAN = 1.54 Mbps</code>, <code>15 req/s</code>, <code>100 Kb/obj</code>, <code>RTT_WAN = 2 s</code>, <code>Hit Rate = 40%</code>):</strong>
-<ul>
-<li><strong>Without Cache:</strong> Traffic intensity \(\rho = \frac{15 \times 100\text{ Kb}}{1.54\text{ Mbps}} = \frac{1.50}{1.54} = \mathbf{97.4\%}\) (access link nearly saturated &rarr; multi-minute queueing!).</li>
-<li><strong>With 40% Cache Hit Rate:</strong> Only <code>60%</code> (<code>9 req/s</code>) cross WAN &rArr; \(\rho = \frac{9 \times 100\text{ Kb}}{1.54\text{ Mbps}} = \frac{0.90}{1.54} = \mathbf{58.4\%}\) (queueing drops to ~tens of ms!). Average object delay = \(0.4(1\text{ ms}) + 0.6(2.02\text{ s}) \approx \mathbf{1.21\text{ s}}\)!</li>
-</ul></div>
-</div>
-
-<div class="pyq"><div class="meta">PYQ &middot; 24IS53 Unit V Standard &middot; HTTP/1.1, HTTP/2 &amp; Methods (8m)</div>
-<h4>Contrast Non-Persistent and Persistent HTTP/1.1, explain HTTP/2 improvements over HTTP/1.1, and list standard HTTP methods and status-code classes.</h4>
-<p><strong>Model Exam Answer:</strong></p>
-<p><strong>1. Non-Persistent vs Persistent:</strong> Non-persistent HTTP opens and closes a separate TCP connection per object (<code>2 RTT + data</code> each), incurring severe handshake/slow-start overhead. Persistent HTTP/1.1 reuses one TCP connection across all objects, dropping latency to <code>(2+N) RTT</code> (unpipelined) or <code>3 RTT</code> (pipelined).</p>
-<p><strong>2. HTTP/2 Enhancements:</strong> Solves HTTP/1.1 Head-of-Line blocking via binary framing and interleaved concurrent streams over one TCP socket, adds HPACK header compression, and enables proactive Server Push (while HTTPS encrypts traffic over TLS Port 443).</p>
-<p><strong>3. Methods &amp; Status Codes:</strong> Methods include <code>GET, POST, HEAD, PUT, DELETE</code>; status codes fall into <code>1xx</code> Informational, <code>2xx</code> Success (<code>200 OK</code>), <code>3xx</code> Redirection (<code>301, 304 Not Modified</code>), <code>4xx</code> Client Error (<code>400, 403, 404</code>), and <code>5xx</code> Server Error (<code>500, 503</code>).</p>
-</div>
-
-<div class="pyq"><div class="meta">PYQ &middot; 24IS53 Unit V Standard &middot; Web Caching &amp; Cookies (6m)</div>
-<h4>Explain how Conditional GET keeps Web Proxy Caches consistent and describe the four components used by Cookies to maintain session state.</h4>
-<p><strong>Model Exam Answer:</strong></p>
-<p><strong>1. Conditional GET:</strong> When a proxy cache holds a stored copy with timestamp <code>T</code>, it sends an HTTP <code>GET</code> containing header <code>If-Modified-Since: T</code> (or <code>ETag</code>) to the origin server. If unchanged, the origin immediately returns <code>304 Not Modified</code> with an empty body—saving WAN bandwidth while guaranteeing freshness.</p>
-<p><strong>2. Cookies (4 Parts):</strong> (1) <code>Set-Cookie</code> header in server's HTTP response; (2) browser local cookie store persisting the ID; (3) <code>Cookie</code> header attached automatically to future requests; (4) server-side backend database associating user state/sessions with that ID.</p>
+      <section class="note-section" id="u5-ports">
+<div class="kicker">CS 1302 / 24IS53 &middot; Unit 5</div>
+<h2 class="section-title">2. Port numbers and socket addresses</h2>
+<p>A port number is a <b>16-bit number</b> used to identify a process/application endpoint. Port range is 0 to 65,535.</p>
+<div class="table-wrap"><table><thead><tr><th>Range</th><th>Name</th><th>Typical use</th></tr></thead><tbody><tr><td>0&ndash;1023</td><td>Well-known ports</td><td>Common standard services, e.g. DNS 53, HTTP 80, HTTPS 443.</td></tr><tr><td>1024&ndash;49151</td><td>Registered ports</td><td>Registered application/service ports.</td></tr><tr><td>49152&ndash;65535</td><td>Dynamic / private ports</td><td>Often selected temporarily for client-side connections.</td></tr></tbody></table></div>
+<p>A <b>socket address</b> combines an IP address and a port number. A transport connection is commonly identified by the four-tuple: source IP, source port, destination IP and destination port (and protocol).</p>
+<div class="callout"><h3 class="subsection-title">Example</h3><p>Client socket: <code>192.0.2.10:51000</code><br>Server socket: <code>198.51.100.20:443</code></p><p>The IP identifies each host; 51000 identifies the client process endpoint; 443 identifies the server process endpoint.</p></div>
+</section>
+      <section class="note-section" id="u5-udp">
+<div class="kicker">CS 1302 / 24IS53 &middot; Unit 5</div>
+<h2 class="section-title">3. User Datagram Protocol (UDP)</h2>
+<p>UDP is a <b>connectionless, message-oriented transport protocol</b>. It provides process-to-process delivery using port numbers, but does not establish a connection, guarantee delivery, retransmit lost data, provide flow control or perform congestion control.</p>
+<h3 class="subsection-title">UDP user datagram format</h3>
+<figure class="visual-figure"><div class="visual-frame"><svg viewBox="0 0 820 190" role="img" aria-label="UDP header format"><rect x="25" y="20" width="770" height="120" fill="#fff" stroke="#53657e"/><rect x="25" y="20" width="385" height="60" fill="#eaf1ff" stroke="#53657e"/><rect x="410" y="20" width="385" height="60" fill="#eaf1ff" stroke="#53657e"/><rect x="25" y="80" width="385" height="60" fill="#e8f7f8" stroke="#53657e"/><rect x="410" y="80" width="385" height="60" fill="#e8f7f8" stroke="#53657e"/><g text-anchor="middle" fill="#172033" font-size="15"><text x="217" y="45" font-weight="700">Source port</text><text x="217" y="65" font-size="12">16 bits</text><text x="602" y="45" font-weight="700">Destination port</text><text x="602" y="65" font-size="12">16 bits</text><text x="217" y="105" font-weight="700">Length</text><text x="217" y="125" font-size="12">16 bits</text><text x="602" y="105" font-weight="700">Checksum</text><text x="602" y="125" font-size="12">16 bits</text><text x="410" y="166" font-weight="700">UDP header = 8 bytes</text></g></svg></div><figcaption>UDP header has four 16-bit fields, so the fixed header is 8 bytes.</figcaption></figure>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Size</th><th>Purpose</th></tr></thead><tbody><tr><td>Source port</td><td>16 bits</td><td>Identifies sending process; may be zero when not used.</td></tr><tr><td>Destination port</td><td>16 bits</td><td>Identifies receiving process.</td></tr><tr><td>Length</td><td>16 bits</td><td>Total UDP header + data length. Minimum is 8 bytes.</td></tr><tr><td>Checksum</td><td>16 bits</td><td>Error detection for UDP header/data and pseudo-header. Mandatory in IPv6; in IPv4 a zero checksum can indicate it is not used.</td></tr></tbody></table></div>
+<h3 class="subsection-title">UDP services / characteristics</h3><ul><li>Connectionless: no three-way handshake or connection setup.</li><li>Message-oriented: preserves message boundaries; each datagram is handled independently.</li><li>Low overhead: fixed 8-byte header.</li><li>Best-effort: does not guarantee delivery, ordering or duplicate protection.</li><li>No built-in receiver flow control or TCP-style congestion control; applications must manage needs themselves.</li><li>Port-number multiplexing and demultiplexing.</li></ul>
+<h3 class="subsection-title">Typical UDP applications</h3><ul><li><strong>DNS:</strong> Usually sends short queries and responses over UDP port 53 (some DNS operations use TCP).</li><li><strong>DHCP:</strong> Uses UDP for address configuration messages.</li><li><strong>Real-time audio/video:</strong> Often values timeliness over retransmitting late packets.</li><li><strong>Online games / interactive apps:</strong> Can use application-level mechanisms over lightweight datagrams.</li><li><strong>NTP:</strong> Network Time Protocol commonly uses UDP.</li><li><strong>SNMP:</strong> Traditional network management traffic commonly uses UDP.</li></ul>
+<div class="pyq"><div class="meta">PYQ · February 2024 / January 2026</div>
+<h4>Explain UDP and list applications</h4>
+<p>Draw the four 16-bit header fields, state the 8-byte header size, explain connectionless/message-oriented/best-effort delivery and mention DNS, DHCP, real-time media, gaming, NTP and SNMP as typical applications. Do not claim UDP itself guarantees real-time delivery; the application chooses it for low overhead and timeliness.</p>
 </div>
 </section>
-      <section class="note-section" id="email-protocols">
-<div class="kicker">Forouzan Ch. 26 &middot; Push SMTP vs Pull POP3/IMAP4 &amp; Base64 attachment encoding</div>
-<h2 class="section-title">4. Electronic Mail: UA, MTA, SMTP, MIME, POP3 &amp; IMAP4</h2>
-<p>Internet e-mail operates asynchronously via three cooperating software agents across the sender and receiver domains:</p>
-<ul>
-<li><strong>1. User Agent (UA):</strong> Client interface (Thunderbird, Outlook, mobile app) providing five essential services: <strong>Composing</strong> messages (RFC 5322 headers <code>From/To/Subject/Date</code> + body), <strong>Reading</strong> incoming messages with priority flags, <strong>Replying</strong> automatically, <strong>Forwarding</strong> to third parties, and <strong>Handling Mailboxes</strong> (Inbox, Sent, Drafts, Trash folders).</li>
-<li><strong>2. Mail Transfer Agent (MTA — SMTP Client/Server, TCP Port 25 / 587):</strong> Reliable daemon queue transferring messages hop-by-hop from sender's mail server to recipient's mail server (after querying DNS for the target domain's <code>MX</code> record!). Strictly a <strong>push protocol</strong> limited historically to 7-bit US-ASCII lines.</li>
-<li><strong>3. Mail Access Agent (MAA — POP3 Port 110 / IMAP4 Port 143):</strong> Because an end-user's laptop is often offline, the receiver's always-on MTA deposits mail into a local mailbox spool, and the user's UA later runs a <strong>pull protocol</strong> to retrieve mail!</li>
-</ul>
-
-<figure class="visual-figure" role="group" aria-label="Email delivery architecture from User Agent through SMTP MTA to POP3/IMAP4">
-<div class="visual-frame"><svg viewBox="0 0 820 205" role="img" aria-label="End-to-End Electronic Mail Architecture: UA, MTA SMTP Push, MAA POP3/IMAP4 Pull">
-  <defs>
-    <marker id="u5em_arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-      <path d="M 0 1 L 9 5 L 0 9 z" fill="#702d3c"/>
-    </marker>
-    <marker id="u5em_arrg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-      <path d="M 0 1 L 9 5 L 0 9 z" fill="#2f7a53"/>
-    </marker>
-  </defs>
-  <text style="font-size:14px;" x="410" y="22" class="vdark" font-weight="bold" font-size="14">Electronic Mail Delivery Chain: User Agent (UA), SMTP MTA (Push) &amp; POP3/IMAP4 MAA (Pull)</text>
-
-  <rect x="20" y="45" width="780" height="145" rx="8" fill="#fbf6ee" stroke="#b88d78"/>
-  <rect x="40" y="75" width="110" height="54" rx="6" fill="#702d3c"/><text style="font-size:11px;" x="95" y="96" class="vtext" font-size="11">Alice UA</text><text style="font-size:9.5px;" x="95" y="114" class="vtext" font-size="9.5">(MIME + Base64)</text>
-  <line x1="150" y1="102" x2="210" y2="102" stroke="#702d3c" stroke-width="2" marker-end="url(#u5em_arr)"/>
-  <text style="font-size:9.5px;" x="182" y="88" class="vnote" font-size="9.5">SMTP :587</text>
-
-  <rect x="215" y="75" width="125" height="54" rx="6" fill="#2f7a53"/><text style="font-size:11px;" x="277" y="96" class="vtext" font-size="11">Sender MTA</text><text style="font-size:9.5px;" x="277" y="114" class="vtext" font-size="9.5">Spool + DNS MX</text>
-  <line x1="340" y1="102" x2="438" y2="102" stroke="#702d3c" stroke-width="2.2" marker-end="url(#u5em_arr)"/>
-  <text style="font-size:10px;" x="390" y="88" class="vlabel" font-size="10" text-anchor="middle">SMTP Push (:25)</text>
-
-  <rect x="444" y="75" width="145" height="54" rx="6" fill="#2f7a53"/><text style="font-size:11px;" x="516" y="96" class="vtext" font-size="11">Receiver MTA</text><text style="font-size:9.5px;" x="516" y="114" class="vtext" font-size="9.5">+ Bob's Mailbox</text>
-  <line x1="589" y1="102" x2="665" y2="102" stroke="#2f7a53" stroke-width="2.2" marker-end="url(#u5em_arrg)"/>
-  <text style="font-size:10px;" x="628" y="88" class="vlabel" font-size="10" text-anchor="middle">Pull</text>
-
-  <rect x="670" y="75" width="110" height="54" rx="6" fill="#702d3c"/><text style="font-size:11px;" x="725" y="96" class="vtext" font-size="11">Bob UA</text><text style="font-size:9.5px;" x="725" y="114" class="vtext" font-size="9.5">IMAP / POP3</text>
-
-  <text style="font-size:10.5px;" x="410" y="162" class="vnote" font-size="10.5">SMTP is strictly a 7-bit ASCII PUSH protocol; MIME encodes binaries/Unicode via Base64; POP3 (:110) or IMAP4 (:143) pulls mail to Bob.</text>
-</svg></div>
-<figcaption>End-to-end Internet email delivery: UA submits via SMTP (:587), MTAs push server-to-server over Port 25, and Receiver UA pulls messages via IMAP4 (:143) or POP3 (:110).</figcaption>
-</figure>
-
-<h3 class="subsection-title">SMTP Commands, MIME Non-ASCII Extensions (Base64) &amp; POP3 vs IMAP4</h3>
-<p><strong>SMTP Three Phases:</strong> (1) <em>Connection Setup</em> (<code>220 Service Ready</code> &rarr; <code>HELO</code>/<code>EHLO</code>); (2) <em>Mail Transfer</em> (<code>MAIL FROM:&lt;alice@a.edu&gt;</code>, <code>RCPT TO:&lt;bob@b.edu&gt;</code>, <code>DATA</code> &rarr; <code>354</code> &rarr; message lines terminated by single dot <code>\r\n.\r\n</code> &rarr; <code>250 OK</code>); (3) <em>Termination</em> (<code>QUIT</code> &rarr; <code>221 Closing</code>).</p>
-<p><strong>MIME (Multipurpose Internet Mail Extensions — RFC 2045):</strong> Overcomes SMTP's 7-bit ASCII restriction so attachments (PDFs, images, UTF-8 text) survive legacy MTAs by inserting five MIME headers inside the message: <strong><code>MIME-Version: 1.0</code></strong>, <strong><code>Content-Type:</code></strong> (<code>text/plain</code>, <code>image/png</code>, <code>multipart/mixed</code>), <strong><code>Content-Transfer-Encoding:</code></strong> (<code>7bit</code>, <code>quoted-printable</code>, <strong><code>base64</code></strong>), <strong><code>Content-Id:</code></strong>, and <strong><code>Content-Description:</code></strong>. Specifically, <strong>Base64</strong> packs every 3 binary bytes (24 bits) into four 6-bit indices (<code>0–63</code>) mapped onto printable ASCII characters (<code>A–Z</code>, <code>a–z</code>, <code>0–9</code>, <code>+</code>, <code>/</code>, padded with <code>=</code> if short), expanding binary size by only \(33\%\).</p>
-
-<div class="table-wrap"><table>
-<tr><th>Access Protocol</th><th>Port &amp; State</th><th>Mailbox Sync &amp; Operational Modes</th></tr>
-<tr><td><strong>POP3</strong> (Post Office v3)</td><td><code>110</code> (<code>995</code> POP3S)</td><td>Simple stateless download protocol. Two modes: <strong>Download-and-Delete</strong> (deletes server copy after fetch — single device) vs <strong>Download-and-Keep</strong>. No server folders or partial attachment fetch!</td></tr>
-<tr><td><strong>IMAP4</strong> (Internet Mail Access v4)</td><td><code>143</code> (<code>993</code> IMAPS)</td><td>Rich stateful protocol. Keeps mail on server in hierarchical folders, tracks read/flagged state across phones/laptops, supports search and fetching headers before large attachments!</td></tr>
-</table></div>
-
-<div class="deepwalk" id="dw-smtp-base64">
-<h3 class="subsection-title">Step-by-step traces: Live SMTP ASCII Dialogue &amp; MIME Base64 Encoding of <code>"ISE"</code></h3>
-<div class="step"><strong>1. Complete SMTP Transfer Trace (<code>alice@msrit.edu</code> &rarr; <code>bob@example.edu</code>):</strong>
-<pre>S: 220 mail.example.edu ESMTP Ready
-C: HELO mail.msrit.edu
-S: 250 Hello mail.msrit.edu
-C: MAIL FROM:&lt;alice@msrit.edu&gt;
-S: 250 OK
-C: RCPT TO:&lt;bob@example.edu&gt;
-S: 250 OK
-C: DATA
-S: 354 Start mail input; end with &lt;CRLF&gt;.&lt;CRLF&gt;
-C: Subject: CN Unit 5 Notes
-C: Please review attached slides.
-C: .
-S: 250 Message accepted for delivery
-C: QUIT
-S: 221 mail.example.edu closing connection</pre></div>
-<div class="step"><strong>2. MIME Base64 Encoding of 3-Byte String <code>"ISE"</code>:</strong>
-<ul>
-<li>ASCII binary bytes: <code>'I'</code> (<code>73</code> = <code>01001001</code>), <code>'S'</code> (<code>83</code> = <code>01010011</code>), <code>'E'</code> (<code>69</code> = <code>01000101</code>).</li>
-<li>Concatenate 24 bits and split into four 6-bit chunks:
-<code>010010</code> (<code>18</code>) | <code>010101</code> (<code>21</code>) | <code>001101</code> (<code>13</code>) | <code>000101</code> (<code>5</code>).</li>
-<li>Map indices (<code>0='A'..'25='Z'</code>): `18 -> 'S'<code>, </code>21 -> 'V'<code>, </code>13 -> 'N'<code>, </code>5 -> 'F'` &rArr; Transmitted ASCII Base64 = <strong><code>"SVNF"</code></strong>!</li>
-</ul></div>
-</div>
-
-<div class="pyq"><div class="meta">PYQ &middot; SEE Feb 2024 Q9c (7m), Makeup 2023 Q7b (10m), Jan 2023 Q7c (5m) &amp; 2025(O) Q7a/8a</div>
-<h4>(a) Elaborate on the five services offered by an e-mail User Agent. (b) Illustrate SMTP with respect to Message Transfer Agents, commands/responses, and compare POP3 vs IMAP4.</h4>
-<p><strong>Model Exam Answer:</strong></p>
-<p><strong>(a) User Agent (UA) Services:</strong> (1) <em>Composing</em> messages with structured headers and bodies; (2) <em>Reading</em> and displaying new mail with flags/priority; (3) <em>Replying</em> automatically to sender or all recipients; (4) <em>Forwarding</em> messages to new recipients; (5) <em>Handling Mailboxes</em> (organizing Inbox, Sent, Drafts, and archived folders).</p>
-<p><strong>(b) SMTP &amp; Pull Protocols:</strong> MTAs push email over TCP Port 25 using ASCII commands (<code>HELO/EHLO</code>, <code>MAIL FROM</code>, <code>RCPT TO</code>, <code>DATA</code>, <code>QUIT</code>) and 3-digit reply codes (<code>220, 250, 354, 221</code>). Receivers later pull mail from their server mailbox using either <em>POP3</em> (<code>Port 110</code>: lightweight download-and-delete/keep, no server-side folders) or <em>IMAP4</em> (<code>Port 143</code>: stateful remote folders, multi-device sync, partial body download).</p>
-</div>
-
-<div class="pyq"><div class="meta">PYQ &middot; 24IS53 Unit V Standard &middot; MIME Headers &amp; Base64 Encoding (6m)</div>
-<h4>Why does SMTP require MIME for multimedia email? Detail the five MIME header fields and explain Base64 encoding.</h4>
-<p><strong>Model Exam Answer:</strong></p>
-<p>Because basic SMTP handles only 7-bit ASCII text lines (<code>&lt; 1000 chars</code>), binary images, PDFs, audio, and non-English scripts would be corrupted in transit. <strong>MIME</strong> wraps arbitrary media inside valid ASCII email bodies using five headers: <code>MIME-Version</code> (<code>1.0</code>), <code>Content-Type</code> (e.g., <code>multipart/mixed</code>, <code>application/pdf</code>), <code>Content-Transfer-Encoding</code> (<code>base64</code> or <code>quoted-printable</code>), <code>Content-Id</code> (unique reference), and <code>Content-Description</code>. <strong>Base64</strong> groups every 3 raw bytes (24 bits) into four 6-bit values mapped onto 64 safe ASCII characters (<code>A–Z, a–z, 0–9, +, /</code>), guaranteeing safe traversal through any legacy SMTP relay.</p>
+      <section class="note-section" id="u5-tcp">
+<div class="kicker">CS 1302 / 24IS53 &middot; Unit 5</div>
+<h2 class="section-title">4. Transmission Control Protocol (TCP): services and features</h2>
+<p>TCP is a <b>connection-oriented, reliable, full-duplex, byte-stream transport protocol</b>. It provides an ordered stream of bytes between application processes. TCP uses sequence numbers, acknowledgements, checksums, retransmissions, flow control and congestion control.</p>
+<ul><li><strong>Connection-oriented:</strong> A connection is established before data transfer and released after communication.</li><li><strong>Reliable delivery:</strong> Uses checksums, acknowledgements and retransmissions to recover from loss/corruption.</li><li><strong>Ordered byte stream:</strong> Receiver delivers data in sequence, without exposing IP packet boundaries to the application.</li><li><strong>Full duplex:</strong> Both endpoints can send and receive data simultaneously.</li><li><strong>Flow control:</strong> Receiver advertises its available buffer capacity using the receive window.</li><li><strong>Congestion control:</strong> Sender adjusts the congestion window according to network conditions.</li><li><strong>Multiplexing:</strong> Uses source and destination port numbers.</li><li><strong>Segmentation:</strong> Divides byte stream into segments, then reassembles at receiver.</li></ul>
+<p>TCP does not preserve application message boundaries: a single application write can be carried in one or more segments; multiple writes can also be grouped into segments.</p>
+</section>
+      <section class="note-section" id="u5-segment">
+<div class="kicker">CS 1302 / 24IS53 &middot; Unit 5</div>
+<h2 class="section-title">5. TCP segment structure</h2>
+<p>A TCP segment consists of a TCP header followed by data. The minimum header is 20 bytes; options and padding can expand it to 60 bytes. The Data Offset field tells the receiver the header length in 32-bit words.</p>
+<figure class="visual-figure"><div class="visual-frame"><svg viewBox="0 0 860 350" role="img" aria-label="TCP segment header format"><g stroke="#53657e" stroke-width="1"><rect x="20" y="12" width="410" height="42" fill="#eaf1ff"/><rect x="430" y="12" width="410" height="42" fill="#eaf1ff"/><rect x="20" y="54" width="820" height="42" fill="#eaf1ff"/><rect x="20" y="96" width="820" height="42" fill="#e8f7f8"/><rect x="20" y="138" width="102" height="42" fill="#e8f7f8"/><rect x="122" y="138" width="102" height="42" fill="#e8f7f8"/><rect x="224" y="138" width="204" height="42" fill="#e8f7f8"/><rect x="428" y="138" width="412" height="42" fill="#e8f7f8"/><rect x="20" y="180" width="410" height="42" fill="#fff4e5"/><rect x="430" y="180" width="410" height="42" fill="#fff4e5"/><rect x="20" y="222" width="820" height="42" fill="#f3effb"/><rect x="20" y="264" width="820" height="45" fill="#eaf8f0"/></g><g font-size="12" fill="#172033" text-anchor="middle"><text x="225" y="37" font-weight="700">Source Port · 16</text><text x="635" y="37" font-weight="700">Destination Port · 16</text><text x="430" y="80" font-weight="700">Sequence Number · 32 bits</text><text x="430" y="122" font-weight="700">Acknowledgement Number · 32 bits</text><text x="71" y="164">Data Offset · 4</text><text x="173" y="164">Reserved + NS · 4</text><text x="326" y="164">Control Flags · 8</text><text x="634" y="164">Window Size · 16</text><text x="225" y="206" font-weight="700">Checksum · 16</text><text x="635" y="206" font-weight="700">Urgent Pointer · 16</text><text x="430" y="247" font-weight="700">Options + Padding (optional)</text><text x="430" y="291" font-weight="700">Application Data</text></g></svg></div><figcaption>TCP header arranged in 32-bit rows. The classic six flags are URG, ACK, PSH, RST, SYN and FIN; modern TCP also defines ECN-related flags.</figcaption></figure>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Size</th><th>Function</th></tr></thead><tbody><tr><td>Source port / destination port</td><td>16 bits each</td><td>Identify the sending and receiving processes.</td></tr><tr><td>Sequence number</td><td>32 bits</td><td>Byte sequence number of the first data byte in the segment (or initial sequence number during setup).</td></tr><tr><td>Acknowledgement number</td><td>32 bits</td><td>When ACK is set, gives the next byte expected; acknowledges all earlier bytes cumulatively.</td></tr><tr><td>Data offset</td><td>4 bits</td><td>TCP header length in 32-bit words.</td></tr><tr><td>Reserved</td><td>Reserved bits</td><td>Kept for future use / normally set as specified.</td></tr><tr><td>Control flags</td><td>Commonly 9 bits in modern format</td><td>Control connection and data handling: NS, CWR, ECE, URG, ACK, PSH, RST, SYN, FIN.</td></tr><tr><td>Window size</td><td>16 bits</td><td>Advertised receive window for flow control.</td></tr><tr><td>Checksum</td><td>16 bits</td><td>Error detection over TCP segment and IP pseudo-header.</td></tr><tr><td>Urgent pointer</td><td>16 bits</td><td>Points to urgent data when URG is set.</td></tr><tr><td>Options + padding</td><td>Variable</td><td>Optional parameters such as MSS, window scaling, SACK and timestamps; padding aligns header to 32-bit boundary.</td></tr></tbody></table></div>
+<h3 class="subsection-title">Six classic TCP control flags</h3><ul><li><strong>SYN:</strong> Synchronise sequence numbers; used in connection establishment.</li><li><strong>ACK:</strong> Acknowledgement field is valid.</li><li><strong>FIN:</strong> Sender has no more data; begins orderly close.</li><li><strong>RST:</strong> Reset/abort a connection.</li><li><strong>PSH:</strong> Request prompt delivery of data to the application.</li><li><strong>URG:</strong> Urgent pointer is meaningful.</li></ul>
+<div class="pyq"><div class="meta">PYQ · February/March 2025 / January 2026</div>
+<h4>Explain TCP segment format</h4>
+<p>Draw the header with source/destination ports, sequence, acknowledgement, offset/reserved/flags, window, checksum, urgent pointer, options and data. Explain the role of each field and explicitly state that the minimum header is 20 bytes and options can extend it to 60 bytes.</p>
 </div>
 </section>
-      <section class="note-section" id="ftp-ssh">
-<div class="kicker">Forouzan Ch. 27 &middot; Out-of-band dual connections (<code>21/20</code>), <code>PORT</code> vs <code>PASV</code>, &amp; SSH encrypted tunneling</div>
-<h2 class="section-title">5. File Transfer Protocol (FTP) &amp; Secure Shell (SSH)</h2>
-<p>Unlike HTTP which multiplexes requests and payloads over the same TCP socket (<em>in-band</em>), <strong>FTP (RFC 959)</strong> cleanly separates control commands from bulk file bytes using <strong>two parallel TCP connections (Out-of-Band Control)</strong>:</p>
-<ul>
-<li><strong>Control Connection (TCP Port 21):</strong> Stays open persistently for the entire user login session, carrying NVT ASCII commands (<code>USER, PASS, LIST, RETR, STOR, QUIT</code>) and numeric status replies (<code>200 OK</code>, <code>331 Password req</code>, <code>226 Transfer complete</code>, <code>550 Not found</code>).</li>
-<li><strong>Data Connection (TCP Port 20 in Active Mode):</strong> Opened transiently for each directory listing or file transfer and closed immediately upon completion—serving as the EOF signal in Stream mode!</li>
-</ul>
-
-<h3 class="subsection-title">Active (<code>PORT</code>) vs Passive (<code>PASV</code>) FTP, Transfer Modes &amp; Anonymous FTP</h3>
-<div class="grid2">
-<div class="callout warn"><strong>Active Mode (<code>PORT</code> — Server-Initiated Data):</strong> Client opens Control to Server <code>:21</code>, sends <code>PORT ip,p1,p2</code>, and listens on ephemeral port <code>P_c+1</code>. Server then opens a TCP connection <em>from Server Port 20 back to Client</em>! <strong>Problem:</strong> Client NAT routers and firewalls block unsolicited inbound connections from external servers!</div>
-<div class="callout good"><strong>Passive Mode (<code>PASV</code> — Client-Initiated Data):</strong> Client sends <code>PASV</code> over Control <code>:21</code>; Server opens a listening ephemeral data port <code>P_s</code> and returns <code>227 Entering Passive Mode (ip, p1, p2)</code>. Client initiates <em>both</em> Control and Data connections outbound—traversing NATs and client firewalls cleanly!</div>
-</div>
-<p>FTP defines three <strong>File Types</strong> (ASCII, EBCDIC, Image/Binary), three <strong>Data Structures</strong> (File, Record, Page), and three <strong>Transmission Modes</strong>: <em>Stream Mode</em> (continuous raw bytes; TCP EOF marks end-of-file), <em>Block Mode</em> (3-byte headers prefix chunks enabling checkpoint restart), and <em>Compressed Mode</em> (Run-Length Encoding collapses repeated blanks/bytes). Public servers also offer <strong>Anonymous FTP</strong> (<code>username = anonymous</code>, password = email) restricted to read-only public directories. (For tiny embedded boot files without login overhead, UDP Port 69 <strong>TFTP</strong> provides simple Stop-and-Wait transfers.)</p>
-
-<figure class="visual-figure" role="group" aria-label="FTP Control Port 21 and Data Port 20 Active vs Passive modes">
-<div class="visual-frame"><svg viewBox="0 0 820 215" role="img" aria-label="FTP Out-of-Band Control Port 21 vs Data Port 20 Active and Passive Modes">
-  <defs>
-    <marker id="u5ft_arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
-      <path d="M 0 1 L 9 5 L 0 9 z" fill="#702d3c"/>
-    </marker>
-    <marker id="u5ft_arrg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
-      <path d="M 0 1 L 9 5 L 0 9 z" fill="#2f7a53"/>
-    </marker>
-  </defs>
-  <text style="font-size:14px;" x="410" y="20" class="vdark" font-weight="bold" font-size="14">FTP Out-of-Band Dual Connections: Persistent Control (Port 21) vs Data (Port 20)</text>
-
-  <!-- Left: Active Mode PORT -->
-  <rect x="20" y="36" width="380" height="165" rx="8" fill="#fbf6ee" stroke="#b88d78"/>
-  <text style="font-size:12px;" x="210" y="55" class="vdark" font-weight="bold" font-size="12">1. Active Mode (Server Initiates Data)</text>
-  <rect x="38" y="75" width="95" height="68" rx="6" fill="#702d3c"/><text style="font-size:11px;" x="85" y="102" class="vtext" font-size="11">FTP Client</text><text style="font-size:9.5px;" x="85" y="122" class="vtext" font-size="9.5">P_c, P_c+1</text>
-  <rect x="285" y="75" width="95" height="68" rx="6" fill="#2f7a53"/><text style="font-size:11px;" x="332" y="102" class="vtext" font-size="11">FTP Server</text><text style="font-size:9.5px;" x="332" y="122" class="vtext" font-size="9.5">:21 &amp; :20</text>
-  <line x1="133" y1="90" x2="279" y2="90" stroke="#702d3c" stroke-width="2" marker-end="url(#u5ft_arr)"/>
-  <text style="font-size:9.5px;" x="209" y="81" class="vlabel" font-size="9.5" text-anchor="middle">Control (:21): PORT P_c+1</text>
-  <line x1="285" y1="126" x2="139" y2="126" stroke="#2f7a53" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#u5ft_arrg)"/>
-  <text style="font-size:9.5px;" x="209" y="142" class="vlabel" font-size="9.5" text-anchor="middle">Data: Server :20 -&gt; Client</text>
-  <text style="font-size:10px;" x="210" y="176" class="vnote" font-size="10">Blocked if Client sits behind NAT/Firewall!</text>
-
-  <!-- Right: Passive Mode PASV -->
-  <rect x="420" y="36" width="380" height="165" rx="8" fill="#d7e6dc" stroke="#2f7a53"/>
-  <text style="font-size:12px;" x="610" y="55" class="vdark" font-weight="bold" font-size="12">2. Passive Mode PASV (NAT/Firewall Safe!)</text>
-  <rect x="438" y="75" width="95" height="68" rx="6" fill="#702d3c"/><text style="font-size:11px;" x="485" y="102" class="vtext" font-size="11">FTP Client</text><text style="font-size:9.5px;" x="485" y="122" class="vtext" font-size="9.5">Behind NAT</text>
-  <rect x="685" y="75" width="95" height="68" rx="6" fill="#2f7a53"/><text style="font-size:11px;" x="732" y="102" class="vtext" font-size="11">FTP Server</text><text style="font-size:9.5px;" x="732" y="122" class="vtext" font-size="9.5">:21 &amp; P_s</text>
-  <line x1="533" y1="90" x2="679" y2="90" stroke="#702d3c" stroke-width="2" marker-end="url(#u5ft_arr)"/>
-  <text style="font-size:9.5px;" x="609" y="81" class="vlabel" font-size="9.5" text-anchor="middle">Control (:21): PASV -&gt; 227 (P_s)</text>
-  <line x1="533" y1="126" x2="679" y2="126" stroke="#2f7a53" stroke-width="2.2" marker-end="url(#u5ft_arrg)"/>
-  <text style="font-size:9.5px;" x="609" y="142" class="vlabel" font-size="9.5" text-anchor="middle">Data: Client -&gt; Server :P_s</text>
-  <text style="font-size:10px;" x="610" y="176" class="vdark" font-size="10">Client opens BOTH connections outbound!</text>
-</svg></div>
-<figcaption>FTP out-of-band dual connections: Control stays open on Port 21 while Data opens per file—Active PORT triggers inbound Server:20 connections blocked by NAT, solved by Passive PASV.</figcaption>
-</figure>
-
-<h3 class="subsection-title">Secure Shell (SSH, TCP Port 22): Replacing Plaintext Telnet</h3>
-<p>Legacy remote login (<strong>Telnet</strong>, Port 23) used the Network Virtual Terminal (NVT) character set over unencrypted TCP—exposing root passwords and keystrokes in plaintext to any packet sniffer. <strong>SSH (RFC 4251–4254)</strong> eliminates sniffing and spoofing via a modular <strong>three-layer protocol architecture</strong> running over TCP Port 22:</p>
-<ol>
-<li><strong>1. SSH Transport Layer Protocol (<code>SSH-TRANS</code>):</strong> Negotiates cipher suites, executes an ephemeral <strong>Diffie-Hellman (DH) key exchange</strong> for forward-secret session keys, authenticates the server via its public host key (<code>~/.ssh/known_hosts</code>), and wraps all subsequent traffic in symmetric encryption (AES-GCM / ChaCha20) + HMAC integrity + optional zlib compression.</li>
-<li><strong>2. SSH User Authentication Protocol (<code>SSH-USERAUTH</code>):</strong> Authenticates the client atop the encrypted tunnel via asymmetric <strong>Public-Key Signatures (Ed25519 / RSA)</strong> (server sends challenge signed by client private key—never sending secrets!), keyboard-interactive, or encrypted password.</li>
-<li><strong>3. SSH Connection Protocol (<code>SSH-CONN</code>):</strong> Multiplexes multiple independent bidirectional logical <strong>channels</strong> over the single authenticated TCP <code>:22</code> socket simultaneously—carrying interactive shell terminals, <strong>SFTP/SCP</strong> encrypted file transfers, and <strong>Port Forwarding</strong> (<code>ssh -L local:target:port</code> tunneling unencrypted DB/web traffic through the encrypted SSH tunnel, or <code>-R</code> reverse tunnels!).</li>
-</ol>
-
-<figure class="visual-figure" role="group" aria-label="SSH 3-layer stack and encrypted channel multiplexing">
-<div class="visual-frame"><svg viewBox="0 0 820 205" role="img" aria-label="SSH Three-Layer Protocol Architecture and Encrypted Tunneling">
-  <text style="font-size:14px;" x="410" y="22" class="vdark" font-weight="bold" font-size="14">Secure Shell (SSH, TCP Port 22): Three-Layer Protocol Stack &amp; Encrypted Channels</text>
-
-  <!-- Left: 3-Layer Stack -->
-  <g transform="translate(25, 40)">
-    <rect x="0" y="0" width="380" height="150" rx="8" fill="#fbf6ee" stroke="#b88d78"/>
-    <rect x="20" y="16" width="340" height="36" rx="5" fill="#702d3c"/><text style="font-size:11px;" x="190" y="34" class="vtext" font-size="11">3. Connection Layer (Shell, SFTP/SCP, Port Fwd)</text>
-    <rect x="20" y="58" width="340" height="36" rx="5" fill="#2f7a53"/><text style="font-size:11px;" x="190" y="76" class="vtext" font-size="11">2. User Auth Layer (Public Key Ed25519/RSA, Pwd)</text>
-    <rect x="20" y="100" width="340" height="36" rx="5" fill="#eadbd1" stroke="#986b60"/><text style="font-size:11px;" x="190" y="118" class="vdark" font-size="11">1. Transport Layer (DH Key Exch, AES, HMAC)</text>
-  </g>
-
-  <!-- Right: Multiplexed Channels -->
-  <g transform="translate(425, 40)">
-    <rect x="0" y="0" width="370" height="150" rx="8" fill="#d7e6dc" stroke="#2f7a53"/>
-    <text style="font-size:12px;" x="185" y="22" class="vdark" font-weight="bold" font-size="12">Multiplexed Encrypted Tunnel (1 TCP :22)</text>
-    <rect x="25" y="38" width="145" height="28" rx="4" fill="#fffdf9" stroke="#2f7a53"/><text style="font-size:10px;" x="97" y="52" class="vdark" font-size="10">Ch 0: Interactive Shell</text>
-    <rect x="25" y="72" width="145" height="28" rx="4" fill="#fffdf9" stroke="#2f7a53"/><text style="font-size:10px;" x="97" y="86" class="vdark" font-size="10">Ch 1: SFTP File Transfer</text>
-    <rect x="25" y="106" width="145" height="28" rx="4" fill="#fffdf9" stroke="#2f7a53"/><text style="font-size:10px;" x="97" y="120" class="vdark" font-size="10">Ch 2: Local Port Fwd (-L)</text>
-    <rect x="210" y="52" width="140" height="68" rx="6" fill="#702d3c"/>
-    <text style="font-size:11px;" x="280" y="78" class="vtext" font-weight="bold" font-size="11">AES + HMAC</text>
-    <text style="font-size:9.5px;" x="280" y="98" class="vtext" font-size="9.5">Zero Plaintext!</text>
-    <line x1="170" y1="52" x2="210" y2="76" stroke="#482c2d" stroke-width="1.6"/>
-    <line x1="170" y1="86" x2="210" y2="86" stroke="#482c2d" stroke-width="1.6"/>
-    <line x1="170" y1="120" x2="210" y2="96" stroke="#482c2d" stroke-width="1.6"/>
-  </g>
-</svg></div>
-<figcaption>SSH 3-layer protocol stack (Transport, User Auth, Connection) multiplexing interactive shells, SFTP transfers, and forwarded TCP tunnels inside one encrypted Port 22 socket.</figcaption>
-</figure>
-
-<div class="deepwalk" id="dw-ftp-ssh-trace">
-<h3 class="subsection-title">Step-by-step traces: FTP Passive Mode (<code>PASV</code>) Port Calculation &amp; SSH Local Port Forwarding</h3>
-<div class="step"><strong>1. Decoding FTP <code>PASV</code> Reply <code>227 Entering Passive Mode (198,51,100,12,200,15)</code>:</strong>
-<ul>
-<li>First 4 numbers give Server IPv4 address: <strong><code>198.51.100.12</code></strong>.</li>
-<li>Last 2 numbers <code>(p1, p2) = (200, 15)</code> encode the 16-bit TCP data port: \(\text{Port} = p_1 \times 256 + p_2 = 200 \times 256 + 15 = 51200 + 15 = \mathbf{51{,}215}\)!</li>
-<li>Client opens outbound TCP data socket to <code>198.51.100.12:51215</code> and runs <code>RETR notes.pdf</code> over Control <code>:21</code>.</li>
-</ul></div>
-<div class="step"><strong>2. SSH Local Port Forwarding (<code>ssh -L 9000:db.internal:5432 user@bastion.edu</code>):</strong>
-<ul>
-<li>Developer connects local PostgreSQL client to <code>localhost:9000</code> (plaintext inside loopback).</li>
-<li>Local SSH client forwards bytes through <code>SSH-CONN</code> channel over encrypted TCP <code>:22</code> to <code>bastion.edu</code>.</li>
-<li><code>bastion.edu</code> SSH daemon decapsulates and connects internally to <code>db.internal:5432</code>, shielding database queries across untrusted public Wi-Fi!</li>
-</ul></div>
-</div>
-
-<div class="pyq"><div class="meta">PYQ &middot; SEE Makeup 2023 Q8a (8m), Q7c (5m) &amp; Jan 2023 Q8a (8m)</div>
-<h4>With neat diagrams explain FTP communication over Control and Data connections, distinguish Active (<code>PORT</code>) vs Passive (<code>PASV</code>) modes, and summarize FTP transmission modes &amp; Anonymous FTP.</h4>
-<p><strong>Model Exam Answer:</strong></p>
-<p><strong>1. Dual-Connection Architecture:</strong> FTP separates out-of-band commands (<code>Port 21</code> Control, persistent across entire session using NVT ASCII) from file payloads (<code>Port 20</code> Data, opened freshly per file transfer and closed upon completion).</p>
-<p><strong>2. Active vs Passive Mode:</strong> In <em>Active (<code>PORT</code>)</em> mode, client listens on an ephemeral port and server opens TCP from <code>:20</code> back to client (often blocked by client NAT/firewalls). In <em>Passive (<code>PASV</code>)</em> mode, server replies <code>227</code> with its own listening port <code>p1*256 + p2</code> so the client opens both Control and Data outbound.</p>
-<p><strong>3. Modes &amp; Anonymous FTP:</strong> Transfers operate in <em>Stream</em> (raw bytes, EOF on close), <em>Block</em> (chunked headers with restart checkpoints), or <em>Compressed</em> (run-length encoding) modes. <em>Anonymous FTP</em> permits public guest access (<code>user=anonymous</code>) to read-only repositories without local accounts.</p>
-</div>
-
-<div class="pyq"><div class="meta">PYQ &middot; 24IS53 Unit V Standard &middot; Secure Shell (SSH) Architecture (6m)</div>
-<h4>Explain why SSH replaces Telnet and detail the three layered protocols inside SSH (<code>SSH-TRANS</code>, <code>SSH-USERAUTH</code>, <code>SSH-CONN</code>) including port forwarding.</h4>
-<p><strong>Model Exam Answer:</strong></p>
-<p><strong>1. Security Improvement:</strong> Telnet (Port 23) transmits usernames, passwords, and commands in cleartext; SSH (Port 22) provides end-to-end confidentiality, server verification, and integrity.</p>
-<p><strong>2. Three SSH Layers:</strong> (1) <em>Transport Layer (<code>SSH-TRANS</code>)</em> performs Diffie-Hellman key agreement, host-key authentication, AES/ChaCha20 encryption, and HMAC verification; (2) <em>User Authentication (<code>SSH-USERAUTH</code>)</em> verifies client identity via public-key signatures (<code>Ed25519</code>/<code>RSA</code>) or password inside the encrypted tunnel; (3) <em>Connection Layer (<code>SSH-CONN</code>)</em> multiplexes interactive shells, <code>SFTP/SCP</code> file sessions, and encrypted TCP port-forwarding tunnels (<code>-L</code>/<code>-R</code>) across one TCP socket.</p>
+      <section class="note-section" id="u5-connection">
+<div class="kicker">CS 1302 / 24IS53 &middot; Unit 5</div>
+<h2 class="section-title">6. TCP connection establishment and termination</h2>
+<h3 class="subsection-title">Three-way handshake (connection establishment)</h3>
+<p>TCP uses a three-step handshake so both endpoints can synchronise initial sequence numbers and confirm that each side can send and receive.</p>
+<figure class="visual-figure"><div class="visual-frame"><svg viewBox="0 0 830 260" role="img" aria-label="TCP three way handshake sequence"><defs><marker id="u5s6f1_tcparr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="#2457c5"/></marker></defs><text x="150" y="25" text-anchor="middle" font-size="16" font-weight="700" fill="#172033">Client</text><text x="680" y="25" text-anchor="middle" font-size="16" font-weight="700" fill="#172033">Server</text><path d="M150 38 V238 M680 38 V238" stroke="#7b8ca4" stroke-width="2"/><g fill="none" stroke="#2457c5" stroke-width="2.8" marker-end="url(#u5s6f1_tcparr)"><path d="M150 65 L680 92"/><path d="M680 125 L150 152"/><path d="M150 185 L680 212"/></g><g font-size="14" fill="#172033"><text x="420" y="62" text-anchor="middle">1. SYN, Seq = x</text><text x="420" y="119" text-anchor="middle">2. SYN + ACK, Seq = y, Ack = x + 1</text><text x="420" y="182" text-anchor="middle">3. ACK, Ack = y + 1</text></g><text x="420" y="245" text-anchor="middle" font-size="12" fill="#64748b">Connection is established; data transfer can begin.</text></svg></div><figcaption>Three-way handshake. ACK values acknowledge the next sequence number expected.</figcaption></figure>
+<ol><li><b>SYN:</b> Client chooses an initial sequence number x and sends SYN.</li><li><b>SYN + ACK:</b> Server chooses its initial sequence number y and replies with SYN=1, ACK=1, acknowledgement x+1.</li><li><b>ACK:</b> Client acknowledges y+1. Both sides now know the other's initial sequence number and can transfer data.</li></ol>
+<h3 class="subsection-title">TCP connection termination</h3>
+<p>A TCP connection is full duplex, so each direction is closed independently. An orderly close commonly uses four segments:</p>
+<figure class="visual-figure"><div class="visual-frame"><svg viewBox="0 0 830 250" role="img" aria-label="TCP four step connection termination"><defs><marker id="u5s6f2_finarr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="#087e8b"/></marker></defs><text x="150" y="25" text-anchor="middle" font-size="16" font-weight="700" fill="#172033">Host A</text><text x="680" y="25" text-anchor="middle" font-size="16" font-weight="700" fill="#172033">Host B</text><path d="M150 38 V225 M680 38 V225" stroke="#7b8ca4" stroke-width="2"/><g fill="none" stroke-width="2.6" marker-end="url(#u5s6f2_finarr)"><path d="M150 65 L680 90" stroke="#087e8b"/><path d="M680 112 L150 135" stroke="#2457c5"/><path d="M680 157 L150 180" stroke="#087e8b"/><path d="M150 200 L680 220" stroke="#2457c5"/></g><g font-size="13" fill="#172033"><text x="415" y="62" text-anchor="middle">1. FIN</text><text x="415" y="108" text-anchor="middle">2. ACK</text><text x="415" y="153" text-anchor="middle">3. FIN</text><text x="415" y="197" text-anchor="middle">4. ACK</text></g></svg></div><figcaption>Typical four-segment TCP termination. The two directions are closed separately; TIME_WAIT helps handle delayed duplicate segments.</figcaption></figure>
+<p>After active close, the endpoint that sends the final ACK commonly remains in <b>TIME_WAIT</b> for a period so delayed duplicates can expire and the final ACK can be retransmitted if needed.</p>
+<div class="pyq"><div class="meta">PYQ · 2024, 2025, January 2026</div>
+<h4>Explain TCP handshake</h4>
+<p>Use the three arrows and sequence numbers x, y, x+1 and y+1. Explain synchronisation of initial sequence numbers and why three messages are needed. For a question that also asks termination, add the four FIN/ACK steps and TIME_WAIT.</p>
 </div>
 </section>
-      <section class="note-section" id="dns">
-<div class="kicker">Forouzan Ch. 25 &middot; Distributed tree namespace, Recursive/Iterative queries &amp; MX/A records</div>
-<h2 class="section-title">6. Domain Name System (DNS): hierarchy, resolution &amp; records</h2>
-<p>Because humans remember hostnames like <code>www.msrit.edu</code> far more reliably than 32-bit or 128-bit IP addresses—and flat <code>/etc/hosts</code> files collapsed once the Internet grew beyond a few thousand hosts—the <strong>Domain Name System (DNS, UDP/TCP Port 53)</strong> provides a globally distributed, hierarchical, replicated naming database.</p>
-
-<h3 class="subsection-title">Hierarchical Domain Namespace, FQDN vs PQDN &amp; Inverse Domains</h3>
-<p>DNS forms an inverted tree up to 128 levels deep starting from the unnamed <strong>Root (<code>.</code>)</strong>, read bottom-up right-to-left (max 63 chars/label, 255 chars total):</p>
-<ul>
-<li><strong>Generic Domains (gTLDs):</strong> Categorize organizations by function: <code>.com</code> (commercial), <code>.edu</code> (educational), <code>.org</code> (non-profit), <code>.gov</code> (government), <code>.net</code> (network providers), <code>.mil</code> (military), <code>.int</code> (international).</li>
-<li><strong>Country Domains (ccTLDs):</strong> Two-letter ISO 3166 country suffixes: <code>.in</code> (India, e.g. <code>iisc.ac.in</code>), <code>.uk</code>, <code>.jp</code>, <code>.de</code>, <code>.us</code>.</li>
-<li><strong>Inverse Domain (<code>in-addr.arpa</code>):</strong> Enables reverse IP-to-hostname lookups (<code>PTR</code> records) by reversing dotted octets under <code>in-addr.arpa</code> (e.g., <code>198.51.100.2</code> &rarr; <code>2.100.51.198.in-addr.arpa.</code>).</li>
-<li><strong>FQDN vs PQDN:</strong> A <strong>Fully Qualified Domain Name (FQDN)</strong> specifies the complete path all the way up to the Root, terminated by a trailing dot (e.g., <code>www.msrit.edu.</code>, <code>xxx.yyy.net.</code>). A <strong>Partially Qualified Domain Name (PQDN)</strong> omits trailing root/parent labels (<code>www</code>, <code>xxx.yyy</code>), requiring the local OS resolver to append a configured DNS search suffix!</li>
-</ul>
-
-<figure class="visual-figure" role="group" aria-label="Hierarchical DNS namespace tree showing Root, Generic, Country, and Inverse domains">
-<div class="visual-frame"><svg viewBox="0 0 820 215" role="img" aria-label="Hierarchical Domain Name System Tree: Root, Generic, Country, and Inverse Domains">
-  <text style="font-size:14px;" x="410" y="20" class="vdark" font-weight="bold" font-size="14">Hierarchical DNS Namespace: Root (.), Generic, Country &amp; Inverse (in-addr.arpa)</text>
-
-  <!-- Root -->
-  <circle cx="410" cy="52" r="18" fill="#702d3c"/><text style="font-size:12px;" x="410" y="53" class="vtext" font-size="12" font-weight="bold">Root (.)</text>
-
-  <!-- Branches -->
-  <line x1="395" y1="62" x2="150" y2="96" stroke="#482c2d" stroke-width="1.8"/>
-  <line x1="410" y1="70" x2="410" y2="96" stroke="#482c2d" stroke-width="1.8"/>
-  <line x1="425" y1="62" x2="670" y2="96" stroke="#482c2d" stroke-width="1.8"/>
-
-  <!-- Level 1 -->
-  <rect x="25" y="96" width="250" height="44" rx="6" fill="#2f7a53"/><text style="font-size:11px;" x="150" y="112" class="vtext" font-weight="bold" font-size="11">Generic Domains (gTLD)</text><text style="font-size:9.5px;" x="150" y="128" class="vtext" font-size="9.5">.com | .edu | .org | .gov | .net</text>
-  <rect x="295" y="96" width="230" height="44" rx="6" fill="#2f7a53"/><text style="font-size:11px;" x="410" y="112" class="vtext" font-weight="bold" font-size="11">Country Domains (ccTLD)</text><text style="font-size:9.5px;" x="410" y="128" class="vtext" font-size="9.5">.in | .uk | .jp | .de | .us</text>
-  <rect x="545" y="96" width="250" height="44" rx="6" fill="#eadbd1" stroke="#986b60"/><text style="font-size:11px;" x="670" y="112" class="vdark" font-weight="bold" font-size="11">Inverse Domain (PTR)</text><text style="font-size:9.5px;" x="670" y="128" class="vnote" font-size="9.5">in-addr.arpa (IP -&gt; Name)</text>
-
-  <!-- Level 2 Examples -->
-  <line x1="150" y1="140" x2="150" y2="162" stroke="#482c2d" stroke-width="1.6"/>
-  <line x1="410" y1="140" x2="410" y2="162" stroke="#482c2d" stroke-width="1.6"/>
-  <line x1="670" y1="140" x2="670" y2="162" stroke="#482c2d" stroke-width="1.6"/>
-
-  <rect x="45" y="162" width="210" height="36" rx="5" fill="#fbf6ee" stroke="#b88d78"/><text style="font-size:10.5px;" x="150" y="180" class="vdark" font-size="10.5">msrit.edu. -&gt; www.msrit.edu.</text>
-  <rect x="305" y="162" width="210" height="36" rx="5" fill="#fbf6ee" stroke="#b88d78"/><text style="font-size:10.5px;" x="410" y="180" class="vdark" font-size="10.5">ac.in. -&gt; iisc.ac.in.</text>
-  <rect x="555" y="162" width="230" height="36" rx="5" fill="#fbf6ee" stroke="#b88d78"/><text style="font-size:10.5px;" x="670" y="180" class="vdark" font-size="10.5">2.100.51.198.in-addr.arpa.</text>
-</svg></div>
-<figcaption>Inverted DNS namespace tree partitioned into Generic TLDs (.edu, .com), Country TLDs (.in, .uk), and Inverse lookup branch (in-addr.arpa).</figcaption>
-</figure>
-
-<h3 class="subsection-title">Recursive vs Iterative Resolution, TTL Caching &amp; DNS Resource Records</h3>
-<p>Resolving an uncached domain name combines two distinct query modes:</p>
-<div class="grid2">
-<div class="callout"><strong>Recursive Resolution (Client &harr; Local Resolver):</strong> The client asks its Local DNS Resolver (ISP/campus server) to take full responsibility and return the final IP (or error). The client simply waits for one complete answer!</div>
-<div class="callout good"><strong>Iterative Resolution (Local Resolver &harr; Hierarchy):</strong> The Local Resolver asks Root (<code>13</code> logical root clusters <code>A–M</code>) &rarr; gets a <em>referral</em> to <code>.edu</code> TLD NS &rarr; asks <code>.edu</code> TLD &rarr; gets a referral to <code>msrit.edu</code> Authoritative NS &rarr; asks Authoritative NS &rarr; obtains final IP! Each step returns the best referral it knows rather than chasing downstream servers itself.</div>
-</div>
-<p><strong>Why Root Servers Don't Melt (TTL Caching):</strong> Every DNS reply includes a <strong>Time-To-Live (TTL)</strong> in seconds. Local resolvers cache returned <code>NS</code> referrals (e.g. <code>.edu</code> servers for 48 hours) and <code>A/AAAA</code> records, answering 90%+ of subsequent client queries in &lt;1 ms locally without ever touching Root or TLD servers again! DNS transmits standard queries (&le;512 B or EDNS0) over lightweight <strong>UDP Port 53</strong>, falling back to <strong>TCP Port 53</strong> when responses exceed UDP limits (Truncation flag <code>TC=1</code>), for DNSSEC payloads, or for Primary-to-Secondary <strong>Zone Transfers (<code>AXFR</code>)</strong>. The <strong>12-byte DNS Header</strong> packs <code>Transaction ID (16b)</code>, <code>Flags (16b: QR, Opcode, AA, TC, RD, RA, RCODE)</code>, and four 16-bit counts (<code>QDCOUNT, ANCOUNT, NSCOUNT, ARCOUNT</code>).</p>
-
-<div class="table-wrap"><table>
-<tr><th>RR Type</th><th>Record Name &rarr; Value Mapping</th><th>Primary Purpose</th></tr>
-<tr><td><strong><code>A</code> / <code>AAAA</code></strong></td><td>Hostname &rarr; 32-bit IPv4 / 128-bit IPv6 address</td><td>Standard host address lookup for browsers &amp; apps</td></tr>
-<tr><td><strong><code>NS</code></strong></td><td>Domain &rarr; Authoritative Name Server hostname</td><td>Delegates subdomain/zone authority down the DNS tree</td></tr>
-<tr><td><strong><code>CNAME</code></strong></td><td>Alias hostname &rarr; Canonical real hostname</td><td>Maps friendly alias (<code>www.ex.com</code>) to canonical server (<code>web1.cdn.com</code>)</td></tr>
-<tr><td><strong><code>MX</code></strong></td><td>Email domain (<code>example.edu</code>) &rarr; Mail Server hostname + priority</td><td>Enables SMTP MTAs to locate recipient mail servers!</td></tr>
-<tr><td><strong><code>PTR</code></strong></td><td>Reversed IP (<code>...in-addr.arpa</code>) &rarr; Domain hostname</td><td>Reverse DNS lookup (anti-spam verification, <code>dig -x</code>)</td></tr>
-<tr><td><strong><code>TXT</code></strong></td><td>Domain &rarr; Arbitrary human/machine text string</td><td>SPF/DKIM/DMARC email authentication &amp; domain verification</td></tr>
-</table></div>
-
-<figure class="visual-figure" role="group" aria-label="Hybrid recursive and iterative DNS resolution flow and 12-byte header">
-<div class="visual-frame"><svg viewBox="0 0 820 225" role="img" aria-label="Hybrid Recursive and Iterative DNS Resolution Timeline and 12-Byte DNS Header">
-  <defs>
-    <marker id="u5dn_arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-      <path d="M 0 1 L 9 5 L 0 9 z" fill="#702d3c"/>
-    </marker>
-    <marker id="u5dn_arrg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-      <path d="M 0 1 L 9 5 L 0 9 z" fill="#2f7a53"/>
-    </marker>
-  </defs>
-  <text style="font-size:14px;" x="410" y="20" class="vdark" font-weight="bold" font-size="14">DNS Resolution: Recursive Stub Query + Iterative Resolver Traversal (UDP/TCP 53)</text>
-
-  <rect x="25" y="88" width="135" height="54" rx="7" fill="#702d3c"/><text style="font-size:11px;" x="92" y="109" class="vtext" font-size="11">Stub Resolver</text><text style="font-size:9.5px;" x="92" y="127" class="vtext" font-size="9.5">(Browser / OS)</text>
-  <rect x="245" y="88" width="165" height="54" rx="7" fill="#2f7a53"/><text style="font-size:11px;" x="327" y="109" class="vtext" font-size="11">Local DNS Resolver</text><text style="font-size:9.5px;" x="327" y="127" class="vtext" font-size="9.5">(Caches with TTL!)</text>
-
-  <rect x="540" y="38" width="250" height="42" rx="6" fill="#eadbd1" stroke="#986b60"/><text style="font-size:11px;" x="665" y="59" class="vdark" font-size="11">1. Root NS (.) -&gt; Ref .edu</text>
-  <rect x="540" y="94" width="250" height="42" rx="6" fill="#eadbd1" stroke="#986b60"/><text style="font-size:11px;" x="665" y="115" class="vdark" font-size="11">2. TLD NS (.edu) -&gt; Ref msrit.edu</text>
-  <rect x="540" y="150" width="250" height="42" rx="6" fill="#d7e6dc" stroke="#2f7a53"/><text style="font-size:11px;" x="665" y="171" class="vdark" font-size="11">3. Auth NS (msrit.edu) -&gt; IP A/AAAA</text>
-
-  <line x1="160" y1="106" x2="239" y2="106" stroke="#702d3c" stroke-width="2" marker-end="url(#u5dn_arr)"/>
-  <line x1="245" y1="124" x2="166" y2="124" stroke="#2f7a53" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#u5dn_arrg)"/>
-  <text style="font-size:9.5px;" x="202" y="95" class="vlabel" font-size="9.5" text-anchor="middle">Recursive</text>
-
-  <line x1="410" y1="98" x2="534" y2="59" stroke="#702d3c" stroke-width="1.8" marker-end="url(#u5dn_arr)"/>
-  <line x1="410" y1="115" x2="534" y2="115" stroke="#702d3c" stroke-width="1.8" marker-end="url(#u5dn_arr)"/>
-  <line x1="410" y1="132" x2="534" y2="171" stroke="#2f7a53" stroke-width="2" marker-end="url(#u5dn_arrg)"/>
-  <text style="font-size:9.5px;" x="472" y="54" class="vlabel" font-size="9.5" text-anchor="middle">Iterative</text>
-  <text style="font-size:10.5px;" x="410" y="212" class="vnote" font-size="10.5">12-Byte Header: Transaction ID (16b) | Flags (QR, AA, TC, RD, RA, RCODE) | QDCOUNT | ANCOUNT | NSCOUNT | ARCOUNT</text>
-</svg></div>
-<figcaption>Hybrid Internet DNS lookup: Stub Resolver sends 1 Recursive query to Local DNS, which runs Iterative queries across Root, TLD, and Authoritative servers and caches answers for TTL seconds.</figcaption>
-</figure>
-
-<div class="deepwalk" id="dw-dns-mx-fqdn">
-<h3 class="subsection-title">Detailed PYQ solutions: Email DNS (<code>MX + A</code>) Lookup (<code>Feb 2024 Q10c</code>) &amp; FQDN/PQDN (<code>Makeup 2023 Q8a</code>)</h3>
-<div class="step"><strong>1. SEE Feb 2024 Q10c (7m) — How DNS Enables E-Mail Delivery to <code>bob@example.edu</code>:</strong>
-<ol>
-<li>Alice's UA submits mail to Alice's SMTP MTA (<code>smtp.msrit.edu</code>).</li>
-<li>Sender MTA parses recipient domain <code>example.edu</code> and sends a DNS query (<code>Type = MX</code>) to its Local DNS Resolver.</li>
-<li>Local DNS traverses Root &rarr; <code>.edu</code> TLD &rarr; <code>example.edu</code> Authoritative NS and receives the <code>MX</code> record (`priority 10 -> mail.example.edu<code>) plus often its glue </code>A<code> record in </code>ARCOUNT<code> (or issues a follow-up </code>Type = A/AAAA<code> query for </code>mail.example.edu`).</li>
-<li>Once <code>mail.example.edu</code> resolves to e.g. <code>198.51.100.25</code>, Sender MTA opens TCP Port 25 directly to <code>198.51.100.25</code> and executes SMTP delivery!</li>
-</ol></div>
-<div class="step"><strong>2. SEE Makeup 2023 Q8a (5m) — Classify FQDN vs PQDN:</strong>
-<ul>
-<li>(i) <code>xxx.yyy.net.</code> &rarr; Ends with explicit Root trailing dot <code>.</code> &rArr; <strong>FQDN (Fully Qualified Domain Name)</strong>.</li>
-<li>(ii) <code>xxx.yyy</code> &rarr; Lacks trailing root dot (and top-level domain) &rArr; <strong>PQDN (Partially Qualified Domain Name)</strong>.</li>
-</ul></div>
-</div>
-
-<div class="pyq"><div class="meta">PYQ &middot; SEE Feb 2024 Q9b, 10b, 10c; Feb/Mar 2025 Q10a (10m) &amp; Jan 2026 Q10b (10m)</div>
-<h4>Describe the DNS hierarchy (Generic and Country domains), explain Recursive vs Iterative name resolution with TTL caching, and show how DNS resolves an e-mail recipient's mail server IP.</h4>
-<p><strong>Model Exam Answer:</strong></p>
-<p><strong>1. DNS Hierarchy:</strong> Root (<code>.</code>) branches into Generic TLDs (<code>.com, .edu, .org, .gov, .net</code>), Country TLDs (<code>.in, .uk, .jp</code> via ISO-3166 codes), and Inverse (<code>in-addr.arpa</code> for IP-to-name <code>PTR</code> lookups).</p>
-<p><strong>2. Recursive vs Iterative Resolution &amp; Caching:</strong> In <em>Recursive</em> resolution, the client tasks its Local DNS Resolver to return the complete resolved IP; in <em>Iterative</em> resolution, the Local Resolver queries Root &rarr; TLD &rarr; Authoritative NS sequentially, receiving referrals at each step. Caching returned records for <code>TTL</code> seconds eliminates repeated Root queries and cuts lookup delay to &lt;1 ms.</p>
-<p><strong>3. Email Delivery Support:</strong> The sender's SMTP MTA extracts the domain after <code>@</code>, queries DNS for an <code>MX</code> record (returning mail server hostname e.g. <code>mail.example.edu</code>), resolves <code>mail.example.edu</code>'s <code>A/AAAA</code> IP record, and initiates TCP Port 25 SMTP transfer.</p>
+      <section class="note-section" id="u5-error">
+<div class="kicker">CS 1302 / 24IS53 &middot; Unit 5</div>
+<h2 class="section-title">7. TCP error control and lost-segment handling</h2>
+<p>TCP provides reliable delivery using checksum, sequence numbers, acknowledgements, retransmission timers and duplicate-ACK handling. TCP acknowledgements are <b>cumulative</b>: ACK n means all bytes before n have been received in order and the receiver expects byte n next.</p>
+<h3 class="subsection-title">How TCP detects and recovers from errors/loss</h3><ul><li><b>Checksum:</b> detects corrupted segments. A corrupted segment is discarded.</li><li><b>Sequence numbers:</b> identify byte positions and allow the receiver to detect missing, duplicate or out-of-order bytes.</li><li><b>Acknowledgements:</b> acknowledge received bytes cumulatively.</li><li><b>Retransmission timeout (RTO):</b> if an acknowledgement does not arrive before timeout, sender retransmits the unacknowledged data.</li><li><b>Fast retransmit:</b> multiple duplicate ACKs (traditionally three) indicate a likely missing segment; sender retransmits without waiting for the timeout.</li><li><b>Duplicate suppression / reordering:</b> receiver uses sequence numbers to avoid delivering duplicate bytes and to reassemble the stream in order.</li></ul>
+<figure class="visual-figure"><div class="visual-frame"><svg viewBox="0 0 830 285" role="img" aria-label="TCP lost segment and retransmission"><defs><marker id="u5s7f1_lossarr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="#2457c5"/></marker></defs><text x="150" y="24" text-anchor="middle" font-size="16" font-weight="700" fill="#172033">Sender</text><text x="680" y="24" text-anchor="middle" font-size="16" font-weight="700" fill="#172033">Receiver</text><path d="M150 36 V260 M680 36 V260" stroke="#7b8ca4" stroke-width="2"/><g fill="none" stroke-width="2.5"><path d="M150 65 L680 84" stroke="#2457c5" marker-end="url(#u5s7f1_lossarr)"/><path d="M150 105 L680 124" stroke="#a83248" stroke-dasharray="7 5"/><path d="M680 150 L150 170" stroke="#087e8b" marker-end="url(#u5s7f1_lossarr)"/><path d="M150 205 L680 225" stroke="#16734a" marker-end="url(#u5s7f1_lossarr)"/></g><g font-size="13" fill="#172033"><text x="415" y="60" text-anchor="middle">Segment bytes 1000-1499</text><text x="415" y="100" text-anchor="middle" fill="#a83248">Segment bytes 1500-1999 lost</text><text x="415" y="145" text-anchor="middle">ACK 1500 (next byte expected)</text><text x="415" y="200" text-anchor="middle" fill="#16734a">Retransmit bytes 1500-1999</text><text x="415" y="255" text-anchor="middle" font-size="12" fill="#64748b">After correct arrival, cumulative ACK advances to 2000.</text></g></svg></div><figcaption>Lost segment example: the receiver keeps acknowledging the next missing byte. Sender retransmits on timeout or fast retransmit indication.</figcaption></figure>
+<div class="pyq"><div class="meta">PYQ · February 2024 / February&ndash;March 2025</div>
+<h4>Explain handling of a lost TCP segment</h4>
+<p>Assume sender transmits bytes 1000&ndash;1499 and 1500&ndash;1999. First segment arrives; second is lost. Receiver sends ACK=1500 (next expected). If later data arrive, it may send duplicate ACK=1500. After the retransmission timeout, or after the required duplicate ACK threshold for fast retransmit, sender retransmits bytes 1500&ndash;1999. When received, receiver can advance its cumulative ACK. Draw sender and receiver time lines and mark the lost segment.</p>
 </div>
 </section>
-      <section class="note-section" id="revision">
-<div class="kicker">Exam quick-check &amp; port cheat sheet</div>
-<h2 class="section-title">7. Unit V PYQ map and final checklist</h2>
-<div class="table-wrap"><table>
-<tr><th>Exam Paper &amp; Question</th><th>Topic Covered</th><th>Key Exam Deliverable</th></tr>
-<tr><td>24IS53 Application Core</td><td>Client–Server vs P2P Scaling &amp; TCP/UDP Berkeley Sockets</td><td>Compare \(T_{\text{CS}}\) vs \(T_{\text{P2P}}\), BitTorrent/DHT, <code>socket/bind/listen/accept</code> vs <code>sendto/recvfrom</code></td></tr>
-<tr><td>24IS53 Web &amp; HTTP Core</td><td>Non-Persistent vs Persistent HTTP/1.1, HTTP/2, Caching &amp; Cookies</td><td>Derive <code>2(N+1) RTT</code> vs <code>3 RTT</code>, Conditional GET <code>304</code>, 4 Cookie components, HPACK/Streams</td></tr>
-<tr><td>SEE Feb 2024 Q9c; Makeup 2023 Q7b; 2025(O) Q7a,8a</td><td>Email Architecture: UA Services, SMTP MTA, MIME Base64, POP3 vs IMAP4</td><td>List 5 UA duties, trace <code>HELO/MAIL FROM/RCPT TO/DATA/QUIT</code>, Base64 24b-&gt;4x6b, POP3 vs IMAP4</td></tr>
-<tr><td>SEE Makeup 2023 Q7c,8a; Jan 2023 Q8a &amp; SSH Core</td><td>FTP Out-of-Band (<code>21/20</code>), <code>PORT</code> vs <code>PASV</code>, &amp; SSH 3-Layer Stack</td><td>Diagram Control vs Data connections, calculate <code>PASV</code> port <code>p1*256+p2</code>, explain SSH Trans/Auth/Conn</td></tr>
-<tr><td>SEE Feb 2024 Q9b,10b,10c; 2025 Q10a; Jan 2026 Q10b; Makeup 2023 Q8a</td><td>DNS Hierarchy, Recursive/Iterative Resolution, RRs &amp; Email <code>MX</code> Lookup</td><td>Diagram Root/TLD/Auth traversal, list <code>A/AAAA/NS/CNAME/MX/PTR</code>, check trailing-dot FQDN vs PQDN</td></tr>
-</table></div>
-<h3 class="subsection-title">Final self-check</h3>
-<ol>
-<li>Compare Client–Server vs P2P scaling for \(N = 1000\) peers and trace TCP <code>accept()</code> vs UDP <code>recvfrom()</code> socket calls.</li>
-<li>Calculate page-load RTT latency across Non-Persistent, Persistent, and Pipelined HTTP/1.1, and show how Conditional GET (<code>304</code>) cuts WAN proxy traffic.</li>
-<li>Walk through an end-to-end email transfer (`UA -> SMTP -> MIME Base64 -> POP3/IMAP4<code>) and encode </code>"ISE"<code> into Base64 </code>"SVNF"`.</li>
-<li>Contrast FTP Active (<code>PORT</code>) vs Passive (<code>PASV</code>) firewall behavior over Ports 21/20 and explain SSH's Transport, User Auth, and Connection layers.</li>
-<li>Trace hybrid Recursive + Iterative DNS lookup with <code>TTL</code> caching and show <code>MX + A</code> email server resolution.</li>
-</ol>
+      <section class="note-section" id="u5-congestion">
+<div class="kicker">CS 1302 / 24IS53 &middot; Unit 5</div>
+<h2 class="section-title">8. TCP congestion control &mdash; Reno</h2>
+<p>TCP congestion control limits the amount of data in the network. The sender maintains a <b>congestion window (cwnd)</b>. The actual sending window is limited by both congestion and receiver capacity:</p><div class="formula-box">\[\text{Effective send window} = \min(\mathrm{cwnd}, \mathrm{rwnd})\]</div>
+<p>Reno congestion control is typically explained using <b>Slow Start, Congestion Avoidance, Fast Retransmit and Fast Recovery</b>.</p>
+<h3 class="subsection-title">1. Slow Start</h3><ul><li>Starts with a small congestion window (commonly 1 MSS in textbook examples; exact initial window can depend on implementation).</li><li>For each ACK, cwnd increases by approximately one MSS. Therefore, per RTT, cwnd grows roughly exponentially/doubles.</li><li>Continues until cwnd reaches the slow-start threshold (ssthresh) or congestion is detected.</li></ul>
+<h3 class="subsection-title">2. Congestion Avoidance</h3><ul><li>When cwnd reaches ssthresh, growth becomes linear rather than exponential.</li><li>Approximately one MSS is added to cwnd per RTT (Additive Increase).</li><li>This probes available capacity more cautiously.</li></ul>
+<h3 class="subsection-title">3. Fast Retransmit and Fast Recovery</h3><ul><li>Three duplicate ACKs indicate that a segment is likely missing while later segments are still arriving.</li><li>Sender retransmits the missing segment immediately (fast retransmit).</li><li>In Reno, ssthresh is typically set to about half the flight size/cwnd; cwnd is reduced but not all the way to one MSS. Fast recovery then avoids restarting from the beginning.</li><li>When recovery completes, sender continues in congestion avoidance.</li></ul>
+<h3 class="subsection-title">Timeout response</h3><p>A retransmission timeout is treated as a stronger congestion signal. ssthresh is set to about half the flight size, cwnd is reduced to a small initial value (commonly one MSS in the simplified textbook description), and TCP restarts with Slow Start.</p>
+<figure class="visual-figure"><div class="visual-frame"><svg viewBox="0 0 830 295" role="img" aria-label="TCP Reno congestion window graph"><g stroke="#9aa9bf" stroke-width="1"><path d="M65 25 V245 H800"/></g><path d="M65 235 L110 215 L155 175 L200 95 L245 55 L295 42 L350 29 L405 16" stroke="#2457c5" fill="none" stroke-width="3"/><path d="M405 16 L455 65 L505 55 L555 45 L605 35 L655 25" stroke="#087e8b" fill="none" stroke-width="3"/><path d="M655 25 L675 205 L710 185 L745 165 L780 145" stroke="#a85a09" fill="none" stroke-width="3"/><g font-size="12" fill="#172033"><text x="170" y="22">Slow Start</text><text x="480" y="94">Congestion Avoidance</text><text x="650" y="18">3 dup ACK</text><text x="690" y="228">Timeout example</text><text x="30" y="22" transform="rotate(-90 30 22)">cwnd</text><text x="790" y="268" text-anchor="end">Time / RTT -&gt;</text></g><path d="M655 25 V245" stroke="#a83248" stroke-dasharray="5 4"/><path d="M675 205 V245" stroke="#a85a09" stroke-dasharray="5 4"/></svg></div><figcaption>Conceptual cwnd graph: exponential growth in Slow Start, linear growth in Congestion Avoidance, reduction after duplicate ACKs, and a stronger reduction after timeout.</figcaption></figure>
+<div class="pyq"><div class="meta">PYQ · February/March 2025 / January 2026</div>
+<h4>TCP Reno numerical-style explanation</h4>
+<p>Assume MSS=1 unit, initial cwnd=1 MSS and ssthresh=8 MSS. Typical simplified growth by RTT:</p><div class="table-wrap"><table><thead><tr><th>RTT</th><th>Phase</th><th>cwnd at end (MSS)</th></tr></thead><tbody><tr><td>1</td><td>Slow Start</td><td>1</td></tr><tr><td>2</td><td>Slow Start</td><td>2</td></tr><tr><td>3</td><td>Slow Start</td><td>4</td></tr><tr><td>4</td><td>Slow Start reaches threshold</td><td>8</td></tr><tr><td>5</td><td>Congestion Avoidance</td><td>9</td></tr><tr><td>6</td><td>Congestion Avoidance</td><td>10</td></tr></tbody></table></div><p>If three duplicate ACKs occur at cwnd=10 MSS, set ssthresh approximately to 5 MSS; perform fast retransmit and fast recovery, then continue near the reduced threshold. If a timeout occurs at cwnd=10 MSS, \(\mathrm{ssthresh} \approx 5\text{ MSS}\) but cwnd falls to 1 MSS in the simplified model and Slow Start begins again.</p><p class="small">The table is an exam illustration of the rules, not a guarantee of exact cwnd values for every implementation/timing pattern.</p>
+</div>
+</section>
+      <section class="note-section" id="u5-dns">
+<div class="kicker">CS 1302 / 24IS53 &middot; Unit 5</div>
+<h2 class="section-title">9. Domain Name System (DNS): purpose and resolution</h2>
+<p>The <b>Domain Name System (DNS)</b> is a distributed, hierarchical naming system. It maps human-readable domain names to IP addresses and can return other records needed by applications. DNS allows users to use names such as <code>www.example.com</code> instead of memorising numerical IP addresses.</p>
+<h3 class="subsection-title">DNS hierarchy</h3>
+<figure class="visual-figure"><div class="visual-frame"><svg viewBox="0 0 820 280" role="img" aria-label="DNS hierarchy"><g stroke="#7b8ca4" stroke-width="2" fill="none"><path d="M410 58 L190 133 M410 58 L410 133 M410 58 L630 133 M190 157 L100 225 M190 157 L280 225 M410 157 L410 225 M630 157 L720 225"/></g><g><ellipse cx="410" cy="38" rx="58" ry="26" fill="#eaf1ff" stroke="#2457c5" stroke-width="2"/><rect x="130" y="112" width="120" height="50" rx="9" fill="#e8f7f8" stroke="#087e8b" stroke-width="2"/><rect x="350" y="112" width="120" height="50" rx="9" fill="#e8f7f8" stroke="#087e8b" stroke-width="2"/><rect x="570" y="112" width="120" height="50" rx="9" fill="#e8f7f8" stroke="#087e8b" stroke-width="2"/><rect x="40" y="217" width="120" height="45" rx="8" fill="#fff4e5" stroke="#a85a09"/><rect x="220" y="217" width="120" height="45" rx="8" fill="#fff4e5" stroke="#a85a09"/><rect x="350" y="217" width="120" height="45" rx="8" fill="#fff4e5" stroke="#a85a09"/><rect x="660" y="217" width="120" height="45" rx="8" fill="#fff4e5" stroke="#a85a09"/></g><g text-anchor="middle" font-size="14" fill="#172033"><text x="410" y="43" font-weight="700">Root (.)</text><text x="190" y="142" font-weight="700">.com</text><text x="410" y="142" font-weight="700">.org</text><text x="630" y="142" font-weight="700">.in</text><text x="100" y="244">example.com</text><text x="280" y="244">shop.com</text><text x="410" y="244">sample.org</text><text x="720" y="244">college.in</text></g><text x="410" y="279" text-anchor="middle" font-size="12" fill="#64748b">A hierarchy of root, top-level domain (TLD), and lower-level authoritative domains.</text></svg></div><figcaption>Conceptual hierarchy; the Unit 5 slides show root, generic domains and country domains, then authoritative zones/name servers.</figcaption></figure>
+<h3 class="subsection-title">DNS components</h3><ul><li><b>Root name servers:</b> direct a resolver to the appropriate top-level domain servers.</li><li><b>Top-Level Domain (TLD) servers:</b> handle domains such as .com, .org and country-code domains such as .in.</li><li><b>Authoritative name server:</b> provides the official records for a domain/zone.</li><li><b>Resolver:</b> accepts the host's query and obtains the answer, using caches and other DNS servers.</li></ul>
+<h3 class="subsection-title">Purpose and common record types</h3><div class="table-wrap"><table><thead><tr><th>Record</th><th>Purpose</th></tr></thead><tbody><tr><td>A</td><td>Maps a domain name to an IPv4 address.</td></tr><tr><td>AAAA</td><td>Maps a domain name to an IPv6 address.</td></tr><tr><td>NS</td><td>Identifies authoritative name servers for a domain/zone.</td></tr><tr><td>CNAME</td><td>Provides an alias for another canonical domain name.</td></tr><tr><td>PTR</td><td>Reverse lookup: maps an address to a name.</td></tr><tr><td>MX</td><td>Identifies mail-exchange servers. Included here only as a DNS record example; e-mail protocols are outside the stated syllabus.</td></tr></tbody></table></div>
+<h3 class="subsection-title">Recursive resolution</h3><p>In recursive resolution, the contacted DNS server takes responsibility for obtaining the final answer and returns it to the requester. A client may ask its local recursive resolver for the complete answer; that resolver contacts other DNS servers as required.</p>
+<figure class="visual-figure"><div class="visual-frame"><svg viewBox="0 0 820 235" role="img" aria-label="Recursive DNS resolution flow"><defs><marker id="u5s9f2_dnsarr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="#2457c5"/></marker></defs><g font-size="13" fill="#172033" text-anchor="middle"><rect x="20" y="70" width="145" height="65" rx="9" fill="#eaf1ff" stroke="#2457c5"/><text x="92" y="94" font-weight="700">Client</text><text x="92" y="114">stub resolver</text><rect x="225" y="70" width="150" height="65" rx="9" fill="#e8f7f8" stroke="#087e8b"/><text x="300" y="94" font-weight="700">Local recursive</text><text x="300" y="114">resolver</text><rect x="440" y="70" width="145" height="65" rx="9" fill="#fff4e5" stroke="#a85a09"/><text x="512" y="94" font-weight="700">Root / TLD</text><text x="512" y="114">servers</text><rect x="650" y="70" width="150" height="65" rx="9" fill="#eaf8f0" stroke="#16734a"/><text x="725" y="94" font-weight="700">Authoritative</text><text x="725" y="114">server</text></g><g stroke="#2457c5" stroke-width="2" fill="none" marker-end="url(#u5s9f2_dnsarr)"><path d="M165 85 H220 M375 85 H435 M585 85 H645"/><path d="M645 122 H585 M435 122 H375 M220 122 H165"/></g><g font-size="11" fill="#64748b" text-anchor="middle"><text x="190" y="74">query</text><text x="405" y="74">resolver query</text><text x="615" y="74">recursive work</text><text x="620" y="147">final record</text><text x="405" y="147">answer</text><text x="190" y="147">reply</text></g><text x="410" y="205" text-anchor="middle" font-size="13" fill="#172033">The local recursive resolver performs the work and returns the final answer to the client.</text></svg></div><figcaption>Conceptual recursive resolution path; an actual recursive resolver can contact root, TLD and authoritative servers across multiple query/response exchanges.</figcaption></figure>
+<h3 class="subsection-title">Iterative resolution</h3><p>In iterative resolution, a DNS server returns the best information it has, often a referral to another DNS server. The requester/resolver then contacts that server itself and continues until it receives an authoritative answer.</p>
+<figure class="visual-figure"><div class="visual-frame"><svg viewBox="0 0 820 245" role="img" aria-label="Iterative DNS resolution flow"><defs><marker id="u5s9f3_itarr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="#087e8b"/></marker></defs><g font-size="13" fill="#172033" text-anchor="middle"><rect x="20" y="80" width="150" height="60" rx="9" fill="#eaf1ff" stroke="#2457c5"/><text x="95" y="105" font-weight="700">Resolver</text><text x="95" y="124">makes next query</text><rect x="230" y="80" width="130" height="60" rx="9" fill="#e8f7f8" stroke="#087e8b"/><text x="295" y="115" font-weight="700">Root</text><rect x="440" y="80" width="130" height="60" rx="9" fill="#fff4e5" stroke="#a85a09"/><text x="505" y="115" font-weight="700">TLD</text><rect x="650" y="80" width="150" height="60" rx="9" fill="#eaf8f0" stroke="#16734a"/><text x="725" y="105" font-weight="700">Authoritative</text><text x="725" y="124">server</text></g><g stroke="#087e8b" stroke-width="2" fill="none" marker-end="url(#u5s9f3_itarr)"><path d="M170 92 H225 M360 92 H435 M570 92 H645"/><path d="M645 130 H570 M435 130 H360 M225 130 H170"/></g><g font-size="11" fill="#64748b" text-anchor="middle"><text x="195" y="77">query</text><text x="397" y="77">query</text><text x="607" y="77">query</text><text x="607" y="153">referral / answer</text><text x="397" y="153">referral</text><text x="195" y="153">final answer</text></g><text x="410" y="209" text-anchor="middle" font-size="13" fill="#172033">Each contacted server gives a referral or an answer; the resolver chooses the next server.</text></svg></div><figcaption>Iterative resolution: the requester follows referrals step by step.</figcaption></figure>
+<div class="table-wrap"><table><thead><tr><th>Recursive</th><th>Iterative</th></tr></thead><tbody><tr><td>Server contacted is responsible for finding the complete answer.</td><td>Server replies with an answer or a referral to another server.</td></tr><tr><td>Client generally sends one query to its recursive resolver.</td><td>Resolver/client sends queries to successive servers.</td></tr><tr><td>Work is delegated to the recursive resolver.</td><td>Requester follows the referral chain.</td></tr></tbody></table></div>
+<h3 class="subsection-title">DNS caching</h3><p>When a resolver receives a DNS record, it may cache it for the record's <b>Time To Live (TTL)</b>. If another client asks for the same name before TTL expires, the resolver can reply from cache instead of repeating the full hierarchy lookup. Caching reduces DNS traffic, latency and workload. When TTL expires, the cached record must be refreshed.</p>
+<h3 class="subsection-title">DNS name resolution example</h3><ol><li>User enters <code>www.example.com</code>.</li><li>Client asks its local resolver for the record (commonly an A record for IPv4 or AAAA for IPv6).</li><li>If not cached, resolver obtains a referral from a root server to the .com TLD servers.</li><li>It asks a .com TLD server for <code>example.com</code> and receives the authoritative name-server referral.</li><li>It asks the authoritative server for <code>www.example.com</code> and receives the A/AAAA record.</li><li>Resolver returns the address to the client and caches it according to TTL.</li></ol>
+<p>DNS uses port 53. Most ordinary queries use UDP; TCP is also used where required, including larger responses and zone transfers. For the stated syllabus, focus on the purpose, hierarchy, recursive resolution, iterative resolution and caching.</p>
+<div class="pyq"><div class="meta">PYQ · March 2023 Makeup, 2024, 2025, January 2026</div>
+<h4>Recursive and iterative DNS resolution</h4>
+<p>Define resolution as mapping a domain name to an address. Draw a small hierarchy (root &rarr; TLD &rarr; authoritative) for each method. In recursive resolution, the contacted resolver obtains the complete answer for the client. In iterative resolution, servers return referrals and the resolver follows each referral. Finish with caching and TTL.</p>
+</div>
+</section>
+      <section class="note-section" id="unit-formulas">
+<div class="kicker">CS 1302 / 24IS53 &middot; Unit 5</div>
+<h2 class="section-title">Formula and numerical quick-reference</h2>
+<p>Keep this sheet beside you while solving the numerical questions in this unit. Each formula is followed by the point at which it is used.</p>
+<div class="table-wrap"><table><thead><tr><th>Topic</th><th>Formula / rule</th><th>Use</th></tr></thead><tbody><tr><td>UDP header</td><td>4 &times; 16-bit fields = 8 bytes</td><td>Ports, length and checksum.</td></tr><tr><td>TCP header</td><td>20&ndash;60 bytes</td><td>Minimum 20 bytes; options add length.</td></tr><tr><td>TCP effective send window</td><td>\(\min(\mathrm{cwnd}, \mathrm{rwnd})\)</td><td>Both network congestion and receiver capacity limit sending.</td></tr></tbody></table></div>
+<div class="callout warn"><b>Exam method:</b> Write the formula first, substitute the given values on the next line, show intermediate arithmetic, then state the final answer with units or interpretation.</div>
+</section>
+      <section class="note-section" id="unit-checklist">
+<div class="kicker">CS 1302 / 24IS53 &middot; Unit 5</div>
+<h2 class="section-title">Exam-readiness checklist</h2>
+<p>Use this checklist for active recall. Tick a point only when you can explain it clearly, draw the required diagram, and solve a representative question without notes.</p>
+<div class="callout"><ul><li>Explain process-to-process delivery, multiplexing and demultiplexing.</li><li>Write port-number ranges and explain a socket address.</li><li>Draw the UDP header, state its 8-byte size, services and applications.</li><li>Explain TCP services/features, byte stream, full duplex and reliability.</li><li>Draw and explain the TCP segment header and flags.</li><li>Draw the three-way handshake and four-step termination.</li><li>Explain TCP error control and demonstrate lost-segment retransmission.</li><li>Explain Slow Start, Congestion Avoidance, Fast Retransmit and Fast Recovery in Reno.</li><li>Explain DNS purpose, hierarchy, recursive resolution, iterative resolution and caching.</li></ul></div>
 </section>
 
       <footer class="unit-nav-footer">
