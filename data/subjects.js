@@ -143,18 +143,6 @@ window.SEM5_DATA = {
               "sizeBytes": 1091766,
               "size": "1.0 MB",
               "tag": "Vector Handwritten"
-            },
-            {
-              "id": "ml-ml-ch4-similarity-based-learning-pdf",
-              "title": "Unit 2 - Chapter 4: Similarity-Based Learning & k-NN",
-              "originalName": "ml-ch4-similarity-based-learning.pdf",
-              "path": "notes/ml/recent-notes/ml-ch4-similarity-based-learning.pdf",
-              "type": "pdf",
-              "sizeBytes": 74970,
-              "size": "73 KB",
-              "tag": "Recent Notes",
-              "isConverted": true,
-              "originalPath": "notes/ml/recent-notes/ml-ch4-similarity-based-learning.pptx"
             }
           ]
         },
@@ -183,6 +171,18 @@ window.SEM5_DATA = {
               "sizeBytes": 806663,
               "size": "788 KB",
               "tag": "Vector Handwritten"
+            },
+            {
+              "id": "ml-ml-ch4-similarity-based-learning-pdf",
+              "title": "Unit 3 - Chapter 4: Similarity-Based Learning & k-NN",
+              "originalName": "ml-ch4-similarity-based-learning.pdf",
+              "path": "notes/ml/recent-notes/ml-ch4-similarity-based-learning.pdf",
+              "type": "pdf",
+              "sizeBytes": 74970,
+              "size": "73 KB",
+              "tag": "Recent Notes",
+              "isConverted": true,
+              "originalPath": "notes/ml/recent-notes/ml-ch4-similarity-based-learning.pptx"
             },
             {
               "id": "ml-ml-ch5-regression-analysis-detailed-pdf",
@@ -968,6 +968,30 @@ window.SEM5_DATA = {
               "sizeBytes": 833425,
               "size": "814 KB",
               "tag": "Vector Handwritten"
+            },
+            {
+              "id": "se-unit-3-2-pdf",
+              "title": "Unit 3 - Chapter 6: Architectural Design",
+              "originalName": "unit-3-2.pdf",
+              "path": "notes/se/recent-notes/unit-3-2.pdf",
+              "type": "pdf",
+              "sizeBytes": 510455,
+              "size": "498 KB",
+              "tag": "Recent Notes",
+              "isConverted": true,
+              "originalPath": "notes/se/recent-notes/unit-3-2.pptx"
+            },
+            {
+              "id": "se-unit-3-1-pdf",
+              "title": "Unit 3 - Chapter 7: Design and Implementation",
+              "originalName": "unit-3-1.pdf",
+              "path": "notes/se/recent-notes/unit-3-1.pdf",
+              "type": "pdf",
+              "sizeBytes": 431202,
+              "size": "421 KB",
+              "tag": "Recent Notes",
+              "isConverted": true,
+              "originalPath": "notes/se/recent-notes/unit-3-1.pptx"
             }
           ]
         },
@@ -996,6 +1020,30 @@ window.SEM5_DATA = {
               "sizeBytes": 793975,
               "size": "775 KB",
               "tag": "Vector Handwritten"
+            },
+            {
+              "id": "se-unit-4-1-pdf",
+              "title": "Unit 4 - Chapter 8: Software Testing",
+              "originalName": "unit-4-1.pdf",
+              "path": "notes/se/recent-notes/unit-4-1.pdf",
+              "type": "pdf",
+              "sizeBytes": 164577,
+              "size": "161 KB",
+              "tag": "Recent Notes",
+              "isConverted": true,
+              "originalPath": "notes/se/recent-notes/unit-4-1.pptx"
+            },
+            {
+              "id": "se-unit-4-2-pdf",
+              "title": "Unit 4 - Chapter 9: Software Evolution",
+              "originalName": "unit-4-2.pdf",
+              "path": "notes/se/recent-notes/unit-4-2.pdf",
+              "type": "pdf",
+              "sizeBytes": 150185,
+              "size": "147 KB",
+              "tag": "Recent Notes",
+              "isConverted": true,
+              "originalPath": "notes/se/recent-notes/unit-4-2.pptx"
             }
           ]
         },
@@ -1024,6 +1072,30 @@ window.SEM5_DATA = {
               "sizeBytes": 971282,
               "size": "949 KB",
               "tag": "Vector Handwritten"
+            },
+            {
+              "id": "se-unit-5-1-pdf",
+              "title": "Unit 5 - Chapter 22: Project Management",
+              "originalName": "unit-5-1.pdf",
+              "path": "notes/se/recent-notes/unit-5-1.pdf",
+              "type": "pdf",
+              "sizeBytes": 316232,
+              "size": "309 KB",
+              "tag": "Recent Notes",
+              "isConverted": true,
+              "originalPath": "notes/se/recent-notes/unit-5-1.pptx"
+            },
+            {
+              "id": "se-unit-5-2-pdf",
+              "title": "Unit 5 - Chapter 23: Project Planning",
+              "originalName": "unit-5-2.pdf",
+              "path": "notes/se/recent-notes/unit-5-2.pdf",
+              "type": "pdf",
+              "sizeBytes": 452796,
+              "size": "442 KB",
+              "tag": "Recent Notes",
+              "isConverted": true,
+              "originalPath": "notes/se/recent-notes/unit-5-2.pptx"
             }
           ]
         },
@@ -1479,8 +1551,8 @@ window.SEM5_DATA = {
               "originalName": "unit-3-notes.html",
               "path": "notes/cn/unit3/unit-3-notes.html",
               "type": "notes",
-              "sizeBytes": 74602,
-              "size": "73 KB",
+              "sizeBytes": 60936,
+              "size": "60 KB",
               "tag": "Interactive notes"
             },
             {
@@ -1489,8 +1561,8 @@ window.SEM5_DATA = {
               "originalName": "cn-unit3-handwritten.pdf",
               "path": "notes/cn/unit3/handwritten/cn-unit3-handwritten.pdf",
               "type": "handwritten",
-              "sizeBytes": 933573,
-              "size": "912 KB",
+              "sizeBytes": 1333241,
+              "size": "1.3 MB",
               "tag": "Vector Handwritten"
             },
             {
@@ -1519,8 +1591,8 @@ window.SEM5_DATA = {
               "originalName": "unit-4-notes.html",
               "path": "notes/cn/unit4/unit-4-notes.html",
               "type": "notes",
-              "sizeBytes": 43597,
-              "size": "43 KB",
+              "sizeBytes": 34421,
+              "size": "34 KB",
               "tag": "Interactive notes"
             },
             {
@@ -1529,8 +1601,8 @@ window.SEM5_DATA = {
               "originalName": "cn-unit4-handwritten.pdf",
               "path": "notes/cn/unit4/handwritten/cn-unit4-handwritten.pdf",
               "type": "handwritten",
-              "sizeBytes": 582412,
-              "size": "569 KB",
+              "sizeBytes": 1877241,
+              "size": "1.8 MB",
               "tag": "Vector Handwritten"
             }
           ]
@@ -1547,8 +1619,8 @@ window.SEM5_DATA = {
               "originalName": "unit-5-notes.html",
               "path": "notes/cn/unit5/unit-5-notes.html",
               "type": "notes",
-              "sizeBytes": 51004,
-              "size": "50 KB",
+              "sizeBytes": 38436,
+              "size": "38 KB",
               "tag": "Interactive notes"
             },
             {
@@ -1557,8 +1629,8 @@ window.SEM5_DATA = {
               "originalName": "cn-unit5-handwritten.pdf",
               "path": "notes/cn/unit5/handwritten/cn-unit5-handwritten.pdf",
               "type": "handwritten",
-              "sizeBytes": 656178,
-              "size": "641 KB",
+              "sizeBytes": 2227361,
+              "size": "2.1 MB",
               "tag": "Vector Handwritten"
             }
           ]
@@ -1971,6 +2043,36 @@ window.SEM5_DATA = {
       "status": "cie1_ready",
       "units": [
         {
+          "unitNumber": "Units 1–5",
+          "title": "Complete Course Notebooks (All Units 1–5)",
+          "topics": "Course-wide handwritten notebooks covering the complete Units 1–5 syllabus.",
+          "isPractice": false,
+          "files": [
+            {
+              "id": "toc-toc-notes-complete-pdf",
+              "title": "Theory of Computation Complete Course Notebook",
+              "originalName": "toc-notes-complete.pdf",
+              "path": "notes/toc/recent-notes/toc-notes-complete.pdf",
+              "type": "pdf",
+              "sizeBytes": 45578825,
+              "size": "43.5 MB",
+              "tag": "Recent Notes",
+              "coverageTag": "Covers Units 1–5"
+            },
+            {
+              "id": "toc-toc-notes-oken-pdf",
+              "title": "Theory of Computation Handwritten Class Notebook (Part 2)",
+              "originalName": "toc-notes-oken.pdf",
+              "path": "notes/toc/recent-notes/toc-notes-oken.pdf",
+              "type": "pdf",
+              "sizeBytes": 37518654,
+              "size": "35.8 MB",
+              "tag": "Recent Notes",
+              "coverageTag": "Covers Units 1–5"
+            }
+          ]
+        },
+        {
           "unitNumber": 1,
           "title": "Finite Automata Fundamentals & Nondeterminism",
           "topics": "Introduction to Automata Theory: Central concepts, Alphabets (Sigma), Strings, Length of string, Empty string (epsilon), Powers of alphabet, Languages, Empty la...",
@@ -1995,28 +2097,6 @@ window.SEM5_DATA = {
               "sizeBytes": 1143144,
               "size": "1.1 MB",
               "tag": "Vector Handwritten"
-            },
-            {
-              "id": "toc-toc-notes-complete-pdf",
-              "title": "Theory of Computation Complete Course Notebook",
-              "originalName": "toc-notes-complete.pdf",
-              "path": "notes/toc/recent-notes/toc-notes-complete.pdf",
-              "type": "pdf",
-              "sizeBytes": 45578825,
-              "size": "43.5 MB",
-              "tag": "Recent Notes",
-              "coverageTag": "Covers Units 1–5"
-            },
-            {
-              "id": "toc-toc-notes-oken-pdf",
-              "title": "Theory of Computation Handwritten Class Notebook (Part 2)",
-              "originalName": "toc-notes-oken.pdf",
-              "path": "notes/toc/recent-notes/toc-notes-oken.pdf",
-              "type": "pdf",
-              "sizeBytes": 37518654,
-              "size": "35.8 MB",
-              "tag": "Recent Notes",
-              "coverageTag": "Covers Units 1–5"
             }
           ]
         },
@@ -3092,6 +3172,18 @@ window.SEM5_DATA = {
               "sizeBytes": 476551,
               "size": "465 KB",
               "tag": "Vector Handwritten"
+            },
+            {
+              "id": "rmipr-rm-ipr-unit4-pdf",
+              "title": "Unit 4 - IPR Forms, TRIPS, PCT & Patent Filing Procedures",
+              "originalName": "rm-ipr-unit4.pdf",
+              "path": "notes/rmipr/recent-notes/rm-ipr-unit4.pdf",
+              "type": "pdf",
+              "sizeBytes": 1997084,
+              "size": "1.9 MB",
+              "tag": "Recent Notes",
+              "isConverted": true,
+              "originalPath": "notes/rmipr/recent-notes/rm-ipr-unit4.pptx"
             }
           ]
         },
@@ -3120,6 +3212,18 @@ window.SEM5_DATA = {
               "sizeBytes": 466576,
               "size": "456 KB",
               "tag": "Vector Handwritten"
+            },
+            {
+              "id": "rmipr-rm-ipr-unit5-pdf",
+              "title": "Unit 5 - Industrial Designs, Trademarks, Copyrights & Remedies",
+              "originalName": "rm-ipr-unit5.pdf",
+              "path": "notes/rmipr/recent-notes/rm-ipr-unit5.pdf",
+              "type": "pdf",
+              "sizeBytes": 654146,
+              "size": "639 KB",
+              "tag": "Recent Notes",
+              "isConverted": true,
+              "originalPath": "notes/rmipr/recent-notes/rm-ipr-unit5.pptx"
             }
           ]
         },
@@ -4563,9 +4667,9 @@ window.SEM5_DATA = {
     ]
   },
   "meta": {
-    "totalFiles": 210,
-    "totalSize": "214.7 MB",
-    "totalSizeBytes": 225177930,
+    "totalFiles": 218,
+    "totalSize": "222.3 MB",
+    "totalSizeBytes": 233084877,
     "lastUpdated": "2026-10-10",
     "academicYear": "2026–2027",
     "semester": "Semester V",

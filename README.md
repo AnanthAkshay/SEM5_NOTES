@@ -134,16 +134,16 @@ This study website consolidates materials into an intuitive web interface with:
 
 | Course Code | Subject Name | Type | Coordinator | Scope Portion | Registered Files & Size | Notes, PYQ & Handwritten Status |
 |---|---|---|---|---|---|---|
-| `24IS53` | **Computer Networks** | PCC | Suresh Kumar K R | Units 1–5 (Complete Syllabus) | **22 files** · 30.2 MB | **Complete (Units 1–5):** Units 1–5 Interactive Illustrated Notes (with 2023–2026 PYQs), 20 Solved PYQs, 6 Vector Handwritten Notebooks, Recent Notes (Units 1–3 decks) |
+| `24IS53` | **Computer Networks** | PCC | Suresh Kumar K R | Units 1–5 (Complete Syllabus) | **22 files** · 33.3 MB | **Complete (Units 1–5):** Units 1–5 Interactive Illustrated Notes (with exact Forouzan/Unit PPT diagrams &amp; 2023–2026 PYQs), 20 Solved PYQs, 6 Vector Handwritten Notebooks, Recent Notes (Units 1–3 decks) |
 | `24ISAEC594` | **Frontend Dev using React JS** | AEC | J R Shruti | Units 1–5 (Complete Syllabus) | **19 files** · 8.4 MB | **Complete (Units 1–5):** Units 1–5 Interactive Illustrated Notes (with JAN 2026 PYQs), 25 Solved PYQs, 6 Vector Handwritten Notebooks, Recent Notes (Units 1–5 decks) |
 | `24ISE552` | **Artificial Intelligence** | PEC | Dr. Jagadeesh Sai D | Units 1–5 (Complete Syllabus) | **27 files** · 27.8 MB | **Complete (Units 1–5):** Units 1–5 Interactive Illustrated Notes (with 2023–2026 PYQs), 22 Solved PYQs, 6 Vector Handwritten Notebooks, Recent Notes (Units 1–5 decks) |
-| `24IS52` | **Software Engineering** | IPCC | Dr. Krishna Raj RM | Units 1–5 (Complete Syllabus) | **26 files** · 12.0 MB | **Complete (Units 1–5):** Units 1–5 Interactive Illustrated Notes (with 2023–2026 PYQs), Important Questions PPT Answers, 20 Solved PYQs, 6 Vector Handwritten Notebooks, Recent Notes (Units 1–2 decks), Agile Lab Manual |
-| `24IS51` | **Machine Learning** | PCC | Dr. Sumana M | Units 1–5 (Complete Syllabus) | **37 files** · 21.6 MB | **Complete (Units 1–5):** Units 1–5 Interactive Illustrated Notes (with 2023–2026 PYQs), 20 Solved PYQs, 6 Vector Handwritten Notebooks, Recent Notes (Ch 2–5 decks), Lab Notebooks |
-| `24AL58` | **Research Methodology & IPR** | HSMC | Dr. Anitha P | Units 1–5 (Complete Syllabus) | **37 files** · 14.9 MB | **Complete (Units 1–5):** Units 1–5 Interactive Illustrated Notes (with 2022–2026 Z/t/ANOVA PYQs), 23 Solved PYQs, 6 Vector Handwritten Notebooks, Recent Notes (Units 1–3 decks + Numericals PDF) |
+| `24IS52` | **Software Engineering** | IPCC | Dr. Krishna Raj RM | Units 1–5 (Complete Syllabus) | **32 files** · 13.9 MB | **Complete (Units 1–5):** Units 1–5 Interactive Illustrated Notes (with 2023–2026 PYQs), Important Questions PPT Answers, 20 Solved PYQs, 6 Vector Handwritten Notebooks, Recent Notes (Units 1–5 decks, Ch 1–9 &amp; 22–23), Agile Lab Manual |
+| `24IS51` | **Machine Learning** | PCC | Dr. Sumana M | Units 1–5 (Complete Syllabus) | **37 files** · 21.6 MB | **Complete (Units 1–5):** Units 1–5 Interactive Illustrated Notes (with 2023–2026 PYQs), 20 Solved PYQs, 6 Vector Handwritten Notebooks, Recent Notes (Ch 2–5 decks across Units 1–3), Lab Notebooks |
+| `24AL58` | **Research Methodology & IPR** | HSMC | Dr. Anitha P | Units 1–5 (Complete Syllabus) | **39 files** · 17.4 MB | **Complete (Units 1–5):** Units 1–5 Interactive Illustrated Notes (with 2022–2026 Z/t/ANOVA PYQs), 23 Solved PYQs, 6 Vector Handwritten Notebooks, Recent Notes (Units 1–5 decks + Numericals PDF) |
 | `24HS510` | **Environmental Studies** | NCMC | Dr. H U Raghavendra / Faculty | Units 1–5 (Complete Syllabus) | **24 files** · 12.0 MB | **Complete (Units 1–5):** Units 1–5 Interactive Illustrated Notes (with 2024–2026 PYQs), 25 Solved PYQs, 6 Vector Handwritten Notebooks, Recent Notes (Units 1–2 decks) |
-| `24IS54` | **Theory of Computation** | PCC | Dr. Rajeshwari S B | Units 1–5 (Complete Syllabus) | **18 files** · 87.9 MB | **Complete (Units 1–5):** Units 1–5 Interactive Illustrated Notes (with 2024–2026 PYQs), 20 Solved PYQs, 6 Vector Handwritten Notebooks, Recent Notes (Complete Course Notebook &amp; Oken PDF) |
+| `24IS54` | **Theory of Computation** | PCC | Dr. Rajeshwari S B | Units 1–5 (Complete Syllabus) | **18 files** · 87.9 MB | **Complete (Units 1–5):** Units 1–5 Interactive Illustrated Notes (with 2024–2026 PYQs), 20 Solved PYQs, 6 Vector Handwritten Notebooks, Recent Notes (Complete Units 1–5 Course Notebook &amp; Oken PDF at top) |
 
-**Total Registry**: **210 registered files** across 8 subjects (**214.7 MB** total), **599 indexed search items**, **40 illustrated unit pages** & **48 vector handwritten PDFs**.
+**Total Registry**: **218 registered files** across 8 subjects (**222.3 MB** total), **607 indexed search items**, **40 illustrated unit pages** & **48 vector handwritten PDFs**.
 
 ---
 
@@ -163,8 +163,8 @@ SEM5_NOTES/
 │   ├── app.js              # Application controller, hash router, global search, and progress storage (v4)
 │   └── notes.js            # Interactive notes engine (TOC scrollspy, collapsibles, copy buttons)
 ├── data/
-│   ├── subjects.js         # Single source of truth (210 files, V Sem Scheme, subjects, labs, timetables)
-│   ├── notes-index.json    # Compact global search index for all 599 searchable entries
+│   ├── subjects.js         # Single source of truth (218 files, V Sem Scheme, subjects, labs, timetables)
+│   ├── notes-index.json    # Compact global search index for all 607 searchable entries
 │   └── notes-index.js      # Offline fallback search index wrapper for file:// protocols
 ├── scripts/
 │   ├── sync_subjects_from_folders.py  # Synchronizes data/subjects.js strictly with HTML + Handwritten + Recent Notes

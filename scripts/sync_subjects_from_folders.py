@@ -53,8 +53,8 @@ RECENT_NOTES_REGISTRY = {
             'tag': "Recent Notes"
         },
         'ml-ch4-similarity-based-learning.pdf': {
-            'unit': 2,
-            'title': "Unit 2 - Chapter 4: Similarity-Based Learning & k-NN",
+            'unit': 3,
+            'title': "Unit 3 - Chapter 4: Similarity-Based Learning & k-NN",
             'tag': "Recent Notes"
         },
         'ml-ch5-regression-analysis-detailed.pdf': {
@@ -98,6 +98,36 @@ RECENT_NOTES_REGISTRY = {
             'unit': 2,
             'title': "Unit 2 - System Modeling (Context, Interaction, Structural, Behavioral)",
             'tag': "Recent Notes"
+        },
+        'unit-3-2.pdf': {
+            'unit': 3,
+            'title': "Unit 3 - Chapter 6: Architectural Design",
+            'tag': "Recent Notes"
+        },
+        'unit-3-1.pdf': {
+            'unit': 3,
+            'title': "Unit 3 - Chapter 7: Design and Implementation",
+            'tag': "Recent Notes"
+        },
+        'unit-4-1.pdf': {
+            'unit': 4,
+            'title': "Unit 4 - Chapter 8: Software Testing",
+            'tag': "Recent Notes"
+        },
+        'unit-4-2.pdf': {
+            'unit': 4,
+            'title': "Unit 4 - Chapter 9: Software Evolution",
+            'tag': "Recent Notes"
+        },
+        'unit-5-1.pdf': {
+            'unit': 5,
+            'title': "Unit 5 - Chapter 22: Project Management",
+            'tag': "Recent Notes"
+        },
+        'unit-5-2.pdf': {
+            'unit': 5,
+            'title': "Unit 5 - Chapter 23: Project Planning",
+            'tag': "Recent Notes"
         }
     },
     'cn': {
@@ -119,13 +149,13 @@ RECENT_NOTES_REGISTRY = {
     },
     'toc': {
         'toc-notes-complete.pdf': {
-            'unit': 1,
+            'unit': 'Units 1–5',
             'title': "Theory of Computation Complete Course Notebook",
             'tag': "Recent Notes",
             'coverageTag': "Covers Units 1–5"
         },
         'toc-notes-oken.pdf': {
-            'unit': 1,
+            'unit': 'Units 1–5',
             'title': "Theory of Computation Handwritten Class Notebook (Part 2)",
             'tag': "Recent Notes",
             'coverageTag': "Covers Units 1–5"
@@ -177,6 +207,16 @@ RECENT_NOTES_REGISTRY = {
         'rm-ipr-unit3-numericals.pdf': {
             'unit': 3,
             'title': "Unit 3 - Hypothesis Testing Numerical Problems (Z, t, Chi-Square)",
+            'tag': "Recent Notes"
+        },
+        'rm-ipr-unit4.pdf': {
+            'unit': 4,
+            'title': "Unit 4 - IPR Forms, TRIPS, PCT & Patent Filing Procedures",
+            'tag': "Recent Notes"
+        },
+        'rm-ipr-unit5.pdf': {
+            'unit': 5,
+            'title': "Unit 5 - Industrial Designs, Trademarks, Copyrights & Remedies",
             'tag': "Recent Notes"
         }
     },
@@ -349,6 +389,53 @@ def sync_subjects():
 
         in_scope_units = s_scope.get('in_scope_units', [1, 2])
         units_list = []
+        recent_dict = RECENT_NOTES_REGISTRY.get(sid, {})
+
+        def build_recent_entry(r_file, r_info):
+            r_rel = f"notes/{sid}/recent-notes/{r_file}"
+            r_full = os.path.join(REPO_ROOT, r_rel)
+            if not os.path.exists(r_full):
+                return None
+            sz = os.path.getsize(r_full)
+            sz_fmt = f"{sz / 1024:.0f} KB" if sz < 1024 * 1024 else f"{sz / (1024 * 1024):.1f} MB"
+            file_id = re.sub(r'[^a-z0-9]+', '-', r_file.lower()).strip('-')
+            f_entry = {
+                'id': f"{sid}-{file_id}",
+                'title': r_info['title'],
+                'originalName': r_file,
+                'path': r_rel,
+                'type': 'pdf',
+                'sizeBytes': sz,
+                'size': sz_fmt,
+                'tag': r_info.get('tag', 'Recent Notes')
+            }
+            if 'coverageTag' in r_info:
+                f_entry['coverageTag'] = r_info['coverageTag']
+            if 'scopeTag' in r_info:
+                f_entry['scopeTag'] = r_info['scopeTag']
+            for src_ext in ['.pptx', '.docx', '.ppt', '.doc']:
+                if os.path.exists(r_full.replace('.pdf', src_ext)):
+                    f_entry['isConverted'] = True
+                    f_entry['originalPath'] = r_rel.replace('.pdf', src_ext)
+                    break
+            return f_entry
+
+        # --- 0. Course-Wide Complete Notes (Units 1–5, shown at the very top) ---
+        course_wide_files = []
+        for r_file, r_info in recent_dict.items():
+            if r_info.get('unit') == 'Units 1–5':
+                entry = build_recent_entry(r_file, r_info)
+                if entry:
+                    course_wide_files.append(entry)
+        if course_wide_files:
+            course_wide_files.sort(key=lambda x: natural_sort_key(x['title']))
+            units_list.append({
+                'unitNumber': 'Units 1–5',
+                'title': 'Complete Course Notebooks (All Units 1–5)',
+                'topics': 'Course-wide handwritten notebooks covering the complete Units 1–5 syllabus.',
+                'isPractice': False,
+                'files': course_wide_files
+            })
 
         # --- A. In-Scope Numeric Units (Unit 1, Unit 2, Unit 3 where in CIE-1 scope) ---
         for u_num in in_scope_units:
@@ -407,44 +494,12 @@ def sync_subjects():
                 unit_data['files'].append(hw_meta)
 
             # 3. Recent Notes (THIRD - only files from subject's recent-notes folder assigned to this unit)
-            recent_dict = RECENT_NOTES_REGISTRY.get(sid, {})
             recent_for_unit = []
             for r_file, r_info in recent_dict.items():
                 if r_info.get('unit') == u_num:
-                    r_rel = f"notes/{sid}/recent-notes/{r_file}"
-                    r_full = os.path.join(REPO_ROOT, r_rel)
-                    if os.path.exists(r_full):
-                        sz = os.path.getsize(r_full)
-                        sz_fmt = f"{sz / 1024:.0f} KB" if sz < 1024 * 1024 else f"{sz / (1024 * 1024):.1f} MB"
-                        
-                        file_id = re.sub(r'[^a-z0-9]+', '-', r_file.lower()).strip('-')
-                        file_id = f"{sid}-{file_id}"
-                        
-                        f_entry = {
-                            'id': file_id,
-                            'title': r_info['title'],
-                            'originalName': r_file,
-                            'path': r_rel,
-                            'type': 'pdf',
-                            'sizeBytes': sz,
-                            'size': sz_fmt,
-                            'tag': r_info.get('tag', 'Recent Notes')
-                        }
-
-                        if 'coverageTag' in r_info:
-                            f_entry['coverageTag'] = r_info['coverageTag']
-                        if 'scopeTag' in r_info:
-                            f_entry['scopeTag'] = r_info['scopeTag']
-
-                        # Check if converted from pptx or docx
-                        for src_ext in ['.pptx', '.docx', '.ppt', '.doc']:
-                            src_cand = r_full.replace('.pdf', src_ext)
-                            if os.path.exists(src_cand):
-                                f_entry['isConverted'] = True
-                                f_entry['originalPath'] = r_rel.replace('.pdf', src_ext)
-                                break
-
-                        recent_for_unit.append(f_entry)
+                    entry = build_recent_entry(r_file, r_info)
+                    if entry:
+                        recent_for_unit.append(entry)
 
             # Natural sort recent notes by title
             recent_for_unit.sort(key=lambda x: natural_sort_key(x['title']))
