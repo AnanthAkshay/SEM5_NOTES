@@ -532,13 +532,13 @@
     if (!cnLab && !mlLab) return null;
     return {
       id: 'lab',
-      code: 'ISL57 · ISL56',
+      code: 'ISL56 · ISL57',
       shortName: 'LABS',
       name: 'Laboratory Courses',
       credits: '0:0:2',
       coordinator: 'Charunayana V · Dr. Mydhili K Nair',
       contactHours: '30P (2 Labs)',
-      description: 'Computer Networks Lab (ISL57) · Machine Learning Lab (ISL56) — choose your lab on the next page.',
+      description: 'Machine Learning Lab (ISL56) · Computer Networks Lab (ISL57) — choose your lab on the next page.',
       tags: ['Core', 'PCC Laboratory'],
       isCombinedLabHub: true,
       cnLab,
