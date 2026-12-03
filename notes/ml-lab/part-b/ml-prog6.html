@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Program 6: Spambase Email Filtering: Naive Bayes &amp; Gaussian Naive Bayes | ML Lab (ISL56) | SEM 5 ISE</title>
+  <script>
+    (function() {
+      var saved = localStorage.getItem('sem5_theme_v1');
+      var theme = saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/notes.css">
+  <style>
+    a.pill-action-btn {
+      text-decoration: none;
+    }
+    .dataset-pill-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      padding: 1rem 1.2rem;
+      border-radius: 14px;
+      background-color: var(--surface-alt);
+      border: 1px solid var(--border);
+      margin-top: 1.15rem;
+    }
+    .dataset-pill-card .ds-actions {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to program code</a>
+  <div id="reading-progress-bar" role="progressbar" aria-label="Reading progress" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+
+  <header class="notes-topbar">
+    <div class="notes-topbar-inner">
+      <div class="topbar-left">
+        <a href="../../../index.html#subject/ml-lab" class="back-btn" title="Return to ML Lab (ISL56)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+          <span>ISL56 Overview</span>
+        </a>
+        <nav class="breadcrumb-trail" aria-label="Breadcrumbs">
+          <span class="breadcrumb-sep">/</span>
+          <a href="../../../index.html#subject/ml-lab">ML Lab</a>
+          <span class="breadcrumb-sep">/</span>
+          <span class="breadcrumb-current">Part B &middot; Program 6</span>
+        </nav>
+      </div>
+
+      <div class="topbar-right">
+        <a href="ml-prog6.ipynb" download class="pill-action-btn" title="Download Jupyter Notebook (.ipynb)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          <span>.IPYNB</span>
+        </a>
+
+        <a href="../datasets/spambase.csv" download class="pill-action-btn" title="Download Main Dataset">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          <span>DATASET</span>
+        </a>
+
+        <button id="mark-done-btn" class="pill-action-btn" data-file-id="ml-lab-ml-prog6-html" title="Mark program as studied">
+          <svg class="check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span>MARK AS DONE</span>
+        </button>
+
+        <button id="print-btn" class="pill-action-btn" title="Print or Save as PDF">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+          <span class="btn-label-desktop">PRINT</span>
+        </button>
+
+        <button id="theme-toggle-btn" class="pill-action-btn icon-only" aria-label="Switch Theme" title="Toggle Dark/Light Mode">
+          <span id="theme-icon"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-toc-bar">
+    <button id="mobile-toc-btn" class="mobile-toc-pill" aria-expanded="false" aria-controls="notes-sidebar">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      <span>On this page</span>
+      <span class="toc-badge">Program 6</span>
+    </button>
+  </div>
+
+  <div class="notes-container">
+    <aside class="notes-sidebar" id="notes-sidebar" aria-label="Program outline">
+      <div class="sidebar-header">
+        <span class="sidebar-label">Program 6 contents</span>
+        <button id="close-toc-btn" class="close-toc-btn" aria-label="Close Table of Contents">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <nav class="toc-nav" id="toc-nav">
+        <ol class="toc-list">
+          <li class="toc-item"><a href="#hero" class="toc-link">Problem &amp; Dataset</a></li><li class="toc-item"><a href="#concept" class="toc-link">Key Idea &amp; Pipeline</a></li><li class="toc-item"><a href="#step-1" class="toc-link">1. Load Spambase Dataset &amp; Inspect Class Distribution</a></li><li class="toc-item"><a href="#step-2" class="toc-link">2. Part (a) — Word Frequency, Char Frequency &amp; Capital Run Plots</a></li><li class="toc-item"><a href="#step-3" class="toc-link">3. Part (b &amp; c) — Train Multinomial NB &amp; Gaussian NB + Evaluate</a></li><li class="toc-item"><a href="#results" class="toc-link">Verified Sample Output</a></li><li class="toc-item"><a href="#full-script" class="toc-link">Full Single-Cell Script</a></li>
+        </ol>
+      </nav>
+    </aside>
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <main class="notes-main" id="main-content">
+      <header class="notes-header-card" id="hero">
+        <div class="header-mono-label">ISL56 &middot; PART B &middot; PROGRAM 6 OF 9</div>
+        <h1 class="notes-headline">Spambase Email Filtering: Naive Bayes &amp; Gaussian Naive Bayes</h1>
+        <div class="syllabus-card">
+          <div class="syllabus-header-row">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+            <span>OFFICIAL SYLLABUS QUESTION</span>
+          </div>
+          <ul class="syllabus-list">
+            <li>(a) Analyze and visualize the dataset to understand the distribution and characteristics of spam-related features such as word frequency, character frequency, and capital run length.</li>
+<li>(b) Build a classification model using Naive Bayes and apply a variant approach using Gaussian Naive Bayes.</li>
+<li>(c) Evaluate and interpret the model performance using Accuracy, Precision, Recall, and F1-score metrics.</li>
+          </ul>
+        </div>
+        <div class="dataset-pill-card">
+          <div>
+            <strong>Main Dataset:</strong> <code>spambase.csv</code>
+            <div style="font-size:12.5px; color:var(--ink-muted); margin-top:2px;">1.06 MB · 4,601 emails × 58 features</div>
+          </div>
+          <div class="ds-actions">
+            <a href="../datasets/spambase.csv" download class="pill-action-btn" style="background:var(--green); color:#fff; border-color:var(--green);">Download Dataset</a>
+            <a href="ml-prog6.ipynb" download class="pill-action-btn">Download .IPYNB</a>
+            <a href="https://archive.ics.uci.edu/ml/datasets/spambase" target="_blank" rel="noopener noreferrer" class="pill-action-btn">UCI Page &nearr;</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="notes-section" id="concept">
+        <span class="section-number">&sect; Overview</span>
+        <h2 class="section-title">Key Idea &amp; Pipeline Overview</h2>
+        <p>Each row records 48 keyword frequencies (<code>word_freq_*</code>), 6 special-character frequencies (<code>!</code>, <code>$</code>, etc.), and 3 capital-letter run-length statistics. Multinomial Naive Bayes (frequency-based) is compared with Gaussian Naive Bayes (normal distribution per continuous feature).</p>
+      </section>
+
+      
+      <section class="notes-section" id="step-1">
+        <span class="section-number">&sect; 1</span>
+        <h2 class="section-title">1. Load Spambase Dataset &amp; Inspect Class Distribution</h2>
+        <p>Read <code>spambase.csv</code>, separate 57 continuous email statistics from the binary <code>Class</code> target (<code>0 = Non-Spam</code>, <code>1 = Spam</code>).</p>
+        <div class="code-block-wrap">
+          <div class="code-header">
+            <span>python &middot; ml-prog6.py</span>
+            <button type="button" class="copy-code-btn">COPY</button>
+          </div>
+          <pre><code class="language-python"># Program 6: Spambase Classification - Multinomial NB vs Gaussian NB
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+from sklearn.model_selection import train_test_split
+from sklearn.naive_bayes import MultinomialNB, GaussianNB
+from sklearn.metrics import (
+    accuracy_score, precision_score, recall_score,
+    f1_score, classification_report
+)
+
+data = pd.read_csv(&quot;spambase.csv&quot;)
+X = data.iloc[:, :-1]
+y = data.iloc[:, -1]
+
+print(&quot;Dataset Shape:&quot;, data.shape)
+print(&quot;Class Counts:\n&quot;, y.value_counts())
+
+plt.figure(figsize=(5, 4))
+sns.countplot(x=y)
+plt.title(&quot;Email Distribution (0 = Non-Spam, 1 = Spam)&quot;)
+plt.tight_layout()
+plt.show()</code></pre>
+        </div>
+      </section>
+      <section class="notes-section" id="step-2">
+        <span class="section-number">&sect; 2</span>
+        <h2 class="section-title">2. Part (a) — Word Frequency, Char Frequency &amp; Capital Run Plots</h2>
+        <p>Plot the top 10 highest-mean word frequencies, all 6 character symbol frequencies, and boxplots of capital run-length features split by Spam vs Non-Spam.</p>
+        <div class="code-block-wrap">
+          <div class="code-header">
+            <span>python &middot; ml-prog6.py</span>
+            <button type="button" class="copy-code-btn">COPY</button>
+          </div>
+          <pre><code class="language-python"># Top 10 word frequency features
+X.iloc[:, :48].mean().sort_values(ascending=False).head(10).plot(
+    kind=&quot;bar&quot;, figsize=(9, 4), title=&quot;Top 10 Word Frequency Features&quot;
+)
+plt.ylabel(&quot;Mean % Frequency&quot;)
+plt.tight_layout()
+plt.show()
+
+# 6 Special character frequency averages
+X.iloc[:, 48:54].mean().plot(
+    kind=&quot;bar&quot;, figsize=(7, 4), title=&quot;Character Frequency Distribution&quot;
+)
+plt.ylabel(&quot;Mean % Frequency&quot;)
+plt.tight_layout()
+plt.show()
+
+# Capital run-length boxplots (columns 54, 55, 56)
+cap = X.iloc[:, 54:57].copy()
+cap[&quot;Label&quot;] = y.map({0: &quot;Non-Spam&quot;, 1: &quot;Spam&quot;})
+fig, axes = plt.subplots(1, 3, figsize=(12, 4))
+for idx, col in enumerate(cap.columns[:3]):
+    sns.boxplot(x=&quot;Label&quot;, y=col, data=cap, showfliers=False, ax=axes[idx])
+    axes[idx].set_title(col)
+plt.tight_layout()
+plt.show()</code></pre>
+        </div>
+      </section>
+      <section class="notes-section" id="step-3">
+        <span class="section-number">&sect; 3</span>
+        <h2 class="section-title">3. Part (b &amp; c) — Train Multinomial NB &amp; Gaussian NB + Evaluate</h2>
+        <p>Fit both base <code>MultinomialNB</code> and continuous <code>GaussianNB</code> and compare Accuracy, Precision, Recall, and F1-Score.</p>
+        <div class="code-block-wrap">
+          <div class="code-header">
+            <span>python &middot; ml-prog6.py</span>
+            <button type="button" class="copy-code-btn">COPY</button>
+          </div>
+          <pre><code class="language-python">X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42, stratify=y
+)
+
+# 1. Base Naive Bayes (MultinomialNB)
+mnb = MultinomialNB()
+mnb.fit(X_train, y_train)
+m_pred = mnb.predict(X_test)
+
+# 2. Variant: Gaussian Naive Bayes
+gnb = GaussianNB()
+gnb.fit(X_train, y_train)
+g_pred = gnb.predict(X_test)
+
+summary = pd.DataFrame([
+    {
+        &quot;Model&quot;: &quot;Multinomial Naive Bayes&quot;,
+        &quot;Accuracy&quot;: accuracy_score(y_test, m_pred),
+        &quot;Precision&quot;: precision_score(y_test, m_pred),
+        &quot;Recall&quot;: recall_score(y_test, m_pred),
+        &quot;F1&quot;: f1_score(y_test, m_pred)
+    },
+    {
+        &quot;Model&quot;: &quot;Gaussian Naive Bayes&quot;,
+        &quot;Accuracy&quot;: accuracy_score(y_test, g_pred),
+        &quot;Precision&quot;: precision_score(y_test, g_pred),
+        &quot;Recall&quot;: recall_score(y_test, g_pred),
+        &quot;F1&quot;: f1_score(y_test, g_pred)
+    }
+])
+print(&quot;\nSPAMBASE MODEL COMPARISON:&quot;)
+print(summary.round(4))
+print(&quot;\nGaussian NB Report:\n&quot;, classification_report(y_test, g_pred))</code></pre>
+        </div>
+      </section>
+
+      <section class="notes-section" id="results">
+        <span class="section-number">&sect; Results</span>
+        <h2 class="section-title">Verified Sample Output &amp; Interpretation</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Model</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1-Score</th></tr></thead>
+            <tbody><tr><td>Multinomial Naive Bayes</td><td>0.7763</td><td>0.7199</td><td>0.7080</td><td>0.7139</td></tr>
+<tr><td>Gaussian Naive Bayes</td><td>0.8339</td><td>0.7178</td><td>0.9532</td><td>0.8189</td></tr></tbody>
+          </table>
+        </div>
+        <div class="callout callout-def" style="margin-top:1.1rem;">
+          <span class="callout-label">Interpretation for Lab Record &amp; Viva</span>
+          <p>Gaussian Naive Bayes outperforms Multinomial NB cleanly (83.4% vs 77.6% accuracy; 95.3% recall) because Spambase attributes are continuous percentage densities and multi-digit capital run lengths rather than raw integer token counts.</p>
+        </div>
+      </section>
+
+      <section class="notes-section" id="full-script">
+        <span class="section-number">&sect; Full Code</span>
+        <h2 class="section-title">Complete Single-Cell Script (Ready to Copy)</h2>
+        <p>Copy the complete script below and place <code>spambase.csv</code> in the same directory to execute end-to-end:</p>
+        <div class="code-block-wrap">
+          <div class="code-header">
+            <span>python &middot; complete ml-prog6.py</span>
+            <button type="button" class="copy-code-btn">COPY ALL</button>
+          </div>
+          <pre><code class="language-python"># Program 6: Spambase Classification - Multinomial NB vs Gaussian NB
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+from sklearn.model_selection import train_test_split
+from sklearn.naive_bayes import MultinomialNB, GaussianNB
+from sklearn.metrics import (
+    accuracy_score, precision_score, recall_score,
+    f1_score, classification_report
+)
+
+data = pd.read_csv(&quot;spambase.csv&quot;)
+X = data.iloc[:, :-1]
+y = data.iloc[:, -1]
+
+print(&quot;Dataset Shape:&quot;, data.shape)
+print(&quot;Class Counts:\n&quot;, y.value_counts())
+
+plt.figure(figsize=(5, 4))
+sns.countplot(x=y)
+plt.title(&quot;Email Distribution (0 = Non-Spam, 1 = Spam)&quot;)
+plt.tight_layout()
+plt.show()
+
+# Top 10 word frequency features
+X.iloc[:, :48].mean().sort_values(ascending=False).head(10).plot(
+    kind=&quot;bar&quot;, figsize=(9, 4), title=&quot;Top 10 Word Frequency Features&quot;
+)
+plt.ylabel(&quot;Mean % Frequency&quot;)
+plt.tight_layout()
+plt.show()
+
+# 6 Special character frequency averages
+X.iloc[:, 48:54].mean().plot(
+    kind=&quot;bar&quot;, figsize=(7, 4), title=&quot;Character Frequency Distribution&quot;
+)
+plt.ylabel(&quot;Mean % Frequency&quot;)
+plt.tight_layout()
+plt.show()
+
+# Capital run-length boxplots (columns 54, 55, 56)
+cap = X.iloc[:, 54:57].copy()
+cap[&quot;Label&quot;] = y.map({0: &quot;Non-Spam&quot;, 1: &quot;Spam&quot;})
+fig, axes = plt.subplots(1, 3, figsize=(12, 4))
+for idx, col in enumerate(cap.columns[:3]):
+    sns.boxplot(x=&quot;Label&quot;, y=col, data=cap, showfliers=False, ax=axes[idx])
+    axes[idx].set_title(col)
+plt.tight_layout()
+plt.show()
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42, stratify=y
+)
+
+# 1. Base Naive Bayes (MultinomialNB)
+mnb = MultinomialNB()
+mnb.fit(X_train, y_train)
+m_pred = mnb.predict(X_test)
+
+# 2. Variant: Gaussian Naive Bayes
+gnb = GaussianNB()
+gnb.fit(X_train, y_train)
+g_pred = gnb.predict(X_test)
+
+summary = pd.DataFrame([
+    {
+        &quot;Model&quot;: &quot;Multinomial Naive Bayes&quot;,
+        &quot;Accuracy&quot;: accuracy_score(y_test, m_pred),
+        &quot;Precision&quot;: precision_score(y_test, m_pred),
+        &quot;Recall&quot;: recall_score(y_test, m_pred),
+        &quot;F1&quot;: f1_score(y_test, m_pred)
+    },
+    {
+        &quot;Model&quot;: &quot;Gaussian Naive Bayes&quot;,
+        &quot;Accuracy&quot;: accuracy_score(y_test, g_pred),
+        &quot;Precision&quot;: precision_score(y_test, g_pred),
+        &quot;Recall&quot;: recall_score(y_test, g_pred),
+        &quot;F1&quot;: f1_score(y_test, g_pred)
+    }
+])
+print(&quot;\nSPAMBASE MODEL COMPARISON:&quot;)
+print(summary.round(4))
+print(&quot;\nGaussian NB Report:\n&quot;, classification_report(y_test, g_pred))</code></pre>
+        </div>
+      </section>
+
+      <footer class="unit-nav-footer">
+        <a href="ml-prog5.html" class="nav-arrow-btn"><span class="nav-arrow-sub">&larr; Previous</span><span class="nav-arrow-title">Program 5</span></a>
+        <a href="../../../index.html#subject/ml-lab" class="nav-arrow-btn nav-back-center" style="text-align:center;">
+          <span class="nav-arrow-sub">Lab Portal</span>
+          <span class="nav-arrow-title">All ML Lab Programs</span>
+        </a>
+        <a href="ml-prog7.html" class="nav-arrow-btn" style="text-align:right;"><span class="nav-arrow-sub">Next &rarr;</span><span class="nav-arrow-title">Program 7</span></a>
+      </footer>
+    </main>
+  </div>
+
+  <script src="../../../js/notes.js"></script>
+</body>
+</html>

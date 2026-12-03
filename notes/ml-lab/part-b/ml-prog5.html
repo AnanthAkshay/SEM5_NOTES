@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Program 5: Human Activity Recognition: Random Forest &amp; Extra Trees | ML Lab (ISL56) | SEM 5 ISE</title>
+  <script>
+    (function() {
+      var saved = localStorage.getItem('sem5_theme_v1');
+      var theme = saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/notes.css">
+  <style>
+    a.pill-action-btn {
+      text-decoration: none;
+    }
+    .dataset-pill-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      padding: 1rem 1.2rem;
+      border-radius: 14px;
+      background-color: var(--surface-alt);
+      border: 1px solid var(--border);
+      margin-top: 1.15rem;
+    }
+    .dataset-pill-card .ds-actions {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to program code</a>
+  <div id="reading-progress-bar" role="progressbar" aria-label="Reading progress" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+
+  <header class="notes-topbar">
+    <div class="notes-topbar-inner">
+      <div class="topbar-left">
+        <a href="../../../index.html#subject/ml-lab" class="back-btn" title="Return to ML Lab (ISL56)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+          <span>ISL56 Overview</span>
+        </a>
+        <nav class="breadcrumb-trail" aria-label="Breadcrumbs">
+          <span class="breadcrumb-sep">/</span>
+          <a href="../../../index.html#subject/ml-lab">ML Lab</a>
+          <span class="breadcrumb-sep">/</span>
+          <span class="breadcrumb-current">Part B &middot; Program 5</span>
+        </nav>
+      </div>
+
+      <div class="topbar-right">
+        <a href="ml-prog5.ipynb" download class="pill-action-btn" title="Download Jupyter Notebook (.ipynb)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          <span>.IPYNB</span>
+        </a>
+
+        <a href="../datasets/har-smartphones-dataset.zip" download class="pill-action-btn" title="Download Main Dataset">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          <span>DATASET</span>
+        </a>
+
+        <button id="mark-done-btn" class="pill-action-btn" data-file-id="ml-lab-ml-prog5-html" title="Mark program as studied">
+          <svg class="check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span>MARK AS DONE</span>
+        </button>
+
+        <button id="print-btn" class="pill-action-btn" title="Print or Save as PDF">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+          <span class="btn-label-desktop">PRINT</span>
+        </button>
+
+        <button id="theme-toggle-btn" class="pill-action-btn icon-only" aria-label="Switch Theme" title="Toggle Dark/Light Mode">
+          <span id="theme-icon"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-toc-bar">
+    <button id="mobile-toc-btn" class="mobile-toc-pill" aria-expanded="false" aria-controls="notes-sidebar">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      <span>On this page</span>
+      <span class="toc-badge">Program 5</span>
+    </button>
+  </div>
+
+  <div class="notes-container">
+    <aside class="notes-sidebar" id="notes-sidebar" aria-label="Program outline">
+      <div class="sidebar-header">
+        <span class="sidebar-label">Program 5 contents</span>
+        <button id="close-toc-btn" class="close-toc-btn" aria-label="Close Table of Contents">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <nav class="toc-nav" id="toc-nav">
+        <ol class="toc-list">
+          <li class="toc-item"><a href="#hero" class="toc-link">Problem &amp; Dataset</a></li><li class="toc-item"><a href="#concept" class="toc-link">Key Idea &amp; Pipeline</a></li><li class="toc-item"><a href="#step-1" class="toc-link">1. Load HAR Train/Test Sensor Files Directly from ZIP</a></li><li class="toc-item"><a href="#step-2" class="toc-link">2. Part (a) — Activity Distribution &amp; Sensor Feature Plots</a></li><li class="toc-item"><a href="#step-3" class="toc-link">3. Part (b &amp; c) — Random Forest vs Extra Trees (Accuracy &amp; Macro-F1)</a></li><li class="toc-item"><a href="#results" class="toc-link">Verified Sample Output</a></li><li class="toc-item"><a href="#full-script" class="toc-link">Full Single-Cell Script</a></li>
+        </ol>
+      </nav>
+    </aside>
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <main class="notes-main" id="main-content">
+      <header class="notes-header-card" id="hero">
+        <div class="header-mono-label">ISL56 &middot; PART B &middot; PROGRAM 5 OF 9</div>
+        <h1 class="notes-headline">Human Activity Recognition: Random Forest &amp; Extra Trees</h1>
+        <div class="syllabus-card">
+          <div class="syllabus-header-row">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+            <span>OFFICIAL SYLLABUS QUESTION</span>
+          </div>
+          <ul class="syllabus-list">
+            <li>(a) Analyze and visualize the dataset to explore feature distributions and relationships among activity-related attributes.</li>
+<li>(b) Build a classification model using Random Forest and apply a variant approach using Extra Trees Classifier.</li>
+<li>(c) Evaluate and interpret the model performance using Accuracy and Macro-F1 Score metrics.</li>
+          </ul>
+        </div>
+        <div class="dataset-pill-card">
+          <div>
+            <strong>Main Dataset:</strong> <code>har-smartphones-dataset.zip</code>
+            <div style="font-size:12.5px; color:var(--ink-muted); margin-top:2px;">26.8 MB ZIP · 10,299 instances × 561 sensor features (6 activities)</div>
+          </div>
+          <div class="ds-actions">
+            <a href="../datasets/har-smartphones-dataset.zip" download class="pill-action-btn" style="background:var(--green); color:#fff; border-color:var(--green);">Download Dataset</a>
+            <a href="ml-prog5.ipynb" download class="pill-action-btn">Download .IPYNB</a>
+            <a href="https://archive.ics.uci.edu/ml/datasets/human+activity+recognition+using+smartphones" target="_blank" rel="noopener noreferrer" class="pill-action-btn">UCI Page &nearr;</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="notes-section" id="concept">
+        <span class="section-number">&sect; Overview</span>
+        <h2 class="section-title">Key Idea &amp; Pipeline Overview</h2>
+        <p>Waist-mounted smartphone accelerometer and gyroscope signals generate 561 time/frequency-domain features across 6 human activities (<code>WALKING</code>, <code>WALKING_UPSTAIRS</code>, <code>WALKING_DOWNSTAIRS</code>, <code>SITTING</code>, <code>STANDING</code>, <code>LAYING</code>). Bagging-based Random Forest is compared with Extra Trees (randomized split thresholds).</p>
+      </section>
+
+      
+      <section class="notes-section" id="step-1">
+        <span class="section-number">&sect; 1</span>
+        <h2 class="section-title">1. Load HAR Train/Test Sensor Files Directly from ZIP</h2>
+        <p>Read the whitespace-separated train/test matrices and activity labels directly from <code>har-smartphones-dataset.zip</code> (no manual extraction required).</p>
+        <div class="code-block-wrap">
+          <div class="code-header">
+            <span>python &middot; ml-prog5.py</span>
+            <button type="button" class="copy-code-btn">COPY</button>
+          </div>
+          <pre><code class="language-python"># Program 5: Human Activity Recognition - Random Forest &amp; Extra Trees
+import zipfile
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+from sklearn.model_selection import train_test_split
+from sklearn.ensemble import RandomForestClassifier, ExtraTreesClassifier
+from sklearn.metrics import accuracy_score, f1_score
+
+with zipfile.ZipFile(&quot;har-smartphones-dataset.zip&quot;) as zf:
+    X_tr = pd.read_csv(zf.open(&quot;train/X_train.txt&quot;), sep=r&quot;\s+&quot;, header=None)
+    X_te = pd.read_csv(zf.open(&quot;test/X_test.txt&quot;), sep=r&quot;\s+&quot;, header=None)
+    y_tr = pd.read_csv(zf.open(&quot;train/y_train.txt&quot;), header=None)
+    y_te = pd.read_csv(zf.open(&quot;test/y_test.txt&quot;), header=None)
+    act = pd.read_csv(zf.open(&quot;activity_labels.txt&quot;), sep=r&quot;\s+&quot;,
+                      header=None, names=[&quot;ID&quot;, &quot;Activity&quot;])
+
+X = pd.concat([X_tr, X_te], ignore_index=True)
+y = pd.concat([y_tr, y_te], ignore_index=True)[0].map(dict(zip(act[&quot;ID&quot;], act[&quot;Activity&quot;])))
+
+print(&quot;Combined Dataset Shape:&quot;, X.shape)
+print(&quot;\nActivity Counts:\n&quot;, y.value_counts())</code></pre>
+        </div>
+      </section>
+      <section class="notes-section" id="step-2">
+        <span class="section-number">&sect; 2</span>
+        <h2 class="section-title">2. Part (a) — Activity Distribution &amp; Sensor Feature Plots</h2>
+        <p>Visualize activity balance, histograms for the top sensor channels, and a 10-feature correlation heatmap.</p>
+        <div class="code-block-wrap">
+          <div class="code-header">
+            <span>python &middot; ml-prog5.py</span>
+            <button type="button" class="copy-code-btn">COPY</button>
+          </div>
+          <pre><code class="language-python"># Class balance plot
+plt.figure(figsize=(8, 4))
+sns.countplot(x=y)
+plt.title(&quot;Smartphone Activity Class Distribution&quot;)
+plt.xticks(rotation=30)
+plt.tight_layout()
+plt.show()
+
+# Histograms of first 5 sensor channels
+X.iloc[:, :5].hist(figsize=(10, 6))
+plt.suptitle(&quot;Sample Accelerometer Feature Distributions&quot;)
+plt.tight_layout()
+plt.show()
+
+# Correlation heatmap for first 10 features
+plt.figure(figsize=(9, 6))
+sns.heatmap(X.iloc[:, :10].corr(), annot=True, fmt=&quot;.2f&quot;, cmap=&quot;coolwarm&quot;)
+plt.title(&quot;First 10 Sensor Features Correlation Heatmap&quot;)
+plt.tight_layout()
+plt.show()</code></pre>
+        </div>
+      </section>
+      <section class="notes-section" id="step-3">
+        <span class="section-number">&sect; 3</span>
+        <h2 class="section-title">3. Part (b &amp; c) — Random Forest vs Extra Trees (Accuracy &amp; Macro-F1)</h2>
+        <p>Train 100-tree Random Forest and 100-tree Extra Trees ensembles on the stratified split and compare Accuracy and Macro-F1.</p>
+        <div class="code-block-wrap">
+          <div class="code-header">
+            <span>python &middot; ml-prog5.py</span>
+            <button type="button" class="copy-code-btn">COPY</button>
+          </div>
+          <pre><code class="language-python">X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42, stratify=y
+)
+
+# 1. Baseline: Random Forest
+rf = RandomForestClassifier(n_estimators=100, random_state=42, n_jobs=-1)
+rf.fit(X_train, y_train)
+rf_pred = rf.predict(X_test)
+rf_acc = accuracy_score(y_test, rf_pred)
+rf_f1 = f1_score(y_test, rf_pred, average=&quot;macro&quot;)
+
+# 2. Variant: Extra Trees Classifier
+et = ExtraTreesClassifier(n_estimators=100, random_state=42, n_jobs=-1)
+et.fit(X_train, y_train)
+et_pred = et.predict(X_test)
+et_acc = accuracy_score(y_test, et_pred)
+et_f1 = f1_score(y_test, et_pred, average=&quot;macro&quot;)
+
+results = pd.DataFrame({
+    &quot;Model&quot;: [&quot;Random Forest (100 trees)&quot;, &quot;Extra Trees (100 trees)&quot;],
+    &quot;Accuracy&quot;: [rf_acc, et_acc],
+    &quot;Macro-F1&quot;: [rf_f1, et_f1]
+})
+print(&quot;\nENSEMBLE PERFORMANCE:&quot;)
+print(results.round(4))
+
+results.set_index(&quot;Model&quot;).plot(kind=&quot;bar&quot;, figsize=(6, 4))
+plt.title(&quot;Random Forest vs Extra Trees on HAR&quot;)
+plt.ylim(0.9, 1.0)
+plt.xticks(rotation=0)
+plt.tight_layout()
+plt.show()</code></pre>
+        </div>
+      </section>
+
+      <section class="notes-section" id="results">
+        <span class="section-number">&sect; Results</span>
+        <h2 class="section-title">Verified Sample Output &amp; Interpretation</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Model (100 Estimators)</th><th>Accuracy</th><th>Macro-F1 Score</th><th>Splitting Strategy</th></tr></thead>
+            <tbody><tr><td>Random Forest Classifier</td><td>0.9801</td><td>0.9800</td><td>Bootstrap + optimal split per subset</td></tr>
+<tr><td>Extra Trees Classifier</td><td>0.9840</td><td>0.9842</td><td>Full sample + random threshold splits</td></tr></tbody>
+          </table>
+        </div>
+        <div class="callout callout-def" style="margin-top:1.1rem;">
+          <span class="callout-label">Interpretation for Lab Record &amp; Viva</span>
+          <p>Extra Trees outperforms Random Forest (98.40% vs 98.01% Accuracy; 0.9842 vs 0.9800 Macro-F1) because randomized split thresholds reduce tree correlation across 561 dense, continuous sensor features.</p>
+        </div>
+      </section>
+
+      <section class="notes-section" id="full-script">
+        <span class="section-number">&sect; Full Code</span>
+        <h2 class="section-title">Complete Single-Cell Script (Ready to Copy)</h2>
+        <p>Copy the complete script below and place <code>har-smartphones-dataset.zip</code> in the same directory to execute end-to-end:</p>
+        <div class="code-block-wrap">
+          <div class="code-header">
+            <span>python &middot; complete ml-prog5.py</span>
+            <button type="button" class="copy-code-btn">COPY ALL</button>
+          </div>
+          <pre><code class="language-python"># Program 5: Human Activity Recognition - Random Forest &amp; Extra Trees
+import zipfile
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+from sklearn.model_selection import train_test_split
+from sklearn.ensemble import RandomForestClassifier, ExtraTreesClassifier
+from sklearn.metrics import accuracy_score, f1_score
+
+with zipfile.ZipFile(&quot;har-smartphones-dataset.zip&quot;) as zf:
+    X_tr = pd.read_csv(zf.open(&quot;train/X_train.txt&quot;), sep=r&quot;\s+&quot;, header=None)
+    X_te = pd.read_csv(zf.open(&quot;test/X_test.txt&quot;), sep=r&quot;\s+&quot;, header=None)
+    y_tr = pd.read_csv(zf.open(&quot;train/y_train.txt&quot;), header=None)
+    y_te = pd.read_csv(zf.open(&quot;test/y_test.txt&quot;), header=None)
+    act = pd.read_csv(zf.open(&quot;activity_labels.txt&quot;), sep=r&quot;\s+&quot;,
+                      header=None, names=[&quot;ID&quot;, &quot;Activity&quot;])
+
+X = pd.concat([X_tr, X_te], ignore_index=True)
+y = pd.concat([y_tr, y_te], ignore_index=True)[0].map(dict(zip(act[&quot;ID&quot;], act[&quot;Activity&quot;])))
+
+print(&quot;Combined Dataset Shape:&quot;, X.shape)
+print(&quot;\nActivity Counts:\n&quot;, y.value_counts())
+
+# Class balance plot
+plt.figure(figsize=(8, 4))
+sns.countplot(x=y)
+plt.title(&quot;Smartphone Activity Class Distribution&quot;)
+plt.xticks(rotation=30)
+plt.tight_layout()
+plt.show()
+
+# Histograms of first 5 sensor channels
+X.iloc[:, :5].hist(figsize=(10, 6))
+plt.suptitle(&quot;Sample Accelerometer Feature Distributions&quot;)
+plt.tight_layout()
+plt.show()
+
+# Correlation heatmap for first 10 features
+plt.figure(figsize=(9, 6))
+sns.heatmap(X.iloc[:, :10].corr(), annot=True, fmt=&quot;.2f&quot;, cmap=&quot;coolwarm&quot;)
+plt.title(&quot;First 10 Sensor Features Correlation Heatmap&quot;)
+plt.tight_layout()
+plt.show()
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42, stratify=y
+)
+
+# 1. Baseline: Random Forest
+rf = RandomForestClassifier(n_estimators=100, random_state=42, n_jobs=-1)
+rf.fit(X_train, y_train)
+rf_pred = rf.predict(X_test)
+rf_acc = accuracy_score(y_test, rf_pred)
+rf_f1 = f1_score(y_test, rf_pred, average=&quot;macro&quot;)
+
+# 2. Variant: Extra Trees Classifier
+et = ExtraTreesClassifier(n_estimators=100, random_state=42, n_jobs=-1)
+et.fit(X_train, y_train)
+et_pred = et.predict(X_test)
+et_acc = accuracy_score(y_test, et_pred)
+et_f1 = f1_score(y_test, et_pred, average=&quot;macro&quot;)
+
+results = pd.DataFrame({
+    &quot;Model&quot;: [&quot;Random Forest (100 trees)&quot;, &quot;Extra Trees (100 trees)&quot;],
+    &quot;Accuracy&quot;: [rf_acc, et_acc],
+    &quot;Macro-F1&quot;: [rf_f1, et_f1]
+})
+print(&quot;\nENSEMBLE PERFORMANCE:&quot;)
+print(results.round(4))
+
+results.set_index(&quot;Model&quot;).plot(kind=&quot;bar&quot;, figsize=(6, 4))
+plt.title(&quot;Random Forest vs Extra Trees on HAR&quot;)
+plt.ylim(0.9, 1.0)
+plt.xticks(rotation=0)
+plt.tight_layout()
+plt.show()</code></pre>
+        </div>
+      </section>
+
+      <footer class="unit-nav-footer">
+        <a href="ml-prog4.html" class="nav-arrow-btn"><span class="nav-arrow-sub">&larr; Previous</span><span class="nav-arrow-title">Program 4</span></a>
+        <a href="../../../index.html#subject/ml-lab" class="nav-arrow-btn nav-back-center" style="text-align:center;">
+          <span class="nav-arrow-sub">Lab Portal</span>
+          <span class="nav-arrow-title">All ML Lab Programs</span>
+        </a>
+        <a href="ml-prog6.html" class="nav-arrow-btn" style="text-align:right;"><span class="nav-arrow-sub">Next &rarr;</span><span class="nav-arrow-title">Program 6</span></a>
+      </footer>
+    </main>
+  </div>
+
+  <script src="../../../js/notes.js"></script>
+</body>
+</html>

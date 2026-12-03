@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Program 9: Handwritten Digits: Baseline &amp; Variant Multilayer Perceptron (MLP) | ML Lab (ISL56) | SEM 5 ISE</title>
+  <script>
+    (function() {
+      var saved = localStorage.getItem('sem5_theme_v1');
+      var theme = saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/notes.css">
+  <style>
+    a.pill-action-btn {
+      text-decoration: none;
+    }
+    .dataset-pill-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      padding: 1rem 1.2rem;
+      border-radius: 14px;
+      background-color: var(--surface-alt);
+      border: 1px solid var(--border);
+      margin-top: 1.15rem;
+    }
+    .dataset-pill-card .ds-actions {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to program code</a>
+  <div id="reading-progress-bar" role="progressbar" aria-label="Reading progress" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+
+  <header class="notes-topbar">
+    <div class="notes-topbar-inner">
+      <div class="topbar-left">
+        <a href="../../../index.html#subject/ml-lab" class="back-btn" title="Return to ML Lab (ISL56)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+          <span>ISL56 Overview</span>
+        </a>
+        <nav class="breadcrumb-trail" aria-label="Breadcrumbs">
+          <span class="breadcrumb-sep">/</span>
+          <a href="../../../index.html#subject/ml-lab">ML Lab</a>
+          <span class="breadcrumb-sep">/</span>
+          <span class="breadcrumb-current">Part B &middot; Program 9</span>
+        </nav>
+      </div>
+
+      <div class="topbar-right">
+        <a href="ml-prog9.ipynb" download class="pill-action-btn" title="Download Jupyter Notebook (.ipynb)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          <span>.IPYNB</span>
+        </a>
+
+        <a href="../datasets/optical-digits.csv" download class="pill-action-btn" title="Download Main Dataset">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          <span>DATASET</span>
+        </a>
+
+        <button id="mark-done-btn" class="pill-action-btn" data-file-id="ml-lab-ml-prog9-html" title="Mark program as studied">
+          <svg class="check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span>MARK AS DONE</span>
+        </button>
+
+        <button id="print-btn" class="pill-action-btn" title="Print or Save as PDF">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+          <span class="btn-label-desktop">PRINT</span>
+        </button>
+
+        <button id="theme-toggle-btn" class="pill-action-btn icon-only" aria-label="Switch Theme" title="Toggle Dark/Light Mode">
+          <span id="theme-icon"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-toc-bar">
+    <button id="mobile-toc-btn" class="mobile-toc-pill" aria-expanded="false" aria-controls="notes-sidebar">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      <span>On this page</span>
+      <span class="toc-badge">Program 9</span>
+    </button>
+  </div>
+
+  <div class="notes-container">
+    <aside class="notes-sidebar" id="notes-sidebar" aria-label="Program outline">
+      <div class="sidebar-header">
+        <span class="sidebar-label">Program 9 contents</span>
+        <button id="close-toc-btn" class="close-toc-btn" aria-label="Close Table of Contents">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <nav class="toc-nav" id="toc-nav">
+        <ol class="toc-list">
+          <li class="toc-item"><a href="#hero" class="toc-link">Problem &amp; Dataset</a></li><li class="toc-item"><a href="#concept" class="toc-link">Key Idea &amp; Pipeline</a></li><li class="toc-item"><a href="#step-1" class="toc-link">1. Load Digits CSV &amp; Normalize Pixel Intensities</a></li><li class="toc-item"><a href="#step-2" class="toc-link">2. Part (a) — Visualize 8×8 Sample Digits &amp; Class Counts</a></li><li class="toc-item"><a href="#step-3" class="toc-link">3. Part (b) — Baseline MLP (50,) vs Deeper Variant MLP (100, 50)</a></li><li class="toc-item"><a href="#step-4" class="toc-link">4. Part (c) — Confusion Matrices &amp; Architecture Comparison</a></li><li class="toc-item"><a href="#results" class="toc-link">Verified Sample Output</a></li><li class="toc-item"><a href="#full-script" class="toc-link">Full Single-Cell Script</a></li>
+        </ol>
+      </nav>
+    </aside>
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <main class="notes-main" id="main-content">
+      <header class="notes-header-card" id="hero">
+        <div class="header-mono-label">ISL56 &middot; PART B &middot; PROGRAM 9 OF 9</div>
+        <h1 class="notes-headline">Handwritten Digits: Baseline &amp; Variant Multilayer Perceptron (MLP)</h1>
+        <div class="syllabus-card">
+          <div class="syllabus-header-row">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+            <span>OFFICIAL SYLLABUS QUESTION</span>
+          </div>
+          <ul class="syllabus-list">
+            <li>(a) Analyze the Optical Recognition of Handwritten Digits dataset and visualize sample digit images and feature patterns using appropriate plots.</li>
+<li>(b) Build a classification model using the Multilayer Perceptron (MLP) method for handwritten digit recognition. Implement a variant MLP with different hidden layer sizes and discuss the effect of network architecture on performance.</li>
+<li>(c) Evaluate the models using Accuracy and Confusion Matrix measures, and compare the performance of the baseline and variant MLP models.</li>
+          </ul>
+        </div>
+        <div class="dataset-pill-card">
+          <div>
+            <strong>Main Dataset:</strong> <code>optical-digits.csv</code>
+            <div style="font-size:12.5px; color:var(--ink-muted); margin-top:2px;">796 KB · 5,620 8×8 handwritten digits × 65 columns</div>
+          </div>
+          <div class="ds-actions">
+            <a href="../datasets/optical-digits.csv" download class="pill-action-btn" style="background:var(--green); color:#fff; border-color:var(--green);">Download Dataset</a>
+            <a href="ml-prog9.ipynb" download class="pill-action-btn">Download .IPYNB</a>
+            <a href="https://archive.ics.uci.edu/ml/datasets/optical+recognition+of+handwritten+digits" target="_blank" rel="noopener noreferrer" class="pill-action-btn">UCI Page &nearr;</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="notes-section" id="concept">
+        <span class="section-number">&sect; Overview</span>
+        <h2 class="section-title">Key Idea &amp; Pipeline Overview</h2>
+        <p>Each sample is an 8×8 normalized pixel bitmap (64 attributes ranging 0..16 scaled to <code>[0, 1]</code>) representing digits 0 through 9. A single hidden layer baseline MLP <code>(50,)</code> is contrasted with a deeper two-hidden-layer MLP <code>(100, 50)</code>.</p>
+      </section>
+
+      
+      <section class="notes-section" id="step-1">
+        <span class="section-number">&sect; 1</span>
+        <h2 class="section-title">1. Load Digits CSV &amp; Normalize Pixel Intensities</h2>
+        <p>Read <code>optical-digits.csv</code>, divide the 64 pixel features by <code>16.0</code> to scale values into <code>[0, 1]</code>, and inspect class distribution.</p>
+        <div class="code-block-wrap">
+          <div class="code-header">
+            <span>python &middot; ml-prog9.py</span>
+            <button type="button" class="copy-code-btn">COPY</button>
+          </div>
+          <pre><code class="language-python"># Program 9: Handwritten Digit Recognition using Baseline &amp; Variant MLP
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+from sklearn.model_selection import train_test_split
+from sklearn.neural_network import MLPClassifier
+from sklearn.metrics import accuracy_score, confusion_matrix
+
+data = pd.read_csv(&quot;optical-digits.csv&quot;)
+print(&quot;Dataset Shape:&quot;, data.shape)
+
+X = data.drop(&quot;class&quot;, axis=1) / 16.0
+y = data[&quot;class&quot;]
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.32, random_state=42, stratify=y
+)
+print(&quot;Train Shape:&quot;, X_train.shape, &quot;| Test Shape:&quot;, X_test.shape)</code></pre>
+        </div>
+      </section>
+      <section class="notes-section" id="step-2">
+        <span class="section-number">&sect; 2</span>
+        <h2 class="section-title">2. Part (a) — Visualize 8×8 Sample Digits &amp; Class Counts</h2>
+        <p>Reshape pixel vectors back into 8×8 grayscale matrices to inspect handwritten digits 0–9 alongside class frequency bars.</p>
+        <div class="code-block-wrap">
+          <div class="code-header">
+            <span>python &middot; ml-prog9.py</span>
+            <button type="button" class="copy-code-btn">COPY</button>
+          </div>
+          <pre><code class="language-python"># Plot 10 sample 8x8 handwritten digits
+plt.figure(figsize=(8, 4))
+for i in range(10):
+    plt.subplot(2, 5, i + 1)
+    plt.imshow(X_train.iloc[i].values.reshape(8, 8), cmap=&quot;gray_r&quot;)
+    plt.title(f&quot;Digit {y_train.iloc[i]}&quot;)
+    plt.axis(&quot;off&quot;)
+plt.suptitle(&quot;Sample Optical Handwritten Digits (8x8)&quot;)
+plt.tight_layout()
+plt.show()
+
+plt.figure(figsize=(7, 4))
+sns.countplot(x=y_train)
+plt.title(&quot;Training Digit Class Distribution (0-9)&quot;)
+plt.tight_layout()
+plt.show()</code></pre>
+        </div>
+      </section>
+      <section class="notes-section" id="step-3">
+        <span class="section-number">&sect; 3</span>
+        <h2 class="section-title">3. Part (b) — Baseline MLP (50,) vs Deeper Variant MLP (100, 50)</h2>
+        <p>Train two neural network architectures differing in capacity and depth to measure the effect of hidden layer sizes.</p>
+        <div class="code-block-wrap">
+          <div class="code-header">
+            <span>python &middot; ml-prog9.py</span>
+            <button type="button" class="copy-code-btn">COPY</button>
+          </div>
+          <pre><code class="language-python"># Baseline MLP: single hidden layer with 50 neurons
+mlp_base = MLPClassifier(hidden_layer_sizes=(50,), max_iter=300, random_state=42)
+mlp_base.fit(X_train, y_train)
+pred_base = mlp_base.predict(X_test)
+acc_base = accuracy_score(y_test, pred_base)
+
+# Variant MLP: two hidden layers (100, 50)
+mlp_var = MLPClassifier(hidden_layer_sizes=(100, 50), max_iter=300, random_state=42)
+mlp_var.fit(X_train, y_train)
+pred_var = mlp_var.predict(X_test)
+acc_var = accuracy_score(y_test, pred_var)
+
+print(f&quot;Baseline MLP (50,)     Accuracy: {acc_base:.4f}&quot;)
+print(f&quot;Variant  MLP (100, 50) Accuracy: {acc_var:.4f}&quot;)</code></pre>
+        </div>
+      </section>
+      <section class="notes-section" id="step-4">
+        <span class="section-number">&sect; 4</span>
+        <h2 class="section-title">4. Part (c) — Confusion Matrices &amp; Architecture Comparison</h2>
+        <p>Inspect digit-level misclassifications using 10×10 confusion matrices for both neural architectures.</p>
+        <div class="code-block-wrap">
+          <div class="code-header">
+            <span>python &middot; ml-prog9.py</span>
+            <button type="button" class="copy-code-btn">COPY</button>
+          </div>
+          <pre><code class="language-python">fig, axes = plt.subplots(1, 2, figsize=(12, 5))
+sns.heatmap(confusion_matrix(y_test, pred_base), annot=True, fmt=&quot;d&quot;,
+            cmap=&quot;Blues&quot;, ax=axes[0])
+axes[0].set_title(f&quot;Baseline MLP (50,) | Acc={acc_base:.4f}&quot;)
+axes[0].set_xlabel(&quot;Predicted&quot;)
+axes[0].set_ylabel(&quot;Actual&quot;)
+
+sns.heatmap(confusion_matrix(y_test, pred_var), annot=True, fmt=&quot;d&quot;,
+            cmap=&quot;Greens&quot;, ax=axes[1])
+axes[1].set_title(f&quot;Variant MLP (100, 50) | Acc={acc_var:.4f}&quot;)
+axes[1].set_xlabel(&quot;Predicted&quot;)
+axes[1].set_ylabel(&quot;Actual&quot;)
+
+plt.tight_layout()
+plt.show()</code></pre>
+        </div>
+      </section>
+
+      <section class="notes-section" id="results">
+        <span class="section-number">&sect; Results</span>
+        <h2 class="section-title">Verified Sample Output &amp; Interpretation</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Architecture</th><th>Hidden Layers</th><th>Test Accuracy</th><th>Effect of Architecture</th></tr></thead>
+            <tbody><tr><td>Baseline MLPClassifier</td><td>(50,)</td><td>98.00%</td><td>Fast convergence, high baseline accuracy</td></tr>
+<tr><td>Variant MLPClassifier</td><td>(100, 50)</td><td>98.61%</td><td>Deeper representation captures finer stroke transitions</td></tr></tbody>
+          </table>
+        </div>
+        <div class="callout callout-def" style="margin-top:1.1rem;">
+          <span class="callout-label">Interpretation for Lab Record &amp; Viva</span>
+          <p>Expanding the network from a single 50-unit layer to a hierarchical (100, 50) MLP improves test accuracy from 98.00% to 98.61%, reducing ambiguous stroke confusions such as 3 vs 8 and 4 vs 9.</p>
+        </div>
+      </section>
+
+      <section class="notes-section" id="full-script">
+        <span class="section-number">&sect; Full Code</span>
+        <h2 class="section-title">Complete Single-Cell Script (Ready to Copy)</h2>
+        <p>Copy the complete script below and place <code>optical-digits.csv</code> in the same directory to execute end-to-end:</p>
+        <div class="code-block-wrap">
+          <div class="code-header">
+            <span>python &middot; complete ml-prog9.py</span>
+            <button type="button" class="copy-code-btn">COPY ALL</button>
+          </div>
+          <pre><code class="language-python"># Program 9: Handwritten Digit Recognition using Baseline &amp; Variant MLP
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+from sklearn.model_selection import train_test_split
+from sklearn.neural_network import MLPClassifier
+from sklearn.metrics import accuracy_score, confusion_matrix
+
+data = pd.read_csv(&quot;optical-digits.csv&quot;)
+print(&quot;Dataset Shape:&quot;, data.shape)
+
+X = data.drop(&quot;class&quot;, axis=1) / 16.0
+y = data[&quot;class&quot;]
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.32, random_state=42, stratify=y
+)
+print(&quot;Train Shape:&quot;, X_train.shape, &quot;| Test Shape:&quot;, X_test.shape)
+
+# Plot 10 sample 8x8 handwritten digits
+plt.figure(figsize=(8, 4))
+for i in range(10):
+    plt.subplot(2, 5, i + 1)
+    plt.imshow(X_train.iloc[i].values.reshape(8, 8), cmap=&quot;gray_r&quot;)
+    plt.title(f&quot;Digit {y_train.iloc[i]}&quot;)
+    plt.axis(&quot;off&quot;)
+plt.suptitle(&quot;Sample Optical Handwritten Digits (8x8)&quot;)
+plt.tight_layout()
+plt.show()
+
+plt.figure(figsize=(7, 4))
+sns.countplot(x=y_train)
+plt.title(&quot;Training Digit Class Distribution (0-9)&quot;)
+plt.tight_layout()
+plt.show()
+
+# Baseline MLP: single hidden layer with 50 neurons
+mlp_base = MLPClassifier(hidden_layer_sizes=(50,), max_iter=300, random_state=42)
+mlp_base.fit(X_train, y_train)
+pred_base = mlp_base.predict(X_test)
+acc_base = accuracy_score(y_test, pred_base)
+
+# Variant MLP: two hidden layers (100, 50)
+mlp_var = MLPClassifier(hidden_layer_sizes=(100, 50), max_iter=300, random_state=42)
+mlp_var.fit(X_train, y_train)
+pred_var = mlp_var.predict(X_test)
+acc_var = accuracy_score(y_test, pred_var)
+
+print(f&quot;Baseline MLP (50,)     Accuracy: {acc_base:.4f}&quot;)
+print(f&quot;Variant  MLP (100, 50) Accuracy: {acc_var:.4f}&quot;)
+
+fig, axes = plt.subplots(1, 2, figsize=(12, 5))
+sns.heatmap(confusion_matrix(y_test, pred_base), annot=True, fmt=&quot;d&quot;,
+            cmap=&quot;Blues&quot;, ax=axes[0])
+axes[0].set_title(f&quot;Baseline MLP (50,) | Acc={acc_base:.4f}&quot;)
+axes[0].set_xlabel(&quot;Predicted&quot;)
+axes[0].set_ylabel(&quot;Actual&quot;)
+
+sns.heatmap(confusion_matrix(y_test, pred_var), annot=True, fmt=&quot;d&quot;,
+            cmap=&quot;Greens&quot;, ax=axes[1])
+axes[1].set_title(f&quot;Variant MLP (100, 50) | Acc={acc_var:.4f}&quot;)
+axes[1].set_xlabel(&quot;Predicted&quot;)
+axes[1].set_ylabel(&quot;Actual&quot;)
+
+plt.tight_layout()
+plt.show()</code></pre>
+        </div>
+      </section>
+
+      <footer class="unit-nav-footer">
+        <a href="ml-prog8.html" class="nav-arrow-btn"><span class="nav-arrow-sub">&larr; Previous</span><span class="nav-arrow-title">Program 8</span></a>
+        <a href="../../../index.html#subject/ml-lab" class="nav-arrow-btn nav-back-center" style="text-align:center;">
+          <span class="nav-arrow-sub">Lab Portal</span>
+          <span class="nav-arrow-title">All ML Lab Programs</span>
+        </a>
+        
+      </footer>
+    </main>
+  </div>
+
+  <script src="../../../js/notes.js"></script>
+</body>
+</html>

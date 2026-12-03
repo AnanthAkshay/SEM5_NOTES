@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Program 1: Wine Quality: Linear Regression &amp; Ridge Regression | ML Lab (ISL56) | SEM 5 ISE</title>
+  <script>
+    (function() {
+      var saved = localStorage.getItem('sem5_theme_v1');
+      var theme = saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/notes.css">
+  <style>
+    a.pill-action-btn {
+      text-decoration: none;
+    }
+    .dataset-pill-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      padding: 1rem 1.2rem;
+      border-radius: 14px;
+      background-color: var(--surface-alt);
+      border: 1px solid var(--border);
+      margin-top: 1.15rem;
+    }
+    .dataset-pill-card .ds-actions {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to program code</a>
+  <div id="reading-progress-bar" role="progressbar" aria-label="Reading progress" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+
+  <header class="notes-topbar">
+    <div class="notes-topbar-inner">
+      <div class="topbar-left">
+        <a href="../../../index.html#subject/ml-lab" class="back-btn" title="Return to ML Lab (ISL56)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+          <span>ISL56 Overview</span>
+        </a>
+        <nav class="breadcrumb-trail" aria-label="Breadcrumbs">
+          <span class="breadcrumb-sep">/</span>
+          <a href="../../../index.html#subject/ml-lab">ML Lab</a>
+          <span class="breadcrumb-sep">/</span>
+          <span class="breadcrumb-current">Part B &middot; Program 1</span>
+        </nav>
+      </div>
+
+      <div class="topbar-right">
+        <a href="ml-prog1.ipynb" download class="pill-action-btn" title="Download Jupyter Notebook (.ipynb)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          <span>.IPYNB</span>
+        </a>
+
+        <a href="../datasets/winequality-red.csv" download class="pill-action-btn" title="Download Main Dataset">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          <span>DATASET</span>
+        </a>
+
+        <button id="mark-done-btn" class="pill-action-btn" data-file-id="ml-lab-ml-prog1-html" title="Mark program as studied">
+          <svg class="check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span>MARK AS DONE</span>
+        </button>
+
+        <button id="print-btn" class="pill-action-btn" title="Print or Save as PDF">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+          <span class="btn-label-desktop">PRINT</span>
+        </button>
+
+        <button id="theme-toggle-btn" class="pill-action-btn icon-only" aria-label="Switch Theme" title="Toggle Dark/Light Mode">
+          <span id="theme-icon"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-toc-bar">
+    <button id="mobile-toc-btn" class="mobile-toc-pill" aria-expanded="false" aria-controls="notes-sidebar">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      <span>On this page</span>
+      <span class="toc-badge">Program 1</span>
+    </button>
+  </div>
+
+  <div class="notes-container">
+    <aside class="notes-sidebar" id="notes-sidebar" aria-label="Program outline">
+      <div class="sidebar-header">
+        <span class="sidebar-label">Program 1 contents</span>
+        <button id="close-toc-btn" class="close-toc-btn" aria-label="Close Table of Contents">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <nav class="toc-nav" id="toc-nav">
+        <ol class="toc-list">
+          <li class="toc-item"><a href="#hero" class="toc-link">Problem &amp; Dataset</a></li><li class="toc-item"><a href="#concept" class="toc-link">Key Idea &amp; Pipeline</a></li><li class="toc-item"><a href="#step-1" class="toc-link">1. Import Libraries &amp; Load Dataset</a></li><li class="toc-item"><a href="#step-2" class="toc-link">2. Part (a) — Exploratory Data Analysis &amp; Visualizations</a></li><li class="toc-item"><a href="#step-3" class="toc-link">3. Part (b) — Train Linear Regression &amp; Ridge Regression</a></li><li class="toc-item"><a href="#step-4" class="toc-link">4. Part (c) — Evaluate &amp; Interpret (R², RMSE, MAE)</a></li><li class="toc-item"><a href="#results" class="toc-link">Verified Sample Output</a></li><li class="toc-item"><a href="#full-script" class="toc-link">Full Single-Cell Script</a></li>
+        </ol>
+      </nav>
+    </aside>
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <main class="notes-main" id="main-content">
+      <header class="notes-header-card" id="hero">
+        <div class="header-mono-label">ISL56 &middot; PART B &middot; PROGRAM 1 OF 9</div>
+        <h1 class="notes-headline">Wine Quality: Linear Regression &amp; Ridge Regression</h1>
+        <div class="syllabus-card">
+          <div class="syllabus-header-row">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+            <span>OFFICIAL SYLLABUS QUESTION</span>
+          </div>
+          <ul class="syllabus-list">
+            <li>(a) Analyze and visualize the dataset to understand the relationship between physicochemical features and wine quality.</li>
+<li>(b) Build a regression model using Linear Regression and Ridge Regression.</li>
+<li>(c) Evaluate and interpret the model performance using R², RMSE, and MAE metrics.</li>
+          </ul>
+        </div>
+        <div class="dataset-pill-card">
+          <div>
+            <strong>Main Dataset:</strong> <code>winequality-red.csv</code>
+            <div style="font-size:12.5px; color:var(--ink-muted); margin-top:2px;">84 KB · 1,599 rows × 12 columns (semicolon delimited)</div>
+          </div>
+          <div class="ds-actions">
+            <a href="../datasets/winequality-red.csv" download class="pill-action-btn" style="background:var(--green); color:#fff; border-color:var(--green);">Download Dataset</a>
+            <a href="ml-prog1.ipynb" download class="pill-action-btn">Download .IPYNB</a>
+            <a href="https://archive.ics.uci.edu/ml/datasets/wine+quality" target="_blank" rel="noopener noreferrer" class="pill-action-btn">UCI Page &nearr;</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="notes-section" id="concept">
+        <span class="section-number">&sect; Overview</span>
+        <h2 class="section-title">Key Idea &amp; Pipeline Overview</h2>
+        <p>Red wine quality ratings (scores 3 to 8) are predicted from 11 physicochemical measurements such as alcohol percentage, volatile acidity, sulphates, and citric acid. Ordinary Least Squares (OLS) Linear Regression fits unpenalized weights, while L2-regularized Ridge Regression (alpha = 1.0 on standardized features) shrinks correlated weights to control variance.</p>
+      </section>
+
+      
+      <section class="notes-section" id="step-1">
+        <span class="section-number">&sect; 1</span>
+        <h2 class="section-title">1. Import Libraries &amp; Load Dataset</h2>
+        <p>Read the semicolon-separated red wine dataset (<code>winequality-red.csv</code>) and inspect dimensions, summary statistics, and missing values.</p>
+        <div class="code-block-wrap">
+          <div class="code-header">
+            <span>python &middot; ml-prog1.py</span>
+            <button type="button" class="copy-code-btn">COPY</button>
+          </div>
+          <pre><code class="language-python"># Program 1: Wine Quality Prediction - Linear &amp; Ridge Regression
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import LinearRegression, Ridge
+from sklearn.metrics import r2_score, mean_squared_error, mean_absolute_error
+
+# Load main dataset (semicolon delimited)
+df = pd.read_csv(&quot;winequality-red.csv&quot;, sep=&quot;;&quot;)
+
+print(&quot;Dataset Shape:&quot;, df.shape)
+print(&quot;\nFirst Five Records:&quot;)
+print(df.head())
+print(&quot;\nStatistical Summary:&quot;)
+print(df.describe().round(3))
+print(&quot;\nMissing Values:\n&quot;, df.isnull().sum())</code></pre>
+        </div>
+      </section>
+      <section class="notes-section" id="step-2">
+        <span class="section-number">&sect; 2</span>
+        <h2 class="section-title">2. Part (a) — Exploratory Data Analysis &amp; Visualizations</h2>
+        <p>Examine target class frequencies, feature correlations with quality, and key scatter relationships (alcohol and volatile acidity vs wine quality).</p>
+        <div class="code-block-wrap">
+          <div class="code-header">
+            <span>python &middot; ml-prog1.py</span>
+            <button type="button" class="copy-code-btn">COPY</button>
+          </div>
+          <pre><code class="language-python"># Quality score distribution
+plt.figure(figsize=(6, 4))
+sns.countplot(data=df, x=&quot;quality&quot;)
+plt.title(&quot;Wine Quality Score Distribution&quot;)
+plt.xlabel(&quot;Quality Score&quot;)
+plt.ylabel(&quot;Count&quot;)
+plt.tight_layout()
+plt.show()
+
+# Correlation heatmap across all physicochemical attributes
+plt.figure(figsize=(10, 6))
+sns.heatmap(df.corr(), annot=True, fmt=&quot;.2f&quot;, cmap=&quot;coolwarm&quot;)
+plt.title(&quot;Feature Correlation Heatmap&quot;)
+plt.tight_layout()
+plt.show()
+
+# Strongest positive (alcohol) vs negative (volatile acidity) correlates
+plt.figure(figsize=(10, 4))
+plt.subplot(1, 2, 1)
+plt.scatter(df[&quot;alcohol&quot;], df[&quot;quality&quot;], alpha=0.5)
+plt.xlabel(&quot;Alcohol (%)&quot;)
+plt.ylabel(&quot;Quality&quot;)
+plt.title(&quot;Alcohol vs Quality&quot;)
+
+plt.subplot(1, 2, 2)
+plt.scatter(df[&quot;volatile acidity&quot;], df[&quot;quality&quot;], alpha=0.5, color=&quot;tomato&quot;)
+plt.xlabel(&quot;Volatile Acidity&quot;)
+plt.ylabel(&quot;Quality&quot;)
+plt.title(&quot;Volatile Acidity vs Quality&quot;)
+plt.tight_layout()
+plt.show()</code></pre>
+        </div>
+      </section>
+      <section class="notes-section" id="step-3">
+        <span class="section-number">&sect; 3</span>
+        <h2 class="section-title">3. Part (b) — Train Linear Regression &amp; Ridge Regression</h2>
+        <p>Split features and target (80/20 split), fit baseline OLS Linear Regression, standardize inputs with <code>StandardScaler</code>, and fit L2-penalized Ridge Regression.</p>
+        <div class="code-block-wrap">
+          <div class="code-header">
+            <span>python &middot; ml-prog1.py</span>
+            <button type="button" class="copy-code-btn">COPY</button>
+          </div>
+          <pre><code class="language-python"># Separate features and target
+X = df.drop(&quot;quality&quot;, axis=1)
+y = df[&quot;quality&quot;]
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+# 1. Baseline: Ordinary Linear Regression
+lr_model = LinearRegression()
+lr_model.fit(X_train, y_train)
+lr_pred = lr_model.predict(X_test)
+
+# 2. Variant: Ridge Regression (requires feature scaling)
+scaler = StandardScaler()
+X_train_scaled = scaler.fit_transform(X_train)
+X_test_scaled = scaler.transform(X_test)
+
+ridge_model = Ridge(alpha=1.0)
+ridge_model.fit(X_train_scaled, y_train)
+ridge_pred = ridge_model.predict(X_test_scaled)</code></pre>
+        </div>
+      </section>
+      <section class="notes-section" id="step-4">
+        <span class="section-number">&sect; 4</span>
+        <h2 class="section-title">4. Part (c) — Evaluate &amp; Interpret (R², RMSE, MAE)</h2>
+        <p>Compute regression metrics for both models, print a side-by-side comparison table, and plot Actual vs Predicted quality.</p>
+        <div class="code-block-wrap">
+          <div class="code-header">
+            <span>python &middot; ml-prog1.py</span>
+            <button type="button" class="copy-code-btn">COPY</button>
+          </div>
+          <pre><code class="language-python">def evaluate_regression(name, y_true, y_pred):
+    r2 = r2_score(y_true, y_pred)
+    rmse = np.sqrt(mean_squared_error(y_true, y_pred))
+    mae = mean_absolute_error(y_true, y_pred)
+    print(f&quot;{name:18s} | R2 = {r2:.4f} | RMSE = {rmse:.4f} | MAE = {mae:.4f}&quot;)
+    return {&quot;Model&quot;: name, &quot;R2&quot;: r2, &quot;RMSE&quot;: rmse, &quot;MAE&quot;: mae}
+
+print(&quot;\nREGRESSION EVALUATION RESULTS&quot;)
+results = pd.DataFrame([
+    evaluate_regression(&quot;Linear Regression&quot;, y_test, lr_pred),
+    evaluate_regression(&quot;Ridge (alpha=1.0)&quot;, y_test, ridge_pred),
+])
+
+# Residual &amp; Prediction Scatter Plot
+plt.figure(figsize=(6, 5))
+plt.scatter(y_test, lr_pred, alpha=0.5, label=&quot;Linear Regression&quot;)
+plt.scatter(y_test, ridge_pred, alpha=0.5, marker=&quot;x&quot;, label=&quot;Ridge Regression&quot;)
+plt.plot([y_test.min(), y_test.max()], [y_test.min(), y_test.max()], &quot;k--&quot;)
+plt.xlabel(&quot;Actual Wine Quality&quot;)
+plt.ylabel(&quot;Predicted Wine Quality&quot;)
+plt.title(&quot;Actual vs Predicted Wine Quality&quot;)
+plt.legend()
+plt.tight_layout()
+plt.show()</code></pre>
+        </div>
+      </section>
+
+      <section class="notes-section" id="results">
+        <span class="section-number">&sect; Results</span>
+        <h2 class="section-title">Verified Sample Output &amp; Interpretation</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Model</th><th>R² Score</th><th>RMSE</th><th>MAE</th></tr></thead>
+            <tbody><tr><td>Linear Regression (OLS)</td><td>0.4032</td><td>0.6245</td><td>0.5035</td></tr>
+<tr><td>Ridge Regression (alpha = 1.0, Scaled)</td><td>0.4032</td><td>0.6245</td><td>0.5036</td></tr></tbody>
+          </table>
+        </div>
+        <div class="callout callout-def" style="margin-top:1.1rem;">
+          <span class="callout-label">Interpretation for Lab Record &amp; Viva</span>
+          <p>Alcohol correlates positively (+0.48) and volatile acidity negatively (-0.39) with wine quality. Both Linear and Ridge Regression explain ~40.3% of variance (R² = 0.4032) with average prediction error MAE ≈ 0.50 quality points, indicating linear models leave non-linear sensory interactions unmodeled.</p>
+        </div>
+      </section>
+
+      <section class="notes-section" id="full-script">
+        <span class="section-number">&sect; Full Code</span>
+        <h2 class="section-title">Complete Single-Cell Script (Ready to Copy)</h2>
+        <p>Copy the complete script below and place <code>winequality-red.csv</code> in the same directory to execute end-to-end:</p>
+        <div class="code-block-wrap">
+          <div class="code-header">
+            <span>python &middot; complete ml-prog1.py</span>
+            <button type="button" class="copy-code-btn">COPY ALL</button>
+          </div>
+          <pre><code class="language-python"># Program 1: Wine Quality Prediction - Linear &amp; Ridge Regression
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import LinearRegression, Ridge
+from sklearn.metrics import r2_score, mean_squared_error, mean_absolute_error
+
+# Load main dataset (semicolon delimited)
+df = pd.read_csv(&quot;winequality-red.csv&quot;, sep=&quot;;&quot;)
+
+print(&quot;Dataset Shape:&quot;, df.shape)
+print(&quot;\nFirst Five Records:&quot;)
+print(df.head())
+print(&quot;\nStatistical Summary:&quot;)
+print(df.describe().round(3))
+print(&quot;\nMissing Values:\n&quot;, df.isnull().sum())
+
+# Quality score distribution
+plt.figure(figsize=(6, 4))
+sns.countplot(data=df, x=&quot;quality&quot;)
+plt.title(&quot;Wine Quality Score Distribution&quot;)
+plt.xlabel(&quot;Quality Score&quot;)
+plt.ylabel(&quot;Count&quot;)
+plt.tight_layout()
+plt.show()
+
+# Correlation heatmap across all physicochemical attributes
+plt.figure(figsize=(10, 6))
+sns.heatmap(df.corr(), annot=True, fmt=&quot;.2f&quot;, cmap=&quot;coolwarm&quot;)
+plt.title(&quot;Feature Correlation Heatmap&quot;)
+plt.tight_layout()
+plt.show()
+
+# Strongest positive (alcohol) vs negative (volatile acidity) correlates
+plt.figure(figsize=(10, 4))
+plt.subplot(1, 2, 1)
+plt.scatter(df[&quot;alcohol&quot;], df[&quot;quality&quot;], alpha=0.5)
+plt.xlabel(&quot;Alcohol (%)&quot;)
+plt.ylabel(&quot;Quality&quot;)
+plt.title(&quot;Alcohol vs Quality&quot;)
+
+plt.subplot(1, 2, 2)
+plt.scatter(df[&quot;volatile acidity&quot;], df[&quot;quality&quot;], alpha=0.5, color=&quot;tomato&quot;)
+plt.xlabel(&quot;Volatile Acidity&quot;)
+plt.ylabel(&quot;Quality&quot;)
+plt.title(&quot;Volatile Acidity vs Quality&quot;)
+plt.tight_layout()
+plt.show()
+
+# Separate features and target
+X = df.drop(&quot;quality&quot;, axis=1)
+y = df[&quot;quality&quot;]
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+# 1. Baseline: Ordinary Linear Regression
+lr_model = LinearRegression()
+lr_model.fit(X_train, y_train)
+lr_pred = lr_model.predict(X_test)
+
+# 2. Variant: Ridge Regression (requires feature scaling)
+scaler = StandardScaler()
+X_train_scaled = scaler.fit_transform(X_train)
+X_test_scaled = scaler.transform(X_test)
+
+ridge_model = Ridge(alpha=1.0)
+ridge_model.fit(X_train_scaled, y_train)
+ridge_pred = ridge_model.predict(X_test_scaled)
+
+def evaluate_regression(name, y_true, y_pred):
+    r2 = r2_score(y_true, y_pred)
+    rmse = np.sqrt(mean_squared_error(y_true, y_pred))
+    mae = mean_absolute_error(y_true, y_pred)
+    print(f&quot;{name:18s} | R2 = {r2:.4f} | RMSE = {rmse:.4f} | MAE = {mae:.4f}&quot;)
+    return {&quot;Model&quot;: name, &quot;R2&quot;: r2, &quot;RMSE&quot;: rmse, &quot;MAE&quot;: mae}
+
+print(&quot;\nREGRESSION EVALUATION RESULTS&quot;)
+results = pd.DataFrame([
+    evaluate_regression(&quot;Linear Regression&quot;, y_test, lr_pred),
+    evaluate_regression(&quot;Ridge (alpha=1.0)&quot;, y_test, ridge_pred),
+])
+
+# Residual &amp; Prediction Scatter Plot
+plt.figure(figsize=(6, 5))
+plt.scatter(y_test, lr_pred, alpha=0.5, label=&quot;Linear Regression&quot;)
+plt.scatter(y_test, ridge_pred, alpha=0.5, marker=&quot;x&quot;, label=&quot;Ridge Regression&quot;)
+plt.plot([y_test.min(), y_test.max()], [y_test.min(), y_test.max()], &quot;k--&quot;)
+plt.xlabel(&quot;Actual Wine Quality&quot;)
+plt.ylabel(&quot;Predicted Wine Quality&quot;)
+plt.title(&quot;Actual vs Predicted Wine Quality&quot;)
+plt.legend()
+plt.tight_layout()
+plt.show()</code></pre>
+        </div>
+      </section>
+
+      <footer class="unit-nav-footer">
+        
+        <a href="../../../index.html#subject/ml-lab" class="nav-arrow-btn nav-back-center" style="text-align:center;">
+          <span class="nav-arrow-sub">Lab Portal</span>
+          <span class="nav-arrow-title">All ML Lab Programs</span>
+        </a>
+        <a href="ml-prog2.html" class="nav-arrow-btn" style="text-align:right;"><span class="nav-arrow-sub">Next &rarr;</span><span class="nav-arrow-title">Program 2</span></a>
+      </footer>
+    </main>
+  </div>
+
+  <script src="../../../js/notes.js"></script>
+</body>
+</html>

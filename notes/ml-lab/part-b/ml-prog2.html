@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Program 2: Heart Disease: Binary &amp; Multinomial Logistic Regression | ML Lab (ISL56) | SEM 5 ISE</title>
+  <script>
+    (function() {
+      var saved = localStorage.getItem('sem5_theme_v1');
+      var theme = saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/notes.css">
+  <style>
+    a.pill-action-btn {
+      text-decoration: none;
+    }
+    .dataset-pill-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      padding: 1rem 1.2rem;
+      border-radius: 14px;
+      background-color: var(--surface-alt);
+      border: 1px solid var(--border);
+      margin-top: 1.15rem;
+    }
+    .dataset-pill-card .ds-actions {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to program code</a>
+  <div id="reading-progress-bar" role="progressbar" aria-label="Reading progress" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+
+  <header class="notes-topbar">
+    <div class="notes-topbar-inner">
+      <div class="topbar-left">
+        <a href="../../../index.html#subject/ml-lab" class="back-btn" title="Return to ML Lab (ISL56)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+          <span>ISL56 Overview</span>
+        </a>
+        <nav class="breadcrumb-trail" aria-label="Breadcrumbs">
+          <span class="breadcrumb-sep">/</span>
+          <a href="../../../index.html#subject/ml-lab">ML Lab</a>
+          <span class="breadcrumb-sep">/</span>
+          <span class="breadcrumb-current">Part B &middot; Program 2</span>
+        </nav>
+      </div>
+
+      <div class="topbar-right">
+        <a href="ml-prog2.ipynb" download class="pill-action-btn" title="Download Jupyter Notebook (.ipynb)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          <span>.IPYNB</span>
+        </a>
+
+        <a href="../datasets/heart-disease.csv" download class="pill-action-btn" title="Download Main Dataset">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          <span>DATASET</span>
+        </a>
+
+        <button id="mark-done-btn" class="pill-action-btn" data-file-id="ml-lab-ml-prog2-html" title="Mark program as studied">
+          <svg class="check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span>MARK AS DONE</span>
+        </button>
+
+        <button id="print-btn" class="pill-action-btn" title="Print or Save as PDF">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+          <span class="btn-label-desktop">PRINT</span>
+        </button>
+
+        <button id="theme-toggle-btn" class="pill-action-btn icon-only" aria-label="Switch Theme" title="Toggle Dark/Light Mode">
+          <span id="theme-icon"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-toc-bar">
+    <button id="mobile-toc-btn" class="mobile-toc-pill" aria-expanded="false" aria-controls="notes-sidebar">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      <span>On this page</span>
+      <span class="toc-badge">Program 2</span>
+    </button>
+  </div>
+
+  <div class="notes-container">
+    <aside class="notes-sidebar" id="notes-sidebar" aria-label="Program outline">
+      <div class="sidebar-header">
+        <span class="sidebar-label">Program 2 contents</span>
+        <button id="close-toc-btn" class="close-toc-btn" aria-label="Close Table of Contents">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <nav class="toc-nav" id="toc-nav">
+        <ol class="toc-list">
+          <li class="toc-item"><a href="#hero" class="toc-link">Problem &amp; Dataset</a></li><li class="toc-item"><a href="#concept" class="toc-link">Key Idea &amp; Pipeline</a></li><li class="toc-item"><a href="#step-1" class="toc-link">1. Import Libraries &amp; Clean Missing Clinical Values</a></li><li class="toc-item"><a href="#step-2" class="toc-link">2. Part (a) — Clinical EDA &amp; Visualizations</a></li><li class="toc-item"><a href="#step-3" class="toc-link">3. Part (b) — Binary Logistic Regression &amp; Evaluation</a></li><li class="toc-item"><a href="#step-4" class="toc-link">4. Part (b Variant &amp; c) — Multinomial Logistic Regression</a></li><li class="toc-item"><a href="#results" class="toc-link">Verified Sample Output</a></li><li class="toc-item"><a href="#full-script" class="toc-link">Full Single-Cell Script</a></li>
+        </ol>
+      </nav>
+    </aside>
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <main class="notes-main" id="main-content">
+      <header class="notes-header-card" id="hero">
+        <div class="header-mono-label">ISL56 &middot; PART B &middot; PROGRAM 2 OF 9</div>
+        <h1 class="notes-headline">Heart Disease: Binary &amp; Multinomial Logistic Regression</h1>
+        <div class="syllabus-card">
+          <div class="syllabus-header-row">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+            <span>OFFICIAL SYLLABUS QUESTION</span>
+          </div>
+          <ul class="syllabus-list">
+            <li>(a) Analyze and visualize the dataset to understand patterns and relationships among clinical features and heart disease outcomes.</li>
+<li>(b) Build a classification model using Logistic Regression and apply a variant approach using Multinomial Logistic Regression.</li>
+<li>(c) Evaluate and interpret the model performance using Accuracy, Precision, Recall, F1-score, and ROC-AUC metrics.</li>
+          </ul>
+        </div>
+        <div class="dataset-pill-card">
+          <div>
+            <strong>Main Dataset:</strong> <code>heart-disease.csv</code>
+            <div style="font-size:12.5px; color:var(--ink-muted); margin-top:2px;">12.5 KB · 303 rows × 14 clinical attributes</div>
+          </div>
+          <div class="ds-actions">
+            <a href="../datasets/heart-disease.csv" download class="pill-action-btn" style="background:var(--green); color:#fff; border-color:var(--green);">Download Dataset</a>
+            <a href="ml-prog2.ipynb" download class="pill-action-btn">Download .IPYNB</a>
+            <a href="https://archive.ics.uci.edu/ml/datasets/heart+disease" target="_blank" rel="noopener noreferrer" class="pill-action-btn">UCI Page &nearr;</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="notes-section" id="concept">
+        <span class="section-number">&sect; Overview</span>
+        <h2 class="section-title">Key Idea &amp; Pipeline Overview</h2>
+        <p>Cleveland Heart Disease clinical records measure 13 patient attributes (age, chest pain type <code>cp</code>, max heart rate <code>thalach</code>, ST depression <code>oldpeak</code>, vessels <code>ca</code>, etc.) against diagnosis severity <code>num</code> (0 to 4). Missing entries in <code>ca</code> and <code>thal</code> are imputed using the column median.</p>
+      </section>
+
+      
+      <section class="notes-section" id="step-1">
+        <span class="section-number">&sect; 1</span>
+        <h2 class="section-title">1. Import Libraries &amp; Clean Missing Clinical Values</h2>
+        <p>Load <code>heart-disease.csv</code>, replace any missing clinical markers using median imputation, and print dataset shape.</p>
+        <div class="code-block-wrap">
+          <div class="code-header">
+            <span>python &middot; ml-prog2.py</span>
+            <button type="button" class="copy-code-btn">COPY</button>
+          </div>
+          <pre><code class="language-python"># Program 2: Heart Disease - Binary &amp; Multinomial Logistic Regression
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import (
+    accuracy_score, precision_score, recall_score,
+    f1_score, roc_auc_score, confusion_matrix
+)
+
+df = pd.read_csv(&quot;heart-disease.csv&quot;)
+df = df.fillna(df.median(numeric_only=True))
+
+print(&quot;Dataset Shape:&quot;, df.shape)
+print(df.head())
+print(&quot;\nMissing Values Remaining:\n&quot;, df.isnull().sum().sum())</code></pre>
+        </div>
+      </section>
+      <section class="notes-section" id="step-2">
+        <span class="section-number">&sect; 2</span>
+        <h2 class="section-title">2. Part (a) — Clinical EDA &amp; Visualizations</h2>
+        <p>Plot severity class counts (0 = No Disease, 1-4 = Severity), patient age distribution, and feature correlations.</p>
+        <div class="code-block-wrap">
+          <div class="code-header">
+            <span>python &middot; ml-prog2.py</span>
+            <button type="button" class="copy-code-btn">COPY</button>
+          </div>
+          <pre><code class="language-python"># Distribution of original heart disease severity classes (0..4)
+plt.figure(figsize=(6, 4))
+sns.countplot(x=&quot;num&quot;, data=df)
+plt.title(&quot;Heart Disease Severity Distribution (0-4)&quot;)
+plt.tight_layout()
+plt.show()
+
+# Patient age histogram and severity boxplot
+plt.figure(figsize=(10, 4))
+plt.subplot(1, 2, 1)
+sns.histplot(df[&quot;age&quot;], bins=15, kde=True)
+plt.title(&quot;Patient Age Distribution&quot;)
+
+plt.subplot(1, 2, 2)
+sns.boxplot(x=&quot;num&quot;, y=&quot;age&quot;, data=df)
+plt.title(&quot;Age vs Heart Disease Severity&quot;)
+plt.tight_layout()
+plt.show()
+
+# Correlation matrix
+plt.figure(figsize=(10, 7))
+sns.heatmap(df.corr(), annot=True, fmt=&quot;.2f&quot;, cmap=&quot;coolwarm&quot;)
+plt.title(&quot;Clinical Feature Correlation Matrix&quot;)
+plt.tight_layout()
+plt.show()</code></pre>
+        </div>
+      </section>
+      <section class="notes-section" id="step-3">
+        <span class="section-number">&sect; 3</span>
+        <h2 class="section-title">3. Part (b) — Binary Logistic Regression &amp; Evaluation</h2>
+        <p>Convert <code>num</code> into a binary target (<code>0</code> = Healthy, <code>1</code> = Disease Present), standardize features, train Logistic Regression, and evaluate all 5 classification metrics.</p>
+        <div class="code-block-wrap">
+          <div class="code-header">
+            <span>python &middot; ml-prog2.py</span>
+            <button type="button" class="copy-code-btn">COPY</button>
+          </div>
+          <pre><code class="language-python">X = df.drop(&quot;num&quot;, axis=1)
+y_binary = (df[&quot;num&quot;] &gt; 0).astype(int)
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y_binary, test_size=0.2, random_state=42, stratify=y_binary
+)
+
+scaler = StandardScaler()
+X_train_s = scaler.fit_transform(X_train)
+X_test_s = scaler.transform(X_test)
+
+bin_clf = LogisticRegression(max_iter=1000)
+bin_clf.fit(X_train_s, y_train)
+y_pred = bin_clf.predict(X_test_s)
+y_prob = bin_clf.predict_proba(X_test_s)[:, 1]
+
+print(&quot;\nBINARY LOGISTIC REGRESSION RESULTS&quot;)
+print(f&quot;Accuracy : {accuracy_score(y_test, y_pred):.4f}&quot;)
+print(f&quot;Precision: {precision_score(y_test, y_pred):.4f}&quot;)
+print(f&quot;Recall   : {recall_score(y_test, y_pred):.4f}&quot;)
+print(f&quot;F1 Score : {f1_score(y_test, y_pred):.4f}&quot;)
+print(f&quot;ROC-AUC  : {roc_auc_score(y_test, y_prob):.4f}&quot;)
+
+sns.heatmap(confusion_matrix(y_test, y_pred), annot=True, fmt=&quot;d&quot;, cmap=&quot;Blues&quot;)
+plt.title(&quot;Binary Logistic Regression Confusion Matrix&quot;)
+plt.xlabel(&quot;Predicted&quot;)
+plt.ylabel(&quot;Actual&quot;)
+plt.tight_layout()
+plt.show()</code></pre>
+        </div>
+      </section>
+      <section class="notes-section" id="step-4">
+        <span class="section-number">&sect; 4</span>
+        <h2 class="section-title">4. Part (b Variant &amp; c) — Multinomial Logistic Regression</h2>
+        <p>Predict all 5 severity grades (<code>0, 1, 2, 3, 4</code>) simultaneously using Softmax / LBFGS Multinomial Logistic Regression with macro-averaged Precision, Recall, F1, and OvR ROC-AUC.</p>
+        <div class="code-block-wrap">
+          <div class="code-header">
+            <span>python &middot; ml-prog2.py</span>
+            <button type="button" class="copy-code-btn">COPY</button>
+          </div>
+          <pre><code class="language-python">y_multi = df[&quot;num&quot;].astype(int)
+
+X_train_m, X_test_m, y_train_m, y_test_m = train_test_split(
+    X, y_multi, test_size=0.2, random_state=42, stratify=y_multi
+)
+
+scaler_m = StandardScaler()
+X_train_ms = scaler_m.fit_transform(X_train_m)
+X_test_ms = scaler_m.transform(X_test_m)
+
+multi_clf = LogisticRegression(solver=&quot;lbfgs&quot;, max_iter=2000)
+multi_clf.fit(X_train_ms, y_train_m)
+ym_pred = multi_clf.predict(X_test_ms)
+ym_prob = multi_clf.predict_proba(X_test_ms)
+
+print(&quot;\nMULTINOMIAL LOGISTIC REGRESSION RESULTS (Classes 0-4)&quot;)
+print(f&quot;Accuracy : {accuracy_score(y_test_m, ym_pred):.4f}&quot;)
+print(f&quot;Precision: {precision_score(y_test_m, ym_pred, average=&#x27;macro&#x27;, zero_division=0):.4f}&quot;)
+print(f&quot;Recall   : {recall_score(y_test_m, ym_pred, average=&#x27;macro&#x27;, zero_division=0):.4f}&quot;)
+print(f&quot;F1 Score : {f1_score(y_test_m, ym_pred, average=&#x27;macro&#x27;, zero_division=0):.4f}&quot;)
+print(f&quot;ROC-AUC  : {roc_auc_score(y_test_m, ym_prob, multi_class=&#x27;ovr&#x27;, average=&#x27;macro&#x27;):.4f}&quot;)
+
+sns.heatmap(confusion_matrix(y_test_m, ym_pred), annot=True, fmt=&quot;d&quot;, cmap=&quot;Greens&quot;)
+plt.title(&quot;Multinomial Confusion Matrix (Severity 0-4)&quot;)
+plt.xlabel(&quot;Predicted&quot;)
+plt.ylabel(&quot;Actual&quot;)
+plt.tight_layout()
+plt.show()</code></pre>
+        </div>
+      </section>
+
+      <section class="notes-section" id="results">
+        <span class="section-number">&sect; Results</span>
+        <h2 class="section-title">Verified Sample Output &amp; Interpretation</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Model Variant</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1-Score</th><th>ROC-AUC</th></tr></thead>
+            <tbody><tr><td>Binary Logistic Regression (0 vs 1+)</td><td>0.8689</td><td>0.8125</td><td>0.9286</td><td>0.8667</td><td>0.9513</td></tr>
+<tr><td>Multinomial Logistic Regression (0..4, Macro)</td><td>0.6066</td><td>0.3547</td><td>0.3712</td><td>0.3575</td><td>0.7978</td></tr></tbody>
+          </table>
+        </div>
+        <div class="callout callout-def" style="margin-top:1.1rem;">
+          <span class="callout-label">Interpretation for Lab Record &amp; Viva</span>
+          <p>Binary Logistic Regression excels at clinical screening (86.9% accuracy, 92.9% recall, ROC-AUC = 0.9513), minimizing dangerous missed diagnoses. Multinomial prediction across classes 0..4 drops to 60.7% accuracy because higher severity grades (3 and 4) have very few samples.</p>
+        </div>
+      </section>
+
+      <section class="notes-section" id="full-script">
+        <span class="section-number">&sect; Full Code</span>
+        <h2 class="section-title">Complete Single-Cell Script (Ready to Copy)</h2>
+        <p>Copy the complete script below and place <code>heart-disease.csv</code> in the same directory to execute end-to-end:</p>
+        <div class="code-block-wrap">
+          <div class="code-header">
+            <span>python &middot; complete ml-prog2.py</span>
+            <button type="button" class="copy-code-btn">COPY ALL</button>
+          </div>
+          <pre><code class="language-python"># Program 2: Heart Disease - Binary &amp; Multinomial Logistic Regression
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import (
+    accuracy_score, precision_score, recall_score,
+    f1_score, roc_auc_score, confusion_matrix
+)
+
+df = pd.read_csv(&quot;heart-disease.csv&quot;)
+df = df.fillna(df.median(numeric_only=True))
+
+print(&quot;Dataset Shape:&quot;, df.shape)
+print(df.head())
+print(&quot;\nMissing Values Remaining:\n&quot;, df.isnull().sum().sum())
+
+# Distribution of original heart disease severity classes (0..4)
+plt.figure(figsize=(6, 4))
+sns.countplot(x=&quot;num&quot;, data=df)
+plt.title(&quot;Heart Disease Severity Distribution (0-4)&quot;)
+plt.tight_layout()
+plt.show()
+
+# Patient age histogram and severity boxplot
+plt.figure(figsize=(10, 4))
+plt.subplot(1, 2, 1)
+sns.histplot(df[&quot;age&quot;], bins=15, kde=True)
+plt.title(&quot;Patient Age Distribution&quot;)
+
+plt.subplot(1, 2, 2)
+sns.boxplot(x=&quot;num&quot;, y=&quot;age&quot;, data=df)
+plt.title(&quot;Age vs Heart Disease Severity&quot;)
+plt.tight_layout()
+plt.show()
+
+# Correlation matrix
+plt.figure(figsize=(10, 7))
+sns.heatmap(df.corr(), annot=True, fmt=&quot;.2f&quot;, cmap=&quot;coolwarm&quot;)
+plt.title(&quot;Clinical Feature Correlation Matrix&quot;)
+plt.tight_layout()
+plt.show()
+
+X = df.drop(&quot;num&quot;, axis=1)
+y_binary = (df[&quot;num&quot;] &gt; 0).astype(int)
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y_binary, test_size=0.2, random_state=42, stratify=y_binary
+)
+
+scaler = StandardScaler()
+X_train_s = scaler.fit_transform(X_train)
+X_test_s = scaler.transform(X_test)
+
+bin_clf = LogisticRegression(max_iter=1000)
+bin_clf.fit(X_train_s, y_train)
+y_pred = bin_clf.predict(X_test_s)
+y_prob = bin_clf.predict_proba(X_test_s)[:, 1]
+
+print(&quot;\nBINARY LOGISTIC REGRESSION RESULTS&quot;)
+print(f&quot;Accuracy : {accuracy_score(y_test, y_pred):.4f}&quot;)
+print(f&quot;Precision: {precision_score(y_test, y_pred):.4f}&quot;)
+print(f&quot;Recall   : {recall_score(y_test, y_pred):.4f}&quot;)
+print(f&quot;F1 Score : {f1_score(y_test, y_pred):.4f}&quot;)
+print(f&quot;ROC-AUC  : {roc_auc_score(y_test, y_prob):.4f}&quot;)
+
+sns.heatmap(confusion_matrix(y_test, y_pred), annot=True, fmt=&quot;d&quot;, cmap=&quot;Blues&quot;)
+plt.title(&quot;Binary Logistic Regression Confusion Matrix&quot;)
+plt.xlabel(&quot;Predicted&quot;)
+plt.ylabel(&quot;Actual&quot;)
+plt.tight_layout()
+plt.show()
+
+y_multi = df[&quot;num&quot;].astype(int)
+
+X_train_m, X_test_m, y_train_m, y_test_m = train_test_split(
+    X, y_multi, test_size=0.2, random_state=42, stratify=y_multi
+)
+
+scaler_m = StandardScaler()
+X_train_ms = scaler_m.fit_transform(X_train_m)
+X_test_ms = scaler_m.transform(X_test_m)
+
+multi_clf = LogisticRegression(solver=&quot;lbfgs&quot;, max_iter=2000)
+multi_clf.fit(X_train_ms, y_train_m)
+ym_pred = multi_clf.predict(X_test_ms)
+ym_prob = multi_clf.predict_proba(X_test_ms)
+
+print(&quot;\nMULTINOMIAL LOGISTIC REGRESSION RESULTS (Classes 0-4)&quot;)
+print(f&quot;Accuracy : {accuracy_score(y_test_m, ym_pred):.4f}&quot;)
+print(f&quot;Precision: {precision_score(y_test_m, ym_pred, average=&#x27;macro&#x27;, zero_division=0):.4f}&quot;)
+print(f&quot;Recall   : {recall_score(y_test_m, ym_pred, average=&#x27;macro&#x27;, zero_division=0):.4f}&quot;)
+print(f&quot;F1 Score : {f1_score(y_test_m, ym_pred, average=&#x27;macro&#x27;, zero_division=0):.4f}&quot;)
+print(f&quot;ROC-AUC  : {roc_auc_score(y_test_m, ym_prob, multi_class=&#x27;ovr&#x27;, average=&#x27;macro&#x27;):.4f}&quot;)
+
+sns.heatmap(confusion_matrix(y_test_m, ym_pred), annot=True, fmt=&quot;d&quot;, cmap=&quot;Greens&quot;)
+plt.title(&quot;Multinomial Confusion Matrix (Severity 0-4)&quot;)
+plt.xlabel(&quot;Predicted&quot;)
+plt.ylabel(&quot;Actual&quot;)
+plt.tight_layout()
+plt.show()</code></pre>
+        </div>
+      </section>
+
+      <footer class="unit-nav-footer">
+        <a href="ml-prog1.html" class="nav-arrow-btn"><span class="nav-arrow-sub">&larr; Previous</span><span class="nav-arrow-title">Program 1</span></a>
+        <a href="../../../index.html#subject/ml-lab" class="nav-arrow-btn nav-back-center" style="text-align:center;">
+          <span class="nav-arrow-sub">Lab Portal</span>
+          <span class="nav-arrow-title">All ML Lab Programs</span>
+        </a>
+        <a href="ml-prog3.html" class="nav-arrow-btn" style="text-align:right;"><span class="nav-arrow-sub">Next &rarr;</span><span class="nav-arrow-title">Program 3</span></a>
+      </footer>
+    </main>
+  </div>
+
+  <script src="../../../js/notes.js"></script>
+</body>
+</html>
