@@ -57,64 +57,14 @@ window.SEM5_DATA = {
               "tag": "Vector Handwritten"
             },
             {
-              "id": "ml-ml-ch2-understanding-data-pdf",
-              "title": "Unit 1 - Chapter 2: Understanding Data & Preprocessing",
-              "originalName": "ml-ch2-understanding-data.pdf",
-              "path": "notes/ml/recent-notes/ml-ch2-understanding-data.pdf",
+              "id": "ml-ml-unit1-complete-pdf",
+              "title": "Unit 1 - Complete Notes (Chapters 2–3: Understanding Data & Learning Theory)",
+              "originalName": "ml-unit1-complete.pdf",
+              "path": "notes/ml/recent-notes/ml-unit1-complete.pdf",
               "type": "pdf",
-              "sizeBytes": 199255,
-              "size": "195 KB",
-              "tag": "Recent Notes",
-              "isConverted": true,
-              "originalPath": "notes/ml/recent-notes/ml-ch2-understanding-data.pptx"
-            },
-            {
-              "id": "ml-ml-ch3-basic-concepts-of-learning-pdf",
-              "title": "Unit 1 - Chapter 3: Basic Concepts of Learning",
-              "originalName": "ml-ch3-basic-concepts-of-learning.pdf",
-              "path": "notes/ml/recent-notes/ml-ch3-basic-concepts-of-learning.pdf",
-              "type": "pdf",
-              "sizeBytes": 62706,
-              "size": "61 KB",
-              "tag": "Recent Notes",
-              "isConverted": true,
-              "originalPath": "notes/ml/recent-notes/ml-ch3-basic-concepts-of-learning.pptx"
-            },
-            {
-              "id": "ml-ml-ch3-5-inductive-bias-bias-variance-pdf",
-              "title": "Unit 1 - Section 3.5: Inductive Bias & Bias-Variance Dilemma",
-              "originalName": "ml-ch3-5-inductive-bias-bias-variance.pdf",
-              "path": "notes/ml/recent-notes/ml-ch3-5-inductive-bias-bias-variance.pdf",
-              "type": "pdf",
-              "sizeBytes": 272120,
-              "size": "266 KB",
-              "tag": "Recent Notes",
-              "isConverted": true,
-              "originalPath": "notes/ml/recent-notes/ml-ch3-5-inductive-bias-bias-variance.pptx"
-            },
-            {
-              "id": "ml-ml-ch3-6-modeling-ml-detailed-pdf",
-              "title": "Unit 1 - Section 3.6: Modeling in Machine Learning",
-              "originalName": "ml-ch3-6-modeling-ml-detailed.pdf",
-              "path": "notes/ml/recent-notes/ml-ch3-6-modeling-ml-detailed.pdf",
-              "type": "pdf",
-              "sizeBytes": 426242,
-              "size": "416 KB",
-              "tag": "Recent Notes",
-              "isConverted": true,
-              "originalPath": "notes/ml/recent-notes/ml-ch3-6-modeling-ml-detailed.pptx"
-            },
-            {
-              "id": "ml-ml-ch3-7-learning-frameworks-detailed-pdf",
-              "title": "Unit 1 - Section 3.7: Learning Frameworks (PAC Learning)",
-              "originalName": "ml-ch3-7-learning-frameworks-detailed.pdf",
-              "path": "notes/ml/recent-notes/ml-ch3-7-learning-frameworks-detailed.pdf",
-              "type": "pdf",
-              "sizeBytes": 237566,
-              "size": "232 KB",
-              "tag": "Recent Notes",
-              "isConverted": true,
-              "originalPath": "notes/ml/recent-notes/ml-ch3-7-learning-frameworks-detailed.pptx"
+              "sizeBytes": 1137324,
+              "size": "1.1 MB",
+              "tag": "Recent Notes"
             }
           ]
         },
@@ -4659,9 +4609,9 @@ window.SEM5_DATA = {
     ]
   },
   "meta": {
-    "totalFiles": 218,
+    "totalFiles": 214,
     "totalSize": "219.7 MB",
-    "totalSizeBytes": 230383784,
+    "totalSizeBytes": 230323219,
     "lastUpdated": "2026-10-10",
     "academicYear": "2026–2027",
     "semester": "Semester V",

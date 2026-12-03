@@ -27,29 +27,9 @@ def natural_sort_key(s):
 # Authoritative Recent Notes Mapping per Subject
 RECENT_NOTES_REGISTRY = {
     'ml': {
-        'ml-ch2-understanding-data.pdf': {
+        'ml-unit1-complete.pdf': {
             'unit': 1,
-            'title': "Unit 1 - Chapter 2: Understanding Data & Preprocessing",
-            'tag': "Recent Notes"
-        },
-        'ml-ch3-basic-concepts-of-learning.pdf': {
-            'unit': 1,
-            'title': "Unit 1 - Chapter 3: Basic Concepts of Learning",
-            'tag': "Recent Notes"
-        },
-        'ml-ch3-5-inductive-bias-bias-variance.pdf': {
-            'unit': 1,
-            'title': "Unit 1 - Section 3.5: Inductive Bias & Bias-Variance Dilemma",
-            'tag': "Recent Notes"
-        },
-        'ml-ch3-6-modeling-ml-detailed.pdf': {
-            'unit': 1,
-            'title': "Unit 1 - Section 3.6: Modeling in Machine Learning",
-            'tag': "Recent Notes"
-        },
-        'ml-ch3-7-learning-frameworks-detailed.pdf': {
-            'unit': 1,
-            'title': "Unit 1 - Section 3.7: Learning Frameworks (PAC Learning)",
+            'title': "Unit 1 - Complete Notes (Chapters 2–3: Understanding Data & Learning Theory)",
             'tag': "Recent Notes"
         },
         'ml-unit3-complete.pdf': {
