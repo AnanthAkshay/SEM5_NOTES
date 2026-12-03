@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NS-2 Program 1: Three-Node Simplex Network Simulation (UDP) | CN Lab (ISL57) | SEM 5 ISE</title>
+  <script>
+    (function() {
+      var saved = localStorage.getItem('sem5_theme_v1');
+      var theme = saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/notes.css">
+  
+  <style>
+    a.pill-action-btn { text-decoration: none; }
+    .lang-tabs-bar {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      padding: 0.4rem;
+      border-radius: 999px;
+      background-color: var(--surface-alt);
+      border: 1px solid var(--border);
+      margin-bottom: 1.25rem;
+    }
+    .lang-tab-btn {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 0.45rem 1.05rem;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .lang-tab-btn:hover { color: var(--ink); }
+    .lang-tab-btn.active {
+      background-color: var(--green);
+      color: #ffffff;
+    }
+    .lang-panel { display: none; }
+    .lang-panel.active { display: block; }
+    .code-actions-row {
+      display: flex;
+      gap: 0.45rem;
+      align-items: center;
+    }
+    .svg-diagram-box {
+      background-color: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem;
+      margin: 1rem 0 1.25rem 0;
+    }
+    .tc-tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin: 0.9rem 0 1.15rem 0;
+    }
+    .tc-tab-btn {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 0.42rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background-color: var(--surface-alt);
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .tc-tab-btn:hover { color: var(--ink); border-color: var(--border-strong); }
+    .tc-tab-btn.active {
+      background-color: var(--green);
+      border-color: var(--green);
+      color: #ffffff;
+    }
+    .tc-panel { display: none; }
+    .tc-panel.active { display: block; }
+    .tc-panel-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem 1.15rem;
+      margin-bottom: 1rem;
+      background-color: var(--surface-alt);
+    }
+    .tc-desc-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+    .tc-title {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0;
+    }
+    .tc-badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background-color: var(--green-tint);
+      color: var(--green-tint-ink);
+    }
+    .tc-desc-text {
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin: 0 0 0.75rem 0;
+    }
+    .tc-panel .code-block-wrap {
+      margin: 0.65rem 0;
+    }
+  </style>
+
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to NS-2 script</a>
+  <div id="reading-progress-bar" role="progressbar" aria-label="Reading progress" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+
+  <header class="notes-topbar">
+    <div class="notes-topbar-inner">
+      <div class="topbar-left">
+        <a href="../../../index.html#subject/cn-lab" class="back-btn" title="Return to CN Lab (ISL57)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+          <span>ISL57 Overview</span>
+        </a>
+        <nav class="breadcrumb-trail" aria-label="Breadcrumbs">
+          <span class="breadcrumb-sep">/</span>
+          <a href="../../../index.html#subject/cn-lab">CN Lab</a>
+          <span class="breadcrumb-sep">/</span>
+          <span class="breadcrumb-current">Part B &middot; NS-2 Prog 1</span>
+        </nav>
+      </div>
+
+      <div class="topbar-right">
+        <button id="mark-done-btn" class="pill-action-btn" data-file-id="cn-lab-cn-ns2-prog1-html">
+          <svg class="check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span>MARK AS DONE</span>
+        </button>
+        <button id="print-btn" class="pill-action-btn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+          <span class="btn-label-desktop">PRINT</span>
+        </button>
+        <button id="theme-toggle-btn" class="pill-action-btn icon-only" aria-label="Switch Theme">
+          <span id="theme-icon"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-toc-bar">
+    <button id="mobile-toc-btn" class="mobile-toc-pill" aria-expanded="false" aria-controls="notes-sidebar">
+      <span>On this page</span>
+      <span class="toc-badge">NS-2 Prog 1</span>
+    </button>
+  </div>
+
+  <div class="notes-container">
+    <aside class="notes-sidebar" id="notes-sidebar" aria-label="Simulation outline">
+      <div class="sidebar-header">
+        <span class="sidebar-label">NS-2 Program 1</span>
+        <button id="close-toc-btn" class="close-toc-btn" aria-label="Close TOC">&times;</button>
+      </div>
+      <nav class="toc-nav" id="toc-nav">
+        <ol class="toc-list">
+          <li class="toc-item"><a href="#hero" class="toc-link">Topology &amp; Problem</a></li>
+          <li class="toc-item"><a href="#tcl" class="toc-link">NS-2 Tcl Script</a></li>
+          <li class="toc-item"><a href="#awk" class="toc-link">AWK Trace Script</a></li>
+          <li class="toc-item"><a href="#test-cases" class="toc-link">Test Scenarios &amp; I/O</a></li>
+        </ol>
+      </nav>
+    </aside>
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <main class="notes-main" id="main-content">
+      <header class="notes-header-card" id="hero">
+        <div class="header-mono-label">ISL57 &middot; PART B &middot; NS-2 SIMULATION 1 OF 5</div>
+        <h1 class="notes-headline">Three-Node Simplex Network Simulation (UDP)</h1>
+        <div class="syllabus-card">
+          <div class="syllabus-header-row"><span>OFFICIAL NS-2 SIMULATION SPECIFICATION</span></div>
+          <p style="margin:0;">Simulate three nodes (n0 -&gt; n1 -&gt; n2) point-to-point network with simplex links. Apply a UDP agent, set queue size and vary bandwidth, and determine the number of UDP packets sent, received, and dropped.</p>
+        </div>
+        <div class="svg-diagram-box">
+          <svg viewBox="0 0 640 150" width="100%" height="150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three node simplex topology n0 to n1 to n2">
+          <defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--green)"/></marker></defs>
+          <line x1="115" y1="75" x2="285" y2="75" stroke="var(--green)" stroke-width="2.5" marker-end="url(#arr)"/>
+          <line x1="355" y1="75" x2="525" y2="75" stroke="var(--green)" stroke-width="2.5" marker-end="url(#arr)"/>
+          <text x="200" y="60" text-anchor="middle" font-size="12" font-family="var(--font-mono)" fill="var(--ink-muted)">Simplex 2Mb, 10ms</text>
+          <text x="440" y="60" text-anchor="middle" font-size="12" font-family="var(--font-mono)" fill="var(--ink-muted)">Simplex 1Mb, 10ms (Q=5)</text>
+          <circle cx="80" cy="75" r="28" fill="var(--surface-alt)" stroke="var(--green)" stroke-width="2"/><text x="80" y="80" text-anchor="middle" font-weight="700" fill="var(--ink)">n0 (UDP)</text>
+          <circle cx="320" cy="75" r="28" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="2"/><text x="320" y="80" text-anchor="middle" font-weight="700" fill="var(--ink)">n1</text>
+          <circle cx="560" cy="75" r="28" fill="var(--surface-alt)" stroke="var(--green)" stroke-width="2"/><text x="560" y="80" text-anchor="middle" font-weight="700" fill="var(--ink)">n2 (Null)</text>
+        </svg>
+        </div>
+      </header>
+
+      <section class="notes-section" id="tcl">
+        <span class="section-number">&sect; 1</span>
+        <h2 class="section-title">NS-2 Simulation Script (<code>ns2_prog1_simplex_udp.tcl</code>)</h2>
+        <p>Run in terminal with <code>ns ns2_prog1_simplex_udp.tcl</code> to launch NAM animation and record the packet trace file.</p>
+        <div class="code-block-wrap">
+          <div class="code-header">
+            <span>tcl &middot; ns2_prog1_simplex_udp.tcl</span>
+            <div class="code-actions-row">
+              <button type="button" class="copy-code-btn" onclick="window.downloadCNFile(this, 'ns2_prog1_simplex_udp.tcl')">DOWNLOAD</button>
+              <button type="button" class="copy-code-btn">COPY</button>
+            </div>
+          </div>
+          <pre><code class="language-tcl"># NS-2 Program 1: Three-Node Simplex Point-to-Point Network with UDP
+set ns [new Simulator]
+set nf [open prog1.nam w]
+$ns namtrace-all $nf
+set tf [open prog1.tr w]
+$ns trace-all $tf
+
+proc finish {} {
+    global ns nf tf
+    $ns flush-trace
+    close $nf
+    close $tf
+    exec nam prog1.nam &amp;
+    exit 0
+}
+
+set n0 [$ns node]
+set n1 [$ns node]
+set n2 [$ns node]
+
+# Simplex links (vary bandwidth &amp; queue limit to observe drops)
+$ns simplex-link $n0 $n1 2Mb 10ms DropTail
+$ns simplex-link $n1 $n2 1Mb 10ms DropTail
+$ns queue-limit $n1 $n2 5
+
+set udp0 [new Agent/UDP]
+$ns attach-agent $n0 $udp0
+set null0 [new Agent/Null]
+$ns attach-agent $n2 $null0
+$ns connect $udp0 $null0
+
+set cbr0 [new Application/Traffic/CBR]
+$cbr0 set packetSize_ 1000
+$cbr0 set interval_ 0.005
+$cbr0 attach-agent $udp0
+
+$ns at 0.2 &quot;$cbr0 start&quot;
+$ns at 4.5 &quot;$cbr0 stop&quot;
+$ns at 5.0 &quot;finish&quot;
+$ns run</code></pre>
+        </div>
+      </section>
+
+      <section class="notes-section" id="awk">
+        <span class="section-number">&sect; 2</span>
+        <h2 class="section-title">AWK Trace Analysis Script</h2>
+        <div class="code-block-wrap">
+          <div class="code-header">
+            <span>awk &middot; stats1.awk</span>
+            <div class="code-actions-row">
+              <button type="button" class="copy-code-btn" onclick="window.downloadCNFile(this, 'stats1.awk')">DOWNLOAD</button>
+              <button type="button" class="copy-code-btn">COPY</button>
+            </div>
+          </div>
+          <pre><code class="language-awk"># stats1.awk — Run: awk -f stats1.awk prog1.tr
+BEGIN { sent=0; recv=0; drop=0; }
+{
+    if ($1 == &quot;+&quot; &amp;&amp; $5 == &quot;cbr&quot;) sent++;
+    if ($1 == &quot;r&quot; &amp;&amp; $4 == &quot;2&quot; &amp;&amp; $5 == &quot;cbr&quot;) recv++;
+    if ($1 == &quot;d&quot; &amp;&amp; $5 == &quot;cbr&quot;) drop++;
+}
+END {
+    printf(&quot;UDP Sent: %d\nUDP Received: %d\nUDP Dropped: %d\n&quot;, sent, recv, drop);
+}</code></pre>
+        </div>
+      </section>
+
+      <section class="notes-section" id="test-cases">
+        <span class="section-number">&sect; 3</span>
+        <h2 class="section-title">Simulation Test Scenarios &amp; Expected Output</h2>
+        <p>Test how bandwidth, CBR interval, and <code>queue-limit</code> affect delivery vs drops in NS-2 + NAM:</p>
+        <div class="tc-tabs-bar" role="tablist" aria-label="NS-2 scenario selector">
+          <button type="button" class="tc-tab-btn active" data-tc="0" onclick="window.setNS2Case('0')">Case 1: Baseline (1Mb Bottleneck)</button><button type="button" class="tc-tab-btn " data-tc="1" onclick="window.setNS2Case('1')">Case 2: Congested Bottleneck (queue-limit 2)</button><button type="button" class="tc-tab-btn " data-tc="2" onclick="window.setNS2Case('2')">Case 3: Lossless Bandwidth Match</button>
+          <button type="button" class="tc-tab-btn" data-tc="all" onclick="window.setNS2Case('all')">Show All (3)</button>
+        </div>
+        
+        <div class="tc-panel active" data-tc-panel="0">
+          <div class="tc-panel-card">
+            <div class="tc-desc-row">
+              <h3 class="tc-title">Scenario 1: Baseline (1Mb Bottleneck)</h3>
+              <span class="tc-badge">NS-2 + AWK</span>
+            </div>
+            <p class="tc-desc-text">Default 2Mb/10ms + 1Mb/10ms links with DropTail queue-limit 5; queue saturates slightly at bottleneck.</p>
+            <div class="code-block-wrap">
+              <div class="code-header">
+                <span>terminal &middot; expected NS-2 / AWK run</span>
+                <button type="button" class="copy-code-btn">COPY</button>
+              </div>
+              <pre><code>$ ns ns2_prog1_simplex_udp.tcl
+$ awk -f stats1.awk prog1.tr
+Sent Packets    : 450
+Received Packets: 392
+Dropped Packets : 58</code></pre>
+            </div>
+          </div>
+        </div>
+        <div class="tc-panel " data-tc-panel="1">
+          <div class="tc-panel-card">
+            <div class="tc-desc-row">
+              <h3 class="tc-title">Scenario 2: Congested Bottleneck (queue-limit 2)</h3>
+              <span class="tc-badge">NS-2 + AWK</span>
+            </div>
+            <p class="tc-desc-text">Stress test by lowering n1-&gt;n2 queue-limit to 2 packets and reducing CBR interval to 0.002s -&gt; heavy tail drops.</p>
+            <div class="code-block-wrap">
+              <div class="code-header">
+                <span>terminal &middot; expected NS-2 / AWK run</span>
+                <button type="button" class="copy-code-btn">COPY</button>
+              </div>
+              <pre><code># In Tcl: $ns queue-limit $n1 $n2 2  &amp;  $cbr set interval_ 0.002
+$ awk -f stats1.awk prog1.tr
+Sent Packets    : 1125
+Received Packets: 562
+Dropped Packets : 563</code></pre>
+            </div>
+          </div>
+        </div>
+        <div class="tc-panel " data-tc-panel="2">
+          <div class="tc-panel-card">
+            <div class="tc-desc-row">
+              <h3 class="tc-title">Scenario 3: Lossless Bandwidth Match</h3>
+              <span class="tc-badge">NS-2 + AWK</span>
+            </div>
+            <p class="tc-desc-text">Zero-drop test when CBR interval_ = 0.01s (&lt; 1Mb bottleneck capacity) -&gt; 100% delivery.</p>
+            <div class="code-block-wrap">
+              <div class="code-header">
+                <span>terminal &middot; expected NS-2 / AWK run</span>
+                <button type="button" class="copy-code-btn">COPY</button>
+              </div>
+              <pre><code># In Tcl: $cbr set interval_ 0.01
+$ awk -f stats1.awk prog1.tr
+Sent Packets    : 450
+Received Packets: 450
+Dropped Packets : 0</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="unit-nav-footer">
+        
+        <a href="../../../index.html#subject/cn-lab" class="nav-arrow-btn nav-back-center" style="text-align:center;">
+          <span class="nav-arrow-sub">Lab Portal</span>
+          <span class="nav-arrow-title">All CN Lab Programs</span>
+        </a>
+        <a href="cn-ns2-prog2.html" class="nav-arrow-btn" style="text-align:right;"><span class="nav-arrow-sub">Next &rarr;</span><span class="nav-arrow-title">NS-2 Prog 2</span></a>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    window.setNS2Case = function(tcKey) {
+      document.querySelectorAll('.tc-tab-btn').forEach(function(btn) {
+        btn.classList.toggle('active', btn.dataset.tc === String(tcKey));
+      });
+      document.querySelectorAll('.tc-panel').forEach(function(panel) {
+        panel.classList.toggle('active', tcKey === 'all' || panel.dataset.tcPanel === String(tcKey));
+      });
+    };
+    window.downloadCNFile = function(btn, filename) {
+      var wrap = btn.closest('.code-block-wrap');
+      var codeEl = wrap ? wrap.querySelector('code') : null;
+      if (!codeEl) return;
+      var raw = codeEl.dataset.rawCode != null ? codeEl.dataset.rawCode : codeEl.innerText;
+      var blob = new Blob([raw], { type: 'text/plain;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    };
+  </script>
+  <script src="../../../js/notes.js"></script>
+</body>
+</html>

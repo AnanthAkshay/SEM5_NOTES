@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Program 1: Internet Checksum Error Detection | CN Lab (ISL57) | SEM 5 ISE</title>
+  <script>
+    (function() {
+      var saved = localStorage.getItem('sem5_theme_v1');
+      var theme = saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/notes.css">
+  
+  <style>
+    a.pill-action-btn { text-decoration: none; }
+    .lang-tabs-bar {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      padding: 0.4rem;
+      border-radius: 999px;
+      background-color: var(--surface-alt);
+      border: 1px solid var(--border);
+      margin-bottom: 1.25rem;
+    }
+    .lang-tab-btn {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 0.45rem 1.05rem;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .lang-tab-btn:hover { color: var(--ink); }
+    .lang-tab-btn.active {
+      background-color: var(--green);
+      color: #ffffff;
+    }
+    .lang-panel { display: none; }
+    .lang-panel.active { display: block; }
+    .code-actions-row {
+      display: flex;
+      gap: 0.45rem;
+      align-items: center;
+    }
+    .svg-diagram-box {
+      background-color: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem;
+      margin: 1rem 0 1.25rem 0;
+    }
+    .tc-tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin: 0.9rem 0 1.15rem 0;
+    }
+    .tc-tab-btn {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 0.42rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background-color: var(--surface-alt);
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .tc-tab-btn:hover { color: var(--ink); border-color: var(--border-strong); }
+    .tc-tab-btn.active {
+      background-color: var(--green);
+      border-color: var(--green);
+      color: #ffffff;
+    }
+    .tc-panel { display: none; }
+    .tc-panel.active { display: block; }
+    .tc-panel-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem 1.15rem;
+      margin-bottom: 1rem;
+      background-color: var(--surface-alt);
+    }
+    .tc-desc-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+    .tc-title {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0;
+    }
+    .tc-badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background-color: var(--green-tint);
+      color: var(--green-tint-ink);
+    }
+    .tc-desc-text {
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin: 0 0 0.75rem 0;
+    }
+    .tc-panel .code-block-wrap {
+      margin: 0.65rem 0;
+    }
+  </style>
+
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to program code</a>
+  <div id="reading-progress-bar" role="progressbar" aria-label="Reading progress" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+
+  <header class="notes-topbar">
+    <div class="notes-topbar-inner">
+      <div class="topbar-left">
+        <a href="../../../index.html#subject/cn-lab" class="back-btn" title="Return to CN Lab (ISL57)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+          <span>ISL57 Overview</span>
+        </a>
+        <nav class="breadcrumb-trail" aria-label="Breadcrumbs">
+          <span class="breadcrumb-sep">/</span>
+          <a href="../../../index.html#subject/cn-lab">CN Lab</a>
+          <span class="breadcrumb-sep">/</span>
+          <span class="breadcrumb-current">Part A &middot; Program 1</span>
+        </nav>
+      </div>
+
+      <div class="topbar-right">
+        <button id="mark-done-btn" class="pill-action-btn" data-file-id="cn-lab-cn-prog1-html" title="Mark program as studied">
+          <svg class="check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span>MARK AS DONE</span>
+        </button>
+
+        <button id="print-btn" class="pill-action-btn" title="Print or Save as PDF">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+          <span class="btn-label-desktop">PRINT</span>
+        </button>
+
+        <button id="theme-toggle-btn" class="pill-action-btn icon-only" aria-label="Switch Theme" title="Toggle Dark/Light Mode">
+          <span id="theme-icon"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-toc-bar">
+    <button id="mobile-toc-btn" class="mobile-toc-pill" aria-expanded="false" aria-controls="notes-sidebar">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      <span>On this page</span>
+      <span class="toc-badge">Program 1</span>
+    </button>
+  </div>
+
+  <div class="notes-container">
+    <aside class="notes-sidebar" id="notes-sidebar" aria-label="Program outline">
+      <div class="sidebar-header">
+        <span class="sidebar-label">Program 1 contents</span>
+        <button id="close-toc-btn" class="close-toc-btn" aria-label="Close Table of Contents">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <nav class="toc-nav" id="toc-nav">
+        <ol class="toc-list">
+          <li class="toc-item"><a href="#hero" class="toc-link">Problem Statement</a></li>
+          <li class="toc-item"><a href="#concept" class="toc-link">Algorithm &amp; Logic</a></li>
+          <li class="toc-item"><a href="#code" class="toc-link">Code (C / C++ / Java / Python)</a></li>
+          <li class="toc-item"><a href="#sample-output" class="toc-link">Sample Input &amp; Output</a></li>
+        </ol>
+      </nav>
+    </aside>
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <main class="notes-main" id="main-content">
+      <header class="notes-header-card" id="hero">
+        <div class="header-mono-label">ISL57 &middot; PART A &middot; PROGRAM 1 OF 9</div>
+        <h1 class="notes-headline">Internet Checksum Error Detection</h1>
+        <p class="notes-subheadline">Network / Transport Layer · Error Detection (RFC 1071)</p>
+        <div class="syllabus-card">
+          <div class="syllabus-header-row">
+            <span>OFFICIAL SYLLABUS SPECIFICATION</span>
+          </div>
+          <p style="margin:0;">Write a program to implement the Internet Checksum for detecting errors during data transfer in an unreliable network. Demonstrate checksum generation at the sender site and verify correctness at the receiver site for both without-error and with-error cases.</p>
+        </div>
+      </header>
+
+      <section class="notes-section" id="concept">
+        <span class="section-number">&sect; Overview</span>
+        <h2 class="section-title">Algorithm &amp; Working Logic</h2>
+        <div class="callout callout-def">
+          <span class="callout-label">How It Works</span>
+          <p>Data bytes are grouped into 16-bit unsigned words and summed using 1's complement arithmetic (wrapping any carry past bit 15 back into the LSB). Taking the bitwise 1's complement of the wrapped sum produces the sender checksum. At the receiver, summing all data words plus the received checksum yields <code>0xFFFF</code> (all 1s, complement = <code>0x0000</code>) if no error occurred, or any non-zero syndrome if corrupted.</p>
+        </div>
+      </section>
+
+      <section class="notes-section" id="code">
+        <span class="section-number">&sect; Implementations</span>
+        <h2 class="section-title">Source Code &mdash; Choose Your Language</h2>
+        <p>Select <strong>C</strong>, <strong>C++</strong>, <strong>Java</strong>, or <strong>Python</strong> below, then copy or download the ready-to-run file:</p>
+
+        <div class="lang-tabs-bar" role="tablist" aria-label="Programming language options">
+          <button type="button" class="lang-tab-btn active" data-lang="c" onclick="window.setCNLang('c')">C</button>
+<button type="button" class="lang-tab-btn " data-lang="cpp" onclick="window.setCNLang('cpp')">C++</button>
+<button type="button" class="lang-tab-btn " data-lang="java" onclick="window.setCNLang('java')">Java</button>
+<button type="button" class="lang-tab-btn " data-lang="python" onclick="window.setCNLang('python')">Python</button>
+        </div>
+
+        
+        <div class="lang-panel active" data-lang-panel="c">
+          <div class="code-block-wrap">
+            <div class="code-header">
+              <span>C &middot; prog1_checksum.c &nbsp;|&nbsp; Run: gcc prog1_checksum.c -o prog &amp;&amp; ./prog</span>
+              <div class="code-actions-row">
+                <button type="button" class="copy-code-btn" onclick="window.downloadCNCode(this, 'prog1_checksum.c')">DOWNLOAD</button>
+                <button type="button" class="copy-code-btn">COPY</button>
+              </div>
+            </div>
+            <pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+#include &lt;stdint.h&gt;
+
+uint16_t compute_checksum(const char *msg, size_t len) {
+    uint32_t sum = 0;
+    for (size_t i = 0; i &lt; len; i += 2) {
+        uint16_t word = ((uint8_t)msg[i]) &lt;&lt; 8;
+        if (i + 1 &lt; len)
+            word |= (uint8_t)msg[i + 1];
+        sum += word;
+        if (sum &gt; 0xFFFF)
+            sum = (sum &amp; 0xFFFF) + (sum &gt;&gt; 16);
+    }
+    while (sum &gt;&gt; 16)
+        sum = (sum &amp; 0xFFFF) + (sum &gt;&gt; 16);
+    return (uint16_t)(~sum &amp; 0xFFFF);
+}
+
+int main(void) {
+    char data[256], corrupted[256];
+    printf(&quot;Enter message to transmit: &quot;);
+    if (!fgets(data, sizeof(data), stdin)) return 0;
+    data[strcspn(data, &quot;\n&quot;)] = &#x27;\0&#x27;;
+    size_t len = strlen(data);
+
+    uint16_t sender_cs = compute_checksum(data, len);
+    printf(&quot;\n[Sender]   Message: \&quot;%s\&quot; | Checksum: 0x%04X\n&quot;, data, sender_cs);
+
+    /* Case 1: Without error */
+    uint16_t recv_cs_ok = compute_checksum(data, len);
+    uint32_t verify_ok = (uint16_t)(~recv_cs_ok) + sender_cs;
+    verify_ok = (verify_ok &amp; 0xFFFF) + (verify_ok &gt;&gt; 16);
+    uint16_t syndrome_ok = (uint16_t)(~verify_ok &amp; 0xFFFF);
+    printf(&quot;[Receiver - No Error]  Syndrome: 0x%04X -&gt; %s\n&quot;,
+           syndrome_ok, syndrome_ok == 0 ? &quot;ACCEPTED (No Error)&quot; : &quot;REJECTED&quot;);
+
+    /* Case 2: With error (flip LSB of first byte) */
+    strcpy(corrupted, data);
+    if (len &gt; 0) corrupted[0] ^= 0x01;
+    uint16_t recv_cs_err = compute_checksum(corrupted, len);
+    uint32_t verify_err = (uint16_t)(~recv_cs_err) + sender_cs;
+    verify_err = (verify_err &amp; 0xFFFF) + (verify_err &gt;&gt; 16);
+    uint16_t syndrome_err = (uint16_t)(~verify_err &amp; 0xFFFF);
+    printf(&quot;[Receiver - Corrupted] Received: \&quot;%s\&quot; | Syndrome: 0x%04X -&gt; %s\n&quot;,
+           corrupted, syndrome_err, syndrome_err == 0 ? &quot;ACCEPTED&quot; : &quot;ERROR DETECTED!&quot;);
+    return 0;
+}</code></pre>
+          </div>
+        </div>
+        <div class="lang-panel " data-lang-panel="cpp">
+          <div class="code-block-wrap">
+            <div class="code-header">
+              <span>C++ &middot; prog1_checksum.cpp &nbsp;|&nbsp; Run: g++ -std=c++17 prog1_checksum.cpp -o prog &amp;&amp; ./prog</span>
+              <div class="code-actions-row">
+                <button type="button" class="copy-code-btn" onclick="window.downloadCNCode(this, 'prog1_checksum.cpp')">DOWNLOAD</button>
+                <button type="button" class="copy-code-btn">COPY</button>
+              </div>
+            </div>
+            <pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;iomanip&gt;
+#include &lt;string&gt;
+#include &lt;cstdint&gt;
+
+uint16_t computeChecksum(const std::string &amp;msg) {
+    uint32_t sum = 0;
+    for (size_t i = 0; i &lt; msg.size(); i += 2) {
+        uint16_t word = static_cast&lt;uint8_t&gt;(msg[i]) &lt;&lt; 8;
+        if (i + 1 &lt; msg.size())
+            word |= static_cast&lt;uint8_t&gt;(msg[i + 1]);
+        sum += word;
+        if (sum &gt; 0xFFFF)
+            sum = (sum &amp; 0xFFFF) + (sum &gt;&gt; 16);
+    }
+    while (sum &gt;&gt; 16)
+        sum = (sum &amp; 0xFFFF) + (sum &gt;&gt; 16);
+    return static_cast&lt;uint16_t&gt;(~sum &amp; 0xFFFF);
+}
+
+uint16_t verifyChecksum(const std::string &amp;msg, uint16_t senderCs) {
+    uint32_t sum = static_cast&lt;uint16_t&gt;(~computeChecksum(msg)) + senderCs;
+    sum = (sum &amp; 0xFFFF) + (sum &gt;&gt; 16);
+    return static_cast&lt;uint16_t&gt;(~sum &amp; 0xFFFF);
+}
+
+int main() {
+    std::string data;
+    std::cout &lt;&lt; &quot;Enter message to transmit: &quot;;
+    std::getline(std::cin, data);
+
+    uint16_t senderCs = computeChecksum(data);
+    std::cout &lt;&lt; std::hex &lt;&lt; std::uppercase &lt;&lt; std::setfill(&#x27;0&#x27;);
+    std::cout &lt;&lt; &quot;\n[Sender]   Checksum: 0x&quot; &lt;&lt; std::setw(4) &lt;&lt; senderCs &lt;&lt; &quot;\n&quot;;
+
+    uint16_t synOk = verifyChecksum(data, senderCs);
+    std::cout &lt;&lt; &quot;[Receiver - No Error]  Syndrome: 0x&quot; &lt;&lt; std::setw(4) &lt;&lt; synOk
+              &lt;&lt; &quot; -&gt; &quot; &lt;&lt; (synOk == 0 ? &quot;ACCEPTED (No Error)&quot; : &quot;ERROR&quot;) &lt;&lt; &quot;\n&quot;;
+
+    std::string corrupted = data;
+    if (!corrupted.empty()) corrupted[0] ^= 0x01;
+    uint16_t synErr = verifyChecksum(corrupted, senderCs);
+    std::cout &lt;&lt; &quot;[Receiver - Corrupted] Data: \&quot;&quot; &lt;&lt; corrupted
+              &lt;&lt; &quot;\&quot; | Syndrome: 0x&quot; &lt;&lt; std::setw(4) &lt;&lt; synErr
+              &lt;&lt; &quot; -&gt; &quot; &lt;&lt; (synErr == 0 ? &quot;ACCEPTED&quot; : &quot;ERROR DETECTED!&quot;) &lt;&lt; &quot;\n&quot;;
+    return 0;
+}</code></pre>
+          </div>
+        </div>
+        <div class="lang-panel " data-lang-panel="java">
+          <div class="code-block-wrap">
+            <div class="code-header">
+              <span>Java &middot; Prog1Checksum.java &nbsp;|&nbsp; Run: javac Prog1Checksum.java &amp;&amp; java Prog1Checksum</span>
+              <div class="code-actions-row">
+                <button type="button" class="copy-code-btn" onclick="window.downloadCNCode(this, 'Prog1Checksum.java')">DOWNLOAD</button>
+                <button type="button" class="copy-code-btn">COPY</button>
+              </div>
+            </div>
+            <pre><code class="language-java">import java.util.Scanner;
+
+public class Prog1Checksum {
+    static int computeChecksum(String msg) {
+        int sum = 0;
+        byte[] bytes = msg.getBytes();
+        for (int i = 0; i &lt; bytes.length; i += 2) {
+            int word = (bytes[i] &amp; 0xFF) &lt;&lt; 8;
+            if (i + 1 &lt; bytes.length)
+                word |= (bytes[i + 1] &amp; 0xFF);
+            sum += word;
+            if ((sum &amp; 0xFFFF0000) != 0)
+                sum = (sum &amp; 0xFFFF) + (sum &gt;&gt;&gt; 16);
+        }
+        while ((sum &gt;&gt;&gt; 16) != 0)
+            sum = (sum &amp; 0xFFFF) + (sum &gt;&gt;&gt; 16);
+        return (~sum) &amp; 0xFFFF;
+    }
+
+    static int verify(String msg, int senderChecksum) {
+        int dataSum = (~computeChecksum(msg)) &amp; 0xFFFF;
+        int total = dataSum + senderChecksum;
+        total = (total &amp; 0xFFFF) + (total &gt;&gt;&gt; 16);
+        return (~total) &amp; 0xFFFF;
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print(&quot;Enter message to transmit: &quot;);
+        String data = sc.nextLine();
+
+        int senderCs = computeChecksum(data);
+        System.out.printf(&quot;%n[Sender]   Checksum: 0x%04X%n&quot;, senderCs);
+
+        int synOk = verify(data, senderCs);
+        System.out.printf(&quot;[Receiver - No Error]  Syndrome: 0x%04X -&gt; %s%n&quot;,
+                synOk, synOk == 0 ? &quot;ACCEPTED (No Error)&quot; : &quot;ERROR&quot;);
+
+        char[] chars = data.toCharArray();
+        if (chars.length &gt; 0) chars[0] ^= 0x01;
+        String corrupted = new String(chars);
+        int synErr = verify(corrupted, senderCs);
+        System.out.printf(&quot;[Receiver - Corrupted] Data: \&quot;%s\&quot; | Syndrome: 0x%04X -&gt; %s%n&quot;,
+                corrupted, synErr, synErr == 0 ? &quot;ACCEPTED&quot; : &quot;ERROR DETECTED!&quot;);
+        sc.close();
+    }
+}</code></pre>
+          </div>
+        </div>
+        <div class="lang-panel " data-lang-panel="python">
+          <div class="code-block-wrap">
+            <div class="code-header">
+              <span>Python &middot; prog1_checksum.py &nbsp;|&nbsp; Run: python prog1_checksum.py</span>
+              <div class="code-actions-row">
+                <button type="button" class="copy-code-btn" onclick="window.downloadCNCode(this, 'prog1_checksum.py')">DOWNLOAD</button>
+                <button type="button" class="copy-code-btn">COPY</button>
+              </div>
+            </div>
+            <pre><code class="language-python">def compute_checksum(msg: str) -&gt; int:
+    raw = msg.encode(&quot;utf-8&quot;)
+    total = 0
+    for i in range(0, len(raw), 2):
+        word = raw[i] &lt;&lt; 8
+        if i + 1 &lt; len(raw):
+            word |= raw[i + 1]
+        total += word
+        total = (total &amp; 0xFFFF) + (total &gt;&gt; 16)
+    while total &gt;&gt; 16:
+        total = (total &amp; 0xFFFF) + (total &gt;&gt; 16)
+    return (~total) &amp; 0xFFFF
+
+
+def verify_checksum(msg: str, sender_cs: int) -&gt; int:
+    data_sum = (~compute_checksum(msg)) &amp; 0xFFFF
+    total = data_sum + sender_cs
+    total = (total &amp; 0xFFFF) + (total &gt;&gt; 16)
+    return (~total) &amp; 0xFFFF
+
+
+if __name__ == &quot;__main__&quot;:
+    data = input(&quot;Enter message to transmit: &quot;)
+    sender_cs = compute_checksum(data)
+    print(f&quot;\n[Sender]   Message: \&quot;{data}\&quot; | Checksum: 0x{sender_cs:04X}&quot;)
+
+    syn_ok = verify_checksum(data, sender_cs)
+    print(f&quot;[Receiver - No Error]  Syndrome: 0x{syn_ok:04X} -&gt; &quot;
+          f&quot;{&#x27;ACCEPTED (No Error)&#x27; if syn_ok == 0 else &#x27;ERROR&#x27;}&quot;)
+
+    corrupted = chr(ord(data[0]) ^ 0x01) + data[1:] if data else data
+    syn_err = verify_checksum(corrupted, sender_cs)
+    print(f&quot;[Receiver - Corrupted] Data: \&quot;{corrupted}\&quot; | Syndrome: 0x{syn_err:04X} -&gt; &quot;
+          f&quot;{&#x27;ACCEPTED&#x27; if syn_err == 0 else &#x27;ERROR DETECTED!&#x27;}&quot;)</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="notes-section" id="sample-output">
+        <span class="section-number">&sect; Test Cases</span>
+        <h2 class="section-title">All Input &amp; Output Test Cases (5 Verified Scenarios)</h2>
+        <p>Every test case below was compiled and executed across <strong>C, C++, Java, and Python</strong>. Switch tabs or click <strong>Show All</strong> to compare standard runs, boundary cases, and error conditions:</p>
+
+        <div class="tc-tabs-bar" role="tablist" aria-label="Test case selector">
+          <button type="button" class="tc-tab-btn active" data-tc="0" onclick="window.setCNTestCase('0')">TC 1: Odd-Length (5B)</button><button type="button" class="tc-tab-btn " data-tc="1" onclick="window.setCNTestCase('1')">TC 2: Even-Length (8B)</button><button type="button" class="tc-tab-btn " data-tc="2" onclick="window.setCNTestCase('2')">TC 3: Single Byte (1B)</button><button type="button" class="tc-tab-btn " data-tc="3" onclick="window.setCNTestCase('3')">TC 4: Carry Wraparound</button><button type="button" class="tc-tab-btn " data-tc="4" onclick="window.setCNTestCase('4')">TC 5: Mixed Sentence</button>
+          <button type="button" class="tc-tab-btn" data-tc="all" onclick="window.setCNTestCase('all')">Show All (5)</button>
+        </div>
+
+        
+        <div class="tc-panel active" data-tc-panel="0">
+          <div class="tc-panel-card">
+            <div class="tc-desc-row">
+              <h3 class="tc-title">Test Case 1: Odd-Length (5B)</h3>
+              <span class="tc-badge">VERIFIED PASS</span>
+            </div>
+            <p class="tc-desc-text">Trailing single byte zero-padded + 1-bit error check</p>
+            <div class="code-block-wrap">
+              <div class="code-header">
+                <span>input &middot; stdin (Test Case 1)</span>
+                <button type="button" class="copy-code-btn">COPY</button>
+              </div>
+              <pre><code>CNLAB</code></pre>
+            </div>
+            <div class="code-block-wrap">
+              <div class="code-header">
+                <span>terminal &middot; stdout (Test Case 1)</span>
+                <button type="button" class="copy-code-btn">COPY</button>
+              </div>
+              <pre><code>Enter message to transmit: 
+[Sender]   Message: &quot;CNLAB&quot; | Checksum: 0x2E70
+[Receiver - No Error]  Syndrome: 0x0000 -&gt; ACCEPTED (No Error)
+[Receiver - Corrupted] Data: &quot;BNLAB&quot; | Syndrome: 0x0100 -&gt; ERROR DETECTED!</code></pre>
+            </div>
+          </div>
+        </div>
+        <div class="tc-panel " data-tc-panel="1">
+          <div class="tc-panel-card">
+            <div class="tc-desc-row">
+              <h3 class="tc-title">Test Case 2: Even-Length (8B)</h3>
+              <span class="tc-badge">VERIFIED PASS</span>
+            </div>
+            <p class="tc-desc-text">Balanced 16-bit word pairs with zero padding needed</p>
+            <div class="code-block-wrap">
+              <div class="code-header">
+                <span>input &middot; stdin (Test Case 2)</span>
+                <button type="button" class="copy-code-btn">COPY</button>
+              </div>
+              <pre><code>NETWORKS</code></pre>
+            </div>
+            <div class="code-block-wrap">
+              <div class="code-header">
+                <span>terminal &middot; stdout (Test Case 2)</span>
+                <button type="button" class="copy-code-btn">COPY</button>
+              </div>
+              <pre><code>Enter message to transmit: 
+[Sender]   Message: &quot;NETWORKS&quot; | Checksum: 0xC2BD
+[Receiver - No Error]  Syndrome: 0x0000 -&gt; ACCEPTED (No Error)
+[Receiver - Corrupted] Data: &quot;OETWORKS&quot; | Syndrome: 0xFEFF -&gt; ERROR DETECTED!</code></pre>
+            </div>
+          </div>
+        </div>
+        <div class="tc-panel " data-tc-panel="2">
+          <div class="tc-panel-card">
+            <div class="tc-desc-row">
+              <h3 class="tc-title">Test Case 3: Single Byte (1B)</h3>
+              <span class="tc-badge">VERIFIED PASS</span>
+            </div>
+            <p class="tc-desc-text">Minimum 1-character message + zero pad byte</p>
+            <div class="code-block-wrap">
+              <div class="code-header">
+                <span>input &middot; stdin (Test Case 3)</span>
+                <button type="button" class="copy-code-btn">COPY</button>
+              </div>
+              <pre><code>A</code></pre>
+            </div>
+            <div class="code-block-wrap">
+              <div class="code-header">
+                <span>terminal &middot; stdout (Test Case 3)</span>
+                <button type="button" class="copy-code-btn">COPY</button>
+              </div>
+              <pre><code>Enter message to transmit: 
+[Sender]   Message: &quot;A&quot; | Checksum: 0xBEFF
+[Receiver - No Error]  Syndrome: 0x0000 -&gt; ACCEPTED (No Error)
+[Receiver - Corrupted] Data: &quot;@&quot; | Syndrome: 0x0100 -&gt; ERROR DETECTED!</code></pre>
+            </div>
+          </div>
+        </div>
+        <div class="tc-panel " data-tc-panel="3">
+          <div class="tc-panel-card">
+            <div class="tc-desc-row">
+              <h3 class="tc-title">Test Case 4: Carry Wraparound</h3>
+              <span class="tc-badge">VERIFIED PASS</span>
+            </div>
+            <p class="tc-desc-text">High ASCII ~ (0x7E7E x 3) triggering 16-bit carry wrap</p>
+            <div class="code-block-wrap">
+              <div class="code-header">
+                <span>input &middot; stdin (Test Case 4)</span>
+                <button type="button" class="copy-code-btn">COPY</button>
+              </div>
+              <pre><code>~~~~~~</code></pre>
+            </div>
+            <div class="code-block-wrap">
+              <div class="code-header">
+                <span>terminal &middot; stdout (Test Case 4)</span>
+                <button type="button" class="copy-code-btn">COPY</button>
+              </div>
+              <pre><code>Enter message to transmit: 
+[Sender]   Message: &quot;~~~~~~&quot; | Checksum: 0x8484
+[Receiver - No Error]  Syndrome: 0x0000 -&gt; ACCEPTED (No Error)
+[Receiver - Corrupted] Data: &quot;~~~~~&quot; | Syndrome: 0xFEFF -&gt; ERROR DETECTED!</code></pre>
+            </div>
+          </div>
+        </div>
+        <div class="tc-panel " data-tc-panel="4">
+          <div class="tc-panel-card">
+            <div class="tc-desc-row">
+              <h3 class="tc-title">Test Case 5: Mixed Sentence</h3>
+              <span class="tc-badge">VERIFIED PASS</span>
+            </div>
+            <p class="tc-desc-text">Spaces, uppercase/lowercase, digits &amp; punctuation</p>
+            <div class="code-block-wrap">
+              <div class="code-header">
+                <span>input &middot; stdin (Test Case 5)</span>
+                <button type="button" class="copy-code-btn">COPY</button>
+              </div>
+              <pre><code>Hello CN Lab 2026!</code></pre>
+            </div>
+            <div class="code-block-wrap">
+              <div class="code-header">
+                <span>terminal &middot; stdout (Test Case 5)</span>
+                <button type="button" class="copy-code-btn">COPY</button>
+              </div>
+              <pre><code>Enter message to transmit: 
+[Sender]   Message: &quot;Hello CN Lab 2026!&quot; | Checksum: 0x908B
+[Receiver - No Error]  Syndrome: 0x0000 -&gt; ACCEPTED (No Error)
+[Receiver - Corrupted] Data: &quot;Iello CN Lab 2026!&quot; | Syndrome: 0xFEFF -&gt; ERROR DETECTED!</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="unit-nav-footer">
+        
+        <a href="../../../index.html#subject/cn-lab" class="nav-arrow-btn nav-back-center" style="text-align:center;">
+          <span class="nav-arrow-sub">Lab Portal</span>
+          <span class="nav-arrow-title">All CN Lab Programs</span>
+        </a>
+        <a href="cn-prog2.html" class="nav-arrow-btn" style="text-align:right;"><span class="nav-arrow-sub">Next &rarr;</span><span class="nav-arrow-title">Program 2</span></a>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    window.setCNLang = function(lang) {
+      localStorage.setItem('cn_lab_lang_pref', lang);
+      document.querySelectorAll('.lang-tab-btn').forEach(function(btn) {
+        btn.classList.toggle('active', btn.dataset.lang === lang);
+      });
+      document.querySelectorAll('.lang-panel').forEach(function(panel) {
+        panel.classList.toggle('active', panel.dataset.langPanel === lang);
+      });
+    };
+    window.setCNTestCase = function(tcKey) {
+      document.querySelectorAll('.tc-tab-btn').forEach(function(btn) {
+        btn.classList.toggle('active', btn.dataset.tc === String(tcKey));
+      });
+      document.querySelectorAll('.tc-panel').forEach(function(panel) {
+        panel.classList.toggle('active', tcKey === 'all' || panel.dataset.tcPanel === String(tcKey));
+      });
+    };
+    window.downloadCNCode = function(btn, filename) {
+      var wrap = btn.closest('.code-block-wrap');
+      var codeEl = wrap ? wrap.querySelector('code') : null;
+      if (!codeEl) return;
+      var raw = codeEl.dataset.rawCode != null ? codeEl.dataset.rawCode : codeEl.innerText;
+      var blob = new Blob([raw], { type: 'text/plain;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    };
+    (function() {
+      var savedLang = localStorage.getItem('cn_lab_lang_pref');
+      if (savedLang && document.querySelector('.lang-tab-btn[data-lang="' + savedLang + '"]')) {
+        window.setCNLang(savedLang);
+      }
+    })();
+  </script>
+  <script src="../../../js/notes.js"></script>
+</body>
+</html>

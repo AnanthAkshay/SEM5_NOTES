@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Program 7: Bit Stuffing &amp; Unstuffing (Frame Synchronization) | CN Lab (ISL57) | SEM 5 ISE</title>
+  <script>
+    (function() {
+      var saved = localStorage.getItem('sem5_theme_v1');
+      var theme = saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/notes.css">
+  
+  <style>
+    a.pill-action-btn { text-decoration: none; }
+    .lang-tabs-bar {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      padding: 0.4rem;
+      border-radius: 999px;
+      background-color: var(--surface-alt);
+      border: 1px solid var(--border);
+      margin-bottom: 1.25rem;
+    }
+    .lang-tab-btn {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 0.45rem 1.05rem;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .lang-tab-btn:hover { color: var(--ink); }
+    .lang-tab-btn.active {
+      background-color: var(--green);
+      color: #ffffff;
+    }
+    .lang-panel { display: none; }
+    .lang-panel.active { display: block; }
+    .code-actions-row {
+      display: flex;
+      gap: 0.45rem;
+      align-items: center;
+    }
+    .svg-diagram-box {
+      background-color: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem;
+      margin: 1rem 0 1.25rem 0;
+    }
+    .tc-tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin: 0.9rem 0 1.15rem 0;
+    }
+    .tc-tab-btn {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 0.42rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background-color: var(--surface-alt);
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .tc-tab-btn:hover { color: var(--ink); border-color: var(--border-strong); }
+    .tc-tab-btn.active {
+      background-color: var(--green);
+      border-color: var(--green);
+      color: #ffffff;
+    }
+    .tc-panel { display: none; }
+    .tc-panel.active { display: block; }
+    .tc-panel-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem 1.15rem;
+      margin-bottom: 1rem;
+      background-color: var(--surface-alt);
+    }
+    .tc-desc-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+    .tc-title {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0;
+    }
+    .tc-badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background-color: var(--green-tint);
+      color: var(--green-tint-ink);
+    }
+    .tc-desc-text {
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin: 0 0 0.75rem 0;
+    }
+    .tc-panel .code-block-wrap {
+      margin: 0.65rem 0;
+    }
+  </style>
+
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to program code</a>
+  <div id="reading-progress-bar" role="progressbar" aria-label="Reading progress" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+
+  <header class="notes-topbar">
+    <div class="notes-topbar-inner">
+      <div class="topbar-left">
+        <a href="../../../index.html#subject/cn-lab" class="back-btn" title="Return to CN Lab (ISL57)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+          <span>ISL57 Overview</span>
+        </a>
+        <nav class="breadcrumb-trail" aria-label="Breadcrumbs">
+          <span class="breadcrumb-sep">/</span>
+          <a href="../../../index.html#subject/cn-lab">CN Lab</a>
+          <span class="breadcrumb-sep">/</span>
+          <span class="breadcrumb-current">Part A &middot; Program 7</span>
+        </nav>
+      </div>
+
+      <div class="topbar-right">
+        <button id="mark-done-btn" class="pill-action-btn" data-file-id="cn-lab-cn-prog7-html" title="Mark program as studied">
+          <svg class="check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span>MARK AS DONE</span>
+        </button>
+
+        <button id="print-btn" class="pill-action-btn" title="Print or Save as PDF">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+          <span class="btn-label-desktop">PRINT</span>
+        </button>
+
+        <button id="theme-toggle-btn" class="pill-action-btn icon-only" aria-label="Switch Theme" title="Toggle Dark/Light Mode">
+          <span id="theme-icon"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-toc-bar">
+    <button id="mobile-toc-btn" class="mobile-toc-pill" aria-expanded="false" aria-controls="notes-sidebar">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      <span>On this page</span>
+      <span class="toc-badge">Program 7</span>
+    </button>
+  </div>
+
+  <div class="notes-container">
+    <aside class="notes-sidebar" id="notes-sidebar" aria-label="Program outline">
+      <div class="sidebar-header">
+        <span class="sidebar-label">Program 7 contents</span>
+        <button id="close-toc-btn" class="close-toc-btn" aria-label="Close Table of Contents">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <nav class="toc-nav" id="toc-nav">
+        <ol class="toc-list">
+          <li class="toc-item"><a href="#hero" class="toc-link">Problem Statement</a></li>
+          <li class="toc-item"><a href="#concept" class="toc-link">Algorithm &amp; Logic</a></li>
+          <li class="toc-item"><a href="#code" class="toc-link">Code (C / C++ / Java / Python)</a></li>
+          <li class="toc-item"><a href="#sample-output" class="toc-link">Sample Input &amp; Output</a></li>
+        </ol>
+      </nav>
+    </aside>
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <main class="notes-main" id="main-content">
+      <header class="notes-header-card" id="hero">
+        <div class="header-mono-label">ISL57 &middot; PART A &middot; PROGRAM 7 OF 9</div>
+        <h1 class="notes-headline">Bit Stuffing &amp; Unstuffing (Frame Synchronization)</h1>
+        <p class="notes-subheadline">Data Link Layer · HDLC Framing</p>
+        <div class="syllabus-card">
+          <div class="syllabus-header-row">
+            <span>OFFICIAL SYLLABUS SPECIFICATION</span>
+          </div>
+          <p style="margin:0;">Variable-sized framing requires synchronization so payload patterns never collide with control flags. Write a program demonstrating bit stuffing and unstuffing at the Data Link Layer.</p>
+        </div>
+      </header>
+
+      <section class="notes-section" id="concept">
+        <span class="section-number">&sect; Overview</span>
+        <h2 class="section-title">Algorithm &amp; Working Logic</h2>
+        <div class="callout callout-def">
+          <span class="callout-label">How It Works</span>
+          <p>HDLC uses the 8-bit boundary flag <code>01111110</code> (six consecutive 1s). To prevent payload bits from mimicking a flag, the sender inserts a dummy <code>0</code> after every five consecutive <code>1</code> bits (Bit Stuffing), wraps the frame in boundary flags, and the receiver removes every <code>0</code> immediately following five <code>1</code>s (Bit Unstuffing).</p>
+        </div>
+      </section>
+
+      <section class="notes-section" id="code">
+        <span class="section-number">&sect; Implementations</span>
+        <h2 class="section-title">Source Code &mdash; Choose Your Language</h2>
+        <p>Select <strong>C</strong>, <strong>C++</strong>, <strong>Java</strong>, or <strong>Python</strong> below, then copy or download the ready-to-run file:</p>
+
+        <div class="lang-tabs-bar" role="tablist" aria-label="Programming language options">
+          <button type="button" class="lang-tab-btn active" data-lang="c" onclick="window.setCNLang('c')">C</button>
+<button type="button" class="lang-tab-btn " data-lang="cpp" onclick="window.setCNLang('cpp')">C++</button>
+<button type="button" class="lang-tab-btn " data-lang="java" onclick="window.setCNLang('java')">Java</button>
+<button type="button" class="lang-tab-btn " data-lang="python" onclick="window.setCNLang('python')">Python</button>
+        </div>
+
+        
+        <div class="lang-panel active" data-lang-panel="c">
+          <div class="code-block-wrap">
+            <div class="code-header">
+              <span>C &middot; prog7_bit_stuffing.c &nbsp;|&nbsp; Run: gcc prog7_bit_stuffing.c -o prog &amp;&amp; ./prog</span>
+              <div class="code-actions-row">
+                <button type="button" class="copy-code-btn" onclick="window.downloadCNCode(this, 'prog7_bit_stuffing.c')">DOWNLOAD</button>
+                <button type="button" class="copy-code-btn">COPY</button>
+              </div>
+            </div>
+            <pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+void bit_stuff(const char *src, char *stuffed) {
+    int ones = 0, k = 0;
+    for (int i = 0; src[i] != &#x27;\0&#x27;; i++) {
+        stuffed[k++] = src[i];
+        ones = (src[i] == &#x27;1&#x27;) ? ones + 1 : 0;
+        if (ones == 5) {
+            stuffed[k++] = &#x27;0&#x27;;
+            ones = 0;
+        }
+    }
+    stuffed[k] = &#x27;\0&#x27;;
+}
+
+void bit_unstuff(const char *stuffed, char *out) {
+    int ones = 0, k = 0;
+    for (int i = 0; stuffed[i] != &#x27;\0&#x27;; i++) {
+        out[k++] = stuffed[i];
+        ones = (stuffed[i] == &#x27;1&#x27;) ? ones + 1 : 0;
+        if (ones == 5 &amp;&amp; stuffed[i + 1] == &#x27;0&#x27;) {
+            i++; /* skip stuffed zero bit */
+            ones = 0;
+        }
+    }
+    out[k] = &#x27;\0&#x27;;
+}
+
+int main(void) {
+    char data[256], stuffed[512], unstuffed[256];
+    printf(&quot;Enter input binary frame: &quot;);
+    if (scanf(&quot;%255s&quot;, data) != 1) return 0;
+
+    bit_stuff(data, stuffed);
+    printf(&quot;Stuffed Payload  : %s\n&quot;, stuffed);
+    printf(&quot;HDLC Framed Bits : 01111110 %s 01111110\n&quot;, stuffed);
+
+    bit_unstuff(stuffed, unstuffed);
+    printf(&quot;Unstuffed Output : %s\n&quot;, unstuffed);
+    return 0;
+}</code></pre>
+          </div>
+        </div>
+        <div class="lang-panel " data-lang-panel="cpp">
+          <div class="code-block-wrap">
+            <div class="code-header">
+              <span>C++ &middot; prog7_bit_stuffing.cpp &nbsp;|&nbsp; Run: g++ -std=c++17 prog7_bit_stuffing.cpp -o prog &amp;&amp; ./prog</span>
+              <div class="code-actions-row">
+                <button type="button" class="copy-code-btn" onclick="window.downloadCNCode(this, 'prog7_bit_stuffing.cpp')">DOWNLOAD</button>
+                <button type="button" class="copy-code-btn">COPY</button>
+              </div>
+            </div>
+            <pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;string&gt;
+
+std::string bitStuff(const std::string &amp;src) {
+    std::string out;
+    int ones = 0;
+    for (char c : src) {
+        out += c;
+        ones = (c == &#x27;1&#x27;) ? ones + 1 : 0;
+        if (ones == 5) {
+            out += &#x27;0&#x27;;
+            ones = 0;
+        }
+    }
+    return out;
+}
+
+std::string bitUnstuff(const std::string &amp;stuffed) {
+    std::string out;
+    int ones = 0;
+    for (size_t i = 0; i &lt; stuffed.size(); ++i) {
+        out += stuffed[i];
+        ones = (stuffed[i] == &#x27;1&#x27;) ? ones + 1 : 0;
+        if (ones == 5 &amp;&amp; i + 1 &lt; stuffed.size() &amp;&amp; stuffed[i + 1] == &#x27;0&#x27;) {
+            ++i;
+            ones = 0;
+        }
+    }
+    return out;
+}
+
+int main() {
+    std::string data;
+    std::cout &lt;&lt; &quot;Enter input binary frame: &quot;;
+    std::cin &gt;&gt; data;
+
+    std::string stuffed = bitStuff(data);
+    std::cout &lt;&lt; &quot;Stuffed Payload  : &quot; &lt;&lt; stuffed &lt;&lt; &quot;\n&quot;;
+    std::cout &lt;&lt; &quot;HDLC Framed Bits : 01111110 &quot; &lt;&lt; stuffed &lt;&lt; &quot; 01111110\n&quot;;
+    std::cout &lt;&lt; &quot;Unstuffed Output : &quot; &lt;&lt; bitUnstuff(stuffed) &lt;&lt; &quot;\n&quot;;
+    return 0;
+}</code></pre>
+          </div>
+        </div>
+        <div class="lang-panel " data-lang-panel="java">
+          <div class="code-block-wrap">
+            <div class="code-header">
+              <span>Java &middot; Prog7BitStuffing.java &nbsp;|&nbsp; Run: javac Prog7BitStuffing.java &amp;&amp; java Prog7BitStuffing</span>
+              <div class="code-actions-row">
+                <button type="button" class="copy-code-btn" onclick="window.downloadCNCode(this, 'Prog7BitStuffing.java')">DOWNLOAD</button>
+                <button type="button" class="copy-code-btn">COPY</button>
+              </div>
+            </div>
+            <pre><code class="language-java">import java.util.Scanner;
+
+public class Prog7BitStuffing {
+    static String bitStuff(String src) {
+        StringBuilder sb = new StringBuilder();
+        int ones = 0;
+        for (int i = 0; i &lt; src.length(); i++) {
+            char c = src.charAt(i);
+            sb.append(c);
+            ones = (c == &#x27;1&#x27;) ? ones + 1 : 0;
+            if (ones == 5) {
+                sb.append(&#x27;0&#x27;);
+                ones = 0;
+            }
+        }
+        return sb.toString();
+    }
+
+    static String bitUnstuff(String stuffed) {
+        StringBuilder sb = new StringBuilder();
+        int ones = 0;
+        for (int i = 0; i &lt; stuffed.length(); i++) {
+            char c = stuffed.charAt(i);
+            sb.append(c);
+            ones = (c == &#x27;1&#x27;) ? ones + 1 : 0;
+            if (ones == 5 &amp;&amp; i + 1 &lt; stuffed.length() &amp;&amp; stuffed.charAt(i + 1) == &#x27;0&#x27;) {
+                i++;
+                ones = 0;
+            }
+        }
+        return sb.toString();
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print(&quot;Enter input binary frame: &quot;);
+        String data = sc.next();
+        String stuffed = bitStuff(data);
+        System.out.println(&quot;Stuffed Payload  : &quot; + stuffed);
+        System.out.println(&quot;HDLC Framed Bits : 01111110 &quot; + stuffed + &quot; 01111110&quot;);
+        System.out.println(&quot;Unstuffed Output : &quot; + bitUnstuff(stuffed));
+        sc.close();
+    }
+}</code></pre>
+          </div>
+        </div>
+        <div class="lang-panel " data-lang-panel="python">
+          <div class="code-block-wrap">
+            <div class="code-header">
+              <span>Python &middot; prog7_bit_stuffing.py &nbsp;|&nbsp; Run: python prog7_bit_stuffing.py</span>
+              <div class="code-actions-row">
+                <button type="button" class="copy-code-btn" onclick="window.downloadCNCode(this, 'prog7_bit_stuffing.py')">DOWNLOAD</button>
+                <button type="button" class="copy-code-btn">COPY</button>
+              </div>
+            </div>
+            <pre><code class="language-python">def bit_stuff(bits: str) -&gt; str:
+    out, ones = [], 0
+    for b in bits:
+        out.append(b)
+        ones = ones + 1 if b == &quot;1&quot; else 0
+        if ones == 5:
+            out.append(&quot;0&quot;)
+            ones = 0
+    return &quot;&quot;.join(out)
+
+
+def bit_unstuff(stuffed: str) -&gt; str:
+    out, ones, i = [], 0, 0
+    while i &lt; len(stuffed):
+        b = stuffed[i]
+        out.append(b)
+        ones = ones + 1 if b == &quot;1&quot; else 0
+        if ones == 5 and i + 1 &lt; len(stuffed) and stuffed[i + 1] == &quot;0&quot;:
+            i += 1
+            ones = 0
+        i += 1
+    return &quot;&quot;.join(out)
+
+
+if __name__ == &quot;__main__&quot;:
+    data = input(&quot;Enter input binary frame: &quot;).strip()
+    stuffed = bit_stuff(data)
+    print(f&quot;Stuffed Payload  : {stuffed}&quot;)
+    print(f&quot;HDLC Framed Bits : 01111110 {stuffed} 01111110&quot;)
+    print(f&quot;Unstuffed Output : {bit_unstuff(stuffed)}&quot;)</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="notes-section" id="sample-output">
+        <span class="section-number">&sect; Test Cases</span>
+        <h2 class="section-title">All Input &amp; Output Test Cases (5 Verified Scenarios)</h2>
+        <p>Every test case below was compiled and executed across <strong>C, C++, Java, and Python</strong>. Switch tabs or click <strong>Show All</strong> to compare standard runs, boundary cases, and error conditions:</p>
+
+        <div class="tc-tabs-bar" role="tablist" aria-label="Test case selector">
+          <button type="button" class="tc-tab-btn active" data-tc="0" onclick="window.setCNTestCase('0')">TC 1: HDLC Flag + Burst</button><button type="button" class="tc-tab-btn " data-tc="1" onclick="window.setCNTestCase('1')">TC 2: Ten Consecutive 1s</button><button type="button" class="tc-tab-btn " data-tc="2" onclick="window.setCNTestCase('2')">TC 3: Max 4 Ones (No Stuff)</button><button type="button" class="tc-tab-btn " data-tc="3" onclick="window.setCNTestCase('3')">TC 4: Exact Five 1s Suffix</button><button type="button" class="tc-tab-btn " data-tc="4" onclick="window.setCNTestCase('4')">TC 5: All-Zero Stream</button>
+          <button type="button" class="tc-tab-btn" data-tc="all" onclick="window.setCNTestCase('all')">Show All (5)</button>
+        </div>
+
+        
+        <div class="tc-panel active" data-tc-panel="0">
+          <div class="tc-panel-card">
+            <div class="tc-desc-row">
+              <h3 class="tc-title">Test Case 1: HDLC Flag + Burst</h3>
+              <span class="tc-badge">VERIFIED PASS</span>
+            </div>
+            <p class="tc-desc-text">Payload containing flag sequence 01111110 and trailing five 1s</p>
+            <div class="code-block-wrap">
+              <div class="code-header">
+                <span>input &middot; stdin (Test Case 1)</span>
+                <button type="button" class="copy-code-btn">COPY</button>
+              </div>
+              <pre><code>01111110111110</code></pre>
+            </div>
+            <div class="code-block-wrap">
+              <div class="code-header">
+                <span>terminal &middot; stdout (Test Case 1)</span>
+                <button type="button" class="copy-code-btn">COPY</button>
+              </div>
+              <pre><code>Enter input binary frame: Stuffed Payload  : 0111110101111100
+HDLC Framed Bits : 01111110 0111110101111100 01111110
+Unstuffed Output : 01111110111110</code></pre>
+            </div>
+          </div>
+        </div>
+        <div class="tc-panel " data-tc-panel="1">
+          <div class="tc-panel-card">
+            <div class="tc-desc-row">
+              <h3 class="tc-title">Test Case 2: Ten Consecutive 1s</h3>
+              <span class="tc-badge">VERIFIED PASS</span>
+            </div>
+            <p class="tc-desc-text">Long run of 1111111111 inserts two stuffed zeros cleanly</p>
+            <div class="code-block-wrap">
+              <div class="code-header">
+                <span>input &middot; stdin (Test Case 2)</span>
+                <button type="button" class="copy-code-btn">COPY</button>
+              </div>
+              <pre><code>1111111111</code></pre>
+            </div>
+            <div class="code-block-wrap">
+              <div class="code-header">
+                <span>terminal &middot; stdout (Test Case 2)</span>
+                <button type="button" class="copy-code-btn">COPY</button>
+              </div>
+              <pre><code>Enter input binary frame: Stuffed Payload  : 111110111110
+HDLC Framed Bits : 01111110 111110111110 01111110
+Unstuffed Output : 1111111111</code></pre>
+            </div>
+          </div>
+        </div>
+        <div class="tc-panel " data-tc-panel="2">
+          <div class="tc-panel-card">
+            <div class="tc-desc-row">
+              <h3 class="tc-title">Test Case 3: Max 4 Ones (No Stuff)</h3>
+              <span class="tc-badge">VERIFIED PASS</span>
+            </div>
+            <p class="tc-desc-text">Runs &lt;= 4 ones pass through completely unmodified</p>
+            <div class="code-block-wrap">
+              <div class="code-header">
+                <span>input &middot; stdin (Test Case 3)</span>
+                <button type="button" class="copy-code-btn">COPY</button>
+              </div>
+              <pre><code>10110111011110</code></pre>
+            </div>
+            <div class="code-block-wrap">
+              <div class="code-header">
+                <span>terminal &middot; stdout (Test Case 3)</span>
+                <button type="button" class="copy-code-btn">COPY</button>
+              </div>
+              <pre><code>Enter input binary frame: Stuffed Payload  : 10110111011110
+HDLC Framed Bits : 01111110 10110111011110 01111110
+Unstuffed Output : 10110111011110</code></pre>
+            </div>
+          </div>
+        </div>
+        <div class="tc-panel " data-tc-panel="3">
+          <div class="tc-panel-card">
+            <div class="tc-desc-row">
+              <h3 class="tc-title">Test Case 4: Exact Five 1s Suffix</h3>
+              <span class="tc-badge">VERIFIED PASS</span>
+            </div>
+            <p class="tc-desc-text">Trailing 11111 requires stuffed 0 at end &amp; clean unstuff removal</p>
+            <div class="code-block-wrap">
+              <div class="code-header">
+                <span>input &middot; stdin (Test Case 4)</span>
+                <button type="button" class="copy-code-btn">COPY</button>
+              </div>
+              <pre><code>11111</code></pre>
+            </div>
+            <div class="code-block-wrap">
+              <div class="code-header">
+                <span>terminal &middot; stdout (Test Case 4)</span>
+                <button type="button" class="copy-code-btn">COPY</button>
+              </div>
+              <pre><code>Enter input binary frame: Stuffed Payload  : 111110
+HDLC Framed Bits : 01111110 111110 01111110
+Unstuffed Output : 11111</code></pre>
+            </div>
+          </div>
+        </div>
+        <div class="tc-panel " data-tc-panel="4">
+          <div class="tc-panel-card">
+            <div class="tc-desc-row">
+              <h3 class="tc-title">Test Case 5: All-Zero Stream</h3>
+              <span class="tc-badge">VERIFIED PASS</span>
+            </div>
+            <p class="tc-desc-text">Boundary zero sequence passes untouched</p>
+            <div class="code-block-wrap">
+              <div class="code-header">
+                <span>input &middot; stdin (Test Case 5)</span>
+                <button type="button" class="copy-code-btn">COPY</button>
+              </div>
+              <pre><code>000000</code></pre>
+            </div>
+            <div class="code-block-wrap">
+              <div class="code-header">
+                <span>terminal &middot; stdout (Test Case 5)</span>
+                <button type="button" class="copy-code-btn">COPY</button>
+              </div>
+              <pre><code>Enter input binary frame: Stuffed Payload  : 000000
+HDLC Framed Bits : 01111110 000000 01111110
+Unstuffed Output : 000000</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="unit-nav-footer">
+        <a href="cn-prog6.html" class="nav-arrow-btn"><span class="nav-arrow-sub">&larr; Previous</span><span class="nav-arrow-title">Program 6</span></a>
+        <a href="../../../index.html#subject/cn-lab" class="nav-arrow-btn nav-back-center" style="text-align:center;">
+          <span class="nav-arrow-sub">Lab Portal</span>
+          <span class="nav-arrow-title">All CN Lab Programs</span>
+        </a>
+        <a href="cn-prog8.html" class="nav-arrow-btn" style="text-align:right;"><span class="nav-arrow-sub">Next &rarr;</span><span class="nav-arrow-title">Program 8</span></a>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    window.setCNLang = function(lang) {
+      localStorage.setItem('cn_lab_lang_pref', lang);
+      document.querySelectorAll('.lang-tab-btn').forEach(function(btn) {
+        btn.classList.toggle('active', btn.dataset.lang === lang);
+      });
+      document.querySelectorAll('.lang-panel').forEach(function(panel) {
+        panel.classList.toggle('active', panel.dataset.langPanel === lang);
+      });
+    };
+    window.setCNTestCase = function(tcKey) {
+      document.querySelectorAll('.tc-tab-btn').forEach(function(btn) {
+        btn.classList.toggle('active', btn.dataset.tc === String(tcKey));
+      });
+      document.querySelectorAll('.tc-panel').forEach(function(panel) {
+        panel.classList.toggle('active', tcKey === 'all' || panel.dataset.tcPanel === String(tcKey));
+      });
+    };
+    window.downloadCNCode = function(btn, filename) {
+      var wrap = btn.closest('.code-block-wrap');
+      var codeEl = wrap ? wrap.querySelector('code') : null;
+      if (!codeEl) return;
+      var raw = codeEl.dataset.rawCode != null ? codeEl.dataset.rawCode : codeEl.innerText;
+      var blob = new Blob([raw], { type: 'text/plain;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    };
+    (function() {
+      var savedLang = localStorage.getItem('cn_lab_lang_pref');
+      if (savedLang && document.querySelector('.lang-tab-btn[data-lang="' + savedLang + '"]')) {
+        window.setCNLang(savedLang);
+      }
+    })();
+  </script>
+  <script src="../../../js/notes.js"></script>
+</body>
+</html>
