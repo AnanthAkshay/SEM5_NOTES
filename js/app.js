@@ -63,6 +63,7 @@
     progress: loadAndMigrateProgress(),
     pinned: JSON.parse(localStorage.getItem(STORAGE_KEYS.PINNED) || '[]'),
     currentSubjectId: null,
+    activeHubLabId: null,
     currentTab: 'notes',
     activeFilter: 'all',
     searchQuery: '',
@@ -157,6 +158,7 @@
   // --- Helpers for Subject Card Categories & Resources ---
   function getSubjectCategoryLabel(subject) {
     const tags = (subject.tags || []).map(t => t.toLowerCase());
+    if (tags.some(t => t.includes('laboratory'))) return 'PCC LABORATORY';
     if (tags.some(t => t.includes('core'))) return 'CORE SUBJECT';
     if (tags.some(t => t.includes('program elective') || t === 'pec')) return 'ELECTIVE';
     if (tags.some(t => t.includes('mandatory') || t === 'ncmc') || subject.credits === '0:0:0') return 'NON-CREDIT';
@@ -178,6 +180,20 @@
   }
 
   function getSubjectResources(subject) {
+    if (subject.isLabCourse) {
+      const hasDatasets = (subject.units || []).some(u => u.unitNumber === 'Datasets' && u.files && u.files.length > 0);
+      const chips = [
+        { label: 'Part A', icon: ICONS.resLab, tab: 'partA', title: 'Open Part A Programs & Guides' },
+        { label: 'Part B', icon: ICONS.resNotes, tab: 'partB', title: 'Open Part B Programs & Simulations' }
+      ];
+      if (hasDatasets) {
+        chips.push({ label: 'Datasets', icon: ICONS.download, tab: 'datasets', title: 'Download Part A & Part B Datasets' });
+      }
+      if (subject.syllabus) {
+        chips.push({ label: 'Syllabus', icon: ICONS.resPyq, tab: 'syllabus', title: `Open Official ${subject.code} Syllabus & Rubrics` });
+      }
+      return chips;
+    }
     const resources = [];
     const units = subject.units || [];
     const hasInteractiveNotes = units.some(u => u.files && u.files.some(f => f.type === 'notes'));
@@ -280,6 +296,12 @@
     const hash = window.location.hash.slice(1);
     if (hash === 'scheme') {
       openSchemeView(false);
+    } else if (hash === 'subject/lab' || hash === 'subject-lab' || hash === 'subject=lab') {
+      openLabHub(null, false);
+    } else if (hash === 'subject/lab/cn' || hash === 'subject/cn-lab') {
+      openLabHub('cn-lab', false);
+    } else if (hash === 'subject/lab/ml' || hash === 'subject/ml-lab') {
+      openLabHub('ml-lab', false);
     } else if (hash.startsWith('subject-') || hash.startsWith('subject/') || hash.startsWith('subject=')) {
       const subjectId = hash.replace(/^subject[-/=]/, '');
       openSubject(subjectId, false);
@@ -289,14 +311,70 @@
     }
   }
 
+  function openLabHub(selectedLabId = null, pushHistory = true, targetTab = null) {
+    if (selectedLabId) {
+      const targetSubject = state.data.subjects.find(s => s.id === selectedLabId);
+      if (targetSubject) {
+        state.currentSubjectId = selectedLabId;
+        state.activeHubLabId = null;
+        state.currentTab = targetTab || 'all-lab';
+        if (pushHistory) {
+          const subSlug = selectedLabId === 'cn-lab' ? 'lab/cn' : 'lab/ml';
+          const targetHash = `#subject/${subSlug}`;
+          if (window.location.hash !== targetHash) {
+            pendingSelfHash = targetHash;
+            window.location.hash = `subject/${subSlug}`;
+          }
+        }
+        renderSubjectDetail(targetSubject);
+        elements.homeView.classList.remove('active');
+        if (elements.schemeView) elements.schemeView.classList.remove('active');
+        elements.subjectView.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+    }
+
+    const cnLab = state.data.subjects.find(s => s.id === 'cn-lab');
+    const mlLab = state.data.subjects.find(s => s.id === 'ml-lab');
+    if (!cnLab && !mlLab) {
+      closeSubjectView(pushHistory);
+      return;
+    }
+    state.currentSubjectId = 'lab';
+    state.activeHubLabId = null;
+    if (pushHistory) {
+      const targetHash = '#subject/lab';
+      if (window.location.hash !== targetHash) {
+        pendingSelfHash = targetHash;
+        window.location.hash = 'subject/lab';
+      }
+    }
+    renderLabHubView();
+    elements.homeView.classList.remove('active');
+    if (elements.schemeView) elements.schemeView.classList.remove('active');
+    elements.subjectView.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function selectHubLab(labId) {
+    openLabHub(labId, true, 'all-lab');
+  }
+
   function openSubject(subjectId, pushHistory = true, targetTab = null) {
+    if (subjectId === 'lab' || subjectId === 'cn-lab' || subjectId === 'ml-lab') {
+      const selected = subjectId === 'lab' ? null : subjectId;
+      openLabHub(selected, pushHistory, targetTab);
+      return;
+    }
     const subject = state.data.subjects.find(s => s.id === subjectId);
     if (!subject) {
       closeSubjectView(pushHistory);
       return;
     }
     state.currentSubjectId = subjectId;
-    state.currentTab = targetTab || (subject.status === 'syllabus_only' ? 'syllabus' : 'notes');
+    state.activeHubLabId = null;
+    state.currentTab = targetTab || (subject.isLabCourse ? 'all-lab' : (subject.status === 'syllabus_only' ? 'syllabus' : 'notes'));
     if (pushHistory) {
       const targetHash = `#subject/${subjectId}`;
       if (window.location.hash !== targetHash) {
@@ -316,6 +394,14 @@
     if (e) {
       e.stopPropagation();
       e.preventDefault();
+    }
+    if (subjectId === 'lab' && (tab === 'cn-lab' || tab === 'ml-lab')) {
+      openLabHub(tab, true, 'all-lab');
+      return;
+    }
+    if (subjectId === 'lab' && tab === 'ml-datasets') {
+      openLabHub('ml-lab', true, 'datasets');
+      return;
     }
     openSubject(subjectId, true, tab);
   }
@@ -405,7 +491,9 @@
     if (confirm("Are you sure you want to reset your study progress? All completed file marks will be cleared.")) {
       state.progress = {};
       localStorage.removeItem(STORAGE_KEYS.PROGRESS);
-      if (state.currentSubjectId) {
+      if (state.currentSubjectId === 'lab') {
+        renderLabHubView();
+      } else if (state.currentSubjectId) {
         const subject = state.data.subjects.find(s => s.id === state.currentSubjectId);
         if (subject) renderSubjectDetail(subject);
       } else {
@@ -438,12 +526,35 @@
     }
   }
 
+  function getCombinedLabSubject() {
+    const cnLab = state.data.subjects.find(s => s.id === 'cn-lab');
+    const mlLab = state.data.subjects.find(s => s.id === 'ml-lab');
+    if (!cnLab && !mlLab) return null;
+    return {
+      id: 'lab',
+      code: 'ISL57 · ISL56',
+      shortName: 'LABS',
+      name: 'Laboratory Courses',
+      credits: '0:0:2',
+      coordinator: 'Charunayana V · Dr. Mydhili K Nair',
+      contactHours: '30P (2 Labs)',
+      description: 'Half Computer Networks Lab (ISL57) · Half Machine Learning Lab (ISL56) — choose your lab on the next page.',
+      tags: ['Core', 'PCC Laboratory'],
+      isCombinedLabHub: true,
+      cnLab,
+      mlLab,
+      units: [...((cnLab && cnLab.units) || []), ...((mlLab && mlLab.units) || [])]
+    };
+  }
+
   // --- Render Subjects Grid (Editorial Academic Dossier Cards) ---
   function renderSubjectsGrid() {
     if (!elements.subjectsGrid) return;
 
-    // Filter & Sort subjects: Pinned first, then by configured order
-    let list = [...state.data.subjects];
+    const combinedLab = getCombinedLabSubject();
+    const baseSubjects = state.data.subjects.filter(s => s.id !== 'cn-lab' && s.id !== 'ml-lab');
+    let list = combinedLab ? [...baseSubjects, combinedLab] : [...baseSubjects];
+
     if (state.activeFilter === 'core') {
       list = list.filter(s => s.tags && s.tags.some(t => t.toLowerCase().includes('core')));
     } else if (state.activeFilter === 'elective') {
@@ -472,10 +583,16 @@
           : (shortInitial.length <= 3 ? 'medium' : (shortInitial.length <= 5 ? 'medium-long' : 'long'));
         const indexLabel = `${String(idx + 1).padStart(2, '0')} / ${totalShown}`;
         const categoryLabel = getSubjectCategoryLabel(subject);
-        const resources = getSubjectResources(subject);
+        const resources = subject.isCombinedLabHub
+          ? [
+              { label: 'CN Lab', icon: ICONS.resPractice, tab: 'cn-lab', title: 'Open Computer Networks Lab (ISL57)' },
+              { label: 'ML Lab', icon: ICONS.resLab, tab: 'ml-lab', title: 'Open Machine Learning Lab (ISL56)' },
+              { label: 'Datasets', icon: ICONS.download, tab: 'ml-datasets', title: 'Open ML Lab Datasets' }
+            ]
+          : getSubjectResources(subject);
 
         renderedCards.push(`
-          <a href="#subject/${subject.id}" class="subject-card" data-subject="${subject.id}" data-href="#subject/${subject.id}" onclick="window.SEM5_APP.openSubject('${subject.id}'); return false;" role="button" tabindex="0" aria-label="Open ${escapeHtml(subject.name)} notes" onkeydown="if(event.target===this&&(event.key==='Enter'||event.key===' ')){event.preventDefault(); window.SEM5_APP.openSubject('${subject.id}');}">
+          <a href="#subject/${subject.id}" class="subject-card${subject.isCombinedLabHub ? ' subject-card-lab' : ''}" data-subject="${subject.id}" data-href="#subject/${subject.id}" onclick="window.SEM5_APP.openSubject('${subject.id}'); return false;" role="button" tabindex="0" aria-label="Open ${escapeHtml(subject.name)}" onkeydown="if(event.target===this&&(event.key==='Enter'||event.key===' ')){event.preventDefault(); window.SEM5_APP.openSubject('${subject.id}');}">
             <div class="card-dossier-body">
               <!-- Section A: Subject Identity Header -->
               <div class="card-top-row">
@@ -504,22 +621,37 @@
                 <p class="card-desc">${escapeHtml(subject.description)}</p>
               </div>
 
-              <!-- Section C: Faculty & Workload Metadata -->
+              <!-- Section C: Faculty & Workload Metadata (Half ML / Half CN split for combined Lab card) -->
               <div class="card-metadata">
-                <div class="card-meta-row">
-                  ${subject.coordinator ? `
-                    <span class="card-meta-item card-meta-faculty">
-                      <span class="meta-icon" aria-hidden="true">${ICONS.faculty}</span>
-                      <span>${escapeHtml(subject.coordinator)}</span>
-                    </span>
-                  ` : ''}
-                  ${subject.contactHours ? `
-                    <span class="card-meta-item card-meta-hours">
-                      <span class="meta-icon" aria-hidden="true">${ICONS.workload}</span>
-                      <span>${escapeHtml(subject.contactHours)}</span>
-                    </span>
-                  ` : ''}
-                </div>
+                ${subject.isCombinedLabHub ? `
+                  <div class="card-lab-split">
+                    <div class="card-lab-half">
+                      <span class="card-lab-half-code">ISL56 · ML LAB</span>
+                      <span class="card-lab-half-name">ML Lab</span>
+                      <span class="card-lab-half-meta">Tableau · 9 Py · 11 Datasets</span>
+                    </div>
+                    <div class="card-lab-half">
+                      <span class="card-lab-half-code">ISL57 · CN LAB</span>
+                      <span class="card-lab-half-name">CN Lab</span>
+                      <span class="card-lab-half-meta">9 Prog (C/C++/Java/Py) · 5 NS-2</span>
+                    </div>
+                  </div>
+                ` : `
+                  <div class="card-meta-row">
+                    ${subject.coordinator ? `
+                      <span class="card-meta-item card-meta-faculty">
+                        <span class="meta-icon" aria-hidden="true">${ICONS.faculty}</span>
+                        <span>${escapeHtml(subject.coordinator)}</span>
+                      </span>
+                    ` : ''}
+                    ${subject.contactHours ? `
+                      <span class="card-meta-item card-meta-hours">
+                        <span class="meta-icon" aria-hidden="true">${ICONS.workload}</span>
+                        <span>${escapeHtml(subject.contactHours)}</span>
+                      </span>
+                    ` : ''}
+                  </div>
+                `}
                 ${progress.completed > 0 ? `
                   <div class="card-progress-pill" title="${progress.completed} of ${progress.total} studied (${progress.pct}%)">
                     <div class="card-progress-fill" style="width: ${progress.pct}%;"></div>
@@ -558,18 +690,107 @@
     elements.subjectsGrid.innerHTML = renderedCards.join('');
   }
 
+  // --- Render Unified Lab Hub Chooser View (#subject/lab) ---
+  function renderLabHubView() {
+    if (!elements.subjectContainer) return;
+    const hub = getCombinedLabSubject();
+    if (!hub) return;
+    const cnLab = hub.cnLab;
+    const mlLab = hub.mlLab;
+    const isPinned = state.pinned.includes('lab');
+    const cnProg = cnLab ? getSubjectProgress(cnLab) : { completed: 0, total: 0, pct: 0 };
+    const mlProg = mlLab ? getSubjectProgress(mlLab) : { completed: 0, total: 0, pct: 0 };
+
+    elements.subjectContainer.innerHTML = `
+      <div class="subject-view-header">
+        <div class="back-btn-row">
+          <button class="back-pill-btn" onclick="window.SEM5_APP.closeSubjectView()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+            <span>ALL SUBJECTS</span>
+          </button>
+          <div class="subject-action-row" style="display:flex;gap:0.5rem;">
+            <button id="subject-header-pin-btn" class="pill-btn-outline pill-btn-sm ${isPinned ? 'pinned' : ''}" onclick="window.SEM5_APP.togglePinSubject('lab', event)">
+              ${isPinned ? ICONS.pinnedFilled : ICONS.pin} <span>${isPinned ? 'PINNED' : 'PIN'}</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="subject-meta-pill-bar">
+          <span class="pill-tag-green">ISL56 &amp; ISL57</span>
+          <span class="pill-btn-outline pill-btn-sm" style="cursor:default;">9TH SUBJECT &middot; LABORATORY COURSES</span>
+        </div>
+        <h1 class="subject-view-title">Laboratory Courses</h1>
+        <p class="subject-view-desc">Select <strong>Machine Learning Lab (ISL56)</strong> or <strong>Computer Networks Lab (ISL57)</strong> to open its dedicated page with programs, runnable code, datasets, and rubrics.</p>
+
+        <div class="lab-chooser-grid">
+          ${mlLab ? `
+            <button type="button" class="lab-choice-card" data-lab-choice="ml-lab" onclick="window.SEM5_APP.selectHubLab('ml-lab')">
+              <div class="lab-choice-top">
+                <span class="lab-choice-code">ISL56 &middot; ML LAB</span>
+                <span class="lab-choice-state">OPEN ML LAB &rarr;</span>
+              </div>
+              <h2 class="lab-choice-title">Machine Learning Lab</h2>
+              <p class="lab-choice-desc">Part A Tableau interactive visual analytics guides, 9 Part B Scikit-Learn / MLP Python guides (.ipynb), and 11 one-click datasets.</p>
+              ${mlProg.completed > 0 ? `
+                <div class="card-progress-pill" style="margin:0.25rem 0;">
+                  <div class="card-progress-fill" style="width:${mlProg.pct}%;"></div>
+                </div>
+              ` : ''}
+              <div class="lab-choice-meta">
+                <span>Coord: ${escapeHtml(mlLab.coordinator || 'Dr. Shruti G')}</span>
+                <span>25 Resources</span>
+              </div>
+            </button>
+          ` : ''}
+          ${cnLab ? `
+            <button type="button" class="lab-choice-card" data-lab-choice="cn-lab" onclick="window.SEM5_APP.selectHubLab('cn-lab')">
+              <div class="lab-choice-top">
+                <span class="lab-choice-code">ISL57 &middot; CN LAB</span>
+                <span class="lab-choice-state">OPEN CN LAB &rarr;</span>
+              </div>
+              <h2 class="lab-choice-title">Computer Networks Lab</h2>
+              <p class="lab-choice-desc">9 Part A protocol implementations in C, C++, Java &amp; Python with all verified I/O test cases + 5 Part B NS-2 Tcl/AWK simulations.</p>
+              ${cnProg.completed > 0 ? `
+                <div class="card-progress-pill" style="margin:0.25rem 0;">
+                  <div class="card-progress-fill" style="width:${cnProg.pct}%;"></div>
+                </div>
+              ` : ''}
+              <div class="lab-choice-meta">
+                <span>Coord: ${escapeHtml(cnLab.coordinator || 'Charunayana V')}</span>
+                <span>14 Modules</span>
+              </div>
+            </button>
+          ` : ''}
+        </div>
+      </div>
+    `;
+  }
+
   // --- Render Subject Detail View ---
   function renderSubjectDetail(subject) {
     if (!elements.subjectContainer) return;
 
     const isPinned = state.pinned.includes(subject.id);
     const progress = getSubjectProgress(subject);
+    const isLabCourse = !!subject.isLabCourse;
     const hasRichSyllabus = !!subject.syllabus;
     const hasPractice = subject.units.some(u => u.isPractice);
     const hasLab = !!subject.lab;
 
+    const partAFiles = (subject.units.find(u => u.unitNumber === 'Part A') || {}).files || [];
+    const partBFiles = (subject.units.find(u => u.unitNumber === 'Part B') || {}).files || [];
+    const datasetFiles = (subject.units.find(u => u.unitNumber === 'Datasets') || {}).files || [];
+    const hasDatasets = datasetFiles.length > 0;
+
     // Default tab logic
-    if (state.currentTab === 'syllabus' && !hasRichSyllabus) {
+    if (isLabCourse) {
+      const validLabTabs = ['all-lab', 'partA', 'partB'];
+      if (hasDatasets) validLabTabs.push('datasets');
+      if (hasRichSyllabus) validLabTabs.push('syllabus');
+      if (!validLabTabs.includes(state.currentTab)) {
+        state.currentTab = 'all-lab';
+      }
+    } else if (state.currentTab === 'syllabus' && !hasRichSyllabus) {
       state.currentTab = 'notes';
     } else if (state.currentTab === 'practice' && !hasPractice) {
       state.currentTab = 'notes';
@@ -584,7 +805,12 @@
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
             <span>ALL SUBJECTS</span>
           </button>
-          <div class="subject-action-row" style="display:flex;gap:0.5rem;">
+          <div class="subject-action-row" style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+            ${isLabCourse ? `
+              <button class="pill-btn-outline pill-btn-sm" onclick="window.SEM5_APP.openLabHub()" title="Switch between ML Lab & CN Lab">
+                ${ICONS.resLab} <span>ML / CN LABS</span>
+              </button>
+            ` : ''}
             <button id="subject-header-pin-btn" class="pill-btn-outline pill-btn-sm ${isPinned ? 'pinned' : ''}" onclick="window.SEM5_APP.togglePinSubject('${subject.id}', event)">
               ${isPinned ? ICONS.pinnedFilled : ICONS.pin} <span>${isPinned ? 'PINNED' : 'PIN'}</span>
             </button>
@@ -632,46 +858,74 @@
         </div>
       ` : ''}
 
-      <!-- Pill Segmented Control Tabs (Like One-Time/Monthly in Reference) -->
-      <div class="subject-tabs-track">
-        <button class="segmented-tab ${state.currentTab === 'notes' ? 'active' : ''}" onclick="window.SEM5_APP.switchTab('notes')">
-          Notes &amp; Docs (${subject.units.filter(u => !u.isPractice && typeof u.unitNumber === 'number').reduce((acc, u) => acc + u.files.length, 0)})
-        </button>
-        <button class="segmented-tab ${state.currentTab === 'pyq' ? 'active' : ''}" onclick="window.SEM5_APP.switchTab('pyq')">
-          Solved PYQs
-        </button>
-        ${hasPractice ? `
-          <button class="segmented-tab ${state.currentTab === 'practice' ? 'active' : ''}" onclick="window.SEM5_APP.switchTab('practice')">
-            SEE PYQ (${subject.units.filter(u => u.isPractice).reduce((acc, u) => acc + u.files.length, 0)})
+      <!-- Pill Segmented Control Tabs -->
+      ${isLabCourse ? `
+        <div class="subject-tabs-track">
+          <button class="segmented-tab ${state.currentTab === 'all-lab' ? 'active' : ''}" onclick="window.SEM5_APP.switchTab('all-lab')">
+            All Sections
           </button>
-        ` : ''}
-        ${hasLab ? `
-          <button class="segmented-tab ${state.currentTab === 'lab' ? 'active' : ''}" onclick="window.SEM5_APP.switchTab('lab')">
-            Laboratory (${escapeHtml(subject.lab.code || 'Lab')})
+          <button class="segmented-tab ${state.currentTab === 'partA' ? 'active' : ''}" onclick="window.SEM5_APP.switchTab('partA')">
+            Part A (${subject.lab && subject.lab.partA ? subject.lab.partA.length : partAFiles.length})
           </button>
-        ` : ''}
-        ${hasRichSyllabus ? `
-          <button class="segmented-tab ${state.currentTab === 'syllabus' ? 'active' : ''}" onclick="window.SEM5_APP.switchTab('syllabus')">
-            Syllabus &amp; Books
+          <button class="segmented-tab ${state.currentTab === 'partB' ? 'active' : ''}" onclick="window.SEM5_APP.switchTab('partB')">
+            Part B (${subject.lab && subject.lab.partB ? subject.lab.partB.length : partBFiles.length})
           </button>
-        ` : ''}
-      </div>
-
-      <!-- Tab Content: Notes or Practice -->
-      ${state.currentTab === 'notes' || state.currentTab === 'practice' ? `
-        <div class="units-stack">
-          ${renderUnitsList(subject, state.currentTab === 'practice')}
+          ${hasDatasets ? `
+            <button class="segmented-tab ${state.currentTab === 'datasets' ? 'active' : ''}" onclick="window.SEM5_APP.switchTab('datasets')">
+              Datasets (${datasetFiles.length})
+            </button>
+          ` : ''}
+          ${hasRichSyllabus ? `
+            <button class="segmented-tab ${state.currentTab === 'syllabus' ? 'active' : ''}" onclick="window.SEM5_APP.switchTab('syllabus')">
+              Syllabus &amp; Rubrics
+            </button>
+          ` : ''}
         </div>
-      ` : ''}
 
-      <!-- Tab Content: PYQ & Answers View -->
-      ${state.currentTab === 'pyq' ? renderPyqTab(subject) : ''}
+        ${state.currentTab === 'syllabus' && hasRichSyllabus
+          ? renderSyllabusView(subject)
+          : renderLabCourseView(subject, state.currentTab)}
+      ` : `
+        <div class="subject-tabs-track">
+          <button class="segmented-tab ${state.currentTab === 'notes' ? 'active' : ''}" onclick="window.SEM5_APP.switchTab('notes')">
+            Notes &amp; Docs (${subject.units.filter(u => !u.isPractice && typeof u.unitNumber === 'number').reduce((acc, u) => acc + u.files.length, 0)})
+          </button>
+          <button class="segmented-tab ${state.currentTab === 'pyq' ? 'active' : ''}" onclick="window.SEM5_APP.switchTab('pyq')">
+            Solved PYQs
+          </button>
+          ${hasPractice ? `
+            <button class="segmented-tab ${state.currentTab === 'practice' ? 'active' : ''}" onclick="window.SEM5_APP.switchTab('practice')">
+              SEE PYQ (${subject.units.filter(u => u.isPractice).reduce((acc, u) => acc + u.files.length, 0)})
+            </button>
+          ` : ''}
+          ${hasLab ? `
+            <button class="segmented-tab ${state.currentTab === 'lab' ? 'active' : ''}" onclick="window.SEM5_APP.switchTab('lab')">
+              Laboratory (${escapeHtml(subject.lab.code || 'Lab')})
+            </button>
+          ` : ''}
+          ${hasRichSyllabus ? `
+            <button class="segmented-tab ${state.currentTab === 'syllabus' ? 'active' : ''}" onclick="window.SEM5_APP.switchTab('syllabus')">
+              Syllabus &amp; Books
+            </button>
+          ` : ''}
+        </div>
 
-      <!-- Tab Content: Rich Syllabus View -->
-      ${state.currentTab === 'syllabus' && hasRichSyllabus ? renderSyllabusView(subject) : ''}
+        <!-- Tab Content: Notes or Practice -->
+        ${state.currentTab === 'notes' || state.currentTab === 'practice' ? `
+          <div class="units-stack">
+            ${renderUnitsList(subject, state.currentTab === 'practice')}
+          </div>
+        ` : ''}
 
-      <!-- Tab Content: Laboratory Programs View -->
-      ${state.currentTab === 'lab' && hasLab ? renderLabView(subject) : ''}
+        <!-- Tab Content: PYQ & Answers View -->
+        ${state.currentTab === 'pyq' ? renderPyqTab(subject) : ''}
+
+        <!-- Tab Content: Rich Syllabus View -->
+        ${state.currentTab === 'syllabus' && hasRichSyllabus ? renderSyllabusView(subject) : ''}
+
+        <!-- Tab Content: Laboratory Programs View -->
+        ${state.currentTab === 'lab' && hasLab ? renderLabView(subject) : ''}
+      `}
     `;
   }
 
@@ -683,6 +937,10 @@
 
   function switchTab(tabName) {
     state.currentTab = tabName;
+    if (state.currentSubjectId === 'lab') {
+      renderLabHubView();
+      return;
+    }
     const subject = state.data.subjects.find(s => s.id === state.currentSubjectId);
     if (subject) {
       renderSubjectDetail(subject);
@@ -921,6 +1179,7 @@
     const isNotes = file.type === 'notes';
     const isHandwrittenPdf = file.type === 'handwritten';
     const isWebHtml = isNotes || (file.path && file.path.endsWith('.html'));
+    const isDownloadOnly = ['csv', 'xlsx', 'xls', 'zip', 'names', 'dataset'].includes((file.type || '').toLowerCase());
     const isLarge = file.sizeBytes && file.sizeBytes > 20000000;
     const largeNote = isLarge ? `(~${Math.round(file.sizeBytes / 1048576)} MB)` : '';
 
@@ -936,7 +1195,7 @@
             <input type="checkbox" class="done-checkbox" ${isDone ? 'checked' : ''} onchange="window.SEM5_APP.toggleFileProgress('${file.id}')" aria-label="Mark ${escapeHtml(file.title)} as studied" />
           </label>
 
-          <span class="file-type-pill ${isNotes ? 'file-type-notes' : ''} ${isHandwrittenPdf ? 'file-type-handwritten' : ''} ${file.type === 'pyq' ? 'file-type-pyq' : ''}">${pillLabel}</span>
+          <span class="file-type-pill ${isNotes ? 'file-type-notes' : ''} ${isHandwrittenPdf ? 'file-type-handwritten' : ''} ${file.type === 'pyq' ? 'file-type-pyq' : ''} ${isDownloadOnly ? 'file-type-dataset' : ''}">${pillLabel}</span>
 
           <div class="file-details-col">
             <div class="file-title-wrap">
@@ -958,7 +1217,11 @@
         </div>
 
         <div class="file-actions-group">
-          ${isWebHtml ? `
+          ${isDownloadOnly ? `
+            <a href="${file.path}" download class="pill-btn-green pill-btn-sm" title="Download ${escapeHtml(file.originalName)}">
+              ${ICONS.download} <span>DOWNLOAD</span>
+            </a>
+          ` : (isWebHtml ? `
             <a href="${file.path}" class="pill-btn-green pill-btn-sm view-btn" title="Read interactive unit notes">
               ${ICONS.eye} <span>READ</span>
             </a>
@@ -982,7 +1245,7 @@
                 ${ICONS.download} <span>${file.originalPath.split('.').pop().toUpperCase()}</span>
               </a>
             ` : ''}
-          `}
+          `)}
         </div>
       </div>
     `;
@@ -1285,6 +1548,157 @@
                 </div>
               `).join('')}
             </div>
+          </div>
+        ` : ''}
+      </div>
+    `;
+  }
+
+  function renderLabExperimentResources(prog, subject) {
+    const unitFiles = (subject.units || []).flatMap(u => u.files || []);
+    const byPath = new Map(unitFiles.map(f => [f.path, f]));
+    const buttons = [];
+
+    if (prog.resources && prog.resources.length > 0) {
+      prog.resources.forEach(res => {
+        const reg = byPath.get(res.path);
+        if (res.kind === 'html') {
+          buttons.push(`
+            <a href="${res.path}" class="pill-btn-green pill-btn-sm">
+              ${ICONS.eye} <span>${escapeHtml(res.label)}</span>
+            </a>
+            <a href="${res.path}" target="_blank" rel="noopener noreferrer" class="pill-btn-outline pill-btn-sm" title="Open in new tab">
+              ${ICONS.externalLink} <span>New Tab</span>
+            </a>
+          `);
+        } else if (res.kind === 'pdf' && reg) {
+          buttons.push(`
+            <button type="button" class="pill-btn-green pill-btn-sm" onclick="window.SEM5_APP.openViewer('${reg.id}')">
+              ${ICONS.eye} <span>${escapeHtml(res.label)}</span>
+            </button>
+          `);
+        } else {
+          buttons.push(`
+            <a href="${res.path}" download class="pill-btn-outline pill-btn-sm">
+              ${ICONS.download} <span>${escapeHtml(res.label)}</span>
+            </a>
+          `);
+        }
+        if (res.download) {
+          buttons.push(`
+            <a href="${res.download}" download class="pill-btn-outline pill-btn-sm">
+              ${ICONS.download} <span>${escapeHtml(res.downloadExt || 'FILE')}</span>
+            </a>
+          `);
+        }
+      });
+    }
+
+    if (prog.localDatasets && prog.localDatasets.length > 0) {
+      prog.localDatasets.forEach(ds => {
+        buttons.push(`
+          <a href="${ds.path}" download class="pill-btn-outline pill-btn-sm" title="Download dataset ${escapeHtml(ds.label)}">
+            ${ICONS.download} <span>Dataset: ${escapeHtml(ds.label)}</span>
+          </a>
+        `);
+      });
+    }
+
+    if (prog.datasetZipUrl) {
+      buttons.push(`
+        <a href="${prog.datasetZipUrl}" target="_blank" rel="noopener noreferrer" class="pill-btn-outline pill-btn-sm">
+          ${ICONS.download} <span>UCI Archive (.ZIP)</span>
+        </a>
+      `);
+    }
+
+    if (prog.dataset) {
+      buttons.push(`
+        <a href="${prog.dataset}" target="_blank" rel="noopener noreferrer" class="pill-btn-outline pill-btn-sm">
+          ${ICONS.externalLink} <span>UCI Reference</span>
+        </a>
+      `);
+    }
+
+    if (buttons.length === 0) return '';
+    return `<div class="lab-prog-actions">${buttons.join('')}</div>`;
+  }
+
+  function renderLabSectionBlock(badge, heading, programs, unitFiles, subject) {
+    return `
+      <div class="lab-part-section">
+        <div class="lab-part-header">
+          <h3 class="lab-part-title">
+            <span class="rule-type-badge">${escapeHtml(badge)}</span>
+            <span>${escapeHtml(heading)}</span>
+          </h3>
+        </div>
+        ${unitFiles && unitFiles.length > 0 ? `
+          <div class="files-list" style="margin-bottom: 1.5rem;">
+            ${unitFiles.map(f => renderFileRow(f, subject)).join('')}
+          </div>
+        ` : ''}
+        ${programs && programs.length > 0 ? `
+          <div class="lab-programs-grid">
+            ${programs.map(prog => `
+              <div class="lab-program-card">
+                <div class="lab-program-head">
+                  <span class="lab-prog-num">#${prog.slNo}</span>
+                  <h4 class="lab-prog-title">${escapeHtml(prog.title)}</h4>
+                </div>
+                ${prog.description ? `<p class="lab-prog-desc">${escapeHtml(prog.description)}</p>` : ''}
+                ${prog.tasks && prog.tasks.length > 0 ? `
+                  <ul class="rule-bullet-list" style="margin-top:0.5rem;">
+                    ${prog.tasks.map(t => `<li>${escapeHtml(t)}</li>`).join('')}
+                  </ul>
+                ` : ''}
+                ${renderLabExperimentResources(prog, subject)}
+              </div>
+            `).join('')}
+          </div>
+        ` : ''}
+      </div>
+    `;
+  }
+
+  // --- Render Standalone Lab Course View (Part A, Part B & Datasets) ---
+  function renderLabCourseView(subject, activeSection) {
+    const lab = subject.lab || {};
+    const partAFiles = (subject.units.find(u => u.unitNumber === 'Part A') || {}).files || [];
+    const partAOverview = partAFiles.filter(f => f.path.includes('overview'));
+    const datasetFiles = (subject.units.find(u => u.unitNumber === 'Datasets') || {}).files || [];
+    const partADatasets = datasetFiles.filter(f => (f.tag || '').startsWith('Part A'));
+    const partBDatasets = datasetFiles.filter(f => !(f.tag || '').startsWith('Part A'));
+
+    const showAll = activeSection === 'all-lab';
+    const showPartA = showAll || activeSection === 'partA';
+    const showPartB = showAll || activeSection === 'partB';
+    const showDatasets = (showAll || activeSection === 'datasets') && datasetFiles.length > 0;
+
+    return `
+      <div class="lab-container">
+        ${showPartA ? renderLabSectionBlock('PART A', lab.partATitle || 'Part A Programs', lab.partA || [], partAOverview, subject) : ''}
+        ${showPartB ? renderLabSectionBlock('PART B', lab.partBTitle || 'Part B Programs', lab.partB || [], [], subject) : ''}
+        ${showDatasets ? `
+          <div class="lab-part-section">
+            <div class="lab-part-header">
+              <h3 class="lab-part-title">
+                <span class="rule-type-badge">DATASETS</span>
+                <span>Main Datasets — Part A &amp; Part B (One-Click Downloads)</span>
+              </h3>
+            </div>
+            ${partADatasets.length > 0 ? `
+              <h4 style="font-size:13px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink-muted);margin:0 0 0.65rem 0;">Part A · Tableau Spreadsheets (${partADatasets.length})</h4>
+              <div class="files-list" style="margin-bottom:1.35rem;">
+                ${partADatasets.map(f => renderFileRow(f, subject)).join('')}
+              </div>
+            ` : ''}
+            ${partBDatasets.length > 0 ? `
+              <h4 style="font-size:13px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink-muted);margin:0 0 0.65rem 0;">Part B · UCI Benchmark Datasets (${partBDatasets.length})</h4>
+              <div class="files-list">
+                ${partBDatasets.map(f => renderFileRow(f, subject)).join('')}
+              </div>
+            ` : ''}
           </div>
         ` : ''}
       </div>
@@ -1885,6 +2299,8 @@
   window.SEM5_APP = {
     init,
     openSubject,
+    openLabHub,
+    selectHubLab,
     openSubjectTab,
     closeSubjectView,
     openSchemeView,
