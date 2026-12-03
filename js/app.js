@@ -196,7 +196,7 @@
 
     const hasPractice = units.some(u => u.isPractice && u.unitNumber !== 'PYQ');
     if (hasPractice) {
-      resources.push({ label: 'Practice', icon: ICONS.resPractice, tab: 'practice', title: 'Open Practice Materials' });
+      resources.push({ label: 'SEE PYQ', icon: ICONS.resPractice, tab: 'practice', title: 'Open SEE PYQ & Exam Papers' });
     }
 
     if (subject.lab) {
@@ -642,7 +642,7 @@
         </button>
         ${hasPractice ? `
           <button class="segmented-tab ${state.currentTab === 'practice' ? 'active' : ''}" onclick="window.SEM5_APP.switchTab('practice')">
-            Practice (${subject.units.filter(u => u.isPractice).reduce((acc, u) => acc + u.files.length, 0)})
+            SEE PYQ (${subject.units.filter(u => u.isPractice).reduce((acc, u) => acc + u.files.length, 0)})
           </button>
         ` : ''}
         ${hasLab ? `
@@ -882,7 +882,7 @@
             <summary class="unit-card-summary">
               <div class="unit-summary-info">
                 <span class="pill-tag-green">
-                  ${unit.isPractice ? 'Practice' : (typeof unit.unitNumber === 'number' ? `Unit ${unit.unitNumber}` : unit.unitNumber)}
+                  ${unit.isPractice ? 'SEE PYQ' : (typeof unit.unitNumber === 'number' ? `Unit ${unit.unitNumber}` : unit.unitNumber)}
                 </span>
                 <h3 class="unit-summary-title">${escapeHtml(unit.title)}</h3>
                 ${isSyllabusOnly ? `
@@ -1606,7 +1606,7 @@
             type: 'unit',
             subjectId: subject.id,
             title: unit.title,
-            subtitle: `${subject.shortName} · ${unit.isPractice ? 'Practice' : 'Unit'}`,
+            subtitle: `${subject.shortName} · ${unit.isPractice ? 'SEE PYQ' : 'Unit'}`,
             action: () => {
               closeSearch();
               openSubject(subject.id);

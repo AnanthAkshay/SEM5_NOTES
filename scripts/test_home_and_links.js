@@ -363,7 +363,7 @@ async function runTestSuite() {
           const tabsText = Array.from(document.querySelectorAll('.segmented-tab')).map(t => t.textContent.trim());
           const hasNotesTab = tabsText.some(t => t.includes('Notes'));
           const hasPyqTab = tabsText.some(t => t.includes('Solved PYQs') || t.includes('PYQ'));
-          const hasPracticeTab = tabsText.some(t => t.includes('Practice'));
+          const hasPracticeTab = tabsText.some(t => t.includes('SEE PYQ') || t.includes('Practice'));
           const hasHandwrittenPills = !!document.querySelector('.file-type-handwritten') || !!document.querySelector('.pill-tag-purple');
           return { hasNotesTab, hasPyqTab, hasPracticeTab, hasHandwrittenPills };
         });

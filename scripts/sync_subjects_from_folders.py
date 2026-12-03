@@ -649,7 +649,7 @@ def sync_subjects():
                         file_id = re.sub(r'[^a-z0-9]+', '-', f.lower()).strip('-')
                         file_id = f"{sid}-{file_id}"
                         title = clean_practice_title(f)
-                        tag = "SEE Past Paper" if "see" in f.lower() else ("CIE Question Paper" if "cie" in f.lower() else "Practice")
+                        tag = "SEE PYQ" if "see" in f.lower() else ("CIE Question Paper" if "cie" in f.lower() else "Question Bank")
 
                         prac_files.append({
                             'id': file_id,
@@ -665,8 +665,8 @@ def sync_subjects():
                 # Sort practice files: CIE first, then SEE
                 prac_files.sort(key=lambda x: (0 if 'cie' in x['path'].lower() else 1, natural_sort_key(x['title'])))
                 units_list.append({
-                    'unitNumber': 'Practice',
-                    'title': 'Practice, Question Banks & Examination Papers',
+                    'unitNumber': 'SEE PYQ',
+                    'title': 'SEE PYQs, CIE Papers & Question Banks',
                     'isPractice': True,
                     'files': prac_files
                 })

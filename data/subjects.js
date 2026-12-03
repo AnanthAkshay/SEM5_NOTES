@@ -393,8 +393,8 @@ window.SEM5_DATA = {
           ]
         },
         {
-          "unitNumber": "Practice",
-          "title": "Practice, Question Banks & Examination Papers",
+          "unitNumber": "SEE PYQ",
+          "title": "SEE PYQs, CIE Papers & Question Banks",
           "isPractice": true,
           "files": [
             {
@@ -405,7 +405,7 @@ window.SEM5_DATA = {
               "type": "pdf",
               "sizeBytes": 1000544,
               "size": "977 KB",
-              "tag": "SEE Past Paper"
+              "tag": "SEE PYQ"
             },
             {
               "id": "ml-ml-see-makeup-2024-pdf",
@@ -415,7 +415,7 @@ window.SEM5_DATA = {
               "type": "pdf",
               "sizeBytes": 717991,
               "size": "701 KB",
-              "tag": "SEE Past Paper"
+              "tag": "SEE PYQ"
             },
             {
               "id": "ml-ml-see-2023-pdf",
@@ -425,7 +425,7 @@ window.SEM5_DATA = {
               "type": "pdf",
               "sizeBytes": 767475,
               "size": "749 KB",
-              "tag": "SEE Past Paper"
+              "tag": "SEE PYQ"
             },
             {
               "id": "ml-ml-see-2024-pdf",
@@ -435,7 +435,7 @@ window.SEM5_DATA = {
               "type": "pdf",
               "sizeBytes": 693938,
               "size": "678 KB",
-              "tag": "SEE Past Paper"
+              "tag": "SEE PYQ"
             },
             {
               "id": "ml-ml-see-2025-pdf",
@@ -445,7 +445,7 @@ window.SEM5_DATA = {
               "type": "pdf",
               "sizeBytes": 450466,
               "size": "440 KB",
-              "tag": "SEE Past Paper"
+              "tag": "SEE PYQ"
             },
             {
               "id": "ml-ml-see-july-2026-pdf",
@@ -455,7 +455,7 @@ window.SEM5_DATA = {
               "type": "pdf",
               "sizeBytes": 404564,
               "size": "395 KB",
-              "tag": "SEE Past Paper"
+              "tag": "SEE PYQ"
             },
             {
               "id": "ml-ml-see-supple-aug-2025-pdf",
@@ -465,7 +465,7 @@ window.SEM5_DATA = {
               "type": "pdf",
               "sizeBytes": 393813,
               "size": "385 KB",
-              "tag": "SEE Past Paper"
+              "tag": "SEE PYQ"
             },
             {
               "id": "ml-unit-1-qb-pdf",
@@ -475,7 +475,7 @@ window.SEM5_DATA = {
               "type": "pdf",
               "sizeBytes": 4237370,
               "size": "4.0 MB",
-              "tag": "Practice"
+              "tag": "Question Bank"
             }
           ]
         }
@@ -1159,8 +1159,8 @@ window.SEM5_DATA = {
           ]
         },
         {
-          "unitNumber": "Practice",
-          "title": "Practice, Question Banks & Examination Papers",
+          "unitNumber": "SEE PYQ",
+          "title": "SEE PYQs, CIE Papers & Question Banks",
           "isPractice": true,
           "files": [
             {
@@ -1181,7 +1181,7 @@ window.SEM5_DATA = {
               "type": "pdf",
               "sizeBytes": 590670,
               "size": "577 KB",
-              "tag": "SEE Past Paper"
+              "tag": "SEE PYQ"
             },
             {
               "id": "se-se-see-2024-pdf",
@@ -1191,7 +1191,7 @@ window.SEM5_DATA = {
               "type": "pdf",
               "sizeBytes": 591622,
               "size": "578 KB",
-              "tag": "SEE Past Paper"
+              "tag": "SEE PYQ"
             },
             {
               "id": "se-se-see-2025-pdf",
@@ -1201,7 +1201,7 @@ window.SEM5_DATA = {
               "type": "pdf",
               "sizeBytes": 120094,
               "size": "117 KB",
-              "tag": "SEE Past Paper"
+              "tag": "SEE PYQ"
             },
             {
               "id": "se-se-see-2025-o-pdf",
@@ -1211,7 +1211,7 @@ window.SEM5_DATA = {
               "type": "pdf",
               "sizeBytes": 119386,
               "size": "117 KB",
-              "tag": "SEE Past Paper"
+              "tag": "SEE PYQ"
             },
             {
               "id": "se-se-see-jan2026-pdf",
@@ -1221,7 +1221,7 @@ window.SEM5_DATA = {
               "type": "pdf",
               "sizeBytes": 318112,
               "size": "311 KB",
-              "tag": "SEE Past Paper"
+              "tag": "SEE PYQ"
             },
             {
               "id": "se-se-units-1-2-important-questions-pdf",
@@ -1231,7 +1231,7 @@ window.SEM5_DATA = {
               "type": "pdf",
               "sizeBytes": 783686,
               "size": "765 KB",
-              "tag": "Practice"
+              "tag": "Question Bank"
             }
           ]
         }
@@ -1663,8 +1663,8 @@ window.SEM5_DATA = {
           ]
         },
         {
-          "unitNumber": "Practice",
-          "title": "Practice, Question Banks & Examination Papers",
+          "unitNumber": "SEE PYQ",
+          "title": "SEE PYQs, CIE Papers & Question Banks",
           "isPractice": true,
           "files": [
             {
@@ -1685,7 +1685,7 @@ window.SEM5_DATA = {
               "type": "pdf",
               "sizeBytes": 633304,
               "size": "618 KB",
-              "tag": "SEE Past Paper"
+              "tag": "SEE PYQ"
             },
             {
               "id": "cn-cn-see-jan-2023-pdf",
@@ -1695,7 +1695,7 @@ window.SEM5_DATA = {
               "type": "pdf",
               "sizeBytes": 662633,
               "size": "647 KB",
-              "tag": "SEE Past Paper"
+              "tag": "SEE PYQ"
             },
             {
               "id": "cn-cn-see-2024-pdf",
@@ -1705,7 +1705,7 @@ window.SEM5_DATA = {
               "type": "pdf",
               "sizeBytes": 610730,
               "size": "596 KB",
-              "tag": "SEE Past Paper"
+              "tag": "SEE PYQ"
             },
             {
               "id": "cn-cn-see-2025-pdf",
@@ -1715,7 +1715,7 @@ window.SEM5_DATA = {
               "type": "pdf",
               "sizeBytes": 156131,
               "size": "152 KB",
-              "tag": "SEE Past Paper"
+              "tag": "SEE PYQ"
             },
             {
               "id": "cn-cn-see-2025-old-pdf",
@@ -1725,7 +1725,7 @@ window.SEM5_DATA = {
               "type": "pdf",
               "sizeBytes": 121988,
               "size": "119 KB",
-              "tag": "SEE Past Paper"
+              "tag": "SEE PYQ"
             },
             {
               "id": "cn-cn-see-jan-2026-pdf",
@@ -1735,7 +1735,7 @@ window.SEM5_DATA = {
               "type": "pdf",
               "sizeBytes": 339218,
               "size": "331 KB",
-              "tag": "SEE Past Paper"
+              "tag": "SEE PYQ"
             }
           ]
         }
@@ -2240,8 +2240,8 @@ window.SEM5_DATA = {
           ]
         },
         {
-          "unitNumber": "Practice",
-          "title": "Practice, Question Banks & Examination Papers",
+          "unitNumber": "SEE PYQ",
+          "title": "SEE PYQs, CIE Papers & Question Banks",
           "isPractice": true,
           "files": [
             {
@@ -2252,7 +2252,7 @@ window.SEM5_DATA = {
               "type": "pdf",
               "sizeBytes": 899294,
               "size": "878 KB",
-              "tag": "SEE Past Paper"
+              "tag": "SEE PYQ"
             },
             {
               "id": "toc-toc-see-2024-pdf",
@@ -2262,7 +2262,7 @@ window.SEM5_DATA = {
               "type": "pdf",
               "sizeBytes": 905231,
               "size": "884 KB",
-              "tag": "SEE Past Paper"
+              "tag": "SEE PYQ"
             },
             {
               "id": "toc-toc-see-2025-pdf",
@@ -2272,7 +2272,7 @@ window.SEM5_DATA = {
               "type": "pdf",
               "sizeBytes": 151143,
               "size": "148 KB",
-              "tag": "SEE Past Paper"
+              "tag": "SEE PYQ"
             },
             {
               "id": "toc-toc-see-jan2026-pdf",
@@ -2282,7 +2282,7 @@ window.SEM5_DATA = {
               "type": "pdf",
               "sizeBytes": 414208,
               "size": "404 KB",
-              "tag": "SEE Past Paper"
+              "tag": "SEE PYQ"
             }
           ]
         }
@@ -2734,8 +2734,8 @@ window.SEM5_DATA = {
           ]
         },
         {
-          "unitNumber": "Practice",
-          "title": "Practice, Question Banks & Examination Papers",
+          "unitNumber": "SEE PYQ",
+          "title": "SEE PYQs, CIE Papers & Question Banks",
           "isPractice": true,
           "files": [
             {
@@ -2786,7 +2786,7 @@ window.SEM5_DATA = {
               "type": "pdf",
               "sizeBytes": 729889,
               "size": "713 KB",
-              "tag": "SEE Past Paper"
+              "tag": "SEE PYQ"
             },
             {
               "id": "ai-ai-see-2024-pdf",
@@ -2796,7 +2796,7 @@ window.SEM5_DATA = {
               "type": "pdf",
               "sizeBytes": 784957,
               "size": "767 KB",
-              "tag": "SEE Past Paper"
+              "tag": "SEE PYQ"
             },
             {
               "id": "ai-ai-see-2025-pdf",
@@ -2806,7 +2806,7 @@ window.SEM5_DATA = {
               "type": "pdf",
               "sizeBytes": 134765,
               "size": "132 KB",
-              "tag": "SEE Past Paper"
+              "tag": "SEE PYQ"
             },
             {
               "id": "ai-ai-see-jan-2026-pdf",
@@ -2816,7 +2816,7 @@ window.SEM5_DATA = {
               "type": "pdf",
               "sizeBytes": 351244,
               "size": "343 KB",
-              "tag": "SEE Past Paper"
+              "tag": "SEE PYQ"
             }
           ]
         }
@@ -3265,8 +3265,8 @@ window.SEM5_DATA = {
           ]
         },
         {
-          "unitNumber": "Practice",
-          "title": "Practice, Question Banks & Examination Papers",
+          "unitNumber": "SEE PYQ",
+          "title": "SEE PYQs, CIE Papers & Question Banks",
           "isPractice": true,
           "files": [
             {
@@ -3307,7 +3307,7 @@ window.SEM5_DATA = {
               "type": "pdf",
               "sizeBytes": 163608,
               "size": "160 KB",
-              "tag": "Practice"
+              "tag": "Question Bank"
             },
             {
               "id": "rmipr-rmipr-assignment-2-pdf",
@@ -3317,7 +3317,7 @@ window.SEM5_DATA = {
               "type": "pdf",
               "sizeBytes": 769872,
               "size": "752 KB",
-              "tag": "Practice"
+              "tag": "Question Bank"
             },
             {
               "id": "rmipr-rmipr-important-questions-pdf",
@@ -3327,7 +3327,7 @@ window.SEM5_DATA = {
               "type": "pdf",
               "sizeBytes": 177942,
               "size": "174 KB",
-              "tag": "Practice"
+              "tag": "Question Bank"
             },
             {
               "id": "rmipr-rmipr-quiz-pdf",
@@ -3337,7 +3337,7 @@ window.SEM5_DATA = {
               "type": "pdf",
               "sizeBytes": 75616,
               "size": "74 KB",
-              "tag": "Practice"
+              "tag": "Question Bank"
             },
             {
               "id": "rmipr-rmipr-see-makeup-2022-pdf",
@@ -3347,7 +3347,7 @@ window.SEM5_DATA = {
               "type": "pdf",
               "sizeBytes": 604196,
               "size": "590 KB",
-              "tag": "SEE Past Paper"
+              "tag": "SEE PYQ"
             },
             {
               "id": "rmipr-rmipr-see-makeup2024-pdf",
@@ -3357,7 +3357,7 @@ window.SEM5_DATA = {
               "type": "pdf",
               "sizeBytes": 591320,
               "size": "577 KB",
-              "tag": "SEE Past Paper"
+              "tag": "SEE PYQ"
             },
             {
               "id": "rmipr-rmipr-see-makeup2025-pdf",
@@ -3367,7 +3367,7 @@ window.SEM5_DATA = {
               "type": "pdf",
               "sizeBytes": 124279,
               "size": "121 KB",
-              "tag": "SEE Past Paper"
+              "tag": "SEE PYQ"
             },
             {
               "id": "rmipr-rmipr-makeup-apr-2025-pdf",
@@ -3377,7 +3377,7 @@ window.SEM5_DATA = {
               "type": "pdf",
               "sizeBytes": 124279,
               "size": "121 KB",
-              "tag": "Practice"
+              "tag": "Question Bank"
             },
             {
               "id": "rmipr-rmipr-see-2022-pdf",
@@ -3387,7 +3387,7 @@ window.SEM5_DATA = {
               "type": "pdf",
               "sizeBytes": 602015,
               "size": "588 KB",
-              "tag": "SEE Past Paper"
+              "tag": "SEE PYQ"
             },
             {
               "id": "rmipr-rmipr-see-2023-pdf",
@@ -3397,7 +3397,7 @@ window.SEM5_DATA = {
               "type": "pdf",
               "sizeBytes": 591876,
               "size": "578 KB",
-              "tag": "SEE Past Paper"
+              "tag": "SEE PYQ"
             },
             {
               "id": "rmipr-rmipr-see-2024-pdf",
@@ -3407,7 +3407,7 @@ window.SEM5_DATA = {
               "type": "pdf",
               "sizeBytes": 593353,
               "size": "579 KB",
-              "tag": "SEE Past Paper"
+              "tag": "SEE PYQ"
             },
             {
               "id": "rmipr-rmipr-see-2025-pdf",
@@ -3417,7 +3417,7 @@ window.SEM5_DATA = {
               "type": "pdf",
               "sizeBytes": 120249,
               "size": "117 KB",
-              "tag": "SEE Past Paper"
+              "tag": "SEE PYQ"
             },
             {
               "id": "rmipr-rmipr-see-feb-mar-2025-pdf",
@@ -3427,7 +3427,7 @@ window.SEM5_DATA = {
               "type": "pdf",
               "sizeBytes": 120249,
               "size": "117 KB",
-              "tag": "SEE Past Paper"
+              "tag": "SEE PYQ"
             },
             {
               "id": "rmipr-rmipr-see-jan2026-pdf",
@@ -3437,7 +3437,7 @@ window.SEM5_DATA = {
               "type": "pdf",
               "sizeBytes": 308239,
               "size": "301 KB",
-              "tag": "SEE Past Paper"
+              "tag": "SEE PYQ"
             },
             {
               "id": "rmipr-rmipr-see-supply-2023-pdf",
@@ -3447,7 +3447,7 @@ window.SEM5_DATA = {
               "type": "pdf",
               "sizeBytes": 589567,
               "size": "576 KB",
-              "tag": "SEE Past Paper"
+              "tag": "SEE PYQ"
             },
             {
               "id": "rmipr-rmipr-unit1-worksheet-pdf",
@@ -3457,7 +3457,7 @@ window.SEM5_DATA = {
               "type": "pdf",
               "sizeBytes": 64104,
               "size": "63 KB",
-              "tag": "Practice"
+              "tag": "Question Bank"
             },
             {
               "id": "rmipr-rmipr-unit2-worksheet-pdf",
@@ -3467,7 +3467,7 @@ window.SEM5_DATA = {
               "type": "pdf",
               "sizeBytes": 60047,
               "size": "59 KB",
-              "tag": "Practice"
+              "tag": "Question Bank"
             },
             {
               "id": "rmipr-rmipr-unit3-worksheet-pdf",
@@ -3477,7 +3477,7 @@ window.SEM5_DATA = {
               "type": "pdf",
               "sizeBytes": 343336,
               "size": "335 KB",
-              "tag": "Practice"
+              "tag": "Question Bank"
             }
           ]
         }
@@ -3897,8 +3897,8 @@ window.SEM5_DATA = {
           ]
         },
         {
-          "unitNumber": "Practice",
-          "title": "Practice, Question Banks & Examination Papers",
+          "unitNumber": "SEE PYQ",
+          "title": "SEE PYQs, CIE Papers & Question Banks",
           "isPractice": true,
           "files": [
             {
@@ -3909,7 +3909,7 @@ window.SEM5_DATA = {
               "type": "pdf",
               "sizeBytes": 342381,
               "size": "334 KB",
-              "tag": "SEE Past Paper"
+              "tag": "SEE PYQ"
             }
           ]
         }
@@ -4315,8 +4315,8 @@ window.SEM5_DATA = {
           ]
         },
         {
-          "unitNumber": "Practice",
-          "title": "Practice, Question Banks & Examination Papers",
+          "unitNumber": "SEE PYQ",
+          "title": "SEE PYQs, CIE Papers & Question Banks",
           "isPractice": true,
           "files": [
             {
@@ -4367,7 +4367,7 @@ window.SEM5_DATA = {
               "type": "pdf",
               "sizeBytes": 632090,
               "size": "617 KB",
-              "tag": "SEE Past Paper"
+              "tag": "SEE PYQ"
             },
             {
               "id": "evs-evs-see-makeup-2025-pdf",
@@ -4377,7 +4377,7 @@ window.SEM5_DATA = {
               "type": "pdf",
               "sizeBytes": 121875,
               "size": "119 KB",
-              "tag": "SEE Past Paper"
+              "tag": "SEE PYQ"
             },
             {
               "id": "evs-evs-see-makeup-2026-pdf",
@@ -4387,7 +4387,7 @@ window.SEM5_DATA = {
               "type": "pdf",
               "sizeBytes": 353271,
               "size": "345 KB",
-              "tag": "SEE Past Paper"
+              "tag": "SEE PYQ"
             },
             {
               "id": "evs-evs-see-feb-2024-pdf",
@@ -4397,7 +4397,7 @@ window.SEM5_DATA = {
               "type": "pdf",
               "sizeBytes": 684425,
               "size": "668 KB",
-              "tag": "SEE Past Paper"
+              "tag": "SEE PYQ"
             },
             {
               "id": "evs-evs-see-2025-pdf",
@@ -4407,7 +4407,7 @@ window.SEM5_DATA = {
               "type": "pdf",
               "sizeBytes": 125196,
               "size": "122 KB",
-              "tag": "SEE Past Paper"
+              "tag": "SEE PYQ"
             },
             {
               "id": "evs-evs-see-jan-2026-pdf",
@@ -4417,7 +4417,7 @@ window.SEM5_DATA = {
               "type": "pdf",
               "sizeBytes": 332033,
               "size": "324 KB",
-              "tag": "SEE Past Paper"
+              "tag": "SEE PYQ"
             }
           ]
         }
