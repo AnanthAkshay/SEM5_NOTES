@@ -173,73 +173,13 @@ window.SEM5_DATA = {
               "tag": "Vector Handwritten"
             },
             {
-              "id": "ml-ml-ch4-similarity-based-learning-pdf",
-              "title": "Unit 3 - Chapter 4: Similarity-Based Learning & k-NN",
-              "originalName": "ml-ch4-similarity-based-learning.pdf",
-              "path": "notes/ml/recent-notes/ml-ch4-similarity-based-learning.pdf",
+              "id": "ml-ml-unit3-complete-pdf",
+              "title": "Unit 3 - Complete Notes (Chapters 4–6: Similarity, Regression & Decision Trees)",
+              "originalName": "ml-unit3-complete.pdf",
+              "path": "notes/ml/recent-notes/ml-unit3-complete.pdf",
               "type": "pdf",
-              "sizeBytes": 129320,
-              "size": "126 KB",
-              "tag": "Recent Notes"
-            },
-            {
-              "id": "ml-ml-ch5-validation-multiple-polynomial-pdf",
-              "title": "Unit 3 - Chapter 5 (5.4–5.6): Validation, Multiple & Polynomial Regression",
-              "originalName": "ml-ch5-validation-multiple-polynomial.pdf",
-              "path": "notes/ml/recent-notes/ml-ch5-validation-multiple-polynomial.pdf",
-              "type": "pdf",
-              "sizeBytes": 438626,
-              "size": "428 KB",
-              "tag": "Recent Notes"
-            },
-            {
-              "id": "ml-ml-ch5-regression-analysis-pdf",
-              "title": "Unit 3 - Chapter 5: Regression Analysis & Regularization",
-              "originalName": "ml-ch5-regression-analysis.pdf",
-              "path": "notes/ml/recent-notes/ml-ch5-regression-analysis.pdf",
-              "type": "pdf",
-              "sizeBytes": 562601,
-              "size": "549 KB",
-              "tag": "Recent Notes"
-            },
-            {
-              "id": "ml-ml-ch6-decision-trees-worked-calculations-pdf",
-              "title": "Unit 3 - Chapter 6 (6.2–6.3): Detailed Worked Calculations & Regression Trees",
-              "originalName": "ml-ch6-decision-trees-worked-calculations.pdf",
-              "path": "notes/ml/recent-notes/ml-ch6-decision-trees-worked-calculations.pdf",
-              "type": "pdf",
-              "sizeBytes": 413224,
-              "size": "404 KB",
-              "tag": "Recent Notes"
-            },
-            {
-              "id": "ml-ml-ch6-algorithms-id3-c45-cart-pdf",
-              "title": "Unit 3 - Chapter 6 (6.2–6.4): ID3, C4.5 & CART Worked Algorithms",
-              "originalName": "ml-ch6-algorithms-id3-c45-cart.pdf",
-              "path": "notes/ml/recent-notes/ml-ch6-algorithms-id3-c45-cart.pdf",
-              "type": "pdf",
-              "sizeBytes": 410731,
-              "size": "401 KB",
-              "tag": "Recent Notes"
-            },
-            {
-              "id": "ml-ml-ch6-decision-tree-learning-pdf",
-              "title": "Unit 3 - Chapter 6: Decision Tree Learning & Pruning",
-              "originalName": "ml-ch6-decision-tree-learning.pdf",
-              "path": "notes/ml/recent-notes/ml-ch6-decision-tree-learning.pdf",
-              "type": "pdf",
-              "sizeBytes": 199745,
-              "size": "195 KB",
-              "tag": "Recent Notes"
-            },
-            {
-              "id": "ml-ml-ch5-7-logistic-regression-pdf",
-              "title": "Unit 3 - Section 5.7: Logistic Regression & Worked Example",
-              "originalName": "ml-ch5-7-logistic-regression.pdf",
-              "path": "notes/ml/recent-notes/ml-ch5-7-logistic-regression.pdf",
-              "type": "pdf",
-              "sizeBytes": 755187,
-              "size": "737 KB",
+              "sizeBytes": 3173894,
+              "size": "3.0 MB",
               "tag": "Recent Notes"
             }
           ]
@@ -271,53 +211,13 @@ window.SEM5_DATA = {
               "tag": "Vector Handwritten"
             },
             {
-              "id": "ml-ml-ch7-foil-association-rules-pdf",
-              "title": "Unit 4 - Chapter 7: FOIL & Association Rule Mining",
-              "originalName": "ml-ch7-foil-association-rules.pdf",
-              "path": "notes/ml/recent-notes/ml-ch7-foil-association-rules.pdf",
+              "id": "ml-ml-unit4-complete-pdf",
+              "title": "Unit 4 - Complete Notes (Chapters 7, 8 & 10: FOIL, Naive Bayes & ANN)",
+              "originalName": "ml-unit4-complete.pdf",
+              "path": "notes/ml/recent-notes/ml-unit4-complete.pdf",
               "type": "pdf",
-              "sizeBytes": 287219,
-              "size": "280 KB",
-              "tag": "Recent Notes"
-            },
-            {
-              "id": "ml-ml-ch7-foil-grandchild-worked-pdf",
-              "title": "Unit 4 - Chapter 7: FOIL GrandChild Worked Example",
-              "originalName": "ml-ch7-foil-grandchild-worked.pdf",
-              "path": "notes/ml/recent-notes/ml-ch7-foil-grandchild-worked.pdf",
-              "type": "pdf",
-              "sizeBytes": 213277,
-              "size": "208 KB",
-              "tag": "Recent Notes"
-            },
-            {
-              "id": "ml-ml-ch8-gaussian-naive-bayes-pdf",
-              "title": "Unit 4 - Chapter 8: Gaussian Naive Bayes & Solved Problems",
-              "originalName": "ml-ch8-gaussian-naive-bayes.pdf",
-              "path": "notes/ml/recent-notes/ml-ch8-gaussian-naive-bayes.pdf",
-              "type": "pdf",
-              "sizeBytes": 330938,
-              "size": "323 KB",
-              "tag": "Recent Notes"
-            },
-            {
-              "id": "ml-ml-ch10-artificial-neural-networks-pdf",
-              "title": "Unit 4 - Chapter 10: Artificial Neural Networks (Perceptron, MLP, RBFNN, SOFM)",
-              "originalName": "ml-ch10-artificial-neural-networks.pdf",
-              "path": "notes/ml/recent-notes/ml-ch10-artificial-neural-networks.pdf",
-              "type": "pdf",
-              "sizeBytes": 260721,
-              "size": "255 KB",
-              "tag": "Recent Notes"
-            },
-            {
-              "id": "ml-ml-ch7-3-1-job-offer-foil-pdf",
-              "title": "Unit 4 - Section 7.3.1: Building Job-Offer Rules Using FOIL",
-              "originalName": "ml-ch7-3-1-job-offer-foil.pdf",
-              "path": "notes/ml/recent-notes/ml-ch7-3-1-job-offer-foil.pdf",
-              "type": "pdf",
-              "sizeBytes": 193738,
-              "size": "189 KB",
+              "sizeBytes": 1412984,
+              "size": "1.3 MB",
               "tag": "Recent Notes"
             }
           ]
@@ -349,23 +249,13 @@ window.SEM5_DATA = {
               "tag": "Vector Handwritten"
             },
             {
-              "id": "ml-ml-ch12-ensemble-learning-pdf",
-              "title": "Unit 5 - Chapter 12: Ensemble Learning (Voting, Bagging, Stacking, AdaBoost)",
-              "originalName": "ml-ch12-ensemble-learning.pdf",
-              "path": "notes/ml/recent-notes/ml-ch12-ensemble-learning.pdf",
+              "id": "ml-ml-unit5-complete-pdf",
+              "title": "Unit 5 - Complete Notes (Chapters 12–13: Ensemble Learning & Clustering)",
+              "originalName": "ml-unit5-complete.pdf",
+              "path": "notes/ml/recent-notes/ml-unit5-complete.pdf",
               "type": "pdf",
-              "sizeBytes": 543890,
-              "size": "531 KB",
-              "tag": "Recent Notes"
-            },
-            {
-              "id": "ml-ml-ch13-clustering-algorithms-pdf",
-              "title": "Unit 5 - Chapter 13: Clustering Algorithms (K-Means, DBSCAN, CLIQUE, EM)",
-              "originalName": "ml-ch13-clustering-algorithms.pdf",
-              "path": "notes/ml/recent-notes/ml-ch13-clustering-algorithms.pdf",
-              "type": "pdf",
-              "sizeBytes": 669035,
-              "size": "653 KB",
+              "sizeBytes": 1330265,
+              "size": "1.3 MB",
               "tag": "Recent Notes"
             }
           ]
@@ -4769,9 +4659,9 @@ window.SEM5_DATA = {
     ]
   },
   "meta": {
-    "totalFiles": 229,
-    "totalSize": "219.2 MB",
-    "totalSizeBytes": 229874893,
+    "totalFiles": 218,
+    "totalSize": "219.7 MB",
+    "totalSizeBytes": 230383784,
     "lastUpdated": "2026-10-10",
     "academicYear": "2026–2027",
     "semester": "Semester V",
