@@ -2,10 +2,10 @@
  * SEM 5 · Automated Regression Test Suite:
  * - Home page rendering at 1280px & 390px in dark & light modes
  * - Zero console/page errors
- * - Exactly 8 subject cards with code, name, description, progress bar, pin button
- * - Filter pills verification: All (8), Core ISE (4), Electives & AEC (4), Practice Ready (8)
- * - Navigation to subject detail view & presence of Notes, Handwritten, Solved PYQs, Practice
- * - HTTP 200 checks for all subject links, units, notebooks, and PYQ pages
+ * - Exactly 9 subject cards with code, name, description, progress bar, pin button
+ * - Filter pills verification: All (9), Core ISE (5), Electives & AEC (4), SEE PYQ (8)
+ * - Navigation to subject detail view & presence of Notes, Handwritten, Solved PYQs, Practice, ML Lab Part A/B/Datasets
+ * - HTTP 200 checks for all subject links, units, notebooks, datasets, and PYQ pages
  * - Screenshots capture to audit/home_screenshots/
  */
 
@@ -34,7 +34,14 @@ const MIME_TYPES = {
   '.jpeg': 'image/jpeg',
   '.webp': 'image/webp',
   '.pdf': 'application/pdf',
-  '.woff2': 'font/woff2'
+  '.woff2': 'font/woff2',
+  '.csv': 'text/csv',
+  '.xlsx': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+  '.zip': 'application/zip',
+  '.docx': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+  '.pptx': 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+  '.ipynb': 'application/json',
+  '.names': 'text/plain'
 };
 
 function startServer() {
@@ -133,13 +140,13 @@ async function runTestSuite() {
         console.log(`  ✓ Zero console errors and zero page crashes.`);
       }
 
-      // Assert exactly 8 cards rendered
+      // Assert exactly 9 cards rendered (with unified 9th Lab card splitting CN Lab & ML Lab)
       const cardCount = await page.evaluate(() => document.querySelectorAll('.subject-card').length);
-      if (cardCount !== 8) {
-        console.error(`  ❌ Expected 8 subject cards, got: ${cardCount}`);
+      if (cardCount !== 9) {
+        console.error(`  ❌ Expected 9 subject cards, got: ${cardCount}`);
         allTestsPassed = false;
       } else {
-        console.log(`  ✓ Exactly 8 subject cards rendered.`);
+        console.log(`  ✓ Exactly 9 subject cards rendered.`);
       }
 
       // Assert editorial dossier card structure, layout & zero overlap
@@ -172,7 +179,7 @@ async function runTestSuite() {
             return;
           }
 
-          const expectedIndex = `${String(idx + 1).padStart(2, '0')} / 08`;
+          const expectedIndex = `${String(idx + 1).padStart(2, '0')} / 09`;
           if (indexEl.textContent.trim() !== expectedIndex) {
             issues.push(`Card ${id}: index "${indexEl.textContent.trim()}" !== "${expectedIndex}"`);
           }
@@ -216,7 +223,7 @@ async function runTestSuite() {
         console.error(`  ❌ Layout audit issues in ${cfg.name} ${cfg.theme}:`, layoutAudit.issues);
         allTestsPassed = false;
       } else {
-        console.log(`  ✓ All 8 dossier cards valid, zero overlap, zero overflow. Heights: [${layoutAudit.heights.join(', ')}] (min=${layoutAudit.minH}px, max=${layoutAudit.maxH}px)`);
+        console.log(`  ✓ All 9 dossier cards valid, zero overlap, zero overflow. Heights: [${layoutAudit.heights.join(', ')}] (min=${layoutAudit.minH}px, max=${layoutAudit.maxH}px)`);
       }
 
       // Assert that each card links to #subject/<id>
@@ -251,7 +258,7 @@ async function runTestSuite() {
       await page.click('button[data-filter="all"]');
 
       console.log(`  ✓ Filter Pills: All=${allCount}, Core=${coreCheck.count} (${coreCheck.indices.join(', ')}), Electives=${elecCount}, Practice=${pracCount}`);
-      if (allCount !== 8 || coreCheck.count !== 4 || elecCount !== 4 || pracCount !== 8 || coreCheck.indices[0] !== '01 / 04') {
+      if (allCount !== 9 || coreCheck.count !== 5 || elecCount !== 4 || pracCount !== 8 || coreCheck.indices[0] !== '01 / 05') {
         console.error(`  ❌ Filter counts or dynamic numbering unexpected!`);
         allTestsPassed = false;
       }
@@ -297,28 +304,59 @@ async function runTestSuite() {
             index: first.querySelector('.card-index').textContent.trim()
           };
         });
-        if (firstAfterPin.id !== 'toc' || firstAfterPin.index !== '01 / 08') {
-          console.error('  ❌ Pinning failed to promote TOC to 01 / 08:', firstAfterPin);
+        if (firstAfterPin.id !== 'toc' || firstAfterPin.index !== '01 / 09') {
+          console.error('  ❌ Pinning failed to promote TOC to 01 / 09:', firstAfterPin);
           allTestsPassed = false;
         } else {
-          console.log('  ✓ Pinning promoted TOC to top with dynamic index 01 / 08.');
+          console.log('  ✓ Pinning promoted TOC to top with dynamic index 01 / 09.');
         }
         // Unpin TOC to restore order
         await page.click('.subject-card[data-subject="toc"] .pin-btn');
         await page.waitForTimeout(150);
 
-        // Click Lab chip on ML card -> should land directly on Laboratory tab
-        await page.click('.subject-card[data-subject="ml"] .resource-chip:has-text("Lab")');
+        // Open 9th combined Lab card -> should show Lab Chooser (ML Lab or CN Lab), then click CN Lab -> dedicated next page
+        await page.click('.subject-card[data-subject="lab"]');
+        await page.waitForTimeout(250);
+        const hubCheck = await page.evaluate(() => ({
+          mlChoice: !!document.querySelector('.lab-choice-card[data-lab-choice="ml-lab"]'),
+          cnChoice: !!document.querySelector('.lab-choice-card[data-lab-choice="cn-lab"]'),
+          title: (document.querySelector('.subject-view-title') || {}).textContent || ''
+        }));
+        if (!hubCheck.mlChoice || !hubCheck.cnChoice || !hubCheck.title.includes('Laboratory Courses')) {
+          console.error('  ❌ Combined 9th Lab chooser failed to render ML & CN choices:', hubCheck);
+          allTestsPassed = false;
+        } else {
+          console.log('  ✓ 9th Lab card opened Laboratory Courses chooser (ML Lab or CN Lab).');
+        }
+        await page.click('.lab-choice-card[data-lab-choice="cn-lab"]');
+        await page.waitForTimeout(200);
+        const cnNextPage = await page.evaluate(() => ({
+          title: (document.querySelector('.subject-view-title') || {}).textContent || '',
+          cards: document.querySelectorAll('.lab-program-card').length,
+          chooserGone: document.querySelectorAll('.lab-choice-card').length === 0
+        }));
+        if (cnNextPage.cards !== 14 || !cnNextPage.title.includes('Computer Networks Lab') || !cnNextPage.chooserGone) {
+          console.error('  ❌ Clicking CN Lab did not open dedicated next page cleanly:', cnNextPage);
+          allTestsPassed = false;
+        } else {
+          console.log('  ✓ Selecting CN Lab opened dedicated Computer Networks Lab page with all 14 modules.');
+        }
+        await page.click('.back-pill-btn');
+        await page.waitForTimeout(250);
+
+        // Click Datasets chip on 9th Lab card -> should land directly on ML Lab Datasets tab with 11 download links
+        await page.click('.subject-card[data-subject="lab"] .resource-chip:has-text("Datasets")');
         await page.waitForTimeout(250);
         const mlLabTabActive = await page.evaluate(() => {
           const activeTab = document.querySelector('.segmented-tab.active');
-          return activeTab ? activeTab.textContent.trim() : '';
+          const dlCount = document.querySelectorAll('#subject-container .files-list a[download]').length;
+          return { tab: activeTab ? activeTab.textContent.trim() : '', dlCount };
         });
-        if (!mlLabTabActive.includes('Laboratory')) {
-          console.error('  ❌ Clicking Lab resource chip did not open Laboratory tab, got:', mlLabTabActive);
+        if (!mlLabTabActive.tab.includes('Datasets') || mlLabTabActive.dlCount !== 11) {
+          console.error('  ❌ Clicking Datasets resource chip did not open Datasets tab / 11 downloads:', mlLabTabActive);
           allTestsPassed = false;
         } else {
-          console.log(`  ✓ Clicking Lab chip opened directly to "${mlLabTabActive}" tab.`);
+          console.log(`  ✓ Clicking Datasets chip opened directly to "${mlLabTabActive.tab}" tab with 11 download links.`);
         }
         await page.click('.back-pill-btn');
         await page.waitForTimeout(250);
@@ -411,19 +449,20 @@ async function runTestSuite() {
     for (const sub of subjectsData) {
       for (const unit of sub.units) {
         for (const file of (unit.files || [])) {
-          if (file.path && !file.path.startsWith('http') && !file.path.startsWith('//')) {
-            const url = `http://localhost:${PORT}/SEM5_NOTES/${file.path}`;
+          const pathsToCheck = [file.path, file.originalPath].filter(p => p && !p.startsWith('http') && !p.startsWith('//'));
+          for (const relPath of pathsToCheck) {
+            const url = `http://localhost:${PORT}/SEM5_NOTES/${relPath}`;
             try {
-              const res = await testPage.goto(url, { waitUntil: 'load', timeout: 5000 });
+              const res = await testPage.request.get(url, { timeout: 5000 });
               if (res.status() !== 200) {
-                console.error(`  ❌ HTTP ${res.status()}: ${file.path}`);
+                console.error(`  ❌ HTTP ${res.status()}: ${relPath}`);
                 failedCount++;
                 allTestsPassed = false;
               } else {
                 checkedCount++;
               }
             } catch (err) {
-              console.error(`  ❌ Request failed for ${file.path}: ${err.message}`);
+              console.error(`  ❌ Request failed for ${relPath}: ${err.message}`);
               failedCount++;
               allTestsPassed = false;
             }
@@ -432,11 +471,11 @@ async function runTestSuite() {
       }
     }
     await testPage.close();
-    console.log(`✓ Verified ${checkedCount} resource paths from subjects.js. Failed: ${failedCount}`);
+    console.log(`✓ Verified ${checkedCount} resource & original-download paths from subjects.js. Failed: ${failedCount}`);
 
     // Verify every subject SPA page loads correctly via hash
     console.log('\n' + '='.repeat(70));
-    console.log('CHECKING ALL 8 SUBJECT DETAIL SPA VIEWS');
+    console.log('CHECKING ALL 10 SUBJECT DETAIL SPA VIEWS');
     console.log('='.repeat(70));
     const subPage = await browser.newPage();
     for (const sub of subjectsData) {
