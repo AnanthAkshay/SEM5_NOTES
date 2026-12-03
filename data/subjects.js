@@ -211,93 +211,6 @@ window.SEM5_DATA = {
           ]
         },
         {
-          "unitNumber": "Lab",
-          "title": "Laboratory Manuals, Programs & Notebooks",
-          "isPractice": false,
-          "files": [
-            {
-              "id": "ml-ml-prog1-linear-ridge-regression-pdf",
-              "title": "Lab Program 1 - Regression",
-              "originalName": "ml-prog1-linear-ridge-regression.pdf",
-              "path": "notes/ml/lab/ml-prog1-linear-ridge-regression.pdf",
-              "type": "pdf",
-              "sizeBytes": 1470808,
-              "size": "1.4 MB"
-            },
-            {
-              "id": "ml-ml-prog1-regression-html",
-              "title": "Lab Program 1 - Regression",
-              "originalName": "ml-prog1-regression.html",
-              "path": "notes/ml/lab/ml-prog1-regression.html",
-              "type": "ipynb",
-              "sizeBytes": 396179,
-              "size": "387 KB",
-              "isConverted": true,
-              "originalPath": "notes/ml/lab/ml-prog1-regression.ipynb"
-            },
-            {
-              "id": "ml-ml-prog1-simple-html",
-              "title": "Lab Program 1 - Regression",
-              "originalName": "ml-prog1-simple.html",
-              "path": "notes/ml/lab/ml-prog1-simple.html",
-              "type": "ipynb",
-              "sizeBytes": 526667,
-              "size": "514 KB",
-              "isConverted": true,
-              "originalPath": "notes/ml/lab/ml-prog1-simple.ipynb"
-            },
-            {
-              "id": "ml-ml-prog2-logistic-regression-html",
-              "title": "Lab Program 2 - Logistic Regression",
-              "originalName": "ml-prog2-logistic-regression.html",
-              "path": "notes/ml/lab/ml-prog2-logistic-regression.html",
-              "type": "ipynb",
-              "sizeBytes": 107049,
-              "size": "105 KB",
-              "isConverted": true,
-              "originalPath": "notes/ml/lab/ml-prog2-logistic-regression.ipynb"
-            },
-            {
-              "id": "ml-ml-prog2-logistic-regression-pdf",
-              "title": "Lab Program 2 - Logistic Regression",
-              "originalName": "ml-prog2-logistic-regression.pdf",
-              "path": "notes/ml/lab/ml-prog2-logistic-regression.pdf",
-              "type": "pdf",
-              "sizeBytes": 122482,
-              "size": "120 KB"
-            },
-            {
-              "id": "ml-ml-prog3-html",
-              "title": "Lab Program 3 - Decision Tree Classification",
-              "originalName": "ml-prog3.html",
-              "path": "notes/ml/lab/ml-prog3.html",
-              "type": "ipynb",
-              "sizeBytes": 498367,
-              "size": "487 KB",
-              "isConverted": true,
-              "originalPath": "notes/ml/lab/ml-prog3.ipynb"
-            },
-            {
-              "id": "ml-syllabus-ml-lab-isl56-pdf",
-              "title": "Syllabus Ml Lab Isl56",
-              "originalName": "syllabus-ml-lab-isl56.pdf",
-              "path": "notes/ml/lab/syllabus-ml-lab-isl56.pdf",
-              "type": "pdf",
-              "sizeBytes": 427153,
-              "size": "417 KB"
-            },
-            {
-              "id": "ml-tableau-introduction-pdf",
-              "title": "Introduction to Tableau Data Visualization",
-              "originalName": "tableau-introduction.pdf",
-              "path": "notes/ml/lab/tableau-introduction.pdf",
-              "type": "pdf",
-              "sizeBytes": 1997761,
-              "size": "1.9 MB"
-            }
-          ]
-        },
-        {
           "unitNumber": "PYQ",
           "title": "PYQ Bank & Model Answers",
           "isPractice": true,
@@ -600,144 +513,6 @@ window.SEM5_DATA = {
             ]
           }
         ]
-      },
-      "lab": {
-        "code": "ISL56",
-        "title": "Machine Learning Lab -1",
-        "credits": "0:0:1",
-        "contactHours": "15P (2 hrs/week)",
-        "coordinator": "Dr. Shruti G",
-        "prerequisites": "Python",
-        "description": "Hands-on data visualization dashboards using Tableau (Part A) and machine learning algorithm implementations in Python on standard UCI benchmark datasets (Part B).",
-        "partA": [
-          {
-            "slNo": 1,
-            "title": "Exploring and Visualizing Sales Data in Tableau",
-            "tasks": [
-              "Import a sample sales dataset into Tableau.",
-              "Create a bar chart showing total sales by product category.",
-              "Create a line chart showing monthly sales trends over the past year.",
-              "Create a geographic map showing sales distribution by region.",
-              "Use a dual-axis chart or side-by-side bar charts to compare sales and return rates across regions."
-            ]
-          },
-          {
-            "slNo": 2,
-            "title": "Customer Purchase Behavior & Advanced Visualizations",
-            "tasks": [
-              "Create a scatter plot showing relationship between customer age and total spending.",
-              "Create a heat map illustrating product sales intensity by store location.",
-              "Create a dual-axis chart comparing sales and profit margins over time.",
-              "Create a bar chart or treemap showing total sales revenue by product and region."
-            ]
-          },
-          {
-            "slNo": 3,
-            "title": "Analyzing Sales Performance Dashboard",
-            "tasks": [
-              "Create a line chart to show sales trends over time.",
-              "Create a bar chart to compare sales across different regions.",
-              "Use a pie chart to display the distribution of sales among different product categories.",
-              "Create a dashboard combining these visualizations to provide an overall view of sales performance."
-            ]
-          }
-        ],
-        "partB": [
-          {
-            "slNo": 1,
-            "title": "Wine Quality Dataset Regression Analysis",
-            "dataset": "https://archive.ics.uci.edu/ml/datasets/wine+quality",
-            "tasks": [
-              "Analyze and visualize the dataset to understand relationship between physicochemical features and wine quality.",
-              "Build a regression model using Linear Regression and Ridge Regression.",
-              "Evaluate and interpret model performance using R², RMSE, and MAE metrics."
-            ]
-          },
-          {
-            "slNo": 2,
-            "title": "Heart Disease Dataset Logistic Classification",
-            "dataset": "https://archive.ics.uci.edu/ml/datasets/heart+disease",
-            "tasks": [
-              "Analyze clinical patterns and relationships among features and heart disease outcomes.",
-              "Build a classification model using Logistic Regression and Multinomial Logistic Regression.",
-              "Evaluate performance using Accuracy, Precision, Recall, F1-score, and ROC-AUC metrics."
-            ]
-          },
-          {
-            "slNo": 3,
-            "title": "Parkinson’s Disease Dataset KNN & Weighted KNN",
-            "dataset": "https://archive.ics.uci.edu/ml/datasets/parkinsons",
-            "tasks": [
-              "Explore correlations among speech and biomedical features related to Parkinson's disease.",
-              "Build a classification model using K-Nearest Neighbors (KNN) and Weighted KNN.",
-              "Use the Elbow Method to determine optimal value of k, and evaluate using Accuracy and Confusion Matrix."
-            ]
-          },
-          {
-            "slNo": 4,
-            "title": "Breast Cancer Diagnostic Classification using PCA & Kernel SVM",
-            "dataset": "https://archive.ics.uci.edu/ml/datasets/breast+cancer+wisconsin+(diagnostic)",
-            "tasks": [
-              "Explore feature correlations among diagnostic attributes.",
-              "Apply Principal Component Analysis (PCA) for dimensionality reduction.",
-              "Build a classification model using Support Vector Machine (SVM) with RBF Kernel, evaluating with Accuracy and ROC-AUC."
-            ]
-          },
-          {
-            "slNo": 5,
-            "title": "Human Activity Recognition with Random Forest & Extra Trees",
-            "dataset": "https://archive.ics.uci.edu/ml/datasets/human+activity+recognition+using+smartphones",
-            "tasks": [
-              "Explore feature distributions from smartphone sensor data.",
-              "Build a classification model using Random Forest and Extra Trees Classifier.",
-              "Evaluate model performance using Accuracy and Macro-F1 Score."
-            ]
-          },
-          {
-            "slNo": 6,
-            "title": "Spambase Dataset Email Filtering with Gaussian Naïve Bayes",
-            "dataset": "https://archive.ics.uci.edu/ml/datasets/spambase",
-            "tasks": [
-              "Analyze word frequency, character frequency, and capital run length distributions.",
-              "Build a classification model using Naïve Bayes and Gaussian Naïve Bayes.",
-              "Evaluate using Accuracy, Precision, Recall, and F1-score."
-            ]
-          },
-          {
-            "slNo": 7,
-            "title": "Credit Card Default Prediction with Data Balancing (SMOTE)",
-            "dataset": "https://archive.ics.uci.edu/ml/datasets/default+of+credit+card+clients",
-            "tasks": [
-              "Analyze class imbalance between defaulters and non-defaulters.",
-              "Apply data balancing techniques (oversampling, undersampling, and SMOTE).",
-              "Build baseline Random Forest and Gradient Boosting models, comparing Precision, Recall, F1, ROC-AUC, and PR-AUC."
-            ]
-          },
-          {
-            "slNo": 8,
-            "title": "Bank Marketing Term Deposit Bayesian Classification",
-            "dataset": "https://archive.ics.uci.edu/ml/datasets/bank+marketing",
-            "tasks": [
-              "Analyze customer features subscribing to term deposits.",
-              "Develop a Bayesian classification model and compare with Logistic Regression.",
-              "Evaluate using Accuracy and ROC-AUC, justifying the better-performing model."
-            ]
-          },
-          {
-            "slNo": 9,
-            "title": "Optical Handwritten Digits Recognition using Multilayer Perceptron (MLP)",
-            "dataset": "https://archive.ics.uci.edu/ml/datasets/optical+recognition+of+handwritten+digits",
-            "tasks": [
-              "Visualize sample digit images and feature patterns.",
-              "Build an MLP neural network model for digit recognition with different hidden layer sizes.",
-              "Evaluate using Accuracy and Confusion Matrix, comparing network architecture effects."
-            ]
-          }
-        ],
-        "evaluation": {
-          "cie": "50 Marks (Internal Test: 20 Marks, Case Study: 30 Marks)",
-          "see": "50 Marks (Procedure write-up, experiment conduction, results, and viva voce)"
-        }
       }
     },
     {
@@ -1866,93 +1641,6 @@ window.SEM5_DATA = {
             ]
           }
         ]
-      },
-      "lab": {
-        "code": "ISL57",
-        "title": "Computer Networks Laboratory",
-        "credits": "0:0:1",
-        "contactHours": "15P (2 hrs/week)",
-        "coordinator": "Charunayana V",
-        "prerequisites": "NIL",
-        "description": "Implementation of layered networking protocols in C/C++/Java (Part A) and simulation of point-to-point and multipoint topologies using NS-2 (Part B).",
-        "partA": [
-          {
-            "slNo": 1,
-            "title": "Internet Checksum Error Detection",
-            "description": "Write a program to implement the internet checksum for detecting errors during data transfer in unreliable network. Demonstrate checksum generation at sender site and verification at receiver site for both without-error and with-error cases."
-          },
-          {
-            "slNo": 2,
-            "title": "16-Bit CRC Error Detection",
-            "description": "Write a program for implementing error detection during data transfer using 16-bit CRC Technique. Generate codeword at sender site and verify correctness at receiver site for both without-error and with-error cases."
-          },
-          {
-            "slNo": 3,
-            "title": "Distance Vector Routing Algorithm",
-            "description": "Write a program to find shortest paths from any node as source to all other nodes using Distance Vector Routing for any given graph (with at least 5 nodes). Print least cost and next node to reach all destinations."
-          },
-          {
-            "slNo": 4,
-            "title": "Leaky Bucket Traffic Congestion Control",
-            "description": "Write a program to implement traffic management at flow level by smoothing out bursty traffic and ensuring steady data outflow using the Leaky Bucket Algorithm. Demonstrate output in tabular format."
-          },
-          {
-            "slNo": 5,
-            "title": "Link State Routing Algorithm",
-            "description": "Write a program to find shortest paths from any node as source to all other nodes using Link State Routing (Dijkstra's) for any given graph (with at least 5 nodes). Print least cost and next node."
-          },
-          {
-            "slNo": 6,
-            "title": "Sliding Window Flow Control Protocol",
-            "description": "Write a program to implement the simple sliding window protocol in achieving flow control. Demonstrate frame transmission within window limit, waiting for acknowledgements, and sliding/retransmission."
-          },
-          {
-            "slNo": 7,
-            "title": "Bit Stuffing and Unstuffing",
-            "description": "Write a program to demonstrate bit stuffing and unstuffing to achieve frame synchronization in variable-sized frames at the data link layer."
-          },
-          {
-            "slNo": 8,
-            "title": "Priority Queuing for QoS",
-            "description": "Write a program to implement priority queuing as a technique to improve Quality of Service. Demonstrate output using two queues with switch cases (enqueue, dequeue, and display)."
-          },
-          {
-            "slNo": 9,
-            "title": "TCP/IP Socket Client-Server File Transfer",
-            "description": "Using TCP/IP sockets, write a client-server program to make client send file name and server return contents of 'sample.txt' ('Hello we are at Computer Networks Lab') or suitable error message."
-          }
-        ],
-        "partB": [
-          {
-            "slNo": 1,
-            "title": "Three-Node Simplex Link Simulation with UDP",
-            "description": "Simulate three nodes point-to-point network with simplex links. Apply UDP agent, set queue size and vary bandwidth to determine packets sent, received, and dropped."
-          },
-          {
-            "slNo": 2,
-            "title": "Three-Node Duplex Link Simulation with TCP",
-            "description": "Simulate three nodes point-to-point network with duplex links. Apply TCP agent, set queue size and vary bandwidth to determine TCP packets sent/received/dropped and ACKs."
-          },
-          {
-            "slNo": 3,
-            "title": "Four-Node Mixed TCP & UDP Flow Simulation",
-            "description": "Simulate a four-node network (n0->n2, n1->n2, n2->n3). Apply TCP agent (n0->n3) and UDP agent (n1->n3). Change parameters to determine packets sent, received, dropped, and ACKs."
-          },
-          {
-            "slNo": 4,
-            "title": "Four-Node Ring Topology Simulation",
-            "description": "Simulate a ring topology network with four nodes (n0, n1, n2, n3). Apply one UDP agent between n0->n2 and another between n1->n3. Determine packet statistics."
-          },
-          {
-            "slNo": 5,
-            "title": "Four-Node Star Topology with Central Hub",
-            "description": "Simulate a star topology network where four nodes are connected to a central hub. Apply TCP agents (n0->n2 and n1->n3). Determine packet statistics and ACKs."
-          }
-        ],
-        "evaluation": {
-          "cie": "50 Marks (Internal Test: 20, Weekly Evaluation: 20, Case Study: 10)",
-          "see": "50 Marks (40 marks write-up, conduction & results, 10 marks viva voce)"
-        }
       }
     },
     {
@@ -2938,6 +2626,1165 @@ window.SEM5_DATA = {
             ]
           }
         ]
+      }
+    },
+    {
+      "id": "ml-lab",
+      "code": "ISL56",
+      "name": "Machine Learning Lab",
+      "shortName": "ML Lab",
+      "credits": "0:0:1",
+      "contactHours": "15P (2 hrs/week)",
+      "coordinator": "Dr. Shruti G",
+      "prerequisites": "Python",
+      "description": "Hands-on laboratory course covering Tableau interactive visual analytics dashboards (Part A) and Python machine learning algorithm implementations on standard UCI benchmark datasets (Part B).",
+      "scopeLabel": "Lab Coverage",
+      "cie1Scope": "Part A (Tableau Dashboards 1–3) & Part B (Python ML Programs 1–9 + Datasets)",
+      "tags": [
+        "Core ISE",
+        "PCC",
+        "Laboratory"
+      ],
+      "status": "cie1_ready",
+      "units": [
+        {
+          "unitNumber": "Part A",
+          "title": "Part A — Tableau Visualization Guides & Manuals",
+          "isPractice": false,
+          "files": [
+            {
+              "id": "ml-lab-part-a-prog1-sales-visualization-pdf",
+              "title": "Part A Prog 1 - Exploring & Visualizing Sales Data",
+              "originalName": "part-a-prog1-sales-visualization.pdf",
+              "path": "notes/ml-lab/part-a/part-a-prog1-sales-visualization.pdf",
+              "type": "pdf",
+              "sizeBytes": 797181,
+              "size": "778 KB",
+              "tag": "Part A · Prog 1"
+            },
+            {
+              "id": "ml-lab-part-a-prog2-customer-purchases-pdf",
+              "title": "Part A Prog 2 - Customer Purchases Visualizations",
+              "originalName": "part-a-prog2-customer-purchases.pdf",
+              "path": "notes/ml-lab/part-a/part-a-prog2-customer-purchases.pdf",
+              "type": "pdf",
+              "sizeBytes": 831095,
+              "size": "812 KB",
+              "tag": "Part A · Prog 2"
+            },
+            {
+              "id": "ml-lab-part-a-prog3-sales-performance-pdf",
+              "title": "Part A Prog 3 - Analyzing Sales Performance Dashboard",
+              "originalName": "part-a-prog3-sales-performance.pdf",
+              "path": "notes/ml-lab/part-a/part-a-prog3-sales-performance.pdf",
+              "type": "pdf",
+              "sizeBytes": 496942,
+              "size": "485 KB",
+              "tag": "Part A · Prog 3"
+            },
+            {
+              "id": "ml-lab-part-a-tableau-overview-pdf",
+              "title": "Tableau Introduction & Overview (Slides 1-4)",
+              "originalName": "part-a-tableau-overview.pdf",
+              "path": "notes/ml-lab/part-a/part-a-tableau-overview.pdf",
+              "type": "pdf",
+              "sizeBytes": 212109,
+              "size": "207 KB",
+              "tag": "Part A · Overview"
+            }
+          ]
+        },
+        {
+          "unitNumber": "Part B",
+          "title": "Part B — Python ML Notebooks & Lab Manuals",
+          "isPractice": false,
+          "files": [
+            {
+              "id": "ml-lab-ml-prog1-html",
+              "title": "Program 1 - Wine Quality: Linear & Ridge Regression",
+              "originalName": "ml-prog1.html",
+              "path": "notes/ml-lab/part-b/ml-prog1.html",
+              "type": "ipynb",
+              "sizeBytes": 21790,
+              "size": "21 KB",
+              "tag": "Part B · Prog 1",
+              "isConverted": true,
+              "originalPath": "notes/ml-lab/part-b/ml-prog1.ipynb"
+            },
+            {
+              "id": "ml-lab-ml-prog2-html",
+              "title": "Program 2 - Heart Disease: Binary & Multinomial Logistic Regression",
+              "originalName": "ml-prog2.html",
+              "path": "notes/ml-lab/part-b/ml-prog2.html",
+              "type": "ipynb",
+              "sizeBytes": 22956,
+              "size": "22 KB",
+              "tag": "Part B · Prog 2",
+              "isConverted": true,
+              "originalPath": "notes/ml-lab/part-b/ml-prog2.ipynb"
+            },
+            {
+              "id": "ml-lab-ml-prog3-html",
+              "title": "Program 3 - Parkinson's Disease: KNN & Weighted KNN",
+              "originalName": "ml-prog3.html",
+              "path": "notes/ml-lab/part-b/ml-prog3.html",
+              "type": "ipynb",
+              "sizeBytes": 21812,
+              "size": "21 KB",
+              "tag": "Part B · Prog 3",
+              "isConverted": true,
+              "originalPath": "notes/ml-lab/part-b/ml-prog3.ipynb"
+            },
+            {
+              "id": "ml-lab-ml-prog4-html",
+              "title": "Program 4 - Breast Cancer: PCA + Linear & Kernel SVM",
+              "originalName": "ml-prog4.html",
+              "path": "notes/ml-lab/part-b/ml-prog4.html",
+              "type": "ipynb",
+              "sizeBytes": 19748,
+              "size": "19 KB",
+              "tag": "Part B · Prog 4",
+              "isConverted": true,
+              "originalPath": "notes/ml-lab/part-b/ml-prog4.ipynb"
+            },
+            {
+              "id": "ml-lab-ml-prog5-html",
+              "title": "Program 5 - Human Activity Recognition: Random Forest & Extra Trees",
+              "originalName": "ml-prog5.html",
+              "path": "notes/ml-lab/part-b/ml-prog5.html",
+              "type": "ipynb",
+              "sizeBytes": 19939,
+              "size": "19 KB",
+              "tag": "Part B · Prog 5",
+              "isConverted": true,
+              "originalPath": "notes/ml-lab/part-b/ml-prog5.ipynb"
+            },
+            {
+              "id": "ml-lab-ml-prog6-html",
+              "title": "Program 6 - Spambase Email Filtering: Naive Bayes & Gaussian NB",
+              "originalName": "ml-prog6.html",
+              "path": "notes/ml-lab/part-b/ml-prog6.html",
+              "type": "ipynb",
+              "sizeBytes": 19484,
+              "size": "19 KB",
+              "tag": "Part B · Prog 6",
+              "isConverted": true,
+              "originalPath": "notes/ml-lab/part-b/ml-prog6.ipynb"
+            },
+            {
+              "id": "ml-lab-ml-prog7-html",
+              "title": "Program 7 - Credit Card Default: Class Balancing & Gradient Boosting",
+              "originalName": "ml-prog7.html",
+              "path": "notes/ml-lab/part-b/ml-prog7.html",
+              "type": "ipynb",
+              "sizeBytes": 20460,
+              "size": "20 KB",
+              "tag": "Part B · Prog 7",
+              "isConverted": true,
+              "originalPath": "notes/ml-lab/part-b/ml-prog7.ipynb"
+            },
+            {
+              "id": "ml-lab-ml-prog8-html",
+              "title": "Program 8 - Bank Marketing: Bayesian Classifier vs Logistic Regression",
+              "originalName": "ml-prog8.html",
+              "path": "notes/ml-lab/part-b/ml-prog8.html",
+              "type": "ipynb",
+              "sizeBytes": 21079,
+              "size": "21 KB",
+              "tag": "Part B · Prog 8",
+              "isConverted": true,
+              "originalPath": "notes/ml-lab/part-b/ml-prog8.ipynb"
+            },
+            {
+              "id": "ml-lab-ml-prog9-html",
+              "title": "Program 9 - Handwritten Digits: Baseline & Variant MLP",
+              "originalName": "ml-prog9.html",
+              "path": "notes/ml-lab/part-b/ml-prog9.html",
+              "type": "ipynb",
+              "sizeBytes": 19609,
+              "size": "19 KB",
+              "tag": "Part B · Prog 9",
+              "isConverted": true,
+              "originalPath": "notes/ml-lab/part-b/ml-prog9.ipynb"
+            }
+          ]
+        },
+        {
+          "unitNumber": "Datasets",
+          "title": "Part A & Part B Datasets (One-Click Downloads)",
+          "isPractice": false,
+          "files": [
+            {
+              "id": "ml-lab-tableau-sales-dataset-xlsx",
+              "title": "Part A (Prog 1 & 3) - Tableau Sales Dataset",
+              "originalName": "tableau-sales-dataset.xlsx",
+              "path": "notes/ml-lab/datasets/tableau-sales-dataset.xlsx",
+              "type": "xlsx",
+              "sizeBytes": 13369,
+              "size": "13 KB",
+              "tag": "Part A · Prog 1 & 3"
+            },
+            {
+              "id": "ml-lab-customer-purchases-xlsx",
+              "title": "Part A (Prog 2) - Customer Purchases Dataset",
+              "originalName": "customer-purchases.xlsx",
+              "path": "notes/ml-lab/datasets/customer-purchases.xlsx",
+              "type": "xlsx",
+              "sizeBytes": 12235,
+              "size": "12 KB",
+              "tag": "Part A · Prog 2"
+            },
+            {
+              "id": "ml-lab-winequality-red-csv",
+              "title": "Part B (Prog 1) - Wine Quality Red Dataset",
+              "originalName": "winequality-red.csv",
+              "path": "notes/ml-lab/datasets/winequality-red.csv",
+              "type": "csv",
+              "sizeBytes": 85799,
+              "size": "84 KB",
+              "tag": "Part B · Prog 1"
+            },
+            {
+              "id": "ml-lab-heart-disease-csv",
+              "title": "Part B (Prog 2) - Heart Disease Clinical Dataset",
+              "originalName": "heart-disease.csv",
+              "path": "notes/ml-lab/datasets/heart-disease.csv",
+              "type": "csv",
+              "sizeBytes": 12776,
+              "size": "12 KB",
+              "tag": "Part B · Prog 2"
+            },
+            {
+              "id": "ml-lab-parkinsons-updrs-csv",
+              "title": "Part B (Prog 3) - Parkinson's Telemonitoring Dataset",
+              "originalName": "parkinsons-updrs.csv",
+              "path": "notes/ml-lab/datasets/parkinsons-updrs.csv",
+              "type": "csv",
+              "sizeBytes": 911261,
+              "size": "890 KB",
+              "tag": "Part B · Prog 3"
+            },
+            {
+              "id": "ml-lab-breast-cancer-wisconsin-csv",
+              "title": "Part B (Prog 4) - Breast Cancer Diagnostic Dataset",
+              "originalName": "breast-cancer-wisconsin.csv",
+              "path": "notes/ml-lab/datasets/breast-cancer-wisconsin.csv",
+              "type": "csv",
+              "sizeBytes": 126035,
+              "size": "123 KB",
+              "tag": "Part B · Prog 4"
+            },
+            {
+              "id": "ml-lab-har-smartphones-dataset-zip",
+              "title": "Part B (Prog 5) - Human Activity Recognition Dataset (.ZIP)",
+              "originalName": "har-smartphones-dataset.zip",
+              "path": "notes/ml-lab/datasets/har-smartphones-dataset.zip",
+              "type": "zip",
+              "sizeBytes": 28110421,
+              "size": "26.8 MB",
+              "tag": "Part B · Prog 5"
+            },
+            {
+              "id": "ml-lab-spambase-csv",
+              "title": "Part B (Prog 6) - Spambase Email Dataset",
+              "originalName": "spambase.csv",
+              "path": "notes/ml-lab/datasets/spambase.csv",
+              "type": "csv",
+              "sizeBytes": 1111922,
+              "size": "1.1 MB",
+              "tag": "Part B · Prog 6"
+            },
+            {
+              "id": "ml-lab-credit-card-default-csv",
+              "title": "Part B (Prog 7) - Credit Card Default Dataset",
+              "originalName": "credit-card-default.csv",
+              "path": "notes/ml-lab/datasets/credit-card-default.csv",
+              "type": "csv",
+              "sizeBytes": 2897080,
+              "size": "2.8 MB",
+              "tag": "Part B · Prog 7"
+            },
+            {
+              "id": "ml-lab-bank-full-csv",
+              "title": "Part B (Prog 8) - Bank Marketing Full Dataset",
+              "originalName": "bank-full.csv",
+              "path": "notes/ml-lab/datasets/bank-full.csv",
+              "type": "csv",
+              "sizeBytes": 4610348,
+              "size": "4.4 MB",
+              "tag": "Part B · Prog 8"
+            },
+            {
+              "id": "ml-lab-optical-digits-csv",
+              "title": "Part B (Prog 9) - Optical Handwritten Digits Dataset",
+              "originalName": "optical-digits.csv",
+              "path": "notes/ml-lab/datasets/optical-digits.csv",
+              "type": "csv",
+              "sizeBytes": 834737,
+              "size": "815 KB",
+              "tag": "Part B · Prog 9"
+            }
+          ]
+        },
+        {
+          "unitNumber": "Syllabus",
+          "title": "Official Syllabus Document",
+          "isPractice": false,
+          "files": [
+            {
+              "id": "ml-lab-syllabus-ml-lab-isl56-pdf",
+              "title": "Machine Learning Lab (ISL56) Official Syllabus Document",
+              "originalName": "syllabus-ml-lab-isl56.pdf",
+              "path": "notes/ml-lab/syllabus-ml-lab-isl56.pdf",
+              "type": "pdf",
+              "sizeBytes": 427153,
+              "size": "417 KB",
+              "tag": "Syllabus"
+            }
+          ]
+        }
+      ],
+      "isLabCourse": true,
+      "lab": {
+        "code": "ISL56",
+        "title": "Machine Learning Lab -1",
+        "credits": "0:0:1",
+        "contactHours": "15P (2 hrs/week)",
+        "coordinator": "Dr. Shruti G",
+        "prerequisites": "Python",
+        "description": "Hands-on data visualization dashboards using Tableau (Part A) and machine learning algorithm implementations in Python on standard UCI benchmark datasets (Part B).",
+        "partATitle": "Tableau Interactive Visual Analytics Dashboards",
+        "partBTitle": "Python Machine Learning Programs (1–9)",
+        "partA": [
+          {
+            "slNo": 1,
+            "title": "Exploring and Visualizing Sales Data in Tableau",
+            "tasks": [
+              "Import a sample sales dataset into Tableau.",
+              "Create a bar chart showing total sales by product category.",
+              "Create a line chart showing monthly sales trends over the past year.",
+              "Create a geographic map showing sales distribution by region.",
+              "Use a dual-axis chart or side-by-side bar charts to compare sales and return rates across regions."
+            ],
+            "localDatasets": [
+              {
+                "label": "tableau-sales-dataset.xlsx",
+                "path": "notes/ml-lab/datasets/tableau-sales-dataset.xlsx"
+              }
+            ],
+            "resources": [
+              {
+                "label": "Exp 1 Guide (PDF)",
+                "path": "notes/ml-lab/part-a/part-a-prog1-sales-visualization.pdf",
+                "kind": "pdf",
+                "download": "notes/ml-lab/part-a/part-a-prog1-sales-visualization.pdf",
+                "downloadExt": "PDF"
+              }
+            ]
+          },
+          {
+            "slNo": 2,
+            "title": "Customer Purchase Behavior & Advanced Visualizations",
+            "tasks": [
+              "Create a scatter plot showing relationship between customer age and total spending.",
+              "Create a heat map illustrating product sales intensity by store location.",
+              "Create a dual-axis chart comparing sales and profit margins over time.",
+              "Create a bar chart or treemap showing total sales revenue by product and region."
+            ],
+            "localDatasets": [
+              {
+                "label": "customer-purchases.xlsx",
+                "path": "notes/ml-lab/datasets/customer-purchases.xlsx"
+              }
+            ],
+            "resources": [
+              {
+                "label": "Exp 2 Guide (PDF)",
+                "path": "notes/ml-lab/part-a/part-a-prog2-customer-purchases.pdf",
+                "kind": "pdf",
+                "download": "notes/ml-lab/part-a/part-a-prog2-customer-purchases.pdf",
+                "downloadExt": "PDF"
+              }
+            ]
+          },
+          {
+            "slNo": 3,
+            "title": "Analyzing Sales Performance Dashboard",
+            "tasks": [
+              "Create a line chart to show sales trends over time.",
+              "Create a bar chart to compare sales across different regions.",
+              "Use a pie chart to display the distribution of sales among different product categories.",
+              "Create a dashboard combining these visualizations to provide an overall view of sales performance."
+            ],
+            "localDatasets": [
+              {
+                "label": "tableau-sales-dataset.xlsx",
+                "path": "notes/ml-lab/datasets/tableau-sales-dataset.xlsx"
+              }
+            ],
+            "resources": [
+              {
+                "label": "Exp 3 Guide (PDF)",
+                "path": "notes/ml-lab/part-a/part-a-prog3-sales-performance.pdf",
+                "kind": "pdf",
+                "download": "notes/ml-lab/part-a/part-a-prog3-sales-performance.pdf",
+                "downloadExt": "PDF"
+              }
+            ]
+          }
+        ],
+        "partB": [
+          {
+            "slNo": 1,
+            "title": "Wine Quality Dataset Regression Analysis",
+            "dataset": "https://archive.ics.uci.edu/ml/datasets/wine+quality",
+            "tasks": [
+              "Analyze and visualize the dataset to understand relationship between physicochemical features and wine quality.",
+              "Build a regression model using Linear Regression and Ridge Regression.",
+              "Evaluate and interpret model performance using R², RMSE, and MAE metrics."
+            ],
+            "localDatasets": [
+              {
+                "label": "winequality-red.csv",
+                "path": "notes/ml-lab/datasets/winequality-red.csv"
+              }
+            ],
+            "resources": [
+              {
+                "label": "Program 1 Guide & Code",
+                "path": "notes/ml-lab/part-b/ml-prog1.html",
+                "kind": "html",
+                "download": "notes/ml-lab/part-b/ml-prog1.ipynb",
+                "downloadExt": "IPYNB"
+              }
+            ]
+          },
+          {
+            "slNo": 2,
+            "title": "Heart Disease Dataset Logistic Classification",
+            "dataset": "https://archive.ics.uci.edu/ml/datasets/heart+disease",
+            "tasks": [
+              "Analyze clinical patterns and relationships among features and heart disease outcomes.",
+              "Build a classification model using Logistic Regression and Multinomial Logistic Regression.",
+              "Evaluate performance using Accuracy, Precision, Recall, F1-score, and ROC-AUC metrics."
+            ],
+            "localDatasets": [
+              {
+                "label": "heart-disease.csv",
+                "path": "notes/ml-lab/datasets/heart-disease.csv"
+              }
+            ],
+            "resources": [
+              {
+                "label": "Program 2 Guide & Code",
+                "path": "notes/ml-lab/part-b/ml-prog2.html",
+                "kind": "html",
+                "download": "notes/ml-lab/part-b/ml-prog2.ipynb",
+                "downloadExt": "IPYNB"
+              }
+            ]
+          },
+          {
+            "slNo": 3,
+            "title": "Parkinson’s Disease Dataset KNN & Weighted KNN",
+            "dataset": "https://archive.ics.uci.edu/ml/datasets/parkinsons",
+            "tasks": [
+              "Explore correlations among speech and biomedical features related to Parkinson’s disease.",
+              "Build a classification model using K-Nearest Neighbors (KNN) and Weighted KNN.",
+              "Use the Elbow Method to determine optimal value of k, and evaluate using Accuracy and Confusion Matrix."
+            ],
+            "localDatasets": [
+              {
+                "label": "parkinsons-updrs.csv",
+                "path": "notes/ml-lab/datasets/parkinsons-updrs.csv"
+              }
+            ],
+            "resources": [
+              {
+                "label": "Program 3 Guide & Code",
+                "path": "notes/ml-lab/part-b/ml-prog3.html",
+                "kind": "html",
+                "download": "notes/ml-lab/part-b/ml-prog3.ipynb",
+                "downloadExt": "IPYNB"
+              }
+            ]
+          },
+          {
+            "slNo": 4,
+            "title": "Breast Cancer Diagnostic Classification using PCA & Kernel SVM",
+            "dataset": "https://archive.ics.uci.edu/ml/datasets/breast+cancer+wisconsin+(diagnostic)",
+            "tasks": [
+              "Explore feature correlations among diagnostic attributes.",
+              "Apply Principal Component Analysis (PCA) for dimensionality reduction.",
+              "Build a classification model using Support Vector Machine (SVM) with RBF Kernel, evaluating with Accuracy and ROC-AUC."
+            ],
+            "localDatasets": [
+              {
+                "label": "breast-cancer-wisconsin.csv",
+                "path": "notes/ml-lab/datasets/breast-cancer-wisconsin.csv"
+              }
+            ],
+            "resources": [
+              {
+                "label": "Program 4 Guide & Code",
+                "path": "notes/ml-lab/part-b/ml-prog4.html",
+                "kind": "html",
+                "download": "notes/ml-lab/part-b/ml-prog4.ipynb",
+                "downloadExt": "IPYNB"
+              }
+            ]
+          },
+          {
+            "slNo": 5,
+            "title": "Human Activity Recognition with Random Forest & Extra Trees",
+            "dataset": "https://archive.ics.uci.edu/ml/datasets/human+activity+recognition+using+smartphones",
+            "tasks": [
+              "Explore feature distributions from smartphone sensor data.",
+              "Build a classification model using Random Forest and Extra Trees Classifier.",
+              "Evaluate model performance using Accuracy and Macro-F1 Score."
+            ],
+            "localDatasets": [
+              {
+                "label": "har-smartphones-dataset.zip",
+                "path": "notes/ml-lab/datasets/har-smartphones-dataset.zip"
+              }
+            ],
+            "resources": [
+              {
+                "label": "Program 5 Guide & Code",
+                "path": "notes/ml-lab/part-b/ml-prog5.html",
+                "kind": "html",
+                "download": "notes/ml-lab/part-b/ml-prog5.ipynb",
+                "downloadExt": "IPYNB"
+              }
+            ]
+          },
+          {
+            "slNo": 6,
+            "title": "Spambase Dataset Email Filtering with Gaussian Naïve Bayes",
+            "dataset": "https://archive.ics.uci.edu/ml/datasets/spambase",
+            "tasks": [
+              "Analyze word frequency, character frequency, and capital run length distributions.",
+              "Build a classification model using Naïve Bayes and Gaussian Naïve Bayes.",
+              "Evaluate using Accuracy, Precision, Recall, and F1-score."
+            ],
+            "localDatasets": [
+              {
+                "label": "spambase.csv",
+                "path": "notes/ml-lab/datasets/spambase.csv"
+              }
+            ],
+            "resources": [
+              {
+                "label": "Program 6 Guide & Code",
+                "path": "notes/ml-lab/part-b/ml-prog6.html",
+                "kind": "html",
+                "download": "notes/ml-lab/part-b/ml-prog6.ipynb",
+                "downloadExt": "IPYNB"
+              }
+            ]
+          },
+          {
+            "slNo": 7,
+            "title": "Credit Card Default Prediction with Data Balancing (SMOTE)",
+            "dataset": "https://archive.ics.uci.edu/ml/datasets/default+of+credit+card+clients",
+            "tasks": [
+              "Analyze class imbalance between defaulters and non-defaulters.",
+              "Apply data balancing techniques (oversampling, undersampling, and SMOTE).",
+              "Build baseline Random Forest and Gradient Boosting models, comparing Precision, Recall, F1, ROC-AUC, and PR-AUC."
+            ],
+            "localDatasets": [
+              {
+                "label": "credit-card-default.csv",
+                "path": "notes/ml-lab/datasets/credit-card-default.csv"
+              }
+            ],
+            "resources": [
+              {
+                "label": "Program 7 Guide & Code",
+                "path": "notes/ml-lab/part-b/ml-prog7.html",
+                "kind": "html",
+                "download": "notes/ml-lab/part-b/ml-prog7.ipynb",
+                "downloadExt": "IPYNB"
+              }
+            ]
+          },
+          {
+            "slNo": 8,
+            "title": "Bank Marketing Term Deposit Bayesian Classification",
+            "dataset": "https://archive.ics.uci.edu/ml/datasets/bank+marketing",
+            "tasks": [
+              "Analyze customer features subscribing to term deposits.",
+              "Develop a Bayesian classification model and compare with Logistic Regression.",
+              "Evaluate using Accuracy and ROC-AUC, justifying the better-performing model."
+            ],
+            "localDatasets": [
+              {
+                "label": "bank-full.csv",
+                "path": "notes/ml-lab/datasets/bank-full.csv"
+              }
+            ],
+            "resources": [
+              {
+                "label": "Program 8 Guide & Code",
+                "path": "notes/ml-lab/part-b/ml-prog8.html",
+                "kind": "html",
+                "download": "notes/ml-lab/part-b/ml-prog8.ipynb",
+                "downloadExt": "IPYNB"
+              }
+            ]
+          },
+          {
+            "slNo": 9,
+            "title": "Optical Handwritten Digits Recognition using Multilayer Perceptron (MLP)",
+            "dataset": "https://archive.ics.uci.edu/ml/datasets/optical+recognition+of+handwritten+digits",
+            "tasks": [
+              "Visualize sample digit images and feature patterns.",
+              "Build an MLP neural network model for digit recognition with different hidden layer sizes.",
+              "Evaluate using Accuracy and Confusion Matrix, comparing network architecture effects."
+            ],
+            "localDatasets": [
+              {
+                "label": "optical-digits.csv",
+                "path": "notes/ml-lab/datasets/optical-digits.csv"
+              }
+            ],
+            "resources": [
+              {
+                "label": "Program 9 Guide & Code",
+                "path": "notes/ml-lab/part-b/ml-prog9.html",
+                "kind": "html",
+                "download": "notes/ml-lab/part-b/ml-prog9.ipynb",
+                "downloadExt": "IPYNB"
+              }
+            ]
+          }
+        ],
+        "evaluation": {
+          "cie": "50 Marks (Internal Test: 20 Marks, Weekly Lab Record: 20 Marks, Quiz: 10 Marks)",
+          "see": "50 Marks (Conduction, Calculation, Record: 30 Marks + Procedure/Viva)"
+        }
+      },
+      "syllabus": {
+        "units": [
+          {
+            "title": "Part A: Interactive Visual Analytics with Tableau (Programs 1–3)",
+            "topics": "Exploring & Visualizing Sales Data (bar, line, geographic map, dual-axis return rates); Customer Purchases behavior (scatter plot, store heatmap, profit margin dual-axis, treemap); Analyzing Sales Performance Dashboard."
+          },
+          {
+            "title": "Part B: Supervised, Ensemble & Neural ML in Python (Programs 1–9)",
+            "topics": "Wine Quality (Linear & Ridge Regression); Heart Disease (Binary & Multinomial Logistic Regression); Parkinson’s (KNN & Weighted KNN with Elbow Method); Breast Cancer (PCA + RBF SVM); HAR Smartphones (Random Forest & Extra Trees); Spambase (Naive Bayes & Gaussian NB); Credit Card Default (SMOTE & Gradient Boosting); Bank Marketing (Bayesian vs Logistic Regression); Optical Digits (MLP architectures)."
+          }
+        ],
+        "textbook": {
+          "title": "Machine Learning",
+          "authors": "S. Sridhar & M. Vijayalakshmi",
+          "edition": "First Edition, 2021",
+          "publisher": "Oxford University Press"
+        },
+        "referenceBooks": [
+          {
+            "title": "Machine Learning",
+            "authors": "T. M. Mitchell",
+            "edition": "1997 Edition",
+            "publisher": "McGraw Hill"
+          },
+          {
+            "title": "Machine Learning: Theory and Practice",
+            "authors": "M. N. Murty & Ananthanarayana V. S.",
+            "edition": "2024 Edition",
+            "publisher": "Universities Press (India) Pvt. Ltd."
+          },
+          {
+            "title": "Machine Learning - An Algorithmic Perspective",
+            "authors": "Stephen Marsland",
+            "edition": "Second Edition, 2015",
+            "publisher": "CRC Press - Taylor and Francis Group"
+          }
+        ],
+        "courseOutcomes": [
+          {
+            "co": "CO1",
+            "text": "Understand and implement various machine learning procedures and algorithms using appropriate datasets.",
+            "mapping": "PO: 1, 2, 3, 4, 5 | PSO: 1, 3"
+          },
+          {
+            "co": "CO2",
+            "text": "Design and develop Java/Python programs for supervised, unsupervised, and ensemble learning methods.",
+            "mapping": "PO: 1, 2, 3, 4, 5 | PSO: 1, 3"
+          },
+          {
+            "co": "CO3",
+            "text": "Apply machine learning techniques to analyze and solve real-world problems.",
+            "mapping": "PO: 1, 2, 3, 4, 5 | PSO: 1, 3"
+          }
+        ],
+        "evaluationScheme": {
+          "details": [
+            {
+              "component": "CIE — Internal Test",
+              "marks": 20,
+              "cos": "CO1, CO2, CO3"
+            },
+            {
+              "component": "CIE — Weekly Evaluation (Lab Record)",
+              "marks": 20,
+              "cos": "CO1, CO2, CO3"
+            },
+            {
+              "component": "CIE — Lab Quiz",
+              "marks": 10,
+              "cos": "CO1, CO2, CO3"
+            },
+            {
+              "component": "SEE — Conduction, Calculation, Record & Viva",
+              "marks": 50,
+              "cos": "CO1, CO2, CO3"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "cn-lab",
+      "code": "ISL57",
+      "name": "Computer Networks Lab",
+      "shortName": "CN Lab",
+      "credits": "0:0:1",
+      "contactHours": "15P (2 hrs/week)",
+      "coordinator": "Charunayana V",
+      "prerequisites": "NIL",
+      "description": "Implementation of layered networking protocols in C, C++, Java & Python (Part A) and point-to-point, ring & star network topology simulations in NS-2 (Part B).",
+      "scopeLabel": "Lab Coverage",
+      "cie1Scope": "Part A (9 Protocol Programs: C/C++/Java/Python) & Part B (5 NS-2 Simulations)",
+      "tags": [
+        "Core ISE",
+        "PCC",
+        "Laboratory"
+      ],
+      "status": "cie1_ready",
+      "units": [
+        {
+          "unitNumber": "Part A",
+          "title": "Part A — Layered Protocols (C, C++, Java & Python)",
+          "isPractice": false,
+          "files": [
+            {
+              "id": "cn-lab-cn-prog1-html",
+              "title": "Program 1 - Internet Checksum (C / C++ / Java / Python)",
+              "originalName": "cn-prog1.html",
+              "path": "notes/cn-lab/part-a/cn-prog1.html",
+              "type": "html",
+              "sizeBytes": 30744,
+              "size": "30 KB",
+              "tag": "Part A · Prog 1"
+            },
+            {
+              "id": "cn-lab-cn-prog2-html",
+              "title": "Program 2 - 16-Bit CRC-CCITT (C / C++ / Java / Python)",
+              "originalName": "cn-prog2.html",
+              "path": "notes/cn-lab/part-a/cn-prog2.html",
+              "type": "html",
+              "sizeBytes": 29648,
+              "size": "29 KB",
+              "tag": "Part A · Prog 2"
+            },
+            {
+              "id": "cn-lab-cn-prog3-html",
+              "title": "Program 3 - Distance Vector Routing (C / C++ / Java / Python)",
+              "originalName": "cn-prog3.html",
+              "path": "notes/cn-lab/part-a/cn-prog3.html",
+              "type": "html",
+              "sizeBytes": 28433,
+              "size": "28 KB",
+              "tag": "Part A · Prog 3"
+            },
+            {
+              "id": "cn-lab-cn-prog4-html",
+              "title": "Program 4 - Leaky Bucket Congestion Control (C / C++ / Java / Python)",
+              "originalName": "cn-prog4.html",
+              "path": "notes/cn-lab/part-a/cn-prog4.html",
+              "type": "html",
+              "sizeBytes": 26193,
+              "size": "26 KB",
+              "tag": "Part A · Prog 4"
+            },
+            {
+              "id": "cn-lab-cn-prog5-html",
+              "title": "Program 5 - Link State Routing / Dijkstra (C / C++ / Java / Python)",
+              "originalName": "cn-prog5.html",
+              "path": "notes/cn-lab/part-a/cn-prog5.html",
+              "type": "html",
+              "sizeBytes": 29151,
+              "size": "28 KB",
+              "tag": "Part A · Prog 5"
+            },
+            {
+              "id": "cn-lab-cn-prog6-html",
+              "title": "Program 6 - Sliding Window Flow Control (C / C++ / Java / Python)",
+              "originalName": "cn-prog6.html",
+              "path": "notes/cn-lab/part-a/cn-prog6.html",
+              "type": "html",
+              "sizeBytes": 27435,
+              "size": "27 KB",
+              "tag": "Part A · Prog 6"
+            },
+            {
+              "id": "cn-lab-cn-prog7-html",
+              "title": "Program 7 - Bit Stuffing & Unstuffing (C / C++ / Java / Python)",
+              "originalName": "cn-prog7.html",
+              "path": "notes/cn-lab/part-a/cn-prog7.html",
+              "type": "html",
+              "sizeBytes": 27840,
+              "size": "27 KB",
+              "tag": "Part A · Prog 7"
+            },
+            {
+              "id": "cn-lab-cn-prog8-html",
+              "title": "Program 8 - Priority Queuing for QoS (C / C++ / Java / Python)",
+              "originalName": "cn-prog8.html",
+              "path": "notes/cn-lab/part-a/cn-prog8.html",
+              "type": "html",
+              "sizeBytes": 29961,
+              "size": "29 KB",
+              "tag": "Part A · Prog 8"
+            },
+            {
+              "id": "cn-lab-cn-prog9-html",
+              "title": "Program 9 - TCP/IP Sockets Client-Server (C / C++ / Java / Python)",
+              "originalName": "cn-prog9.html",
+              "path": "notes/cn-lab/part-a/cn-prog9.html",
+              "type": "html",
+              "sizeBytes": 28752,
+              "size": "28 KB",
+              "tag": "Part A · Prog 9"
+            }
+          ]
+        },
+        {
+          "unitNumber": "Part B",
+          "title": "Part B — NS-2 Network Simulations",
+          "isPractice": false,
+          "files": [
+            {
+              "id": "cn-lab-cn-ns2-prog1-html",
+              "title": "NS-2 Program 1 - Three-Node Simplex UDP Simulation",
+              "originalName": "cn-ns2-prog1.html",
+              "path": "notes/cn-lab/part-b/cn-ns2-prog1.html",
+              "type": "html",
+              "sizeBytes": 17830,
+              "size": "17 KB",
+              "tag": "Part B · NS-2"
+            },
+            {
+              "id": "cn-lab-cn-ns2-prog2-html",
+              "title": "NS-2 Program 2 - Three-Node Duplex TCP & ACK Simulation",
+              "originalName": "cn-ns2-prog2.html",
+              "path": "notes/cn-lab/part-b/cn-ns2-prog2.html",
+              "type": "html",
+              "sizeBytes": 17888,
+              "size": "17 KB",
+              "tag": "Part B · NS-2"
+            },
+            {
+              "id": "cn-lab-cn-ns2-prog3-html",
+              "title": "NS-2 Program 3 - Four-Node Mixed TCP & UDP Flows",
+              "originalName": "cn-ns2-prog3.html",
+              "path": "notes/cn-lab/part-b/cn-ns2-prog3.html",
+              "type": "html",
+              "sizeBytes": 18588,
+              "size": "18 KB",
+              "tag": "Part B · NS-2"
+            },
+            {
+              "id": "cn-lab-cn-ns2-prog4-html",
+              "title": "NS-2 Program 4 - Four-Node Ring Topology Dual UDP",
+              "originalName": "cn-ns2-prog4.html",
+              "path": "notes/cn-lab/part-b/cn-ns2-prog4.html",
+              "type": "html",
+              "sizeBytes": 18136,
+              "size": "18 KB",
+              "tag": "Part B · NS-2"
+            },
+            {
+              "id": "cn-lab-cn-ns2-prog5-html",
+              "title": "NS-2 Program 5 - Four-Node Star Topology Dual TCP",
+              "originalName": "cn-ns2-prog5.html",
+              "path": "notes/cn-lab/part-b/cn-ns2-prog5.html",
+              "type": "html",
+              "sizeBytes": 18592,
+              "size": "18 KB",
+              "tag": "Part B · NS-2"
+            }
+          ]
+        }
+      ],
+      "isLabCourse": true,
+      "lab": {
+        "code": "ISL57",
+        "title": "Computer Networks Laboratory",
+        "credits": "0:0:1",
+        "contactHours": "15P (2 hrs/week)",
+        "coordinator": "Charunayana V",
+        "prerequisites": "NIL",
+        "description": "Implementation of layered networking protocols in C, C++, Java & Python (Part A) and simulation of point-to-point, ring & star network topologies using NS-2 (Part B).",
+        "partATitle": "Layered Protocol Implementations (C · C++ · Java · Python)",
+        "partBTitle": "NS-2 Network Topology Simulations (Tcl & AWK)",
+        "partA": [
+          {
+            "slNo": 1,
+            "title": "Internet Checksum Error Detection",
+            "description": "Implement Internet Checksum generation at sender and verification at receiver for both without-error and with-error cases.",
+            "resources": [
+              {
+                "label": "Program 1 (C / C++ / Java / Python)",
+                "path": "notes/cn-lab/part-a/cn-prog1.html",
+                "kind": "html"
+              }
+            ]
+          },
+          {
+            "slNo": 2,
+            "title": "16-Bit CRC-CCITT Error Detection",
+            "description": "Implement 16-bit CRC error detection: generate codeword at sender and verify correctness for without-error and with-error cases.",
+            "resources": [
+              {
+                "label": "Program 2 (C / C++ / Java / Python)",
+                "path": "notes/cn-lab/part-a/cn-prog2.html",
+                "kind": "html"
+              }
+            ]
+          },
+          {
+            "slNo": 3,
+            "title": "Distance Vector Routing Algorithm",
+            "description": "Find shortest paths from any source node to all other nodes (>= 5 nodes) using Distance Vector Routing and print least cost & next hop.",
+            "resources": [
+              {
+                "label": "Program 3 (C / C++ / Java / Python)",
+                "path": "notes/cn-lab/part-a/cn-prog3.html",
+                "kind": "html"
+              }
+            ]
+          },
+          {
+            "slNo": 4,
+            "title": "Leaky Bucket Congestion Control",
+            "description": "Implement flow-level traffic shaping by smoothing bursty arrivals into steady outflow using the Leaky Bucket Algorithm in tabular format.",
+            "resources": [
+              {
+                "label": "Program 4 (C / C++ / Java / Python)",
+                "path": "notes/cn-lab/part-a/cn-prog4.html",
+                "kind": "html"
+              }
+            ]
+          },
+          {
+            "slNo": 5,
+            "title": "Link State Routing (Dijkstra's Algorithm)",
+            "description": "Find shortest paths from any source node to all destinations (>= 5 nodes) using Link State Routing (Dijkstra) and print least cost & next hop.",
+            "resources": [
+              {
+                "label": "Program 5 (C / C++ / Java / Python)",
+                "path": "notes/cn-lab/part-a/cn-prog5.html",
+                "kind": "html"
+              }
+            ]
+          },
+          {
+            "slNo": 6,
+            "title": "Sliding Window Flow Control Protocol",
+            "description": "Demonstrate frame transmission within window limit, waiting for acknowledgements, window sliding, and retransmission.",
+            "resources": [
+              {
+                "label": "Program 6 (C / C++ / Java / Python)",
+                "path": "notes/cn-lab/part-a/cn-prog6.html",
+                "kind": "html"
+              }
+            ]
+          },
+          {
+            "slNo": 7,
+            "title": "Bit Stuffing & Unstuffing",
+            "description": "Demonstrate bit stuffing and unstuffing with HDLC framing flags to achieve frame synchronization in variable-sized frames.",
+            "resources": [
+              {
+                "label": "Program 7 (C / C++ / Java / Python)",
+                "path": "notes/cn-lab/part-a/cn-prog7.html",
+                "kind": "html"
+              }
+            ]
+          },
+          {
+            "slNo": 8,
+            "title": "Priority Queuing for QoS",
+            "description": "Implement QoS priority queuing using High & Low priority queues with switch-case Enqueue, Dequeue, and Display operations.",
+            "resources": [
+              {
+                "label": "Program 8 (C / C++ / Java / Python)",
+                "path": "notes/cn-lab/part-a/cn-prog8.html",
+                "kind": "html"
+              }
+            ]
+          },
+          {
+            "slNo": 9,
+            "title": "TCP/IP Sockets Client-Server File Transfer",
+            "description": "Client requests filename ('sample.txt') over TCP sockets and server returns file contents or a file-not-found error.",
+            "resources": [
+              {
+                "label": "Program 9 (C / C++ / Java / Python)",
+                "path": "notes/cn-lab/part-a/cn-prog9.html",
+                "kind": "html"
+              }
+            ]
+          }
+        ],
+        "partB": [
+          {
+            "slNo": 1,
+            "title": "Three-Node Simplex Link Simulation (UDP)",
+            "description": "Simulate a 3-node simplex point-to-point network with UDP, vary queue size and bandwidth, and count sent, received, and dropped packets.",
+            "resources": [
+              {
+                "label": "NS-2 Program 1 (Tcl + AWK)",
+                "path": "notes/cn-lab/part-b/cn-ns2-prog1.html",
+                "kind": "html"
+              }
+            ]
+          },
+          {
+            "slNo": 2,
+            "title": "Three-Node Duplex Link Simulation (TCP & ACK)",
+            "description": "Simulate a 3-node duplex network with TCP, vary queue size and bandwidth, and analyze TCP & ACK packets sent, received, and dropped.",
+            "resources": [
+              {
+                "label": "NS-2 Program 2 (Tcl + AWK)",
+                "path": "notes/cn-lab/part-b/cn-ns2-prog2.html",
+                "kind": "html"
+              }
+            ]
+          },
+          {
+            "slNo": 3,
+            "title": "Four-Node Mixed TCP & UDP Flow Simulation",
+            "description": "Simulate 4-node network (n0->n2, n1->n2, n2->n3) with TCP (n0->n3) and UDP (n1->n3), computing UDP, TCP, and ACK statistics.",
+            "resources": [
+              {
+                "label": "NS-2 Program 3 (Tcl + AWK)",
+                "path": "notes/cn-lab/part-b/cn-ns2-prog3.html",
+                "kind": "html"
+              }
+            ]
+          },
+          {
+            "slNo": 4,
+            "title": "Four-Node Ring Topology Simulation (Dual UDP)",
+            "description": "Simulate a 4-node ring topology with two UDP flows (n0->n2 and n1->n3) and evaluate sent, received, and dropped UDP packets.",
+            "resources": [
+              {
+                "label": "NS-2 Program 4 (Tcl + AWK)",
+                "path": "notes/cn-lab/part-b/cn-ns2-prog4.html",
+                "kind": "html"
+              }
+            ]
+          },
+          {
+            "slNo": 5,
+            "title": "Four-Node Star Topology with Central Hub (Dual TCP)",
+            "description": "Simulate a 4-node star topology around a central hub with TCP agents (n0->n2 and n1->n3), evaluating TCP & ACK packet statistics.",
+            "resources": [
+              {
+                "label": "NS-2 Program 5 (Tcl + AWK)",
+                "path": "notes/cn-lab/part-b/cn-ns2-prog5.html",
+                "kind": "html"
+              }
+            ]
+          }
+        ],
+        "evaluation": {
+          "cie": "50 Marks (Internal Test: 20 Marks, Weekly Evaluation: 20 Marks, Case Study: 10 Marks)",
+          "see": "50 Marks (Conduction, Write-up & Results: 40 Marks, Viva Voce: 10 Marks)"
+        }
+      },
+      "syllabus": {
+        "units": [
+          {
+            "title": "Part A: Network Protocol Programs in C, C++, Java & Python (Programs 1–9)",
+            "topics": "Internet Checksum; 16-bit CRC-CCITT; Distance Vector Routing; Leaky Bucket Congestion Control; Link State Routing (Dijkstra); Sliding Window Flow Control; Bit Stuffing & Unstuffing; QoS Priority Queuing; TCP/IP Sockets Client-Server File Transfer."
+          },
+          {
+            "title": "Part B: Network Simulation Using NS-2 (Programs 1–5)",
+            "topics": "3-node simplex UDP; 3-node duplex TCP & ACK analysis; 4-node mixed TCP+UDP flows; 4-node ring topology dual UDP; 4-node star topology around central hub with dual TCP."
+          }
+        ],
+        "textbook": {
+          "title": "Data Communications and Networking",
+          "authors": "Behrouz A. Forouzan",
+          "edition": "Fifth Edition, 2017",
+          "publisher": "Tata McGraw-Hill"
+        },
+        "referenceBooks": [
+          {
+            "title": "The ns Manual (NS-2 Network Simulator)",
+            "authors": "NS-2 Documentation Project",
+            "edition": "Online Reference (networksimulator2.com/ns2-manual/)",
+            "publisher": "UC Berkeley / USC ISI"
+          },
+          {
+            "title": "Communication Networks — Fundamental Concepts and Key Architectures",
+            "authors": "Alberto Leon-Garcia & Indra Widjaja",
+            "edition": "Second Edition",
+            "publisher": "Tata McGraw-Hill"
+          },
+          {
+            "title": "Data and Computer Communications",
+            "authors": "William Stallings",
+            "edition": "Eighth Edition",
+            "publisher": "Pearson Education"
+          }
+        ],
+        "courseOutcomes": [
+          {
+            "co": "CO1",
+            "text": "Design and implement the functionalities of different layers of the OSI model.",
+            "mapping": "PO: 1, 2, 3, 4, 5, 8, 9, 11 | PSO: 2"
+          },
+          {
+            "co": "CO2",
+            "text": "Simulate and analyze the network behavior against different parameters using NS2.",
+            "mapping": "PO: 1, 2, 3, 4, 5, 8, 9, 11 | PSO: 2"
+          },
+          {
+            "co": "CO3",
+            "text": "Interpret the results and produce the substantial document.",
+            "mapping": "PO: 8, 9, 11 | PSO: 2"
+          }
+        ],
+        "evaluationScheme": {
+          "details": [
+            {
+              "component": "CIE — Internal Test",
+              "marks": 20,
+              "cos": "CO1, CO2, CO3"
+            },
+            {
+              "component": "CIE — Weekly Evaluation",
+              "marks": 20,
+              "cos": "CO1, CO2, CO3"
+            },
+            {
+              "component": "CIE — Case Study",
+              "marks": 10,
+              "cos": "CO1, CO2, CO3"
+            },
+            {
+              "component": "SEE — Conduction, Write-up & Viva Voce",
+              "marks": 50,
+              "cos": "CO1, CO2, CO3"
+            }
+          ]
+        }
       }
     },
     {
@@ -4609,9 +5456,9 @@ window.SEM5_DATA = {
     ]
   },
   "meta": {
-    "totalFiles": 214,
-    "totalSize": "219.7 MB",
-    "totalSizeBytes": 230323219,
+    "totalFiles": 245,
+    "totalSize": "254.4 MB",
+    "totalSizeBytes": 266803284,
     "lastUpdated": "2026-10-10",
     "academicYear": "2026–2027",
     "semester": "Semester V",
