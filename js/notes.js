@@ -26,6 +26,7 @@
     initTOC();
     initMobileTOCSheet();
     initProgressTracking();
+    initSyntaxHighlighting();
     initCopyButtons();
     initPrintButton();
     initMathRendering();
@@ -281,21 +282,363 @@
     });
   }
 
-  // --- 6. Code Copy Buttons ---
+  // --- 6. VS Code Dark+ Syntax Highlighter & Copy Buttons ---
+  function initSyntaxHighlighting() {
+    const CTRL_SET = new Set([
+      'if', 'else', 'elif', 'for', 'while', 'do', 'switch', 'case', 'default',
+      'break', 'continue', 'return', 'import', 'from', 'as', 'package',
+      'try', 'catch', 'except', 'finally', 'throw', 'throws', 'raise',
+      'with', 'yield', 'next', 'exit', 'pass', 'continue', 'foreach'
+    ]);
+
+    const BASE_KW = new Set([
+      'int', 'void', 'char', 'short', 'long', 'float', 'double', 'unsigned',
+      'signed', 'const', 'static', 'struct', 'typedef', 'sizeof', 'enum',
+      'union', 'extern', 'volatile', 'register', 'inline', 'restrict',
+      'public', 'private', 'protected', 'class', 'interface', 'extends',
+      'implements', 'abstract', 'final', 'new', 'this', 'super', 'instanceof',
+      'synchronized', 'boolean', 'byte', 'true', 'false', 'null', 'bool',
+      'auto', 'using', 'namespace', 'virtual', 'override', 'template',
+      'typename', 'constexpr', 'nullptr', 'operator', 'friend', 'explicit',
+      'def', 'lambda', 'del', 'global', 'nonlocal', 'in', 'is', 'not', 'and',
+      'or', 'None', 'True', 'False', 'self', 'cls', 'async', 'await',
+      'proc', 'set', 'expr', 'upvar', 'array', 'append', 'lappend', 'eval',
+      'BEGIN', 'END', 'function', 'var', 'let', 'export', 'typeof', 'undefined'
+    ]);
+
+    const TYPE_NAMES = new Set([
+      'uint8_t', 'uint16_t', 'uint32_t', 'uint64_t', 'int8_t', 'int16_t',
+      'int32_t', 'int64_t', 'size_t', 'ssize_t', 'socklen_t', 'ptrdiff_t',
+      'FILE', 'DIR', 'std', 'string', 'wstring', 'vector', 'map', 'set',
+      'unordered_map', 'pair', 'queue', 'stack', 'ifstream', 'ofstream',
+      'fstream', 'stringstream', 'cout', 'cin', 'cerr', 'endl', 'hex', 'dec',
+      'setw', 'setfill', 'uppercase', 'list', 'dict', 'tuple', 'str', 'bytes',
+      'bytearray', 'range', 'enumerate', 'zip', 'len', 'int', 'float', 'bool',
+      'np', 'pd', 'plt', 'sns', 'tf', 'torch', 'sklearn', 'ns', 'val'
+    ]);
+
+    const TCL_FNS = new Set([
+      'puts', 'open', 'close', 'flush', 'gets', 'exec', 'source', 'node',
+      'simplex-link', 'duplex-link', 'queue-limit', 'attach-agent', 'connect',
+      'at', 'run', 'finish', 'namtrace-all', 'trace-all', 'use-scheduler',
+      'ns-random', 'drop-tail', 'DropTail'
+    ]);
+
+    function escHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function renderString(rawStr) {
+      let out = '';
+      const escOrFmt = /\\(?:x[0-9a-fA-F]{2}|u[0-9a-fA-F]{4}|[0-7]{1,3}|.)|%[-+#0 ]*(?:\d+|\*)?(?:\.\d+)?(?:hh|h|l|ll|z)?[diuoxXfFeEgGaAcspn%]/g;
+      let last = 0;
+      let m;
+      while ((m = escOrFmt.exec(rawStr)) !== null) {
+        if (m.index > last) {
+          out += '<span class="vsc-str">' + escHtml(rawStr.slice(last, m.index)) + '</span>';
+        }
+        out += '<span class="vsc-esc">' + escHtml(m[0]) + '</span>';
+        last = escOrFmt.lastIndex;
+      }
+      if (last < rawStr.length) {
+        out += '<span class="vsc-str">' + escHtml(rawStr.slice(last)) + '</span>';
+      }
+      return out;
+    }
+
+    function emitMultiLineSpan(cls, rawText) {
+      const parts = rawText.split('\n');
+      return parts.map(part => '<span class="' + cls + '">' + escHtml(part) + '</span>').join('\n');
+    }
+
+    function detectLanguage(codeEl) {
+      const m = (codeEl.className || '').match(/language-([a-z0-9_+-]+)/i);
+      if (m) return m[1].toLowerCase();
+      const wrap = codeEl.closest('.code-block-wrap');
+      const hdr = wrap ? wrap.querySelector('.code-header span') : null;
+      const label = hdr ? hdr.textContent.toLowerCase() : '';
+      if (label.includes('terminal') || label.includes('output')) return 'terminal';
+      if (label.includes('python')) return 'python';
+      if (label.includes('c++')) return 'cpp';
+      if (label.includes('java')) return 'java';
+      if (label.includes('tcl')) return 'tcl';
+      if (label.includes('awk')) return 'awk';
+      if (/\b(?:import|export|function|const|let)\b/.test(codeEl.textContent) && /React|document\.|useState/.test(codeEl.textContent)) {
+        return 'jsx';
+      }
+      if (/^\s*#include\b/m.test(codeEl.textContent)) return 'c';
+      return 'plain';
+    }
+
+    function highlightTerminal(raw) {
+      const tokenRe = /(\[[^\]]+\]|"(?:\\.|[^"\\])*"|\b(?:ACCEPTED(?:\s*\([^)]+\))?|ERROR\s+DETECTED!?|REJECTED|PASSED|PASS)\b|\b0[xX][0-9a-fA-F]+\b|\b\d+(?:\.\d+)?%?\b)/g;
+      let out = '';
+      let last = 0;
+      let m;
+      while ((m = tokenRe.exec(raw)) !== null) {
+        if (m.index > last) out += escHtml(raw.slice(last, m.index));
+        const tok = m[0];
+        if (tok.startsWith('[')) {
+          const isErr = /err|corrupt|drop|reject/i.test(tok);
+          out += '<span class="' + (isErr ? 'vsc-err' : 'vsc-tag') + '">' + escHtml(tok) + '</span>';
+        } else if (tok.startsWith('"')) {
+          out += '<span class="vsc-str">' + escHtml(tok) + '</span>';
+        } else if (/ACCEPTED|PASS/i.test(tok)) {
+          out += '<span class="vsc-ok">' + escHtml(tok) + '</span>';
+        } else if (/ERROR|REJECTED/i.test(tok)) {
+          out += '<span class="vsc-err">' + escHtml(tok) + '</span>';
+        } else {
+          out += '<span class="vsc-num">' + escHtml(tok) + '</span>';
+        }
+        last = tokenRe.lastIndex;
+      }
+      if (last < raw.length) out += escHtml(raw.slice(last));
+      return out;
+    }
+
+    function highlightSource(raw, lang) {
+      const len = raw.length;
+      let pos = 0;
+      let out = '';
+      const isCStyle = lang === 'c' || lang === 'cpp' || lang === 'java' || lang === 'js' || lang === 'jsx';
+      const isHashCmt = lang === 'python' || lang === 'tcl' || lang === 'awk' || lang === 'bash';
+
+      while (pos < len) {
+        const ch = raw[pos];
+
+        // 1. C / C++ preprocessor directives at line start
+        if ((lang === 'c' || lang === 'cpp') && ch === '#' && (pos === 0 || raw[pos - 1] === '\n' || /^[ \t]+$/.test(raw.slice(raw.lastIndexOf('\n', pos - 1) + 1, pos)))) {
+          const preRe = /#\s*(?:include|define|ifdef|ifndef|elif|else|endif|pragma|undef)\b/y;
+          preRe.lastIndex = pos;
+          const pm = preRe.exec(raw);
+          if (pm) {
+            out += '<span class="vsc-ctrl">' + escHtml(pm[0]) + '</span>';
+            pos = preRe.lastIndex;
+            if (/include\b/.test(pm[0])) {
+              const incRe = /([ \t]+)(<[^>\n]+>|"[^"\n]+")/y;
+              incRe.lastIndex = pos;
+              const im = incRe.exec(raw);
+              if (im) {
+                out += escHtml(im[1]) + '<span class="vsc-str">' + escHtml(im[2]) + '</span>';
+                pos = incRe.lastIndex;
+              }
+            }
+            continue;
+          }
+        }
+
+        // 2. Block comments /* ... */
+        if ((isCStyle || lang === 'awk') && ch === '/' && raw[pos + 1] === '*') {
+          const endIdx = raw.indexOf('*/', pos + 2);
+          const stop = endIdx === -1 ? len : endIdx + 2;
+          out += emitMultiLineSpan('vsc-cmt', raw.slice(pos, stop));
+          pos = stop;
+          continue;
+        }
+
+        // 3. Line comments // ...
+        if (isCStyle && ch === '/' && raw[pos + 1] === '/') {
+          const nl = raw.indexOf('\n', pos);
+          const stop = nl === -1 ? len : nl;
+          out += '<span class="vsc-cmt">' + escHtml(raw.slice(pos, stop)) + '</span>';
+          pos = stop;
+          continue;
+        }
+
+        // 4. Hash comments # ...
+        if (isHashCmt && ch === '#') {
+          const nl = raw.indexOf('\n', pos);
+          const stop = nl === -1 ? len : nl;
+          out += '<span class="vsc-cmt">' + escHtml(raw.slice(pos, stop)) + '</span>';
+          pos = stop;
+          continue;
+        }
+
+        // 5. Python triple-quoted strings (with optional prefix r/f/b/u)
+        if (lang === 'python') {
+          const tqRe = /[rRbBfFuU]{0,2}(?:"""[\s\S]*?(?:"""|$)|'''[\s\S]*?(?:'''|$))/y;
+          tqRe.lastIndex = pos;
+          const tm = tqRe.exec(raw);
+          if (tm) {
+            out += emitMultiLineSpan('vsc-str', tm[0]);
+            pos = tqRe.lastIndex;
+            continue;
+          }
+        }
+
+        // 6. Standard quoted strings (with optional Python string prefix)
+        if (lang === 'python' && /[rRbBfFuU]/.test(ch) && (raw[pos + 1] === '"' || raw[pos + 1] === "'")) {
+          const q = raw[pos + 1];
+          const strRe = new RegExp(`[rRbBfFuU]{1,2}${q}(?:\\\\.|[^${q}\\\\])*${q}?`, 'y');
+          strRe.lastIndex = pos;
+          const sm = strRe.exec(raw);
+          if (sm) {
+            out += '<span class="vsc-kw">' + escHtml(sm[0][0]) + '</span>' + renderString(sm[0].slice(1));
+            pos = strRe.lastIndex;
+            continue;
+          }
+        }
+
+        if (ch === '"' || ch === "'" || ((lang === 'js' || lang === 'jsx' || lang === 'bash') && ch === '`')) {
+          const q = ch;
+          const strRe = q === '`'
+            ? /`(?:\\[\s\S]|[^`\\])*`?/y
+            : (q === '"' ? /"(?:\\.|[^"\\\n])*"?/y : /'(?:\\.|[^'\\\n])*'?/y);
+          strRe.lastIndex = pos;
+          const sm = strRe.exec(raw);
+          if (sm) {
+            out += q === '`' ? emitMultiLineSpan('vsc-str', sm[0]) : renderString(sm[0]);
+            pos = strRe.lastIndex;
+            continue;
+          }
+        }
+
+        // 7. Tcl / AWK / Bash $variables
+        if ((lang === 'tcl' || lang === 'awk' || lang === 'bash') && ch === '$') {
+          const varRe = /\$(?:[A-Za-z_][A-Za-z0-9_]*|\{[^}]+\}|[0-9]+)/y;
+          varRe.lastIndex = pos;
+          const vm = varRe.exec(raw);
+          if (vm) {
+            out += '<span class="vsc-var">' + escHtml(vm[0]) + '</span>';
+            pos = varRe.lastIndex;
+            continue;
+          }
+        }
+
+        // 8. Tcl CLI flags like -agentName, -color
+        if (lang === 'tcl' && ch === '-' && pos > 0 && /\s/.test(raw[pos - 1]) && /[A-Za-z]/.test(raw[pos + 1] || '')) {
+          const flagRe = /-[A-Za-z][A-Za-z0-9-]*/y;
+          flagRe.lastIndex = pos;
+          const fm = flagRe.exec(raw);
+          if (fm) {
+            out += '<span class="vsc-var">' + escHtml(fm[0]) + '</span>';
+            pos = flagRe.lastIndex;
+            continue;
+          }
+        }
+
+        // 9. Numeric literals (hex, floats, NS-2 units like 10Mb, 2ms)
+        if (/[0-9]/.test(ch) && (pos === 0 || !/[A-Za-z0-9_]/.test(raw[pos - 1]))) {
+          const numRe = /(?:0[xXbBoO][0-9a-fA-F_]+|\d+(?:\.\d+)?(?:[eE][+-]?\d+)?(?:Mb|kb|ms|us|ns|s|f|L|u|UL|ULL)?)/y;
+          numRe.lastIndex = pos;
+          const nm = numRe.exec(raw);
+          if (nm) {
+            out += '<span class="vsc-num">' + escHtml(nm[0]) + '</span>';
+            pos = numRe.lastIndex;
+            continue;
+          }
+        }
+
+        // 10. Identifiers, keywords, types, functions, constants
+        if (/[A-Za-z_]/.test(ch)) {
+          const idRe = lang === 'tcl' ? /[A-Za-z_][A-Za-z0-9_-]*/y : /[A-Za-z_][A-Za-z0-9_]*/y;
+          idRe.lastIndex = pos;
+          const im = idRe.exec(raw);
+          if (im) {
+            const word = im[0];
+            pos = idRe.lastIndex;
+            // Look ahead for optional whitespace then '(' for function calls
+            let k = pos;
+            while (k < len && (raw[k] === ' ' || raw[k] === '\t')) k++;
+            const isCall = raw[k] === '(';
+
+            let cls = '';
+            if (CTRL_SET.has(word)) {
+              cls = 'vsc-ctrl';
+            } else if (BASE_KW.has(word)) {
+              cls = 'vsc-kw';
+            } else if (TYPE_NAMES.has(word) && !isCall) {
+              cls = 'vsc-type';
+            } else if (lang === 'tcl' && TCL_FNS.has(word)) {
+              cls = 'vsc-fn';
+            } else if (isCall) {
+              cls = 'vsc-fn';
+            } else if (/^[A-Z][A-Z0-9_]{1,}$/.test(word)) {
+              cls = 'vsc-kw';
+            } else if (/^[A-Z][A-Za-z0-9_]*$/.test(word)) {
+              cls = 'vsc-type';
+            } else {
+              cls = 'vsc-var';
+            }
+
+            out += '<span class="' + cls + '">' + escHtml(word) + '</span>';
+            continue;
+          }
+        }
+
+        // 11. Decorators (@annotation / @decorator)
+        if ((lang === 'python' || lang === 'java') && ch === '@') {
+          const decRe = /@[A-Za-z_][A-Za-z0-9_.]*/y;
+          decRe.lastIndex = pos;
+          const dm = decRe.exec(raw);
+          if (dm) {
+            out += '<span class="vsc-type">' + escHtml(dm[0]) + '</span>';
+            pos = decRe.lastIndex;
+            continue;
+          }
+        }
+
+        // 12. Fallback punctuation / whitespace
+        out += escHtml(ch);
+        pos++;
+      }
+
+      return out;
+    }
+
+    const isReactNotes = /\/notes\/reactjs\//i.test(window.location.href);
+
+    document.querySelectorAll('pre code').forEach(codeEl => {
+      const pre = codeEl.closest('pre');
+      const wrap = codeEl.closest('.code-block-wrap');
+      const hasLangClass = /\blanguage-/.test(codeEl.className || '');
+      const raw = codeEl.textContent || '';
+      const isReactCode = isReactNotes && raw.includes('\n');
+      if (!wrap && !hasLangClass && !isReactCode) return;
+
+      if (!raw.trim()) return;
+      codeEl.dataset.rawCode = raw;
+
+      const lang = hasLangClass || wrap ? detectLanguage(codeEl) : 'jsx';
+      let highlighted;
+      if (lang === 'terminal') {
+        highlighted = highlightTerminal(raw);
+      } else if (lang !== 'plain') {
+        highlighted = highlightSource(raw, lang);
+      } else {
+        highlighted = highlightTerminal(raw);
+      }
+
+      if (pre) pre.classList.add('vsc-editor');
+
+      const lines = highlighted.split('\n');
+      if (lang !== 'terminal' && lang !== 'plain' && lines.length >= 2 && pre) {
+        pre.classList.add('vsc-pre-numbered');
+        codeEl.innerHTML = lines.map(line => '<span class="vsc-line">' + (line || ' ') + '</span>').join('');
+      } else {
+        codeEl.innerHTML = highlighted;
+      }
+    });
+  }
+
   function initCopyButtons() {
     document.querySelectorAll('.copy-code-btn').forEach(btn => {
+      if (btn.hasAttribute('onclick')) return;
       btn.addEventListener('click', async () => {
         const wrap = btn.closest('.code-block-wrap');
         const codeEl = wrap ? wrap.querySelector('code, pre') : null;
         if (!codeEl) return;
 
-        const text = codeEl.innerText;
+        const text = codeEl.dataset.rawCode != null ? codeEl.dataset.rawCode : codeEl.innerText;
         try {
           await navigator.clipboard.writeText(text);
           const origText = btn.textContent;
           btn.textContent = 'COPIED!';
-          btn.style.color = 'var(--green-tint-ink)';
-          btn.style.borderColor = 'var(--green)';
+          btn.style.color = '#4EC9B0';
+          btn.style.borderColor = '#4EC9B0';
           setTimeout(() => {
             btn.textContent = origText;
             btn.style.color = '';
