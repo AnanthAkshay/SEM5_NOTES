@@ -57,19 +57,69 @@ RECENT_NOTES_REGISTRY = {
             'title': "Unit 3 - Chapter 4: Similarity-Based Learning & k-NN",
             'tag': "Recent Notes"
         },
-        'ml-ch5-regression-analysis-detailed.pdf': {
+        'ml-ch5-regression-analysis.pdf': {
             'unit': 3,
-            'title': "Unit 3 - Chapter 5: Regression Analysis & Gradient Descent",
+            'title': "Unit 3 - Chapter 5: Regression Analysis & Regularization",
             'tag': "Recent Notes"
         },
-        'ml-ch5-regression-problems-solutions.pdf': {
+        'ml-ch5-validation-multiple-polynomial.pdf': {
             'unit': 3,
-            'title': "Unit 3 - Chapter 5: Regression Numerical Worked Problems",
+            'title': "Unit 3 - Chapter 5 (5.4–5.6): Validation, Multiple & Polynomial Regression",
             'tag': "Recent Notes"
         },
-        'ml-ch5-4-validation-of-regression-methods.pdf': {
+        'ml-ch5-7-logistic-regression.pdf': {
             'unit': 3,
-            'title': "Unit 3 - Section 5.4: Validation of Regression Methods",
+            'title': "Unit 3 - Section 5.7: Logistic Regression & Worked Example",
+            'tag': "Recent Notes"
+        },
+        'ml-ch6-decision-tree-learning.pdf': {
+            'unit': 3,
+            'title': "Unit 3 - Chapter 6: Decision Tree Learning & Pruning",
+            'tag': "Recent Notes"
+        },
+        'ml-ch6-decision-trees-worked-calculations.pdf': {
+            'unit': 3,
+            'title': "Unit 3 - Chapter 6 (6.2–6.3): Detailed Worked Calculations & Regression Trees",
+            'tag': "Recent Notes"
+        },
+        'ml-ch6-algorithms-id3-c45-cart.pdf': {
+            'unit': 3,
+            'title': "Unit 3 - Chapter 6 (6.2–6.4): ID3, C4.5 & CART Worked Algorithms",
+            'tag': "Recent Notes"
+        },
+        'ml-ch7-foil-association-rules.pdf': {
+            'unit': 4,
+            'title': "Unit 4 - Chapter 7: FOIL & Association Rule Mining",
+            'tag': "Recent Notes"
+        },
+        'ml-ch7-3-1-job-offer-foil.pdf': {
+            'unit': 4,
+            'title': "Unit 4 - Section 7.3.1: Building Job-Offer Rules Using FOIL",
+            'tag': "Recent Notes"
+        },
+        'ml-ch7-foil-grandchild-worked.pdf': {
+            'unit': 4,
+            'title': "Unit 4 - Chapter 7: FOIL GrandChild Worked Example",
+            'tag': "Recent Notes"
+        },
+        'ml-ch8-gaussian-naive-bayes.pdf': {
+            'unit': 4,
+            'title': "Unit 4 - Chapter 8: Gaussian Naive Bayes & Solved Problems",
+            'tag': "Recent Notes"
+        },
+        'ml-ch10-artificial-neural-networks.pdf': {
+            'unit': 4,
+            'title': "Unit 4 - Chapter 10: Artificial Neural Networks (Perceptron, MLP, RBFNN, SOFM)",
+            'tag': "Recent Notes"
+        },
+        'ml-ch12-ensemble-learning.pdf': {
+            'unit': 5,
+            'title': "Unit 5 - Chapter 12: Ensemble Learning (Voting, Bagging, Stacking, AdaBoost)",
+            'tag': "Recent Notes"
+        },
+        'ml-ch13-clustering-algorithms.pdf': {
+            'unit': 5,
+            'title': "Unit 5 - Chapter 13: Clustering Algorithms (K-Means, DBSCAN, CLIQUE, EM)",
             'tag': "Recent Notes"
         }
     },
