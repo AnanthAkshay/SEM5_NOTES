@@ -174,17 +174,22 @@ RECENT_NOTES_REGISTRY = {
         },
         'ai-unit-3.pdf': {
             'unit': 3,
-            'title': "Unit 3 - Knowledge-Based Agents, Propositional & FOL Logic",
+            'title': "Unit 3 - Knowledge Representation & Reasoning (Propositional, Wumpus, FOL & Chaining)",
             'tag': "Recent Notes"
         },
         'ai-unit-4.pdf': {
             'unit': 4,
-            'title': "Unit 4 - Uncertainty, Bayesian Networks & Generative AI",
+            'title': "Unit 4 - Uncertainty, Bayesian Networks & Generative AI (LLMs & Transformers)",
             'tag': "Recent Notes"
         },
         'ai-unit-5.pdf': {
             'unit': 5,
-            'title': "Unit 5 - Prompt Engineering, Responsible AI & Applications",
+            'title': "Unit 5 (Part 1) - Prompt Engineering, Evaluation & Hallucinations",
+            'tag': "Recent Notes"
+        },
+        'ai-unit-5-part2.pdf': {
+            'unit': 5,
+            'title': "Unit 5 (Part 2) - Responsible & Ethical AI and Industry Applications",
             'tag': "Recent Notes"
         }
     },

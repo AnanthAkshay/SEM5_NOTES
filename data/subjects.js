@@ -2585,12 +2585,12 @@ window.SEM5_DATA = {
             },
             {
               "id": "ai-ai-unit-3-pdf",
-              "title": "Unit 3 - Knowledge-Based Agents, Propositional & FOL Logic",
+              "title": "Unit 3 - Knowledge Representation & Reasoning (Propositional, Wumpus, FOL & Chaining)",
               "originalName": "ai-unit-3.pdf",
               "path": "notes/ai/recent-notes/ai-unit-3.pdf",
               "type": "pdf",
-              "sizeBytes": 442114,
-              "size": "432 KB",
+              "sizeBytes": 2620619,
+              "size": "2.5 MB",
               "tag": "Recent Notes"
             }
           ]
@@ -2623,12 +2623,12 @@ window.SEM5_DATA = {
             },
             {
               "id": "ai-ai-unit-4-pdf",
-              "title": "Unit 4 - Uncertainty, Bayesian Networks & Generative AI",
+              "title": "Unit 4 - Uncertainty, Bayesian Networks & Generative AI (LLMs & Transformers)",
               "originalName": "ai-unit-4.pdf",
               "path": "notes/ai/recent-notes/ai-unit-4.pdf",
               "type": "pdf",
-              "sizeBytes": 4717068,
-              "size": "4.5 MB",
+              "sizeBytes": 1446113,
+              "size": "1.4 MB",
               "tag": "Recent Notes"
             }
           ]
@@ -2661,12 +2661,22 @@ window.SEM5_DATA = {
             },
             {
               "id": "ai-ai-unit-5-pdf",
-              "title": "Unit 5 - Prompt Engineering, Responsible AI & Applications",
+              "title": "Unit 5 (Part 1) - Prompt Engineering, Evaluation & Hallucinations",
               "originalName": "ai-unit-5.pdf",
               "path": "notes/ai/recent-notes/ai-unit-5.pdf",
               "type": "pdf",
-              "sizeBytes": 8287662,
-              "size": "7.9 MB",
+              "sizeBytes": 1034635,
+              "size": "1010 KB",
+              "tag": "Recent Notes"
+            },
+            {
+              "id": "ai-ai-unit-5-part2-pdf",
+              "title": "Unit 5 (Part 2) - Responsible & Ethical AI and Industry Applications",
+              "originalName": "ai-unit-5-part2.pdf",
+              "path": "notes/ai/recent-notes/ai-unit-5-part2.pdf",
+              "type": "pdf",
+              "sizeBytes": 433791,
+              "size": "424 KB",
               "tag": "Recent Notes"
             }
           ]
@@ -4667,9 +4677,9 @@ window.SEM5_DATA = {
     ]
   },
   "meta": {
-    "totalFiles": 218,
-    "totalSize": "222.3 MB",
-    "totalSizeBytes": 233084877,
+    "totalFiles": 219,
+    "totalSize": "214.7 MB",
+    "totalSizeBytes": 225173191,
     "lastUpdated": "2026-10-10",
     "academicYear": "2026–2027",
     "semester": "Semester V",
