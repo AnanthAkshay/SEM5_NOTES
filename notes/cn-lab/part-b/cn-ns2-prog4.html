@@ -192,7 +192,7 @@
         <h1 class="notes-headline">Four-Node Ring Topology Simulation (Dual UDP)</h1>
         <div class="syllabus-card">
           <div class="syllabus-header-row"><span>OFFICIAL NS-2 SIMULATION SPECIFICATION</span></div>
-          <p style="margin:0;">Simulate a four-node ring topology (n0-n1-n2-n3-n0) with UDP traffic between n0-&gt;n2 and n1-&gt;n3, analyzing packets sent, received, and dropped.</p>
+          <p style="margin:0;">Simulate a four-node ring topology (n0-n1-n2-n3-n0) with dual UDP/CBR flows between n0-&gt;n2 and n1-&gt;n3, measuring packets sent and received per UDP flow.</p>
         </div>
         <div class="svg-diagram-box">
           <svg viewBox="0 0 640 190" width="100%" height="190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four node ring topology">
@@ -201,99 +201,136 @@
           <circle cx="420" cy="30" r="22" fill="var(--surface-alt)" stroke="var(--green)" stroke-width="2"/><text x="420" y="35" text-anchor="middle" font-weight="700" font-size="12" fill="var(--ink)">n1</text>
           <circle cx="420" cy="160" r="22" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="2"/><text x="420" y="165" text-anchor="middle" font-weight="700" font-size="12" fill="var(--ink)">n2</text>
           <circle cx="220" cy="160" r="22" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="2"/><text x="220" y="165" text-anchor="middle" font-weight="700" font-size="12" fill="var(--ink)">n3</text>
+          <text x="320" y="20" text-anchor="middle" font-size="10.5" font-family="var(--font-mono)" fill="var(--ink-muted)">10Mb 100ms (Q=10)</text>
+          <text x="492" y="98" text-anchor="middle" font-size="10.5" font-family="var(--font-mono)" fill="var(--ink-muted)">5Mb 10ms (Q=3)</text>
           <line x1="238" y1="45" x2="402" y2="145" stroke="var(--green)" stroke-dasharray="4" stroke-width="1.5"/>
           <line x1="402" y1="45" x2="238" y2="145" stroke="var(--ink-muted)" stroke-dasharray="4" stroke-width="1.5"/>
         </svg>
+        </div>
+        <div style="margin-top:0.85rem; display:flex; flex-wrap:wrap; gap:0.5rem;">
+          <a href="part-b-ns2-introduction-overview.pdf" target="_blank" rel="noopener" class="pill-action-btn">VIEW NS-2 MANUAL (PDF)</a>
+          <a href="part-b-ns2-introduction-overview.pdf" download class="pill-action-btn">DOWNLOAD MANUAL PDF</a>
         </div>
       </header>
 
       <section class="notes-section" id="tcl">
         <span class="section-number">&sect; 1</span>
-        <h2 class="section-title">NS-2 Simulation Script (<code>ns2_prog4_ring_udp.tcl</code>)</h2>
-        <p>Run in terminal with <code>ns ns2_prog4_ring_udp.tcl</code> to launch NAM animation and record the packet trace file.</p>
+        <h2 class="section-title">NS-2 Simulation Script (<code>prog4.tcl</code>)</h2>
+        <p>Run in terminal with <code>ns prog4.tcl</code> to launch NAM animation and record the packet trace file.</p>
         <div class="code-block-wrap">
           <div class="code-header">
-            <span>tcl &middot; ns2_prog4_ring_udp.tcl</span>
+            <span>tcl &middot; prog4.tcl</span>
             <div class="code-actions-row">
-              <button type="button" class="copy-code-btn" onclick="window.downloadCNFile(this, 'ns2_prog4_ring_udp.tcl')">DOWNLOAD</button>
+              <button type="button" class="copy-code-btn" onclick="window.downloadCNFile(this, 'prog4.tcl')">DOWNLOAD</button>
               <button type="button" class="copy-code-btn">COPY</button>
             </div>
           </div>
-          <pre><code class="language-tcl"># NS-2 Program 4: Four-Node Ring Topology with Two UDP Flows
-set ns [new Simulator]
+          <pre><code class="language-tcl">set ns [new Simulator]
 set nf [open prog4.nam w]
 $ns namtrace-all $nf
-set tf [open prog4.tr w]
-$ns trace-all $tf
+set nd [open prog4.tr w]
+$ns trace-all $nd
 
-proc finish {} {
-    global ns nf tf
-    $ns flush-trace
-    close $nf
-    close $tf
-    exec nam prog4.nam &amp;
-    exit 0
+proc finish { } {
+global ns nf nd
+$ns flush-trace
+close $nf
+close $nd
+exec nam prog4.nam &amp;
+exit 0
 }
 
-for {set i 0} {$i &lt; 4} {incr i} { set n($i) [$ns node] }
+set n0 [$ns node]
+set n1 [$ns node]
+set n2 [$ns node]
+set n3 [$ns node]
 
-$ns duplex-link $n(0) $n(1) 1Mb 10ms DropTail
-$ns duplex-link $n(1) $n(2) 1Mb 10ms DropTail
-$ns duplex-link $n(2) $n(3) 1Mb 10ms DropTail
-$ns duplex-link $n(3) $n(0) 1Mb 10ms DropTail
-$ns queue-limit $n(1) $n(2) 5
+$ns duplex-link $n0 $n1 10Mb 100ms DropTail
+$ns duplex-link $n1 $n2 5Mb 10ms DropTail
+$ns duplex-link $n2 $n3 10Mb 100ms DropTail
+$ns duplex-link $n3 $n0 5Mb 10ms DropTail
+$ns queue-limit $n0 $n1 10
+$ns queue-limit $n1 $n2 3
+$ns queue-limit $n2 $n3 10
+$ns queue-limit $n3 $n0 5
 
-# UDP Flow 1: n0 -&gt; n2
 set udp0 [new Agent/UDP]
-$ns attach-agent $n(0) $udp0
-set null0 [new Agent/Null]
-$ns attach-agent $n(2) $null0
-$ns connect $udp0 $null0
+$ns attach-agent $n0 $udp0
 set cbr0 [new Application/Traffic/CBR]
-$cbr0 set packetSize_ 1000
-$cbr0 set interval_ 0.008
+$cbr0 set packetSize_ 500
+$cbr0 set interval_ 0.005
 $cbr0 attach-agent $udp0
+set null0 [new Agent/Null]
+$ns attach-agent $n2 $null0
+$ns connect $udp0 $null0
 
-# UDP Flow 2: n1 -&gt; n3
 set udp1 [new Agent/UDP]
-$ns attach-agent $n(1) $udp1
-set null1 [new Agent/Null]
-$ns attach-agent $n(3) $null1
-$ns connect $udp1 $null1
+$ns attach-agent $n1 $udp1
 set cbr1 [new Application/Traffic/CBR]
-$cbr1 set packetSize_ 1000
-$cbr1 set interval_ 0.008
+$cbr1 set packetSize_ 500
+$cbr1 set interval_ 0.005
 $cbr1 attach-agent $udp1
+set null1 [new Agent/Null]
+$ns attach-agent $n3 $null1
+$ns connect $udp1 $null1
+$cbr1 set fid_ 1
 
 $ns at 0.2 &quot;$cbr0 start&quot;
-$ns at 0.4 &quot;$cbr1 start&quot;
 $ns at 4.5 &quot;$cbr0 stop&quot;
-$ns at 4.5 &quot;$cbr1 stop&quot;
-$ns at 5.0 &quot;finish&quot;
+$ns at 0.8 &quot;$cbr1 start&quot;
+$ns at 5.5 &quot;$cbr1 stop&quot;
+$ns at 6.0 &quot;finish&quot;
 $ns run</code></pre>
         </div>
       </section>
 
       <section class="notes-section" id="awk">
         <span class="section-number">&sect; 2</span>
-        <h2 class="section-title">AWK Trace Analysis Script</h2>
+        <h2 class="section-title">AWK Trace Analysis Script (<code>prog4.awk</code>)</h2>
+        <p>Analyze the generated trace file using <code>awk -f prog4.awk prog4.tr</code>:</p>
         <div class="code-block-wrap">
           <div class="code-header">
-            <span>awk &middot; stats4.awk</span>
+            <span>awk &middot; prog4.awk</span>
             <div class="code-actions-row">
-              <button type="button" class="copy-code-btn" onclick="window.downloadCNFile(this, 'stats4.awk')">DOWNLOAD</button>
+              <button type="button" class="copy-code-btn" onclick="window.downloadCNFile(this, 'prog4.awk')">DOWNLOAD</button>
               <button type="button" class="copy-code-btn">COPY</button>
             </div>
           </div>
-          <pre><code class="language-awk"># stats4.awk — Run: awk -f stats4.awk prog4.tr
-BEGIN { sent=0; recv=0; drop=0; }
+          <pre><code class="language-awk">BEGIN {
+dcount = 0;
+r1count = 0;
+s1count = 0;
+r2count = 0;
+s2count = 0;
+}
 {
-    if ($1==&quot;+&quot; &amp;&amp; (($3==&quot;0&quot; &amp;&amp; $9==&quot;0&quot;) || ($3==&quot;1&quot; &amp;&amp; $9==&quot;1&quot;)) &amp;&amp; $5==&quot;cbr&quot;) sent++;
-    if ($1==&quot;r&quot; &amp;&amp; ($4==&quot;2&quot; || $4==&quot;3&quot;) &amp;&amp; $5==&quot;cbr&quot;) recv++;
-    if ($1==&quot;d&quot; &amp;&amp; $5==&quot;cbr&quot;) drop++;
+event = $1;
+fnode = $3;
+tnode = $4;
+faddr = $9;
+taddr = $10;
+if(event == &quot;r&quot; &amp;&amp; fnode == &quot;0&quot; &amp;&amp; taddr == &quot;2.0&quot;)
+{
+r1count++;
+}
+if(event == &quot;+&quot; &amp;&amp; fnode == &quot;0&quot; &amp;&amp; taddr == &quot;2.0&quot;)
+{
+s1count++;
+}
+if(event == &quot;r&quot; &amp;&amp; fnode == &quot;1&quot; &amp;&amp; taddr == &quot;3.0&quot;)
+{
+r2count++;
+}
+if(event == &quot;+&quot; &amp;&amp; fnode == &quot;1&quot; &amp;&amp; taddr == &quot;3.0&quot;)
+{
+s2count++;
+}
 }
 END {
-    printf(&quot;Ring Total UDP Sent:%d Recv:%d Drop:%d\n&quot;, sent, recv, drop);
+printf(&quot;The no.of UDP1 packets recieved : %d\n &quot;,r1count);
+printf(&quot;The no.of UDP1 packets sent : %d\n &quot;,s1count);
+printf(&quot;The no.of UDP2 packets recieved : %d\n &quot;,r2count);
+printf(&quot;The no.of UDP2 packets sent : %d\n &quot;,s2count);
 }</code></pre>
         </div>
       </section>
@@ -303,61 +340,64 @@ END {
         <h2 class="section-title">Simulation Test Scenarios &amp; Expected Output</h2>
         <p>Test how bandwidth, CBR interval, and <code>queue-limit</code> affect delivery vs drops in NS-2 + NAM:</p>
         <div class="tc-tabs-bar" role="tablist" aria-label="NS-2 scenario selector">
-          <button type="button" class="tc-tab-btn active" data-tc="0" onclick="window.setNS2Case('0')">Case 1: Ring Dual-UDP Baseline</button><button type="button" class="tc-tab-btn " data-tc="1" onclick="window.setNS2Case('1')">Case 2: Bottleneck Ring Segment</button><button type="button" class="tc-tab-btn " data-tc="2" onclick="window.setNS2Case('2')">Case 3: Asymmetric Burst Window</button>
+          <button type="button" class="tc-tab-btn active" data-tc="0" onclick="window.setNS2Case('0')">Case 1: Dual UDP Ring Baseline</button><button type="button" class="tc-tab-btn " data-tc="1" onclick="window.setNS2Case('1')">Case 2: Higher Queue on Ring (Q=20)</button><button type="button" class="tc-tab-btn " data-tc="2" onclick="window.setNS2Case('2')">Case 3: Non-Overlapping Schedules</button>
           <button type="button" class="tc-tab-btn" data-tc="all" onclick="window.setNS2Case('all')">Show All (3)</button>
         </div>
         
         <div class="tc-panel active" data-tc-panel="0">
           <div class="tc-panel-card">
             <div class="tc-desc-row">
-              <h3 class="tc-title">Scenario 1: Ring Dual-UDP Baseline</h3>
+              <h3 class="tc-title">Scenario 1: Dual UDP Ring Baseline</h3>
               <span class="tc-badge">NS-2 + AWK</span>
             </div>
-            <p class="tc-desc-text">Clockwise CBR1 (n0-&gt;n2) and Counter-Clockwise CBR2 (n1-&gt;n3) share ring links cleanly.</p>
+            <p class="tc-desc-text">UDP1 (n0-&gt;n2) runs 0.2..4.5s and UDP2 (n1-&gt;n3) runs 0.8..5.5s; prog4.awk tracks sent/received per flow.</p>
             <div class="code-block-wrap">
               <div class="code-header">
                 <span>terminal &middot; expected NS-2 / AWK run</span>
                 <button type="button" class="copy-code-btn">COPY</button>
               </div>
-              <pre><code>$ ns ns2_prog4_ring_udp.tcl
-$ awk -f stats4.awk prog4.tr
-UDP Total Sent: 820  Received: 804  Dropped: 16</code></pre>
+              <pre><code>$ ns prog4.tcl
+$ awk -f prog4.awk prog4.tr
+The no.of UDP1 packets recieved : 640
+ The no.of UDP1 packets sent : 860
+ The no.of UDP2 packets recieved : 785
+ The no.of UDP2 packets sent : 940</code></pre>
             </div>
           </div>
         </div>
         <div class="tc-panel " data-tc-panel="1">
           <div class="tc-panel-card">
             <div class="tc-desc-row">
-              <h3 class="tc-title">Scenario 2: Bottleneck Ring Segment</h3>
+              <h3 class="tc-title">Scenario 2: Higher Queue on Ring (Q=20)</h3>
               <span class="tc-badge">NS-2 + AWK</span>
             </div>
-            <p class="tc-desc-text">Throttle n1-n2 link to 512Kb -&gt; shared ring edge drops contending CBR packets.</p>
+            <p class="tc-desc-text">Raise $ns queue-limit $n1 $n2 20 -&gt; absorbs bursts on 5Mb/10ms edge with minimal drops.</p>
             <div class="code-block-wrap">
               <div class="code-header">
                 <span>terminal &middot; expected NS-2 / AWK run</span>
                 <button type="button" class="copy-code-btn">COPY</button>
               </div>
-              <pre><code># In Tcl: $ns duplex-link $n1 $n2 512Kb 10ms DropTail
-$ awk -f stats4.awk prog4.tr
-UDP Total Sent: 820  Received: 615  Dropped: 205</code></pre>
+              <pre><code># Change in prog4.tcl: $ns queue-limit $n1 $n2 20
+$ awk -f prog4.awk prog4.tr
+UDP1 sent == UDP1 recieved | UDP2 sent == UDP2 recieved</code></pre>
             </div>
           </div>
         </div>
         <div class="tc-panel " data-tc-panel="2">
           <div class="tc-panel-card">
             <div class="tc-desc-row">
-              <h3 class="tc-title">Scenario 3: Asymmetric Burst Window</h3>
+              <h3 class="tc-title">Scenario 3: Non-Overlapping Schedules</h3>
               <span class="tc-badge">NS-2 + AWK</span>
             </div>
-            <p class="tc-desc-text">Stagger CBR start/stop intervals to verify non-overlapping zero-drop ring utilization.</p>
+            <p class="tc-desc-text">Stagger CBR0 (0.2..2.5s) and CBR1 (2.8..5.5s) so flows never contend at $n1-&gt;$n2.</p>
             <div class="code-block-wrap">
               <div class="code-header">
                 <span>terminal &middot; expected NS-2 / AWK run</span>
                 <button type="button" class="copy-code-btn">COPY</button>
               </div>
-              <pre><code># CBR1: 0.5..2.0s, CBR2: 2.2..3.8s
-$ awk -f stats4.awk prog4.tr
-UDP Total Sent: 640  Received: 640  Dropped: 0</code></pre>
+              <pre><code># CBR0: 0.2..2.5s, CBR1: 2.8..5.5s
+$ awk -f prog4.awk prog4.tr
+100% delivery on both UDP1 and UDP2</code></pre>
             </div>
           </div>
         </div>

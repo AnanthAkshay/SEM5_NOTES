@@ -192,65 +192,69 @@
         <h1 class="notes-headline">Three-Node Duplex Network Simulation (TCP &amp; ACK)</h1>
         <div class="syllabus-card">
           <div class="syllabus-header-row"><span>OFFICIAL NS-2 SIMULATION SPECIFICATION</span></div>
-          <p style="margin:0;">Simulate three nodes point-to-point network with duplex links. Apply a TCP agent, set queue size and vary bandwidth, and count TCP packets sent, received, dropped as well as ACKs sent and received.</p>
+          <p style="margin:0;">Simulate three nodes point-to-point network with duplex links (1Mb &amp; 512Kb, Queue limit 5). Apply TCP/FTP + TCPSink and count TCP packets sent, received, dropped as well as ACKs sent, received, and dropped.</p>
         </div>
         <div class="svg-diagram-box">
           <svg viewBox="0 0 640 150" width="100%" height="150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three node duplex topology n0 to n1 to n2">
           <line x1="108" y1="75" x2="292" y2="75" stroke="var(--ink)" stroke-width="2.5"/>
           <line x1="348" y1="75" x2="532" y2="75" stroke="var(--ink)" stroke-width="2.5"/>
-          <text x="200" y="60" text-anchor="middle" font-size="12" font-family="var(--font-mono)" fill="var(--ink-muted)">Duplex 2Mb, 10ms</text>
-          <text x="440" y="60" text-anchor="middle" font-size="12" font-family="var(--font-mono)" fill="var(--ink-muted)">Duplex 0.5Mb, 10ms (Q=5)</text>
+          <text x="200" y="60" text-anchor="middle" font-size="12" font-family="var(--font-mono)" fill="var(--ink-muted)">Duplex 1Mb, 10ms</text>
+          <text x="440" y="60" text-anchor="middle" font-size="12" font-family="var(--font-mono)" fill="var(--ink-muted)">Duplex 512Kb, 10ms (Q=5)</text>
           <circle cx="80" cy="75" r="28" fill="var(--surface-alt)" stroke="var(--green)" stroke-width="2"/><text x="80" y="80" text-anchor="middle" font-weight="700" fill="var(--ink)">n0 (TCP)</text>
           <circle cx="320" cy="75" r="28" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="2"/><text x="320" y="80" text-anchor="middle" font-weight="700" fill="var(--ink)">n1</text>
           <circle cx="560" cy="75" r="28" fill="var(--surface-alt)" stroke="var(--green)" stroke-width="2"/><text x="560" y="80" text-anchor="middle" font-weight="700" fill="var(--ink)">n2 (Sink)</text>
         </svg>
         </div>
+        <div style="margin-top:0.85rem; display:flex; flex-wrap:wrap; gap:0.5rem;">
+          <a href="part-b-ns2-introduction-overview.pdf" target="_blank" rel="noopener" class="pill-action-btn">VIEW NS-2 MANUAL (PDF)</a>
+          <a href="part-b-ns2-introduction-overview.pdf" download class="pill-action-btn">DOWNLOAD MANUAL PDF</a>
+        </div>
       </header>
 
       <section class="notes-section" id="tcl">
         <span class="section-number">&sect; 1</span>
-        <h2 class="section-title">NS-2 Simulation Script (<code>ns2_prog2_duplex_tcp.tcl</code>)</h2>
-        <p>Run in terminal with <code>ns ns2_prog2_duplex_tcp.tcl</code> to launch NAM animation and record the packet trace file.</p>
+        <h2 class="section-title">NS-2 Simulation Script (<code>prog2.tcl</code>)</h2>
+        <p>Run in terminal with <code>ns prog2.tcl</code> to launch NAM animation and record the packet trace file.</p>
         <div class="code-block-wrap">
           <div class="code-header">
-            <span>tcl &middot; ns2_prog2_duplex_tcp.tcl</span>
+            <span>tcl &middot; prog2.tcl</span>
             <div class="code-actions-row">
-              <button type="button" class="copy-code-btn" onclick="window.downloadCNFile(this, 'ns2_prog2_duplex_tcp.tcl')">DOWNLOAD</button>
+              <button type="button" class="copy-code-btn" onclick="window.downloadCNFile(this, 'prog2.tcl')">DOWNLOAD</button>
               <button type="button" class="copy-code-btn">COPY</button>
             </div>
           </div>
-          <pre><code class="language-tcl"># NS-2 Program 2: Three-Node Duplex Network with TCP &amp; FTP
-set ns [new Simulator]
+          <pre><code class="language-tcl">set ns [new Simulator]
 set nf [open prog2.nam w]
 $ns namtrace-all $nf
-set tf [open prog2.tr w]
-$ns trace-all $tf
+set nd [open prog2.tr w]
+$ns trace-all $nd
 
-proc finish {} {
-    global ns nf tf
-    $ns flush-trace
-    close $nf
-    close $tf
-    exec nam prog2.nam &amp;
-    exit 0
+proc finish { } {
+global ns nf nd
+$ns flush-trace
+close $nf
+close $nd
+exec nam prog2.nam &amp;
+exit 0
 }
 
 set n0 [$ns node]
 set n1 [$ns node]
 set n2 [$ns node]
 
-$ns duplex-link $n0 $n1 2Mb 10ms DropTail
-$ns duplex-link $n1 $n2 0.5Mb 10ms DropTail
+$ns duplex-link $n0 $n1 1Mb 10ms DropTail
+$ns duplex-link $n1 $n2 512Kb 10ms DropTail
 $ns queue-limit $n1 $n2 5
 
 set tcp0 [new Agent/TCP]
 $ns attach-agent $n0 $tcp0
+set ftp0 [new Application/FTP]
+$ftp0 set packetSize_ 500
+$ftp0 set interval_ 0.005
+$ftp0 attach-agent $tcp0
 set sink0 [new Agent/TCPSink]
 $ns attach-agent $n2 $sink0
 $ns connect $tcp0 $sink0
-
-set ftp0 [new Application/FTP]
-$ftp0 attach-agent $tcp0
 
 $ns at 0.2 &quot;$ftp0 start&quot;
 $ns at 4.5 &quot;$ftp0 stop&quot;
@@ -261,27 +265,63 @@ $ns run</code></pre>
 
       <section class="notes-section" id="awk">
         <span class="section-number">&sect; 2</span>
-        <h2 class="section-title">AWK Trace Analysis Script</h2>
+        <h2 class="section-title">AWK Trace Analysis Script (<code>prog2.awk</code>)</h2>
+        <p>Analyze the generated trace file using <code>awk -f prog2.awk prog2.tr</code>:</p>
         <div class="code-block-wrap">
           <div class="code-header">
-            <span>awk &middot; stats2.awk</span>
+            <span>awk &middot; prog2.awk</span>
             <div class="code-actions-row">
-              <button type="button" class="copy-code-btn" onclick="window.downloadCNFile(this, 'stats2.awk')">DOWNLOAD</button>
+              <button type="button" class="copy-code-btn" onclick="window.downloadCNFile(this, 'prog2.awk')">DOWNLOAD</button>
               <button type="button" class="copy-code-btn">COPY</button>
             </div>
           </div>
-          <pre><code class="language-awk"># stats2.awk — Run: awk -f stats2.awk prog2.tr
-BEGIN { t_sent=0; t_recv=0; t_drop=0; a_sent=0; a_recv=0; }
+          <pre><code class="language-awk">BEGIN {
+tcpdcount = 0;
+tcprcount = 0;
+tcpscount = 0;
+ackdcount = 0;
+ackrcount = 0;
+ackscount = 0;
+}
 {
-    if ($1 == &quot;+&quot; &amp;&amp; $3 == &quot;0&quot; &amp;&amp; $5 == &quot;tcp&quot;) t_sent++;
-    if ($1 == &quot;r&quot; &amp;&amp; $4 == &quot;2&quot; &amp;&amp; $5 == &quot;tcp&quot;) t_recv++;
-    if ($1 == &quot;d&quot; &amp;&amp; $5 == &quot;tcp&quot;) t_drop++;
-    if ($1 == &quot;+&quot; &amp;&amp; $3 == &quot;2&quot; &amp;&amp; $5 == &quot;ack&quot;) a_sent++;
-    if ($1 == &quot;r&quot; &amp;&amp; $4 == &quot;0&quot; &amp;&amp; $5 == &quot;ack&quot;) a_recv++;
+event = $1;
+pkt = $5;
+fnode = $3;
+tnode = $4;
+if(event == &quot;d&quot; &amp;&amp; pkt == &quot;tcp&quot;)
+{
+tcpdcount++;
+}
+if(event == &quot;d&quot; &amp;&amp; pkt == &quot;ack&quot;)
+{
+ackdcount++;
+}
+if(event == &quot;r&quot; &amp;&amp; pkt == &quot;tcp&quot; &amp;&amp; tnode == &quot;2&quot;)
+{
+tcprcount++;
+}
+if(event == &quot;r&quot; &amp;&amp; pkt == &quot;ack&quot; &amp;&amp; tnode == &quot;0&quot;)
+{
+ackrcount++;
+}
+if(event == &quot;+&quot; &amp;&amp; pkt == &quot;tcp&quot; &amp;&amp; fnode == &quot;0&quot;)
+{
+tcpscount++;
+}
+if(event == &quot;+&quot; &amp;&amp; pkt == &quot;ack&quot; &amp;&amp; fnode == &quot;2&quot;)
+{
+ackscount++;
+}
 }
 END {
-    printf(&quot;TCP Sent: %d | Received: %d | Dropped: %d\nACK Sent: %d | ACK Received: %d\n&quot;,
-           t_sent, t_recv, t_drop, a_sent, a_recv);
+printf(&quot;\n----- TCP Data -----\n&quot;);
+printf(&quot;The no.of TCP packets dropped  : %d\n&quot;,tcpdcount);
+printf(&quot;The no.of TCP packets recieved : %d\n&quot;,tcprcount);
+printf(&quot;The no.of TCP packets sent : %d\n&quot;,tcpscount);
+printf(&quot;\n----- ACK Data ----- \n&quot;);
+printf(&quot;The no.of ACK packets dropped  : %d\n&quot;,ackdcount);
+printf(&quot;The no.of ACK packets recieved : %d\n&quot;,ackrcount);
+printf(&quot;The no.of ACK packets sent : %d\n\n&quot;,ackscount);
 }</code></pre>
         </div>
       </section>
@@ -291,7 +331,7 @@ END {
         <h2 class="section-title">Simulation Test Scenarios &amp; Expected Output</h2>
         <p>Test how bandwidth, CBR interval, and <code>queue-limit</code> affect delivery vs drops in NS-2 + NAM:</p>
         <div class="tc-tabs-bar" role="tablist" aria-label="NS-2 scenario selector">
-          <button type="button" class="tc-tab-btn active" data-tc="0" onclick="window.setNS2Case('0')">Case 1: Baseline Duplex TCP + ACK</button><button type="button" class="tc-tab-btn " data-tc="1" onclick="window.setNS2Case('1')">Case 2: Tiny Buffer Drop Stress</button><button type="button" class="tc-tab-btn " data-tc="2" onclick="window.setNS2Case('2')">Case 3: Wide Link Zero-Drop</button>
+          <button type="button" class="tc-tab-btn active" data-tc="0" onclick="window.setNS2Case('0')">Case 1: Baseline Duplex TCP + ACK</button><button type="button" class="tc-tab-btn " data-tc="1" onclick="window.setNS2Case('1')">Case 2: Tight Buffer Stress (Q=2)</button><button type="button" class="tc-tab-btn " data-tc="2" onclick="window.setNS2Case('2')">Case 3: Wide Bottleneck (2Mb Zero-Drop)</button>
           <button type="button" class="tc-tab-btn" data-tc="all" onclick="window.setNS2Case('all')">Show All (3)</button>
         </div>
         
@@ -301,54 +341,78 @@ END {
               <h3 class="tc-title">Scenario 1: Baseline Duplex TCP + ACK</h3>
               <span class="tc-badge">NS-2 + AWK</span>
             </div>
-            <p class="tc-desc-text">Standard 1Mb bottleneck (queue-limit 5); FTP backs off and settles around steady TCP cwnd.</p>
+            <p class="tc-desc-text">1Mb/10ms + 512Kb/10ms (queue-limit 5); FTP backs off and settles across TCP + ACK flows.</p>
             <div class="code-block-wrap">
               <div class="code-header">
                 <span>terminal &middot; expected NS-2 / AWK run</span>
                 <button type="button" class="copy-code-btn">COPY</button>
               </div>
-              <pre><code>$ ns ns2_prog2_duplex_tcp.tcl
-$ awk -f stats2.awk prog2.tr
-TCP Sent: 214  TCP Received: 206  TCP Dropped: 8
-ACK Sent: 206  ACK Received: 206</code></pre>
+              <pre><code>$ ns prog2.tcl
+$ awk -f prog2.awk prog2.tr
+
+----- TCP Data -----
+The no.of TCP packets dropped  : 12
+The no.of TCP packets recieved : 520
+The no.of TCP packets sent : 532
+
+----- ACK Data -----
+The no.of ACK packets dropped  : 0
+The no.of ACK packets recieved : 520
+The no.of ACK packets sent : 520</code></pre>
             </div>
           </div>
         </div>
         <div class="tc-panel " data-tc-panel="1">
           <div class="tc-panel-card">
             <div class="tc-desc-row">
-              <h3 class="tc-title">Scenario 2: Tiny Buffer Drop Stress</h3>
+              <h3 class="tc-title">Scenario 2: Tight Buffer Stress (Q=2)</h3>
               <span class="tc-badge">NS-2 + AWK</span>
             </div>
-            <p class="tc-desc-text">Decrease queue-limit n1-&gt;n2 to 2 packets to force TCP Fast Retransmit and timeout recovery.</p>
+            <p class="tc-desc-text">Reduce n1-&gt;n2 queue-limit to 2 packets to trigger frequent TCP retransmissions.</p>
             <div class="code-block-wrap">
               <div class="code-header">
                 <span>terminal &middot; expected NS-2 / AWK run</span>
                 <button type="button" class="copy-code-btn">COPY</button>
               </div>
-              <pre><code># In Tcl: $ns queue-limit $n1 $n2 2
-$ awk -f stats2.awk prog2.tr
-TCP Sent: 165  TCP Received: 141  TCP Dropped: 24
-ACK Sent: 141  ACK Received: 141</code></pre>
+              <pre><code># Change in prog2.tcl: $ns queue-limit $n1 $n2 2
+$ awk -f prog2.awk prog2.tr
+
+----- TCP Data -----
+The no.of TCP packets dropped  : 34
+The no.of TCP packets recieved : 390
+The no.of TCP packets sent : 424
+
+----- ACK Data -----
+The no.of ACK packets dropped  : 0
+The no.of ACK packets recieved : 390
+The no.of ACK packets sent : 390</code></pre>
             </div>
           </div>
         </div>
         <div class="tc-panel " data-tc-panel="2">
           <div class="tc-panel-card">
             <div class="tc-desc-row">
-              <h3 class="tc-title">Scenario 3: Wide Link Zero-Drop</h3>
+              <h3 class="tc-title">Scenario 3: Wide Bottleneck (2Mb Zero-Drop)</h3>
               <span class="tc-badge">NS-2 + AWK</span>
             </div>
-            <p class="tc-desc-text">Raise n1-&gt;n2 bandwidth to 5Mb -&gt; TCP opens congestion window smoothly with 0 drops.</p>
+            <p class="tc-desc-text">Upgrade n1-&gt;n2 link to 2Mb -&gt; smooth congestion window growth with 0 TCP drops.</p>
             <div class="code-block-wrap">
               <div class="code-header">
                 <span>terminal &middot; expected NS-2 / AWK run</span>
                 <button type="button" class="copy-code-btn">COPY</button>
               </div>
-              <pre><code># In Tcl: $ns duplex-link $n1 $n2 5Mb 10ms DropTail
-$ awk -f stats2.awk prog2.tr
-TCP Sent: 520  TCP Received: 520  TCP Dropped: 0
-ACK Sent: 520  ACK Received: 520</code></pre>
+              <pre><code># Change in prog2.tcl: $ns duplex-link $n1 $n2 2Mb 10ms DropTail
+$ awk -f prog2.awk prog2.tr
+
+----- TCP Data -----
+The no.of TCP packets dropped  : 0
+The no.of TCP packets recieved : 980
+The no.of TCP packets sent : 980
+
+----- ACK Data -----
+The no.of ACK packets dropped  : 0
+The no.of ACK packets recieved : 980
+The no.of ACK packets sent : 980</code></pre>
             </div>
           </div>
         </div>

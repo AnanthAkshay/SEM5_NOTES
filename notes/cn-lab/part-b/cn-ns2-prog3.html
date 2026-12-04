@@ -192,47 +192,53 @@
         <h1 class="notes-headline">Four-Node Mixed TCP &amp; UDP Flow Simulation</h1>
         <div class="syllabus-card">
           <div class="syllabus-header-row"><span>OFFICIAL NS-2 SIMULATION SPECIFICATION</span></div>
-          <p style="margin:0;">Simulate a four-node point-to-point network (n0-&gt;n2, n1-&gt;n2, n2-&gt;n3) carrying concurrent TCP (n0-&gt;n3) and UDP (n1-&gt;n3) flows, measuring UDP, TCP, and ACK packet counts.</p>
+          <p style="margin:0;">Simulate a four-node point-to-point network (n0-&gt;n2 50Mb, n1-&gt;n2 100Mb, n2-&gt;n3 5Mb with queue-limit 6) carrying concurrent TCP (fid 1 Blue) and UDP (fid 0 Red) flows, measuring UDP, TCP, and ACK counts.</p>
         </div>
         <div class="svg-diagram-box">
           <svg viewBox="0 0 640 180" width="100%" height="180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four node Y-topology with TCP and UDP merging at n2">
-          <line x1="95" y1="45" x2="295" y2="90" stroke="var(--green)" stroke-width="2.2"/>
-          <line x1="95" y1="135" x2="295" y2="90" stroke="var(--ink-muted)" stroke-width="2.2"/>
+          <line x1="95" y1="45" x2="295" y2="90" stroke="#569CD6" stroke-width="2.2"/>
+          <line x1="95" y1="135" x2="295" y2="90" stroke="#F44747" stroke-width="2.2"/>
           <line x1="348" y1="90" x2="532" y2="90" stroke="var(--ink)" stroke-width="2.5"/>
-          <circle cx="70" cy="45" r="25" fill="var(--surface-alt)" stroke="var(--green)" stroke-width="2"/><text x="70" y="50" text-anchor="middle" font-weight="700" font-size="12" fill="var(--ink)">n0 TCP</text>
-          <circle cx="70" cy="135" r="25" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="2"/><text x="70" y="140" text-anchor="middle" font-weight="700" font-size="12" fill="var(--ink)">n1 UDP</text>
+          <text x="200" y="55" text-anchor="middle" font-size="11" font-family="var(--font-mono)" fill="var(--ink-muted)">50Mb, 5ms (Q=20)</text>
+          <text x="200" y="138" text-anchor="middle" font-size="11" font-family="var(--font-mono)" fill="var(--ink-muted)">100Mb, 5ms (Q=20)</text>
+          <text x="440" y="75" text-anchor="middle" font-size="11" font-family="var(--font-mono)" fill="var(--ink-muted)">5Mb, 10ms (Q=6)</text>
+          <circle cx="70" cy="45" r="25" fill="var(--surface-alt)" stroke="#569CD6" stroke-width="2"/><text x="70" y="50" text-anchor="middle" font-weight="700" font-size="12" fill="var(--ink)">n0 TCP</text>
+          <circle cx="70" cy="135" r="25" fill="var(--surface-alt)" stroke="#F44747" stroke-width="2"/><text x="70" y="140" text-anchor="middle" font-weight="700" font-size="12" fill="var(--ink)">n1 UDP</text>
           <circle cx="320" cy="90" r="26" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="2"/><text x="320" y="95" text-anchor="middle" font-weight="700" fill="var(--ink)">n2</text>
           <circle cx="560" cy="90" r="28" fill="var(--surface-alt)" stroke="var(--green)" stroke-width="2"/><text x="560" y="95" text-anchor="middle" font-weight="700" font-size="12" fill="var(--ink)">n3 Sinks</text>
         </svg>
+        </div>
+        <div style="margin-top:0.85rem; display:flex; flex-wrap:wrap; gap:0.5rem;">
+          <a href="part-b-ns2-introduction-overview.pdf" target="_blank" rel="noopener" class="pill-action-btn">VIEW NS-2 MANUAL (PDF)</a>
+          <a href="part-b-ns2-introduction-overview.pdf" download class="pill-action-btn">DOWNLOAD MANUAL PDF</a>
         </div>
       </header>
 
       <section class="notes-section" id="tcl">
         <span class="section-number">&sect; 1</span>
-        <h2 class="section-title">NS-2 Simulation Script (<code>ns2_prog3_mixed_tcp_udp.tcl</code>)</h2>
-        <p>Run in terminal with <code>ns ns2_prog3_mixed_tcp_udp.tcl</code> to launch NAM animation and record the packet trace file.</p>
+        <h2 class="section-title">NS-2 Simulation Script (<code>prog3.tcl</code>)</h2>
+        <p>Run in terminal with <code>ns prog3.tcl</code> to launch NAM animation and record the packet trace file.</p>
         <div class="code-block-wrap">
           <div class="code-header">
-            <span>tcl &middot; ns2_prog3_mixed_tcp_udp.tcl</span>
+            <span>tcl &middot; prog3.tcl</span>
             <div class="code-actions-row">
-              <button type="button" class="copy-code-btn" onclick="window.downloadCNFile(this, 'ns2_prog3_mixed_tcp_udp.tcl')">DOWNLOAD</button>
+              <button type="button" class="copy-code-btn" onclick="window.downloadCNFile(this, 'prog3.tcl')">DOWNLOAD</button>
               <button type="button" class="copy-code-btn">COPY</button>
             </div>
           </div>
-          <pre><code class="language-tcl"># NS-2 Program 3: Four-Node Mixed TCP &amp; UDP Network
-set ns [new Simulator]
+          <pre><code class="language-tcl">set ns [new Simulator]
 set nf [open prog3.nam w]
 $ns namtrace-all $nf
-set tf [open prog3.tr w]
-$ns trace-all $tf
+set nd [open prog3.tr w]
+$ns trace-all $nd
 
-proc finish {} {
-    global ns nf tf
-    $ns flush-trace
-    close $nf
-    close $tf
-    exec nam prog3.nam &amp;
-    exit 0
+proc finish { } {
+global ns nf nd
+$ns flush-trace
+close $nf
+close $nd
+exec nam prog3.nam &amp;
+exit 0
 }
 
 set n0 [$ns node]
@@ -240,66 +246,127 @@ set n1 [$ns node]
 set n2 [$ns node]
 set n3 [$ns node]
 
-$ns duplex-link $n0 $n2 2Mb 10ms DropTail
-$ns duplex-link $n1 $n2 2Mb 10ms DropTail
-$ns duplex-link $n2 $n3 1Mb 20ms DropTail
-$ns queue-limit $n2 $n3 8
+$ns duplex-link $n0 $n2 50Mb 5ms DropTail
+$ns duplex-link $n1 $n2 100Mb 5ms DropTail
+$ns duplex-link $n2 $n3 5Mb 10ms DropTail
+$ns queue-limit $n0 $n2 20
+$ns queue-limit $n1 $n2 20
+$ns queue-limit $n2 $n3 6
 
-# TCP flow n0 -&gt; n3
 set tcp0 [new Agent/TCP]
 $ns attach-agent $n0 $tcp0
+set ftp0 [new Application/FTP]
+$tcp0 set packetSize_ 500
+$tcp0 set interval_ 0.005
+$ftp0 attach-agent $tcp0
+
 set sink0 [new Agent/TCPSink]
 $ns attach-agent $n3 $sink0
 $ns connect $tcp0 $sink0
-set ftp0 [new Application/FTP]
-$ftp0 attach-agent $tcp0
+$tcp0 set fid_ 1
 
-# UDP flow n1 -&gt; n3
+$ns color 1 Blue
+
 set udp0 [new Agent/UDP]
 $ns attach-agent $n1 $udp0
+set cbr0 [new Application/Traffic/CBR]
+$cbr0 set packetSize_ 500
+$cbr0 set interval_ 0.005
+$cbr0 attach-agent $udp0
 set null0 [new Agent/Null]
 $ns attach-agent $n3 $null0
 $ns connect $udp0 $null0
-set cbr0 [new Application/Traffic/CBR]
-$cbr0 set packetSize_ 1000
-$cbr0 set interval_ 0.01
-$cbr0 attach-agent $udp0
 
-$ns at 0.2 &quot;$ftp0 start&quot;
-$ns at 0.5 &quot;$cbr0 start&quot;
-$ns at 4.5 &quot;$ftp0 stop&quot;
+$ns color 0 Red
+
+$ns at 0.2 &quot;$cbr0 start&quot;
 $ns at 4.5 &quot;$cbr0 stop&quot;
-$ns at 5.0 &quot;finish&quot;
+
+$ns at 1.2 &quot;$ftp0 start&quot;
+$ns at 6.0 &quot;$ftp0 stop&quot;
+$ns at 6.5 &quot;finish&quot;
 $ns run</code></pre>
         </div>
       </section>
 
       <section class="notes-section" id="awk">
         <span class="section-number">&sect; 2</span>
-        <h2 class="section-title">AWK Trace Analysis Script</h2>
+        <h2 class="section-title">AWK Trace Analysis Script (<code>prog3.awk</code>)</h2>
+        <p>Analyze the generated trace file using <code>awk -f prog3.awk prog3.tr</code>:</p>
         <div class="code-block-wrap">
           <div class="code-header">
-            <span>awk &middot; stats3.awk</span>
+            <span>awk &middot; prog3.awk</span>
             <div class="code-actions-row">
-              <button type="button" class="copy-code-btn" onclick="window.downloadCNFile(this, 'stats3.awk')">DOWNLOAD</button>
+              <button type="button" class="copy-code-btn" onclick="window.downloadCNFile(this, 'prog3.awk')">DOWNLOAD</button>
               <button type="button" class="copy-code-btn">COPY</button>
             </div>
           </div>
-          <pre><code class="language-awk"># stats3.awk — Run: awk -f stats3.awk prog3.tr
-BEGIN { us=0; ur=0; ud=0; ts=0; tr=0; td=0; as=0; ar=0; }
+          <pre><code class="language-awk">BEGIN {
+udpdcount = 0;
+udprcount = 0;
+udpscount = 0;
+tcpdcount = 0;
+tcprcount = 0;
+tcpscount = 0;
+ackdcount = 0;
+ackrcount = 0;
+ackscount = 0;
+}
 {
-    if ($1==&quot;+&quot; &amp;&amp; $3==&quot;1&quot; &amp;&amp; $5==&quot;cbr&quot;) us++;
-    if ($1==&quot;r&quot; &amp;&amp; $4==&quot;3&quot; &amp;&amp; $5==&quot;cbr&quot;) ur++;
-    if ($1==&quot;d&quot; &amp;&amp; $5==&quot;cbr&quot;) ud++;
-    if ($1==&quot;+&quot; &amp;&amp; $3==&quot;0&quot; &amp;&amp; $5==&quot;tcp&quot;) ts++;
-    if ($1==&quot;r&quot; &amp;&amp; $4==&quot;3&quot; &amp;&amp; $5==&quot;tcp&quot;) tr++;
-    if ($1==&quot;d&quot; &amp;&amp; $5==&quot;tcp&quot;) td++;
-    if ($1==&quot;+&quot; &amp;&amp; $3==&quot;3&quot; &amp;&amp; $5==&quot;ack&quot;) as++;
-    if ($1==&quot;r&quot; &amp;&amp; $4==&quot;0&quot; &amp;&amp; $5==&quot;ack&quot;) ar++;
+event = $1;
+pkt = $5;
+fnode = $3;
+tnode = $4;
+if(event == &quot;d&quot; &amp;&amp; pkt == &quot;cbr&quot;)
+{
+udpdcount++;
+}
+if(event == &quot;d&quot; &amp;&amp; pkt == &quot;tcp&quot;)
+{
+tcpdcount++;
+}
+if(event == &quot;d&quot; &amp;&amp; pkt == &quot;ack&quot;)
+{
+ackdcount++;
+}
+if(event == &quot;r&quot; &amp;&amp; pkt == &quot;cbr&quot; &amp;&amp; tnode == &quot;3&quot;)
+{
+udprcount++;
+}
+if(event == &quot;r&quot; &amp;&amp; pkt == &quot;tcp&quot; &amp;&amp; tnode == &quot;3&quot;)
+{
+tcprcount++;
+}
+if(event == &quot;r&quot; &amp;&amp; pkt == &quot;ack&quot; &amp;&amp; tnode == &quot;0&quot;)
+{
+ackrcount++;
+}
+if(event == &quot;+&quot; &amp;&amp; pkt == &quot;cbr&quot; &amp;&amp; fnode == &quot;1&quot;)
+{
+udpscount++;
+}
+if(event == &quot;+&quot; &amp;&amp; pkt == &quot;tcp&quot; &amp;&amp; fnode == &quot;0&quot;)
+{
+tcpscount++;
+}
+if(event == &quot;+&quot; &amp;&amp; pkt == &quot;ack&quot; &amp;&amp; fnode == &quot;3&quot;)
+{
+ackscount++;
+}
 }
 END {
-    printf(&quot;UDP Sent:%d Recv:%d Drop:%d\nTCP Sent:%d Recv:%d Drop:%d\nACK Sent:%d Recv:%d\n&quot;,
-           us, ur, ud, ts, tr, td, as, ar);
+printf(&quot;\n----- UDP Data -----\n&quot;);
+printf(&quot;The no.of UDP packets dropped  : %d\n&quot;,udpdcount);
+printf(&quot;The no.of UDP packets recieved : %d\n&quot;,udprcount);
+printf(&quot;The no.of UDP packets sent : %d\n&quot;,udpscount);
+printf(&quot;\n----- TCP Data -----\n&quot;);
+printf(&quot;The no.of TCP packets dropped  : %d\n&quot;,tcpdcount);
+printf(&quot;The no.of TCP packets recieved : %d\n&quot;,tcprcount);
+printf(&quot;The no.of TCP packets sent : %d\n&quot;,tcpscount);
+printf(&quot;\n----- ACK Data ----- \n&quot;);
+printf(&quot;The no.of ACK packets dropped  : %d\n&quot;,ackdcount);
+printf(&quot;The no.of ACK packets recieved : %d\n&quot;,ackrcount);
+printf(&quot;The no.of ACK packets sent : %d\n\n&quot;,ackscount);
 }</code></pre>
         </div>
       </section>
@@ -309,7 +376,7 @@ END {
         <h2 class="section-title">Simulation Test Scenarios &amp; Expected Output</h2>
         <p>Test how bandwidth, CBR interval, and <code>queue-limit</code> affect delivery vs drops in NS-2 + NAM:</p>
         <div class="tc-tabs-bar" role="tablist" aria-label="NS-2 scenario selector">
-          <button type="button" class="tc-tab-btn active" data-tc="0" onclick="window.setNS2Case('0')">Case 1: Mixed TCP + UDP Baseline</button><button type="button" class="tc-tab-btn " data-tc="1" onclick="window.setNS2Case('1')">Case 2: UDP Starvation Stress</button><button type="button" class="tc-tab-btn " data-tc="2" onclick="window.setNS2Case('2')">Case 3: High Queue Fair Delivery</button>
+          <button type="button" class="tc-tab-btn active" data-tc="0" onclick="window.setNS2Case('0')">Case 1: Mixed TCP + UDP Baseline</button><button type="button" class="tc-tab-btn " data-tc="1" onclick="window.setNS2Case('1')">Case 2: Tighter Shared Bottleneck (1Mb)</button><button type="button" class="tc-tab-btn " data-tc="2" onclick="window.setNS2Case('2')">Case 3: Generous Queue (queue-limit 30)</button>
           <button type="button" class="tc-tab-btn" data-tc="all" onclick="window.setNS2Case('all')">Show All (3)</button>
         </div>
         
@@ -319,54 +386,74 @@ END {
               <h3 class="tc-title">Scenario 1: Mixed TCP + UDP Baseline</h3>
               <span class="tc-badge">NS-2 + AWK</span>
             </div>
-            <p class="tc-desc-text">FTP (0-&gt;3) and CBR (1-&gt;3) share bottlenecks through n2; unresponsive UDP starves part of TCP window.</p>
+            <p class="tc-desc-text">TCP (n0-&gt;n3, Blue fid 1) starts at 1.2s and UDP (n1-&gt;n3, Red fid 0) runs 0.2..4.5s over 5Mb n2-&gt;n3 bottleneck (Q=6).</p>
             <div class="code-block-wrap">
               <div class="code-header">
                 <span>terminal &middot; expected NS-2 / AWK run</span>
                 <button type="button" class="copy-code-btn">COPY</button>
               </div>
-              <pre><code>$ ns ns2_prog3_mixed_tcp_udp.tcl
-$ awk -f stats3.awk prog3.tr
-TCP -&gt; Sent:180  Recv:172  Drop:8  | ACK Recv:172
-UDP -&gt; Sent:400  Recv:348  Drop:52</code></pre>
+              <pre><code>$ ns prog3.tcl
+$ awk -f prog3.awk prog3.tr
+
+----- UDP Data -----
+The no.of UDP packets dropped  : 18
+The no.of UDP packets recieved : 842
+The no.of UDP packets sent : 860
+
+----- TCP Data -----
+The no.of TCP packets dropped  : 9
+The no.of TCP packets recieved : 295
+The no.of TCP packets sent : 304
+
+----- ACK Data -----
+The no.of ACK packets dropped  : 0
+The no.of ACK packets recieved : 295
+The no.of ACK packets sent : 295</code></pre>
             </div>
           </div>
         </div>
         <div class="tc-panel " data-tc-panel="1">
           <div class="tc-panel-card">
             <div class="tc-desc-row">
-              <h3 class="tc-title">Scenario 2: UDP Starvation Stress</h3>
+              <h3 class="tc-title">Scenario 2: Tighter Shared Bottleneck (1Mb)</h3>
               <span class="tc-badge">NS-2 + AWK</span>
             </div>
-            <p class="tc-desc-text">Cut CBR interval to 0.002s -&gt; UDP dominates n2-&gt;n3 queue while TCP cuts throughput sharply.</p>
+            <p class="tc-desc-text">Throttle n2-&gt;n3 link to 1Mb -&gt; aggressive UDP starves TCP throughput with higher queue drops.</p>
             <div class="code-block-wrap">
               <div class="code-header">
                 <span>terminal &middot; expected NS-2 / AWK run</span>
                 <button type="button" class="copy-code-btn">COPY</button>
               </div>
-              <pre><code># In Tcl: $cbr set interval_ 0.002
-$ awk -f stats3.awk prog3.tr
-TCP -&gt; Sent:64   Recv:51   Drop:13 | ACK Recv:51
-UDP -&gt; Sent:900  Recv:510  Drop:390</code></pre>
+              <pre><code># Change in prog3.tcl: $ns duplex-link $n2 $n3 1Mb 10ms DropTail
+$ awk -f prog3.awk prog3.tr
+
+----- UDP Data -----
+The no.of UDP packets dropped  : 145
+The no.of UDP packets recieved : 715
+The no.of UDP packets sent : 860
+
+----- TCP Data -----
+The no.of TCP packets dropped  : 16
+The no.of TCP packets recieved : 88
+The no.of TCP packets sent : 104</code></pre>
             </div>
           </div>
         </div>
         <div class="tc-panel " data-tc-panel="2">
           <div class="tc-panel-card">
             <div class="tc-desc-row">
-              <h3 class="tc-title">Scenario 3: High Queue Fair Delivery</h3>
+              <h3 class="tc-title">Scenario 3: Generous Queue (queue-limit 30)</h3>
               <span class="tc-badge">NS-2 + AWK</span>
             </div>
-            <p class="tc-desc-text">Set n2-&gt;n3 queue-limit to 30 -&gt; absorbs bursts across both flows with near-zero drops.</p>
+            <p class="tc-desc-text">Increase n2-&gt;n3 queue-limit to 30 packets -&gt; eliminates tail drops for both concurrent flows.</p>
             <div class="code-block-wrap">
               <div class="code-header">
                 <span>terminal &middot; expected NS-2 / AWK run</span>
                 <button type="button" class="copy-code-btn">COPY</button>
               </div>
-              <pre><code># In Tcl: $ns queue-limit $n2 $n3 30
-$ awk -f stats3.awk prog3.tr
-TCP -&gt; Sent:245  Recv:245  Drop:0  | ACK Recv:245
-UDP -&gt; Sent:400  Recv:400  Drop:0</code></pre>
+              <pre><code># Change in prog3.tcl: $ns queue-limit $n2 $n3 30
+$ awk -f prog3.awk prog3.tr
+UDP dropped: 0 | TCP dropped: 0 | ACK dropped: 0</code></pre>
             </div>
           </div>
         </div>

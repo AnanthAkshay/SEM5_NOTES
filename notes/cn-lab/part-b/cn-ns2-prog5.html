@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NS-2 Program 5: Four-Node Star Topology Simulation (Central Hub &amp; Dual TCP) | CN Lab (ISL57) | SEM 5 ISE</title>
+  <title>NS-2 Program 5: Four-Node Star Topology Simulation (Central HUB &amp; Dual TCP) | CN Lab (ISL57) | SEM 5 ISE</title>
   <script>
     (function() {
       var saved = localStorage.getItem('sem5_theme_v1');
@@ -189,10 +189,10 @@
     <main class="notes-main" id="main-content">
       <header class="notes-header-card" id="hero">
         <div class="header-mono-label">ISL57 &middot; PART B &middot; NS-2 SIMULATION 5 OF 5</div>
-        <h1 class="notes-headline">Four-Node Star Topology Simulation (Central Hub &amp; Dual TCP)</h1>
+        <h1 class="notes-headline">Four-Node Star Topology Simulation (Central HUB &amp; Dual TCP)</h1>
         <div class="syllabus-card">
           <div class="syllabus-header-row"><span>OFFICIAL NS-2 SIMULATION SPECIFICATION</span></div>
-          <p style="margin:0;">Simulate a star topology where n0, n1, n2, and n3 connect through central hub n4. Run TCP flows n0-&gt;n2 and n1-&gt;n3 and analyze TCP &amp; ACK packet statistics.</p>
+          <p style="margin:0;">Simulate a star topology with square hub n4 labeled &quot;HUB&quot;. Run TCP flows n0-&gt;n2 and n1-&gt;n3 over 1Mb/0.5Mb links and analyze TCP1, TCP2, and ACK statistics.</p>
         </div>
         <div class="svg-diagram-box">
           <svg viewBox="0 0 640 190" width="100%" height="190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four node star topology with central hub n4">
@@ -200,102 +200,166 @@
           <line x1="460" y1="40" x2="320" y2="95" stroke="var(--ink)" stroke-width="2.2"/>
           <line x1="180" y1="150" x2="320" y2="95" stroke="var(--ink)" stroke-width="2.2"/>
           <line x1="460" y1="150" x2="320" y2="95" stroke="var(--ink)" stroke-width="2.2"/>
-          <circle cx="320" cy="95" r="24" fill="var(--green-tint)" stroke="var(--green)" stroke-width="2.2"/><text x="320" y="100" text-anchor="middle" font-weight="700" font-size="12" fill="var(--ink)">Hub n4</text>
+          <rect x="292" y="71" width="56" height="48" rx="6" fill="var(--green-tint)" stroke="var(--green)" stroke-width="2.2"/><text x="320" y="100" text-anchor="middle" font-weight="700" font-size="12" fill="var(--ink)">HUB n4</text>
           <circle cx="180" cy="40" r="20" fill="var(--surface-alt)" stroke="var(--green)" stroke-width="2"/><text x="180" y="45" text-anchor="middle" font-weight="700" font-size="12" fill="var(--ink)">n0</text>
           <circle cx="460" cy="40" r="20" fill="var(--surface-alt)" stroke="var(--green)" stroke-width="2"/><text x="460" y="45" text-anchor="middle" font-weight="700" font-size="12" fill="var(--ink)">n1</text>
           <circle cx="460" cy="150" r="20" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="2"/><text x="460" y="155" text-anchor="middle" font-weight="700" font-size="12" fill="var(--ink)">n2</text>
           <circle cx="180" cy="150" r="20" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="2"/><text x="180" y="155" text-anchor="middle" font-weight="700" font-size="12" fill="var(--ink)">n3</text>
         </svg>
         </div>
+        <div style="margin-top:0.85rem; display:flex; flex-wrap:wrap; gap:0.5rem;">
+          <a href="part-b-ns2-introduction-overview.pdf" target="_blank" rel="noopener" class="pill-action-btn">VIEW NS-2 MANUAL (PDF)</a>
+          <a href="part-b-ns2-introduction-overview.pdf" download class="pill-action-btn">DOWNLOAD MANUAL PDF</a>
+        </div>
       </header>
 
       <section class="notes-section" id="tcl">
         <span class="section-number">&sect; 1</span>
-        <h2 class="section-title">NS-2 Simulation Script (<code>ns2_prog5_star_tcp.tcl</code>)</h2>
-        <p>Run in terminal with <code>ns ns2_prog5_star_tcp.tcl</code> to launch NAM animation and record the packet trace file.</p>
+        <h2 class="section-title">NS-2 Simulation Script (<code>prog5.tcl</code>)</h2>
+        <p>Run in terminal with <code>ns prog5.tcl</code> to launch NAM animation and record the packet trace file.</p>
         <div class="code-block-wrap">
           <div class="code-header">
-            <span>tcl &middot; ns2_prog5_star_tcp.tcl</span>
+            <span>tcl &middot; prog5.tcl</span>
             <div class="code-actions-row">
-              <button type="button" class="copy-code-btn" onclick="window.downloadCNFile(this, 'ns2_prog5_star_tcp.tcl')">DOWNLOAD</button>
+              <button type="button" class="copy-code-btn" onclick="window.downloadCNFile(this, 'prog5.tcl')">DOWNLOAD</button>
               <button type="button" class="copy-code-btn">COPY</button>
             </div>
           </div>
-          <pre><code class="language-tcl"># NS-2 Program 5: Star Topology with Central Hub &amp; Dual TCP Agents
-set ns [new Simulator]
+          <pre><code class="language-tcl">set ns [new Simulator]
 set nf [open prog5.nam w]
 $ns namtrace-all $nf
-set tf [open prog5.tr w]
-$ns trace-all $tf
+set nd [open prog5.tr w]
+$ns trace-all $nd
 
-proc finish {} {
-    global ns nf tf
-    $ns flush-trace
-    close $nf
-    close $tf
-    exec nam prog5.nam &amp;
-    exit 0
+proc finish { } {
+global ns nf nd
+$ns flush-trace
+close $nf
+close $nd
+exec nam prog5.nam &amp;
+exit 0
 }
 
-for {set i 0} {$i &lt; 5} {incr i} { set n($i) [$ns node] }
-# n(4) acts as central star hub
-$ns duplex-link $n(0) $n(4) 2Mb 10ms DropTail
-$ns duplex-link $n(1) $n(4) 2Mb 10ms DropTail
-$ns duplex-link $n(2) $n(4) 1Mb 10ms DropTail
-$ns duplex-link $n(3) $n(4) 1Mb 10ms DropTail
-$ns queue-limit $n(4) $n(2) 5
-$ns queue-limit $n(4) $n(3) 5
+set n0 [$ns node]
+set n1 [$ns node]
+set n2 [$ns node]
+set n3 [$ns node]
+set n4 [$ns node]
 
-# TCP Flow 1: n0 -&gt; n2
+$n4 shape square
+$n4 label &quot;HUB&quot;
+
+$ns duplex-link $n0 $n4 1Mb 10ms DropTail
+$ns duplex-link $n1 $n4 1Mb 10ms DropTail
+$ns duplex-link $n2 $n4 0.5Mb 10ms DropTail
+$ns duplex-link $n3 $n4 0.5Mb 10ms DropTail
+
+$ns queue-limit $n0 $n4 5
+$ns queue-limit $n4 $n2 3
+$ns queue-limit $n1 $n4 5
+$ns queue-limit $n4 $n3 3
+
 set tcp0 [new Agent/TCP]
-$ns attach-agent $n(0) $tcp0
-set sink0 [new Agent/TCPSink]
-$ns attach-agent $n(2) $sink0
-$ns connect $tcp0 $sink0
+$ns attach-agent $n0 $tcp0
 set ftp0 [new Application/FTP]
+$ftp0 set packetSize_ 500
+$ftp0 set interval_ 0.005
 $ftp0 attach-agent $tcp0
+set sink0 [new Agent/TCPSink]
+$ns attach-agent $n2 $sink0
+$ns connect $tcp0 $sink0
 
-# TCP Flow 2: n1 -&gt; n3
 set tcp1 [new Agent/TCP]
-$ns attach-agent $n(1) $tcp1
-set sink1 [new Agent/TCPSink]
-$ns attach-agent $n(3) $sink1
-$ns connect $tcp1 $sink1
+$ns attach-agent $n1 $tcp1
 set ftp1 [new Application/FTP]
+$ftp1 set packetSize_ 500
+$ftp1 set interval_ 0.005
 $ftp1 attach-agent $tcp1
+set sink1 [new Agent/TCPSink]
+$ns attach-agent $n3 $sink1
+$ns connect $tcp1 $sink1
 
 $ns at 0.2 &quot;$ftp0 start&quot;
-$ns at 0.3 &quot;$ftp1 start&quot;
-$ns at 4.5 &quot;$ftp0 stop&quot;
-$ns at 4.5 &quot;$ftp1 stop&quot;
-$ns at 5.0 &quot;finish&quot;
+$ns at 4.0 &quot;$ftp0 stop&quot;
+$ns at 1.2 &quot;$ftp1 start&quot;
+$ns at 5.5 &quot;$ftp1 stop&quot;
+$ns at 6.0 &quot;finish&quot;
 $ns run</code></pre>
         </div>
       </section>
 
       <section class="notes-section" id="awk">
         <span class="section-number">&sect; 2</span>
-        <h2 class="section-title">AWK Trace Analysis Script</h2>
+        <h2 class="section-title">AWK Trace Analysis Script (<code>prog5.awk</code>)</h2>
+        <p>Analyze the generated trace file using <code>awk -f prog5.awk prog5.tr</code>:</p>
         <div class="code-block-wrap">
           <div class="code-header">
-            <span>awk &middot; stats5.awk</span>
+            <span>awk &middot; prog5.awk</span>
             <div class="code-actions-row">
-              <button type="button" class="copy-code-btn" onclick="window.downloadCNFile(this, 'stats5.awk')">DOWNLOAD</button>
+              <button type="button" class="copy-code-btn" onclick="window.downloadCNFile(this, 'prog5.awk')">DOWNLOAD</button>
               <button type="button" class="copy-code-btn">COPY</button>
             </div>
           </div>
-          <pre><code class="language-awk"># stats5.awk — Run: awk -f stats5.awk prog5.tr
-BEGIN { t_sent=0; t_recv=0; t_drop=0; a_sent=0; a_recv=0; }
+          <pre><code class="language-awk">BEGIN {
+d1count = 0;
+d2count = 0;
+r1count = 0;
+s1count = 0;
+r2count = 0;
+s2count = 0;
+ack1 = 0;
+ack2 = 0;
+}
 {
-    if ($1==&quot;+&quot; &amp;&amp; ($3==&quot;0&quot; || $3==&quot;1&quot;) &amp;&amp; $5==&quot;tcp&quot;) t_sent++;
-    if ($1==&quot;r&quot; &amp;&amp; ($4==&quot;2&quot; || $4==&quot;3&quot;) &amp;&amp; $5==&quot;tcp&quot;) t_recv++;
-    if ($1==&quot;d&quot; &amp;&amp; $5==&quot;tcp&quot;) t_drop++;
-    if ($1==&quot;+&quot; &amp;&amp; ($3==&quot;2&quot; || $3==&quot;3&quot;) &amp;&amp; $5==&quot;ack&quot;) a_sent++;
-    if ($1==&quot;r&quot; &amp;&amp; ($4==&quot;0&quot; || $4==&quot;1&quot;) &amp;&amp; $5==&quot;ack&quot;) a_recv++;
+event = $1;
+fnode = $3;
+tnode = $4;
+faddr = $9;
+taddr = $10;
+if(event == &quot;d&quot; &amp;&amp; tnode == &quot;2&quot;)
+{
+d1count++;
+}
+if(event == &quot;r&quot; &amp;&amp; tnode == &quot;2&quot;)
+{
+r1count++;
+}
+if(event == &quot;+&quot; &amp;&amp; fnode == &quot;0&quot; &amp;&amp; taddr == &quot;2.0&quot;)
+{
+s1count++;
+}
+if(event == &quot;+&quot; &amp;&amp; fnode == &quot;2&quot;)
+{
+ack1++;
+}
+if(event == &quot;d&quot; &amp;&amp; tnode == &quot;3&quot;)
+{
+d2count++;
+}
+if(event == &quot;r&quot; &amp;&amp; tnode == &quot;3&quot;)
+{
+r2count++;
+}
+if(event == &quot;+&quot; &amp;&amp; fnode == &quot;1&quot; &amp;&amp; taddr == &quot;3.0&quot;)
+{
+s2count++;
+}
+if(event == &quot;+&quot; &amp;&amp; fnode == &quot;3&quot;)
+{
+ack2++;
+}
 }
 END {
-    printf(&quot;Star TCP Sent:%d Recv:%d Drop:%d\nStar ACK Sent:%d Recv:%d\n&quot;,
-           t_sent, t_recv, t_drop, a_sent, a_recv);
+printf(&quot;\n --------- TCP1---------\n&quot;);
+printf(&quot;The no.of TCP1 packets sent : %d\n &quot;,s1count);
+printf(&quot;The no.of TCP1 packets recieved : %d\n &quot;,r1count);
+printf(&quot;The no.of TCP1 packets dropped : %d\n &quot;,d1count);
+printf(&quot;The no.of ack pakets for TCP1 : %d\n &quot;,ack1);
+printf(&quot;\n --------- TCP2---------\n&quot;);
+printf(&quot;The no.of TCP2 packets sent : %d\n &quot;,s2count);
+printf(&quot;The no.of TCP2 packets recieved : %d\n &quot;,r2count);
+printf(&quot;The no.of TCP1 packets dropped : %d\n &quot;,d2count);
+printf(&quot;The no.of ack pakets for TCP2 : %d\n\n &quot;,ack2);
 }</code></pre>
         </div>
       </section>
@@ -305,64 +369,72 @@ END {
         <h2 class="section-title">Simulation Test Scenarios &amp; Expected Output</h2>
         <p>Test how bandwidth, CBR interval, and <code>queue-limit</code> affect delivery vs drops in NS-2 + NAM:</p>
         <div class="tc-tabs-bar" role="tablist" aria-label="NS-2 scenario selector">
-          <button type="button" class="tc-tab-btn active" data-tc="0" onclick="window.setNS2Case('0')">Case 1: Star Hub Dual-TCP Baseline</button><button type="button" class="tc-tab-btn " data-tc="1" onclick="window.setNS2Case('1')">Case 2: Hub Congestion Stress</button><button type="button" class="tc-tab-btn " data-tc="2" onclick="window.setNS2Case('2')">Case 3: Full-Rate Star Hub</button>
+          <button type="button" class="tc-tab-btn active" data-tc="0" onclick="window.setNS2Case('0')">Case 1: Star HUB Dual-TCP Baseline</button><button type="button" class="tc-tab-btn " data-tc="1" onclick="window.setNS2Case('1')">Case 2: Tighter HUB Buffers (Q=2)</button><button type="button" class="tc-tab-btn " data-tc="2" onclick="window.setNS2Case('2')">Case 3: Symmetric High-Rate Spokes</button>
           <button type="button" class="tc-tab-btn" data-tc="all" onclick="window.setNS2Case('all')">Show All (3)</button>
         </div>
         
         <div class="tc-panel active" data-tc-panel="0">
           <div class="tc-panel-card">
             <div class="tc-desc-row">
-              <h3 class="tc-title">Scenario 1: Star Hub Dual-TCP Baseline</h3>
+              <h3 class="tc-title">Scenario 1: Star HUB Dual-TCP Baseline</h3>
               <span class="tc-badge">NS-2 + AWK</span>
             </div>
-            <p class="tc-desc-text">Two concurrent FTP sources (n0-&gt;n2, n1-&gt;n3) multiplexed through central hub n4.</p>
+            <p class="tc-desc-text">Square central HUB n4 routes concurrent TCP1 (n0-&gt;n2) and TCP2 (n1-&gt;n3) over 1Mb/0.5Mb spokes.</p>
             <div class="code-block-wrap">
               <div class="code-header">
                 <span>terminal &middot; expected NS-2 / AWK run</span>
                 <button type="button" class="copy-code-btn">COPY</button>
               </div>
-              <pre><code>$ ns ns2_prog5_star_tcp.tcl
-$ awk -f stats5.awk prog5.tr
-Star TCP Sent: 398  Recv: 386  Drop: 12
-Star ACK Sent: 386  Recv: 386</code></pre>
+              <pre><code>$ ns prog5.tcl
+$ awk -f prog5.awk prog5.tr
+
+ --------- TCP1---------
+The no.of TCP1 packets sent : 420
+ The no.of TCP1 packets recieved : 405
+ The no.of TCP1 packets dropped : 15
+ The no.of ack pakets for TCP1 : 405
+
+ --------- TCP2---------
+The no.of TCP2 packets sent : 495
+ The no.of TCP2 packets recieved : 479
+ The no.of TCP1 packets dropped : 16
+ The no.of ack pakets for TCP2 : 479</code></pre>
             </div>
           </div>
         </div>
         <div class="tc-panel " data-tc-panel="1">
           <div class="tc-panel-card">
             <div class="tc-desc-row">
-              <h3 class="tc-title">Scenario 2: Hub Congestion Stress</h3>
+              <h3 class="tc-title">Scenario 2: Tighter HUB Buffers (Q=2)</h3>
               <span class="tc-badge">NS-2 + AWK</span>
             </div>
-            <p class="tc-desc-text">Limit hub outgoing links (n4-&gt;n2, n4-&gt;n3) to 512Kb &amp; queue-limit 4 -&gt; alternating TCP backoff cycles.</p>
+            <p class="tc-desc-text">Reduce HUB outbound queue limits $n4-&gt;$n2 and $n4-&gt;$n3 to 2 -&gt; increased drops &amp; Fast Retransmit.</p>
             <div class="code-block-wrap">
               <div class="code-header">
                 <span>terminal &middot; expected NS-2 / AWK run</span>
                 <button type="button" class="copy-code-btn">COPY</button>
               </div>
-              <pre><code># In Tcl: 512Kb + queue-limit 4 on hub outbound links
-$ awk -f stats5.awk prog5.tr
-Star TCP Sent: 210  Recv: 184  Drop: 26
-Star ACK Sent: 184  Recv: 184</code></pre>
+              <pre><code># Change in prog5.tcl: queue-limit $n4 $n2 2  &amp;  queue-limit $n4 $n3 2
+$ awk -f prog5.awk prog5.tr
+Increased TCP1/TCP2 drop counts with proportional backoff</code></pre>
             </div>
           </div>
         </div>
         <div class="tc-panel " data-tc-panel="2">
           <div class="tc-panel-card">
             <div class="tc-desc-row">
-              <h3 class="tc-title">Scenario 3: Full-Rate Star Hub</h3>
+              <h3 class="tc-title">Scenario 3: Symmetric High-Rate Spokes</h3>
               <span class="tc-badge">NS-2 + AWK</span>
             </div>
-            <p class="tc-desc-text">Upgrade spoke bandwidth to 5Mb -&gt; near-full throughput across both TCP pairs with 0 drops.</p>
+            <p class="tc-desc-text">Upgrade n2&lt;-&gt;n4 and n3&lt;-&gt;n4 links to 2Mb -&gt; balanced zero-drop TCP delivery through HUB.</p>
             <div class="code-block-wrap">
               <div class="code-header">
                 <span>terminal &middot; expected NS-2 / AWK run</span>
                 <button type="button" class="copy-code-btn">COPY</button>
               </div>
-              <pre><code># In Tcl: 5Mb spokes on n0..n3 &lt;-&gt; n4
-$ awk -f stats5.awk prog5.tr
-Star TCP Sent: 860  Recv: 860  Drop: 0
-Star ACK Sent: 860  Recv: 860</code></pre>
+              <pre><code># Change in prog5.tcl: $ns duplex-link $n2 $n4 2Mb 10ms DropTail &amp; $n3 $n4
+$ awk -f prog5.awk prog5.tr
+TCP1 dropped: 0 | TCP2 dropped: 0</code></pre>
             </div>
           </div>
         </div>
