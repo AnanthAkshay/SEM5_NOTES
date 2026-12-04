@@ -3472,8 +3472,8 @@ window.SEM5_DATA = {
               "originalName": "cn-ns2-prog1.html",
               "path": "notes/cn-lab/part-b/cn-ns2-prog1.html",
               "type": "html",
-              "sizeBytes": 17830,
-              "size": "17 KB",
+              "sizeBytes": 18239,
+              "size": "18 KB",
               "tag": "Part B · NS-2"
             },
             {
@@ -3482,8 +3482,8 @@ window.SEM5_DATA = {
               "originalName": "cn-ns2-prog2.html",
               "path": "notes/cn-lab/part-b/cn-ns2-prog2.html",
               "type": "html",
-              "sizeBytes": 17888,
-              "size": "17 KB",
+              "sizeBytes": 19379,
+              "size": "19 KB",
               "tag": "Part B · NS-2"
             },
             {
@@ -3492,8 +3492,8 @@ window.SEM5_DATA = {
               "originalName": "cn-ns2-prog3.html",
               "path": "notes/cn-lab/part-b/cn-ns2-prog3.html",
               "type": "html",
-              "sizeBytes": 18588,
-              "size": "18 KB",
+              "sizeBytes": 20955,
+              "size": "20 KB",
               "tag": "Part B · NS-2"
             },
             {
@@ -3502,8 +3502,8 @@ window.SEM5_DATA = {
               "originalName": "cn-ns2-prog4.html",
               "path": "notes/cn-lab/part-b/cn-ns2-prog4.html",
               "type": "html",
-              "sizeBytes": 18136,
-              "size": "18 KB",
+              "sizeBytes": 19277,
+              "size": "19 KB",
               "tag": "Part B · NS-2"
             },
             {
@@ -3512,9 +3512,19 @@ window.SEM5_DATA = {
               "originalName": "cn-ns2-prog5.html",
               "path": "notes/cn-lab/part-b/cn-ns2-prog5.html",
               "type": "html",
-              "sizeBytes": 18592,
-              "size": "18 KB",
+              "sizeBytes": 20130,
+              "size": "20 KB",
               "tag": "Part B · NS-2"
+            },
+            {
+              "id": "cn-lab-part-b-ns2-introduction-overview-pdf",
+              "title": "NS-2 Introduction, 6-Step Tcl Scripting & Trace Manual (PDF)",
+              "originalName": "part-b-ns2-introduction-overview.pdf",
+              "path": "notes/cn-lab/part-b/part-b-ns2-introduction-overview.pdf",
+              "type": "pdf",
+              "sizeBytes": 578735,
+              "size": "565 KB",
+              "tag": "Part B · Manual"
             }
           ]
         }
@@ -5456,9 +5466,9 @@ window.SEM5_DATA = {
     ]
   },
   "meta": {
-    "totalFiles": 245,
-    "totalSize": "254.4 MB",
-    "totalSizeBytes": 266803284,
+    "totalFiles": 246,
+    "totalSize": "255.0 MB",
+    "totalSizeBytes": 267388965,
     "lastUpdated": "2026-10-10",
     "academicYear": "2026–2027",
     "semester": "Semester V",

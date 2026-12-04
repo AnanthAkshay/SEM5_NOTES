@@ -1666,6 +1666,8 @@
     const lab = subject.lab || {};
     const partAFiles = (subject.units.find(u => u.unitNumber === 'Part A') || {}).files || [];
     const partAOverview = partAFiles.filter(f => f.path.includes('overview'));
+    const partBFiles = (subject.units.find(u => u.unitNumber === 'Part B') || {}).files || [];
+    const partBOverview = partBFiles.filter(f => f.path.includes('overview') || f.path.includes('manual'));
     const datasetFiles = (subject.units.find(u => u.unitNumber === 'Datasets') || {}).files || [];
     const partADatasets = datasetFiles.filter(f => (f.tag || '').startsWith('Part A'));
     const partBDatasets = datasetFiles.filter(f => !(f.tag || '').startsWith('Part A'));
@@ -1678,7 +1680,7 @@
     return `
       <div class="lab-container">
         ${showPartA ? renderLabSectionBlock('PART A', lab.partATitle || 'Part A Programs', lab.partA || [], partAOverview, subject) : ''}
-        ${showPartB ? renderLabSectionBlock('PART B', lab.partBTitle || 'Part B Programs', lab.partB || [], [], subject) : ''}
+        ${showPartB ? renderLabSectionBlock('PART B', lab.partBTitle || 'Part B Programs', lab.partB || [], partBOverview, subject) : ''}
         ${showDatasets ? `
           <div class="lab-part-section">
             <div class="lab-part-header">

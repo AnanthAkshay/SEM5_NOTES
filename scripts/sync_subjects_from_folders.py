@@ -1053,6 +1053,7 @@ def sync_subjects():
                     'cn-prog9.html': ('Program 9 - TCP/IP Sockets Client-Server (C / C++ / Java / Python)', 'Part A · Prog 9')
                 }
                 cn_b_titles = {
+                    'part-b-ns2-introduction-overview.pdf': ('NS-2 Introduction, 6-Step Tcl Scripting & Trace Manual (PDF)', 'Part B · Manual'),
                     'cn-ns2-prog1.html': ('NS-2 Program 1 - Three-Node Simplex UDP Simulation', 'Part B · NS-2'),
                     'cn-ns2-prog2.html': ('NS-2 Program 2 - Three-Node Duplex TCP & ACK Simulation', 'Part B · NS-2'),
                     'cn-ns2-prog3.html': ('NS-2 Program 3 - Four-Node Mixed TCP & UDP Flows', 'Part B · NS-2'),
