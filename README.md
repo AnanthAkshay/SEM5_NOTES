@@ -140,12 +140,12 @@ This study website consolidates materials into an intuitive web interface with:
 | `24IS52` | **Software Engineering** | IPCC | Dr. Krishna Raj RM | Units 1–5 (Complete Syllabus) | **32 files** · 13.9 MB | **Complete (Units 1–5):** Units 1–5 Interactive Illustrated Notes (with 2023–2026 PYQs), Important Questions PPT Answers, 20 Solved PYQs, 6 Vector Handwritten Notebooks, Recent Notes (Units 1–5 decks, Ch 1–9 &amp; 22–23), Agile Lab Manual |
 | `24IS51` | **Machine Learning** | PCC | Dr. Sumana M | Units 1–5 (Complete Syllabus) | **24 files** · 21.3 MB | **Complete (Units 1–5):** Units 1–5 Interactive Illustrated Notes (with 2023–2026 PYQs), 20 Solved PYQs, 6 Vector Handwritten Notebooks, Recent Notes (Complete Unit 1 &amp; Units 3–5 PDFs) |
 | `ISL56` | **Machine Learning Lab** *(9th Card · Labs Hub)* | PCC Lab | Dr. Shruti G | Part A, Part B &amp; Datasets | **25 files** · 39.7 MB | **Part A** (Tableau Overview + Divided Guides 1–3), **Part B** (Merged Programs 1–9 HTML &amp; `.ipynb`), **11 Main Datasets** (2 Tableau `.xlsx` + 9 UCI datasets), Syllabus PDF |
-| `ISL57` | **Computer Networks Lab** *(9th Card · Labs Hub)* | PCC Lab | Charunayana V | Part A &amp; Part B | **14 files** · 0.3 MB | **Part A** (Programs 1–9 in C, C++, Java &amp; Python with VS Code Dark+ highlighting &amp; multi-case tests), **Part B** (5 NS-2 Tcl/AWK Simulations + scenarios + SVG topologies), Rubrics |
+| `ISL57` | **Computer Networks Lab** *(9th Card · Labs Hub)* | PCC Lab | Charunayana V | Part A &amp; Part B | **15 files** · 0.9 MB | **Part A** (Programs 1–9 in C, C++, Java &amp; Python with VS Code Dark+ highlighting &amp; multi-case tests), **Part B** (NS-2 Intro Manual PDF + `prog1..5.tcl` / `prog1..5.awk` Simulations + scenarios + SVG topologies), Rubrics |
 | `24AL58` | **Research Methodology & IPR** | HSMC | Dr. Anitha P | Units 1–5 (Complete Syllabus) | **39 files** · 17.4 MB | **Complete (Units 1–5):** Units 1–5 Interactive Illustrated Notes (with 2022–2026 Z/t/ANOVA PYQs), 23 Solved PYQs, 6 Vector Handwritten Notebooks, Recent Notes (Units 1–5 decks + Numericals PDF) |
 | `24HS510` | **Environmental Studies** | NCMC | Dr. H U Raghavendra / Faculty | Units 1–5 (Complete Syllabus) | **24 files** · 12.0 MB | **Complete (Units 1–5):** Units 1–5 Interactive Illustrated Notes (with 2024–2026 PYQs), 25 Solved PYQs, 6 Vector Handwritten Notebooks, Recent Notes (Units 1–2 decks) |
 | `24IS54` | **Theory of Computation** | PCC | Dr. Rajeshwari S B | Units 1–5 (Complete Syllabus) | **18 files** · 87.9 MB | **Complete (Units 1–5):** Units 1–5 Interactive Illustrated Notes (with 2024–2026 PYQs), 20 Solved PYQs, 6 Vector Handwritten Notebooks, Recent Notes (Complete Units 1–5 Course Notebook &amp; Oken PDF at top) |
 
-**Total Registry**: **245 registered files** across 10 syllabus modules / **9 home-grid cards** (**254.4 MB** total), **634 indexed search items**, **40 illustrated unit pages** & **48 vector handwritten PDFs**.
+**Total Registry**: **246 registered files** across 10 syllabus modules / **9 home-grid cards** (**255.0 MB** total), **635 indexed search items**, **40 illustrated unit pages** & **48 vector handwritten PDFs**.
 
 ---
 
@@ -165,8 +165,8 @@ SEM5_NOTES/
 │   ├── app.js              # Application controller, hash router, global search, and progress storage (v4)
 │   └── notes.js            # Interactive notes engine (TOC scrollspy, collapsibles, copy buttons)
 ├── data/
-│   ├── subjects.js         # Single source of truth (245 files, V Sem Scheme, subjects, labs, timetables)
-│   ├── notes-index.json    # Compact global search index for all 634 searchable entries
+│   ├── subjects.js         # Single source of truth (246 files, V Sem Scheme, subjects, labs, timetables)
+│   ├── notes-index.json    # Compact global search index for all 635 searchable entries
 │   └── notes-index.js      # Offline fallback search index wrapper for file:// protocols
 ├── scripts/
 │   ├── sync_subjects_from_folders.py  # Synchronizes data/subjects.js strictly with HTML + Handwritten + Recent Notes
