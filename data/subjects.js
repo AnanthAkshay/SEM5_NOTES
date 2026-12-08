@@ -734,8 +734,8 @@ window.SEM5_DATA = {
               "originalName": "unit-4-1.pdf",
               "path": "notes/se/recent-notes/unit-4-1.pdf",
               "type": "pdf",
-              "sizeBytes": 164577,
-              "size": "161 KB",
+              "sizeBytes": 490383,
+              "size": "479 KB",
               "tag": "Recent Notes",
               "isConverted": true,
               "originalPath": "notes/se/recent-notes/unit-4-1.pptx"
@@ -746,8 +746,8 @@ window.SEM5_DATA = {
               "originalName": "unit-4-2.pdf",
               "path": "notes/se/recent-notes/unit-4-2.pdf",
               "type": "pdf",
-              "sizeBytes": 150185,
-              "size": "147 KB",
+              "sizeBytes": 519694,
+              "size": "508 KB",
               "tag": "Recent Notes",
               "isConverted": true,
               "originalPath": "notes/se/recent-notes/unit-4-2.pptx"
@@ -5467,8 +5467,8 @@ window.SEM5_DATA = {
   },
   "meta": {
     "totalFiles": 246,
-    "totalSize": "255.0 MB",
-    "totalSizeBytes": 267388965,
+    "totalSize": "255.7 MB",
+    "totalSizeBytes": 268084280,
     "lastUpdated": "2026-10-10",
     "academicYear": "2026–2027",
     "semester": "Semester V",
